@@ -4,6 +4,27 @@ All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] — 2026-07-29
+
+Consumer note: this is the first release git-metadata-extractor pins as a
+declared dependency (GME `3.0.0`, `pyproject.toml` + the `gme-sources` image
+tag together). `0.1.1` and earlier return a raw 500 for missing credentials.
+
+### Fixed
+
+- **Missing-credential errors surface as `503`, not a raw `500`.** Search and
+  ingest routes let `require_rcp()`-style `ValueError`s escape unhandled; the
+  app now maps the "Missing required environment variable" family to a clean
+  503 naming the variable, while other `ValueError`s keep the default 500
+  shape. Found in the GME live smoke tests (GME task brief 04).
+
+### Changed
+
+- Line endings normalized back to LF, enforced via `.gitattributes`.
+- Ruff gate is green: typing modernized, the inherited debt explicitly
+  baselined rather than silently ignored.
+- CI workflow header documents the quality gates that actually run.
+
 ## [0.1.1] — 2026-07-14
 
 ### Fixed
