@@ -53,6 +53,9 @@ dependencies = [
     # Remote .rete RDF graphs (index/_rete + /v2/rete/*). Imported lazily so a
     # deployment without it degrades to 503 on those routes only.
     "rete-graph>=0.3.2",
+    # MCP server over the rete surface (stdio + the /mcp mount). Imported
+    # lazily; without it the mount is simply absent.
+    "fastmcp>=2.13",
 ]
 
 [project.urls]

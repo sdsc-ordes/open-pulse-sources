@@ -67,6 +67,31 @@ tag together). `0.1.1` and earlier return a raw 500 for missing credentials.
     file answers in under a second. Responses report `bytes_fetched` and
     `range_requests`.
   - Docs: `docs/rete-graphs.md`. New dependency: `rete-graph>=0.3.2`.
+- **MCP endpoint over the rete surface** (`index/_rete/mcp.py`, FastMCP). Four
+  tools — `list_rete_datasets`, `describe_rete_dataset`,
+  `rete_starter_queries`, `query_rete` — plus a `rete://catalog` resource. Two
+  transports: stdio (`just rete-mcp`, for Claude Code/Desktop) and HTTP,
+  mounted by the service at `/mcp`. The mount is gated by the same `API_TOKEN`
+  via raw-ASGI middleware (`service/mcp_mount.py`), because a mounted sub-app
+  never reaches FastAPI's dependency graph and `BaseHTTPMiddleware` would break
+  MCP's streaming transport. `RETE_MCP_ENABLED=false` skips the mount; a
+  missing `fastmcp` degrades to "not mounted" rather than a startup failure.
+  Tool descriptions carry the cost model so an agent doesn't scan a 60 GB file.
+- **DOI-seed discoverer over the citation graphs** (`index/_rete/discover.py`),
+  registered with the federated discover/hydrate layer as `rete`. Sources:
+  `crossref-cites`, `crossref-cited-by`, `crossref-by-issn`,
+  `datacite-references`, `datacite-cited-by` — all emitting `seed_type="doi"`,
+  which the existing OpenAlex/Zenodo hydrators already consume. Adds a new
+  source of ingest work with no new upstream API client, key, or rate limit;
+  each query binds a subject or object and carries a LIMIT, costing 0.3–1.1 s
+  and 1.6–5.2 MB against 52–60 GB files. Normalises the double-prefixed DOI
+  IRIs DataCite actually contains.
+- **`gme discover` / `gme hydrate` / `gme discoverers`** implemented in
+  `index/_federated/cli.py`. `docs/discover-hydrate.md` had documented
+  `discover`/`hydrate` since the split but no driver existed, so no discoverer
+  was runnable from the CLI. Also corrected that doc where it described flags
+  and output shapes that were never built (`--all` → `--refresh`; discoverer
+  listing lives in the new `discoverers` subcommand, not `indices`).
 - **Initial extraction from the `git-metadata-extractor` monolith**
   (@ `64f1d14`, 2026-07-02; the full phase record lives in the GME
   repository — `CHANGELOG.md` + `dev/split-rag-indices/`):

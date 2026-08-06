@@ -53,6 +53,7 @@ only change the host:
 | `GET /v2/rete/datasets` | remote `.rete` graphs available to query (from `config/rete/catalog.json`) |
 | `GET /v2/rete/datasets/{key}` | live header counts + the graph's embedded Dataset Card |
 | `POST /v2/rete/query` | SPARQL against one remote graph over HTTP range reads |
+| `/mcp` | MCP endpoint over the same rete surface (4 tools + a catalog resource) |
 
 Auth: every route except `/` and `/health` requires
 `Authorization: Bearer <API_TOKEN>` and **fails closed** when `API_TOKEN` is

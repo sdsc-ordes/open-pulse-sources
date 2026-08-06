@@ -117,6 +117,92 @@ unsupported query form / malformed SPARQL / refused as too costly (each with a
 `code` field), `504` timeout, `502` upstream range-read failure, `503`
 `rete-graph` not installed.
 
+## MCP endpoint
+
+The same four operations are exposed as MCP tools, so an agent can explore and
+query the remote graphs directly: `list_rete_datasets`,
+`describe_rete_dataset`, `rete_starter_queries`, `query_rete`, plus a
+`rete://catalog` resource.
+
+**stdio** — for Claude Code, Claude Desktop, or any client that spawns a
+subprocess:
+
+```bash
+just rete-mcp        # python -m open_pulse_sources.index._rete.mcp
+```
+
+```json
+{
+  "mcpServers": {
+    "open-pulse-rete": {
+      "command": "python",
+      "args": ["-m", "open_pulse_sources.index._rete.mcp"],
+      "env": {"RETE_CATALOG_PATH": "/app/config/rete/catalog.json"}
+    }
+  }
+}
+```
+
+**HTTP** — the service mounts it at `/mcp`, behind the same `API_TOKEN` bearer
+check as every other non-public route. Because a mounted ASGI sub-app never
+reaches FastAPI's dependency graph, the check lives in
+`service/mcp_mount.BearerTokenMiddleware` — raw ASGI, not
+`BaseHTTPMiddleware`, which would buffer the body and break MCP's
+streamable-HTTP transport. Set `RETE_MCP_ENABLED=false` to skip the mount; a
+missing `fastmcp` install also degrades to "not mounted" rather than a startup
+failure.
+
+The tool descriptions deliberately teach the cost model above. An agent that
+doesn't know a `.rete` query is cheap when selective and ruinous when it scans
+will reach for `COUNT(*)` on a 60 GB graph — and the same guard that protects
+the HTTP route catches it, returning `query_too_costly` with a hint that steers
+toward selectivity rather than toward the override.
+
+## Seed discovery: citation graphs as a source of work
+
+`index/_rete/discover.py` registers a `rete` discoverer with the federated
+discover/hydrate layer. Every source emits `seed_type="doi"`, which the
+existing OpenAlex and Zenodo hydrators already consume — so this adds a new
+*source* of work with **no new upstream API client, API key, or rate limit**.
+
+| Source | What it yields | Required opt |
+|---|---|---|
+| `crossref-cites` | DOIs each input DOI cites | `doi` |
+| `crossref-cited-by` | DOIs citing each input DOI | `doi` |
+| `crossref-by-issn` | every DOI in a journal | `issn` (+ optional `year`) |
+| `datacite-references` | outbound refs — the dataset/software side | `doi` |
+| `datacite-cited-by` | DOIs referencing each input DOI | `doi` |
+
+All accept `limit` (per input DOI, default 100) and `dataset` to point at a
+different catalogue entry. Input DOIs come from `doi` (comma-separated or
+repeated) or `dois_file` (one per line, `#` comments allowed).
+
+```bash
+# expand the citation graph one hop from a DOI
+just gme-discover crossref-cited-by --opt doi=10.1001/.391 --limit 50 \
+  --out seeds.jsonl
+
+# pull a venue's 2006 back catalogue
+just gme-discover crossref-by-issn --opt issn=0003-9926 --opt year=2006
+
+# then hydrate through the normal per-index path
+just gme-hydrate seeds.jsonl
+```
+
+Two details that matter:
+
+- **Direction is not symmetric.** `cr:cites` runs citing → cited, so
+  `crossref-cites` binds the subject and `crossref-cited-by` binds the object.
+  A DataCite record with inbound citations often has no outbound references.
+- **DOIs get normalised hard.** DataCite contains double-prefixed IRIs
+  (`https://doi.org/https://doi.org/10.…`), mixed case, and the occasional
+  non-DOI string in a reference slot. `_normalise_doi` strips repeatedly,
+  lowercases, validates against `10.\d{4,9}/…`, and drops what doesn't match —
+  so those three collapse to one seed rather than three.
+
+Every query carries a `LIMIT`, which is what lets these run against
+`query_cost: "high"` datasets without tripping the guard.
+
 ## Known limits
 
 - **No full-text search.** `text_search()` needs a build-time text index that

@@ -404,6 +404,20 @@ gme-entity ID *ARGS:
 gme-indices:
     .venv/bin/python -m open_pulse_sources.index._federated indices
 
+# List registered discoverers/hydrators and the sources / seed types each takes.
+gme-discoverers:
+    .venv/bin/python -m open_pulse_sources.index._federated discoverers
+
+# Run a discoverer, emit Seeds as JSONL. E.g. expand the citation graph from a
+# DOI using the remote Crossref graph (no API key, no rate limit):
+#   just gme-discover crossref-cited-by --opt doi=10.1001/.391 --limit 50
+gme-discover SOURCE *ARGS:
+    .venv/bin/python -m open_pulse_sources.index._federated discover --source "{{SOURCE}}" {{ARGS}}
+
+# Read Seeds as JSONL and dispatch to the matching hydrators (writes to stores).
+gme-hydrate SEEDS *ARGS:
+    .venv/bin/python -m open_pulse_sources.index._federated hydrate "{{SEEDS}}" {{ARGS}}
+
 # Walk the HF base_models DAG (ancestors + descendants) from a repo_id.
 hf-lineage REPO_ID *ARGS:
     .venv/bin/python -m open_pulse_sources.index.huggingface lineage "{{REPO_ID}}" {{ARGS}}
@@ -433,6 +447,11 @@ rete-examples KEY:
 # datasets need `--allow-full-scan` — they transfer the whole remote file.
 rete-query KEY SPARQL *ARGS:
     .venv/bin/python -m open_pulse_sources.index._rete query "{{KEY}}" "{{SPARQL}}" {{ARGS}}
+
+# MCP server over the rete surface, stdio transport (for Claude Code/Desktop
+# and any client that spawns a subprocess). The service also mounts it at /mcp.
+rete-mcp:
+    .venv/bin/python -m open_pulse_sources.index._rete.mcp
 
 # ============================================================================
 # Docker

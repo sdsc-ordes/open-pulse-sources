@@ -64,9 +64,24 @@ gme discover --source both --indices orcid --out orcid-seeds.jsonl
 # GitHub: scrape the dependents network of a target repo
 gme discover --source dependents --indices github \
   --opt target=Imaging-Plaza/git-metadata-extractor --out gh-seeds.jsonl
+
+# Expand the citation graph from a DOI using the remote Crossref .rete graph
+# (no API key, no rate limit — see docs/rete-graphs.md)
+gme discover --source crossref-cited-by --opt doi=10.1001/.391 --limit 50
+
+# Pull a journal's back catalogue by ISSN
+gme discover --source crossref-by-issn --opt issn=0003-9926 --opt year=2006
+
+# DataCite's dataset/software side of the citation graph
+gme discover --source datacite-references --opt doi=10.5281/zenodo.15848625
 ```
 
 Source-specific options pass through `--opt key=value` (repeatable).
+`--limit N` is shorthand for `--opt limit=N`.
+
+`--indices` selects by **discoverer name**, not module name — a discoverer may
+emit seeds consumed by a different index's hydrator, and the `rete` discoverer
+lives in a module (`_rete`) whose name differs from its own.
 
 ### `gme hydrate`
 
@@ -82,7 +97,7 @@ gme hydrate sdsc-seeds.jsonl
 gme hydrate seeds.jsonl --indices openalex,zenodo
 
 # Force re-fetch even if already in DB
-gme hydrate seeds.jsonl --all
+gme hydrate seeds.jsonl --refresh
 
 # Pipeline form (no temp file)
 gme discover --source datascience-ch --indices openalex \
@@ -94,10 +109,33 @@ every hydrator that accepts it. A single seed can therefore be
 consumed by multiple indices (e.g. a DOI seed from datascience.ch can
 feed both OpenAlex *and* Zenodo when the DOI is `10.5281/zenodo.<id>`).
 
+### `gme discoverers`
+
+Lists every registered discoverer and hydrator with the sources / seed types
+each accepts — the authoritative answer to "what can I pass to `--source`".
+
+```bash
+gme discoverers
+```
+
+```jsonc
+{
+  "discoverers": {
+    "openalex": {"sources": ["datascience-ch", "from-references", "from-search"]},
+    "rete": {"sources": ["crossref-by-issn", "crossref-cited-by",
+                         "crossref-cites", "datacite-cited-by",
+                         "datacite-references"]}
+  },
+  "hydrators": {
+    "openalex": {"seed_types": ["doi", "openalex_author", "openalex_work"]}
+  }
+}
+```
+
 ### `gme indices`
 
-Lists every registered adapter / discoverer / hydrator and what each
-exposes.
+Lists every registered *search/lookup* adapter and its entity types. (The
+discover/hydrate side lives under `gme discoverers` above.)
 
 ```bash
 gme indices

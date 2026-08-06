@@ -37,7 +37,9 @@ open_pulse_sources/
     _rcp/                      shared RCP embed/rerank clients
     _rete/                     remote .rete RDF graphs: catalog loader + guarded
                                SPARQL over HTTP range reads. Read-only, remote-only,
-                               no store and no adapter registration.
+                               no store, no search adapter. Also ships an MCP
+                               server (mcp.py) and a DOI-seed discoverer
+                               (discover.py, registered as "rete").
     _shared/                   small shared helpers (doi, …)
     _snapshot.py               atomic .ro.duckdb snapshot publication
     _github_accounts_base/, _gitlab_base/, _huggingface_base/   family bases
@@ -45,6 +47,8 @@ open_pulse_sources/
     app.py                     FastAPI entrypoint (uvicorn …service.app:app, :8080)
     api.py                     /v2/manifest + /v2/indices/* routes (verbatim from GME)
                                plus /v2/rete/* (remote graph query surface)
+    mcp_mount.py               /mcp ASGI mount + its bearer check (a mounted
+                               sub-app never sees FastAPI's Depends)
     auth.py                    bearer API_TOKEN, fails closed
     api_models.py              request/response contracts (batch + query caps)
     indices/                   per-index ingest/search runners, job store, stats,
@@ -76,6 +80,8 @@ The `justfile` is the source of truth. Prefer `just <recipe>`.
 | `just <prefix>-{ingest,embed,search,query,status,serve}` | per-index CLIs (`openalex-*`, `orcid-*`, `hf-*`, `epfl-graph-*`, `swissubase-*`, `renku-*`, `index-infoscience-*`, …) |
 | `just gme-search` / `gme-entity` / `gme-indices` | federated layer CLI |
 | `just rete-{datasets,describe,examples,query}` | remote `.rete` graph CLI (no store, no credentials) |
+| `just rete-mcp` | MCP server over the rete surface, stdio transport |
+| `just gme-{discoverers,discover,hydrate}` | discover/hydrate CLI (`gme-hydrate` **writes** to stores) |
 | `just docker-build` / `compose-up` / `compose-down` | image + standalone stack |
 | `python scripts/check_import_closure.py` | every `open_pulse_sources.*` import resolves in-repo |
 
@@ -95,6 +101,7 @@ target `index.github` / `index.zenodo`, which were renamed upstream to
 | `GME_GITHUB_TOKEN`, `HF_TOKEN`, `GITLAB_{EPFL,ETHZ,DATASCIENCE}_TOKEN`, `INFOSCIENCE_TOKEN`, `ORCID_CLIENT_ID/_SECRET`, `OPENALEX_MAILTO`, `ZENODO_TOKEN`, `DOCKERHUB_TOKEN`, `RENKULAB_TOKEN`, `EPFL_GRAPH_USERNAME/_PASSWORD` | unset | per-source ingest credentials. ⚠ GitLab tokens are per-instance — a generic `GITLAB_TOKEN` is **not** read; without one, public projects still ingest but the gitlab *users* indices silently seed zero rows. |
 | `V2_PROVIDER_CACHE_{PATH,TTL_DAYS,ENABLED}` | `.cache/v2/providers.db`, 30, true | provider/job cache. Names inherited from GME; rename planned pre-1.0. |
 | `RETE_CATALOG_PATH` | `config/rete/catalog.json` (CWD, then repo root) | remote `.rete` dataset catalog for `/v2/rete/*`. **Set explicitly in containers/wheel installs** — `config/` lives outside the package, so it does not ship in a wheel (same gap as the other runtime assets). A missing file degrades to an empty dataset list, not a startup failure. |
+| `RETE_MCP_ENABLED` | `true` | mount the MCP endpoint at `/mcp`. Set falsey to skip it. Gated by the same `API_TOKEN` (enforced in ASGI middleware, since a mounted sub-app bypasses `Depends`). A missing `fastmcp` install also degrades to "not mounted". |
 
 Rules: never print, log, or commit secrets. Never modify `.env` unless
 explicitly asked. Fail fast naming the missing variable (never its value).
