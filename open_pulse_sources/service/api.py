@@ -40,6 +40,9 @@ from open_pulse_sources.service.api_models import (
     OpenAlexIngestRequest,
     OrcidIngestRequest,
     RenkulabIngestRequest,
+    ReteDatasetListResponse,
+    ReteQueryRequest,
+    ReteQueryResponse,
     SwissubaseIngestRequest,
     ZenodoIngestRequest,
 )
@@ -1971,4 +1974,253 @@ async def reset_all_indices(
             for r in results
         ],
     }
+
+
+# --- /v2/rete/* — remote .rete graph query surface -------------------------
+# Read-only SPARQL against immutable remote RDF graphs over HTTP range reads.
+# No local store, no ingest, no embedding: these routes hold nothing and can be
+# enabled or disabled purely by editing `config/rete/catalog.json`.
+#
+# Every rete call is blocking network I/O, so it runs in a worker thread. The
+# timeout is enforced with `asyncio.wait_for`, which abandons the wait but
+# cannot cancel the thread — a runaway full scan finishes in the background and
+# then warms the handle cache. That is why the cost guard exists up front.
+
+RETE_MISSING_DEP_DETAIL = (
+    "rete support unavailable: the 'rete-graph' package is not installed"
+)
+
+
+def _rete_error_response(exc: Exception) -> JSONResponse:
+    """Map a rete failure onto an HTTP status the caller can act on."""
+    from open_pulse_sources.index._rete import (  # noqa: PLC0415
+        QueryTooCostlyError,
+        UnknownDatasetError,
+        UnsupportedQueryFormError,
+    )
+
+    if isinstance(exc, UnknownDatasetError):
+        return JSONResponse(
+            status_code=status.HTTP_404_NOT_FOUND,
+            content={
+                "detail": str(exc),
+                "code": "unknown_dataset",
+                "available": exc.available,
+            },
+        )
+    if isinstance(exc, UnsupportedQueryFormError):
+        return JSONResponse(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            content={"detail": str(exc), "code": "unsupported_query_form"},
+        )
+    if isinstance(exc, QueryTooCostlyError):
+        return JSONResponse(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            content={
+                "detail": str(exc),
+                "code": "query_too_costly",
+                "dataset": exc.dataset.key,
+                "query_cost": exc.dataset.query_cost,
+                "hint": "add a LIMIT, or resend with allow_full_scan=true",
+            },
+        )
+    if isinstance(exc, ValueError):
+        # rete raises ValueError for malformed SPARQL / bad input.
+        return JSONResponse(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            content={"detail": str(exc), "code": "invalid_query"},
+        )
+    # RuntimeError is rete's I/O failure class — the upstream range read broke.
+    logger.warning("rete: upstream failure: %s", exc)
+    return JSONResponse(
+        status_code=status.HTTP_502_BAD_GATEWAY,
+        content={"detail": f"rete upstream read failed: {exc}", "code": "upstream_error"},
+    )
+
+
+@router.get(
+    "/rete/datasets",
+    response_model=ReteDatasetListResponse,
+    response_model_exclude_none=True,
+    tags=["Rete"],
+)
+async def rete_datasets_get(
+    _token: Annotated[str, Depends(verify_token)],
+    group: Annotated[
+        str | None,
+        Query(description="Filter by group: core | coverage | citations | supply-chain."),
+    ] = None,
+    mirrors_index: Annotated[
+        str | None,
+        Query(description="Only graphs mirroring this open-pulse-sources index."),
+    ] = None,
+    max_query_cost: Annotated[
+        str | None,
+        Query(description="Ceiling on query cost: low | medium | high | unknown."),
+    ] = None,
+    include_disabled: Annotated[
+        bool,
+        Query(description="Include entries marked `enabled: false` in the catalog."),
+    ] = False,
+) -> ReteDatasetListResponse | JSONResponse:
+    """List the remote `.rete` graphs available to `POST /v2/rete/query`.
+
+    Served straight from `config/rete/catalog.json` — no network I/O, so this
+    is the cheap way to discover dataset keys. The file is re-read when its
+    mtime changes, so hand edits show up without a restart. `warnings` carries
+    any entry the loader rejected, so a malformed edit is visible here rather
+    than failing silently at query time.
+    """
+    from open_pulse_sources.index._rete import load_catalog  # noqa: PLC0415
+
+    catalog = load_catalog()
+    try:
+        selected = catalog.list(
+            group=group,
+            mirrors_index=mirrors_index,
+            max_query_cost=max_query_cost,
+            include_disabled=include_disabled,
+        )
+    except ValueError as exc:
+        return JSONResponse(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            content={"detail": str(exc), "code": "invalid_filter"},
+        )
+    return ReteDatasetListResponse(
+        count=len(selected),
+        catalog_path=str(catalog.path),
+        docs=catalog.docs,
+        datasets=[d.to_dict() for d in selected],  # type: ignore[arg-type]
+        warnings=list(catalog.skipped),
+    )
+
+
+@router.get(
+    "/rete/datasets/{key}",
+    # The card's shape is the graph's, not ours — returned as-is rather than
+    # flattened into a model that would have to track every card revision.
+    response_model=None,
+    tags=["Rete"],
+)
+async def rete_dataset_get(
+    _token: Annotated[str, Depends(verify_token)],
+    key: Annotated[str, Path(description="Dataset key from `GET /v2/rete/datasets`.")],
+    examples: Annotated[
+        bool,
+        Query(description="Include the graph's embedded starter SPARQL queries."),
+    ] = True,
+) -> dict[str, Any] | JSONResponse:
+    """Live header counts + embedded Dataset Card for one graph.
+
+    Reads only the file's header region, so it stays cheap even for a 17.5 GB
+    graph (measured: 32.7 MB, 7.3 s cold for ORCID; near-free once the handle
+    is cached). Card richness varies — `has_card: false` in the catalog means
+    the graph ships a thin card with no predicate/class inventory.
+    """
+    from open_pulse_sources.index._rete import (  # noqa: PLC0415
+        describe_dataset,
+        load_catalog,
+    )
+
+    try:
+        dataset = load_catalog().get(key)
+    except Exception as exc:  # noqa: BLE001 — mapped to a status below
+        return _rete_error_response(exc)
+
+    try:
+        return await asyncio.to_thread(
+            describe_dataset, dataset, include_examples=examples,
+        )
+    except ImportError:
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={"detail": RETE_MISSING_DEP_DETAIL, "code": "missing_dependency"},
+        )
+    except Exception as exc:  # noqa: BLE001 — mapped to a status above
+        return _rete_error_response(exc)
+
+
+@router.post(
+    "/rete/query",
+    response_model=ReteQueryResponse,
+    response_model_exclude_none=True,
+    tags=["Rete"],
+)
+async def rete_query_post(
+    payload: ReteQueryRequest,
+    _token: Annotated[str, Depends(verify_token)],
+) -> ReteQueryResponse | JSONResponse:
+    """Run a SPARQL query against one remote `.rete` graph.
+
+    `dataset` names an entry from `GET /v2/rete/datasets`. SELECT, ASK,
+    CONSTRUCT and DESCRIBE are accepted; Update forms are rejected because
+    `.rete` files are immutable.
+
+    The response reports `bytes_fetched` and `range_requests` for the query, so
+    the cost of a pattern is observable. Selective queries are cheap at any
+    file size — a typed lookup on the 17.5 GB ORCID graph returns in about a
+    second — but unbounded aggregates scan the whole file, so they are refused
+    on `query_cost="high"` datasets unless `allow_full_scan` is set.
+    """
+    from open_pulse_sources.index._rete import load_catalog, run_sparql  # noqa: PLC0415
+
+    try:
+        dataset = load_catalog().get(payload.dataset)
+    except Exception as exc:  # noqa: BLE001 — mapped to a status below
+        return _rete_error_response(exc)
+
+    try:
+        result = await asyncio.wait_for(
+            asyncio.to_thread(
+                run_sparql,
+                dataset,
+                payload.sparql,
+                max_rows=payload.max_rows,
+                allow_full_scan=payload.allow_full_scan,
+                reason=payload.reason,
+            ),
+            timeout=payload.timeout_seconds,
+        )
+    except asyncio.TimeoutError:
+        return JSONResponse(
+            status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+            content={
+                "detail": (
+                    f"query exceeded {payload.timeout_seconds}s against "
+                    f"{dataset.key!r}"
+                ),
+                "code": "timeout",
+                "hint": (
+                    "make the pattern more selective or add a LIMIT — an "
+                    "unbounded scan pays for the whole remote file"
+                ),
+            },
+        )
+    except ImportError:
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={"detail": RETE_MISSING_DEP_DETAIL, "code": "missing_dependency"},
+        )
+    except Exception as exc:  # noqa: BLE001 — mapped to a status above
+        return _rete_error_response(exc)
+
+    return ReteQueryResponse(**result.to_dict())
+
+
+@router.delete(
+    "/rete/cache",
+    tags=["Rete"],
+)
+async def rete_cache_delete(
+    _token: Annotated[str, Depends(verify_token)],
+) -> dict[str, Any]:
+    """Drop cached graph handles, forcing the next query to re-read headers.
+
+    Handles are safe to keep indefinitely — `.rete` files are immutable — so
+    this exists for reclaiming memory and for forcing a re-read after a
+    catalog URL change, not for correctness.
+    """
+    from open_pulse_sources.index._rete import clear_graph_cache  # noqa: PLC0415
+
+    return {"cleared": clear_graph_cache()}
 

@@ -35,12 +35,16 @@ open_pulse_sources/
       _federated.py            adapter registration for the federated layer
     _federated/                cross-index search/entity/manifest/bootstrap
     _rcp/                      shared RCP embed/rerank clients
+    _rete/                     remote .rete RDF graphs: catalog loader + guarded
+                               SPARQL over HTTP range reads. Read-only, remote-only,
+                               no store and no adapter registration.
     _shared/                   small shared helpers (doi, …)
     _snapshot.py               atomic .ro.duckdb snapshot publication
     _github_accounts_base/, _gitlab_base/, _huggingface_base/   family bases
   service/
     app.py                     FastAPI entrypoint (uvicorn …service.app:app, :8080)
     api.py                     /v2/manifest + /v2/indices/* routes (verbatim from GME)
+                               plus /v2/rete/* (remote graph query surface)
     auth.py                    bearer API_TOKEN, fails closed
     api_models.py              request/response contracts (batch + query caps)
     indices/                   per-index ingest/search runners, job store, stats,
@@ -51,6 +55,8 @@ open_pulse_sources/
   module/                      dependents scraper + EPFL Graph client
 
 config/index/*.yaml            per-index config; resolved CWD-relative (known wart)
+config/rete/catalog.json       remote .rete dataset list; hand-editable, reloaded on
+                               mtime change ($RETE_CATALOG_PATH overrides)
 config/seeds/<name>.txt        seed lists for the reingest driver ($SEEDS_DIR overrides)
 scripts/                       reingest driver, monolith→split migration,
                                check_import_closure.py (import guard)
@@ -69,6 +75,7 @@ The `justfile` is the source of truth. Prefer `just <recipe>`.
 | `just serve` / `serve-dev` | management API on :8080 |
 | `just <prefix>-{ingest,embed,search,query,status,serve}` | per-index CLIs (`openalex-*`, `orcid-*`, `hf-*`, `epfl-graph-*`, `swissubase-*`, `renku-*`, `index-infoscience-*`, …) |
 | `just gme-search` / `gme-entity` / `gme-indices` | federated layer CLI |
+| `just rete-{datasets,describe,examples,query}` | remote `.rete` graph CLI (no store, no credentials) |
 | `just docker-build` / `compose-up` / `compose-down` | image + standalone stack |
 | `python scripts/check_import_closure.py` | every `open_pulse_sources.*` import resolves in-repo |
 
@@ -87,6 +94,7 @@ target `index.github` / `index.zenodo`, which were renamed upstream to
 | `SELENIUM_REMOTE_URL` | unset | Selenium grid for SWISSUbase / ORCID-scraping ingest |
 | `GME_GITHUB_TOKEN`, `HF_TOKEN`, `GITLAB_{EPFL,ETHZ,DATASCIENCE}_TOKEN`, `INFOSCIENCE_TOKEN`, `ORCID_CLIENT_ID/_SECRET`, `OPENALEX_MAILTO`, `ZENODO_TOKEN`, `DOCKERHUB_TOKEN`, `RENKULAB_TOKEN`, `EPFL_GRAPH_USERNAME/_PASSWORD` | unset | per-source ingest credentials. ⚠ GitLab tokens are per-instance — a generic `GITLAB_TOKEN` is **not** read; without one, public projects still ingest but the gitlab *users* indices silently seed zero rows. |
 | `V2_PROVIDER_CACHE_{PATH,TTL_DAYS,ENABLED}` | `.cache/v2/providers.db`, 30, true | provider/job cache. Names inherited from GME; rename planned pre-1.0. |
+| `RETE_CATALOG_PATH` | `config/rete/catalog.json` (CWD, then repo root) | remote `.rete` dataset catalog for `/v2/rete/*`. **Set explicitly in containers/wheel installs** — `config/` lives outside the package, so it does not ship in a wheel (same gap as the other runtime assets). A missing file degrades to an empty dataset list, not a startup failure. |
 
 Rules: never print, log, or commit secrets. Never modify `.env` unless
 explicitly asked. Fail fast naming the missing variable (never its value).

@@ -50,6 +50,9 @@ dependencies = [
     "pyalex>=0.15",
     "huggingface_hub>=1.2.0",
     "graphai-client>=1.16.0",
+    # Remote .rete RDF graphs (index/_rete + /v2/rete/*). Imported lazily so a
+    # deployment without it degrades to 503 on those routes only.
+    "rete-graph>=0.3.2",
 ]
 
 [project.urls]

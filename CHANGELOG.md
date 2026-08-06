@@ -45,6 +45,28 @@ tag together). `0.1.1` and earlier return a raw 500 for missing credentials.
 
 ### Added
 
+- **Remote `.rete` RDF graph query surface** — read-only SPARQL against
+  immutable remote graphs over HTTP range reads. No download, no triplestore,
+  no local store:
+  - `open_pulse_sources/index/_rete/` — hand-editable catalog loader, cached
+    graph handles, and cost-guarded query execution. Registers no federated
+    adapter and writes nothing.
+  - `config/rete/catalog.json` — 26 datasets: 10 mirroring existing indices
+    (ROR, ORCID, Zenodo, Infoscience, ETHZ RC, HuggingFace, SWISSUbase, EPFL
+    Graph, …), 9 covering new ground (Crossref-adjacent SSH/CS/funding
+    catalogues, `wikidata-ontology` for `op:discipline` QIDs), the
+    Crossref/DataCite/OpenCitations citation backbone, and package/activity
+    graphs. Re-read on mtime change; `$RETE_CATALOG_PATH` overrides.
+  - `GET /v2/rete/datasets`, `GET /v2/rete/datasets/{key}`,
+    `POST /v2/rete/query`, `DELETE /v2/rete/cache` — token-gated like the rest
+    of `/v2`.
+  - `just rete-{datasets,describe,examples,query}` CLI.
+  - Cost guard: unbounded queries against `query_cost: "high"` datasets are
+    refused without `allow_full_scan`, because a `COUNT(*)` over the 17.5 GB
+    ORCID graph transfers 2.55 GB in 439 s while a selective lookup on the same
+    file answers in under a second. Responses report `bytes_fetched` and
+    `range_requests`.
+  - Docs: `docs/rete-graphs.md`. New dependency: `rete-graph>=0.3.2`.
 - **Initial extraction from the `git-metadata-extractor` monolith**
   (@ `64f1d14`, 2026-07-02; the full phase record lives in the GME
   repository — `CHANGELOG.md` + `dev/split-rag-indices/`):

@@ -50,6 +50,9 @@ only change the host:
 | `GET /v2/indices/<name>/stats` | row counts + freshness without contesting DuckDB locks |
 | `GET /v2/indices/freshness` | staleness overview across catalogs |
 | `POST /v2/indices/<name>/compact` / `DELETE .../reset` / `DELETE /v2/indices/reset-all` | maintenance (destructive ops are token-gated like everything else) |
+| `GET /v2/rete/datasets` | remote `.rete` graphs available to query (from `config/rete/catalog.json`) |
+| `GET /v2/rete/datasets/{key}` | live header counts + the graph's embedded Dataset Card |
+| `POST /v2/rete/query` | SPARQL against one remote graph over HTTP range reads |
 
 Auth: every route except `/` and `/health` requires
 `Authorization: Bearer <API_TOKEN>` and **fails closed** when `API_TOKEN` is
@@ -127,12 +130,13 @@ for coding agents working in this repo.
 
 ```
 open_pulse_sources/
-  index/        per-index pipelines + _federated/, _rcp/, _shared/, _snapshot
+  index/        per-index pipelines + _federated/, _rcp/, _rete/, _shared/, _snapshot
   service/      FastAPI management API (api, app, auth, api_models, indices/)
   common/       shared helpers copied from GME v2 (canonicalization, cache, …)
   module/       dependents scraper + EPFL Graph client
 config/
   index/        per-index YAML defaults (deploy values env-overridable)
+  rete/         catalog.json — remote .rete graphs ($RETE_CATALOG_PATH overrides)
   seeds/        seed identifier lists for the reingest driver ($SEEDS_DIR overrides)
 scripts/        ops tooling (reingest, monolith→split migration, guards)
 tests/          index/ + service/ suites (non-live by default)

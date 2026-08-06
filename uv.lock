@@ -2566,6 +2566,7 @@ dependencies = [
     { name = "pyyaml" },
     { name = "qdrant-client" },
     { name = "requests" },
+    { name = "rete-graph" },
     { name = "selenium" },
     { name = "tenacity" },
     { name = "tiktoken" },
@@ -2606,6 +2607,7 @@ requires-dist = [
     { name = "requests", specifier = ">=2.33.0" },
     { name = "requests-mock", marker = "extra == 'dev'", specifier = ">=1.12" },
     { name = "respx", marker = "extra == 'dev'", specifier = ">=0.21" },
+    { name = "rete-graph", specifier = ">=0.3.2" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.1.0" },
     { name = "selenium", specifier = ">=4.36.0" },
     { name = "tenacity", specifier = ">=8" },
@@ -3736,6 +3738,20 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/43/98/4e55c9c486404ec12373708d015ebce157966965a5ebe7f28ff2c784d41b/respx-0.23.1.tar.gz", hash = "sha256:242dcc6ce6b5b9bf621f5870c82a63997e8e82bc7c947f9ffe272b8f3dd5a780", size = 29243, upload-time = "2026-04-08T14:37:16.008Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/1d/4a/221da6ca167db45693d8d26c7dc79ccfc978a440251bf6721c9aaf251ac0/respx-0.23.1-py2.py3-none-any.whl", hash = "sha256:b18004b029935384bccfa6d7d9d74b4ec9af73a081cc28600fffc0447f4b8c1a", size = 25557, upload-time = "2026-04-08T14:37:14.613Z" },
+]
+
+[[package]]
+name = "rete-graph"
+version = "0.3.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/1e/48/8914f85c6aa5686344768f98f6029de424ca554cf8f1211bbeb66105d17b/rete_graph-0.3.2.tar.gz", hash = "sha256:82ce8dafdfe4f335b1d96988263d70644140810bb8aeb270ffa8bb5a0d78c911", size = 402648, upload-time = "2026-08-01T00:19:48.487Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/72/af/cb2e75432bac6f58678efabb1153cdf39e291008f7e396d6a71eb50d3700/rete_graph-0.3.2-cp39-abi3-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl", hash = "sha256:17e06c353889d3dd2adae3854bce86125f3b16ff6e3b480e15aa3e59a0cd77f2", size = 5367812, upload-time = "2026-08-01T00:19:39.979Z" },
+    { url = "https://files.pythonhosted.org/packages/98/31/9e5f68ad70eb62a108fbd1ff551cfe96dd732c86386e91c50b10b4b1ed17/rete_graph-0.3.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:c05402caefa8c25f067d9d047977de0403877b62c36197ea7383854201aaa722", size = 2972206, upload-time = "2026-08-01T00:19:41.727Z" },
+    { url = "https://files.pythonhosted.org/packages/d8/fb/4fae6abf827e8ea50d35546834f468ba4befaec5d93e810be07854ee194a/rete_graph-0.3.2-cp39-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:03a9478ee33721fe2c9a0ba5116fd16098e6d033a493f1dbee22ed38e562a44b", size = 2755242, upload-time = "2026-08-01T00:19:43.282Z" },
+    { url = "https://files.pythonhosted.org/packages/cb/15/c72b80f1deb99ab367d72ff8a3204d8db1c1e96eeb67cd14a817745b6a56/rete_graph-0.3.2-cp39-abi3-pyemscripten_2025_0_wasm32.whl", hash = "sha256:485c2adb0eb4b80bc893b3fd76677031eed2411eb1e2583e8d02c95d5b9620ed", size = 979427, upload-time = "2026-08-01T00:19:44.624Z" },
+    { url = "https://files.pythonhosted.org/packages/94/99/288d7f05d225020087f8e1925bdfc6a3fdf84fcfce9ec509678c9f10f3ed/rete_graph-0.3.2-cp39-abi3-pyemscripten_2026_0_wasm32.whl", hash = "sha256:0b29bd3b8b6f04b061b5614fcc0a66a52596f3a3631080bde71db229e7434386", size = 925317, upload-time = "2026-08-01T00:19:45.933Z" },
+    { url = "https://files.pythonhosted.org/packages/4c/6d/3f431e8d9bbc7b0322c5eaa4657045b8e415a4fa12211c0f5dd4ad68bc1b/rete_graph-0.3.2-cp39-abi3-win_amd64.whl", hash = "sha256:817cc21e57db11278304589f85a18f74a65847649fc7b99afa07ba902a429a61", size = 2767134, upload-time = "2026-08-01T00:19:47.236Z" },
 ]
 
 [[package]]

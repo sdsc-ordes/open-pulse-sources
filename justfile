@@ -409,6 +409,32 @@ hf-lineage REPO_ID *ARGS:
     .venv/bin/python -m open_pulse_sources.index.huggingface lineage "{{REPO_ID}}" {{ARGS}}
 
 # ============================================================================
+# Remote .rete graphs (src/index/_rete)
+# ============================================================================
+# Read-only SPARQL over immutable remote RDF files via HTTP range reads — no
+# local store, no ingest. Datasets are listed in config/rete/catalog.json
+# (hand-editable; override the path with RETE_CATALOG_PATH). Served by the API
+# at /v2/rete/*.
+
+# List the catalog. `--group core|coverage|citations|supply-chain`,
+# `--mirrors-index <name>`, `--max-query-cost low|medium|high`, `--json`.
+rete-datasets *ARGS:
+    .venv/bin/python -m open_pulse_sources.index._rete datasets {{ARGS}}
+
+# Header counts + embedded Dataset Card for one graph (reads only the header).
+rete-describe KEY *ARGS:
+    .venv/bin/python -m open_pulse_sources.index._rete describe "{{KEY}}" {{ARGS}}
+
+# The starter SPARQL queries a graph ships with, by index.
+rete-examples KEY:
+    .venv/bin/python -m open_pulse_sources.index._rete examples "{{KEY}}"
+
+# Run SPARQL against one graph. Unbounded queries on `query_cost=high`
+# datasets need `--allow-full-scan` — they transfer the whole remote file.
+rete-query KEY SPARQL *ARGS:
+    .venv/bin/python -m open_pulse_sources.index._rete query "{{KEY}}" "{{SPARQL}}" {{ARGS}}
+
+# ============================================================================
 # Docker
 # ============================================================================
 
