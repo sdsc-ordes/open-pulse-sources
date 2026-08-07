@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""End-to-end check of the rete MCP endpoint, driven by pydantic-ai.
+"""End-to-end check of the MCP endpoint, driven by pydantic-ai.
 
 Runs in two layers, because they fail for different reasons and you want to
 know which one broke:
@@ -21,9 +21,9 @@ index pipelines already use for embeddings and reranking, authenticated with
 
 Usage (from the repo root, inside the devcontainer or on the host)::
 
-    python scripts/check_rete_mcp.py                    # protocol checks, stdio
-    python scripts/check_rete_mcp.py --agent            # + a real model run
-    python scripts/check_rete_mcp.py --http http://localhost:8080/mcp/ \\
+    python scripts/check_mcp.py                    # protocol checks, stdio
+    python scripts/check_mcp.py --agent            # + a real model run
+    python scripts/check_mcp.py --http http://localhost:8080/mcp/ \\
         --token "$API_TOKEN"                            # against a running service
 
 Exit code is non-zero if any check fails, so it works as a smoke test in CI.
@@ -49,12 +49,32 @@ RCP_BASE_URL = os.getenv("RCP_BASE_URL", "https://inference-rcp.epfl.ch/v1")
 # Overridable because RCP's roster changes; `--model` wins over the env var.
 DEFAULT_MODEL = os.getenv("RETE_MCP_CHECK_MODEL", "Qwen/Qwen3-235B-A22B-Instruct-2507")
 
-EXPECTED_TOOLS = {
+RETE_TOOLS = {
     "list_rete_datasets",
     "describe_rete_dataset",
     "rete_starter_queries",
     "query_rete",
 }
+
+# The /v2 API's 76 routes collapse to these operations; `search` and `ingest`
+# take the index as a parameter rather than being 57 near-identical tools.
+API_TOOLS = {
+    "list_indices",
+    "search_index",
+    "ingest_index",
+    "get_ingest_job",
+    "index_stats",
+    "indices_freshness",
+    "snsf_grants",
+    "snsf_grant_facets",
+    "compact_index",
+}
+
+EXPECTED_TOOLS = RETE_TOOLS | API_TOOLS
+
+# The service ships ~30 indices; a roster far below this means the manifest
+# or the route table came back wrong, not merely that stores are empty.
+MIN_SEARCHABLE = 25
 
 EPFL_ROR = "https://ror.org/02s376052"
 
@@ -140,7 +160,7 @@ def build_server(args: argparse.Namespace) -> Any:
             if args.http
             else StdioTransport(
                 command=_server_python(args.server_python),
-                args=["-m", "open_pulse_sources.index._rete.mcp"],
+                args=["-m", "open_pulse_sources.service.mcp_api"],
                 env=_server_env(),
                 cwd=str(REPO_ROOT),
             )
@@ -155,7 +175,7 @@ def build_server(args: argparse.Namespace) -> Any:
         )
     return MCPServerStdio(
         command=_server_python(args.server_python),
-        args=["-m", "open_pulse_sources.index._rete.mcp"],
+        args=["-m", "open_pulse_sources.service.mcp_api"],
         env=_server_env(),
         cwd=str(REPO_ROOT),
         timeout=args.timeout,
@@ -187,12 +207,47 @@ async def run_protocol_checks(server: Any, checks: Checks) -> None:
 
     tools = await server.list_tools()
     names = {t.name for t in tools}
-    checks.check("all four tools are advertised", names >= EXPECTED_TOOLS,
-                 ", ".join(sorted(names)))
+    checks.check("the /v2 API operations are all advertised", names >= API_TOOLS,
+                 f"{len(names)} tools")
+    checks.check("the rete graph tools are advertised", names >= RETE_TOOLS)
     checks.check(
         "every tool carries a description",
         all((t.description or "").strip() for t in tools),
     )
+    # Destructive maintenance must stay off unless explicitly enabled.
+    checks.check(
+        "destructive tools are withheld by default",
+        "reset_all_indices" not in names or bool(os.getenv("OPS_MCP_ALLOW_DESTRUCTIVE")),
+        detail="OPS_MCP_ALLOW_DESTRUCTIVE is set" if os.getenv(
+            "OPS_MCP_ALLOW_DESTRUCTIVE") else "",
+    )
+
+    # --- the index surface --------------------------------------------------
+    payload = _payload(await server.direct_call_tool("list_indices", {}))
+    indices = payload.get("indices") or []
+    checks.check("list_indices reports the store manifest", len(indices) > 0,
+                 f"{len(indices)} indices")
+    checks.check(
+        "each index declares which operations it supports",
+        all("searchable" in e and "ingestable" in e for e in indices),
+    )
+
+    payload = _payload(
+        await server.direct_call_tool("search_index", {"index": "nope", "query": "x"}))
+    checks.check("unknown index is refused with the roster",
+                 payload.get("error") == "unknown_index"
+                 and len(payload.get("searchable", [])) > MIN_SEARCHABLE)
+
+    payload = _payload(
+        await server.direct_call_tool("ingest_index", {"index": "zenodo_records"}))
+    checks.check("ingest names the wire field when identifiers are missing",
+                 payload.get("error") == "items_required"
+                 and "ids" in str(payload.get("detail")))
+
+    payload = _payload(await server.direct_call_tool("index_stats", {"index": "ror"}))
+    checks.check("index_stats reaches the real route",
+                 payload.get("provider") == "ror" or "error" in payload,
+                 payload.get("error", "ok"))
 
     # --- list_rete_datasets -------------------------------------------------
     payload = _payload(await server.direct_call_tool("list_rete_datasets", {}))
@@ -293,14 +348,18 @@ async def run_agent_check(server: Any, checks: Checks, model_name: str) -> None:
         ),
         toolsets=[server],
         instructions=(
-            "You answer questions about remote RDF datasets using the rete tools. "
-            "Call the tools rather than guessing. Keep answers to a sentence or two."
+            "You answer questions about the Open Pulse source indices and the "
+            "remote RDF graphs, using the tools provided. Call the tools rather "
+            "than guessing. Keep answers to a sentence or two."
         ),
     )
 
+    # Deliberately spans both halves of the surface: answering it needs an
+    # index-side tool and a rete-side one, so a model that can only find one
+    # group of tools fails this check.
     question = (
-        "Which of the available rete datasets mirror an index this service already "
-        "maintains? Just list their keys."
+        "How many indices does this service expose, and how many remote rete "
+        "datasets are in the 'core' group? Give both numbers."
     )
     started = time.time()
     try:
@@ -331,7 +390,7 @@ async def run_agent_check(server: Any, checks: Checks, model_name: str) -> None:
 async def main_async(args: argparse.Namespace) -> int:
     checks = Checks()
     transport = f"HTTP {args.http}" if args.http else "stdio"
-    print(f"rete MCP check — transport: {transport}")
+    print(f"MCP check — transport: {transport}")
 
     server = build_server(args)
     async with AsyncExitStack() as stack:

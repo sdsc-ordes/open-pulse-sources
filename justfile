@@ -453,12 +453,19 @@ rete-query KEY SPARQL *ARGS:
 rete-mcp:
     .venv/bin/python -m open_pulse_sources.index._rete.mcp
 
+# MCP counterpart of the whole /v2 API — indices (search/ingest/stats/…) plus
+# the rete graph tools. stdio transport; the service also mounts it at /mcp.
+# Needs API_TOKEN (the tools call the real routes). Destructive maintenance is
+# withheld unless OPS_MCP_ALLOW_DESTRUCTIVE is set.
+mcp:
+    .venv/bin/python -m open_pulse_sources.service.mcp_api
+
 # Check the MCP endpoint as a real MCP client (pydantic-ai). Protocol layer
-# only by default — no model, no credentials. Add `--agent` to also run a model
+# only by default — no model credentials. Add `--agent` to also run a model
 # from the RCP gateway over the same tools (needs RCP_TOKEN), or
 # `--http URL --token T` to check the service's mounted /mcp instead of stdio.
-rete-mcp-check *ARGS:
-    .venv/bin/python scripts/check_rete_mcp.py {{ARGS}}
+mcp-check *ARGS:
+    .venv/bin/python scripts/check_mcp.py {{ARGS}}
 
 # ============================================================================
 # Docker

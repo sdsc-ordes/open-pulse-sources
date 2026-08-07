@@ -119,74 +119,20 @@ unsupported query form / malformed SPARQL / refused as too costly (each with a
 
 ## MCP endpoint
 
-The same four operations are exposed as MCP tools, so an agent can explore and
-query the remote graphs directly: `list_rete_datasets`,
-`describe_rete_dataset`, `rete_starter_queries`, `query_rete`, plus a
-`rete://catalog` resource.
-
-**stdio** — for Claude Code, Claude Desktop, or any client that spawns a
-subprocess:
-
-```bash
-just rete-mcp        # python -m open_pulse_sources.index._rete.mcp
-```
-
-```json
-{
-  "mcpServers": {
-    "open-pulse-rete": {
-      "command": "python",
-      "args": ["-m", "open_pulse_sources.index._rete.mcp"],
-      "env": {"RETE_CATALOG_PATH": "/app/config/rete/catalog.json"}
-    }
-  }
-}
-```
-
-**HTTP** — the service mounts it at `/mcp`, behind the same `API_TOKEN` bearer
-check as every other non-public route. Because a mounted ASGI sub-app never
-reaches FastAPI's dependency graph, the check lives in
-`service/mcp_mount.BearerTokenMiddleware` — raw ASGI, not
-`BaseHTTPMiddleware`, which would buffer the body and break MCP's
-streamable-HTTP transport. Set `RETE_MCP_ENABLED=false` to skip the mount; a
-missing `fastmcp` install also degrades to "not mounted" rather than a startup
-failure.
-
-### Checking it
-
-`scripts/check_rete_mcp.py` drives the endpoint as a real MCP client via
-pydantic-ai, in two layers that fail for different reasons:
-
-```bash
-python scripts/check_rete_mcp.py                       # protocol only — no model, no credentials
-python scripts/check_rete_mcp.py --agent               # + a real model over the same tools
-python scripts/check_rete_mcp.py --http http://localhost:8080/mcp/ --token "$API_TOKEN"
-```
-
-The **protocol layer** lists tools and resources, calls each one, and asserts
-the guards fire — it tells you whether the server is healthy. The **agent
-layer** puts a model in front of the same server and reports which tools it
-chose, which is the only way to check whether the tool *descriptions* are good
-enough for a model to pick correctly unaided. Exit code is non-zero on failure,
-so it works as a CI smoke test.
-
-The agent layer runs on **EPFL's RCP gateway** (`RCP_TOKEN`) — the same
-OpenAI-compatible endpoint the index pipelines already use for embeddings and
-reranking. No third-party model provider is involved. Override the model with
-`--model` or `$RETE_MCP_CHECK_MODEL`; the default is
-`Qwen/Qwen3-235B-A22B-Instruct-2507`, chosen because it calls tools reliably
-through RCP.
-
-The script works on both pydantic-ai generations: v1 (`MCPServerStdio`, what
-`uv.lock` pins) and v2 (`MCPToolset` over a FastMCP transport, what the
-devcontainer's `uv pip install -e .[dev]` resolves against the
-`pydantic-ai>=1.0.15` floor). The method surface it uses is identical on both.
+The four rete tools — `list_rete_datasets`, `describe_rete_dataset`,
+`rete_starter_queries`, `query_rete` — plus a `rete://catalog` resource are
+exposed over MCP as part of the service's **full `/v2` MCP counterpart**, not a
+rete-only server. See [`mcp.md`](mcp.md) for transports, the `.mcp.json` entry,
+and how the rest of the API is exposed alongside them.
 
 The tool descriptions deliberately teach the cost model above. An agent that
 doesn't know a `.rete` query is cheap when selective and ruinous when it scans
 will reach for `COUNT(*)` on a 60 GB graph — and the same guard that protects
 the HTTP route catches it, returning `query_too_costly` with a hint that steers
 toward selectivity rather than toward the override.
+
+See [`mcp.md`](mcp.md) for how to check the endpoint end to end
+(`just mcp-check`).
 
 ## Seed discovery: citation graphs as a source of work
 

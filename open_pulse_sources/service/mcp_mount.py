@@ -103,7 +103,8 @@ def build_mcp_app() -> Any | None:
     try:
         from starlette.middleware import Middleware  # noqa: PLC0415
 
-        from open_pulse_sources.index._rete.mcp import build_server  # noqa: PLC0415
+        # The full /v2 counterpart — it mounts the rete tools itself.
+        from open_pulse_sources.service.mcp_api import build_server  # noqa: PLC0415
     except ImportError as exc:
         logger.warning("mcp: not mounted (%s)", exc)
         return None

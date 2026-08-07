@@ -1,8 +1,11 @@
 {
   "mcpServers": {
-    "open-pulse-rete": {
+    "open-pulse-sources": {
       "command": ".venv/Scripts/python.exe",
-      "args": ["-m", "open_pulse_sources.index._rete.mcp"],
+      "args": [
+        "-m",
+        "open_pulse_sources.service.mcp_api"
+      ],
       "env": {
         "PYTHONPATH": ".",
         "PYTHONIOENCODING": "utf-8",
