@@ -152,6 +152,36 @@ streamable-HTTP transport. Set `RETE_MCP_ENABLED=false` to skip the mount; a
 missing `fastmcp` install also degrades to "not mounted" rather than a startup
 failure.
 
+### Checking it
+
+`scripts/check_rete_mcp.py` drives the endpoint as a real MCP client via
+pydantic-ai, in two layers that fail for different reasons:
+
+```bash
+python scripts/check_rete_mcp.py                       # protocol only — no model, no credentials
+python scripts/check_rete_mcp.py --agent               # + a real model over the same tools
+python scripts/check_rete_mcp.py --http http://localhost:8080/mcp/ --token "$API_TOKEN"
+```
+
+The **protocol layer** lists tools and resources, calls each one, and asserts
+the guards fire — it tells you whether the server is healthy. The **agent
+layer** puts a model in front of the same server and reports which tools it
+chose, which is the only way to check whether the tool *descriptions* are good
+enough for a model to pick correctly unaided. Exit code is non-zero on failure,
+so it works as a CI smoke test.
+
+The agent layer runs on **EPFL's RCP gateway** (`RCP_TOKEN`) — the same
+OpenAI-compatible endpoint the index pipelines already use for embeddings and
+reranking. No third-party model provider is involved. Override the model with
+`--model` or `$RETE_MCP_CHECK_MODEL`; the default is
+`Qwen/Qwen3-235B-A22B-Instruct-2507`, chosen because it calls tools reliably
+through RCP.
+
+The script works on both pydantic-ai generations: v1 (`MCPServerStdio`, what
+`uv.lock` pins) and v2 (`MCPToolset` over a FastMCP transport, what the
+devcontainer's `uv pip install -e .[dev]` resolves against the
+`pydantic-ai>=1.0.15` floor). The method surface it uses is identical on both.
+
 The tool descriptions deliberately teach the cost model above. An agent that
 doesn't know a `.rete` query is cheap when selective and ruinous when it scans
 will reach for `COUNT(*)` on a 60 GB graph — and the same guard that protects

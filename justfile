@@ -453,6 +453,13 @@ rete-query KEY SPARQL *ARGS:
 rete-mcp:
     .venv/bin/python -m open_pulse_sources.index._rete.mcp
 
+# Check the MCP endpoint as a real MCP client (pydantic-ai). Protocol layer
+# only by default — no model, no credentials. Add `--agent` to also run a model
+# from the RCP gateway over the same tools (needs RCP_TOKEN), or
+# `--http URL --token T` to check the service's mounted /mcp instead of stdio.
+rete-mcp-check *ARGS:
+    .venv/bin/python scripts/check_rete_mcp.py {{ARGS}}
+
 # ============================================================================
 # Docker
 # ============================================================================

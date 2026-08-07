@@ -81,6 +81,7 @@ The `justfile` is the source of truth. Prefer `just <recipe>`.
 | `just gme-search` / `gme-entity` / `gme-indices` | federated layer CLI |
 | `just rete-{datasets,describe,examples,query}` | remote `.rete` graph CLI (no store, no credentials) |
 | `just rete-mcp` | MCP server over the rete surface, stdio transport |
+| `just rete-mcp-check` | drive the MCP endpoint as a real client (`--agent` adds a model run via RCP) |
 | `just gme-{discoverers,discover,hydrate}` | discover/hydrate CLI (`gme-hydrate` **writes** to stores) |
 | `just docker-build` / `compose-up` / `compose-down` | image + standalone stack |
 | `python scripts/check_import_closure.py` | every `open_pulse_sources.*` import resolves in-repo |
