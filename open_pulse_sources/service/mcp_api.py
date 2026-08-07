@@ -10,8 +10,8 @@ request against the same FastAPI app that serves HTTP, so it goes through the
 same auth dependency, the same Pydantic validation, and returns the same
 payloads and status codes. There is no second implementation to drift.
 
-**Shape: one tool per operation, not per route.** The API has 76 routes, but
-only ~11 distinct operations — ``/v2/indices/<name>/search`` is 31 separate
+**Shape: one tool per operation, not per route.** The API has 73 routes, but
+only 18 distinct operations — ``/v2/indices/<name>/search`` is 31 separate
 routes with one shared request contract, and ``/ingest`` is another 26. Exposing
 those as 57 near-identical tools would bury the real operations and wreck tool
 selection, so the index is a *parameter* instead. Coverage is 1:1; the surface
@@ -69,6 +69,12 @@ supports, and what its ingest call expects. Then:
 
 Searching an index that has not been ingested returns no hits rather than an
 error, so check `index_stats` before concluding something is missing.
+
+If one of these tools misleads you — a description that is wrong or ambiguous,
+a parameter that does not mean what it says, an impossible result, or data that
+looks broken — report it with `submit_feedback` instead of only working around
+it. Include what you did, what happened, and what you expected. `list_feedback`
+shows what has already been reported.
 """
 
 
@@ -253,7 +259,7 @@ def _unwrap(response: Any, method: str, path: str) -> dict[str, Any]:
     return payload
 
 
-def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915 — tool bodies nest
+def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915
     """Construct the full-API MCP server.
 
     ``app`` is resolved lazily from ``service.app`` when a tool first runs;
@@ -517,6 +523,143 @@ def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915 — tool bodies
             "discipline": discipline, "country": country,
         })
 
+    # --- feedback -----------------------------------------------------------
+
+    @mcp.tool(tags={"feedback"},
+              annotations={"readOnlyHint": False, "destructiveHint": False})
+    async def submit_feedback(  # noqa: PLR0913 — mirrors FeedbackRequest's fields
+        kind: str,
+        summary: str,
+        detail: str = "",
+        severity: str = "medium",
+        subject: str | None = None,
+        observed: str | None = None,
+        expected: str | None = None,
+        steps: list[str] | None = None,
+        tool: str | None = None,
+        arguments: dict[str, Any] | None = None,
+        reproducible: bool = True,  # noqa: FBT001, FBT002 — named MCP arg
+        reporter: str | None = None,
+    ) -> dict[str, Any]:
+        """Report a problem with these tools, their definitions, or their data.
+
+        You are the first thing to notice when a tool description is wrong or
+        ambiguous, a parameter does not mean what it says, a call returns
+        something impossible, or the data itself looks broken. File it here
+        rather than working around it silently — the workaround helps this one
+        task, the report fixes it for everyone.
+
+        Also use it when you needed something this surface cannot express;
+        `missing_capability` reports are how the API learns what is missing.
+
+        **Give a reproduction.** For `definition`, `bug` and `data_quality`,
+        `observed` and `expected` are required unless you set
+        `reproducible=false`. Include the exact `tool` and `arguments` you used
+        — verbatim, not paraphrased, or nobody can act on it.
+
+        Args:
+            kind: `definition` (a description is wrong/unclear), `bug` (error or
+                impossible result), `data_quality` (the data looks wrong),
+                `missing_capability` (the surface cannot express what you
+                needed), or `other`.
+            summary: One line naming the problem.
+            detail: The full explanation — what is wrong, and what it should say
+                or do instead.
+            severity: `low`, `medium` or `high`.
+            subject: What this is about — a tool name, index name, dataset key
+                or route. Makes reports groupable.
+            observed: What actually happened.
+            expected: What should have happened, and why you expected it.
+            steps: Ordered actions to reproduce. One entry is fine for a single
+                call.
+            tool: The tool or route involved, e.g. `search_index`.
+            arguments: The exact arguments you passed, verbatim.
+            reproducible: Set false when it genuinely cannot be reproduced —
+                that is a valid report, and better than omitting the detail.
+            reporter: Who is reporting (your agent or model name).
+
+        Returns:
+            `id` and `stored_at`, or an `error` explaining what the report still
+            needs to be actionable.
+        """
+        from open_pulse_sources.service import feedback as store  # noqa: PLC0415
+
+        reproduction = None
+        if observed or expected:
+            reproduction = store.Reproduction(
+                observed=observed or "",
+                expected=expected or "",
+                steps=list(steps or []),
+                tool=tool,
+                arguments=arguments,
+            )
+        try:
+            record = store.submit(
+                kind=kind,
+                summary=summary,
+                detail=detail,
+                source="mcp",
+                severity=severity,
+                subject=subject,
+                reproducible=reproducible,
+                reproduction=reproduction,
+                reporter=reporter,
+            )
+        except store.FeedbackError as exc:
+            return {"error": "not_actionable", "detail": str(exc)}
+        except OSError as exc:
+            return {"error": "store_unavailable", "detail": str(exc)}
+        return {
+            "id": record.id,
+            "created_at": record.created_at,
+            "stored_at": str(store.feedback_dir()),
+            "recorded": record.to_dict(),
+        }
+
+    @mcp.tool(tags={"feedback"}, annotations=read_only)
+    async def list_feedback(
+        kind: str | None = None,
+        severity: str | None = None,
+        subject: str | None = None,
+        limit: int = 50,
+    ) -> dict[str, Any]:
+        """Read back what has already been reported, newest first.
+
+        Check here before filing — a problem someone already reported does not
+        need a second record, and reading the existing one may tell you the
+        intended behaviour.
+
+        Args:
+            kind: Filter by kind.
+            severity: Filter by severity.
+            subject: Exact-match filter on the reported subject.
+            limit: Maximum records to return.
+        """
+        from open_pulse_sources.service import feedback as store  # noqa: PLC0415
+
+        records = store.query(
+            kind=kind, severity=severity, subject=subject, limit=limit,
+        )
+        return {
+            "count": len(records),
+            "stored_at": str(store.feedback_dir()),
+            "items": [r.to_dict() for r in records],
+        }
+
+    @mcp.tool(tags={"feedback"}, annotations=read_only)
+    async def get_feedback(feedback_id: str) -> dict[str, Any]:
+        """Fetch one stored feedback record by id.
+
+        Args:
+            feedback_id: The `id` returned by `submit_feedback`.
+        """
+        from open_pulse_sources.service import feedback as store  # noqa: PLC0415
+
+        record = store.get(feedback_id)
+        if record is None:
+            return {"error": "not_found", "detail": f"no record {feedback_id!r}"}
+        return record.to_dict()
+
     # --- maintenance --------------------------------------------------------
 
     @mcp.tool(tags={"indices", "maintenance"},
@@ -532,6 +675,21 @@ def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915 — tool bodies
             index: Index name from `list_indices`.
         """
         return await api.call("POST", f"/v2/indices/{index}/compact")
+
+    @mcp.tool(tags={"rete", "maintenance"},
+              annotations={"readOnlyHint": False, "destructiveHint": False,
+                           "idempotentHint": True})
+    async def clear_rete_cache() -> dict[str, Any]:
+        """Drop cached remote-graph handles, freeing their memory.
+
+        Not destructive and not needed for correctness: `.rete` files are
+        immutable, so a cached handle can never go stale. Use it to reclaim
+        memory, or to force a re-read after a catalog URL changed.
+
+        Returns:
+            `cleared` — how many handles were dropped.
+        """
+        return await api.call("DELETE", "/v2/rete/cache")
 
     if _destructive_enabled():
         destructive = {"readOnlyHint": False, "destructiveHint": True}

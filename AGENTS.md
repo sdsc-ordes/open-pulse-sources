@@ -47,6 +47,8 @@ open_pulse_sources/
     app.py                     FastAPI entrypoint (uvicorn …service.app:app, :8080)
     api.py                     /v2/manifest + /v2/indices/* routes (verbatim from GME)
                                plus /v2/rete/* (remote graph query surface)
+    feedback.py                agent-submitted reports (definitions/bugs/data quality)
+                               stored as append-only JSON under $FEEDBACK_DIR
     mcp_api.py                 MCP counterpart of the whole /v2 surface: one tool
                                per operation (index is a parameter, not 57 tools),
                                calling the real routes in-process over ASGI
@@ -105,6 +107,7 @@ target `index.github` / `index.zenodo`, which were renamed upstream to
 | `GME_GITHUB_TOKEN`, `HF_TOKEN`, `GITLAB_{EPFL,ETHZ,DATASCIENCE}_TOKEN`, `INFOSCIENCE_TOKEN`, `ORCID_CLIENT_ID/_SECRET`, `OPENALEX_MAILTO`, `ZENODO_TOKEN`, `DOCKERHUB_TOKEN`, `RENKULAB_TOKEN`, `EPFL_GRAPH_USERNAME/_PASSWORD` | unset | per-source ingest credentials. ⚠ GitLab tokens are per-instance — a generic `GITLAB_TOKEN` is **not** read; without one, public projects still ingest but the gitlab *users* indices silently seed zero rows. |
 | `V2_PROVIDER_CACHE_{PATH,TTL_DAYS,ENABLED}` | `.cache/v2/providers.db`, 30, true | provider/job cache. Names inherited from GME; rename planned pre-1.0. |
 | `RETE_CATALOG_PATH` | `config/rete/catalog.json` (CWD, then repo root) | remote `.rete` dataset catalog for `/v2/rete/*`. **Set explicitly in containers/wheel installs** — `config/` lives outside the package, so it does not ship in a wheel (same gap as the other runtime assets). A missing file degrades to an empty dataset list, not a startup failure. |
+| `FEEDBACK_DIR` | `<system temp>/open-pulse-feedback` | where `/v2/feedback` writes agent-submitted reports (one append-only JSON per record). Set it to a durable path in deployments — the default is wiped with the temp dir. |
 | `OPS_MCP_ALLOW_DESTRUCTIVE` | unset (off) | register the `reset_index` / `reset_all_indices` MCP tools. Off by default — an agent holding "wipe every index" is a hazard no tool description mitigates. The HTTP routes are unaffected. |
 | `RETE_MCP_ENABLED` | `true` | mount the MCP endpoint at `/mcp`. Set falsey to skip it. Gated by the same `API_TOKEN` (enforced in ASGI middleware, since a mounted sub-app bypasses `Depends`). A missing `fastmcp` install also degrades to "not mounted". |
 

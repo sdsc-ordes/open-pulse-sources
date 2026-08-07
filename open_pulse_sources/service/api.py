@@ -37,6 +37,9 @@ from open_pulse_sources.service.api_models import (
     IndexSearchRequest,
     IndexSearchResponse,
     OamonitorIngestRequest,
+    FeedbackAccepted,
+    FeedbackListResponse,
+    FeedbackRequest,
     OpenAlexIngestRequest,
     OrcidIngestRequest,
     RenkulabIngestRequest,
@@ -2223,4 +2226,141 @@ async def rete_cache_delete(
     from open_pulse_sources.index._rete import clear_graph_cache  # noqa: PLC0415
 
     return {"cleared": clear_graph_cache()}
+
+
+# --- /v2/feedback — agent-submitted reports -------------------------------
+# An agent driving this API (or the MCP surface over it) is the first thing to
+# notice a misleading description, a field that does not mean what it says, or
+# an implausible result. This is where it says so. Records are append-only
+# JSON files under $FEEDBACK_DIR (default: <temp>/open-pulse-feedback).
+
+
+@router.post(
+    "/feedback",
+    response_model=FeedbackAccepted,
+    status_code=status.HTTP_201_CREATED,
+    tags=["Feedback"],
+)
+async def feedback_post(
+    payload: FeedbackRequest,
+    _token: Annotated[str, Depends(verify_token)],
+) -> FeedbackAccepted | JSONResponse:
+    """Record a problem with this API's definitions, behaviour, or data.
+
+    Use it when a description is wrong or ambiguous, a call returns something
+    impossible, the underlying data looks broken, or the surface cannot express
+    what you needed.
+
+    `definition`, `bug` and `data_quality` reports must carry a `reproduction`
+    (`observed` + `expected`, ideally the exact `tool` and `arguments`) — or set
+    `reproducible: false` to say plainly that it cannot be reproduced. A report
+    nobody can act on is worse than none, because it still costs a read.
+    """
+    from open_pulse_sources.service import feedback as feedback_store  # noqa: PLC0415
+
+    reproduction = None
+    if payload.reproduction is not None:
+        reproduction = feedback_store.Reproduction(
+            observed=payload.reproduction.observed,
+            expected=payload.reproduction.expected,
+            steps=list(payload.reproduction.steps),
+            tool=payload.reproduction.tool,
+            arguments=payload.reproduction.arguments,
+        )
+
+    try:
+        record = feedback_store.submit(
+            kind=payload.kind,
+            summary=payload.summary,
+            detail=payload.detail,
+            source="api",
+            severity=payload.severity,
+            subject=payload.subject,
+            reproducible=payload.reproducible,
+            reproduction=reproduction,
+            reporter=payload.reporter,
+            context=payload.context,
+        )
+    except feedback_store.FeedbackError as exc:
+        return JSONResponse(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            content={"detail": str(exc), "code": "not_actionable"},
+        )
+    except OSError as exc:
+        # Storage is unavailable (read-only mount, bad FEEDBACK_DIR). Say so
+        # rather than pretending the report landed.
+        logger.exception("feedback: could not store submission")
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={
+                "detail": f"feedback store unavailable: {exc}",
+                "code": "store_unavailable",
+            },
+        )
+
+    return FeedbackAccepted(
+        id=record.id,
+        created_at=record.created_at,
+        stored_at=str(feedback_store.feedback_dir()),
+        record=record.to_dict(),  # type: ignore[arg-type]
+    )
+
+
+@router.get(
+    "/feedback",
+    response_model=FeedbackListResponse,
+    response_model_exclude_none=True,
+    tags=["Feedback"],
+)
+async def feedback_list(
+    _token: Annotated[str, Depends(verify_token)],
+    kind: Annotated[
+        str | None,
+        Query(description="Filter: definition | bug | data_quality | missing_capability | other."),
+    ] = None,
+    severity: Annotated[
+        str | None, Query(description="Filter: low | medium | high."),
+    ] = None,
+    subject: Annotated[
+        str | None, Query(description="Exact-match filter on the reported subject."),
+    ] = None,
+    limit: Annotated[int, Query(ge=1, le=500)] = 50,
+) -> FeedbackListResponse:
+    """Read back stored feedback, newest first.
+
+    Lets an agent check whether a problem has already been reported before
+    filing it again, and lets a human triage what has accumulated.
+    """
+    from open_pulse_sources.service import feedback as feedback_store  # noqa: PLC0415
+
+    records = await asyncio.to_thread(
+        feedback_store.query,
+        kind=kind, severity=severity, subject=subject, limit=limit,
+    )
+    return FeedbackListResponse(
+        count=len(records),
+        stored_at=str(feedback_store.feedback_dir()),
+        items=[r.to_dict() for r in records],  # type: ignore[arg-type]
+    )
+
+
+@router.get(
+    "/feedback/{feedback_id}",
+    response_model=None,
+    tags=["Feedback"],
+)
+async def feedback_get(
+    _token: Annotated[str, Depends(verify_token)],
+    feedback_id: Annotated[str, Path(description="Record id from the submit response.")],
+) -> dict[str, Any] | JSONResponse:
+    """Fetch one stored feedback record by id."""
+    from open_pulse_sources.service import feedback as feedback_store  # noqa: PLC0415
+
+    record = await asyncio.to_thread(feedback_store.get, feedback_id)
+    if record is None:
+        return JSONResponse(
+            status_code=status.HTTP_404_NOT_FOUND,
+            content={"detail": f"no feedback record {feedback_id!r}", "code": "not_found"},
+        )
+    return record.to_dict()
 

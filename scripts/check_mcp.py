@@ -68,6 +68,8 @@ API_TOOLS = {
     "snsf_grants",
     "snsf_grant_facets",
     "compact_index",
+    "submit_feedback",
+    "list_feedback",
 }
 
 EXPECTED_TOOLS = RETE_TOOLS | API_TOOLS
@@ -201,7 +203,7 @@ def _payload(result: Any) -> dict[str, Any]:
     raise TypeError(message)
 
 
-async def run_protocol_checks(server: Any, checks: Checks) -> None:
+async def run_protocol_checks(server: Any, checks: Checks) -> None:  # noqa: PLR0915
     """Exercise the MCP surface directly — no model in the loop."""
     print("\n=== protocol layer (no LLM) ===")
 
@@ -243,6 +245,29 @@ async def run_protocol_checks(server: Any, checks: Checks) -> None:
     checks.check("ingest names the wire field when identifiers are missing",
                  payload.get("error") == "items_required"
                  and "ids" in str(payload.get("detail")))
+
+    # --- feedback: the loop that lets an agent report a bad definition ------
+    payload = _payload(await server.direct_call_tool(
+        "submit_feedback", {"kind": "definition", "summary": "check: no reproduction"}))
+    checks.check("feedback without a reproduction is refused",
+                 payload.get("error") == "not_actionable")
+
+    payload = _payload(await server.direct_call_tool("submit_feedback", {
+        "kind": "definition",
+        "summary": "check: automated self-test entry",
+        "detail": "Written by scripts/check_mcp.py; safe to delete.",
+        "subject": "check_mcp", "severity": "low",
+        "observed": "n/a - self-test", "expected": "n/a - self-test",
+        "reporter": "check_mcp.py",
+    }))
+    submitted_id = payload.get("id")
+    checks.check("feedback with a reproduction is stored", bool(submitted_id),
+                 payload.get("stored_at", payload.get("error", "")))
+
+    payload = _payload(await server.direct_call_tool("list_feedback", {"limit": 5}))
+    checks.check("feedback reads back",
+                 any(i.get("id") == submitted_id for i in payload.get("items", [])),
+                 f"{payload.get('count', 0)} record(s)")
 
     payload = _payload(await server.direct_call_tool("index_stats", {"index": "ror"}))
     checks.check("index_stats reaches the real route",

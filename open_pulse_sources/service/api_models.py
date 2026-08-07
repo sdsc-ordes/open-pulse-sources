@@ -516,6 +516,125 @@ class ReteDatasetListResponse(BaseModel):
     )
 
 
+class FeedbackReproduction(BaseModel):
+    """How to see the problem again. Without this most reports are unusable."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    observed: str = Field(
+        min_length=1, max_length=4000,
+        description="What actually happened — the error, the wrong value, the surprise.",
+    )
+    expected: str = Field(
+        min_length=1, max_length=4000,
+        description="What should have happened instead, and why you expected it.",
+    )
+    steps: list[str] = Field(
+        default_factory=list, max_length=50,
+        description="Ordered actions to reproduce. One entry is fine for a single call.",
+    )
+    tool: str | None = Field(
+        default=None, max_length=200,
+        description="Tool or route involved, e.g. `search_index` or `POST /v2/rete/query`.",
+    )
+    arguments: dict[str, Any] | None = Field(
+        default=None,
+        description="Exact arguments used, verbatim. A paraphrase is not reproducible.",
+    )
+
+
+class FeedbackRequest(BaseModel):
+    """Body for `POST /v2/feedback`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal[
+        "definition", "bug", "data_quality", "missing_capability", "other"
+    ] = Field(
+        description=(
+            "`definition` — a tool/field/route description is wrong or unclear. "
+            "`bug` — an error or an impossible result. "
+            "`data_quality` — the data itself looks wrong. "
+            "`missing_capability` — the surface cannot express what was needed. "
+            "`other` — anything else."
+        ),
+    )
+    summary: str = Field(
+        min_length=1, max_length=200,
+        description="One line naming the problem.",
+    )
+    detail: str = Field(
+        default="", max_length=8000,
+        description="The full explanation: what is wrong and what it should say or do.",
+    )
+    severity: Literal["low", "medium", "high"] = "medium"
+    subject: str | None = Field(
+        default=None, max_length=200,
+        description=(
+            "What this is about — a tool name, index name, dataset key, or route. "
+            "Makes the report groupable later."
+        ),
+    )
+    reproducible: bool = Field(
+        default=True,
+        description=(
+            "Set false when the problem genuinely cannot be reproduced. Doing so "
+            "is fine and still useful; silently omitting a reproduction is not."
+        ),
+    )
+    reproduction: FeedbackReproduction | None = Field(
+        default=None,
+        description=(
+            "Required for `definition`, `bug` and `data_quality` unless "
+            "`reproducible` is false."
+        ),
+    )
+    reporter: str | None = Field(
+        default=None, max_length=200,
+        description="Who is reporting — an agent name, model id, or person.",
+    )
+    context: dict[str, Any] | None = Field(
+        default=None,
+        description="Any extra structured context worth keeping with the report.",
+    )
+
+
+class FeedbackRecordModel(BaseModel):
+    """A stored feedback record."""
+
+    model_config = ConfigDict(extra="allow")
+
+    id: str
+    created_at: str
+    kind: str
+    summary: str
+    detail: str
+    source: str = Field(description="`api` or `mcp` — how it was submitted.")
+    severity: str
+    subject: str | None = None
+    reproducible: bool = True
+    reproduction: dict[str, Any] | None = None
+    reporter: str | None = None
+    context: dict[str, Any] | None = None
+
+
+class FeedbackAccepted(BaseModel):
+    """Response for a successful `POST /v2/feedback`."""
+
+    id: str
+    created_at: str
+    stored_at: str = Field(description="Directory the record was written to.")
+    record: FeedbackRecordModel
+
+
+class FeedbackListResponse(BaseModel):
+    """Envelope for `GET /v2/feedback`."""
+
+    count: int
+    stored_at: str
+    items: list[FeedbackRecordModel] = Field(default_factory=list)
+
+
 class ReteQueryResponse(BaseModel):
     """Envelope for `POST /v2/rete/query`."""
 

@@ -26,15 +26,15 @@ that serves HTTP. It goes through the same auth dependency, the same Pydantic
 validation, and returns the same payloads and status codes. There is no second
 implementation that can drift from the API.
 
-## Why 13 tools and not 76
+## Why 17 tools and not 73
 
-The API has 76 routes, but only ~11 distinct operations:
+The API has **73 routes** but only **18 distinct operations**:
 
 | Routes | Reality |
 |---|---|
 | 31 × `POST /v2/indices/<name>/search` | one operation; one shared request contract |
 | 26 × `POST /v2/indices/<name>/ingest` | one operation; per-index body field names |
-| 19 others | genuinely distinct operations |
+| 16 others | genuinely distinct operations |
 
 Exposing 57 near-identical tools would bury the real operations and wreck tool
 selection — a model choosing between `search_openalex`, `search_orcid`,
@@ -51,10 +51,15 @@ selection — a model choosing between `search_openalex`, `search_orcid`,
 | `indices_freshness` | `GET /v2/indices/freshness` |
 | `snsf_grants`, `snsf_grant_facets` | the SNSF faceted-search routes |
 | `compact_index` | `POST /v2/indices/{provider}/compact` |
+| `clear_rete_cache` | `DELETE /v2/rete/cache` |
+| `submit_feedback`, `list_feedback`, `get_feedback` | the `/v2/feedback` routes — report a bad definition or result |
 | `reset_index`, `reset_all_indices` | the DELETE routes — **withheld by default**, see below |
 | `list_rete_datasets`, `describe_rete_dataset`, `rete_starter_queries`, `query_rete` | `/v2/rete/*` |
 
-Coverage is 1:1. The surface is not 57x redundant.
+**Every one of the 18 operations has a tool** — 17 registered by default, plus
+the two destructive ones behind a flag. `rete_starter_queries` is the single
+extra: a convenience over `describe_rete_dataset` with no route of its own.
+Coverage is 1:1; the surface is not 57x redundant.
 
 Plus resources: `openpulse://indices` (the annotated manifest) and
 `rete://catalog`.
@@ -78,6 +83,46 @@ The GitLab family is the one exception: those ingests are crawl-style and take
 index, so a client never has to guess.
 
 **Add an index to the API and it appears here with no edit to the MCP layer.**
+
+## Feedback: closing the loop
+
+An agent driving this surface is the first thing to notice that a tool
+description is wrong, a parameter does not mean what it says, a result is
+impossible, or the data looks broken. `submit_feedback` is where it says so,
+instead of silently working around it — the workaround helps one task, the
+report fixes it for everyone. `missing_capability` reports are how the API
+learns what it cannot express.
+
+```
+submit_feedback(
+  kind="definition", summary="search_index top_k cap undocumented",
+  subject="search_index",
+  observed="top_k=500 returned 200 rows",
+  expected="500 rows, or an error naming the 200 cap",
+  tool="search_index", arguments={"index": "openalex", "query": "x", "top_k": 500})
+```
+
+**Reports must be reproducible or say they are not.** `definition`, `bug` and
+`data_quality` submissions need `observed` + `expected` (ideally the exact
+`tool` and `arguments`), or an explicit `reproducible=false`. A vague report is
+rejected with a message saying what it still needs — a report nobody can act on
+is worse than none, because it still costs a human read. "I saw it once and
+cannot repeat it" is a valid report; silently omitting the detail is not.
+
+`list_feedback` reads back what has accumulated, so an agent can check whether
+something is already reported and a human can triage.
+
+Storage is **one append-only JSON file per record**, so concurrent submitters
+never clobber each other and a half-written file cannot corrupt an earlier one.
+Filenames are generated from a timestamp and a UUID — caller text never reaches
+the filesystem. Location:
+
+1. `$FEEDBACK_DIR` if set,
+2. otherwise `<system temp>/open-pulse-feedback`.
+
+The same records are reachable over HTTP at `POST`/`GET /v2/feedback` and
+`GET /v2/feedback/{id}`; the stored `source` field records which way it came
+in. A storage failure returns 503 rather than pretending the report landed.
 
 ## Destructive tools are off by default
 

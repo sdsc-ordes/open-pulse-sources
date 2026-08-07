@@ -72,8 +72,71 @@ def test_gitlab_is_crawl_style_not_identifier_style() -> None:
     assert "crawl-style" in registry.ingest_hint("gitlab_epfl_projects")
 
 
+def test_feedback_tools_are_exposed() -> None:
+    """The report-a-problem loop is part of the surface, not a side channel."""
+    assert {"submit_feedback", "list_feedback", "get_feedback"} <= _tool_names()
+
+
+def test_every_distinct_route_operation_has_a_tool(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The 1:1 property, asserted against the live route table.
+
+    Collapses the per-index search/ingest routes to one operation each, then
+    checks the tool count covers every remaining operation. Catches a route
+    added to the API without an MCP counterpart.
+    """
+    import re  # noqa: PLC0415
+
+    from open_pulse_sources.service.api import router  # noqa: PLC0415
+
+    monkeypatch.setenv("OPS_MCP_ALLOW_DESTRUCTIVE", "1")
+    operations = {
+        (method, re.sub(r"/v2/indices/[^/{]+/", "/v2/indices/<name>/", route.path))
+        for route in router.routes
+        for method in (getattr(route, "methods", None) or ())
+        if method not in ("HEAD", "OPTIONS")
+    }
+    assert len(_tool_names()) >= len(operations)
+
+
+def test_submit_feedback_refuses_a_report_nobody_can_act_on(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Any,
+) -> None:
+    monkeypatch.setenv("FEEDBACK_DIR", str(tmp_path / "fb"))
+    payload = _call("submit_feedback",
+                    {"kind": "definition", "summary": "confusing"})
+    assert payload["error"] == "not_actionable"
+    assert "reproducible" in payload["detail"]
+
+
+def test_submit_feedback_stores_and_reads_back(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Any,
+) -> None:
+    monkeypatch.setenv("FEEDBACK_DIR", str(tmp_path / "fb"))
+    submitted = _call("submit_feedback", {
+        "kind": "definition",
+        "summary": "search_index top_k cap undocumented",
+        "detail": "The description should name the 200 cap.",
+        "subject": "search_index",
+        "observed": "top_k=500 returned 200",
+        "expected": "500, or an error naming the cap",
+        "tool": "search_index",
+        "reporter": "test-agent",
+    })
+    assert submitted["id"]
+    assert submitted["recorded"]["source"] == "mcp"
+
+    listed = _call("list_feedback", {})
+    assert [i["id"] for i in listed["items"]] == [submitted["id"]]
+
+    assert _call("list_feedback", {"kind": "bug"})["count"] == 0
+
+
 def test_every_v2_operation_has_a_tool() -> None:
-    """Coverage check: the 76 routes collapse to these operations."""
+    """Coverage check: the 73 routes collapse to these operations."""
     names = _tool_names()
     assert {
         "list_indices",          # GET /v2/manifest
@@ -85,6 +148,10 @@ def test_every_v2_operation_has_a_tool() -> None:
         "snsf_grants",           # GET  /v2/indices/snsf/grants
         "snsf_grant_facets",     # GET  /v2/indices/snsf/grants/facets
         "compact_index",         # POST /v2/indices/{provider}/compact
+        "submit_feedback",       # POST /v2/feedback
+        "list_feedback",         # GET  /v2/feedback
+        "get_feedback",          # GET  /v2/feedback/{id}
+        "clear_rete_cache",      # DELETE /v2/rete/cache
     } <= names
 
 
