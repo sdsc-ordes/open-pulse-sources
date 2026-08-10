@@ -4,44 +4,26 @@ All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
-## [0.1.2] — 2026-07-29
-
-Consumer note: this is the first release git-metadata-extractor pins as a
-declared dependency (GME `3.0.0`, `pyproject.toml` + the `gme-sources` image
-tag together). `0.1.1` and earlier return a raw 500 for missing credentials.
+## [Unreleased]
 
 ### Fixed
 
-- **Missing-credential errors surface as `503`, not a raw `500`.** Search and
-  ingest routes let `require_rcp()`-style `ValueError`s escape unhandled; the
-  app now maps the "Missing required environment variable" family to a clean
-  503 naming the variable, while other `ValueError`s keep the default 500
-  shape. Found in the GME live smoke tests (GME task brief 04).
+- **Non-locked installs produced an unimportable `pydantic_ai`.**
+  `pydantic-ai-slim` declares `opentelemetry-api>=1.28.0` with no ceiling but
+  imports `opentelemetry._events`, which OpenTelemetry removed in 1.44.0
+  (1.43.0 still has it), so a fresh resolve installed a combination where
+  `import pydantic_ai` raised `ModuleNotFoundError`. `uv.lock` happened to pin
+  1.42.1, so CI and locked installs never hit it — only paths that resolve
+  afresh did: the devcontainer's `postCreateCommand`, and `pip install` of this
+  package, which is how GME consumes it. Constrained to
+  `opentelemetry-api<1.44` in `[project].dependencies` so consumers inherit it;
+  drop once pydantic-ai stops importing the private module.
 
 ### Changed
 
-- Line endings normalized back to LF, enforced via `.gitattributes`.
-- Ruff gate is green: typing modernized, the inherited debt explicitly
-  baselined rather than silently ignored.
-- CI workflow header documents the quality gates that actually run.
-
-## [0.1.1] — 2026-07-14
-
-### Fixed
-
-- **Wheels now ship the 26 DuckDB `schema.sql` files** (setuptools
-  package-data): non-editable installs — the GME image's git install, any
-  `pip install` — can bootstrap every store (verified: 31/31 via
-  `bootstrap_all()` from an isolated wheel install). Previously only
-  editable/source-tree installs worked. Guarded in CI by the new
-  `scripts/check_wheel_assets.py` step.
-
-### Added
-
-- `.devcontainer/` — dev shell + `ops-qdrant-dev` + `ops-selenium-dev` on
-  the shared external `dev` network.
-
-## [0.1.0] — 2026-07-14
+- The devcontainer provisions with `uv sync --frozen --extra dev` — the command
+  CI runs — instead of resolving afresh with `uv pip install -e .[dev]`, so the
+  dev environment and CI can no longer drift apart on a resolution.
 
 ### Added
 
@@ -92,6 +74,48 @@ tag together). `0.1.1` and earlier return a raw 500 for missing credentials.
   was runnable from the CLI. Also corrected that doc where it described flags
   and output shapes that were never built (`--all` → `--refresh`; discoverer
   listing lives in the new `discoverers` subcommand, not `indices`).
+
+## [0.1.2] — 2026-07-29
+
+Consumer note: this is the first release git-metadata-extractor pins as a
+declared dependency (GME `3.0.0`, `pyproject.toml` + the `gme-sources` image
+tag together). `0.1.1` and earlier return a raw 500 for missing credentials.
+
+### Fixed
+
+- **Missing-credential errors surface as `503`, not a raw `500`.** Search and
+  ingest routes let `require_rcp()`-style `ValueError`s escape unhandled; the
+  app now maps the "Missing required environment variable" family to a clean
+  503 naming the variable, while other `ValueError`s keep the default 500
+  shape. Found in the GME live smoke tests (GME task brief 04).
+
+### Changed
+
+- Line endings normalized back to LF, enforced via `.gitattributes`.
+- Ruff gate is green: typing modernized, the inherited debt explicitly
+  baselined rather than silently ignored.
+- CI workflow header documents the quality gates that actually run.
+
+## [0.1.1] — 2026-07-14
+
+### Fixed
+
+- **Wheels now ship the 26 DuckDB `schema.sql` files** (setuptools
+  package-data): non-editable installs — the GME image's git install, any
+  `pip install` — can bootstrap every store (verified: 31/31 via
+  `bootstrap_all()` from an isolated wheel install). Previously only
+  editable/source-tree installs worked. Guarded in CI by the new
+  `scripts/check_wheel_assets.py` step.
+
+### Added
+
+- `.devcontainer/` — dev shell + `ops-qdrant-dev` + `ops-selenium-dev` on
+  the shared external `dev` network.
+
+## [0.1.0] — 2026-07-14
+
+### Added
+
 - **Initial extraction from the `git-metadata-extractor` monolith**
   (@ `64f1d14`, 2026-07-02; the full phase record lives in the GME
   repository — `CHANGELOG.md` + `dev/split-rag-indices/`):
