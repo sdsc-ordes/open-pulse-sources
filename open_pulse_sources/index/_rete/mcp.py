@@ -88,7 +88,7 @@ def _dataset_or_error(key: str) -> Any:
         }
 
 
-def build_server() -> Any:  # noqa: C901 — a flat factory; the tool bodies nest, the logic doesn't
+def build_server() -> Any:
     """Construct the MCP server. Imported lazily so fastmcp stays optional.
 
     The tools are defined inside so each closes over nothing but module-level
@@ -100,7 +100,7 @@ def build_server() -> Any:  # noqa: C901 — a flat factory; the tool bodies nes
     boolean-trap argument does not apply — and the flag names are what the
     agent sees in the schema.
     """
-    from fastmcp import FastMCP  # noqa: PLC0415
+    from fastmcp import FastMCP
 
     mcp = FastMCP(name=SERVER_NAME, instructions=INSTRUCTIONS)
 
@@ -151,7 +151,7 @@ def build_server() -> Any:  # noqa: C901 — a flat factory; the tool bodies nes
     @mcp.tool(tags={"rete", "discovery"})
     def describe_rete_dataset(
         dataset: str,
-        include_examples: bool = True,  # noqa: FBT001, FBT002 — named MCP arg
+        include_examples: bool = True,
     ) -> dict[str, Any]:
         """Inspect one graph: triple counts, vocabularies, predicates, classes.
 
@@ -175,7 +175,7 @@ def build_server() -> Any:  # noqa: C901 — a flat factory; the tool bodies nes
             return resolved
         try:
             return describe_dataset(resolved, include_examples=include_examples)
-        except Exception as exc:  # noqa: BLE001 — surfaced to the agent
+        except Exception as exc:
             return {"error": "upstream_error", "detail": str(exc)}
 
     @mcp.tool(tags={"rete", "discovery"})
@@ -199,7 +199,7 @@ def build_server() -> Any:  # noqa: C901 — a flat factory; the tool bodies nes
             return resolved
         try:
             payload = describe_dataset(resolved, include_examples=True)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             return {"error": "upstream_error", "detail": str(exc)}
         examples = payload.get("examples") or []
         return {"dataset": dataset, "count": len(examples), "queries": examples}
@@ -209,8 +209,8 @@ def build_server() -> Any:  # noqa: C901 — a flat factory; the tool bodies nes
         dataset: str,
         sparql: str,
         max_rows: int = DEFAULT_MAX_ROWS,
-        allow_full_scan: bool = False,  # noqa: FBT001, FBT002 — named MCP arg
-        reason: bool = False,  # noqa: FBT001, FBT002 — named MCP arg
+        allow_full_scan: bool = False,
+        reason: bool = False,
     ) -> dict[str, Any]:
         """Run SPARQL against one remote graph.
 
@@ -264,7 +264,7 @@ def build_server() -> Any:  # noqa: C901 — a flat factory; the tool bodies nes
             }
         except ValueError as exc:
             return {"error": "invalid_query", "detail": str(exc)}
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             return {"error": "upstream_error", "detail": str(exc)}
         return result.to_dict()
 

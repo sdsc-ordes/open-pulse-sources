@@ -101,10 +101,10 @@ def build_mcp_app() -> Any | None:
         logger.info("mcp: disabled via RETE_MCP_ENABLED")
         return None
     try:
-        from starlette.middleware import Middleware  # noqa: PLC0415
+        from starlette.middleware import Middleware
 
         # The full /v2 counterpart — it mounts the rete tools itself.
-        from open_pulse_sources.service.mcp_api import build_server  # noqa: PLC0415
+        from open_pulse_sources.service.mcp_api import build_server
     except ImportError as exc:
         logger.warning("mcp: not mounted (%s)", exc)
         return None

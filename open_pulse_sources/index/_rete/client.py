@@ -131,7 +131,7 @@ def _term_to_dict(term: Any) -> dict[str, Any]:
     if out["kind"] == "literal":
         try:
             coerced = term.to_python()
-        except Exception:  # noqa: BLE001 — a bad literal must not fail the row
+        except Exception:
             coerced = None
         if coerced is not None and not isinstance(coerced, str):
             out["python"] = coerced
@@ -186,7 +186,7 @@ def open_graph(dataset: ReteDataset) -> Any:
     # Opened outside the lock: a cold ORCID open takes ~7 s and must not block
     # every other dataset's requests. A concurrent duplicate open is possible
     # and harmless — last writer wins, the loser is garbage collected.
-    import rete_graph  # noqa: PLC0415 — heavy optional dep, imported on use
+    import rete_graph
 
     started = time.monotonic()
     graph = rete_graph.open(dataset.url)
@@ -215,7 +215,7 @@ def clear_graph_cache() -> int:
 def _graph_stats(graph: Any) -> tuple[int | None, int | None]:
     try:
         stats = graph.stats() or {}
-    except Exception:  # noqa: BLE001 — stats are diagnostics, never fatal
+    except Exception:
         return (None, None)
     return (stats.get("bytes"), stats.get("requests"))
 
@@ -308,12 +308,12 @@ def describe_dataset(dataset: ReteDataset, *, include_examples: bool = True) -> 
 
     try:
         out["info"] = graph.info()
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         out["info_error"] = str(exc)
 
     try:
         card = graph.card() or {}
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         card = {}
         out["card_error"] = str(exc)
 
@@ -336,7 +336,7 @@ def describe_dataset(dataset: ReteDataset, *, include_examples: bool = True) -> 
     if include_examples:
         try:
             examples = graph.examples() or []
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             out["examples_error"] = str(exc)
         else:
             out["examples"] = [

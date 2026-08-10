@@ -56,7 +56,7 @@ def datasets_cmd(
     group: str | None,
     mirrors_index: str | None,
     max_query_cost: str | None,
-    as_json: bool,  # noqa: FBT001
+    as_json: bool,
 ) -> None:
     """List the catalog."""
     catalog = load_catalog()
@@ -85,7 +85,7 @@ def datasets_cmd(
 @cli.command("describe")
 @click.argument("key")
 @click.option("--no-examples", is_flag=True, help="Skip the embedded starter queries.")
-def describe_cmd(key: str, no_examples: bool) -> None:  # noqa: FBT001
+def describe_cmd(key: str, no_examples: bool) -> None:
     """Header counts + embedded Dataset Card for KEY."""
     payload = describe_dataset(_resolve(key), include_examples=not no_examples)
     click.echo(json.dumps(payload, indent=2, ensure_ascii=False))
@@ -110,13 +110,13 @@ def examples_cmd(key: str) -> None:
 )
 @click.option("--reason", is_flag=True, help="Enable OWL 2 QL reasoning.")
 @click.option("--json", "as_json", is_flag=True, help="Emit the full JSON envelope.")
-def query_cmd(  # noqa: PLR0913
+def query_cmd(
     key: str,
     sparql: str,
     max_rows: int,
-    allow_full_scan: bool,  # noqa: FBT001
-    reason: bool,  # noqa: FBT001
-    as_json: bool,  # noqa: FBT001
+    allow_full_scan: bool,
+    reason: bool,
+    as_json: bool,
 ) -> None:
     """Run SPARQL against KEY."""
     dataset = _resolve(key)

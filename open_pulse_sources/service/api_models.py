@@ -468,7 +468,7 @@ class ReteQueryRequest(BaseModel):
     allow_full_scan: bool = Field(
         default=False,
         description=(
-            "Permit an unbounded query against a `query_cost=\"high\"` dataset. "
+            'Permit an unbounded query against a `query_cost="high"` dataset. '
             "Off by default: an unbounded aggregate over a multi-GB remote file "
             "can transfer the entire file (measured: 439 s / 2.55 GB for "
             "COUNT(*) over ORCID)."
@@ -549,7 +549,7 @@ class FeedbackRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     kind: Literal[
-        "definition", "bug", "data_quality", "missing_capability", "other"
+        "definition", "bug", "data_quality", "missing_capability", "other",
     ] = Field(
         description=(
             "`definition` — a tool/field/route description is wrong or unclear. "

@@ -102,7 +102,7 @@ def _parse_opts(raw: list[str] | None) -> dict[str, Any]:
 
 
 def _cmd_discoverers(_: argparse.Namespace) -> int:
-    from open_pulse_sources.index._federated.dh_registry import (  # noqa: PLC0415
+    from open_pulse_sources.index._federated.dh_registry import (
         load_discoverers,
         load_hydrators,
     )
@@ -127,7 +127,7 @@ def _cmd_discover(args: argparse.Namespace) -> int:
     discoverer may emit seeds consumed by a different index's hydrator, and
     some (e.g. ``rete``) live in a module whose name differs from theirs.
     """
-    from open_pulse_sources.index._federated.dh_registry import (  # noqa: PLC0415
+    from open_pulse_sources.index._federated.dh_registry import (
         load_discoverers,
     )
 
@@ -152,7 +152,7 @@ def _cmd_discover(args: argparse.Namespace) -> int:
     if args.limit is not None:
         opts.setdefault("limit", str(args.limit))
 
-    out = open(args.out, "w", encoding="utf-8") if args.out else sys.stdout  # noqa: SIM115, PTH123
+    out = open(args.out, "w", encoding="utf-8") if args.out else sys.stdout  # noqa: SIM115
     count = 0
     try:
         for discoverer in selected:
@@ -162,10 +162,10 @@ def _cmd_discover(args: argparse.Namespace) -> int:
                 for seed in discoverer.discover(args.source, **opts):
                     out.write(json.dumps(seed.to_jsonl_dict(), ensure_ascii=False) + "\n")
                     count += 1
-            except ValueError as exc:  # noqa: PERF203 — one iteration per discoverer
+            except ValueError as exc:
                 # A bad option is user error: the message is the whole point,
                 # a traceback would just bury it.
-                LOGGER.error("%s/%s: %s", discoverer.name, args.source, exc)  # noqa: TRY400
+                LOGGER.error("%s/%s: %s", discoverer.name, args.source, exc)
                 return 2
     finally:
         if args.out:
@@ -175,12 +175,12 @@ def _cmd_discover(args: argparse.Namespace) -> int:
 
 
 def _cmd_hydrate(args: argparse.Namespace) -> int:
-    from open_pulse_sources.index._federated.dh_registry import (  # noqa: PLC0415
+    from open_pulse_sources.index._federated.dh_registry import (
         dispatch_hydrate,
     )
-    from open_pulse_sources.index._federated.protocols import Seed  # noqa: PLC0415
+    from open_pulse_sources.index._federated.protocols import Seed
 
-    handle = open(args.seeds, encoding="utf-8") if args.seeds != "-" else sys.stdin  # noqa: SIM115, PTH123
+    handle = open(args.seeds, encoding="utf-8") if args.seeds != "-" else sys.stdin  # noqa: SIM115
     try:
         seeds = []
         for line_no, line in enumerate(handle, start=1):
@@ -191,7 +191,7 @@ def _cmd_hydrate(args: argparse.Namespace) -> int:
                 seeds.append(Seed.from_jsonl_dict(json.loads(text)))
             except (json.JSONDecodeError, KeyError) as exc:
                 # Malformed input file: point at the line, not at our stack.
-                LOGGER.error(  # noqa: TRY400
+                LOGGER.error(
                     "%s:%d is not a Seed record: %s", args.seeds, line_no, exc,
                 )
                 return 2

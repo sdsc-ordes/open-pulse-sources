@@ -21,6 +21,9 @@ from open_pulse_sources.common.cache import ProviderCache
 from open_pulse_sources.service.api_models import (
     DockerhubIngestRequest,
     EthzResearchCollectionIngestRequest,
+    FeedbackAccepted,
+    FeedbackListResponse,
+    FeedbackRequest,
     GitHubIngestRequest,
     GitHubOrgsIngestRequest,
     GitHubUsersIngestRequest,
@@ -37,9 +40,6 @@ from open_pulse_sources.service.api_models import (
     IndexSearchRequest,
     IndexSearchResponse,
     OamonitorIngestRequest,
-    FeedbackAccepted,
-    FeedbackListResponse,
-    FeedbackRequest,
     OpenAlexIngestRequest,
     OrcidIngestRequest,
     RenkulabIngestRequest,
@@ -1996,7 +1996,7 @@ RETE_MISSING_DEP_DETAIL = (
 
 def _rete_error_response(exc: Exception) -> JSONResponse:
     """Map a rete failure onto an HTTP status the caller can act on."""
-    from open_pulse_sources.index._rete import (  # noqa: PLC0415
+    from open_pulse_sources.index._rete import (
         QueryTooCostlyError,
         UnknownDatasetError,
         UnsupportedQueryFormError,
@@ -2074,7 +2074,7 @@ async def rete_datasets_get(
     any entry the loader rejected, so a malformed edit is visible here rather
     than failing silently at query time.
     """
-    from open_pulse_sources.index._rete import load_catalog  # noqa: PLC0415
+    from open_pulse_sources.index._rete import load_catalog
 
     catalog = load_catalog()
     try:
@@ -2120,14 +2120,14 @@ async def rete_dataset_get(
     is cached). Card richness varies — `has_card: false` in the catalog means
     the graph ships a thin card with no predicate/class inventory.
     """
-    from open_pulse_sources.index._rete import (  # noqa: PLC0415
+    from open_pulse_sources.index._rete import (
         describe_dataset,
         load_catalog,
     )
 
     try:
         dataset = load_catalog().get(key)
-    except Exception as exc:  # noqa: BLE001 — mapped to a status below
+    except Exception as exc:
         return _rete_error_response(exc)
 
     try:
@@ -2139,7 +2139,7 @@ async def rete_dataset_get(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             content={"detail": RETE_MISSING_DEP_DETAIL, "code": "missing_dependency"},
         )
-    except Exception as exc:  # noqa: BLE001 — mapped to a status above
+    except Exception as exc:
         return _rete_error_response(exc)
 
 
@@ -2165,11 +2165,11 @@ async def rete_query_post(
     second — but unbounded aggregates scan the whole file, so they are refused
     on `query_cost="high"` datasets unless `allow_full_scan` is set.
     """
-    from open_pulse_sources.index._rete import load_catalog, run_sparql  # noqa: PLC0415
+    from open_pulse_sources.index._rete import load_catalog, run_sparql
 
     try:
         dataset = load_catalog().get(payload.dataset)
-    except Exception as exc:  # noqa: BLE001 — mapped to a status below
+    except Exception as exc:
         return _rete_error_response(exc)
 
     try:
@@ -2204,7 +2204,7 @@ async def rete_query_post(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             content={"detail": RETE_MISSING_DEP_DETAIL, "code": "missing_dependency"},
         )
-    except Exception as exc:  # noqa: BLE001 — mapped to a status above
+    except Exception as exc:
         return _rete_error_response(exc)
 
     return ReteQueryResponse(**result.to_dict())
@@ -2223,7 +2223,7 @@ async def rete_cache_delete(
     this exists for reclaiming memory and for forcing a re-read after a
     catalog URL change, not for correctness.
     """
-    from open_pulse_sources.index._rete import clear_graph_cache  # noqa: PLC0415
+    from open_pulse_sources.index._rete import clear_graph_cache
 
     return {"cleared": clear_graph_cache()}
 
@@ -2256,7 +2256,7 @@ async def feedback_post(
     `reproducible: false` to say plainly that it cannot be reproduced. A report
     nobody can act on is worse than none, because it still costs a read.
     """
-    from open_pulse_sources.service import feedback as feedback_store  # noqa: PLC0415
+    from open_pulse_sources.service import feedback as feedback_store
 
     reproduction = None
     if payload.reproduction is not None:
@@ -2331,7 +2331,7 @@ async def feedback_list(
     Lets an agent check whether a problem has already been reported before
     filing it again, and lets a human triage what has accumulated.
     """
-    from open_pulse_sources.service import feedback as feedback_store  # noqa: PLC0415
+    from open_pulse_sources.service import feedback as feedback_store
 
     records = await asyncio.to_thread(
         feedback_store.query,
@@ -2354,7 +2354,7 @@ async def feedback_get(
     feedback_id: Annotated[str, Path(description="Record id from the submit response.")],
 ) -> dict[str, Any] | JSONResponse:
     """Fetch one stored feedback record by id."""
-    from open_pulse_sources.service import feedback as feedback_store  # noqa: PLC0415
+    from open_pulse_sources.service import feedback as feedback_store
 
     record = await asyncio.to_thread(feedback_store.get, feedback_id)
     if record is None:

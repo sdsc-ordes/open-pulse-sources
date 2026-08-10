@@ -218,8 +218,14 @@ def test_read_only_tools_are_marked_read_only() -> None:
 # --- request shaping --------------------------------------------------------
 
 @pytest.fixture(autouse=True)
-def _token(monkeypatch: pytest.MonkeyPatch) -> None:
+def _token(monkeypatch: pytest.MonkeyPatch, tmp_path: Any) -> None:
     monkeypatch.setenv("API_TOKEN", TEST_API_TOKEN)
+    # Point the store root at a per-test directory. `index_stats` and
+    # `indices_freshness` open real DuckDB files, and under `pytest -n auto`
+    # two workers touching the repo's `data/index/` fight over the same file
+    # lock — which surfaces as an unrelated test getting the wrong 503 body.
+    # Resolved per call (`paths._resolve_index_data_dir`), so this takes effect.
+    monkeypatch.setenv("INDEX_DATA_DIR", str(tmp_path / "index"))
 
 
 def test_unknown_search_index_is_refused_with_the_roster() -> None:

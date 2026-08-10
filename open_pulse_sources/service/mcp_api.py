@@ -125,7 +125,7 @@ def _build_registry(routes: Any = None) -> RouteRegistry:
     ingestable: dict[str, IngestSpec] = {}
 
     if routes is None:
-        from open_pulse_sources.service.api import router  # noqa: PLC0415
+        from open_pulse_sources.service.api import router
 
         routes = router.routes
 
@@ -149,7 +149,7 @@ def _build_registry(routes: Any = None) -> RouteRegistry:
                 ),
                 None,
             )
-        except Exception:  # noqa: BLE001 — a bad hint must not break the server
+        except Exception:
             logger.debug("mcp: could not resolve ingest body for %s", name)
         if model is None:
             ingestable[name] = IngestSpec(index=name, model="?", id_field=None)
@@ -191,7 +191,7 @@ class _ApiCaller:
 
     def _resolve_app(self) -> Any:
         if self._app is None:
-            from open_pulse_sources.service.app import app  # noqa: PLC0415
+            from open_pulse_sources.service.app import app
 
             self._app = app
         return self._app
@@ -204,7 +204,7 @@ class _ApiCaller:
         json_body: dict[str, Any] | None = None,
         params: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        import httpx  # noqa: PLC0415
+        import httpx
 
         token = os.getenv("API_TOKEN")
         if not token:
@@ -227,7 +227,7 @@ class _ApiCaller:
                 response = await client.request(
                     method, path, json=json_body, params=_clean_params(params),
                 )
-            except Exception as exc:  # noqa: BLE001 — surfaced to the agent
+            except Exception as exc:
                 return {"error": "request_failed", "detail": f"{type(exc).__name__}: {exc}"}
 
         return _unwrap(response, method, path)
@@ -244,10 +244,10 @@ def _unwrap(response: Any, method: str, path: str) -> dict[str, Any]:
     """Normalise an HTTP response into an agent-readable dict."""
     try:
         payload = response.json()
-    except Exception:  # noqa: BLE001
+    except Exception:
         payload = {"raw": response.text[:2000]}
 
-    if response.status_code >= 400:  # noqa: PLR2004 — HTTP client-error boundary
+    if response.status_code >= 400:
         detail = payload.get("detail") if isinstance(payload, dict) else payload
         return {
             "error": f"http_{response.status_code}",
@@ -259,13 +259,13 @@ def _unwrap(response: Any, method: str, path: str) -> dict[str, Any]:
     return payload
 
 
-def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915
+def build_server(app: Any = None) -> Any:
     """Construct the full-API MCP server.
 
     ``app`` is resolved lazily from ``service.app`` when a tool first runs;
     pass one explicitly to point the tools at a different app (the tests do).
     """
-    from fastmcp import FastMCP  # noqa: PLC0415
+    from fastmcp import FastMCP
 
     registry = _build_registry(getattr(app, "routes", None))
     api = _ApiCaller(app)
@@ -276,7 +276,7 @@ def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915
     # --- discovery ---------------------------------------------------------
 
     @mcp.tool(tags={"indices", "discovery"}, annotations=read_only)
-    async def list_indices(sources_only: bool = False) -> dict[str, Any]:  # noqa: FBT001, FBT002 — named MCP arg
+    async def list_indices(sources_only: bool = False) -> dict[str, Any]:
         """List every index, with the operations each one supports.
 
         Call this first. It merges the federated store manifest with the live
@@ -308,7 +308,7 @@ def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915
     # --- search ------------------------------------------------------------
 
     @mcp.tool(tags={"indices", "search"}, annotations=read_only)
-    async def search_index(  # noqa: PLR0913 — mirrors IndexSearchRequest's fields
+    async def search_index(
         index: str,
         query: str,
         top_k: int = 10,
@@ -390,7 +390,7 @@ def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915
         index: str,
         items: list[str] | None = None,
         limit: int | None = None,
-        refresh: bool = False,  # noqa: FBT001, FBT002 — named MCP arg
+        refresh: bool = False,
     ) -> dict[str, Any]:
         """Pull records into an index. Returns a job id — this runs async.
 
@@ -454,7 +454,7 @@ def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915
     # --- SNSF faceted search ------------------------------------------------
 
     @mcp.tool(tags={"indices", "search", "snsf"}, annotations=read_only)
-    async def snsf_grants(  # noqa: PLR0913 — mirrors the route's filter surface
+    async def snsf_grants(
         q: str | None = None,
         institution: list[str] | None = None,
         scheme: list[str] | None = None,
@@ -527,7 +527,7 @@ def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915
 
     @mcp.tool(tags={"feedback"},
               annotations={"readOnlyHint": False, "destructiveHint": False})
-    async def submit_feedback(  # noqa: PLR0913 — mirrors FeedbackRequest's fields
+    async def submit_feedback(
         kind: str,
         summary: str,
         detail: str = "",
@@ -538,7 +538,7 @@ def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915
         steps: list[str] | None = None,
         tool: str | None = None,
         arguments: dict[str, Any] | None = None,
-        reproducible: bool = True,  # noqa: FBT001, FBT002 — named MCP arg
+        reproducible: bool = True,
         reporter: str | None = None,
     ) -> dict[str, Any]:
         """Report a problem with these tools, their definitions, or their data.
@@ -582,7 +582,7 @@ def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915
             `id` and `stored_at`, or an `error` explaining what the report still
             needs to be actionable.
         """
-        from open_pulse_sources.service import feedback as store  # noqa: PLC0415
+        from open_pulse_sources.service import feedback as store
 
         reproduction = None
         if observed or expected:
@@ -635,7 +635,7 @@ def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915
             subject: Exact-match filter on the reported subject.
             limit: Maximum records to return.
         """
-        from open_pulse_sources.service import feedback as store  # noqa: PLC0415
+        from open_pulse_sources.service import feedback as store
 
         records = store.query(
             kind=kind, severity=severity, subject=subject, limit=limit,
@@ -653,7 +653,7 @@ def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915
         Args:
             feedback_id: The `id` returned by `submit_feedback`.
         """
-        from open_pulse_sources.service import feedback as store  # noqa: PLC0415
+        from open_pulse_sources.service import feedback as store
 
         record = store.get(feedback_id)
         if record is None:
@@ -698,8 +698,8 @@ def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915
                   annotations=destructive)
         async def reset_index(
             index: str,
-            wipe_qdrant: bool = True,  # noqa: FBT001, FBT002 — named MCP arg
-            wipe_cache: bool = False,  # noqa: FBT001, FBT002 — named MCP arg
+            wipe_qdrant: bool = True,
+            wipe_cache: bool = False,
         ) -> dict[str, Any]:
             """DESTRUCTIVE. Delete one index's local store and vectors.
 
@@ -719,8 +719,8 @@ def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915
         @mcp.tool(tags={"indices", "maintenance", "destructive"},
                   annotations=destructive)
         async def reset_all_indices(
-            wipe_qdrant: bool = True,  # noqa: FBT001, FBT002 — named MCP arg
-            wipe_cache: bool = False,  # noqa: FBT001, FBT002 — named MCP arg
+            wipe_qdrant: bool = True,
+            wipe_cache: bool = False,
         ) -> dict[str, Any]:
             """DESTRUCTIVE. Wipe EVERY index in one call.
 
@@ -749,7 +749,7 @@ def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915
         tags={"indices"},
     )
     async def indices_resource() -> str:
-        import json  # noqa: PLC0415 — kept local; the resource is rarely read
+        import json
 
         return json.dumps(await list_indices.fn(), indent=2, ensure_ascii=False)
 
@@ -758,7 +758,7 @@ def build_server(app: Any = None) -> Any:  # noqa: C901, PLR0915
     # descriptions teaching the range-read cost model, which an auto-generated
     # wrapper would lose.
     try:
-        from open_pulse_sources.index._rete.mcp import (  # noqa: PLC0415
+        from open_pulse_sources.index._rete.mcp import (
             build_server as build_rete,
         )
 

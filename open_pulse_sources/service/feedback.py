@@ -155,7 +155,7 @@ def validate_reproduction(
         raise FeedbackError(message)
 
 
-def submit(  # noqa: PLR0913 — one parameter per stored field
+def submit(
     *,
     kind: str,
     summary: str,
