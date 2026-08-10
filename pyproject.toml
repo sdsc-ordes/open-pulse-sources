@@ -35,6 +35,18 @@ dependencies = [
     "uvicorn[standard]==0.34.3",
     "pydantic==2.11.7",
     "pydantic-ai>=1.0.15",
+    # Upper bound on a *transitive* dep, because pydantic-ai's metadata is
+    # under-constrained: pydantic-ai-slim declares `opentelemetry-api>=1.28.0`
+    # with no ceiling, but imports `opentelemetry._events`, which 1.44.0
+    # removed (1.43.0 still has it). A fresh resolve therefore installs a
+    # combination where `import pydantic_ai` raises ModuleNotFoundError.
+    # `uv.lock` happened to pin 1.42.1, so CI and locked installs never saw
+    # it — only non-locked installs did, including the devcontainer's own
+    # postCreateCommand and anything that pip-installs this package (GME
+    # consumes it as a library). Drop this once pydantic-ai stops importing
+    # the private `_events` module, or once the pydantic==2.11.7 pin is
+    # relaxed enough to reach a pydantic-ai that has.
+    "opentelemetry-api<1.44",
     "requests>=2.33.0",
     "httpx",
     "aiohttp>=3.14.0",
