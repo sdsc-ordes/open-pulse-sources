@@ -4,12 +4,31 @@ Operating contract for autonomous and semi-autonomous coding agents working
 in this repository. Goal: safe, reproducible contributions with minimal
 human back-and-forth.
 
+## Workspace and branches
+
+`AGENTS.md` is the agent guide; do not maintain tool-specific instruction copies.
+This independent repository lives at `dev/open-pulse-sources` inside GME for
+local development. Both checkouts use `feat/2026-11-refactor`, but their histories
+and commits remain separate. The older `feat/extractor-service-boundary` branch
+is a retained reference, not the current working branch.
+
+Keep work local unless publication is explicitly requested. GME records the
+tested sources commit/version in `config/services/sources.lock.json`. After
+committing here, deliberately update that parent lock and run its pairing checks;
+documentation-only commits also change the revision verified by setup. Never
+copy this repository's code back into GME or add it to the parent's Git index.
+
+From GME, `just sources-setup` fetches/verifies the pinned checkout,
+`just sources-check` validates it offline, and `just sources-smoke` exercises
+the built images over HTTP with temporary stores. Remote CI requires the pinned
+commit to be published first; local setup does not push or publish anything.
+
 ## What this repo is
 
 The **RAG source-index layer** of the Open Pulse ecosystem: ingest → DuckDB
 → embed → Qdrant pipelines for ~30 scholarly/code sources, a federated
-cross-index search layer, and a FastAPI **management API**
-(`/v2/manifest` + `/v2/indices/*`). It was split out of the
+cross-index search layer, and a FastAPI **retrieval and management API**
+(`/v2/manifest`, `/v2/indices/*`, `/v2/retrieval/*`, `/v2/extractor/*`). It was split out of the
 `git-metadata-extractor` (GME) monolith (2026-07-02, extracted at GME
 commit `64f1d14`). The split record and its hardening backlog live in the
 GME repository (`CHANGELOG.md` + `dev/split-rag-indices/`); skim them
@@ -43,8 +62,13 @@ open_pulse_sources/
     api.py                     /v2/manifest + /v2/indices/* routes (verbatim from GME)
     auth.py                    bearer API_TOKEN, fails closed
     api_models.py              request/response contracts (batch + query caps)
+    retrieval.py               bounded provider search/hydration/lineage operations
+    extractor.py               source facts and opt-in ensure-indexed submission
+    extractor_*.py             lookup, concept and indexing-job implementations
     indices/                   per-index ingest/search runners, job store, stats,
                                compact, reset
+  retrieval/                   migrated retrieval providers, query embedding,
+                               filtering, reranking, hydration and lineage
   common/                      helpers copied from GME v2 (canonicalization,
                                ProviderCache, URL detection, ORCID stack).
                                GME keeps its own originals — do not assume sync.
@@ -54,7 +78,8 @@ config/index/*.yaml            per-index config; resolved CWD-relative (known wa
 config/seeds/<name>.txt        seed lists for the reingest driver ($SEEDS_DIR overrides)
 scripts/                       reingest driver, monolith→split migration,
                                check_import_closure.py (import guard)
-tests/index/, tests/service/   the two suites; non-live by default
+tests/index/, tests/service/   index and HTTP API tests; non-live by default
+tests/retrieval/, tests/dependents/  migrated retrieval and scraper tests
 tools/image/Dockerfile         service image  ·  tools/deploy/  compose stack
 ```
 
@@ -93,7 +118,7 @@ explicitly asked. Fail fast naming the missing variable (never its value).
 
 ## Testing & CI
 
-- `just test` runs both suites with `-m 'not live_provider and not
+- `just test` runs the test suites with `-m 'not live_provider and not
   llm_integration'`. Live-provider and LLM tests are opt-in markers.
 - `tests/service/conftest.py` seeds `API_TOKEN` for route tests; index
   tests need no credentials.
@@ -101,8 +126,11 @@ explicitly asked. Fail fast naming the missing variable (never its value).
   non-live suite → Docker build → in-container smoke (`/health`,
   fail-closed auth, authenticated `/v2/manifest`) → publish to
   `ghcr.io/<owner>/open-pulse-sources` (`latest` from main, branch tags,
-  `sha-*` for pinning). Lint/type gates are intentionally absent for now
-  (~2k inherited ruff findings).
+  `sha-*` for pinning). Ruff runs against the configured baseline, and a wheel
+  package-data guard checks SQL assets. A full type-checking gate remains future work.
+- GME's reusable `sources-contract.yml` also tests this exact commit against
+  its HTTP client and separately built images. The production extractor must
+  continue to import and run without this package or any index libraries.
 
 ## Cross-repo HTTP contract (GME)
 
@@ -131,9 +159,9 @@ explicitly asked. Fail fast naming the missing variable (never its value).
 - Keep diffs minimal and scoped; preserve existing style and conventions.
 - Do not rename or move public modules (see contract above) without an
   explicit request.
-- New runtime assets (`.sql`, `.yaml`, templates) currently do NOT ship in
-  wheels (known P0 gap) — if you add one, extend the packaging fix, not
-  just the source tree.
+- SQL runtime assets ship through setuptools package-data and are checked in
+  CI. For new asset types, extend packaging and its checks deliberately. Index
+  YAML remains deployment configuration copied into the service image.
 - Store schema changes must keep `storage/schema.sql`, the DuckDB store
   bootstrap, and existing on-disk stores compatible (or ship an explicit
   migration in `scripts/`).
@@ -142,11 +170,14 @@ explicitly asked. Fail fast naming the missing variable (never its value).
 
 ## Known gaps (do not re-discover)
 
-Tracked as task briefs in the GME repo (`dev/split-rag-indices/`):
-wheel package-data (01), unpublished release/pinning (02), lint/type CI
-gates (03), cross-repo contract tests + stale HF config import (04),
-single-writer boundary (05), snapshot read-path completion (06), migration
-script hardening (07), config ownership + stale docs/recipes (08).
+Historical task briefs live in GME's `dev/split-rag-indices/`. Do not treat that
+original backlog as current status: SQL package-data checks, baseline lint,
+the HTTP boundary, paired-service tests and configuration ownership have been
+implemented. Remaining release work includes publishing the tested revision
+and selecting an immutable deployment image. Full type checking, snapshot
+read-path coverage, migration hardening and stale recipes need a fresh code
+audit before declaring them complete. Single-process writer coordination is
+still required; do not increase workers to bypass this constraint.
 
 ## Reporting contract
 
