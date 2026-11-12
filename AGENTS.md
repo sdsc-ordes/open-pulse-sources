@@ -15,10 +15,10 @@ commit `64f1d14`). The split record and its hardening backlog live in the
 GME repository (`CHANGELOG.md` + `dev/split-rag-indices/`); skim them
 before making structural changes here.
 
-GME still consumes this repo **as an installed library** (its read-side RAG
-providers import `open_pulse_sources.*` directly) and shares runtime state
-with it (Qdrant collections, DuckDB stores). That creates cross-repo
-contract obligations — see "Cross-repo contract" below.
+GME now consumes this repository as an HTTP service. It no longer installs
+this package or opens index files. The local independent checkout may live at
+`dev/open-pulse-sources` inside GME, ignored by the parent Git repository.
+Keep commits and environments separate.
 
 ## Code map
 
@@ -104,27 +104,27 @@ explicitly asked. Fail fast naming the missing variable (never its value).
   `sha-*` for pinning). Lint/type gates are intentionally absent for now
   (~2k inherited ruff findings).
 
-## Cross-repo contract (GME) — read before refactoring
+## Cross-repo HTTP contract (GME)
 
-1. **Module paths are semi-public API.** GME imports, among others:
-   `index._rcp.*`, `index._shared.doi`, `index._federated.*`,
-   `index.openalex.vector.qdrant_store`, per-index `config` /
-   `embed.pipeline` (collection constants) / `storage.duckdb_store` /
-   `paths`, `index.snsf.facet_query`. Renaming or moving these breaks the
-   extractor at import time (or worse, silently — several GME providers
-   swallow ImportError and disable themselves). Check GME's
-   `grep -r "open_pulse_sources" src/` before moving anything.
-2. **Runtime contract**: Qdrant collection names + payload shapes,
-   `<INDEX_DATA_DIR>/<name>/duckdb/` paths and `.ro.duckdb` snapshots, RCP
-   endpoints, and the `/v2` route prefix of the service API. Changing any
-   of these requires a coordinated GME change and a compatibility note.
-3. **Route compatibility**: `/v2/manifest` and `/v2/indices/*` must keep
-   their paths/methods/status codes — GME's old consumers were repointed
-   host-only.
-4. DuckDB is effectively **single-writer per store file**: bulk ingest
-   belongs to this service; GME may hold read connections and (opt-in)
-   auto-ingest writers. Don't add new write paths without checking the
-   single-writer plan in the GME repo (`dev/split-rag-indices/05-*.md`).
+1. Existing `/v2/manifest` and `/v2/indices/*` routes retain their public
+   methods and response contracts. The new `/v2/retrieval/*` and
+   `/v2/extractor/*` routes replace GME's former in-process index readers.
+2. Retrieval owns query embedding, filtering, reranking, hydration, lineage
+   and federated lookup. GME owns ontology mapping and graph validation.
+   Never import GME from this service or expose arbitrary SQL/callable names.
+3. New operation inputs are Pydantic-validated and bounded; every new route
+   requires the existing bearer authentication. Sanitize backend exceptions.
+4. Sources owns all index config and files. It is the only index writer;
+   run one worker while job coordination and DuckDB locks are process-local.
+   New ensure-indexed jobs share existing GitHub writer locks and shutdown
+   drains jobs before closing retrieval resources.
+5. Source responses identify the actual running service build. Missing
+   metadata must never fabricate a snapshot. Software build identity is not
+   an immutable export version for all upstream data.
+6. Tests cover the HTTP boundary and migrated retrieval under `tests/service`,
+   `tests/retrieval` and `tests/dependents`. Use fake/temporary stores, never
+   live ingest/embed/reset. The Docker image uses the frozen dependency lock;
+   the locked DuckDB version matters for existing migration SQL.
 
 ## Editing rules
 

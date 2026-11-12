@@ -107,27 +107,40 @@ Key environment variables (full annotated list in
 
 ## Relationship to git-metadata-extractor
 
-GME consumes this repo two ways:
+The service-boundary development branch makes this repository the sole owner
+of index retrieval and storage. GME calls authenticated HTTP adapters and no
+longer installs `open_pulse_sources` or opens DuckDB/Qdrant itself.
 
-1. **As a Python library** (`open_pulse_sources`) — its read-side RAG
-   providers import the retrieval layer (Qdrant stores, RCP clients,
-   configs, DuckDB readers) directly. Treat module paths GME imports as
-   semi-public API: do not move them without checking GME first.
-2. **As a service** — the routes above, plus the shared runtime contract:
-   Qdrant collection names + payload shapes, `<INDEX_DATA_DIR>/<name>/`
-   store paths and `.ro.duckdb` snapshots, and RCP endpoints.
+- `/v2/retrieval/{provider}/{method}` supplies existing tool-facing search,
+  hydration, lineage, federated lookup and SNSF grants behavior.
+- `/v2/extractor/*` supplies bounded category ancestry, exact affiliation
+  lookups, EPFL concept/enrichment facts, and opt-in ensure-indexed jobs.
+- Existing `/v2/manifest` and `/v2/indices/*` routes remain compatible.
+- Successful responses identify the running service build for extraction
+  provenance; the build version is not a frozen snapshot of upstream records.
+- Authentication uses this service's `API_TOKEN`. GME sends it as
+  `SOURCES_API_TOKEN` to its configured `SOURCES_API_URL`.
 
-The split from the GME monolith (completed 2026-07-02, code extracted at
-GME commit `64f1d14`) is documented in the GME repository — see its
-`CHANGELOG.md` and the hardening task briefs under
-`dev/split-rag-indices/`. [`AGENTS.md`](AGENTS.md) is the operating guide
-for coding agents working in this repo.
+Local GME development places this independent checkout at
+`dev/open-pulse-sources`; it is not committed into GME. This branch's version
+is `0.2.0.dev0`, not a published release. Published `0.1.2` lacks the new routes.
+
+Keep sources at **one worker** while using DuckDB and process-local job locks.
+The new ensure-indexed jobs share locks with existing GitHub ingest jobs, and
+shutdown drains jobs before closing retrieval clients. Extractor containers
+must not mount the index volume. Ingest/reset/re-embedding remain explicit
+operator actions; this migration does not modify existing index contents.
+
+The Dockerfile installs `uv.lock` with `uv sync --frozen --no-dev`, including
+its tested DuckDB version. Do not replace this with an unbounded install:
+newer DuckDB releases may reject migration SQL before a provider is available.
 
 ## Repository layout
 
 ```
 open_pulse_sources/
   index/        per-index pipelines + _federated/, _rcp/, _shared/, _snapshot
+  retrieval/    source-owned retrieval adapters migrated from GME
   service/      FastAPI management API (api, app, auth, api_models, indices/)
   common/       shared helpers copied from GME v2 (canonicalization, cache, …)
   module/       dependents scraper + EPFL Graph client

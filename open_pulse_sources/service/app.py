@@ -10,6 +10,7 @@ requires ``Authorization: Bearer <API_TOKEN>`` and fails closed when
 """
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
 from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as package_version
 
@@ -17,11 +18,28 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from open_pulse_sources.service.api import router
+from open_pulse_sources.service.extractor import (
+    close_extractor_jobs,
+    router as extractor_router,
+)
+from open_pulse_sources.service.retrieval import (
+    close_retrieval_providers,
+    router as retrieval_router,
+)
 
 try:
     _VERSION = package_version("open-pulse-sources")
 except PackageNotFoundError:
     _VERSION = "unknown"
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        yield
+    finally:
+        await close_extractor_jobs(app.state)
+        await close_retrieval_providers(app.state)
+
 
 app = FastAPI(
     title="Open Pulse Sources",
@@ -32,8 +50,19 @@ app = FastAPI(
         "prefix for drop-in compatibility."
     ),
     version=_VERSION,
+    lifespan=lifespan,
 )
 app.include_router(router)
+app.include_router(extractor_router)
+app.include_router(retrieval_router)
+
+
+@app.middleware("http")
+async def source_version_header(request: Request, call_next):
+    response = await call_next(request)
+    if response.status_code < 400 and _VERSION != "unknown":
+        response.headers["X-Open-Pulse-Sources-Version"] = _VERSION
+    return response
 
 
 @app.get("/health", tags=["Service"])
