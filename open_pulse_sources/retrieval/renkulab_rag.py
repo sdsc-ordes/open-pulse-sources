@@ -187,7 +187,7 @@ class RenkulabRagProvider:
     ) -> list[dict[str, Any]]:
         out: list[dict[str, Any]] = []
         for entity_type, collection in targets:
-            if not self._store.client.collection_exists(collection):
+            if not await asyncio.to_thread(self._store.client.collection_exists, collection):
                 logger.info(
                     "%s: collection %s missing — skipping",
                     _LOG_LABEL, collection,

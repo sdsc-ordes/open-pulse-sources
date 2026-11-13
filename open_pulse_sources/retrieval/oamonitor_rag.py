@@ -96,7 +96,7 @@ class OamonitorRagProvider:
             )
             return []
         collection = qdrant_collection_for(entity_type)
-        if not self._store.client.collection_exists(collection):
+        if not await asyncio.to_thread(self._store.client.collection_exists, collection):
             logger.info(
                 "%s: collection %s missing — returning [] without indexing",
                 _LOG_LABEL, collection,

@@ -230,7 +230,7 @@ class HuggingFaceRagProvider:
             return []
         # Skip when missing — upstream `QdrantStore.search` would lazily
         # create an empty collection otherwise.
-        if not self._store.client.collection_exists(qdrant_collection):
+        if not await asyncio.to_thread(self._store.client.collection_exists, qdrant_collection):
             logger.info(
                 "%s: collection %s missing — returning [] without indexing",
                 _LOG_LABEL, qdrant_collection,

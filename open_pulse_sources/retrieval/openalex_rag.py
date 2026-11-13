@@ -132,7 +132,7 @@ class OpenAlexRagProvider:
         if collection not in PER_ENTITY_COLLECTIONS:
             logger.warning("%s: unknown collection %r", _LOG_LABEL, collection)
             return []
-        if not self._store.client.collection_exists(collection):
+        if not await asyncio.to_thread(self._store.client.collection_exists, collection):
             logger.info(
                 "%s: collection %s missing — returning [] without indexing",
                 _LOG_LABEL, collection,

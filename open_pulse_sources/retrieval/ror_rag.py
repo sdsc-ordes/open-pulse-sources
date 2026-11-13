@@ -129,7 +129,7 @@ class RorRagProvider:
         # Skip if the per-scope collection is missing (e.g. only worldwide
         # is built). The upstream store raises FileNotFoundError otherwise.
         collection_name = self._store.collection_name(scope_mode)
-        if not self._store.client.collection_exists(collection_name):
+        if not await asyncio.to_thread(self._store.client.collection_exists, collection_name):
             logger.info(
                 "%s: collection %s missing — returning [] without indexing",
                 _LOG_LABEL, collection_name,

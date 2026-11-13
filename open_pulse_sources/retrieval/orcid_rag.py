@@ -117,7 +117,7 @@ class OrcidRagProvider:
         # Skip the call entirely if the indexed collection doesn't exist —
         # the upstream store would otherwise lazily *create* it.
         collection_name = self._store.collection(entity_type)
-        if not self._store.client.collection_exists(collection_name):
+        if not await asyncio.to_thread(self._store.client.collection_exists, collection_name):
             logger.info(
                 "%s: collection %s missing — returning [] without indexing",
                 _LOG_LABEL, collection_name,

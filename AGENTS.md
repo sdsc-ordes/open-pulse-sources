@@ -165,6 +165,13 @@ callables; no ingest/reset/ensure-indexed tools belong in MCP. Source facts stay
 here, while ontology/context/browser tools stay in GME. See
 [docs/mcp.md](docs/mcp.md) for connection, catalog and extension instructions.
 
+Qdrant preflight I/O belongs off the event loop. Cached retrieval providers opt
+common RCP clients into `start()`/`aclose()` connection pools owned by the service
+loop; standalone clients remain scoped for CLI calls across event loops. Preserve
+both lifetimes and single-worker writer coordination. Reproduce synthetic read
+concurrency with `python scripts/benchmark_concurrency.py`; limits and measured
+results are documented in [docs/performance.md](docs/performance.md).
+
 - Keep diffs minimal and scoped; preserve existing style and conventions.
 - Do not rename or move public modules (see contract above) without an
   explicit request.

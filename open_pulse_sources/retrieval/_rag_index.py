@@ -164,7 +164,7 @@ class SingleCollectionRagProvider:
 
         if not isinstance(query, str) or not query.strip():
             return []
-        if not self._store.client.collection_exists(collection):
+        if not await asyncio.to_thread(self._store.client.collection_exists, collection):
             logger.info(
                 "%s: collection %s missing — returning [] without indexing",
                 label,

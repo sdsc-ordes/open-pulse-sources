@@ -97,7 +97,7 @@ class ZenodoRagProvider:
     ) -> list[dict[str, Any]]:
         if not isinstance(query, str) or not query.strip():
             return []
-        if not self._store.client.collection_exists(ZENODO_COLLECTION):
+        if not await asyncio.to_thread(self._store.client.collection_exists, ZENODO_COLLECTION):
             logger.info(
                 "%s: collection %s missing — returning [] without indexing",
                 _LOG_LABEL, ZENODO_COLLECTION,

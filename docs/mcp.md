@@ -5,7 +5,7 @@ Protocol (MCP) catalog at `http://localhost:8080/mcp/`. FastMCP 2.13.0.2 serves
 Streamable HTTP inside the same FastAPI application and process as the `/v2`
 API. No additional service or port is needed.
 
-This is part of the local `0.2.0.dev1` development build, not published sources
+This is part of the local `0.2.0.dev2` development build, not published sources
 `0.1.2`. GME's existing agent tools and HTTP adapters remain available and
 unchanged. GME can adopt MCP later without moving index code into the extractor.
 
@@ -109,6 +109,10 @@ Calls validate bounded Pydantic inputs and have a 120-second handler timeout.
 Invalid arguments and backend failures produce sanitized MCP errors. Treat an
 unavailable lookup separately from an empty result, and inspect operation-level
 status/error fields where present.
+
+Multiple calls can run concurrently on one client connection. See
+[concurrent-read performance](performance.md) for connection pooling, measured
+dispatch improvements, the offline benchmark and deployment limits.
 
 MCP exposes no ingest, reset, compact or ensure-indexed job submission. These
 remain explicit HTTP/operator actions. Context and ontology tools, repository

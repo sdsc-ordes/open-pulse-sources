@@ -25,6 +25,7 @@ from pydantic import (
     field_validator,
 )
 
+from open_pulse_sources.index._rcp._http_client import RCPHttpClient
 from open_pulse_sources.service.auth import verify_token
 
 logger = logging.getLogger(__name__)
@@ -140,18 +141,40 @@ async def _provider(state, name):
     )
     if result is None:
         raise HTTPException(503, "Source retrieval is unavailable")
+    try:
+        for client in _rcp_clients(result):
+            client.start()
+    except Exception:
+        await _close_provider_resources([result])
+        raise
     providers[name] = result
     return result
+
+
+def _rcp_clients(provider):
+    # Specialized clients retain their providers' existing lifecycle.
+    return tuple(
+        client for client in (
+            getattr(provider, "_embedder", None),
+            getattr(provider, "_reranker", None),
+        ) if isinstance(client, RCPHttpClient)
+    )
 
 
 async def close_retrieval_providers(state) -> None:
     """Called by the service lifespan; close every cached retrieval resource."""
     providers = getattr(state, "retrieval_providers", {})
+    await _close_provider_resources(providers.values())
+    providers.clear()
+
+
+async def _close_provider_resources(providers) -> None:
     seen = set()
-    for provider in providers.values():
+    for provider in providers:
         for resource in (
             provider,
             getattr(getattr(provider, "_store", None), "client", None),
+            *_rcp_clients(provider),
         ):
             if resource is None or id(resource) in seen:
                 continue
@@ -166,7 +189,6 @@ async def close_retrieval_providers(state) -> None:
                         await result
                 except Exception:
                     logger.warning("Retrieval resource cleanup failed")
-    providers.clear()
 
 
 RETRIEVAL_INPUTS: dict[tuple[str, str], type[InputModel]] = {}

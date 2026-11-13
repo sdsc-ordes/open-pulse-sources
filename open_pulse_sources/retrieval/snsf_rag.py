@@ -180,7 +180,7 @@ class SnsfRagProvider:
 
         # Skip if the per-scope collection is missing.
         collection_name = self._store.collection_name(scope_mode)
-        if not self._store.client.collection_exists(collection_name):
+        if not await asyncio.to_thread(self._store.client.collection_exists, collection_name):
             logger.info(
                 "%s: collection %s missing — returning [] without indexing",
                 _LOG_LABEL, collection_name,
