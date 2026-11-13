@@ -169,43 +169,53 @@ async def close_retrieval_providers(state) -> None:
     providers.clear()
 
 
+RETRIEVAL_INPUTS: dict[tuple[str, str], type[InputModel]] = {}
+
+
+async def execute_retrieval(name: str, method: str, payload: InputModel, state) -> RetrievalResponse:
+    async def run():
+        args = payload.model_dump(exclude_unset=True)
+        if name == "huggingface" and method == "lineage":
+            from open_pulse_sources.retrieval.huggingface_rag import lineage
+
+            return await lineage(**args)
+        provider = await _provider(state, name)
+        if args.get("top_k", "absent") is None:
+            args.pop("top_k")
+        if name == "snsf_grants":
+            from open_pulse_sources.index.snsf.facet_query import GrantFilters
+
+            args["filters"] = GrantFilters(**args["filters"])
+            return await asyncio.to_thread(provider.search, **args)
+        return await getattr(provider, method)(**args)
+
+    try:
+        data = await asyncio.wait_for(run(), timeout=120)
+        if name == "federated" and isinstance(data, dict) and data.get("errors"):
+            data = {
+                **data,
+                "errors": dict.fromkeys(
+                    data["errors"], "Source retrieval unavailable",
+                ),
+            }
+        return RetrievalResponse(
+            data=jsonable_encoder(data), service_version=service_version(),
+        )
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.warning(
+            "Retrieval %s.%s unavailable (%s)", name, method, type(exc).__name__,
+        )
+        raise HTTPException(503, "Source retrieval is unavailable") from None
+
+
+
 def _register(name, method, input_type):
+    RETRIEVAL_INPUTS[name, method] = input_type
+
     async def endpoint(payload, request: Request):
-        async def run():
-            args = payload.model_dump(exclude_unset=True)
-            if name == "huggingface" and method == "lineage":
-                from open_pulse_sources.retrieval.huggingface_rag import lineage
-
-                return await lineage(**args)
-            provider = await _provider(request.app.state, name)
-            if args.get("top_k", "absent") is None:
-                args.pop("top_k")
-            if name == "snsf_grants":
-                from open_pulse_sources.index.snsf.facet_query import GrantFilters
-
-                args["filters"] = GrantFilters(**args["filters"])
-                return await asyncio.to_thread(provider.search, **args)
-            return await getattr(provider, method)(**args)
-
-        try:
-            data = await asyncio.wait_for(run(), timeout=120)
-            if name == "federated" and isinstance(data, dict) and data.get("errors"):
-                data = {
-                    **data,
-                    "errors": dict.fromkeys(
-                        data["errors"], "Source retrieval unavailable",
-                    ),
-                }
-            return RetrievalResponse(
-                data=jsonable_encoder(data), service_version=service_version(),
-            )
-        except HTTPException:
-            raise
-        except Exception as exc:
-            logger.warning(
-                "Retrieval %s.%s unavailable (%s)", name, method, type(exc).__name__,
-            )
-            raise HTTPException(503, "Source retrieval is unavailable") from None
+        return await execute_retrieval(name, method, payload, request.app.state)
 
     endpoint.__annotations__["payload"] = input_type
     endpoint.__name__ = f"retrieve_{name}_{method}"

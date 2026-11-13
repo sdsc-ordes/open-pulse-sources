@@ -55,6 +55,11 @@ Auth: every route except `/` and `/health` requires
 `Authorization: Bearer <API_TOKEN>` and **fails closed** when `API_TOKEN` is
 unset.
 
+The same application serves a read-only **MCP endpoint at `/mcp/`**, using
+the same bearer token and port 8080. Its curated tools expose indexed retrieval,
+direct source lookups and source facts; HTTP routes and GME's current tools
+remain available. See [MCP setup, tool groups and extension guide](docs/mcp.md).
+
 ## Quickstart (local development)
 
 ```bash
@@ -123,7 +128,7 @@ longer installs `open_pulse_sources` or opens DuckDB/Qdrant itself.
 
 Local GME development places this independent checkout at
 `dev/open-pulse-sources`; it is not committed into GME. This branch's version
-is `0.2.0.dev0`, not a published release. Published `0.1.2` lacks the new routes.
+is `0.2.0.dev1`, not a published release. Published `0.1.2` lacks the new routes.
 
 Keep sources at **one worker** while using DuckDB and process-local job locks.
 The new ensure-indexed jobs share locks with existing GitHub ingest jobs, and
@@ -141,6 +146,7 @@ newer DuckDB releases may reject migration SQL before a provider is available.
 open_pulse_sources/
   index/        per-index pipelines + _federated/, _rcp/, _shared/, _snapshot
   retrieval/    source-owned retrieval adapters migrated from GME
+  mcp_server/   curated read-only tools on the existing service's /mcp/ endpoint
   service/      FastAPI management API (api, app, auth, api_models, indices/)
   common/       shared helpers copied from GME v2 (canonicalization, cache, …)
   module/       dependents scraper + EPFL Graph client

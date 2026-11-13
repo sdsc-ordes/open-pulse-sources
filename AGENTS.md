@@ -69,6 +69,8 @@ open_pulse_sources/
                                compact, reset
   retrieval/                   migrated retrieval providers, query embedding,
                                filtering, reranking, hydration and lineage
+  mcp_server/                  curated read-only MCP catalog and FastMCP transport
+                               mounted at /mcp/ in the existing service
   common/                      helpers copied from GME v2 (canonicalization,
                                ProviderCache, URL detection, ORCID stack).
                                GME keeps its own originals — do not assume sync.
@@ -155,6 +157,13 @@ explicitly asked. Fail fast naming the missing variable (never its value).
    the locked DuckDB version matters for existing migration SQL.
 
 ## Editing rules
+
+MCP shares the existing service process, `API_TOKEN` bearer authentication and
+provider lifecycle. Keep HTTP contracts and GME's current tools intact. Extend
+the bounded Pydantic inputs and `ToolSpec` catalog rather than exposing arbitrary
+callables; no ingest/reset/ensure-indexed tools belong in MCP. Source facts stay
+here, while ontology/context/browser tools stay in GME. See
+[docs/mcp.md](docs/mcp.md) for connection, catalog and extension instructions.
 
 - Keep diffs minimal and scoped; preserve existing style and conventions.
 - Do not rename or move public modules (see contract above) without an

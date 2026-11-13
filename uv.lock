@@ -2546,7 +2546,7 @@ wheels = [
 
 [[package]]
 name = "open-pulse-sources"
-version = "0.2.0.dev0"
+version = "0.2.0.dev1"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
@@ -2554,6 +2554,7 @@ dependencies = [
     { name = "click" },
     { name = "duckdb" },
     { name = "fastapi" },
+    { name = "fastmcp" },
     { name = "graphai-client" },
     { name = "httpx" },
     { name = "huggingface-hub" },
@@ -2590,6 +2591,7 @@ requires-dist = [
     { name = "click", specifier = ">=8.1.0" },
     { name = "duckdb", specifier = ">=1.0" },
     { name = "fastapi", specifier = "==0.136.3" },
+    { name = "fastmcp", specifier = "==2.13.0.2" },
     { name = "graphai-client", specifier = ">=1.16.0" },
     { name = "httpx" },
     { name = "huggingface-hub", specifier = ">=1.2.0" },

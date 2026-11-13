@@ -17,13 +17,18 @@ from importlib.metadata import version as package_version
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from open_pulse_sources.mcp_server.server import create_mcp
 from open_pulse_sources.service.api import router
 from open_pulse_sources.service.extractor import (
     close_extractor_jobs,
+)
+from open_pulse_sources.service.extractor import (
     router as extractor_router,
 )
 from open_pulse_sources.service.retrieval import (
     close_retrieval_providers,
+)
+from open_pulse_sources.service.retrieval import (
     router as retrieval_router,
 )
 
@@ -35,7 +40,8 @@ except PackageNotFoundError:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     try:
-        yield
+        async with app.state.mcp_http.lifespan(app):
+            yield
     finally:
         await close_extractor_jobs(app.state)
         await close_retrieval_providers(app.state)
@@ -55,6 +61,9 @@ app = FastAPI(
 app.include_router(router)
 app.include_router(extractor_router)
 app.include_router(retrieval_router)
+app.state.mcp = create_mcp(app.state)
+app.state.mcp_http = app.state.mcp.http_app(path="/", stateless_http=True, json_response=True)
+app.mount("/mcp", app.state.mcp_http)
 
 
 @app.middleware("http")
