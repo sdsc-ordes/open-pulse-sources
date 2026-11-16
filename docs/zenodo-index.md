@@ -67,7 +67,7 @@ from the [communities index](communities-index.md) by `parent_org`:
 | `all` | every community in the index |
 
 ```bash
-python -m open_pulse_sources.index.communities.cli build   # populate the communities index first
+python -m open_pulse_sources.index.zenodo_communities.cli build   # populate the communities index first
 python -m open_pulse_sources.index.zenodo ingest --scope epfl
 python -m open_pulse_sources.index.zenodo ingest --scope cern
 ```

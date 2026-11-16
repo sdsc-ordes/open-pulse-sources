@@ -4,7 +4,7 @@ A small DuckDB-backed index that enumerates the **Zenodo communities**
 belonging to a set of parent organisations (EPFL, ETH Zürich, CERN,
 CERN openlab). It is the lookup table that lets the
 [Zenodo index](zenodo-index.md) attribute each record to a parent
-organisation. Lives at `src/index/communities/`.
+organisation. Lives at `open_pulse_sources/index/zenodo_communities/`.
 
 ## Why it exists
 
@@ -20,12 +20,12 @@ each slug to a `parent_org`, so:
 ## Architecture
 
 A single DuckDB file at
-`data/index/communities/duckdb/communities.duckdb` with one table,
+`data/index/zenodo_communities/duckdb/zenodo_communities.duckdb` with one table,
 `communities`. There is no embedding / Qdrant layer — this is a plain
 metadata index, queried by exact slug or `parent_org`.
 
 ```
-config/index/communities.yaml
+config/index/zenodo_communities.yaml
         │  parents: epfl / ethz / cern / cern_openlab
         ▼
 ┌─ Build ───────────────────────────────────────────────────────────────┐
@@ -40,7 +40,7 @@ config/index/communities.yaml
 
 ## Config
 
-`config/index/communities.yaml` lists one block per parent org:
+`config/index/zenodo_communities.yaml` lists one block per parent org:
 
 ```yaml
 parents:
@@ -68,21 +68,48 @@ parents:
 ## CLI
 
 ```bash
-python -m open_pulse_sources.index.communities.cli build              # full build (hardcoded + discovery)
-python -m open_pulse_sources.index.communities.cli build --no-discovery   # hardcoded slugs only
-python -m open_pulse_sources.index.communities.cli stats              # row counts per parent_org
+python -m open_pulse_sources.index.zenodo_communities.cli build              # full build (hardcoded + discovery)
+python -m open_pulse_sources.index.zenodo_communities.cli build --no-discovery   # hardcoded slugs only
+python -m open_pulse_sources.index.zenodo_communities.cli stats              # row counts per parent_org
 ```
 
 `build` is idempotent — communities are upserted by `community_id`
-(`zenodo:<slug>`), so overlap between hardcoded and discovered slugs is
+(`https://zenodo.org/communities/<slug>`), so overlap between hardcoded and discovered slugs is
 harmless.
+
+### Bootstrap and coverage
+
+Run from the sources checkout so the default config resolves. Set
+`INDEX_DATA_DIR` explicitly to the index root mounted by the service (for
+example, `/app/data/index` in a container). The CLI creates the database;
+starting the retrieval service does not fetch community metadata. A missing
+index makes `/v2/extractor/zenodo-community` return 503. An empty database is
+not evidence that the source is ready.
+
+For a first build or refresh, point `INDEX_DATA_DIR` at a separate staging
+root and run `build` followed by `stats`. Check the logs for HTTP failures,
+verify the expected curated slugs and parent counts, then close the writer
+and validate the database with a read-only connection. Publish the validated
+file atomically into the service's index root. Preserve an existing database
+and any `.ro.duckdb` snapshot before replacement; retrieval prefers a snapshot
+when present, so an old snapshot must not silently mask a refreshed database.
+Never build directly into a read-only service mount.
+
+The default config scopes discovery to EPFL, ETH Zurich, CERN and CERN
+openlab. Each discovery query is bounded to five pages of 50 results; failed
+curated lookups can fall back to two search pages. No embeddings, Qdrant,
+record downloads or credentials are needed. This is a configured community
+catalog, **not an exhaustive index of all Zenodo communities**. The build
+summary counts upserts per parent, which can overlap; `stats` reports the
+actual distinct stored rows. Record missing slugs, upstream failures and
+query limits alongside a bootstrap's coverage report.
 
 ## Schema
 
 ```sql
 communities (
-    community_id       TEXT PRIMARY KEY,   -- e.g. zenodo:epfl-chili
-    source             TEXT NOT NULL,      -- "zenodo"
+    community_id       TEXT PRIMARY KEY,   -- e.g. https://zenodo.org/communities/epfl-chili
+    source             TEXT NOT NULL,      -- "zenodo_records"
     source_slug        TEXT NOT NULL,      -- the bare Zenodo slug
     parent_org         TEXT,               -- epfl | ethz | cern | cern_openlab
     title              TEXT,
@@ -102,7 +129,7 @@ communities (
 
 ## Federated layer
 
-`src/index/_federated/adapters/communities.py` registers a
+`open_pulse_sources/index/_federated/adapters/zenodo_communities.py` registers a
 DuckDB-backed adapter so the communities index participates in the
-cross-index federated fan-out (registered as `communities` in
-`src/index/_federated/registry.py`).
+cross-index federated fan-out (registered as `zenodo_communities` in
+`open_pulse_sources/index/_federated/registry.py`).
