@@ -165,6 +165,18 @@ callables; no ingest/reset/ensure-indexed tools belong in MCP. Source facts stay
 here, while ontology/context/browser tools stay in GME. See
 [docs/mcp.md](docs/mcp.md) for connection, catalog and extension instructions.
 
+Scholarly Rete inventory lives in `config/scholar-snapshots.json`; the importer
+and reviewed `scholar-upstream.json` keep original publisher/export metadata
+separate from conversion versions and R2/HF object modification dates.
+`service/scholar_snapshots.py` and `mcp_server/scholar_snapshots.py` share the
+authenticated list/inspect/search/query operations. Select catalog IDs, never
+caller-provided paths or URLs. Keep range-only reads, query parsing and process
+limits. Successful record queries retain the complete `{data, service_version,
+snapshots}` envelope in MCP so GME can record the Rete artifact and original
+upstream export; discovery/inspection do not claim record use. Do not replace
+unknown export dates with build/upload dates or silently equate differing mirrors.
+See `docs/scholar-tools.md` and `docs/scholar-catalog.md`.
+
 Qdrant preflight I/O belongs off the event loop. Cached retrieval providers opt
 common RCP clients into `start()`/`aclose()` connection pools owned by the service
 loop; standalone clients remain scoped for CLI calls across event loops. Preserve

@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field, JsonValue, ValidationError
 from open_pulse_sources.mcp_server.catalog import retrieval_tools, source_fact_tools
 from open_pulse_sources.mcp_server.direct import direct_tools
 from open_pulse_sources.mcp_server.discovery import discovery_tools
+from open_pulse_sources.mcp_server.scholar_snapshots import scholar_snapshot_tools
 from open_pulse_sources.mcp_server.spec import ToolSpec
 from open_pulse_sources.service.auth import verify_token
 from open_pulse_sources.service.retrieval import service_version
@@ -40,6 +41,10 @@ class SourceToolResponse(BaseModel):
     service_version: str | None
 
 
+class SnapshotToolResponse(SourceToolResponse):
+    snapshots: list[dict[str, JsonValue]]
+
+
 class SourceTool(Tool):
     spec: ToolSpec = Field(exclude=True)
     state: Any = Field(exclude=True)
@@ -55,10 +60,17 @@ class SourceTool(Tool):
             data = await asyncio.wait_for(
                 self.spec.handler(payload, self.state), timeout=120,
             )
-            response = SourceToolResponse(
-                data=jsonable_encoder(data), service_version=service_version(),
+            response = (
+                SnapshotToolResponse.model_validate(jsonable_encoder(data))
+                if self.spec.returns_envelope else SourceToolResponse(
+                    data=jsonable_encoder(data), service_version=service_version(),
+                )
             )
             return ToolResult(structured_content=response.model_dump(mode="json"))
+        except HTTPException as exc:
+            if self.spec.returns_envelope:
+                raise ToolError(str(exc.detail)) from None
+            raise ToolError("Source lookup unavailable") from None
         except Exception:
             # Do not disclose upstream URLs, credentials or index filesystem paths.
             raise ToolError("Source lookup unavailable") from None
@@ -77,13 +89,14 @@ def create_mcp(state) -> FastMCP:
         *source_fact_tools(),
         *discovery_tools(),
         *direct_tools(),
+        *scholar_snapshot_tools(),
     ]:
         server.add_tool(
             SourceTool(
                 name=spec.name,
                 description=spec.description,
                 parameters=spec.input_model.model_json_schema(),
-                output_schema=SourceToolResponse.model_json_schema(),
+                output_schema=(SnapshotToolResponse if spec.returns_envelope else SourceToolResponse).model_json_schema(),
                 annotations={
                     "readOnlyHint": True,
                     "destructiveHint": False,

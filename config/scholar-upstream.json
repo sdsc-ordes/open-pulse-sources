@@ -1,0 +1,456 @@
+{
+  "ror/ror-v1.54.rete": [
+    {
+      "id": "https://doi.org/10.5281/zenodo.13965926",
+      "title": "ROR data dump",
+      "url": "https://doi.org/10.5281/zenodo.13965926",
+      "version": "v1.54",
+      "date": "2024-10-21",
+      "evidence": [
+        {
+          "source": "rete/data/ror/README.md#sha256=01e13f2092a4673bf8d3ab2708f5fc2ea969370c53a428d176e1e9e2f5bdd207",
+          "field": "original_source",
+          "value": "# ROR (Research Organization Registry) — Parquet\n\nThe ROR data dump v1.54 (2024-10-21, https://ror.org, CC0; Zenodo\n10.5281/zenodo.13965926) converted to Parquet from its schema-v2 JSON.\n\n- `parquet/ror.parquet` — **111,068 organizations**, 18.4 MB. One row per org:\n  `ror_id`, `name`, `status`, `established`, `primary_type`, country + lat/lng +\n  geonames, `website`/`wikipedia`, external ids **`fundref`/`grid`/`isni`/\n  `wikidata`**, and `*_json` for names/locations/links/external_ids/\n  relationships. Builder: `scripts/ror/ror_to_parquet.py`.\n\n**Why it matters:** ROR is the *organization authority* of the scholarly graph.\nIts ids resolve the org ids that appear across the other datasets — `grid`\njoins ORCID/EPFL affiliations, `fundref` joins DataCite funding references,\n`wikidata` joins Wikidata — turning bare org id strings into first-class nodes\nwith names, countries, coordinates and parent/child hierarchy.\n\n## Machine-readable metadata\n\n- **`schema.json`** — JSON Schema (draft 2020-12), 29 fields, `ror_id` required.\n- **`croissant.jsonld`** — MLCommons Croissant 1.0 (mlcroissant-clean): 1\n  FileSet + 1 RecordSet, `ror_id` as key.\n- **`ror.ttl`** — RDF/OWL ontology (`https://w3id.org/rete/ror#`, 155 triples,\n  OWL 2 QL-safe): `Organization` (+ type subclasses) on the **W3C Organization\n  ontology** + schema.org, parent/child via `org:subOrganizationOf`/\n  `hasSubOrganization`, WGS84 geo, FRAPO for funders; `fundref`/`grid`/`isni`/\n  `wikidata` datatype shortcuts are the cross-dataset join keys.\n\nRegenerate schema/croissant with `scripts/ror/make_metadata.py`. Source zip +\nParquet + these three artifacts are mirrored on\n`hf://buckets/katospiegel/rete-public/sources/ror/`.\n"
+        }
+      ]
+    }
+  ],
+  "orcid/orcid.rete": [
+    {
+      "id": "https://orcid.figshare.com/articles/dataset/ORCID_Public_Data_File_2025/30375589/1",
+      "title": "ORCID Public Data File 2025",
+      "url": "https://orcid.figshare.com/articles/dataset/ORCID_Public_Data_File_2025/30375589/1",
+      "version": "2025, deposit version 1",
+      "date": "2025-10-01",
+      "evidence": [
+        {
+          "source": "rete/data/orcid/SOURCES.md#sha256=064643e0e0f4ff40083df65ff8c83531ad9e3860e0b7cfa01270596bf4cb3153",
+          "field": "original_source",
+          "value": "# ORCID Public Data File 2025 — source archives\r\n\r\n- **Source**: https://orcid.figshare.com/articles/dataset/ORCID_Public_Data_File_2025/30375589/1\r\n- **DOI**: 10.23640/07243.30375589.v1\r\n- **License**: CC0 1.0 Universal (public-domain dedication)\r\n- **Snapshot**: all public ORCID records as of 2025-10-01; published 2025-10-20\r\n- **Downloaded**: 2026-07-15\r\n- **Converted**: summaries -> data/orcid/parquet-summaries/{person,work,affiliation,funding} via scripts/orcid/summaries_to_parquet.py (2026-07-15). Activities files kept as source only (full-work phase 2 not run). Local tars deleted after this upload.\r\n\r\n| file | bytes | md5 (figshare) |\r\n|---|---|---|\r\n| ORCID_2025_10_activities_0.tar.gz | 18708829290 | 75505c7d102f4b86fbb3878ec7ff7db2 |\r\n| ORCID_2025_10_activities_1.tar.gz | 16730021178 | 0a84e585a10816c736673276b7393c7b |\r\n| ORCID_2025_10_activities_2.tar.gz | 16235318721 | 0f7156cd7cb0827b29eb5bfbccaa57ef |\r\n| ORCID_2025_10_activities_3.tar.gz | 17982952943 | 31517f8d6694f0d603fe6f5e42c12ee1 |\r\n| ORCID_2025_10_activities_4.tar.gz | 18517862236 | 27811d635c948ff47290e2230827aaec |\r\n| ORCID_2025_10_activities_5.tar.gz | 17609649440 | c9770c316872c4584c4d784a70b4d5c3 |\r\n| ORCID_2025_10_activities_6.tar.gz | 16592198298 | 974cf3115ed06871410715ee1ebf5ab3 |\r\n| ORCID_2025_10_activities_7.tar.gz | 17010878813 | dd9cb16885b2a6c1d633fa62eb4b192c |\r\n| ORCID_2025_10_activities_8.tar.gz | 16392907496 | aae46331f1525dedacbebdcd35db011b |\r\n| ORCID_2025_10_activities_9.tar.gz | 17573838559 | 3c8af5b0692c26d58e82b046fb9387b3 |\r\n| ORCID_2025_10_activities_X.tar.gz | 18051217144 | ee777b7de5d13a435bd42fe81b0371b9 |\r\n| ORCID_2025_10_summaries.tar.gz | 46328319190 | 210edf71f4a2bb44dd33aaa3037b3f17 |\r\n"
+        }
+      ]
+    }
+  ],
+  "epfl-infoscience/epfl-infoscience-2026-07-18.rete": [
+    {
+      "id": "https://infoscience.epfl.ch",
+      "title": "EPFL Infoscience DSpace-CRIS API harvest",
+      "url": "https://infoscience.epfl.ch",
+      "version": null,
+      "date": null,
+      "evidence": [
+        {
+          "source": "rete/data/epfl-infoscience/SOURCES.md#sha256=815b8ec69d4385cd72f0ea2d18280286ea5b648fbed2417de7699707f46024d3",
+          "field": "original_source",
+          "value": "# EPFL Infoscience — source & provenance\n\n- **Source:** EPFL Infoscience, the CRIS/institutional research repository of the\n  École Polytechnique Fédérale de Lausanne (https://infoscience.epfl.ch).\n- **Platform:** DSpace-CRIS. No bulk dump file is published.\n- **License:** all metadata is **CC0 1.0** — see README.md and\n  https://www.epfl.ch/campus/library/services-researchers/infoscience-en/help-infoscience/export-share-and-reuse-infoscience-data-api-oai-exports-etc/\n- **Harvest method:** DSpace-CRIS **REST discover API**\n  `https://infoscience.epfl.ch/server/api/discover/search/objects?dsoType=item&f.entityType=<TYPE>,equals`\n  — pages through every item per entity type (no deep-pagination wall), full\n  metadata map + `authority` relation links. Public; no auth required.\n  (OAI-PMH `/server/oai/openaire4` also exists but is publications-only.)\n- **Entity types harvested** (counts 2026-07): Publication 192,451 · Event 29,262 ·\n  Person 22,663 · Journal 14,735 · OrgUnit 1,422 · Patent 1,896 · Product 812 ·\n  Funding 43.\n- **Harvested with:** `scripts/epfl-infoscience/harvest_rest.py` → `jsonl/<type>.jsonl`.\n- **Converted with:** `scripts/epfl-infoscience/jsonl_to_parquet.py` → `parquet-<type>/`.\n\nSibling of the [epfl-graph] dataset. Joins the rete scholarly graph on `doi`,\n`orcid` (Person), the EPFL `sciper`, and the Infoscience `handle` (20.500.14299/…).\n"
+        }
+      ]
+    }
+  ],
+  "epfl-graph/epfl-graph.rete": [
+    {
+      "id": "https://zenodo.org/records/20306788",
+      "title": "EPFL GraphOntology",
+      "url": "https://zenodo.org/records/20306788",
+      "version": "v1.0.1",
+      "date": null,
+      "evidence": [
+        {
+          "source": "rete/data/epfl-graph/SOURCES.md#sha256=2eed2d7ea5c5b14de7d579f24981a98cc6891c98d15c3d0e9034fa54d9d3fa33",
+          "field": "original_source",
+          "value": "# EPFL GraphOntology — source archives\r\n\r\n- **Source**: https://zenodo.org/records/20306788 (DOI 10.5281/zenodo.20306788), v1.0.1\r\n- **License**: Apache-2.0\r\n- **Downloaded**: 2026-07-15 (graph_ontology verified size+MD5 against the record API: md5:23fa73699ebd536798eaeb38c564a2d2)\r\n- **Files**: graph_ontology_2025-06-26.tar.gz (MySQL dump, 21 tables, 11.35 GB) + concepts_detection_2025-06-26.tar.gz (ES Wikipedia dump, 4.31 GB)\r\n- **Converted**: graph_ontology -> data/epfl-graph/parquet/<Table>/ via scripts/epfl-graph/sql_to_parquet.py; concepts -> data/openaire/parquet-concepts (2026-07-15). Local archives deleted after upload.\r\n"
+        }
+      ]
+    }
+  ],
+  "openaire-2021/openaire-2021.rete": [
+    {
+      "id": "https://zenodo.org/records/4707307",
+      "title": "OpenAIRE Research Graph Dump",
+      "url": "https://zenodo.org/records/4707307",
+      "version": "v3.0",
+      "date": "2021-04-27",
+      "evidence": [
+        {
+          "source": "rete/data/openaire/README.md#sha256=86d87f34e5ad54444064a8d35fd4998674cedbde756eba8bfd2eb09219853a91",
+          "field": "original_source",
+          "value": "# OpenAIRE — Research Graph Dump v3.0 as Parquet\n\nThe complete **OpenAIRE Research Graph Dump v3.0** (Zenodo\n[10.5281/zenodo.4707307](https://zenodo.org/records/4707307), published\n2021-04-27, CC-BY-4.0), converted to zstd Parquet on 2026-07-15 with\n`scripts/openaire/tars_to_parquet.py`. All 19 source tars matched the Zenodo\nrecord by name and size (see `2021/record.json`); every inner part file was\nprocessed with **zero bad lines** across ~1.96 billion rows.\n\nThe source archives were uploaded to the HF bucket\n`hf://buckets/katospiegel/rete-public/sources/openaire/2021-v3.0/` (with\n`SOURCES.md` provenance + MD5 manifest) and then deleted locally — the\nParquet is the canonical local copy.\n\n## Entities (one row per record)\n\n| Entity | Rows | On disk |\n|---|---|---|\n| publication | 124,852,030 | `parquet-publication/` — 226 files, 73.4 GB |\n| dataset | 14,228,362 | `parquet-dataset/` — 26 files, 6.5 GB |\n| otherresearchproduct | 8,760,460 | `parquet-otherresearchproduct/` — 17 files, 3.1 GB |\n| software | 221,817 | `parquet-software/` — 1 file, 0.05 GB |\n| project | 2,850,097 | `parquet-project/` — 6 files, 0.2 GB |\n| organization | 277,330 | `parquet-organization/` — 1 file |\n| datasource | 94,700 | `parquet-datasource/` — 1 file |\n| communities | 11 | `parquet-communities/` — 1 file |\n| **relation** | **1,807,111,110** | `parquet-relation/` — 301 files, 21.7 GB |\n\nThe four result entities share one schema: typed scalars (`id`, `maintitle`,\n`publication_year`, `publisher`, `language_code`, `bestaccessright_label`,\n`programming_language`, …) plus **`pid_doi`** (first DOI in `pid[]`,\nlowercased — joins directly against the DataCite tables' `doi` column);\nevery nested field is a JSON-string column (`author_json`, `instance_json`,\n`subjects_json`, …) with an `extra_json` catc"
+        }
+      ]
+    }
+  ],
+  "dblp/dblp-2026-07-01.rete": [
+    {
+      "id": "https://dblp.org/xml/",
+      "title": "DBLP computer-science bibliography XML dump",
+      "url": "https://dblp.org/xml/",
+      "version": "dblp-2026-07-01.xml.gz",
+      "date": null,
+      "evidence": [
+        {
+          "source": "rete/data/dblp/SOURCES.md#sha256=0249ec938a22c204a3417b418feac733c5e87e10adace73ba4d4d2da628032cc",
+          "field": "original_source",
+          "value": "# DBLP computer-science bibliography — source files\r\n\r\n- **Source**: https://dblp.org/xml/ (dblp XML dump + DTD)\r\n- **License**: CC0 1.0 (Schloss Dagstuhl - Leibniz Center for Informatics)\r\n- **Downloaded**: 2026-07-15\r\n- **Converted**: to Parquet at data/dblp/parquet/{record,authorship} via scripts/dblp/dblp_to_parquet.py (12,751,652 records + 33,755,620 authorships)\r\n- **Note**: the DTD defines the HTML entities used in the XML; keep it beside the .xml.gz for parsing.\r\n\r\n| file | bytes |\r\n|---|---|\r\n| dblp-2023-06-28.dtd | 13134 |\r\n| dblp-2026-07-01.xml.gz | 1080989517 |\r\n"
+        }
+      ]
+    }
+  ],
+  "gotriple/gotriple-2026-01-08.rete": [
+    {
+      "id": "https://zenodo.org/records/18185971",
+      "title": "GoTriple dataset",
+      "url": "https://zenodo.org/records/18185971",
+      "version": null,
+      "date": null,
+      "evidence": [
+        {
+          "source": "rete/data/go-triple/README.md#sha256=9783f3180f1d2c0a3e70500a7d4f2108f302cc70aed9eb629a9d868b37895dd5",
+          "field": "original_source",
+          "value": "https://zenodo.org/records/18185971\n\n<!-- r2-backup -->\n## Storage — mirrored on Cloudflare R2\n\nBuilt artifacts for this dataset are mirrored on Cloudflare R2 (public, HTTP-range served). The local copies were **reclaimed 2026-07-30** to free disk; re-fetch from the URLs below, or rebuild via `scripts/`.\n\nThe `parquet/` layer (**26 files, 5.24 GB**) is mirrored at `https://data.graphplaza.com/go-triple/parquet/` — query it directly with DuckDB (see `data/scholar/PARQUET_QUERY.md`) or re-fetch to rebuild.\n"
+        }
+      ]
+    }
+  ],
+  "ethz-research-collection/ethz-research-collection-2026-07-23.rete": [
+    {
+      "id": "https://www.research-collection.ethz.ch/",
+      "title": "ETH Research Collection OAI-PMH harvest",
+      "url": "https://www.research-collection.ethz.ch/",
+      "version": null,
+      "date": "2026-07-23",
+      "evidence": [
+        {
+          "source": "rete/data/ethz-research-collection/README.md#sha256=19214853d19f00e12359991e506c85ff10ae3bd1c45f6eaf5c87d4e3bdbcebbe",
+          "field": "original_source",
+          "value": "# ethz-research-collection\n\nComplete metadata harvest of the **ETH Research Collection** — the institutional\nrepository of ETH Zürich (DSpace 7.6), covering publications, theses, research\ndata, patents, presentations and more.\n\n- Source page: https://www.research-collection.ethz.ch/\n- Platform: DSpace 7.6 — REST API + OAI-PMH + sitemaps\n- OAI-PMH base: `https://www.research-collection.ethz.ch/server/oai/<context>`\n- OAI docs: https://unlimited.ethz.ch/spaces/RC/pages/194119646/OAI-PMH+interface\n- Snapshot: **2026-07-23** — `completeListSize = 306,835` records (context `all_items`)\n- Downloaded: 2026-07-23\n\n## What we harvested\n\nThe **`all_items`** OAI context (every reviewed item — 306,835 — not just the\n~114k with open full text), in **two** metadata formats:\n\n**`xoai`** — the raw DSpace registry and, on this instance, the **complete dump**.\nBeyond every stored metadata field it embeds two things no other OAI format gives\nand that otherwise require the REST API:\n\n- the **entity relationship graph**: `<relation>` → `isAuthorOfPublication`,\n  `isJournalOfPublication`, `isPub{New,Previous}VersionOfPub`, `isPubCitedByPub`,\n  `isPubReferencesPub`, `isPubHasPartPub`, `isSupervisorOfPublication`, … each\n  carrying the **linked entity UUID** + `virtual::` authority + confidence\n- the **file manifest** (no bytes): `<bundles>/<bundle>/<bitstreams>/<bitstream>`\n  with `name`, `format` (MIME), `size` (bytes), `url` (download link),\n  `checksum` + `checksumAlgorithm` (MD5) — verified to match the REST API exactly\n\ni.e. it is equivalent to `/items/{uuid}?embed=bundles,relationships` **without\ndownloading any dataset/PDF bytes** — the \"full enrichment\" in one cheap,\nresumable OAI stream (no 300k-request REST pass needed).\n\n**`oai_ethz`** — a curated, friendlier crosswalk of the same "
+        }
+      ]
+    }
+  ],
+  "swissubase/swissubase-2026-07-23.rete": [
+    {
+      "id": "https://www.swissubase.ch/en/",
+      "title": "SWISSUbase catalogue metadata",
+      "url": "https://www.swissubase.ch/en/",
+      "version": null,
+      "date": "2026-07-23",
+      "evidence": [
+        {
+          "source": "rete/data/swissubase/README.md#sha256=d88c40d1aae16ad463c48880d8704d77f18c095ca9171c242ad37782a3fa30fd",
+          "field": "original_source",
+          "value": "# swissubase\n\nRaw metadata snapshot of the **SWISSUbase** research-data catalogue — the Swiss\nnational repository for social sciences and humanities data, operated by **FORS**\n(Swiss Centre of Expertise in the Social Sciences) together with DaSCH, UNINE and\nUZH/LaRS.\n\n- Source: https://www.swissubase.ch/en/  (catalogue at `/en/catalogue`)\n- re3data: https://www.re3data.org/repository/r3d100013746\n- Snapshot date: **2026-07-23**\n- Coverage: all publicly catalogued studies + all public dataset versions.\n\n## License / terms\n\nThis directory holds **descriptive catalogue metadata**, harvested from\nSWISSUbase's own public web APIs (the same data the public catalogue serves to\nanonymous visitors). It is **not** the underlying research data.\n\n- **Metadata**: publicly served for discovery. Terms of use:\n  https://www.swissubase.ch/en/terms-of-use  (review before any redistribution).\n- **Data files** are governed *per dataset* by the `usageLicense` field inside\n  each `datasets/*.json`. Most are **Restricted** (bilateral contract with the\n  responsible Data Service Unit), some **Open**, a few **Mixed**. Actual data\n  files are **not** downloaded here — only their names/structure and licence.\n- Attribution: each dataset carries its own `bibliographicalCitation`; cite that.\n  Catalogue attribution: \"SWISSUbase, FORS, Lausanne.\"\n\nIf this becomes a published `.rete`, keep it metadata-only and preserve the\nper-dataset licence + citation.\n\n## Layout\n\n```\ndata/swissubase/\n  README.md\n  SHA256SUMS.txt\n  raw/\n    studies.jsonl                 # every catalogued study (summary record), one JSON/line\n    facets.{en,de,fr,it}.json     # controlled-vocabulary taxonomy (multilingual)\n    schemas/<code>.json           # metadata-schema config per schemaCode (DDI skeleton)\n    datasets/<datasetV"
+        }
+      ]
+    }
+  ],
+  "figshare/figshare-2026-07-25.rete": [
+    {
+      "id": "https://api.figshare.com/v2/oai",
+      "title": "figshare OAI-PMH public corpus harvest",
+      "url": "https://api.figshare.com/v2/oai",
+      "version": null,
+      "date": null,
+      "evidence": [
+        {
+          "source": "rete/data/figshare/README.md#sha256=ebbaddee85c840a1fd6121ff2380b7a63b825bda0de29549a2d153260fde0c15",
+          "field": "original_source",
+          "value": "# figshare — full public corpus (OAI-PMH harvest)\n\nA metadata snapshot of the **entire figshare public corpus** (~8 million research\noutputs across figshare.com + ~150 institutional portals), harvested via\nfigshare's OAI-PMH endpoint.\n\n- Source (OAI-PMH base): <https://api.figshare.com/v2/oai>\n- Repository: <https://figshare.com> (Digital Science) — \"over 8 million research\n  outputs made openly available\" (figshare *About*, Feb 2025).\n- Metadata format: **`oai_datacite`** (DataCite XML) — creators, titles, subjects,\n  rights, publisher, descriptions, and **file download URLs** (`relatedIdentifier`\n  `relationType=\"HasPart\"` → `ndownloader.figshare.com/files/…`). Same schema as\n  `data/datacite`, so it models identically for a graph.\n- Harvest started: **2026-07-23**.\n- Status: **in progress** — see `raw/oai_datacite/_progress.json` and `_harvest.log`.\n\n## Why a harvest, not a dump — and why partition by item-type\n\nfigshare publishes **no bulk dump**; the OAI-PMH service is the only whole-corpus\nchannel. It pages at a **fixed 10 records/request** and exposes **no\n`completeListSize`**, so the corpus must be walked as resumption-token streams, and\nparallelizing means splitting it into disjoint scoped streams. We tested every\npartition axis (2026-07-23):\n\n| Axis | Result |\n|---|---|\n| `set=item_type_N` (`defined_type` keyword) | **RELIABLE** — zero leakage at depth; all 28 shards terminate at clean type-specific counts. **This is the partition used.** |\n| `from`/`until` date windows (`published_date` range) | **UNRELIABLE** — the resumptionToken continuation drops the date scope (page 1 in-window, later pages drift to other years); sparse windows return unrelated data even on page 1. |\n| `set=month_year_MM_YYYY` (`published_date` range) | **BROKEN** — looks fine shallowly "
+        }
+      ]
+    }
+  ],
+  "zenodo-records/zenodo-records-2026-07-10.rete": [
+    {
+      "id": "https://zenodo.org/api/exporter",
+      "title": "Zenodo exporter records XML",
+      "url": "https://zenodo.org/api/exporter",
+      "version": "records-xml-2026-07-10.tar.gz",
+      "date": null,
+      "evidence": [
+        {
+          "source": "rete/data/zenodo/README.md#sha256=69b31b08133d91f938adcff15642bfe94841ecee5cc449e18671ac1beb28ad94",
+          "field": "original_source",
+          "value": "# Zenodo exporter dumps → Parquet\n\nConverts the [Zenodo exporter data files](https://zenodo.org/api/exporter)\n(full-repository snapshots, refreshed monthly) into queryable Parquet **without\never extracting the archives** — tar members are streamed one at a time from the\ncompressed tar, parsed by a process pool, and written as rolling zstd Parquet.\n\nThe exporter publishes 3 rolling versions of each file; **every version is a\nfull snapshot, not a delta** (deletions are reconciled via the `records-deleted`\nledger). We download only the head versions (see `data/zenodo/`), immutable\nversioned URLs, MD5-verified against the API. Metadata is **CC-BY 4.0**.\n\nThe site-wide `records-xml` records are DataCite kernel-4.5 XML, mapped to the\n**same column set as `scripts/datacite/`**, so Zenodo `UNION BY NAME`s with the\nDataCite Parquet and joins the whole research graph (DataCite / OpenAIRE / ORCID\n/ DBLP / OpenCitations) on `doi`. See [[scholar-alignment]] for the hub ontology.\n\n## Results\n\n| Dataset | Rows | Output | Source |\n|---|---|---|---|\n| Metadata (all Zenodo) | ~10M | `parquet-metadata/`, ~zstd | `records-xml-2026-07-10.tar.gz` (5.76 GB / ~40 GB XML) |\n| BLR community | ~0.8M | `parquet-biosyslit/` | `biosyslit-records-json-2026-03-27.tar.gz` (3.35 GB) |\n| Deleted (site-wide) | 1,322,007 | `records-deleted.parquet` | `records-deleted-2026-07-10.csv.gz` |\n| Deleted (BLR) | 344 | `biosyslit-records-deleted.parquet` | `biosyslit-records-deleted-2026-03-27.csv.gz` |\n\n```\npython scripts/zenodo/xml_to_parquet.py            # records-xml -> parquet-metadata/ (resumable)\npython scripts/zenodo/biosyslit_to_parquet.py      # biosyslit JSON -> parquet-biosyslit/\npython scripts/zenodo/deleted_to_parquet.py        # both deleted ledgers -> *.parquet\npython scripts/zenodo/make_metadata."
+        }
+      ]
+    }
+  ],
+  "deps-dev/deps-dev-cargo-2026-07-13.rete": [
+    {
+      "id": "https://docs.deps.dev/bigquery/v1/",
+      "title": "deps.dev Open Source Insights BigQuery export",
+      "url": "https://docs.deps.dev/bigquery/v1/",
+      "version": null,
+      "date": "2026-07-13 21:01:00 UTC",
+      "evidence": [
+        {
+          "source": "rete/data/deps-dev/README.md#sha256=b189e6070cdc2352621ed0b726fcd858576339bb7759cac847e9bb4a4c49c2d7",
+          "field": "original_source",
+          "value": "# deps-dev — the deps.dev cross-ecosystem dependency graph\n\n**deps.dev (Google's Open Source Insights)** turned into a queryable knowledge\ngraph: the version-pinned **dependency *and* dependents** network of seven package\necosystems — **npm, PyPI, Maven, Go, Cargo, NuGet, RubyGems**.\n\n- **Status: SHIPPED** — **2,555,320,067 triples** across **8 federated `.rete`\n  shards** (~12 GB) on R2, registered in the playground.\n- Source: <https://deps.dev/> · docs <https://docs.deps.dev/bigquery/v1/>\n- **License: CC-BY 4.0** — \"Includes data from deps.dev (Open Source Insights) by\n  Google, licensed under CC BY 4.0.\"\n- Snapshot: **`2026-07-13 21:01:00 UTC`**.\n\n---\n\n## What did it cost? **$0.** (and the ~$580 trap we avoided)\n\nThe BigQuery download billed **nothing** — it stayed inside BigQuery's **free\n1 TiB/month** query tier. But it was easy to get wrong: deps.dev's obvious,\ndocumented entry point (the `*Latest` views) is a money trap.\n\nEvery base table keeps **~218 historical snapshots** and the `*Latest` views\n**don't prune** — a naive `SELECT *` scans *all* of them. A free `--dry_run`\n(which prints the exact billable bytes without running the query) showed what the\nnaive path would have cost:\n\n| The naive query | Bytes scanned | Cost @ $6.25/TiB |\n|---|---|---|\n| `SELECT * FROM DependenciesLatest` (the edges) | ~102 TB | **~$582** |\n| `SELECT * FROM DependencyGraphEdgesLatest` | ~315 TB | ~$1,791 |\n| `SELECT * FROM DependentsLatest` | ~88 TB | ~$499 |\n| `SELECT * FROM PackageVersionsLatest` | ~11 TB | ~$65 |\n\n**None of these were run.** How we dodged it:\n\n1. **Always `--dry_run` first** — free, and it reveals the bill before anything\n   executes (`01_probe_sizes.sh`).\n2. **Query the partitioned *base* tables with a LITERAL snapshot filter** —\n   `WHERE SnapshotAt = TIMESTAMP"
+        }
+      ]
+    }
+  ],
+  "deps-dev/deps-dev-go-2026-07-13.rete": [
+    {
+      "id": "https://docs.deps.dev/bigquery/v1/",
+      "title": "deps.dev Open Source Insights BigQuery export",
+      "url": "https://docs.deps.dev/bigquery/v1/",
+      "version": null,
+      "date": "2026-07-13 21:01:00 UTC",
+      "evidence": [
+        {
+          "source": "rete/data/deps-dev/README.md#sha256=b189e6070cdc2352621ed0b726fcd858576339bb7759cac847e9bb4a4c49c2d7",
+          "field": "original_source",
+          "value": "# deps-dev — the deps.dev cross-ecosystem dependency graph\n\n**deps.dev (Google's Open Source Insights)** turned into a queryable knowledge\ngraph: the version-pinned **dependency *and* dependents** network of seven package\necosystems — **npm, PyPI, Maven, Go, Cargo, NuGet, RubyGems**.\n\n- **Status: SHIPPED** — **2,555,320,067 triples** across **8 federated `.rete`\n  shards** (~12 GB) on R2, registered in the playground.\n- Source: <https://deps.dev/> · docs <https://docs.deps.dev/bigquery/v1/>\n- **License: CC-BY 4.0** — \"Includes data from deps.dev (Open Source Insights) by\n  Google, licensed under CC BY 4.0.\"\n- Snapshot: **`2026-07-13 21:01:00 UTC`**.\n\n---\n\n## What did it cost? **$0.** (and the ~$580 trap we avoided)\n\nThe BigQuery download billed **nothing** — it stayed inside BigQuery's **free\n1 TiB/month** query tier. But it was easy to get wrong: deps.dev's obvious,\ndocumented entry point (the `*Latest` views) is a money trap.\n\nEvery base table keeps **~218 historical snapshots** and the `*Latest` views\n**don't prune** — a naive `SELECT *` scans *all* of them. A free `--dry_run`\n(which prints the exact billable bytes without running the query) showed what the\nnaive path would have cost:\n\n| The naive query | Bytes scanned | Cost @ $6.25/TiB |\n|---|---|---|\n| `SELECT * FROM DependenciesLatest` (the edges) | ~102 TB | **~$582** |\n| `SELECT * FROM DependencyGraphEdgesLatest` | ~315 TB | ~$1,791 |\n| `SELECT * FROM DependentsLatest` | ~88 TB | ~$499 |\n| `SELECT * FROM PackageVersionsLatest` | ~11 TB | ~$65 |\n\n**None of these were run.** How we dodged it:\n\n1. **Always `--dry_run` first** — free, and it reveals the bill before anything\n   executes (`01_probe_sizes.sh`).\n2. **Query the partitioned *base* tables with a LITERAL snapshot filter** —\n   `WHERE SnapshotAt = TIMESTAMP"
+        }
+      ]
+    }
+  ],
+  "deps-dev/deps-dev-maven-2026-07-13.rete": [
+    {
+      "id": "https://docs.deps.dev/bigquery/v1/",
+      "title": "deps.dev Open Source Insights BigQuery export",
+      "url": "https://docs.deps.dev/bigquery/v1/",
+      "version": null,
+      "date": "2026-07-13 21:01:00 UTC",
+      "evidence": [
+        {
+          "source": "rete/data/deps-dev/README.md#sha256=b189e6070cdc2352621ed0b726fcd858576339bb7759cac847e9bb4a4c49c2d7",
+          "field": "original_source",
+          "value": "# deps-dev — the deps.dev cross-ecosystem dependency graph\n\n**deps.dev (Google's Open Source Insights)** turned into a queryable knowledge\ngraph: the version-pinned **dependency *and* dependents** network of seven package\necosystems — **npm, PyPI, Maven, Go, Cargo, NuGet, RubyGems**.\n\n- **Status: SHIPPED** — **2,555,320,067 triples** across **8 federated `.rete`\n  shards** (~12 GB) on R2, registered in the playground.\n- Source: <https://deps.dev/> · docs <https://docs.deps.dev/bigquery/v1/>\n- **License: CC-BY 4.0** — \"Includes data from deps.dev (Open Source Insights) by\n  Google, licensed under CC BY 4.0.\"\n- Snapshot: **`2026-07-13 21:01:00 UTC`**.\n\n---\n\n## What did it cost? **$0.** (and the ~$580 trap we avoided)\n\nThe BigQuery download billed **nothing** — it stayed inside BigQuery's **free\n1 TiB/month** query tier. But it was easy to get wrong: deps.dev's obvious,\ndocumented entry point (the `*Latest` views) is a money trap.\n\nEvery base table keeps **~218 historical snapshots** and the `*Latest` views\n**don't prune** — a naive `SELECT *` scans *all* of them. A free `--dry_run`\n(which prints the exact billable bytes without running the query) showed what the\nnaive path would have cost:\n\n| The naive query | Bytes scanned | Cost @ $6.25/TiB |\n|---|---|---|\n| `SELECT * FROM DependenciesLatest` (the edges) | ~102 TB | **~$582** |\n| `SELECT * FROM DependencyGraphEdgesLatest` | ~315 TB | ~$1,791 |\n| `SELECT * FROM DependentsLatest` | ~88 TB | ~$499 |\n| `SELECT * FROM PackageVersionsLatest` | ~11 TB | ~$65 |\n\n**None of these were run.** How we dodged it:\n\n1. **Always `--dry_run` first** — free, and it reveals the bill before anything\n   executes (`01_probe_sizes.sh`).\n2. **Query the partitioned *base* tables with a LITERAL snapshot filter** —\n   `WHERE SnapshotAt = TIMESTAMP"
+        }
+      ]
+    }
+  ],
+  "deps-dev/deps-dev-npm-0-2026-07-13.rete": [
+    {
+      "id": "https://docs.deps.dev/bigquery/v1/",
+      "title": "deps.dev Open Source Insights BigQuery export",
+      "url": "https://docs.deps.dev/bigquery/v1/",
+      "version": null,
+      "date": "2026-07-13 21:01:00 UTC",
+      "evidence": [
+        {
+          "source": "rete/data/deps-dev/README.md#sha256=b189e6070cdc2352621ed0b726fcd858576339bb7759cac847e9bb4a4c49c2d7",
+          "field": "original_source",
+          "value": "# deps-dev — the deps.dev cross-ecosystem dependency graph\n\n**deps.dev (Google's Open Source Insights)** turned into a queryable knowledge\ngraph: the version-pinned **dependency *and* dependents** network of seven package\necosystems — **npm, PyPI, Maven, Go, Cargo, NuGet, RubyGems**.\n\n- **Status: SHIPPED** — **2,555,320,067 triples** across **8 federated `.rete`\n  shards** (~12 GB) on R2, registered in the playground.\n- Source: <https://deps.dev/> · docs <https://docs.deps.dev/bigquery/v1/>\n- **License: CC-BY 4.0** — \"Includes data from deps.dev (Open Source Insights) by\n  Google, licensed under CC BY 4.0.\"\n- Snapshot: **`2026-07-13 21:01:00 UTC`**.\n\n---\n\n## What did it cost? **$0.** (and the ~$580 trap we avoided)\n\nThe BigQuery download billed **nothing** — it stayed inside BigQuery's **free\n1 TiB/month** query tier. But it was easy to get wrong: deps.dev's obvious,\ndocumented entry point (the `*Latest` views) is a money trap.\n\nEvery base table keeps **~218 historical snapshots** and the `*Latest` views\n**don't prune** — a naive `SELECT *` scans *all* of them. A free `--dry_run`\n(which prints the exact billable bytes without running the query) showed what the\nnaive path would have cost:\n\n| The naive query | Bytes scanned | Cost @ $6.25/TiB |\n|---|---|---|\n| `SELECT * FROM DependenciesLatest` (the edges) | ~102 TB | **~$582** |\n| `SELECT * FROM DependencyGraphEdgesLatest` | ~315 TB | ~$1,791 |\n| `SELECT * FROM DependentsLatest` | ~88 TB | ~$499 |\n| `SELECT * FROM PackageVersionsLatest` | ~11 TB | ~$65 |\n\n**None of these were run.** How we dodged it:\n\n1. **Always `--dry_run` first** — free, and it reveals the bill before anything\n   executes (`01_probe_sizes.sh`).\n2. **Query the partitioned *base* tables with a LITERAL snapshot filter** —\n   `WHERE SnapshotAt = TIMESTAMP"
+        }
+      ]
+    }
+  ],
+  "deps-dev/deps-dev-npm-1-2026-07-13.rete": [
+    {
+      "id": "https://docs.deps.dev/bigquery/v1/",
+      "title": "deps.dev Open Source Insights BigQuery export",
+      "url": "https://docs.deps.dev/bigquery/v1/",
+      "version": null,
+      "date": "2026-07-13 21:01:00 UTC",
+      "evidence": [
+        {
+          "source": "rete/data/deps-dev/README.md#sha256=b189e6070cdc2352621ed0b726fcd858576339bb7759cac847e9bb4a4c49c2d7",
+          "field": "original_source",
+          "value": "# deps-dev — the deps.dev cross-ecosystem dependency graph\n\n**deps.dev (Google's Open Source Insights)** turned into a queryable knowledge\ngraph: the version-pinned **dependency *and* dependents** network of seven package\necosystems — **npm, PyPI, Maven, Go, Cargo, NuGet, RubyGems**.\n\n- **Status: SHIPPED** — **2,555,320,067 triples** across **8 federated `.rete`\n  shards** (~12 GB) on R2, registered in the playground.\n- Source: <https://deps.dev/> · docs <https://docs.deps.dev/bigquery/v1/>\n- **License: CC-BY 4.0** — \"Includes data from deps.dev (Open Source Insights) by\n  Google, licensed under CC BY 4.0.\"\n- Snapshot: **`2026-07-13 21:01:00 UTC`**.\n\n---\n\n## What did it cost? **$0.** (and the ~$580 trap we avoided)\n\nThe BigQuery download billed **nothing** — it stayed inside BigQuery's **free\n1 TiB/month** query tier. But it was easy to get wrong: deps.dev's obvious,\ndocumented entry point (the `*Latest` views) is a money trap.\n\nEvery base table keeps **~218 historical snapshots** and the `*Latest` views\n**don't prune** — a naive `SELECT *` scans *all* of them. A free `--dry_run`\n(which prints the exact billable bytes without running the query) showed what the\nnaive path would have cost:\n\n| The naive query | Bytes scanned | Cost @ $6.25/TiB |\n|---|---|---|\n| `SELECT * FROM DependenciesLatest` (the edges) | ~102 TB | **~$582** |\n| `SELECT * FROM DependencyGraphEdgesLatest` | ~315 TB | ~$1,791 |\n| `SELECT * FROM DependentsLatest` | ~88 TB | ~$499 |\n| `SELECT * FROM PackageVersionsLatest` | ~11 TB | ~$65 |\n\n**None of these were run.** How we dodged it:\n\n1. **Always `--dry_run` first** — free, and it reveals the bill before anything\n   executes (`01_probe_sizes.sh`).\n2. **Query the partitioned *base* tables with a LITERAL snapshot filter** —\n   `WHERE SnapshotAt = TIMESTAMP"
+        }
+      ]
+    }
+  ],
+  "deps-dev/deps-dev-nuget-2026-07-13.rete": [
+    {
+      "id": "https://docs.deps.dev/bigquery/v1/",
+      "title": "deps.dev Open Source Insights BigQuery export",
+      "url": "https://docs.deps.dev/bigquery/v1/",
+      "version": null,
+      "date": "2026-07-13 21:01:00 UTC",
+      "evidence": [
+        {
+          "source": "rete/data/deps-dev/README.md#sha256=b189e6070cdc2352621ed0b726fcd858576339bb7759cac847e9bb4a4c49c2d7",
+          "field": "original_source",
+          "value": "# deps-dev — the deps.dev cross-ecosystem dependency graph\n\n**deps.dev (Google's Open Source Insights)** turned into a queryable knowledge\ngraph: the version-pinned **dependency *and* dependents** network of seven package\necosystems — **npm, PyPI, Maven, Go, Cargo, NuGet, RubyGems**.\n\n- **Status: SHIPPED** — **2,555,320,067 triples** across **8 federated `.rete`\n  shards** (~12 GB) on R2, registered in the playground.\n- Source: <https://deps.dev/> · docs <https://docs.deps.dev/bigquery/v1/>\n- **License: CC-BY 4.0** — \"Includes data from deps.dev (Open Source Insights) by\n  Google, licensed under CC BY 4.0.\"\n- Snapshot: **`2026-07-13 21:01:00 UTC`**.\n\n---\n\n## What did it cost? **$0.** (and the ~$580 trap we avoided)\n\nThe BigQuery download billed **nothing** — it stayed inside BigQuery's **free\n1 TiB/month** query tier. But it was easy to get wrong: deps.dev's obvious,\ndocumented entry point (the `*Latest` views) is a money trap.\n\nEvery base table keeps **~218 historical snapshots** and the `*Latest` views\n**don't prune** — a naive `SELECT *` scans *all* of them. A free `--dry_run`\n(which prints the exact billable bytes without running the query) showed what the\nnaive path would have cost:\n\n| The naive query | Bytes scanned | Cost @ $6.25/TiB |\n|---|---|---|\n| `SELECT * FROM DependenciesLatest` (the edges) | ~102 TB | **~$582** |\n| `SELECT * FROM DependencyGraphEdgesLatest` | ~315 TB | ~$1,791 |\n| `SELECT * FROM DependentsLatest` | ~88 TB | ~$499 |\n| `SELECT * FROM PackageVersionsLatest` | ~11 TB | ~$65 |\n\n**None of these were run.** How we dodged it:\n\n1. **Always `--dry_run` first** — free, and it reveals the bill before anything\n   executes (`01_probe_sizes.sh`).\n2. **Query the partitioned *base* tables with a LITERAL snapshot filter** —\n   `WHERE SnapshotAt = TIMESTAMP"
+        }
+      ]
+    }
+  ],
+  "deps-dev/deps-dev-pypi-2026-07-13.rete": [
+    {
+      "id": "https://docs.deps.dev/bigquery/v1/",
+      "title": "deps.dev Open Source Insights BigQuery export",
+      "url": "https://docs.deps.dev/bigquery/v1/",
+      "version": null,
+      "date": "2026-07-13 21:01:00 UTC",
+      "evidence": [
+        {
+          "source": "rete/data/deps-dev/README.md#sha256=b189e6070cdc2352621ed0b726fcd858576339bb7759cac847e9bb4a4c49c2d7",
+          "field": "original_source",
+          "value": "# deps-dev — the deps.dev cross-ecosystem dependency graph\n\n**deps.dev (Google's Open Source Insights)** turned into a queryable knowledge\ngraph: the version-pinned **dependency *and* dependents** network of seven package\necosystems — **npm, PyPI, Maven, Go, Cargo, NuGet, RubyGems**.\n\n- **Status: SHIPPED** — **2,555,320,067 triples** across **8 federated `.rete`\n  shards** (~12 GB) on R2, registered in the playground.\n- Source: <https://deps.dev/> · docs <https://docs.deps.dev/bigquery/v1/>\n- **License: CC-BY 4.0** — \"Includes data from deps.dev (Open Source Insights) by\n  Google, licensed under CC BY 4.0.\"\n- Snapshot: **`2026-07-13 21:01:00 UTC`**.\n\n---\n\n## What did it cost? **$0.** (and the ~$580 trap we avoided)\n\nThe BigQuery download billed **nothing** — it stayed inside BigQuery's **free\n1 TiB/month** query tier. But it was easy to get wrong: deps.dev's obvious,\ndocumented entry point (the `*Latest` views) is a money trap.\n\nEvery base table keeps **~218 historical snapshots** and the `*Latest` views\n**don't prune** — a naive `SELECT *` scans *all* of them. A free `--dry_run`\n(which prints the exact billable bytes without running the query) showed what the\nnaive path would have cost:\n\n| The naive query | Bytes scanned | Cost @ $6.25/TiB |\n|---|---|---|\n| `SELECT * FROM DependenciesLatest` (the edges) | ~102 TB | **~$582** |\n| `SELECT * FROM DependencyGraphEdgesLatest` | ~315 TB | ~$1,791 |\n| `SELECT * FROM DependentsLatest` | ~88 TB | ~$499 |\n| `SELECT * FROM PackageVersionsLatest` | ~11 TB | ~$65 |\n\n**None of these were run.** How we dodged it:\n\n1. **Always `--dry_run` first** — free, and it reveals the bill before anything\n   executes (`01_probe_sizes.sh`).\n2. **Query the partitioned *base* tables with a LITERAL snapshot filter** —\n   `WHERE SnapshotAt = TIMESTAMP"
+        }
+      ]
+    }
+  ],
+  "deps-dev/deps-dev-rubygems-2026-07-13.rete": [
+    {
+      "id": "https://docs.deps.dev/bigquery/v1/",
+      "title": "deps.dev Open Source Insights BigQuery export",
+      "url": "https://docs.deps.dev/bigquery/v1/",
+      "version": null,
+      "date": "2026-07-13 21:01:00 UTC",
+      "evidence": [
+        {
+          "source": "rete/data/deps-dev/README.md#sha256=b189e6070cdc2352621ed0b726fcd858576339bb7759cac847e9bb4a4c49c2d7",
+          "field": "original_source",
+          "value": "# deps-dev — the deps.dev cross-ecosystem dependency graph\n\n**deps.dev (Google's Open Source Insights)** turned into a queryable knowledge\ngraph: the version-pinned **dependency *and* dependents** network of seven package\necosystems — **npm, PyPI, Maven, Go, Cargo, NuGet, RubyGems**.\n\n- **Status: SHIPPED** — **2,555,320,067 triples** across **8 federated `.rete`\n  shards** (~12 GB) on R2, registered in the playground.\n- Source: <https://deps.dev/> · docs <https://docs.deps.dev/bigquery/v1/>\n- **License: CC-BY 4.0** — \"Includes data from deps.dev (Open Source Insights) by\n  Google, licensed under CC BY 4.0.\"\n- Snapshot: **`2026-07-13 21:01:00 UTC`**.\n\n---\n\n## What did it cost? **$0.** (and the ~$580 trap we avoided)\n\nThe BigQuery download billed **nothing** — it stayed inside BigQuery's **free\n1 TiB/month** query tier. But it was easy to get wrong: deps.dev's obvious,\ndocumented entry point (the `*Latest` views) is a money trap.\n\nEvery base table keeps **~218 historical snapshots** and the `*Latest` views\n**don't prune** — a naive `SELECT *` scans *all* of them. A free `--dry_run`\n(which prints the exact billable bytes without running the query) showed what the\nnaive path would have cost:\n\n| The naive query | Bytes scanned | Cost @ $6.25/TiB |\n|---|---|---|\n| `SELECT * FROM DependenciesLatest` (the edges) | ~102 TB | **~$582** |\n| `SELECT * FROM DependencyGraphEdgesLatest` | ~315 TB | ~$1,791 |\n| `SELECT * FROM DependentsLatest` | ~88 TB | ~$499 |\n| `SELECT * FROM PackageVersionsLatest` | ~11 TB | ~$65 |\n\n**None of these were run.** How we dodged it:\n\n1. **Always `--dry_run` first** — free, and it reveals the bill before anything\n   executes (`01_probe_sizes.sh`).\n2. **Query the partitioned *base* tables with a LITERAL snapshot filter** —\n   `WHERE SnapshotAt = TIMESTAMP"
+        }
+      ]
+    }
+  ],
+  "datacite/datacite.rete": [
+    {
+      "id": "datacite-metadata-2023",
+      "title": "DataCite Public Data Files metadata",
+      "url": "https://datafiles.datacite.org/",
+      "version": "2023",
+      "date": null,
+      "evidence": [
+        {
+          "source": "rete/data/datacite/README.md#sha256=e5ef6e2937a77d70f1e0aefae8bd1defcf5c2a1ce5085c82e3b921c357f842f7",
+          "field": "original_source",
+          "value": "# DataCite Public Data Files — Parquet\n\nThe five DataCite Public Data Files (https://datafiles.datacite.org/, CC0)\nconverted to Parquet: DOI **metadata** for 2023/2024/2025 and the PID Graph\n**PID Links** relationship events for 2023 and May 2025. ~994M rows, 83.6 GB.\n\n| Dataset | Rows | Dir |\n|---|---|---|\n| metadata 2023 | 52,863,283 | `parquet-2023/` |\n| metadata 2024 | 72,019,577 | `parquet-2024/` |\n| metadata 2025 | 108,468,906 | `parquet-2025/` |\n| PID links 2023 | 167,844,248 | `parquet-links-2023/` |\n| PID links May 2025 | 592,958,301 | `parquet-links-may2025/` |\n\nBuilders: `scripts/datacite/tar_to_parquet.py` (metadata) and\n`links_to_parquet.py` (PID links). Metadata rows keep all scalars + every\nnested field as a JSON column; 2024/2025 add usage/citation metrics.\n\n## Machine-readable metadata\n\n- **`schema.json`** — JSON Schema (draft 2020-12): two `$defs`, `metadata`\n  (51 fields; metric columns are 2024+ only) and `pid_link` (18 fields).\n- **`croissant.jsonld`** — MLCommons **Croissant 1.0** (validated with\n  `mlcroissant`, no warnings): 5 `cr:FileSet`s + 5 `cr:RecordSet`s.\n- **`datacite.ttl`** — RDF/OWL **ontology** (`https://w3id.org/rete/datacite#`,\n  395 triples, OWL 2 QL-safe) for the *domain*: `Resource` (schema.org/DCAT/\n  FaBiO type subclasses), reified `AgentRole` (PRO), `Funder` (FRAPO),\n  `Identifier` (SPAR DataCite), and the full relation network mapped to CiTO\n  (cites/isCitedBy), Dublin Core & PAV (versioning), PROV (derivation). The\n  PID Links edge is reified as `dcite:PidRelation` (provenance-bearing).\n  `doi`/`orcid`/`rorId` are the cross-dataset join keys.\n\nRegenerate schema/croissant with `scripts/datacite/make_metadata.py`. Because\n`data/` is git-ignored, these three artifacts are also kept on\n`hf://buckets/katospiegel/rete-public/sources"
+        }
+      ]
+    },
+    {
+      "id": "datacite-metadata-2024",
+      "title": "DataCite Public Data Files metadata",
+      "url": "https://datafiles.datacite.org/",
+      "version": "2024",
+      "date": null,
+      "evidence": [
+        {
+          "source": "rete/data/datacite/README.md#sha256=e5ef6e2937a77d70f1e0aefae8bd1defcf5c2a1ce5085c82e3b921c357f842f7",
+          "field": "original_source",
+          "value": "# DataCite Public Data Files — Parquet\n\nThe five DataCite Public Data Files (https://datafiles.datacite.org/, CC0)\nconverted to Parquet: DOI **metadata** for 2023/2024/2025 and the PID Graph\n**PID Links** relationship events for 2023 and May 2025. ~994M rows, 83.6 GB.\n\n| Dataset | Rows | Dir |\n|---|---|---|\n| metadata 2023 | 52,863,283 | `parquet-2023/` |\n| metadata 2024 | 72,019,577 | `parquet-2024/` |\n| metadata 2025 | 108,468,906 | `parquet-2025/` |\n| PID links 2023 | 167,844,248 | `parquet-links-2023/` |\n| PID links May 2025 | 592,958,301 | `parquet-links-may2025/` |\n\nBuilders: `scripts/datacite/tar_to_parquet.py` (metadata) and\n`links_to_parquet.py` (PID links). Metadata rows keep all scalars + every\nnested field as a JSON column; 2024/2025 add usage/citation metrics.\n\n## Machine-readable metadata\n\n- **`schema.json`** — JSON Schema (draft 2020-12): two `$defs`, `metadata`\n  (51 fields; metric columns are 2024+ only) and `pid_link` (18 fields).\n- **`croissant.jsonld`** — MLCommons **Croissant 1.0** (validated with\n  `mlcroissant`, no warnings): 5 `cr:FileSet`s + 5 `cr:RecordSet`s.\n- **`datacite.ttl`** — RDF/OWL **ontology** (`https://w3id.org/rete/datacite#`,\n  395 triples, OWL 2 QL-safe) for the *domain*: `Resource` (schema.org/DCAT/\n  FaBiO type subclasses), reified `AgentRole` (PRO), `Funder` (FRAPO),\n  `Identifier` (SPAR DataCite), and the full relation network mapped to CiTO\n  (cites/isCitedBy), Dublin Core & PAV (versioning), PROV (derivation). The\n  PID Links edge is reified as `dcite:PidRelation` (provenance-bearing).\n  `doi`/`orcid`/`rorId` are the cross-dataset join keys.\n\nRegenerate schema/croissant with `scripts/datacite/make_metadata.py`. Because\n`data/` is git-ignored, these three artifacts are also kept on\n`hf://buckets/katospiegel/rete-public/sources"
+        }
+      ]
+    },
+    {
+      "id": "datacite-metadata-2025",
+      "title": "DataCite Public Data Files metadata",
+      "url": "https://datafiles.datacite.org/",
+      "version": "2025",
+      "date": null,
+      "evidence": [
+        {
+          "source": "rete/data/datacite/README.md#sha256=e5ef6e2937a77d70f1e0aefae8bd1defcf5c2a1ce5085c82e3b921c357f842f7",
+          "field": "original_source",
+          "value": "# DataCite Public Data Files — Parquet\n\nThe five DataCite Public Data Files (https://datafiles.datacite.org/, CC0)\nconverted to Parquet: DOI **metadata** for 2023/2024/2025 and the PID Graph\n**PID Links** relationship events for 2023 and May 2025. ~994M rows, 83.6 GB.\n\n| Dataset | Rows | Dir |\n|---|---|---|\n| metadata 2023 | 52,863,283 | `parquet-2023/` |\n| metadata 2024 | 72,019,577 | `parquet-2024/` |\n| metadata 2025 | 108,468,906 | `parquet-2025/` |\n| PID links 2023 | 167,844,248 | `parquet-links-2023/` |\n| PID links May 2025 | 592,958,301 | `parquet-links-may2025/` |\n\nBuilders: `scripts/datacite/tar_to_parquet.py` (metadata) and\n`links_to_parquet.py` (PID links). Metadata rows keep all scalars + every\nnested field as a JSON column; 2024/2025 add usage/citation metrics.\n\n## Machine-readable metadata\n\n- **`schema.json`** — JSON Schema (draft 2020-12): two `$defs`, `metadata`\n  (51 fields; metric columns are 2024+ only) and `pid_link` (18 fields).\n- **`croissant.jsonld`** — MLCommons **Croissant 1.0** (validated with\n  `mlcroissant`, no warnings): 5 `cr:FileSet`s + 5 `cr:RecordSet`s.\n- **`datacite.ttl`** — RDF/OWL **ontology** (`https://w3id.org/rete/datacite#`,\n  395 triples, OWL 2 QL-safe) for the *domain*: `Resource` (schema.org/DCAT/\n  FaBiO type subclasses), reified `AgentRole` (PRO), `Funder` (FRAPO),\n  `Identifier` (SPAR DataCite), and the full relation network mapped to CiTO\n  (cites/isCitedBy), Dublin Core & PAV (versioning), PROV (derivation). The\n  PID Links edge is reified as `dcite:PidRelation` (provenance-bearing).\n  `doi`/`orcid`/`rorId` are the cross-dataset join keys.\n\nRegenerate schema/croissant with `scripts/datacite/make_metadata.py`. Because\n`data/` is git-ignored, these three artifacts are also kept on\n`hf://buckets/katospiegel/rete-public/sources"
+        }
+      ]
+    },
+    {
+      "id": "datacite-PID-links-2023",
+      "title": "DataCite Public Data Files PID links",
+      "url": "https://datafiles.datacite.org/",
+      "version": "2023",
+      "date": null,
+      "evidence": [
+        {
+          "source": "rete/data/datacite/README.md#sha256=e5ef6e2937a77d70f1e0aefae8bd1defcf5c2a1ce5085c82e3b921c357f842f7",
+          "field": "original_source",
+          "value": "# DataCite Public Data Files — Parquet\n\nThe five DataCite Public Data Files (https://datafiles.datacite.org/, CC0)\nconverted to Parquet: DOI **metadata** for 2023/2024/2025 and the PID Graph\n**PID Links** relationship events for 2023 and May 2025. ~994M rows, 83.6 GB.\n\n| Dataset | Rows | Dir |\n|---|---|---|\n| metadata 2023 | 52,863,283 | `parquet-2023/` |\n| metadata 2024 | 72,019,577 | `parquet-2024/` |\n| metadata 2025 | 108,468,906 | `parquet-2025/` |\n| PID links 2023 | 167,844,248 | `parquet-links-2023/` |\n| PID links May 2025 | 592,958,301 | `parquet-links-may2025/` |\n\nBuilders: `scripts/datacite/tar_to_parquet.py` (metadata) and\n`links_to_parquet.py` (PID links). Metadata rows keep all scalars + every\nnested field as a JSON column; 2024/2025 add usage/citation metrics.\n\n## Machine-readable metadata\n\n- **`schema.json`** — JSON Schema (draft 2020-12): two `$defs`, `metadata`\n  (51 fields; metric columns are 2024+ only) and `pid_link` (18 fields).\n- **`croissant.jsonld`** — MLCommons **Croissant 1.0** (validated with\n  `mlcroissant`, no warnings): 5 `cr:FileSet`s + 5 `cr:RecordSet`s.\n- **`datacite.ttl`** — RDF/OWL **ontology** (`https://w3id.org/rete/datacite#`,\n  395 triples, OWL 2 QL-safe) for the *domain*: `Resource` (schema.org/DCAT/\n  FaBiO type subclasses), reified `AgentRole` (PRO), `Funder` (FRAPO),\n  `Identifier` (SPAR DataCite), and the full relation network mapped to CiTO\n  (cites/isCitedBy), Dublin Core & PAV (versioning), PROV (derivation). The\n  PID Links edge is reified as `dcite:PidRelation` (provenance-bearing).\n  `doi`/`orcid`/`rorId` are the cross-dataset join keys.\n\nRegenerate schema/croissant with `scripts/datacite/make_metadata.py`. Because\n`data/` is git-ignored, these three artifacts are also kept on\n`hf://buckets/katospiegel/rete-public/sources"
+        }
+      ]
+    },
+    {
+      "id": "datacite-PID-links-May-2025",
+      "title": "DataCite Public Data Files PID links",
+      "url": "https://datafiles.datacite.org/",
+      "version": "May 2025",
+      "date": null,
+      "evidence": [
+        {
+          "source": "rete/data/datacite/README.md#sha256=e5ef6e2937a77d70f1e0aefae8bd1defcf5c2a1ce5085c82e3b921c357f842f7",
+          "field": "original_source",
+          "value": "# DataCite Public Data Files — Parquet\n\nThe five DataCite Public Data Files (https://datafiles.datacite.org/, CC0)\nconverted to Parquet: DOI **metadata** for 2023/2024/2025 and the PID Graph\n**PID Links** relationship events for 2023 and May 2025. ~994M rows, 83.6 GB.\n\n| Dataset | Rows | Dir |\n|---|---|---|\n| metadata 2023 | 52,863,283 | `parquet-2023/` |\n| metadata 2024 | 72,019,577 | `parquet-2024/` |\n| metadata 2025 | 108,468,906 | `parquet-2025/` |\n| PID links 2023 | 167,844,248 | `parquet-links-2023/` |\n| PID links May 2025 | 592,958,301 | `parquet-links-may2025/` |\n\nBuilders: `scripts/datacite/tar_to_parquet.py` (metadata) and\n`links_to_parquet.py` (PID links). Metadata rows keep all scalars + every\nnested field as a JSON column; 2024/2025 add usage/citation metrics.\n\n## Machine-readable metadata\n\n- **`schema.json`** — JSON Schema (draft 2020-12): two `$defs`, `metadata`\n  (51 fields; metric columns are 2024+ only) and `pid_link` (18 fields).\n- **`croissant.jsonld`** — MLCommons **Croissant 1.0** (validated with\n  `mlcroissant`, no warnings): 5 `cr:FileSet`s + 5 `cr:RecordSet`s.\n- **`datacite.ttl`** — RDF/OWL **ontology** (`https://w3id.org/rete/datacite#`,\n  395 triples, OWL 2 QL-safe) for the *domain*: `Resource` (schema.org/DCAT/\n  FaBiO type subclasses), reified `AgentRole` (PRO), `Funder` (FRAPO),\n  `Identifier` (SPAR DataCite), and the full relation network mapped to CiTO\n  (cites/isCitedBy), Dublin Core & PAV (versioning), PROV (derivation). The\n  PID Links edge is reified as `dcite:PidRelation` (provenance-bearing).\n  `doi`/`orcid`/`rorId` are the cross-dataset join keys.\n\nRegenerate schema/croissant with `scripts/datacite/make_metadata.py`. Because\n`data/` is git-ignored, these three artifacts are also kept on\n`hf://buckets/katospiegel/rete-public/sources"
+        }
+      ]
+    }
+  ],
+  "hugging-face/hugging-face.rete": [
+    {
+      "id": "https://huggingface.co/datasets/cfahlgren1/hub-stats",
+      "title": "Hugging Face Hub Stats bulk backbone",
+      "url": "https://huggingface.co/datasets/cfahlgren1/hub-stats",
+      "version": "4c7906281206eb8c8445711afba1c9f53f54e599",
+      "date": "2026-07-23",
+      "evidence": [
+        {
+          "source": "rete/data/hugging-face/README.md#sha256=c2072a5fd8ec30de3de7bf192486f93b4f0f4a3cb2557a68a4281942c2ea304b",
+          "field": "original_source",
+          "value": "# hugging-face\n\nMetadata graph of the **Hugging Face Hub**: every public model, dataset, and\nspace, the arXiv + Daily Papers corpus, posts, and — harvested from the Hub\nAPI — the people layer: user/org profiles, org membership, and the\nfollower network.\n\nTwo sources, one snapshot date (2026-07-23):\n\n1. **Bulk backbone** — [`cfahlgren1/hub-stats`](https://huggingface.co/datasets/cfahlgren1/hub-stats)\n   (Apache-2.0, refreshed daily), pinned to revision\n   `4c7906281206eb8c8445711afba1c9f53f54e599` (2026-07-23T13:41Z).\n   Six Parquet files: models, datasets, spaces, arxiv_papers, daily_papers, posts.\n2. **People layer** — the public Hub API (`/api/users/{u}/overview`,\n   `/api/organizations/{o}/overview|members|followers`, `/api/users/{u}/followers|following`),\n   harvested with the resumable scripts in `scripts/`. Anonymous rate limit is\n   500 req/5 min; authenticated 2,500 req/5 min (token via `HF_TOKEN`, never on disk).\n\nLicense: hub-stats is **Apache-2.0**; the API metadata is factual public-profile\ndata (attribution: \"Metadata from the Hugging Face Hub, huggingface.co\").\n**Buckets**: HF's new storage-bucket repo type has *no public listing endpoint yet*\n— we carry `num_buckets` per user/org (from the overview API) but cannot\nenumerate the buckets themselves.\n\n## Layout\n\n```\ndata/hugging-face/\n  README.md\n  SHA256SUMS.txt              # checksums of the six hub-stats parquets\n  raw/\n    hub-stats/                # the pinned backbone, as-is (+ REVISION.txt)\n      models.parquet          # 2,932,554 rows — id, author, tags, likes, downloads(AllTime),\n                              #   safetensors params, gguf, baseModels, inferenceProviderMapping…\n      datasets.parquet        #   972,446 rows — id, author, tags, likes, downloads, cardData…\n      spaces.parquet        "
+        }
+      ]
+    },
+    {
+      "id": "https://huggingface.co",
+      "title": "Hugging Face Hub public API people layer",
+      "url": "https://huggingface.co",
+      "version": null,
+      "date": "2026-07-23",
+      "evidence": [
+        {
+          "source": "rete/data/hugging-face/README.md#sha256=c2072a5fd8ec30de3de7bf192486f93b4f0f4a3cb2557a68a4281942c2ea304b",
+          "field": "original_source",
+          "value": "# hugging-face\n\nMetadata graph of the **Hugging Face Hub**: every public model, dataset, and\nspace, the arXiv + Daily Papers corpus, posts, and — harvested from the Hub\nAPI — the people layer: user/org profiles, org membership, and the\nfollower network.\n\nTwo sources, one snapshot date (2026-07-23):\n\n1. **Bulk backbone** — [`cfahlgren1/hub-stats`](https://huggingface.co/datasets/cfahlgren1/hub-stats)\n   (Apache-2.0, refreshed daily), pinned to revision\n   `4c7906281206eb8c8445711afba1c9f53f54e599` (2026-07-23T13:41Z).\n   Six Parquet files: models, datasets, spaces, arxiv_papers, daily_papers, posts.\n2. **People layer** — the public Hub API (`/api/users/{u}/overview`,\n   `/api/organizations/{o}/overview|members|followers`, `/api/users/{u}/followers|following`),\n   harvested with the resumable scripts in `scripts/`. Anonymous rate limit is\n   500 req/5 min; authenticated 2,500 req/5 min (token via `HF_TOKEN`, never on disk).\n\nLicense: hub-stats is **Apache-2.0**; the API metadata is factual public-profile\ndata (attribution: \"Metadata from the Hugging Face Hub, huggingface.co\").\n**Buckets**: HF's new storage-bucket repo type has *no public listing endpoint yet*\n— we carry `num_buckets` per user/org (from the overview API) but cannot\nenumerate the buckets themselves.\n\n## Layout\n\n```\ndata/hugging-face/\n  README.md\n  SHA256SUMS.txt              # checksums of the six hub-stats parquets\n  raw/\n    hub-stats/                # the pinned backbone, as-is (+ REVISION.txt)\n      models.parquet          # 2,932,554 rows — id, author, tags, likes, downloads(AllTime),\n                              #   safetensors params, gguf, baseModels, inferenceProviderMapping…\n      datasets.parquet        #   972,446 rows — id, author, tags, likes, downloads, cardData…\n      spaces.parquet        "
+        }
+      ]
+    }
+  ],
+  "openalex-astrocytes/openalex-astrocytes-2026-06-13.rete": [
+    {
+      "id": "https://openalex.org",
+      "title": "OpenAlex astrocyte research works",
+      "url": "https://openalex.org",
+      "version": null,
+      "date": null,
+      "evidence": [
+        {
+          "source": "rete/web/playground-cards/openalex-astrocytes.card.json#sha256=a81571a6fffa26943f5f48f6cf256302df544b28da2333dde9d6b3612188d8fc",
+          "field": "original_source",
+          "value": "{\n  \"title\": \"astrocyte research graph (OpenAlex)\",\n  \"description\": \"The 500 most-cited works on astrocytes (the star-shaped glial cells of the brain) from OpenAlex (CC0), as a connected citation core: 4,113 cito:cites edges linking 500 papers to 2,074 authors, 537 institutions and 875 sub-topics. Explore the most-cited papers, the most prolific labs, and which fields astrocyte research bridges (reactive astrocytes, blood-brain barrier, neuroinflammation, stem cells).\",\n  \"license\": \"CC0\",\n  \"source\": \"https://openalex.org\",\n  \"example_queries\": [\n    \"SELECT ?p (COUNT(*) AS ?n) WHERE { ?s ?p ?o } GROUP BY ?p ORDER BY DESC(?n)\",\n    \"PREFIX dct: <http://purl.org/dc/terms/>\\nPREFIX ex: <http://ex/>\\nSELECT ?title ?c WHERE { ?w a ex:Work ; dct:title ?title ; ex:citationCount ?c } ORDER BY DESC(?c) LIMIT 15\",\n    \"PREFIX ex: <http://ex/>\\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\\nSELECT ?name (COUNT(?w) AS ?papers) WHERE { ?w ex:author ?a . ?a foaf:name ?name } GROUP BY ?name ORDER BY DESC(?papers) LIMIT 15\",\n    \"PREFIX ex: <http://ex/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?inst (COUNT(DISTINCT ?w) AS ?papers) WHERE { ?w ex:author ?a . ?a ex:affiliation ?i . ?i rdfs:label ?inst } GROUP BY ?inst ORDER BY DESC(?papers) LIMIT 15\",\n    \"PREFIX ex: <http://ex/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?topic (COUNT(?w) AS ?papers) WHERE { ?w ex:topic ?t . ?t rdfs:label ?topic } GROUP BY ?topic ORDER BY DESC(?papers) LIMIT 20\",\n    \"PREFIX cito: <http://purl.org/spar/cito/>\\nPREFIX dct: <http://purl.org/dc/terms/>\\nPREFIX ex: <http://ex/>\\nSELECT ?title ?year WHERE { ?citing cito:cites <https://openalex.org/W2572710398> ; dct:title ?title ; ex:year ?year } ORDER BY DESC(?year) LIMIT 50\",\n    \"PREFIX cito: <http://purl.org/spar/cit"
+        }
+      ]
+    }
+  ],
+  "crossref/crossref-citations.rete": [
+    {
+      "id": "https://www.crossref.org/learning/public-data-file/",
+      "title": "Crossref March 2026 Public Data File",
+      "url": "https://www.crossref.org/learning/public-data-file/",
+      "version": "March 2026 Public Data File",
+      "date": null,
+      "evidence": [
+        {
+          "source": "rete/data/crossref/crossref-card.json#sha256=5802c59e7557cc24de4b5154809dd57d63c8964ee86034da80f3191b6b6540c7",
+          "field": "original_source",
+          "value": "{\n  \"title\": \"Crossref March 2026 — scholarly works, metadata & the citation graph\",\n  \"description\": \"The Crossref March 2026 Public Data File as one graph: ~179.5M DOI-registered works (journal articles, book chapters, proceedings, datasets, preprints, ...) with title, container/venue, ISSN, publication year, publisher and authors (names + ORCID links), funders (Crossref Funder IDs), and ~2B DOI-matched citation edges (cx:cites). Work IRIs are the canonical https://doi.org/<doi>; authors point at https://orcid.org/<id> and funders at https://doi.org/10.13039/<id>, so it joins the ORCID, DataCite, OpenAIRE, DBLP and OpenCitations datasets on shared PIDs via the rete scholar hub. Aligned to FaBiO/CiTO/PRISM/FRAPO (ontology https://w3id.org/rete/crossref#). Author lists of >~100 (extreme consortia) are not individually enumerated. CC-BY 4.0.\",\n  \"license\": \"CC-BY-4.0\",\n  \"source\": \"https://www.crossref.org/learning/public-data-file/\",\n  \"created\": \"2026-07-22\",\n  \"triple_count\": 3777727303,\n  \"quad_count\": 3777727303,\n  \"named_graph_count\": 0,\n  \"term_count\": 599367204,\n  \"vocabularies\": [\n    \"https://w3id.org/rete/crossref#\",\n    \"http://purl.org/dc/terms/\",\n    \"http://www.w3.org/2000/01/rdf-schema#\",\n    \"http://purl.org/spar/cito/\",\n    \"http://purl.org/spar/fabio/\"\n  ],\n  \"format_version\": 1\n}\n"
+        }
+      ]
+    }
+  ],
+  "crossref/crossref.rete": [
+    {
+      "id": "https://www.crossref.org/learning/public-data-file/",
+      "title": "Crossref March 2026 Public Data File",
+      "url": "https://www.crossref.org/learning/public-data-file/",
+      "version": "March 2026 Public Data File",
+      "date": null,
+      "evidence": [
+        {
+          "source": "rete/data/crossref/crossref-card.json#sha256=5802c59e7557cc24de4b5154809dd57d63c8964ee86034da80f3191b6b6540c7",
+          "field": "original_source",
+          "value": "{\n  \"title\": \"Crossref March 2026 — scholarly works, metadata & the citation graph\",\n  \"description\": \"The Crossref March 2026 Public Data File as one graph: ~179.5M DOI-registered works (journal articles, book chapters, proceedings, datasets, preprints, ...) with title, container/venue, ISSN, publication year, publisher and authors (names + ORCID links), funders (Crossref Funder IDs), and ~2B DOI-matched citation edges (cx:cites). Work IRIs are the canonical https://doi.org/<doi>; authors point at https://orcid.org/<id> and funders at https://doi.org/10.13039/<id>, so it joins the ORCID, DataCite, OpenAIRE, DBLP and OpenCitations datasets on shared PIDs via the rete scholar hub. Aligned to FaBiO/CiTO/PRISM/FRAPO (ontology https://w3id.org/rete/crossref#). Author lists of >~100 (extreme consortia) are not individually enumerated. CC-BY 4.0.\",\n  \"license\": \"CC-BY-4.0\",\n  \"source\": \"https://www.crossref.org/learning/public-data-file/\",\n  \"created\": \"2026-07-22\",\n  \"triple_count\": 3777727303,\n  \"quad_count\": 3777727303,\n  \"named_graph_count\": 0,\n  \"term_count\": 599367204,\n  \"vocabularies\": [\n    \"https://w3id.org/rete/crossref#\",\n    \"http://purl.org/dc/terms/\",\n    \"http://www.w3.org/2000/01/rdf-schema#\",\n    \"http://purl.org/spar/cito/\",\n    \"http://purl.org/spar/fabio/\"\n  ],\n  \"format_version\": 1\n}\n"
+        }
+      ]
+    }
+  ]
+}

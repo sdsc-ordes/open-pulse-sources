@@ -147,3 +147,10 @@ Run the focused contracts from the sources environment:
 python -m pytest tests/service/test_mcp_server.py tests/service/test_mcp_direct.py
 python scripts/check_import_closure.py
 ```
+# Scholar snapshots
+
+The MCP catalog also provides `list_scholar_snapshots`,
+`inspect_scholar_snapshot`, `search_scholar_snapshot` and
+`query_scholar_snapshot`. They share authenticated HTTP operations and return
+observed Rete artifact plus original-source provenance. See
+[scholar snapshot tools](scholar-tools.md) for inputs, limits and capabilities.

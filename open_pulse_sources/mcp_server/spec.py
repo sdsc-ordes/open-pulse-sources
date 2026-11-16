@@ -15,3 +15,4 @@ class ToolSpec(BaseModel):
     input_model: type[BaseModel]
     handler: Callable[[BaseModel, Any], Awaitable[Any]] = Field(exclude=True)
     tags: set[str] = Field(default_factory=set)
+    returns_envelope: bool = False

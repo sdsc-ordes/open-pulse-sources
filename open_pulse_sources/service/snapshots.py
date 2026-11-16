@@ -22,6 +22,7 @@ from pydantic import (
 )
 
 from open_pulse_sources.service.auth import verify_token
+from open_pulse_sources.service.scholar_catalog import UpstreamSource
 
 router = APIRouter(prefix="/v2/snapshots", tags=["Snapshot retrieval"], dependencies=[Depends(verify_token)])
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=512)]
@@ -89,6 +90,7 @@ class SnapshotSource(StrictModel):
     path: str = Field(min_length=1)
     id: str = Field(min_length=1, max_length=256)
     version: str = Field(min_length=1, max_length=256)
+    upstream: list[UpstreamSource] = Field(default_factory=list)
     queries: dict[str, QueryMapping]
 
     @model_validator(mode="after")
@@ -127,12 +129,15 @@ def file_identity(source: SnapshotSource) -> dict[str, Any]:
         return {"available": False}
 
 
-def descriptor(name: str, source: SnapshotSource, identity: dict[str, Any]) -> dict[str, str]:
+def descriptor(name: str, source: SnapshotSource, identity: dict[str, Any]) -> dict[str, Any]:
     digest = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:20]
-    return {"source": name, "id": f"{source.id}:{digest}", "version": f"{source.version}+{digest}"}
+    result: dict[str, Any] = {"source": name, "id": f"{source.id}:{digest}", "version": f"{source.version}+{digest}"}
+    if source.upstream:
+        result["upstream"] = [upstream.model_dump() for upstream in source.upstream]
+    return result
 
 
-def envelope(data: Any, snapshots: list[dict[str, str]]) -> dict[str, Any]:
+def envelope(data: Any, snapshots: list[dict[str, Any]]) -> dict[str, Any]:
     try:
         build = version("open-pulse-sources")
     except PackageNotFoundError:

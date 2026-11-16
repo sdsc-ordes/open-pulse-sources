@@ -20,6 +20,7 @@ from fastapi.responses import JSONResponse
 from open_pulse_sources.mcp_server.server import create_mcp
 from open_pulse_sources.service.api import router
 from open_pulse_sources.service.snapshots import router as snapshots_router
+from open_pulse_sources.service.scholar_snapshots import router as scholar_snapshots_router
 from open_pulse_sources.service.extractor import (
     close_extractor_jobs,
 )
@@ -63,6 +64,7 @@ app.include_router(router)
 app.include_router(extractor_router)
 app.include_router(retrieval_router)
 app.include_router(snapshots_router)
+app.include_router(scholar_snapshots_router)
 app.state.mcp = create_mcp(app.state)
 app.state.mcp_http = app.state.mcp.http_app(path="/", stateless_http=True, json_response=True)
 app.mount("/mcp", app.state.mcp_http)

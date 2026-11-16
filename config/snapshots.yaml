@@ -13,6 +13,18 @@ sources:
     path: /snapshots/ror-v1.54.rete
     id: ror-v1.54
     version: '1.54'
+    upstream:
+      - id: https://doi.org/10.5281/zenodo.13965926
+        title: ROR data dump
+        url: https://doi.org/10.5281/zenodo.13965926
+        version: v1.54
+        date: '2024-10-21'
+        evidence:
+          - source: rete/data/ror/README.md#sha256=01e13f2092a4673bf8d3ab2708f5fc2ea969370c53a428d176e1e9e2f5bdd207
+            field: original_source
+            value: >-
+              The ROR data dump v1.54 (2024-10-21, https://ror.org, CC0; Zenodo
+              10.5281/zenodo.13965926) converted to Parquet from its schema-v2 JSON.
     queries:
       search_organizations: &ror_search
         input: search
@@ -55,6 +67,19 @@ sources:
     path: /snapshots/orcid__orcid-2025-10-01.rete
     id: orcid-public-2025-10-01
     version: '2025-10-01'
+    upstream:
+      - id: https://doi.org/10.23640/07243.30375589.v1
+        title: ORCID Public Data File 2025
+        url: https://doi.org/10.23640/07243.30375589.v1
+        version: '2025, deposit version 1'
+        date: '2025-10-01'
+        evidence:
+          - source: rete/data/orcid/SOURCES.md#sha256=064643e0e0f4ff40083df65ff8c83531ad9e3860e0b7cfa01270596bf4cb3153
+            field: original_source
+            value: >-
+              Source: https://orcid.figshare.com/articles/dataset/ORCID_Public_Data_File_2025/30375589/1
+              DOI: 10.23640/07243.30375589.v1.
+              Snapshot: all public ORCID records as of 2025-10-01; published 2025-10-20.
     queries:
       search_persons:
         input: search
@@ -88,6 +113,20 @@ sources:
     path: /snapshots/epfl-infoscience.rete
     id: epfl-infoscience-local
     version: 'operator-local-export'
+    upstream:
+      - id: https://infoscience.epfl.ch
+        title: EPFL Infoscience DSpace-CRIS API harvest
+        url: https://infoscience.epfl.ch
+        version: null
+        date: null
+        evidence:
+          - source: rete/data/epfl-infoscience/SOURCES.md#sha256=815b8ec69d4385cd72f0ea2d18280286ea5b648fbed2417de7699707f46024d3
+            field: original_source
+            value: >-
+              Source: EPFL Infoscience, the CRIS/institutional research repository
+              of the Ecole Polytechnique Federale de Lausanne (https://infoscience.epfl.ch).
+              Platform: DSpace-CRIS. No bulk dump file is published.
+              Harvest method: DSpace-CRIS REST discover API.
     queries:
       search_person:
         input: search
