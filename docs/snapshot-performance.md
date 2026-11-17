@@ -15,7 +15,8 @@ process-local cache and execution limits coordinate all requests.
   cached for 300 seconds, up to 256 entries and 16 MiB. Errors are not cached.
   File identity, mapping configuration and normalized arguments participate in
   the key. Cached responses retain snapshot and original-source provenance.
-- Two Rete processes may run globally, one per source. Up to 32 subprocess
+- Two Rete processes may run globally, with one each for ROR and ORCID and two
+  for Infoscience. The generic per-source default remains one. Up to 32 subprocess
   requests may queue. Queue and execution each have a separate 20-second
   deadline; a multi-query operation can therefore take longer than 20 seconds.
   Cancelling one shared caller leaves other callers running; cancellation of
@@ -65,9 +66,21 @@ counterparts byte-for-byte after canonical JSON serialization. Each initial
 batch coalesced eight duplicate callers; repeated batches launched no new Rete
 processes. Increasing from four to eight slots saved only 0.26 seconds while
 aggregate subprocess time rose from 4.36 to 6.58 seconds. Keep the conservative
-2 / 1 defaults for unknown workloads. For this small Linux-volume workload,
+2 / 1 limits for unknown workloads. For this small Linux-volume workload,
 4 / 2 is a useful setting to evaluate; it has not been validated for the much
 larger ORCID file or sustained production load.
+
+A follow-up Gimie rule-based extraction kept the global limit at two and raised
+only Infoscience from one to two. It completed in 132.2 seconds, compared with
+149.2 seconds at one Infoscience slot and 145.4 seconds on the old implementation.
+The person stage fell from 46.2 to 33.8 seconds. All three runs returned 50
+entities, 242 triples and all three expected facts; canonical and substrate SHACL
+and upstream lineage checks passed. The follow-up ran alone, while the first two
+runs shared resources, so this does not isolate the setting's causal effect.
+The shipped registry now uses two Infoscience slots, matching the old global
+limit's possible parallelism, while leaving ROR and ORCID at one. Infoscience can
+occupy both global slots temporarily; other sources may queue. Operators needing
+stronger isolation can restore one Infoscience slot.
 
 Artifacts are retained in the paired GME development checkout under
 `data/benchmarks/snapshot-performance-20261117/` (`storage.json`,

@@ -126,7 +126,7 @@ sources:
             BIND({{orcid_iri}} AS ?id)
           } LIMIT 10001
   infoscience:
-    max_concurrent: 1
+    max_concurrent: 2
     path: /snapshots/epfl-infoscience.rete
     id: epfl-infoscience-local
     version: 'operator-local-export'

@@ -58,7 +58,8 @@ shell. User values are escaped SPARQL literals; ORCID IRIs are derived only afte
 identifier validation. Templates must be bounded local SELECTs. The default
 20-second execution deadline applies to each subprocess; queue admission has a
 separate 20-second deadline. At most two processes execute globally, with one per
-source by default and 32 queued queries. A deadline, the final shared caller's
+source by default; the shipped Infoscience mapping allows two. At most 32 queries
+can queue. A deadline, the final shared caller's
 cancellation, or shutdown kills and reaps the process; one caller cancelling
 does not interrupt other callers sharing its result. Stdout is capped at 4 MB
 and results at 10,000 bindings. The configured
