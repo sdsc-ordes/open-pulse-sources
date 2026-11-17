@@ -23,6 +23,11 @@ from pydantic import (
 
 from open_pulse_sources.service.auth import verify_token
 from open_pulse_sources.service.scholar_catalog import UpstreamSource
+from open_pulse_sources.service.snapshot_runtime import (
+    ReteExecutor,
+    SnapshotQueueFull,
+    SnapshotQueueTimeout,
+)
 
 router = APIRouter(prefix="/v2/snapshots", tags=["Snapshot retrieval"], dependencies=[Depends(verify_token)])
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=512)]
@@ -64,12 +69,16 @@ class QueryMapping(StrictModel):
     single: bool = False
     query_mode: Literal["substring", "exact"] = "substring"
     followup_sparql: str | None = Field(default=None, min_length=1, max_length=32000)
+    strategy: Literal["template", "bounded_hydration"] = "template"
+    candidate_sparql: str | None = Field(default=None, min_length=1, max_length=32000)
 
     @model_validator(mode="after")
     def read_only_query(self):
-        for template in (self.sparql, self.followup_sparql):
+        for template in (self.sparql, self.followup_sparql, self.candidate_sparql):
             if template:
                 self._validate_template(template)
+        if self.strategy == "bounded_hydration" and not self.candidate_sparql:
+            raise ValueError("Bounded hydration requires a candidate query")
         return self
 
     @staticmethod
@@ -81,7 +90,7 @@ class QueryMapping(StrictModel):
         if not re.search(r"\bLIMIT\s+(?:\d+|\{\{rows\}\})", query, re.IGNORECASE):
             raise ValueError("Snapshot mappings require a bounded LIMIT")
         placeholders = set(re.findall(r"\{\{(\w+)\}\}", query))
-        allowed = {"query", "rows", "start", "ror_id", "orcid_id", "orcid_iri"}
+        allowed = {"query", "query_anchor", "rows", "start", "ror_id", "orcid_id", "orcid_iri"}
         if placeholders - allowed:
             raise ValueError("Unknown query placeholder")
 
@@ -91,6 +100,7 @@ class SnapshotSource(StrictModel):
     id: str = Field(min_length=1, max_length=256)
     version: str = Field(min_length=1, max_length=256)
     upstream: list[UpstreamSource] = Field(default_factory=list)
+    max_concurrent: int = Field(default=1, ge=1, le=8)
     queries: dict[str, QueryMapping]
 
     @model_validator(mode="after")
@@ -105,6 +115,11 @@ class SnapshotRegistry(StrictModel):
     executable: str = "rete"
     timeout_seconds: float = Field(default=20, gt=0, le=120)
     max_concurrent: int = Field(default=2, ge=1, le=8)
+    queue_timeout_seconds: float = Field(default=20, gt=0, le=120)
+    max_queued: int = Field(default=32, ge=0, le=1024)
+    cache_max_entries: int = Field(default=256, ge=0, le=10000)
+    cache_max_bytes: int = Field(default=16_777_216, ge=0, le=268_435_456)
+    cache_ttl_seconds: float = Field(default=300, gt=0, le=86400)
     memory_budget_mb: int = Field(default=256, ge=32, le=4096)
     max_output_bytes: int = Field(default=4_000_000, ge=1024, le=16_000_000)
     sources: dict[Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9_]*$", max_length=100)], SnapshotSource]
@@ -121,10 +136,16 @@ def load_registry() -> SnapshotRegistry:
 def file_identity(source: SnapshotSource) -> dict[str, Any]:
     try:
         path = Path(source.path)
-        stat = path.stat()
         with path.open("rb") as handle:
+            stat = os.fstat(handle.fileno())
             header = handle.read(4096)
-        return {"available": True, "size": stat.st_size, "mtime_ns": stat.st_mtime_ns, "header_sha256": hashlib.sha256(header).hexdigest()}
+            after = os.fstat(handle.fileno())
+        current = path.stat()
+        def signature(value):
+            return (value.st_dev, value.st_ino, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
+        if signature(stat) != signature(after) or signature(stat) != signature(current):
+            return {"available": False}
+        return {"available": True, "device": stat.st_dev, "inode": stat.st_ino, "size": stat.st_size, "mtime_ns": stat.st_mtime_ns, "ctime_ns": stat.st_ctime_ns, "header_sha256": hashlib.sha256(header).hexdigest()}
     except OSError:
         return {"available": False}
 
@@ -174,39 +195,6 @@ def render_query(mapping: QueryMapping, values: dict[str, Any], template: str | 
     return re.sub(r"\{\{(\w+)\}\}", replace, template or mapping.sparql)
 
 
-class ReteExecutor:
-    def __init__(self, concurrency: int):
-        self.semaphore = asyncio.Semaphore(concurrency)
-
-    async def query(self, registry: SnapshotRegistry, path: str, sparql: str) -> list[dict[str, str]]:
-        async with asyncio.timeout(registry.timeout_seconds):
-            async with self.semaphore:
-                process = await asyncio.create_subprocess_exec(
-                    registry.executable, "sparql", "--json", "--memory-budget-mb", str(registry.memory_budget_mb), path, sparql,
-                    stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
-                )
-                try:
-                    assert process.stdout is not None
-                    chunks = []
-                    length = 0
-                    while chunk := await process.stdout.read(65536):
-                        length += len(chunk)
-                        if length > registry.max_output_bytes:
-                            raise ValueError("Snapshot output exceeds limit")
-                        chunks.append(chunk)
-                    await process.wait()
-                    if process.returncode:
-                        raise ValueError("Snapshot query failed")
-                    payload = json.loads(b"".join(chunks))
-                    bindings = payload["results"]["bindings"]
-                    if len(bindings) > 10000:
-                        raise ValueError("Snapshot result exceeds row limit")
-                    return [{key: value["value"] for key, value in row.items()} for row in bindings]
-                finally:
-                    if process.returncode is None:
-                        process.kill()
-                    await process.wait()
-
 
 @router.post("/{provider}/{method}")
 async def operation(provider: str, method: str, payload: dict[str, Any], request: Request) -> dict[str, Any]:
@@ -230,21 +218,43 @@ async def operation(provider: str, method: str, payload: dict[str, Any], request
     if executor is None:
         executor = ReteExecutor(registry.max_concurrent)
         request.app.state.snapshot_executor = executor
-    try:
-        async with asyncio.timeout(registry.timeout_seconds):
-            rows = await executor.query(registry, source.path, render_query(mapping, args))
-            if mapping.followup_sparql and rows:
-                rows.extend(await executor.query(registry, source.path, render_query(mapping, args, mapping.followup_sparql)))
+    # The observed identity and complete operator mapping/configuration isolate
+    # cache entries across file replacement, template changes and deployments.
+    normalized_args = dict(args)
+    if mapping.query_mode == "substring" and "query" in normalized_args:
+        normalized_args["query"] = normalized_args["query"].casefold()
+    for field, prefix in (("ror_id", "https://ror.org/"), ("orcid_id", "https://orcid.org/")):
+        if field in normalized_args:
+            normalized_args[field] = normalized_args[field].removeprefix(prefix)
+    key = hashlib.sha256(json.dumps({
+        "runtime_version": 1, "registry": registry.model_dump(), "provider": provider,
+        "method": method, "identity": identity, "args": normalized_args,
+    }, sort_keys=True).encode()).hexdigest()
+
+    async def execute():
+        from open_pulse_sources.service.snapshot_search import execute_mapping
+        rows = await execute_mapping(registry, source, mapping, args, executor)
         from open_pulse_sources.service.snapshot_adapters import adapt_rows
         data = adapt_rows(mapping.adapter, rows)
+        if await asyncio.to_thread(file_identity, source) != identity:
+            raise HTTPException(503, "Snapshot changed during query; retry against the new manifest")
         if mapping.single:
             if not data:
                 raise HTTPException(404, "Snapshot record not found")
             data = data[0]
+        return envelope(data, [descriptor(provider, source, identity)])
+
+    try:
+        result = await executor.shared(key, registry, execute)
+    except SnapshotQueueFull as exc:
+        raise HTTPException(503, "Snapshot query queue is full") from exc
+    except SnapshotQueueTimeout as exc:
+        raise HTTPException(504, "Snapshot queue deadline exceeded") from exc
     except TimeoutError as exc:
-        raise HTTPException(504, "Snapshot query deadline exceeded") from exc
+        raise HTTPException(504, "Snapshot execution deadline exceeded") from exc
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise HTTPException(503, "Snapshot query unavailable or invalid result") from exc
+    # Revalidate on hits as well as fresh queries; discovery is not record use.
     if await asyncio.to_thread(file_identity, source) != identity:
         raise HTTPException(503, "Snapshot changed during query; retry against the new manifest")
-    return envelope(data, [descriptor(provider, source, identity)])
+    return result

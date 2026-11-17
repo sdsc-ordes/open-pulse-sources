@@ -64,6 +64,9 @@ open_pulse_sources/
     api_models.py              request/response contracts (batch + query caps)
     retrieval.py               bounded provider search/hydration/lineage operations
     extractor.py               source facts and opt-in ensure-indexed submission
+    snapshots.py               authenticated local Rete queries and observed identity
+    snapshot_search.py         substring candidate selection + bounded hydration
+    snapshot_runtime.py        shared execution, cache, queue limits and cancellation
     extractor_*.py             lookup, concept and indexing-job implementations
     indices/                   per-index ingest/search runners, job store, stats,
                                compact, reset

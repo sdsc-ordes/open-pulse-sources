@@ -19,8 +19,6 @@ from fastapi.responses import JSONResponse
 
 from open_pulse_sources.mcp_server.server import create_mcp
 from open_pulse_sources.service.api import router
-from open_pulse_sources.service.snapshots import router as snapshots_router
-from open_pulse_sources.service.scholar_snapshots import router as scholar_snapshots_router
 from open_pulse_sources.service.extractor import (
     close_extractor_jobs,
 )
@@ -33,6 +31,11 @@ from open_pulse_sources.service.retrieval import (
 from open_pulse_sources.service.retrieval import (
     router as retrieval_router,
 )
+from open_pulse_sources.service.scholar_snapshots import (
+    router as scholar_snapshots_router,
+)
+from open_pulse_sources.service.snapshot_runtime import close_snapshot_executor
+from open_pulse_sources.service.snapshots import router as snapshots_router
 
 try:
     _VERSION = package_version("open-pulse-sources")
@@ -45,6 +48,7 @@ async def lifespan(app: FastAPI):
         async with app.state.mcp_http.lifespan(app):
             yield
     finally:
+        await close_snapshot_executor(app.state)
         await close_extractor_jobs(app.state)
         await close_retrieval_providers(app.state)
 
