@@ -2606,7 +2606,7 @@ requires-dist = [
     { name = "pytest-xdist", marker = "extra == 'dev'", specifier = ">=3.6.1" },
     { name = "pyyaml", specifier = "==6.0.2" },
     { name = "qdrant-client", specifier = ">=1.10" },
-    { name = "rdflib", specifier = "==7.1.4" },
+    { name = "rdflib", specifier = ">=6.3.2,<8" },
     { name = "requests", specifier = ">=2.33.0" },
     { name = "requests-mock", marker = "extra == 'dev'", specifier = ">=1.12" },
     { name = "respx", marker = "extra == 'dev'", specifier = ">=0.21" },
