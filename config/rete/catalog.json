@@ -352,11 +352,11 @@
     {
       "key": "deps-dev-cargo",
       "title": "deps.dev — Cargo (crates.io) dependency graph",
-      "url": "https://data.graphplaza.com/deps-dev/deps-dev-cargo-2026-08-05.rete",
+      "url": "https://data.graphplaza.com/deps-dev/deps-dev-cargo-2026-07-13.rete",
       "group": "supply-chain",
       "enabled": true,
       "query_cost": "low",
-      "size_bytes": 229685272,
+      "size_bytes": 218369760,
       "quads": 42366165,
       "terms": 8870385,
       "has_card": true,

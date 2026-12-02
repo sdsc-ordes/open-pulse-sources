@@ -30,8 +30,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
     ORCID graph transfers 2.55 GB in 439 s while a selective lookup on the same
     file answers in under a second. Responses report `bytes_fetched` and
     `range_requests`.
-  - Docs: `docs/rete-graphs.md`. New dependency: `rete-graph>=0.3.2`
-    (locked at 0.7.10).
+  - Docs: `docs/rete-graphs.md`. New dependency: `rete-graph>=0.7.0`
+    (locked at 0.7.10): the catalog's files are format `0x08`, which older
+    readers cannot open.
 
 - **The `.rete` tools on the read-only MCP.** `list_rete_datasets`,
   `describe_rete_dataset`, `rete_starter_queries` and `query_rete` join the

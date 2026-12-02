@@ -2613,7 +2613,7 @@ requires-dist = [
     { name = "requests", specifier = ">=2.33.0" },
     { name = "requests-mock", marker = "extra == 'dev'", specifier = ">=1.12" },
     { name = "respx", marker = "extra == 'dev'", specifier = ">=0.21" },
-    { name = "rete-graph", specifier = ">=0.3.2" },
+    { name = "rete-graph", specifier = ">=0.7.0" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.1.0" },
     { name = "selenium", specifier = ">=4.36.0" },
     { name = "tenacity", specifier = ">=8" },
