@@ -6,6 +6,16 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-02
+
+The service release that git-metadata-extractor `4.1.0` pairs with. It adds a
+read-only SPARQL surface over remote `.rete` graphs (`/v2/rete/*`, and four
+tools on the existing read-only `/mcp/`), a DOI-seed discoverer over the
+citation graphs, and `/v2/feedback`. It also moves to Rete 0.7.10 and to the
+files the hosts serve today. Nothing in the HTTP API is removed; scholar
+inventory file IDs follow the renamed files. Deployments that keep feedback
+should set `FEEDBACK_DIR` to a durable path.
+
 ### Added
 
 - **Remote `.rete` RDF graph query surface** — read-only SPARQL against
