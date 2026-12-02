@@ -1,0 +1,196 @@
+{
+  "description": "Synthetic warm-provider dispatch benchmark, no live upstreams or sockets; common RCP pooling is not measured.",
+  "baseline_revision": "5fa6b0a805dabea8f94d686260592a9ad0b28f8c",
+  "after_build": "0.2.0.dev2",
+  "environment": "Docker Linux Python 3.12, gme-sources-lock-validation:20261112",
+  "before": {
+    "synthetic": true,
+    "settings": {
+      "requests": 32,
+      "concurrency": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "backend_delay_ms": 50
+    },
+    "results": [
+      {
+        "transport": "http",
+        "concurrency": 1,
+        "requests": 32,
+        "elapsed_s": 3.288,
+        "requests_per_second": 9.73,
+        "p50_ms": 102.71,
+        "p95_ms": 103.05,
+        "max_event_loop_lag_ms": 46.21
+      },
+      {
+        "transport": "http",
+        "concurrency": 4,
+        "requests": 32,
+        "elapsed_s": 1.765,
+        "requests_per_second": 18.13,
+        "p50_ms": 207.61,
+        "p95_ms": 307.68,
+        "max_event_loop_lag_ms": 199.18
+      },
+      {
+        "transport": "http",
+        "concurrency": 8,
+        "requests": 32,
+        "elapsed_s": 1.758,
+        "requests_per_second": 18.2,
+        "p50_ms": 414.57,
+        "p95_ms": 716.71,
+        "max_event_loop_lag_ms": 401.94
+      },
+      {
+        "transport": "http",
+        "concurrency": 16,
+        "requests": 32,
+        "elapsed_s": 1.702,
+        "requests_per_second": 18.8,
+        "p50_ms": 819.37,
+        "p95_ms": 826.85,
+        "max_event_loop_lag_ms": 755.88
+      },
+      {
+        "transport": "mcp",
+        "concurrency": 1,
+        "requests": 32,
+        "elapsed_s": 3.383,
+        "requests_per_second": 9.46,
+        "p50_ms": 105.5,
+        "p95_ms": 106.18,
+        "max_event_loop_lag_ms": 47.39
+      },
+      {
+        "transport": "mcp",
+        "concurrency": 4,
+        "requests": 32,
+        "elapsed_s": 1.818,
+        "requests_per_second": 17.6,
+        "p50_ms": 167.6,
+        "p95_ms": 331.49,
+        "max_event_loop_lag_ms": 105.85
+      },
+      {
+        "transport": "mcp",
+        "concurrency": 8,
+        "requests": 32,
+        "elapsed_s": 1.826,
+        "requests_per_second": 17.53,
+        "p50_ms": 444.13,
+        "p95_ms": 650.91,
+        "max_event_loop_lag_ms": 109.75
+      },
+      {
+        "transport": "mcp",
+        "concurrency": 16,
+        "requests": 32,
+        "elapsed_s": 1.815,
+        "requests_per_second": 17.63,
+        "p50_ms": 874.67,
+        "p95_ms": 1097.03,
+        "max_event_loop_lag_ms": 107.75
+      }
+    ]
+  },
+  "after": {
+    "synthetic": true,
+    "settings": {
+      "requests": 32,
+      "concurrency": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "backend_delay_ms": 50
+    },
+    "results": [
+      {
+        "transport": "http",
+        "concurrency": 1,
+        "requests": 32,
+        "elapsed_s": 3.292,
+        "requests_per_second": 9.72,
+        "p50_ms": 102.8,
+        "p95_ms": 103.38,
+        "max_event_loop_lag_ms": 1.84
+      },
+      {
+        "transport": "http",
+        "concurrency": 4,
+        "requests": 32,
+        "elapsed_s": 0.86,
+        "requests_per_second": 37.22,
+        "p50_ms": 106.3,
+        "p95_ms": 110.14,
+        "max_event_loop_lag_ms": 5.03
+      },
+      {
+        "transport": "http",
+        "concurrency": 8,
+        "requests": 32,
+        "elapsed_s": 0.452,
+        "requests_per_second": 70.8,
+        "p50_ms": 109.99,
+        "p95_ms": 116.88,
+        "max_event_loop_lag_ms": 9.17
+      },
+      {
+        "transport": "http",
+        "concurrency": 16,
+        "requests": 32,
+        "elapsed_s": 0.246,
+        "requests_per_second": 130.25,
+        "p50_ms": 114.74,
+        "p95_ms": 124.71,
+        "max_event_loop_lag_ms": 14.63
+      },
+      {
+        "transport": "mcp",
+        "concurrency": 1,
+        "requests": 32,
+        "elapsed_s": 3.388,
+        "requests_per_second": 9.45,
+        "p50_ms": 105.73,
+        "p95_ms": 106.34,
+        "max_event_loop_lag_ms": 3.27
+      },
+      {
+        "transport": "mcp",
+        "concurrency": 4,
+        "requests": 32,
+        "elapsed_s": 0.944,
+        "requests_per_second": 33.92,
+        "p50_ms": 117.63,
+        "p95_ms": 119.43,
+        "max_event_loop_lag_ms": 8.82
+      },
+      {
+        "transport": "mcp",
+        "concurrency": 8,
+        "requests": 32,
+        "elapsed_s": 0.536,
+        "requests_per_second": 59.75,
+        "p50_ms": 132.48,
+        "p95_ms": 139.67,
+        "max_event_loop_lag_ms": 15.97
+      },
+      {
+        "transport": "mcp",
+        "concurrency": 16,
+        "requests": 32,
+        "elapsed_s": 0.334,
+        "requests_per_second": 95.75,
+        "p50_ms": 161.8,
+        "p95_ms": 177.0,
+        "max_event_loop_lag_ms": 29.31
+      }
+    ]
+  }
+}

@@ -11,6 +11,10 @@ namespace, so we hit the API directly using the cached login_info from
 The category IDs are slugs (``topics-in-natural-language-processing``,
 ``computer-graphics``, …). The tree exposes a ``child_to_parent`` map so
 callers can walk upward to broader disciplines.
+
+``strict=True`` lets service callers distinguish unavailable/invalid upstream
+responses from valid empty results. The default retains the legacy empty
+fallback. Failed responses are never cached as successful empty lookups.
 """
 
 from __future__ import annotations
@@ -47,6 +51,7 @@ def concept_nearest_categories(
     return_clusters: bool = False,
     login_info: dict[str, Any] | None = None,
     timeout: float = DEFAULT_TIMEOUT,
+    strict: bool = False,
 ) -> list[dict[str, Any]]:
     """Return the top-N EPFL ontology categories for a Wikipedia concept ID.
 
@@ -70,14 +75,22 @@ def concept_nearest_categories(
             timeout=timeout,
         )
     except requests.RequestException:
+        if strict:
+            raise RuntimeError("EPFL category lookup unavailable") from None
         return []
     if not response.ok:
+        if strict:
+            raise RuntimeError("EPFL category lookup rejected")
         return []
     try:
         payload = response.json()
     except ValueError:
+        if strict:
+            raise RuntimeError("EPFL category response invalid") from None
         return []
     scores = payload.get("scores") if isinstance(payload, dict) else None
+    if strict and not isinstance(scores, list):
+        raise RuntimeError("EPFL category response invalid")
     return scores if isinstance(scores, list) else []
 
 
@@ -86,6 +99,7 @@ def ontology_tree(
     login_info: dict[str, Any] | None = None,
     timeout: float = DEFAULT_TIMEOUT,
     refresh: bool = False,
+    strict: bool = False,
 ) -> dict[str, Any]:
     """Fetch the ``child_to_parent`` ontology tree, cached for the process lifetime."""
     global _TREE_CACHE
@@ -98,9 +112,14 @@ def ontology_tree(
                 host + "/ontology/tree", headers=headers, timeout=timeout,
             )
             response.raise_for_status()
-            _TREE_CACHE = response.json() or {}
+            payload = response.json()
+            if not isinstance(payload, dict):
+                raise ValueError("Invalid tree response")  # noqa: TRY301 — shares the fallback below
         except (requests.RequestException, ValueError):
-            _TREE_CACHE = {}
+            if strict:
+                raise RuntimeError("EPFL ontology tree unavailable") from None
+            return {}
+        _TREE_CACHE = payload
         return _TREE_CACHE
 
 
@@ -110,6 +129,7 @@ def category_info(
     login_info: dict[str, Any] | None = None,
     timeout: float = DEFAULT_TIMEOUT,
     use_cache: bool = True,
+    strict: bool = False,
 ) -> dict[str, Any]:
     """Fetch metadata for a single ontology category (cached per process).
 
@@ -128,22 +148,26 @@ def category_info(
             timeout=timeout,
         )
         response.raise_for_status()
-        payload = response.json() or {}
+        payload = response.json()
+        if not isinstance(payload, dict):
+            raise ValueError("Invalid category response")  # noqa: TRY301 — shares the fallback below
     except (requests.RequestException, ValueError):
-        payload = {}
+        if strict:
+            raise RuntimeError("EPFL category metadata unavailable") from None
+        return {}
     if use_cache:
         with _CATEGORY_INFO_LOCK:
             _CATEGORY_INFO_CACHE[cid] = payload
     return payload
 
 
-def category_wikipedia(category_id: str) -> dict[str, Any]:
+def category_wikipedia(category_id: str, *, strict: bool = False) -> dict[str, Any]:
     """Return ``{name, wikipedia_page_id, wikipedia_url}`` for a category.
 
     Pulls from the cached :func:`category_info` response. Falls back to
     the slug-derived label when the API call fails.
     """
-    info_payload = category_info(category_id) or {}
+    info_payload = category_info(category_id, strict=strict) or {}
     info_block = info_payload.get("info") if isinstance(info_payload, dict) else None
     name: str | None = None
     page_id: str | None = None
@@ -175,6 +199,7 @@ def category_nearest_openalex_topics(
     login_info: dict[str, Any] | None = None,
     timeout: float = DEFAULT_TIMEOUT,
     use_cache: bool = True,
+    strict: bool = False,
 ) -> list[dict[str, Any]]:
     """Return OpenAlex topics nearest to an EPFL category.
 
@@ -197,8 +222,12 @@ def category_nearest_openalex_topics(
         )
         response.raise_for_status()
         payload = response.json()
+        if not isinstance(payload, list):
+            raise ValueError("Invalid topic response")  # noqa: TRY301 — shares the fallback below
     except (requests.RequestException, ValueError):
-        payload = []
+        if strict:
+            raise RuntimeError("EPFL OpenAlex topic lookup unavailable") from None
+        return []
     topics: list[dict[str, Any]] = []
     if isinstance(payload, list):
         for item in payload[:top_n]:
@@ -264,6 +293,7 @@ def category_chain(
     login_info: dict[str, Any] | None = None,
     include_root: bool = False,
     max_depth: int = 20,
+    strict: bool = False,
 ) -> list[str]:
     """Return the parent chain from ``category_id`` upward to the root.
 
@@ -271,7 +301,7 @@ def category_chain(
     by default (it carries no semantic info). Returns a single-element list
     if the category isn't in the tree.
     """
-    tree = ontology_tree(login_info=login_info)
+    tree = ontology_tree(login_info=login_info, strict=strict)
     edges = tree.get("child_to_parent") if isinstance(tree, dict) else None
     if not isinstance(edges, list):
         return [category_id]

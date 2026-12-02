@@ -24,6 +24,8 @@ from tenacity import (
     wait_exponential,
 )
 
+from open_pulse_sources.index._rcp._http_client import RCPHttpClient
+
 
 class _RCPBlock(Protocol):
     base_url: str
@@ -65,7 +67,7 @@ def _is_retryable(exc: BaseException) -> bool:
     return False
 
 
-class RCPEmbeddingClient:
+class RCPEmbeddingClient(RCPHttpClient):
     """Thin async wrapper around the RCP `/embeddings` endpoint."""
 
     def __init__(
@@ -76,6 +78,7 @@ class RCPEmbeddingClient:
         timeout_s: float | None = None,
     ) -> None:
         config.require_rcp()
+        super().__init__()
         self._config = config
         self._batch_size = batch_size or config.rcp.batch_size
         self._timeout = httpx.Timeout(timeout_s or config.rcp.timeout_seconds)
@@ -138,7 +141,7 @@ class RCPEmbeddingClient:
         if not inputs:
             return []
         out: list[list[float]] = []
-        async with httpx.AsyncClient() as client:
+        async with self._http_client() as client:
             for start in range(0, len(inputs), self._batch_size):
                 batch = inputs[start : start + self._batch_size]
                 vecs = await self.embed_batch(client, batch)

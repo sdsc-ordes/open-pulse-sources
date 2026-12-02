@@ -4,21 +4,40 @@ Operating contract for autonomous and semi-autonomous coding agents working
 in this repository. Goal: safe, reproducible contributions with minimal
 human back-and-forth.
 
+## Workspace and branches
+
+`AGENTS.md` is the agent guide; do not maintain tool-specific instruction copies.
+This independent repository lives at `dev/open-pulse-sources` inside GME for
+local development. Both checkouts use `feat/2026-11-refactor`, but their histories
+and commits remain separate. The older `feat/extractor-service-boundary` branch
+is a retained reference, not the current working branch.
+
+Keep work local unless publication is explicitly requested. GME records the
+tested sources commit/version in `config/services/sources.lock.json`. After
+committing here, deliberately update that parent lock and run its pairing checks;
+documentation-only commits also change the revision verified by setup. Never
+copy this repository's code back into GME or add it to the parent's Git index.
+
+From GME, `just sources-setup` fetches/verifies the pinned checkout,
+`just sources-check` validates it offline, and `just sources-smoke` exercises
+the built images over HTTP with temporary stores. Remote CI requires the pinned
+commit to be published first; local setup does not push or publish anything.
+
 ## What this repo is
 
 The **RAG source-index layer** of the Open Pulse ecosystem: ingest → DuckDB
 → embed → Qdrant pipelines for ~30 scholarly/code sources, a federated
-cross-index search layer, and a FastAPI **management API**
-(`/v2/manifest` + `/v2/indices/*`). It was split out of the
+cross-index search layer, and a FastAPI **retrieval and management API**
+(`/v2/manifest`, `/v2/indices/*`, `/v2/retrieval/*`, `/v2/extractor/*`). It was split out of the
 `git-metadata-extractor` (GME) monolith (2026-07-02, extracted at GME
 commit `64f1d14`). The split record and its hardening backlog live in the
 GME repository (`CHANGELOG.md` + `dev/split-rag-indices/`); skim them
 before making structural changes here.
 
-GME still consumes this repo **as an installed library** (its read-side RAG
-providers import `open_pulse_sources.*` directly) and shares runtime state
-with it (Qdrant collections, DuckDB stores). That creates cross-repo
-contract obligations — see "Cross-repo contract" below.
+GME now consumes this repository as an HTTP service. It no longer installs
+this package or opens index files. The local independent checkout may live at
+`dev/open-pulse-sources` inside GME, ignored by the parent Git repository.
+Keep commits and environments separate.
 
 ## Code map
 
@@ -43,8 +62,18 @@ open_pulse_sources/
     api.py                     /v2/manifest + /v2/indices/* routes (verbatim from GME)
     auth.py                    bearer API_TOKEN, fails closed
     api_models.py              request/response contracts (batch + query caps)
+    retrieval.py               bounded provider search/hydration/lineage operations
+    extractor.py               source facts and opt-in ensure-indexed submission
+    snapshots.py               authenticated local Rete queries and observed identity
+    snapshot_search.py         substring candidate selection + bounded hydration
+    snapshot_runtime.py        shared execution, cache, queue limits and cancellation
+    extractor_*.py             lookup, concept and indexing-job implementations
     indices/                   per-index ingest/search runners, job store, stats,
                                compact, reset
+  retrieval/                   migrated retrieval providers, query embedding,
+                               filtering, reranking, hydration and lineage
+  mcp_server/                  curated read-only MCP catalog and FastMCP transport
+                               mounted at /mcp/ in the existing service
   common/                      helpers copied from GME v2 (canonicalization,
                                ProviderCache, URL detection, ORCID stack).
                                GME keeps its own originals — do not assume sync.
@@ -54,7 +83,8 @@ config/index/*.yaml            per-index config; resolved CWD-relative (known wa
 config/seeds/<name>.txt        seed lists for the reingest driver ($SEEDS_DIR overrides)
 scripts/                       reingest driver, monolith→split migration,
                                check_import_closure.py (import guard)
-tests/index/, tests/service/   the two suites; non-live by default
+tests/index/, tests/service/   index and HTTP API tests; non-live by default
+tests/retrieval/, tests/dependents/  migrated retrieval and scraper tests
 tools/image/Dockerfile         service image  ·  tools/deploy/  compose stack
 ```
 
@@ -93,47 +123,77 @@ explicitly asked. Fail fast naming the missing variable (never its value).
 
 ## Testing & CI
 
-- `just test` runs both suites with `-m 'not live_provider and not
+- `just test` runs the test suites with `-m 'not live_provider and not
   llm_integration'`. Live-provider and LLM tests are opt-in markers.
 - `tests/service/conftest.py` seeds `API_TOKEN` for route tests; index
   tests need no credentials.
 - CI (`.github/workflows/ci.yml`): locked install → import-closure guard →
   non-live suite → Docker build → in-container smoke (`/health`,
   fail-closed auth, authenticated `/v2/manifest`) → publish to
-  `ghcr.io/<owner>/open-pulse-sources` (`latest` from main, branch tags,
-  `sha-*` for pinning). Lint/type gates are intentionally absent for now
-  (~2k inherited ruff findings).
+  `ghcr.io/<owner>/open-pulse-sources` (`latest` from main, `X.Y.Z` / `X.Y`
+  from `v*` tags). The image steps run only for main and version tags; pull
+  requests and develop run the tests. Ruff runs against the configured baseline, and a wheel
+  package-data guard checks SQL assets. A full type-checking gate remains future work.
+- GME's reusable `sources-contract.yml` also tests this exact commit against
+  its HTTP client and separately built images. The production extractor must
+  continue to import and run without this package or any index libraries.
 
-## Cross-repo contract (GME) — read before refactoring
+## Cross-repo HTTP contract (GME)
 
-1. **Module paths are semi-public API.** GME imports, among others:
-   `index._rcp.*`, `index._shared.doi`, `index._federated.*`,
-   `index.openalex.vector.qdrant_store`, per-index `config` /
-   `embed.pipeline` (collection constants) / `storage.duckdb_store` /
-   `paths`, `index.snsf.facet_query`. Renaming or moving these breaks the
-   extractor at import time (or worse, silently — several GME providers
-   swallow ImportError and disable themselves). Check GME's
-   `grep -r "open_pulse_sources" src/` before moving anything.
-2. **Runtime contract**: Qdrant collection names + payload shapes,
-   `<INDEX_DATA_DIR>/<name>/duckdb/` paths and `.ro.duckdb` snapshots, RCP
-   endpoints, and the `/v2` route prefix of the service API. Changing any
-   of these requires a coordinated GME change and a compatibility note.
-3. **Route compatibility**: `/v2/manifest` and `/v2/indices/*` must keep
-   their paths/methods/status codes — GME's old consumers were repointed
-   host-only.
-4. DuckDB is effectively **single-writer per store file**: bulk ingest
-   belongs to this service; GME may hold read connections and (opt-in)
-   auto-ingest writers. Don't add new write paths without checking the
-   single-writer plan in the GME repo (`dev/split-rag-indices/05-*.md`).
+1. Existing `/v2/manifest` and `/v2/indices/*` routes retain their public
+   methods and response contracts. The new `/v2/retrieval/*` and
+   `/v2/extractor/*` routes replace GME's former in-process index readers.
+2. Retrieval owns query embedding, filtering, reranking, hydration, lineage
+   and federated lookup. GME owns ontology mapping and graph validation.
+   Never import GME from this service or expose arbitrary SQL/callable names.
+3. New operation inputs are Pydantic-validated and bounded; every new route
+   requires the existing bearer authentication. Sanitize backend exceptions.
+4. Sources owns all index config and files. It is the only index writer;
+   run one worker while job coordination and DuckDB locks are process-local.
+   New ensure-indexed jobs share existing GitHub writer locks and shutdown
+   drains jobs before closing retrieval resources.
+5. Source responses identify the actual running service build. Missing
+   metadata must never fabricate a snapshot. Software build identity is not
+   an immutable export version for all upstream data.
+6. Tests cover the HTTP boundary and migrated retrieval under `tests/service`,
+   `tests/retrieval` and `tests/dependents`. Use fake/temporary stores, never
+   live ingest/embed/reset. The Docker image uses the frozen dependency lock;
+   the locked DuckDB version matters for existing migration SQL.
 
 ## Editing rules
+
+MCP shares the existing service process, `API_TOKEN` bearer authentication and
+provider lifecycle. Keep HTTP contracts and GME's current tools intact. Extend
+the bounded Pydantic inputs and `ToolSpec` catalog rather than exposing arbitrary
+callables; no ingest/reset/ensure-indexed tools belong in MCP. Source facts stay
+here, while ontology/context/browser tools stay in GME. See
+[docs/mcp.md](docs/mcp.md) for connection, catalog and extension instructions.
+
+Scholarly Rete inventory lives in `config/scholar-snapshots.json`; the importer
+and reviewed `scholar-upstream.json` keep original publisher/export metadata
+separate from conversion versions and R2/HF object modification dates.
+`service/scholar_snapshots.py` and `mcp_server/scholar_snapshots.py` share the
+authenticated list/inspect/search/query operations. Select catalog IDs, never
+caller-provided paths or URLs. Keep range-only reads, query parsing and process
+limits. Successful record queries retain the complete `{data, service_version,
+snapshots}` envelope in MCP so GME can record the Rete artifact and original
+upstream export; discovery/inspection do not claim record use. Do not replace
+unknown export dates with build/upload dates or silently equate differing mirrors.
+See `docs/scholar-tools.md` and `docs/scholar-catalog.md`.
+
+Qdrant preflight I/O belongs off the event loop. Cached retrieval providers opt
+common RCP clients into `start()`/`aclose()` connection pools owned by the service
+loop; standalone clients remain scoped for CLI calls across event loops. Preserve
+both lifetimes and single-worker writer coordination. Reproduce synthetic read
+concurrency with `python scripts/benchmark_concurrency.py`; limits and measured
+results are documented in [docs/performance.md](docs/performance.md).
 
 - Keep diffs minimal and scoped; preserve existing style and conventions.
 - Do not rename or move public modules (see contract above) without an
   explicit request.
-- New runtime assets (`.sql`, `.yaml`, templates) currently do NOT ship in
-  wheels (known P0 gap) — if you add one, extend the packaging fix, not
-  just the source tree.
+- SQL runtime assets ship through setuptools package-data and are checked in
+  CI. For new asset types, extend packaging and its checks deliberately. Index
+  YAML remains deployment configuration copied into the service image.
 - Store schema changes must keep `storage/schema.sql`, the DuckDB store
   bootstrap, and existing on-disk stores compatible (or ship an explicit
   migration in `scripts/`).
@@ -142,11 +202,14 @@ explicitly asked. Fail fast naming the missing variable (never its value).
 
 ## Known gaps (do not re-discover)
 
-Tracked as task briefs in the GME repo (`dev/split-rag-indices/`):
-wheel package-data (01), unpublished release/pinning (02), lint/type CI
-gates (03), cross-repo contract tests + stale HF config import (04),
-single-writer boundary (05), snapshot read-path completion (06), migration
-script hardening (07), config ownership + stale docs/recipes (08).
+Historical task briefs live in GME's `dev/split-rag-indices/`. Do not treat that
+original backlog as current status: SQL package-data checks, baseline lint,
+the HTTP boundary, paired-service tests and configuration ownership have been
+implemented. Remaining release work includes publishing the tested revision
+and selecting an immutable deployment image. Full type checking, snapshot
+read-path coverage, migration hardening and stale recipes need a fresh code
+audit before declaring them complete. Single-process writer coordination is
+still required; do not increase workers to bypass this constraint.
 
 ## Reporting contract
 

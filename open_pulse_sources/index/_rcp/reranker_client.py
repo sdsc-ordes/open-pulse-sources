@@ -22,6 +22,7 @@ from tenacity import (
     wait_exponential,
 )
 
+from open_pulse_sources.index._rcp._http_client import RCPHttpClient
 from open_pulse_sources.index._rcp.embed_client import RCPConfigProtocol
 
 LOGGER = logging.getLogger(__name__)
@@ -38,7 +39,7 @@ def _is_retryable(exc: BaseException) -> bool:
     return False
 
 
-class RCPRerankerClient:
+class RCPRerankerClient(RCPHttpClient):
     def __init__(
         self,
         config: RCPConfigProtocol,
@@ -47,6 +48,7 @@ class RCPRerankerClient:
         timeout_s: float | None = None,
     ) -> None:
         config.require_rcp()
+        super().__init__()
         self._config = config
         self._timeout = httpx.Timeout(timeout_s or DEFAULT_TIMEOUT_S)
         path = path or os.getenv("RCP_RERANK_PATH", "/rerank")
@@ -85,7 +87,7 @@ class RCPRerankerClient:
             reraise=True,
         )
         async def _call() -> list[dict[str, Any]]:
-            async with httpx.AsyncClient() as client:
+            async with self._http_client() as client:
                 response = await client.post(
                     self._url,
                     headers=self._headers,
