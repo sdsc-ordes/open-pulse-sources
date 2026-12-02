@@ -38,14 +38,14 @@ import logging
 from collections.abc import Callable
 from typing import Any, ClassVar
 
+from pydantic import Field
+
 from open_pulse_sources.index._rcp.embed_client import (
     RCPEmbeddingClient,
     RCPEmbeddingError,
 )
 from open_pulse_sources.index._rcp.reranker_client import RCPRerankerClient
 from open_pulse_sources.index.openalex.vector.qdrant_store import QdrantStore
-from pydantic import Field
-
 from open_pulse_sources.retrieval._models import InternalModel
 from open_pulse_sources.retrieval._rag_helpers import (
     apply_rerank_indices,
@@ -141,7 +141,7 @@ class SingleCollectionRagProvider:
             rerank=rerank,
         )
 
-    async def _search(  # noqa: PLR0913 — one keyword per axis of per-call variability
+    async def _search(  # one keyword per axis of per-call variability
         self,
         query: str,
         *,
@@ -181,7 +181,7 @@ class SingleCollectionRagProvider:
 
         try:
             vectors = await self._embedder.embed_all([query])
-        except (RCPEmbeddingError, Exception) as exc:  # noqa: BLE001
+        except (RCPEmbeddingError, Exception) as exc:
             logger.warning("%s: embed failed — %s", label, exc)
             return []
         if not vectors:
@@ -197,7 +197,7 @@ class SingleCollectionRagProvider:
                 top_k=candidate_k,
                 filter_payload=filter_payload,
             )
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning("%s: qdrant search failed — %s", label, exc)
             return []
 
@@ -238,7 +238,7 @@ class SingleCollectionRagProvider:
         )
         try:
             results = await self._reranker.rerank(query, documents, top_n=top_k)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning("%s: rerank failed — %s", self.SPEC.label, exc)
             return hits[:top_k]
         return apply_rerank_indices(hits, results, top_k=top_k)
@@ -260,12 +260,12 @@ def build_provider(
     try:
         module = importlib.import_module(spec.config_module)
         resolved = cfg or module.load_config()
-    except Exception as exc:  # noqa: BLE001 — config errors must not 500 the API
+    except Exception as exc:  # config errors must not 500 the API
         logger.warning("%s: failed to load config (%s)", spec.label, exc)
         return None
     try:
         return provider_cls.from_config(resolved)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning("%s: failed to construct provider (%s)", spec.label, exc)
         return None
 

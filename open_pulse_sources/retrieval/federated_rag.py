@@ -61,7 +61,7 @@ class FederatedRagProvider:
                 top_k_overall=top_k,
                 filters=filters,
             )
-        except Exception as exc:  # noqa: BLE001 — must not bubble into the agent
+        except Exception as exc:  # must not bubble into the agent
             logger.warning("%s: search failed — %s", _LOG_LABEL, exc)
             return {"hits": [], "by_index": {}, "errors": {"_": str(exc)}}
 
@@ -82,7 +82,7 @@ class FederatedRagProvider:
                 identifier,
                 indices=indices,
             )
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning("%s: lookup failed — %s", _LOG_LABEL, exc)
             return {
                 "identifier": identifier, "records": [], "by_index": {},

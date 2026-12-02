@@ -14,7 +14,10 @@ from typing import TYPE_CHECKING, Any, Literal
 from open_pulse_sources.index._rcp.embed_client import RCPEmbeddingError
 from open_pulse_sources.index.orcid.embed.rcp_client import RCPEmbeddingClient
 from open_pulse_sources.index.orcid.rerank.rcp_client import RCPRerankerClient
-from open_pulse_sources.index.orcid.vector.qdrant_store import ENTITY_TYPES, OrcidQdrantStore
+from open_pulse_sources.index.orcid.vector.qdrant_store import (
+    ENTITY_TYPES,
+    OrcidQdrantStore,
+)
 from open_pulse_sources.retrieval._rag_helpers import (
     apply_rerank_indices,
     env_enabled,
@@ -99,7 +102,7 @@ class OrcidRagProvider:
             reranker=RCPRerankerClient(cfg),
         )
 
-    async def search(  # noqa: PLR0911 — each early return is a graceful-fail check
+    async def search(  # each early return is a graceful-fail check
         self,
         query: str,
         *,
@@ -129,7 +132,7 @@ class OrcidRagProvider:
 
         try:
             vectors = await self._embedder.embed_all([query])
-        except (RCPEmbeddingError, Exception) as exc:  # noqa: BLE001
+        except (RCPEmbeddingError, Exception) as exc:
             logger.warning("%s: embed failed — %s", _LOG_LABEL, exc)
             return []
         if not vectors:
@@ -146,7 +149,7 @@ class OrcidRagProvider:
                 top_k=candidate_k,
                 filter_payload=filter_payload,
             )
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning(
                 "%s: qdrant search failed (entity=%s) — %s",
                 _LOG_LABEL, entity_type, exc,
@@ -189,7 +192,7 @@ class OrcidRagProvider:
         )
         try:
             results = await self._reranker.rerank(query, documents, top_n=top_k)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning("%s: rerank failed — %s", _LOG_LABEL, exc)
             return hits[:top_k]
         return apply_rerank_indices(hits, results, top_k=top_k)
@@ -201,15 +204,15 @@ def build_default_provider(
     if not env_enabled("V2_ORCID_RAG_ENABLED"):
         return None
     try:
-        from open_pulse_sources.index.orcid.config import load_config  # noqa: PLC0415
+        from open_pulse_sources.index.orcid.config import load_config
 
         resolved = cfg or load_config()
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning("%s: failed to load config (%s)", _LOG_LABEL, exc)
         return None
     try:
         return OrcidRagProvider.from_config(resolved)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning("%s: failed to construct provider (%s)", _LOG_LABEL, exc)
         return None
 

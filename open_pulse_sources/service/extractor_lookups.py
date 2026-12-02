@@ -10,6 +10,7 @@ from typing import Any, Iterator
 @contextmanager
 def _read_connection(path: Path) -> Iterator[Any]:
     import duckdb
+
     from open_pulse_sources.index._snapshot import snapshot_path_for
 
     snapshot = snapshot_path_for(path)
@@ -55,8 +56,10 @@ def category_ancestors(category_ids: list[str], max_depth: int = 8) -> dict[str,
 
 
 def infoscience_acronym(acronym: str, limit: int = 5) -> dict[str, Any]:
+    from open_pulse_sources.common.canonicalization.infoscience import (
+        infoscience_org_iri,
+    )
     from open_pulse_sources.index.infoscience.paths import duckdb_path
-    from open_pulse_sources.common.canonicalization.infoscience import infoscience_org_iri
 
     if not re.fullmatch(r"[A-Z][A-Z0-9_-]{2,15}", acronym.strip()):
         return {"records": []}

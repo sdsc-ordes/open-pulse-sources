@@ -47,7 +47,7 @@ class SnsfGrantsProvider:
 
     def __init__(self, store_path: Path | None = None) -> None:
         if store_path is None:
-            from open_pulse_sources.index.snsf.paths import duckdb_path  # noqa: PLC0415
+            from open_pulse_sources.index.snsf.paths import duckdb_path
 
             store_path = duckdb_path()
         self._store_path = store_path
@@ -73,9 +73,9 @@ class SnsfGrantsProvider:
         if not self._store_path.exists():
             return []
         try:
-            import duckdb  # noqa: PLC0415
+            import duckdb
 
-            from open_pulse_sources.index.snsf.facet_query import query_grants  # noqa: PLC0415
+            from open_pulse_sources.index.snsf.facet_query import query_grants
 
             with duckdb.connect(str(self._store_path), read_only=True) as conn:
                 store = _ROStore(conn)

@@ -170,7 +170,7 @@ class RenkulabRagProvider:
     async def _embed_query(self, query: str) -> list[float] | None:
         try:
             vectors = await self._embedder.embed_all([query])
-        except (RCPEmbeddingError, Exception) as exc:  # noqa: BLE001
+        except (RCPEmbeddingError, Exception) as exc:
             logger.warning("%s: embed failed — %s", _LOG_LABEL, exc)
             return None
         if not vectors:
@@ -201,7 +201,7 @@ class RenkulabRagProvider:
                     top_k=candidate_k,
                     filter_payload=filter_payload,
                 )
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 logger.warning(
                     "%s: qdrant search failed for %s — %s",
                     _LOG_LABEL, collection, exc,
@@ -225,7 +225,7 @@ class RenkulabRagProvider:
         )
         try:
             results = await self._reranker.rerank(query, documents, top_n=top_k)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning("%s: rerank failed — %s", _LOG_LABEL, exc)
             return hits[:top_k]
         return apply_rerank_indices(hits, results, top_k=top_k)
@@ -254,15 +254,15 @@ def build_default_provider(
     if not env_enabled("V2_RENKULAB_RAG_ENABLED"):
         return None
     try:
-        from open_pulse_sources.index.renkulab.config import load_config  # noqa: PLC0415
+        from open_pulse_sources.index.renkulab.config import load_config
 
         resolved = cfg or load_config()
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning("%s: failed to load config (%s)", _LOG_LABEL, exc)
         return None
     try:
         return RenkulabRagProvider.from_config(resolved)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning("%s: failed to construct provider (%s)", _LOG_LABEL, exc)
         return None
 

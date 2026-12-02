@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from typing import TYPE_CHECKING, Any, Literal, Optional
+from typing import TYPE_CHECKING, Any, Literal
 
 import numpy as np
 
@@ -53,12 +53,12 @@ _LOG_LABEL = "snsf_rag"
 
 def _split_filters(
     filters: dict[str, Any] | None,
-) -> tuple[dict[str, Any], Optional[str], list[str]]:
+) -> tuple[dict[str, Any], str | None, list[str]]:
     """Split filters into (qdrant payload filters, institute substring, dropped)."""
     if not filters:
         return {}, None, []
     qfilters: dict[str, Any] = {}
-    institute_substr: Optional[str] = None
+    institute_substr: str | None = None
     dropped: list[str] = []
     for key, value in filters.items():
         if value is None:
@@ -124,13 +124,13 @@ def _post_filter_by_institute(
     grant_ids = [c["grant_number"] for c in candidates if c.get("grant_number") is not None]
     if not grant_ids:
         return []
-    from open_pulse_sources.index.snsf.storage.duckdb_store import SnsfStore  # noqa: PLC0415
+    from open_pulse_sources.index.snsf.storage.duckdb_store import SnsfStore
 
     store = SnsfStore.open()
     try:
         placeholders = ",".join(["?"] * len(grant_ids))
         rows = store.connect().execute(
-            f"SELECT grant_number, institute FROM grants "  # noqa: S608 — placeholders bound below
+            f"SELECT grant_number, institute FROM grants "  # placeholders bound below
             f"WHERE grant_number IN ({placeholders})",
             list(grant_ids),
         ).fetchall()
@@ -163,7 +163,7 @@ class SnsfRagProvider:
     def from_config(cls, cfg: SnsfIndexConfig) -> SnsfRagProvider:
         return cls(store=QdrantSnsfStore(cfg), rcp=cfg.rcp)
 
-    async def search(  # noqa: PLR0911 — each early return is a graceful-fail check
+    async def search(  # each early return is a graceful-fail check
         self,
         query: str,
         *,
@@ -213,7 +213,7 @@ class SnsfRagProvider:
                 top_k=candidate_k,
                 **qfilters,  # institution / discipline_l1 / state
             )
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning(
                 "%s: qdrant search failed (scope=%s) — %s",
                 _LOG_LABEL, scope_mode, exc,
@@ -259,15 +259,15 @@ def build_default_provider(
     if not env_enabled("V2_SNSF_RAG_ENABLED"):
         return None
     try:
-        from open_pulse_sources.index.snsf.config import load_config  # noqa: PLC0415
+        from open_pulse_sources.index.snsf.config import load_config
 
         resolved = cfg or load_config()
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning("%s: failed to load config (%s)", _LOG_LABEL, exc)
         return None
     try:
         return SnsfRagProvider.from_config(resolved)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning("%s: failed to construct provider (%s)", _LOG_LABEL, exc)
         return None
 

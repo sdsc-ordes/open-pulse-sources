@@ -3,9 +3,12 @@
 Migrated from the extractor's concept stage; no extraction or ontology state.
 """
 from __future__ import annotations
+
 import re
 from typing import Any, Iterable
+
 from pydantic import BaseModel, Field
+
 BACKEND_EPFL_GRAPH = "epfl_graph"
 DEFAULT_EPFL_MIN_SCORE = 0.0
 DEFAULT_MAX_DISCIPLINES = 10
@@ -105,7 +108,7 @@ def _epfl_concept_to_dict(item: Any) -> dict[str, Any] | None:
     }
 
 
-def _extract_via_epfl_graph(  # noqa: PLR0913, C901, PLR0912, PLR0915
+def _extract_via_epfl_graph(
     readme: str,
     *,
     max_concepts: int,
@@ -118,7 +121,7 @@ def _extract_via_epfl_graph(  # noqa: PLR0913, C901, PLR0912, PLR0915
 ) -> ConceptTaggingResult:
     result = ConceptTaggingResult(backend=BACKEND_EPFL_GRAPH)
     try:
-        from open_pulse_sources.module.epfl_graph import (  # noqa: PLC0415
+        from open_pulse_sources.module.epfl_graph import (
             category_chain,
             category_graphsearch_url,
             category_wikipedia,
@@ -126,7 +129,7 @@ def _extract_via_epfl_graph(  # noqa: PLR0913, C901, PLR0912, PLR0915
             extract_concepts_from_text,
             extract_keywords_from_text,
         )
-    except Exception as exc:  # noqa: BLE001
+    except Exception:
         result.warnings.append("epfl_graph backend unavailable")
         return result
 
@@ -137,13 +140,13 @@ def _extract_via_epfl_graph(  # noqa: PLR0913, C901, PLR0912, PLR0915
 
     try:
         raw_keywords = extract_keywords_from_text(cleaned) or []
-    except Exception as exc:  # noqa: BLE001
+    except Exception:
         raw_keywords = []
         result.warnings.append("epfl_graph keyword extraction failed")
 
     try:
         raw_concepts = extract_concepts_from_text(cleaned) or []
-    except Exception as exc:  # noqa: BLE001
+    except Exception:
         raw_concepts = []
         result.warnings.append("epfl_graph concept extraction failed")
 
@@ -170,7 +173,7 @@ def _extract_via_epfl_graph(  # noqa: PLR0913, C901, PLR0912, PLR0915
                 categories = concept_nearest_categories(
                     concept_id, top_n=discipline_top_n, strict=True,
                 )
-            except Exception as exc:  # noqa: BLE001
+            except Exception:
                 result.warnings.append(
                     f"epfl_graph: discipline lookup failed for "
                     f"{concept.get('label', concept_id)}",
@@ -277,13 +280,13 @@ def _enrich_disciplines_with_related(
         return
 
     try:
-        from open_pulse_sources.module.epfl_graph import (  # noqa: PLC0415
+        from open_pulse_sources.module.epfl_graph import (
             category_nearest_openalex_topics,
             people_for_topics,
             publications_for_topics,
             units_for_topics,
         )
-    except Exception as exc:  # noqa: BLE001
+    except Exception:
         warnings.append("concept_tagging: enrichment imports failed")
         return
 
@@ -296,7 +299,7 @@ def _enrich_disciplines_with_related(
             topics = category_nearest_openalex_topics(
                 category_id, top_n=top_topics, strict=True,
             )
-        except Exception as exc:  # noqa: BLE001
+        except Exception:
             topics = []
             warnings.append(
                 f"concept_tagging: openalex topic lookup failed for "
@@ -314,7 +317,7 @@ def _enrich_disciplines_with_related(
             )
             discipline["people"] = people_for_topics(topic_ids, top_n=top_n, strict=True)
             discipline["units"] = units_for_topics(topic_ids, top_n=top_n, strict=True)
-        except Exception as exc:  # noqa: BLE001
+        except Exception:
             warnings.append(
                 f"concept_tagging: openalex enrichment failed for "
                 f"{category_id}",

@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING, Any, ClassVar
 from open_pulse_sources.index.github_repos.embed.pipeline import (
     GITHUB_REPOS_COLLECTION,
 )
-
 from open_pulse_sources.retrieval._rag_index import (
     RagIndexSpec,
     SingleCollectionRagProvider,

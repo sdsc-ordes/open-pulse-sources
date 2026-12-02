@@ -6,7 +6,9 @@ from typing import Any
 
 from open_pulse_sources.service.api_models import IndexIngestJobStatus
 from open_pulse_sources.service.indices._embed_step import (
-    _maybe_checkpoint, _maybe_snapshot, run_embed_step,
+    _maybe_checkpoint,
+    _maybe_snapshot,
+    run_embed_step,
 )
 from open_pulse_sources.service.indices._ingest_pool import run_in_ingest_pool
 from open_pulse_sources.service.indices._writer_lock import writer_lock
@@ -15,22 +17,27 @@ from open_pulse_sources.service.indices._writer_lock import writer_lock
 def _backend(index: str):
     # This is an explicit server-owned operation table, never a callable from a request.
     if index == "github_repos":
-        from open_pulse_sources.service.indices.github_repos import (
-            get_or_create_github_repos_resources, _ingest_one_repo,
-        )
         from open_pulse_sources.index.github_repos.embed.pipeline import embed_repos
+        from open_pulse_sources.service.indices.github_repos import (
+            _ingest_one_repo,
+            get_or_create_github_repos_resources,
+        )
         return get_or_create_github_repos_resources, _ingest_one_repo, "fetch_repo", embed_repos
     if index == "github_users":
-        from open_pulse_sources.service.indices.github_users import (
-            get_or_create_github_users_resources, _ingest_one_user,
-        )
         from open_pulse_sources.index.github_users.embed.pipeline import embed_users
+        from open_pulse_sources.service.indices.github_users import (
+            _ingest_one_user,
+            get_or_create_github_users_resources,
+        )
         return get_or_create_github_users_resources, _ingest_one_user, "fetch_user", embed_users
     if index == "github_organizations":
-        from open_pulse_sources.service.indices.github_organizations import (
-            get_or_create_github_orgs_resources, _ingest_one_org,
+        from open_pulse_sources.index.github_organizations.embed.pipeline import (
+            embed_organizations,
         )
-        from open_pulse_sources.index.github_organizations.embed.pipeline import embed_organizations
+        from open_pulse_sources.service.indices.github_organizations import (
+            _ingest_one_org,
+            get_or_create_github_orgs_resources,
+        )
         return get_or_create_github_orgs_resources, _ingest_one_org, "fetch_organization", embed_organizations
     raise ValueError("Unsupported ensure-indexed target")
 
@@ -47,7 +54,7 @@ async def run_ensure_indexed(*, payload: Any, app_state: Any, job_store: Any, jo
             resource_factory, ingest, fetch_name, embed = _backend(payload.index)
             resources = await run_in_ingest_pool(resource_factory, app_state)
             if resources is None:
-                raise RuntimeError("Index resources unavailable; check service configuration")
+                raise RuntimeError("Index resources unavailable; check service configuration")  # noqa: TRY301 — fails the job below
             config, store, client = resources
             present = await run_in_ingest_pool(getattr(store, fetch_name), payload.target)
             if payload.skip_existing and present is not None:

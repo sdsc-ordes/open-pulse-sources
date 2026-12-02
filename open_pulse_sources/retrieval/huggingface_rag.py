@@ -82,7 +82,7 @@ async def lineage(
             HuggingFaceModelsStore as _Store,
         )
         return await asyncio.to_thread(_walk_lineage, repo_id, depth, _compute, _Store)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning("huggingface.rag.lineage(%r) failed — %s", repo_id, exc)
         return {
             "root": repo_id,
@@ -213,7 +213,7 @@ class HuggingFaceRagProvider:
         """Walk the HF base_models DAG. Pure local DuckDB; no RCP."""
         return await lineage(repo_id, depth=depth)
 
-    async def search(  # noqa: PLR0911 — each early return is a graceful-fail check
+    async def search(  # each early return is a graceful-fail check
         self,
         query: str,
         *,
@@ -242,7 +242,7 @@ class HuggingFaceRagProvider:
 
         try:
             vectors = await self._embedder.embed_all([query])
-        except (RCPEmbeddingError, Exception) as exc:  # noqa: BLE001 — RCP transport errors must not bubble
+        except (RCPEmbeddingError, Exception) as exc:  # RCP transport errors must not bubble
             logger.warning("%s: embed failed — %s", _LOG_LABEL, exc)
             return []
         if not vectors:
@@ -259,7 +259,7 @@ class HuggingFaceRagProvider:
                 top_k=candidate_k,
                 filter_payload=filter_payload,
             )
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning(
                 "%s: qdrant search failed (collection=%s) — %s",
                 _LOG_LABEL, qdrant_collection, exc,
@@ -298,7 +298,7 @@ class HuggingFaceRagProvider:
         )
         try:
             results = await self._reranker.rerank(query, documents, top_n=top_k)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning("%s: rerank failed — %s", _LOG_LABEL, exc)
             return hits[:top_k]
         return apply_rerank_indices(hits, results, top_k=top_k)
@@ -318,17 +318,17 @@ def build_default_provider(
         # (The old `index.huggingface.config` catch-all was retired upstream
         # in 9a5aa2b — importing it silently disabled this provider for
         # every deployment since; guarded by the import-contract test.)
-        from open_pulse_sources.index.huggingface_models.config import (  # noqa: PLC0415
+        from open_pulse_sources.index.huggingface_models.config import (
             load_config,
         )
 
         resolved = cfg or load_config()
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning("%s: failed to load config (%s)", _LOG_LABEL, exc)
         return None
     try:
         return HuggingFaceRagProvider.from_config(resolved)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning("%s: failed to construct provider (%s)", _LOG_LABEL, exc)
         return None
 

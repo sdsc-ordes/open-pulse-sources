@@ -23,8 +23,14 @@ import asyncio
 import logging
 from typing import TYPE_CHECKING, Any, Literal
 
-from open_pulse_sources.index.ethz_research_collection.embed import EmbedError, RCPEmbedder
-from open_pulse_sources.index.ethz_research_collection.rerank import RCPReranker, RerankError
+from open_pulse_sources.index.ethz_research_collection.embed import (
+    EmbedError,
+    RCPEmbedder,
+)
+from open_pulse_sources.index.ethz_research_collection.rerank import (
+    RCPReranker,
+    RerankError,
+)
 from open_pulse_sources.index.ethz_research_collection.store import (
     ARTICLES_COLLECTION,
     CHUNKS_COLLECTION,
@@ -305,7 +311,7 @@ class EthzResearchCollectionRagProvider:
                 top_k=candidate_k,
                 query_filter=qdrant_filter,
             )
-        except Exception as exc:  # noqa: BLE001 — Qdrant client raises a wide set
+        except Exception as exc:  # Qdrant client raises a wide set
             logger.warning(
                 "ethz_research_collection_rag: qdrant search failed (collection=%s) — %s",
                 qdrant_collection, exc,
@@ -379,7 +385,7 @@ class EthzResearchCollectionRagProvider:
                 query_filter=qdrant_filter,
                 limit=max_chunks,
             )
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning(
                 "ethz_research_collection_rag: qdrant scroll failed (article_uuid=%s) — %s",
                 article_uuid, exc,
@@ -419,7 +425,7 @@ class EthzResearchCollectionRagProvider:
                 qdrant_collection,
                 ids=clean_ids,
             )
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning(
                 "ethz_research_collection_rag: qdrant lookup failed (collection=%s) — %s",
                 qdrant_collection, exc,
@@ -454,12 +460,12 @@ def build_default_provider(
     # Inline import: lazy load avoids hard-failing v2 init when the
     # ETH Research Collection yaml or env vars are missing in non-RAG deployments.
     try:
-        from open_pulse_sources.index.ethz_research_collection.config import (  # noqa: PLC0415
+        from open_pulse_sources.index.ethz_research_collection.config import (
             load_config,
         )
 
         resolved = cfg or load_config()
-    except Exception as exc:  # noqa: BLE001 — config errors must not 500 the API
+    except Exception as exc:  # config errors must not 500 the API
         logger.warning(
             "ethz_research_collection_rag: failed to load index config; tools disabled (%s)",
             exc,
@@ -467,7 +473,7 @@ def build_default_provider(
         return None
     try:
         return EthzResearchCollectionRagProvider.from_config(resolved)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning(
             "ethz_research_collection_rag: failed to construct provider; tools disabled (%s)",
             exc,

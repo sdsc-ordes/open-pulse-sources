@@ -114,7 +114,7 @@ def ontology_tree(
             response.raise_for_status()
             payload = response.json()
             if not isinstance(payload, dict):
-                raise ValueError("Invalid tree response")
+                raise ValueError("Invalid tree response")  # noqa: TRY301 — shares the fallback below
         except (requests.RequestException, ValueError):
             if strict:
                 raise RuntimeError("EPFL ontology tree unavailable") from None
@@ -150,7 +150,7 @@ def category_info(
         response.raise_for_status()
         payload = response.json()
         if not isinstance(payload, dict):
-            raise ValueError("Invalid category response")
+            raise ValueError("Invalid category response")  # noqa: TRY301 — shares the fallback below
     except (requests.RequestException, ValueError):
         if strict:
             raise RuntimeError("EPFL category metadata unavailable") from None
@@ -223,7 +223,7 @@ def category_nearest_openalex_topics(
         response.raise_for_status()
         payload = response.json()
         if not isinstance(payload, list):
-            raise ValueError("Invalid topic response")
+            raise ValueError("Invalid topic response")  # noqa: TRY301 — shares the fallback below
     except (requests.RequestException, ValueError):
         if strict:
             raise RuntimeError("EPFL OpenAlex topic lookup unavailable") from None

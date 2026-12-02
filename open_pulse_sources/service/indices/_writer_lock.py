@@ -10,7 +10,7 @@ def writer_lock(app_state: Any, index: str) -> asyncio.Lock:
     locks = getattr(app_state, "_index_writer_locks", None)
     if locks is None:
         locks = {}
-        app_state._index_writer_locks = locks
+        app_state._index_writer_locks = locks  # noqa: SLF001 — this module owns the slot
     if index not in locks:
         locks[index] = asyncio.Lock()
     return locks[index]

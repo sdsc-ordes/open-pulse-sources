@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from open_pulse_sources.index.epfl_graph.embed.pipeline import EPFL_GRAPH_COLLECTION
-
 from open_pulse_sources.retrieval._rag_index import (
     RagIndexSpec,
     SingleCollectionRagProvider,

@@ -287,7 +287,7 @@ class InfoscienceRagProvider:
                 top_k=candidate_k,
                 query_filter=qdrant_filter,
             )
-        except Exception as exc:  # noqa: BLE001 — Qdrant client raises a wide set
+        except Exception as exc:  # Qdrant client raises a wide set
             logger.warning(
                 "infoscience_rag: qdrant search failed (collection=%s) — %s",
                 qdrant_collection, exc,
@@ -356,7 +356,7 @@ class InfoscienceRagProvider:
                 query_filter=qdrant_filter,
                 limit=max_chunks,
             )
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning(
                 "infoscience_rag: qdrant scroll failed (article_uuid=%s) — %s",
                 article_uuid, exc,
@@ -396,7 +396,7 @@ class InfoscienceRagProvider:
                 qdrant_collection,
                 ids=clean_ids,
             )
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning(
                 "infoscience_rag: qdrant lookup failed (collection=%s) — %s",
                 qdrant_collection, exc,
@@ -431,10 +431,10 @@ def build_default_provider(
     # Inline import: lazy load avoids hard-failing v2 init when the
     # infoscience yaml or its env vars are missing in non-RAG deployments.
     try:
-        from open_pulse_sources.index.infoscience.config import load_config  # noqa: PLC0415
+        from open_pulse_sources.index.infoscience.config import load_config
 
         resolved = cfg or load_config()
-    except Exception as exc:  # noqa: BLE001 — config errors must not 500 the API
+    except Exception as exc:  # config errors must not 500 the API
         logger.warning(
             "infoscience_rag: failed to load index config; tools disabled (%s)",
             exc,
@@ -442,7 +442,7 @@ def build_default_provider(
         return None
     try:
         return InfoscienceRagProvider.from_config(resolved)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning(
             "infoscience_rag: failed to construct provider; tools disabled (%s)",
             exc,

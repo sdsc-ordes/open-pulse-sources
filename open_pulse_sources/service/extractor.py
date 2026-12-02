@@ -12,10 +12,12 @@ from uuid import uuid4
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-from open_pulse_sources.service.auth import verify_token
 from open_pulse_sources.service import extractor_lookups as lookups
+from open_pulse_sources.service.auth import verify_token
 from open_pulse_sources.service.extractor_concepts import (
-    ConceptTaggingResult, _extract_via_epfl_graph, _enrich_disciplines_with_related,
+    ConceptTaggingResult,
+    _enrich_disciplines_with_related,
+    _extract_via_epfl_graph,
 )
 from open_pulse_sources.service.extractor_ingest import run_ensure_indexed
 
@@ -209,9 +211,13 @@ class AcceptedData(BaseModel):
 @router.post("/ensure-indexed", status_code=202, response_model=OperationResponse[AcceptedData])
 async def ensure_indexed(payload: EnsureIndexedRequest, request: Request):
     from open_pulse_sources.service.api import (
-        _resolve_index_ingest_job_store, _track_background_task,
+        _resolve_index_ingest_job_store,
+        _track_background_task,
     )
-    from open_pulse_sources.service.api_models import IndexIngestJob, IndexIngestJobStatus
+    from open_pulse_sources.service.api_models import (
+        IndexIngestJob,
+        IndexIngestJobStatus,
+    )
 
     job_store = _resolve_index_ingest_job_store(request)
     if job_store is None:

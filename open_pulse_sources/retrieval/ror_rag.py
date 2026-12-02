@@ -111,7 +111,7 @@ class RorRagProvider:
     def from_config(cls, cfg: RorIndexConfig) -> RorRagProvider:
         return cls(store=QdrantRorStore(cfg), rcp=cfg.rcp)
 
-    async def search(  # noqa: PLR0911 — each early return is a graceful-fail check
+    async def search(  # each early return is a graceful-fail check
         self,
         query: str,
         *,
@@ -158,7 +158,7 @@ class RorRagProvider:
                 top_k=candidate_k,
                 country=country,
             )
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning(
                 "%s: qdrant search failed (scope=%s) — %s",
                 _LOG_LABEL, scope_mode, exc,
@@ -201,15 +201,15 @@ def build_default_provider(
     if not env_enabled("V2_ROR_RAG_ENABLED"):
         return None
     try:
-        from open_pulse_sources.index.ror.config import load_config  # noqa: PLC0415
+        from open_pulse_sources.index.ror.config import load_config
 
         resolved = cfg or load_config()
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning("%s: failed to load config (%s)", _LOG_LABEL, exc)
         return None
     try:
         return RorRagProvider.from_config(resolved)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning("%s: failed to construct provider (%s)", _LOG_LABEL, exc)
         return None
 
