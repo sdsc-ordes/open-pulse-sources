@@ -210,3 +210,26 @@ def test_http_auth_and_rest_routes_remain_available(monkeypatch):
             401,
             503,
         )
+
+
+def test_rete_tools_are_read_only_and_return_errors_as_data():
+    async def run():
+        async with Client(create_mcp(SimpleNamespace())) as client:
+            tools = {tool.name: tool for tool in await client.list_tools()}
+            names = {"list_rete_datasets", "describe_rete_dataset",
+                     "rete_starter_queries", "query_rete"}
+            assert names <= set(tools)
+            assert all(tools[name].annotations.readOnlyHint for name in names)
+            listed = await client.call_tool("list_rete_datasets", {"group": "citations"})
+            assert listed.structured_content["data"]["count"] > 0
+            # Resolved from the catalog alone: no remote read happens.
+            missing = await client.call_tool(
+                "query_rete", {"dataset": "nope", "sparql": "ASK { ?s ?p ?o }"},
+            )
+            assert missing.structured_content["data"]["error"] == "unknown_dataset"
+            with pytest.raises(ToolError):
+                await client.call_tool("query_rete", {
+                    "dataset": "ror", "sparql": "ASK { ?s ?p ?o }", "max_rows": 10_001,
+                })
+
+    asyncio.run(run())

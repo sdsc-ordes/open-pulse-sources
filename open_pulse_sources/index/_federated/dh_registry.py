@@ -65,6 +65,11 @@ _CANDIDATES = [
     "renkulab",
     "swissubase",
     # ROR + EPFL Graph are dump-driven — no discover/hydrate.
+    # Remote .rete citation graphs: discoverer only, no hydrator (it owns no
+    # store). Note its discoverer registers as "rete", not "_rete" — so reach
+    # it via `load_discoverers()` and filter by name, not `only=["rete"]`,
+    # which matches `only` against this module list first.
+    "_rete",
 ]
 
 

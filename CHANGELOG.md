@@ -6,6 +6,63 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **Remote `.rete` RDF graph query surface** — read-only SPARQL against
+  immutable remote graphs over HTTP range reads. No download, no triplestore,
+  no local store:
+  - `open_pulse_sources/index/_rete/` — hand-editable catalog loader, cached
+    graph handles, and cost-guarded query execution. Registers no federated
+    adapter and writes nothing.
+  - `config/rete/catalog.json` — 27 datasets: 10 mirroring existing indices
+    (ROR, ORCID, Zenodo, Infoscience, ETHZ RC, HuggingFace, SWISSUbase, EPFL
+    Graph, …), 9 covering new ground (Crossref-adjacent SSH/CS/funding
+    catalogues, `wikidata-ontology` for `op:discipline` QIDs), the
+    Crossref/DataCite/OpenCitations citation backbone, and package/activity
+    graphs. Each entry pins one dated file on the host, with its size and
+    quad count. Re-read on mtime change; `$RETE_CATALOG_PATH` overrides.
+  - `GET /v2/rete/datasets`, `GET /v2/rete/datasets/{key}`,
+    `POST /v2/rete/query`, `DELETE /v2/rete/cache` — token-gated like the rest
+    of `/v2`.
+  - `just rete-{datasets,describe,examples,query}` CLI.
+  - Cost guard: unbounded queries against `query_cost: "high"` datasets are
+    refused without `allow_full_scan`, because a `COUNT(*)` over the 17.5 GB
+    ORCID graph transfers 2.55 GB in 439 s while a selective lookup on the same
+    file answers in under a second. Responses report `bytes_fetched` and
+    `range_requests`.
+  - Docs: `docs/rete-graphs.md`. New dependency: `rete-graph>=0.3.2`
+    (locked at 0.7.10).
+
+- **The `.rete` tools on the read-only MCP.** `list_rete_datasets`,
+  `describe_rete_dataset`, `rete_starter_queries` and `query_rete` join the
+  service's read-only MCP at `/mcp/` (`mcp_server/rete.py`), behind its bearer
+  token, and run as a stdio server with a `rete://catalog` resource
+  (`just rete-mcp`, `index/_rete/mcp.py`) for local clients. Both call the same
+  functions, return errors as data an agent can act on, and describe the cost
+  model so an agent does not scan a 60 GB file.
+
+- **Agent feedback.** `POST /v2/feedback` and `GET /v2/feedback` store and list
+  reports on bad definitions, results or data quality, one append-only JSON file
+  per report under `$FEEDBACK_DIR`. The default is the system temp directory;
+  set a durable path in deployments.
+
+- **DOI-seed discoverer over the citation graphs** (`index/_rete/discover.py`),
+  registered with the federated discover/hydrate layer as `rete`. Sources:
+  `crossref-cites` and `crossref-cited-by` (over `crossref-citations`),
+  `crossref-by-issn`, `datacite-references`, `datacite-cited-by` — all emitting `seed_type="doi"`,
+  which the existing OpenAlex/Zenodo hydrators already consume. Adds a new
+  source of ingest work with no new upstream API client, key, or rate limit;
+  each query binds a subject or object and carries a LIMIT, costing 0.3–1.1 s
+  and 1.6–5.2 MB against 52–60 GB files. Normalises the double-prefixed DOI
+  IRIs DataCite actually contains.
+
+- **`gme discover` / `gme hydrate` / `gme discoverers`** implemented in
+  `index/_federated/cli.py`. `docs/discover-hydrate.md` had documented
+  `discover`/`hydrate` since the split but no driver existed, so no discoverer
+  was runnable from the CLI. Also corrected that doc where it described flags
+  and output shapes that were never built (`--all` → `--refresh`; discoverer
+  listing lives in the new `discoverers` subcommand, not `indices`).
+
 ### Changed
 
 - **Images are published only from `main` and version tags.** CI used to build,
@@ -16,6 +73,23 @@ and the project uses [Semantic Versioning](https://semver.org/).
   moves `latest`, and images are pushed without a provenance attestation, so a
   publish adds one package version instead of three. Pin deployments to
   `X.Y.Z` or a digest.
+
+- The devcontainer provisions with `uv sync --frozen --extra dev` — the command
+  CI runs — instead of resolving afresh with `uv pip install -e .[dev]`, so the
+  dev environment and CI can no longer drift apart on a resolution.
+
+### Fixed
+
+- **Non-locked installs produced an unimportable `pydantic_ai`.**
+  `pydantic-ai-slim` declares `opentelemetry-api>=1.28.0` with no ceiling but
+  imports `opentelemetry._events`, which OpenTelemetry removed in 1.44.0
+  (1.43.0 still has it), so a fresh resolve installed a combination where
+  `import pydantic_ai` raised `ModuleNotFoundError`. `uv.lock` happened to pin
+  1.42.1, so CI and locked installs never hit it — only paths that resolve
+  afresh did: the devcontainer's `postCreateCommand` and any `pip install` of
+  this package. Constrained to
+  `opentelemetry-api<1.44` in `[project].dependencies` so consumers inherit it;
+  drop once pydantic-ai stops importing the private module.
 
 ## [0.2.0] — 2026-12-02
 

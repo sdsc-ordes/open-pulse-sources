@@ -63,7 +63,7 @@ snapshot of upstream records. Unavailable version metadata is `null`.
 
 ## Tools and availability
 
-The catalog currently contains 40 tools. Use MCP `tools/list` (or
+The catalog currently contains 44 tools. Use MCP `tools/list` (or
 `client.list_tools()`) for exact input schemas, bounds and defaults.
 
 - **Discovery:** `list_sources` lists source stores and entity types;
@@ -89,6 +89,13 @@ The catalog currently contains 40 tools. Use MCP `tools/list` (or
 - **Source facts:** `get_category_ancestors`, `lookup_infoscience_acronym`,
   `lookup_zenodo_community`, `annotate_epfl_concepts`, and
   `get_related_research`.
+- **Remote `.rete` graphs:** `list_rete_datasets`, `describe_rete_dataset`,
+  `rete_starter_queries` and `query_rete`, the MCP side of `/v2/rete/*`.
+  Queries are read-only SPARQL over HTTP range reads and cost-guarded: an
+  unbounded query on a high-cost graph is refused unless `allow_full_scan` is
+  set. Errors come back as `{error, detail}` data so an agent can fix the
+  query. See [remote `.rete` graphs](rete-graphs.md); `just rete-mcp` serves
+  the same tools over stdio.
 
 Source-tool names are retained where possible, but these tools return source
 facts. In particular, `fetch_github_repository` reads GitHub REST metadata,

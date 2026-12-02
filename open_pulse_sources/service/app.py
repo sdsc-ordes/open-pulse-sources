@@ -59,7 +59,8 @@ app = FastAPI(
         "RAG source-index service: ingest / search / stats / compact / reset "
         "for every index, plus the federated store manifest. Extracted from "
         "git-metadata-extractor's /v2/indices surface — routes keep the /v2 "
-        "prefix for drop-in compatibility."
+        "prefix for drop-in compatibility. Also serves /v2/rete/* (SPARQL over "
+        "remote .rete graphs) and a read-only MCP endpoint at /mcp/."
     ),
     version=_VERSION,
     lifespan=lifespan,
