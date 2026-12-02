@@ -171,7 +171,7 @@ def parse_dependents_page(html: str) -> ParsedDependentsPage:
     if not isinstance(html, str) or not html:
         return ParsedDependentsPage()
 
-    soup = BeautifulSoup(html, "lxml")
+    soup = BeautifulSoup(html, "html.parser")
     repo_count, pkg_count, selected = _extract_toggle_counts(soup)
 
     items: list[DependentItem] = []
