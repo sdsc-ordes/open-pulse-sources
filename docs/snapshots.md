@@ -5,7 +5,7 @@ use the existing `API_TOKEN` bearer authentication. These routes read Rete files
 they never ingest data, start a Rete server, open an update journal, or fall back
 to live providers. Existing retrieval/indexing routes keep their behavior.
 
-The service image includes the Rete CLI from `ghcr.io/caviri/rete-cli:0.7.5`.
+The service image includes the Rete CLI from `ghcr.io/caviri/rete-cli:0.7.10`.
 No Rete Python package is required. Mount snapshots read-only into this service,
 not into GME. `config/snapshots.yaml` is a Pydantic-validated registry containing
 file locations, export versions, SELECT templates, and response adapters. Set
