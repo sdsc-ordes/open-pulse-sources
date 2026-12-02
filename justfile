@@ -404,9 +404,55 @@ gme-entity ID *ARGS:
 gme-indices:
     .venv/bin/python -m open_pulse_sources.index._federated indices
 
+# List registered discoverers/hydrators and the sources / seed types each takes.
+gme-discoverers:
+    .venv/bin/python -m open_pulse_sources.index._federated discoverers
+
+# Run a discoverer, emit Seeds as JSONL. E.g. expand the citation graph from a
+# DOI using the remote Crossref graph (no API key, no rate limit):
+#   just gme-discover crossref-cited-by --opt doi=10.1001/.391 --limit 50
+gme-discover SOURCE *ARGS:
+    .venv/bin/python -m open_pulse_sources.index._federated discover --source "{{SOURCE}}" {{ARGS}}
+
+# Read Seeds as JSONL and dispatch to the matching hydrators (writes to stores).
+gme-hydrate SEEDS *ARGS:
+    .venv/bin/python -m open_pulse_sources.index._federated hydrate "{{SEEDS}}" {{ARGS}}
+
 # Walk the HF base_models DAG (ancestors + descendants) from a repo_id.
 hf-lineage REPO_ID *ARGS:
     .venv/bin/python -m open_pulse_sources.index.huggingface lineage "{{REPO_ID}}" {{ARGS}}
+
+# ============================================================================
+# Remote .rete graphs (src/index/_rete)
+# ============================================================================
+# Read-only SPARQL over immutable remote RDF files via HTTP range reads — no
+# local store, no ingest. Datasets are listed in config/rete/catalog.json
+# (hand-editable; override the path with RETE_CATALOG_PATH). Served by the API
+# at /v2/rete/*.
+
+# List the catalog. `--group core|coverage|citations|supply-chain`,
+# `--mirrors-index <name>`, `--max-query-cost low|medium|high`, `--json`.
+rete-datasets *ARGS:
+    .venv/bin/python -m open_pulse_sources.index._rete datasets {{ARGS}}
+
+# Header counts + embedded Dataset Card for one graph (reads only the header).
+rete-describe KEY *ARGS:
+    .venv/bin/python -m open_pulse_sources.index._rete describe "{{KEY}}" {{ARGS}}
+
+# The starter SPARQL queries a graph ships with, by index.
+rete-examples KEY:
+    .venv/bin/python -m open_pulse_sources.index._rete examples "{{KEY}}"
+
+# Run SPARQL against one graph. Unbounded queries on `query_cost=high`
+# datasets need `--allow-full-scan` — they transfer the whole remote file.
+rete-query KEY SPARQL *ARGS:
+    .venv/bin/python -m open_pulse_sources.index._rete query "{{KEY}}" "{{SPARQL}}" {{ARGS}}
+
+# MCP server over the rete surface, stdio transport (for Claude Code/Desktop
+# and any client that spawns a subprocess). The service's read-only /mcp/ serves
+# the same four tools.
+rete-mcp:
+    .venv/bin/python -m open_pulse_sources.index._rete.mcp
 
 # ============================================================================
 # Docker
