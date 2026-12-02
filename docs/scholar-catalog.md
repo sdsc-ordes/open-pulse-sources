@@ -1,8 +1,11 @@
 # Scholarly snapshot catalog
 
 `config/scholar-snapshots.json` preserves the supplied `scholar-links.html`
-inventory listed on 2026-11-16: **31 dataset groups, 120 Rete files, and 223
+inventory listed on 2026-12-02: **31 dataset groups, 82 Rete files, and 201
 supplementary folders**. The HTML SHA-256 identifies the inventory evidence.
+It replaces the 2026-11-16 listing (120 files): since then the mirrors renamed
+files to dated or versioned names and dropped the undated aliases and the
+Hugging Face-only copies, so 44 of the old entries no longer resolved.
 Importing does not download datasets, check live availability, or modify the HTML.
 
 The stable file ID is its inventory folder plus filename, including archive
