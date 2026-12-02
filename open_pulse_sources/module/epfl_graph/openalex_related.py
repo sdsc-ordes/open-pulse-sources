@@ -11,6 +11,10 @@ of records per topic, not pageable feeds.
 OpenAlex polite-pool email is read from ``OPENALEX_MAILTO``; without it
 calls fall back to the slower public pool. The first call sets the
 global pyalex config; subsequent calls reuse it.
+
+``strict=True`` raises a sanitized error on a failed query; the default keeps
+the legacy empty-list fallback. Successful zero-match queries return [] in
+both modes.
 """
 
 from __future__ import annotations
@@ -64,6 +68,7 @@ def publications_for_topics(
     topic_ids: Iterable[str | int],
     *,
     top_n: int = 5,
+    strict: bool = False,
 ) -> list[dict[str, Any]]:
     """Return top-cited Works tagged with any of the given topic IDs."""
     ids = _normalize_topic_ids(topic_ids)
@@ -82,6 +87,8 @@ def publications_for_topics(
         )
         rows = list(query.get(per_page=top_n))[:top_n]
     except Exception as exc:
+        if strict:
+            raise RuntimeError("OpenAlex publications lookup unavailable") from None
         logger.warning("openalex Works lookup failed: %s", exc)
         return []
     out: list[dict[str, Any]] = []
@@ -113,6 +120,7 @@ def people_for_topics(
     topic_ids: Iterable[str | int],
     *,
     top_n: int = 5,
+    strict: bool = False,
 ) -> list[dict[str, Any]]:
     """Return top-published Authors tagged with any of the given topic IDs."""
     ids = _normalize_topic_ids(topic_ids)
@@ -131,6 +139,8 @@ def people_for_topics(
         )
         rows = list(query.get(per_page=top_n))[:top_n]
     except Exception as exc:
+        if strict:
+            raise RuntimeError("OpenAlex people lookup unavailable") from None
         logger.warning("openalex Authors lookup failed: %s", exc)
         return []
     out: list[dict[str, Any]] = []
@@ -157,6 +167,7 @@ def units_for_topics(
     topic_ids: Iterable[str | int],
     *,
     top_n: int = 5,
+    strict: bool = False,
 ) -> list[dict[str, Any]]:
     """Return top-publishing Institutions tagged with any of the given topic IDs."""
     ids = _normalize_topic_ids(topic_ids)
@@ -175,6 +186,8 @@ def units_for_topics(
         )
         rows = list(query.get(per_page=top_n))[:top_n]
     except Exception as exc:
+        if strict:
+            raise RuntimeError("OpenAlex units lookup unavailable") from None
         logger.warning("openalex Institutions lookup failed: %s", exc)
         return []
     out: list[dict[str, Any]] = []

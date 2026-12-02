@@ -1,0 +1,205 @@
+# Operator configuration. Mount existing snapshots read-only under /snapshots.
+# Revision identifies these query mappings; version identifies the data export.
+# Override the entire registry with SNAPSHOT_REGISTRY_PATH; never pass file paths
+# or SPARQL in HTTP payloads. Unmapped sources/operations fail explicitly.
+revision: rete-provider-mappings-v2-bounded-hydration
+executable: rete
+timeout_seconds: 20
+max_concurrent: 2
+queue_timeout_seconds: 20
+max_queued: 32
+cache_max_entries: 256
+cache_max_bytes: 16777216
+cache_ttl_seconds: 300
+memory_budget_mb: 256
+max_output_bytes: 4000000
+sources:
+  ror:
+    max_concurrent: 1
+    path: /snapshots/ror-v1.54.rete
+    id: ror-v1.54
+    version: '1.54'
+    upstream:
+      - id: https://doi.org/10.5281/zenodo.13965926
+        title: ROR data dump
+        url: https://doi.org/10.5281/zenodo.13965926
+        version: v1.54
+        date: '2024-10-21'
+        evidence:
+          - source: rete/data/ror/README.md#sha256=01e13f2092a4673bf8d3ab2708f5fc2ea969370c53a428d176e1e9e2f5bdd207
+            field: original_source
+            value: >-
+              The ROR data dump v1.54 (2024-10-21, https://ror.org, CC0; Zenodo
+              10.5281/zenodo.13965926) converted to Parquet from its schema-v2 JSON.
+    queries:
+      search_organizations: &ror_search
+        input: search
+        adapter: ror
+        strategy: bounded_hydration
+        candidate_sparql: &ror_candidates |
+          PREFIX r: <https://w3id.org/rete/ror#>
+          SELECT DISTINCT ?id WHERE {
+            { ?id r:name ?match } UNION { ?id r:alias ?match } UNION { ?id r:acronym ?match }
+            FILTER(CONTAINS(LCASE(STR(?match)), {{query_anchor}}) && CONTAINS(LCASE(STR(?match)), {{query}}))
+          } LIMIT {{rows}} OFFSET {{start}}
+        sparql: &ror_search_query |
+          PREFIX r: <https://w3id.org/rete/ror#>
+          SELECT ?id ?name ?type ?country_code ?country_name ?website ?alias ?acronym ?parent ?child WHERE {
+            { SELECT ?id ?name WHERE { ?id r:name ?name . FILTER(CONTAINS(LCASE(STR(?name)), {{query}})) } LIMIT {{rows}} OFFSET {{start}} }
+            OPTIONAL { ?id a ?type }
+            OPTIONAL { ?id r:countryCode ?country_code }
+            OPTIONAL { ?id r:countryName ?country_name }
+            OPTIONAL { ?id r:website ?website }
+            OPTIONAL { ?id r:alias ?alias }
+            OPTIONAL { ?id r:acronym ?acronym }
+            OPTIONAL { ?id r:hasParent ?parent }
+            OPTIONAL { ?id r:hasChild ?child }
+          } LIMIT 10001
+      search:
+        input: ror_search
+        adapter: ror_rag
+        strategy: bounded_hydration
+        candidate_sparql: *ror_candidates
+        sparql: *ror_search_query
+      get_organization:
+        input: ror_id
+        adapter: ror
+        single: true
+        sparql: |
+          PREFIX r: <https://w3id.org/rete/ror#>
+          SELECT ?id ?name ?type ?country_code ?country_name ?website ?alias ?acronym ?parent ?child WHERE {
+            ?id r:rorId {{ror_id}} ; r:name ?name .
+            OPTIONAL { ?id a ?type }
+            OPTIONAL { ?id r:countryCode ?country_code }
+            OPTIONAL { ?id r:countryName ?country_name }
+            OPTIONAL { ?id r:website ?website }
+            OPTIONAL { ?id r:alias ?alias }
+            OPTIONAL { ?id r:acronym ?acronym }
+            OPTIONAL { ?id r:hasParent ?parent }
+            OPTIONAL { ?id r:hasChild ?child }
+          } LIMIT 10001
+  orcid:
+    max_concurrent: 1
+    path: /snapshots/orcid__orcid-2025-10-01.rete
+    id: orcid-public-2025-10-01
+    version: '2025-10-01'
+    upstream:
+      - id: https://doi.org/10.23640/07243.30375589.v1
+        title: ORCID Public Data File 2025
+        url: https://doi.org/10.23640/07243.30375589.v1
+        version: '2025, deposit version 1'
+        date: '2025-10-01'
+        evidence:
+          - source: rete/data/orcid/SOURCES.md#sha256=064643e0e0f4ff40083df65ff8c83531ad9e3860e0b7cfa01270596bf4cb3153
+            field: original_source
+            value: >-
+              Source: https://orcid.figshare.com/articles/dataset/ORCID_Public_Data_File_2025/30375589/1
+              DOI: 10.23640/07243.30375589.v1.
+              Snapshot: all public ORCID records as of 2025-10-01; published 2025-10-20.
+    queries:
+      search_persons:
+        input: search
+        adapter: orcid_search
+        query_mode: exact
+        sparql: |
+          PREFIX o: <https://w3id.org/rete/orcid#>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT ?id ?name ?given ?family ?organization WHERE {
+            { SELECT ?id WHERE { ?id rdfs:label {{query}} } LIMIT {{rows}} OFFSET {{start}} }
+            OPTIONAL { ?id rdfs:label ?name }
+            OPTIONAL { ?id o:givenNames ?given }
+            OPTIONAL { ?id o:familyName ?family }
+            OPTIONAL { ?affiliation o:affiliationOf ?id ; o:organizationName ?organization }
+          } LIMIT 10001
+      get_person_by_orcid:
+        input: orcid_id
+        adapter: orcid_triples
+        single: true
+        sparql: |
+          SELECT ?id ?p ?o WHERE {
+            {{orcid_iri}} ?p ?o . BIND({{orcid_iri}} AS ?id)
+          } LIMIT 10001
+        followup_sparql: |
+          PREFIX o: <https://w3id.org/rete/orcid#>
+          SELECT ?id ?affiliation ?p ?o WHERE {
+            ?affiliation o:affiliationOf {{orcid_iri}} . ?affiliation ?p ?o .
+            BIND({{orcid_iri}} AS ?id)
+          } LIMIT 10001
+  infoscience:
+    max_concurrent: 2
+    path: /snapshots/epfl-infoscience.rete
+    id: epfl-infoscience-local
+    version: 'operator-local-export'
+    upstream:
+      - id: https://infoscience.epfl.ch
+        title: EPFL Infoscience DSpace-CRIS API harvest
+        url: https://infoscience.epfl.ch
+        version: null
+        date: null
+        evidence:
+          - source: rete/data/epfl-infoscience/SOURCES.md#sha256=815b8ec69d4385cd72f0ea2d18280286ea5b648fbed2417de7699707f46024d3
+            field: original_source
+            value: >-
+              Source: EPFL Infoscience, the CRIS/institutional research repository
+              of the Ecole Polytechnique Federale de Lausanne (https://infoscience.epfl.ch).
+              Platform: DSpace-CRIS. No bulk dump file is published.
+              Harvest method: DSpace-CRIS REST discover API.
+    queries:
+      search_person:
+        input: search
+        adapter: infoscience_person
+        strategy: bounded_hydration
+        candidate_sparql: |
+          PREFIX i: <https://w3id.org/rete/infoscience#>
+          SELECT DISTINCT ?id WHERE {
+            ?id a i:Person ; i:title ?name .
+            FILTER(CONTAINS(LCASE(STR(?name)), {{query_anchor}}) && CONTAINS(LCASE(STR(?name)), {{query}}))
+          } LIMIT {{rows}} OFFSET {{start}}
+        sparql: |
+          PREFIX i: <https://w3id.org/rete/infoscience#>
+          SELECT ?id ?uuid ?name ?orcid ?organization ?url WHERE {
+            { SELECT ?id ?name WHERE { ?id a i:Person ; i:title ?name . FILTER(CONTAINS(LCASE(STR(?name)), {{query}})) } LIMIT {{rows}} OFFSET {{start}} }
+            OPTIONAL { ?id i:uuid ?uuid }
+            OPTIONAL { ?id i:orcid ?orcid }
+            OPTIONAL { ?id i:affiliationName ?organization }
+            OPTIONAL { ?id i:uri ?url }
+          } LIMIT 10001
+      search_orgunit:
+        input: search
+        adapter: infoscience_orgunit
+        strategy: bounded_hydration
+        candidate_sparql: |
+          PREFIX i: <https://w3id.org/rete/infoscience#>
+          SELECT DISTINCT ?id WHERE {
+            ?id a i:OrgUnit ; i:title ?name .
+            FILTER(CONTAINS(LCASE(STR(?name)), {{query_anchor}}) && CONTAINS(LCASE(STR(?name)), {{query}}))
+          } LIMIT {{rows}} OFFSET {{start}}
+        sparql: |
+          PREFIX i: <https://w3id.org/rete/infoscience#>
+          SELECT ?id ?uuid ?name ?parent ?url WHERE {
+            { SELECT ?id ?name WHERE { ?id a i:OrgUnit ; i:title ?name . FILTER(CONTAINS(LCASE(STR(?name)), {{query}})) } LIMIT {{rows}} OFFSET {{start}} }
+            OPTIONAL { ?id i:uuid ?uuid }
+            OPTIONAL { ?id i:parentOrg ?parent }
+            OPTIONAL { ?id i:uri ?url }
+          } LIMIT 10001
+      search_publications:
+        input: search
+        adapter: infoscience_publication
+        strategy: bounded_hydration
+        candidate_sparql: |
+          PREFIX i: <https://w3id.org/rete/infoscience#>
+          SELECT DISTINCT ?id WHERE {
+            ?id a i:Publication ; i:title ?title .
+            FILTER(CONTAINS(LCASE(STR(?title)), {{query_anchor}}) && CONTAINS(LCASE(STR(?title)), {{query}}))
+          } LIMIT {{rows}} OFFSET {{start}}
+        sparql: |
+          PREFIX i: <https://w3id.org/rete/infoscience#>
+          PREFIX dct: <http://purl.org/dc/terms/>
+          SELECT ?id ?uuid ?title ?author ?date ?doi ?url WHERE {
+            { SELECT ?id ?title WHERE { ?id a i:Publication ; i:title ?title . FILTER(CONTAINS(LCASE(STR(?title)), {{query}})) } LIMIT {{rows}} OFFSET {{start}} }
+            OPTIONAL { ?id i:uuid ?uuid }
+            OPTIONAL { { ?id dct:creator ?author } UNION { ?id i:hasAuthor ?person . ?person i:title ?author } }
+            OPTIONAL { ?id i:dateIssued ?date }
+            OPTIONAL { ?id i:doi ?doi }
+            OPTIONAL { ?id i:uri ?url }
+          } LIMIT 10001

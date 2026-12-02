@@ -1,11 +1,18 @@
 FROM ghcr.io/astral-sh/uv:python3.12-bookworm
 
+# Read-only snapshot queries; no Python/Rust dependency enters extraction clients.
+COPY --from=ghcr.io/caviri/rete-cli:0.7.5 /usr/local/bin/rete /usr/local/bin/rete
+
 ENV LC_ALL=C.UTF-8
 ENV LANG=C.UTF-8
 
 RUN useradd -ms /bin/bash -u 1000 non-root-user
 
 WORKDIR /app
+COPY pyproject.toml uv.lock README.md ./
+# Cache the locked dependencies independently of frequent source-code edits.
+RUN --mount=type=cache,target=/root/.cache/uv \
+    UV_LINK_MODE=copy uv sync --frozen --no-dev --no-install-project
 COPY open_pulse_sources ./open_pulse_sources
 # Deployment parameters: per-index yaml (config/index/) + seed identifier
 # lists (config/seeds/, override with SEEDS_DIR). load_config() resolves
@@ -14,14 +21,14 @@ COPY open_pulse_sources ./open_pulse_sources
 COPY config ./config
 # Operational scripts (reingest_indices.py, migrate_monolith_to_split.py, …).
 COPY scripts ./scripts
-COPY pyproject.toml README.md ./
+# Use the tested dependency graph; unrestricted DuckDB upgrades can change SQL.
+RUN --mount=type=cache,target=/root/.cache/uv \
+    UV_LINK_MODE=copy uv sync --frozen --no-dev --no-editable
+ENV PATH="/app/.venv/bin:$PATH"
 
-RUN uv pip install --system .
-
-# data/ holds the per-index DuckDB stores + provider cache. In compose this
-# is a volume shared with the extraction service (gme-api), which reads the
-# same stores.
-RUN mkdir -p /app/data /app/.cache && chown -R non-root-user:non-root-user /app
+# Only this service opens the index DuckDB stores. Extraction clients use HTTP;
+# do not mount these stores into their application containers.
+RUN mkdir -p /app/data /app/.cache && chown non-root-user:non-root-user /app/data /app/.cache
 
 USER non-root-user
 

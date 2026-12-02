@@ -20,6 +20,7 @@ from open_pulse_sources.service.api_models import (
 )
 from open_pulse_sources.service.indices._embed_step import run_embed_step
 from open_pulse_sources.service.indices._search_common import hit_from_raw
+from open_pulse_sources.service.indices._writer_lock import serialized_writer
 
 if TYPE_CHECKING:
     from open_pulse_sources.service.indices.jobs import IndexIngestJobStore
@@ -81,6 +82,7 @@ def _ingest_one_user(
     return {"login": login, "outcome": outcome}
 
 
+@serialized_writer(INDEX_NAME)
 async def run_github_users_ingest_job(
     *,
     payload: GitHubUsersIngestRequest,
