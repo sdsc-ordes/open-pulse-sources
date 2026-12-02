@@ -30,9 +30,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
     ORCID graph transfers 2.55 GB in 439 s while a selective lookup on the same
     file answers in under a second. Responses report `bytes_fetched` and
     `range_requests`.
-  - Docs: `docs/rete-graphs.md`. New dependency: `rete-graph>=0.7.0`
-    (locked at 0.7.10): the catalog's files are format `0x08`, which older
-    readers cannot open.
+  - Docs: `docs/rete-graphs.md`. New dependency: `rete-graph>=0.7.10`: the
+    catalog's files are format `0x08`, which readers before 0.7.0 cannot
+    open.
 
 - **The `.rete` tools on the read-only MCP.** `list_rete_datasets`,
   `describe_rete_dataset`, `rete_starter_queries` and `query_rete` join the
@@ -65,6 +65,17 @@ and the project uses [Semantic Versioning](https://semver.org/).
   listing lives in the new `discoverers` subcommand, not `indices`).
 
 ### Changed
+
+- **Rete 0.7.10 throughout.** The service image's CLI moves from
+  `rete-cli:0.7.5` to `rete-cli:0.7.10`, and the `rete-graph` floor to
+  `>=0.7.10`. Every command and flag the snapshot and scholar tools call is
+  unchanged; the tests that need the pinned binary pass against it.
+- **The remote catalog reads the format `0x08` files.** `crossref`,
+  `datacite` and `opencitations` point at `crossref-2026-03.rete`,
+  `datacite-2023-2025.rete` and `opencitations-meta-v9.2.1.rete`: the same
+  statements as the files they replace, re-encoded with full Dataset Cards,
+  so every catalog entry now ships predicate/class inventories and starter
+  queries. The live checks run about five times faster against them.
 
 - **Images are published only from `main` and version tags.** CI used to build,
   smoke-test and push an image for every push to any branch, tagged with the

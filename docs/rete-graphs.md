@@ -184,16 +184,18 @@ Every query carries a `LIMIT`, which is what lets these run against
   most published graphs lack; it returns 0 results on them. `prefix_search()`
   (label autocomplete) does work. Rete **complements** the Qdrant/RCP semantic
   layer — it does not replace it.
-- **Card richness varies.** `ror`, `zenodo-records`, `epfl-infoscience` and the
-  small graphs ship full cards with predicate/class inventories and ~20 starter
-  queries. `crossref` ships a thin one — the catalog's `has_card` flag records
-  which.
+- **Every catalog graph ships a full card** (predicate/class inventories and
+  starter queries) now that the catalog points at the format `0x08` files; the
+  catalog's `has_card` flag says so per entry, for graphs added later.
 - **The catalog pins file versions.** The host publishes dated files
   (`ror-v1.54.rete`, `figshare-2026-07-25.rete`) and retires the undated
   aliases, so each `url` names one version and its `size_bytes` / `quads`
   describe that file. `test_live_remote.py` (`-m live_provider`) checks a
   sample against the live headers; refresh the entries when moving to a
-  newer file. Crossref's March 2026 release split the citation edges into
+  newer file. `crossref`, `datacite` and `opencitations` point at the `0x08`
+  re-encodings (`crossref-2026-03`, `datacite-2023-2025`,
+  `opencitations-meta-v9.2.1`), which hold the same statements as the older
+  files they replace. Crossref's March 2026 release split the citation edges into
   `crossref-citations`, which the `crossref-cites` / `crossref-cited-by`
   discoverers read; `crossref` keeps the work metadata (`crossref-by-issn`).
 - **Timeouts abandon, they don't cancel.** `asyncio.wait_for` stops waiting;
