@@ -1,7 +1,7 @@
 FROM ghcr.io/astral-sh/uv:python3.12-bookworm
 
 # Read-only snapshot queries; no Python/Rust dependency enters extraction clients.
-COPY --from=ghcr.io/caviri/rete-cli:0.7.5 /usr/local/bin/rete /usr/local/bin/rete
+COPY --from=ghcr.io/caviri/rete-cli:0.7.10 /usr/local/bin/rete /usr/local/bin/rete
 
 ENV LC_ALL=C.UTF-8
 ENV LANG=C.UTF-8

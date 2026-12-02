@@ -3,7 +3,7 @@
 The sources service exposes every artifact in the imported [scholar catalog](scholar-catalog.md)
 through four read-only operations. The service selects the exact catalog URL;
 callers cannot supply URLs, local paths, executable names, or query mappings.
-Rete CLI 0.7.5 reads remote byte ranges. Existing direct providers and local
+Rete CLI 0.7.10 reads remote byte ranges. Existing direct providers and local
 `/v2/snapshots/*` mappings remain available.
 
 | MCP tool | Authenticated HTTP POST | Input |
@@ -34,7 +34,7 @@ literals or predicate IRIs remain legal. An outer SELECT caps returned rows.
 Results retain standard SPARQL JSON term types and datatype/language information.
 Search supports a label prefix or an AND of literal words. Prefixes are passed
 after the CLI option delimiter; contains terms beginning with a hyphen are
-rejected. Rete 0.7.5 has no `schema-url`; `include_schema=true` returns 501.
+rejected. Rete 0.7.10 has no `schema-url`; `include_schema=true` returns 501.
 Missing text indexes, unsupported old formats or unsupported query features
 also return an explicit 501, never an empty successful result or live fallback.
 

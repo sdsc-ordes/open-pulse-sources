@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "open-pulse-sources"
-version = "0.2.0"
+version = "0.3.0"
 description = "RAG source indices for the Open Pulse ecosystem: ingest -> DuckDB -> embed -> Qdrant pipelines for GitHub, GitLab, HuggingFace, OpenAlex, ORCID, ROR, Zenodo, Infoscience, ETHZ Research Collection, SNSF, SWISSUbase, RenkuLab, DockerHub, OA Monitor and the EPFL Graph disciplines ontology, plus a federated cross-index search layer."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -66,7 +66,7 @@ dependencies = [
     "graphai-client>=1.16.0",
     # Remote .rete RDF graphs (index/_rete + /v2/rete/*). Imported lazily so a
     # deployment without it degrades to 503 on those routes only.
-    "rete-graph>=0.7.0",
+    "rete-graph>=0.7.10",
 ]
 
 [project.urls]
