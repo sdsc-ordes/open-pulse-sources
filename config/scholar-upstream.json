@@ -15,7 +15,7 @@
       ]
     }
   ],
-  "orcid/orcid.rete": [
+  "orcid/orcid-2025-10-01.rete": [
     {
       "id": "https://orcid.figshare.com/articles/dataset/ORCID_Public_Data_File_2025/30375589/1",
       "title": "ORCID Public Data File 2025",
@@ -47,7 +47,7 @@
       ]
     }
   ],
-  "epfl-graph/epfl-graph.rete": [
+  "epfl-graph/epfl-graph-v1.0.1.rete": [
     {
       "id": "https://zenodo.org/records/20306788",
       "title": "EPFL GraphOntology",
@@ -421,7 +421,7 @@
       ]
     }
   ],
-  "crossref/crossref-citations.rete": [
+  "crossref/crossref-citations-2026-03.rete": [
     {
       "id": "https://www.crossref.org/learning/public-data-file/",
       "title": "Crossref March 2026 Public Data File",

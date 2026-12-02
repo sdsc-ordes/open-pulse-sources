@@ -1,35 +1,35 @@
 {
   "schema_version": 1,
   "source_document": "scholar-links.html",
-  "source_html_sha256": "7e66e30620d3f7da16a29c2db4fa7f601f2edf058333031c66fb93aea4d3a473",
-  "listed_date": "2026-11-16",
+  "source_html_sha256": "20408a66e13f1b77055253eff2c434366a8f6512c4ebdb696691a805dc06300a",
+  "listed_date": "2026-12-02",
   "entries": [
     {
-      "id": "crossref/crossref-citations.rete",
+      "id": "crossref/crossref-citations-2026-03.rete",
       "dataset": "crossref",
-      "filename": "crossref-citations.rete",
+      "filename": "crossref-citations-2026-03.rete",
       "folder": "crossref/",
-      "title": "Crossref — Public Data File, March 2026: citations",
-      "description": "Crossref — Public Data File, March 2026: citations",
+      "title": "the Crossref citation graph: 1.97B cx:cites edges between DOIs",
+      "description": "the Crossref citation graph: 1.97B cx:cites edges between DOIs",
       "version": "2026-03 Public Data File; faithful rebuild 2026-10",
-      "format_version": "0x05",
-      "engine": "build 0.3.6",
+      "format_version": "0x08",
+      "engine": "convert 0.7.5",
       "triples_label": "1.98 B",
-      "size_label": "34.3 GB",
+      "size_label": "33.9 GB",
       "catalog": true,
       "preferred": true,
       "locations": [
         {
           "host": "R2",
-          "url": "https://data.graphplaza.com/crossref/crossref-citations.rete",
+          "url": "https://data.graphplaza.com/crossref/crossref-citations-2026-03.rete",
           "status": "available",
-          "last_modified": "2026-10-27"
+          "last_modified": "2026-11-21"
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/crossref/crossref-citations.rete",
+          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/crossref/crossref-citations-2026-03.rete",
           "status": "mirrored",
-          "last_modified": "2026-10-27"
+          "last_modified": "2026-11-22"
         }
       ],
       "upstream": [
@@ -117,9 +117,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/crossref/archive/20260723/crossref.rete",
-          "status": "mirrored",
-          "last_modified": "2026-10-26"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -162,9 +162,54 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/crossref/archive/20261026/crossref.rete",
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
+        }
+      ],
+      "upstream": [
+        {
+          "id": "crossref",
+          "title": null,
+          "url": null,
+          "version": null,
+          "date": null,
+          "evidence": [
+            {
+              "source": "scholar-links.html#crossref",
+              "field": "dataset_card_title",
+              "value": "Crossref — Public Data File, March 2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crossref/crossref-2026-03.rete",
+      "dataset": "crossref",
+      "filename": "crossref-2026-03.rete",
+      "folder": "crossref/",
+      "title": "Crossref — Public Data File, March 2026",
+      "description": "Crossref — Public Data File, March 2026",
+      "version": "2026-03 Public Data File; faithful rebuild 2026-10",
+      "format_version": "0x08",
+      "engine": "convert 0.7.8",
+      "triples_label": "8.27 B",
+      "size_label": "64.3 GB",
+      "catalog": false,
+      "preferred": false,
+      "locations": [
+        {
+          "host": "R2",
+          "url": "https://data.graphplaza.com/crossref/crossref-2026-03.rete",
+          "status": "available",
+          "last_modified": "2026-11-29"
+        },
+        {
+          "host": "HF",
+          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/crossref/crossref-2026-03.rete",
           "status": "mirrored",
-          "last_modified": "2026-10-27"
+          "last_modified": "2026-11-30"
         }
       ],
       "upstream": [
@@ -308,9 +353,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/datacite/archive/20261020/datacite.rete",
-          "status": "mirrored",
-          "last_modified": "2026-10-31"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -421,6 +466,51 @@
       ]
     },
     {
+      "id": "datacite/datacite-2023-2025.rete",
+      "dataset": "datacite",
+      "filename": "datacite-2023-2025.rete",
+      "folder": "datacite/",
+      "title": "DataCite",
+      "description": "DataCite",
+      "version": "faithful rebuild, rules R0-R20 (Public Data Files 2023, 2024, 2025; PID Links 2023, May 2025); rete 0.4.1 + 049542e0 (main after v0.4.1: #360)",
+      "format_version": "0x08",
+      "engine": "convert 0.7.8",
+      "triples_label": "10.2 B",
+      "size_label": "66.1 GB",
+      "catalog": false,
+      "preferred": false,
+      "locations": [
+        {
+          "host": "R2",
+          "url": "https://data.graphplaza.com/datacite/datacite-2023-2025.rete",
+          "status": "available",
+          "last_modified": "2026-12-01"
+        },
+        {
+          "host": "HF",
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
+        }
+      ],
+      "upstream": [
+        {
+          "id": "datacite",
+          "title": null,
+          "url": null,
+          "version": null,
+          "date": null,
+          "evidence": [
+            {
+              "source": "scholar-links.html#datacite",
+              "field": "dataset_card_title",
+              "value": "DataCite"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "opencitations-meta/opencitations-meta.rete",
       "dataset": "opencitations-meta",
       "filename": "opencitations-meta.rete",
@@ -466,31 +556,31 @@
       ]
     },
     {
-      "id": "opencitations/archive/20261025-oc-vocab-superseded/opencitations.rete",
+      "id": "opencitations-meta/opencitations-meta-v9.2.1.rete",
       "dataset": "opencitations-meta",
-      "filename": "opencitations.rete",
-      "folder": "opencitations/archive/20261025-oc-vocab-superseded/",
-      "title": "OpenCitations Meta v13.1.0 — bibliographic metadata",
-      "description": "OpenCitations Meta v13.1.0 — bibliographic metadata",
-      "version": "Meta v13.1.0 (CSV, 2026-06); faithful rebuild 2026-10",
-      "format_version": "0x05",
-      "engine": "build 0.3.6",
-      "triples_label": "4.40 B",
-      "size_label": "36.8 GB",
+      "filename": "opencitations-meta-v9.2.1.rete",
+      "folder": "opencitations-meta/",
+      "title": "OpenCitations Meta, in the OpenCitations Data Model",
+      "description": "OpenCitations Meta, in the OpenCitations Data Model",
+      "version": "Meta RDF v9.2.1 (2026-09), OCDM; rete 0.4.0 + 8f1a634a (main after v0.4.0: #354, #355)",
+      "format_version": "0x08",
+      "engine": "convert 0.7.8",
+      "triples_label": "5.71 B",
+      "size_label": "60.0 GB",
       "catalog": false,
       "preferred": false,
       "locations": [
         {
           "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
+          "url": "https://data.graphplaza.com/opencitations-meta/opencitations-meta-v9.2.1.rete",
+          "status": "available",
+          "last_modified": "2026-11-25"
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/archive/20261025-oc-vocab-superseded/opencitations.rete",
-          "status": "HF only",
-          "last_modified": "2026-10-27"
+          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations-meta/opencitations-meta-v9.2.1.rete",
+          "status": "mirrored",
+          "last_modified": "2026-11-25"
         }
       ],
       "upstream": [
@@ -504,862 +594,7 @@
             {
               "source": "scholar-links.html#opencitations-meta",
               "field": "dataset_card_title",
-              "value": "OpenCitations Meta v13.1.0 — bibliographic metadata"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/cites-2012.rete",
-      "dataset": "opencitations-meta",
-      "filename": "cites-2012.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "shorter than a 1024-byte header",
-      "description": "shorter than a 1024-byte header",
-      "version": null,
-      "format_version": "0x01",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "602 B",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/cites-2012.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "shorter than a 1024-byte header"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/cites-2017.rete",
-      "dataset": "opencitations-meta",
-      "filename": "cites-2017.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "shorter than a 1024-byte header",
-      "description": "shorter than a 1024-byte header",
-      "version": null,
-      "format_version": "0x01",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "553 B",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/cites-2017.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "shorter than a 1024-byte header"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/cites-2019.rete",
-      "dataset": "opencitations-meta",
-      "filename": "cites-2019.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "shorter than a 1024-byte header",
-      "description": "shorter than a 1024-byte header",
-      "version": null,
-      "format_version": "0x01",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "553 B",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/cites-2019.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "shorter than a 1024-byte header"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/cites-2020.rete",
-      "dataset": "opencitations-meta",
-      "filename": "cites-2020.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "shorter than a 1024-byte header",
-      "description": "shorter than a 1024-byte header",
-      "version": null,
-      "format_version": "0x01",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "687 B",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/cites-2020.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "shorter than a 1024-byte header"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/cites-2021.rete",
-      "dataset": "opencitations-meta",
-      "filename": "cites-2021.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "unsupported .rete format 0x01",
-      "description": "unsupported .rete format 0x01",
-      "version": null,
-      "format_version": "0x01",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "6.2 KB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/cites-2021.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "unsupported .rete format 0x01"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/cites-2022.rete",
-      "dataset": "opencitations-meta",
-      "filename": "cites-2022.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "unsupported .rete format 0x01",
-      "description": "unsupported .rete format 0x01",
-      "version": null,
-      "format_version": "0x01",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "30.1 KB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/cites-2022.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "unsupported .rete format 0x01"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/cites-2023.rete",
-      "dataset": "opencitations-meta",
-      "filename": "cites-2023.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "unsupported .rete format 0x01",
-      "description": "unsupported .rete format 0x01",
-      "version": null,
-      "format_version": "0x01",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "36.3 KB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/cites-2023.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "unsupported .rete format 0x01"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/cites-2024.rete",
-      "dataset": "opencitations-meta",
-      "filename": "cites-2024.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "unsupported .rete format 0x01",
-      "description": "unsupported .rete format 0x01",
-      "version": null,
-      "format_version": "0x01",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "50.0 KB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/cites-2024.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "unsupported .rete format 0x01"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/cites-2025.rete",
-      "dataset": "opencitations-meta",
-      "filename": "cites-2025.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "unsupported .rete format 0x01",
-      "description": "unsupported .rete format 0x01",
-      "version": null,
-      "format_version": "0x01",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "39.7 KB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/cites-2025.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "unsupported .rete format 0x01"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/cites-2026.rete",
-      "dataset": "opencitations-meta",
-      "filename": "cites-2026.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "shorter than a 1024-byte header",
-      "description": "shorter than a 1024-byte header",
-      "version": null,
-      "format_version": "0x01",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "931 B",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/cites-2026.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "shorter than a 1024-byte header"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/cites-all.rete",
-      "dataset": "opencitations-meta",
-      "filename": "cites-all.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "unsupported .rete format 0x01",
-      "description": "unsupported .rete format 0x01",
-      "version": null,
-      "format_version": "0x01",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "164 KB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/cites-all.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "unsupported .rete format 0x01"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/cites-unknown.rete",
-      "dataset": "opencitations-meta",
-      "filename": "cites-unknown.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "unsupported .rete format 0x01",
-      "description": "unsupported .rete format 0x01",
-      "version": null,
-      "format_version": "0x01",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "3.5 KB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/cites-unknown.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "unsupported .rete format 0x01"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/enriched-2021.rete",
-      "dataset": "opencitations-meta",
-      "filename": "enriched-2021.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "unsupported .rete format 0x01",
-      "description": "unsupported .rete format 0x01",
-      "version": null,
-      "format_version": "0x01",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "59.7 KB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/enriched-2021.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "unsupported .rete format 0x01"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/enriched-2023.rete",
-      "dataset": "opencitations-meta",
-      "filename": "enriched-2023.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "unsupported .rete format 0x01",
-      "description": "unsupported .rete format 0x01",
-      "version": null,
-      "format_version": "0x01",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "391 KB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/enriched-2023.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "unsupported .rete format 0x01"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/enriched-2025.rete",
-      "dataset": "opencitations-meta",
-      "filename": "enriched-2025.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "unsupported .rete format 0x01",
-      "description": "unsupported .rete format 0x01",
-      "version": null,
-      "format_version": "0x01",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "582 KB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/enriched-2025.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "unsupported .rete format 0x01"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/enriched-all.rete",
-      "dataset": "opencitations-meta",
-      "filename": "enriched-all.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "unsupported .rete format 0x01",
-      "description": "unsupported .rete format 0x01",
-      "version": null,
-      "format_version": "0x01",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "1.6 MB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/enriched-all.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "unsupported .rete format 0x01"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/citation-neighbourhood/enriched-clean.rete",
-      "dataset": "opencitations-meta",
-      "filename": "enriched-clean.rete",
-      "folder": "opencitations/citation-neighbourhood/",
-      "title": "unsupported .rete format 0x03",
-      "description": "unsupported .rete format 0x03",
-      "version": null,
-      "format_version": "0x03",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "3.1 MB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/citation-neighbourhood/enriched-clean.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "unsupported .rete format 0x03"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/enriched-clean.rete",
-      "dataset": "opencitations-meta",
-      "filename": "enriched-clean.rete",
-      "folder": "opencitations/",
-      "title": "unsupported .rete format 0x03",
-      "description": "unsupported .rete format 0x03",
-      "version": null,
-      "format_version": "0x03",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "3.1 MB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/enriched-clean.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "unsupported .rete format 0x03"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "opencitations/opencitations.rete",
-      "dataset": "opencitations-meta",
-      "filename": "opencitations.rete",
-      "folder": "opencitations/",
-      "title": "OpenCitations Meta",
-      "description": "OpenCitations Meta",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "5.18 B",
-      "size_label": "35.9 GB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/opencitations/opencitations.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "opencitations-meta",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#opencitations-meta",
-              "field": "dataset_card_title",
-              "value": "OpenCitations Meta"
+              "value": "OpenCitations Meta, in the OpenCitations Data Model"
             }
           ]
         }
@@ -1433,9 +668,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/openalex-authors.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-08"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -1478,9 +713,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/openalex-entities.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-08"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -1523,9 +758,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/works-01-of-10.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-08"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -1568,9 +803,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/works-02-of-10.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-08"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -1613,9 +848,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/works-03-of-10.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-08"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -1658,9 +893,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/works-04-of-10.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-08"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -1703,9 +938,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/works-05-of-10.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-08"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -1748,9 +983,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/works-06-of-10.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-19"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -1793,9 +1028,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/works-07-of-10.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-19"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -1838,9 +1073,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/works-08a-of-10.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-19"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -1883,9 +1118,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/works-08b-of-10.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-19"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -1928,9 +1163,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/works-08c-of-10.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-19"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -1973,9 +1208,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/works-09a-of-10.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-19"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -2018,9 +1253,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/works-09b-of-10.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-19"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -2063,9 +1298,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/works-09c-of-10.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-19"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -2108,9 +1343,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/works-10a-of-10.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-19"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -2153,9 +1388,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/works-10b-of-10.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-19"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -2198,9 +1433,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/openalex/works-10c-of-10.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-19"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -2305,51 +1540,6 @@
               "source": "rete/data/dblp/SOURCES.md#sha256=0249ec938a22c204a3417b418feac733c5e87e10adace73ba4d4d2da628032cc",
               "field": "original_source",
               "value": "# DBLP computer-science bibliography — source files\r\n\r\n- **Source**: https://dblp.org/xml/ (dblp XML dump + DTD)\r\n- **License**: CC0 1.0 (Schloss Dagstuhl - Leibniz Center for Informatics)\r\n- **Downloaded**: 2026-07-15\r\n- **Converted**: to Parquet at data/dblp/parquet/{record,authorship} via scripts/dblp/dblp_to_parquet.py (12,751,652 records + 33,755,620 authorships)\r\n- **Note**: the DTD defines the HTML entities used in the XML; keep it beside the .xml.gz for parsing.\r\n\r\n| file | bytes |\r\n|---|---|\r\n| dblp-2023-06-28.dtd | 13134 |\r\n| dblp-2026-07-01.xml.gz | 1080989517 |\r\n"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "dblp/dblp.rete",
-      "dataset": "dblp",
-      "filename": "dblp.rete",
-      "folder": "dblp/",
-      "title": "DBLP — computer-science bibliography",
-      "description": "DBLP — computer-science bibliography",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "196.8 M",
-      "size_label": "2.3 GB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/dblp/dblp.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "dblp",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#dblp",
-              "field": "dataset_card_title",
-              "value": "DBLP — computer-science bibliography"
             }
           ]
         }
@@ -2806,51 +1996,6 @@
       ]
     },
     {
-      "id": "cordis/cordis.rete",
-      "dataset": "cordis",
-      "filename": "cordis.rete",
-      "folder": "cordis/",
-      "title": "CORDIS EURIO Knowledge Graph",
-      "description": "CORDIS EURIO Knowledge Graph",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "26.4 M",
-      "size_label": "791 MB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/cordis/cordis.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "cordis",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#cordis",
-              "field": "dataset_card_title",
-              "value": "CORDIS EURIO Knowledge Graph"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "gotriple/gotriple-2026-01-08.rete",
       "dataset": "gotriple",
       "filename": "gotriple-2026-01-08.rete",
@@ -2890,51 +2035,6 @@
               "source": "rete/data/go-triple/README.md#sha256=9783f3180f1d2c0a3e70500a7d4f2108f302cc70aed9eb629a9d868b37895dd5",
               "field": "original_source",
               "value": "https://zenodo.org/records/18185971\n\n<!-- r2-backup -->\n## Storage — mirrored on Cloudflare R2\n\nBuilt artifacts for this dataset are mirrored on Cloudflare R2 (public, HTTP-range served). The local copies were **reclaimed 2026-07-30** to free disk; re-fetch from the URLs below, or rebuild via `scripts/`.\n\nThe `parquet/` layer (**26 files, 5.24 GB**) is mirrored at `https://data.graphplaza.com/go-triple/parquet/` — query it directly with DuckDB (see `data/scholar/PARQUET_QUERY.md`) or re-fetch to rebuild.\n"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "gotriple/gotriple.rete",
-      "dataset": "gotriple",
-      "filename": "gotriple.rete",
-      "folder": "gotriple/",
-      "title": null,
-      "description": "no Dataset Card",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "832 MB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/gotriple/gotriple.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "gotriple",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#gotriple",
-              "field": "dataset_card_title",
-              "value": "no Dataset Card"
             }
           ]
         }
@@ -3031,51 +2131,6 @@
       ]
     },
     {
-      "id": "zenodo-records/zenodo-records.rete",
-      "dataset": "zenodo-records",
-      "filename": "zenodo-records.rete",
-      "folder": "zenodo-records/",
-      "title": "Zenodo records (DataCite metadata)",
-      "description": "Zenodo records (DataCite metadata)",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "215.4 M",
-      "size_label": "2.1 GB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/zenodo-records/zenodo-records.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "zenodo-records",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#zenodo-records",
-              "field": "dataset_card_title",
-              "value": "Zenodo records (DataCite metadata)"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "biosyslit/biosyslit.rete",
       "dataset": "biosyslit",
       "filename": "biosyslit.rete",
@@ -3166,96 +2221,6 @@
       ]
     },
     {
-      "id": "figshare/figshare-preview.rete",
-      "dataset": "figshare",
-      "filename": "figshare-preview.rete",
-      "folder": "figshare/",
-      "title": "figshare (preview — 24 of 28 item types)",
-      "description": "figshare (preview — 24 of 28 item types)",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "16.0 M",
-      "size_label": "222 MB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/figshare/figshare-preview.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "figshare",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#figshare",
-              "field": "dataset_card_title",
-              "value": "figshare (preview — 24 of 28 item types)"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "figshare/figshare.rete",
-      "dataset": "figshare",
-      "filename": "figshare.rete",
-      "folder": "figshare/",
-      "title": "figshare",
-      "description": "figshare",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "16.0 M",
-      "size_label": "222 MB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/figshare/figshare.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "figshare",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#figshare",
-              "field": "dataset_card_title",
-              "value": "figshare"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "wikidata-zenodo/wikidata-zenodo-2025-11-07.rete",
       "dataset": "wikidata-zenodo",
       "filename": "wikidata-zenodo-2025-11-07.rete",
@@ -3301,76 +2266,31 @@
       ]
     },
     {
-      "id": "wikidata-zenodo/wikidata-zenodo.rete",
-      "dataset": "wikidata-zenodo",
-      "filename": "wikidata-zenodo.rete",
-      "folder": "wikidata-zenodo/",
-      "title": null,
-      "description": "no Dataset Card",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "1.5 GB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/wikidata-zenodo/wikidata-zenodo.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "wikidata-zenodo",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#wikidata-zenodo",
-              "field": "dataset_card_title",
-              "value": "no Dataset Card"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "orcid/orcid.rete",
+      "id": "orcid/orcid-2025-10-01.rete",
       "dataset": "orcid",
-      "filename": "orcid.rete",
+      "filename": "orcid-2025-10-01.rete",
       "folder": "orcid/",
-      "title": "ORCID Public Data File 2025 — researchers, works, affiliations",
-      "description": "ORCID Public Data File 2025 — researchers, works, affiliations",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
+      "title": "ORCID Public Data File 2025",
+      "description": "ORCID Public Data File 2025",
+      "version": "2025-10-01",
+      "format_version": "0x08",
+      "engine": "convert 0.7.4",
       "triples_label": "1.30 B",
-      "size_label": "17.5 GB",
+      "size_label": "17.4 GB",
       "catalog": true,
       "preferred": true,
       "locations": [
         {
           "host": "R2",
-          "url": "https://data.graphplaza.com/orcid/orcid.rete",
+          "url": "https://data.graphplaza.com/orcid/orcid-2025-10-01.rete",
           "status": "available",
-          "last_modified": "2026-07-18"
+          "last_modified": "2026-11-21"
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/orcid/orcid.rete",
+          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/orcid/orcid-2025-10-01.rete",
           "status": "mirrored",
-          "last_modified": "2026-08-08"
+          "last_modified": "2026-11-22"
         }
       ],
       "upstream": [
@@ -3481,96 +2401,6 @@
       ]
     },
     {
-      "id": "epfl-infoscience/epfl-infoscience.rete",
-      "dataset": "epfl-infoscience",
-      "filename": "epfl-infoscience.rete",
-      "folder": "epfl-infoscience/",
-      "title": "EPFL Infoscience",
-      "description": "EPFL Infoscience",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "10.1 M",
-      "size_label": "1.6 GB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/epfl-infoscience/epfl-infoscience.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "epfl-infoscience",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#epfl-infoscience",
-              "field": "dataset_card_title",
-              "value": "EPFL Infoscience"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "epfl-graph/epfl-graph.rete",
-      "dataset": "epfl-graph",
-      "filename": "epfl-graph.rete",
-      "folder": "epfl-graph/",
-      "title": "EPFL GraphOntology",
-      "description": "EPFL GraphOntology",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "427.1 M",
-      "size_label": "6.8 GB",
-      "catalog": true,
-      "preferred": true,
-      "locations": [
-        {
-          "host": "R2",
-          "url": "https://data.graphplaza.com/epfl-graph/epfl-graph.rete",
-          "status": "available",
-          "last_modified": "2026-07-27"
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/epfl-graph/epfl-graph.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "https://zenodo.org/records/20306788",
-          "title": "EPFL GraphOntology",
-          "url": "https://zenodo.org/records/20306788",
-          "version": "v1.0.1",
-          "date": null,
-          "evidence": [
-            {
-              "source": "rete/data/epfl-graph/SOURCES.md#sha256=2eed2d7ea5c5b14de7d579f24981a98cc6891c98d15c3d0e9034fa54d9d3fa33",
-              "field": "original_source",
-              "value": "# EPFL GraphOntology — source archives\r\n\r\n- **Source**: https://zenodo.org/records/20306788 (DOI 10.5281/zenodo.20306788), v1.0.1\r\n- **License**: Apache-2.0\r\n- **Downloaded**: 2026-07-15 (graph_ontology verified size+MD5 against the record API: md5:23fa73699ebd536798eaeb38c564a2d2)\r\n- **Files**: graph_ontology_2025-06-26.tar.gz (MySQL dump, 21 tables, 11.35 GB) + concepts_detection_2025-06-26.tar.gz (ES Wikipedia dump, 4.31 GB)\r\n- **Converted**: graph_ontology -> data/epfl-graph/parquet/<Table>/ via scripts/epfl-graph/sql_to_parquet.py; concepts -> data/openaire/parquet-concepts (2026-07-15). Local archives deleted after upload.\r\n"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "epfl-graph/epfl-graph-v1.0.1.rete",
       "dataset": "epfl-graph",
       "filename": "epfl-graph-v1.0.1.rete",
@@ -3582,8 +2412,8 @@
       "engine": "convert 0.7.4",
       "triples_label": "425.6 M",
       "size_label": "6.7 GB",
-      "catalog": false,
-      "preferred": false,
+      "catalog": true,
+      "preferred": true,
       "locations": [
         {
           "host": "R2",
@@ -3600,16 +2430,16 @@
       ],
       "upstream": [
         {
-          "id": "epfl-graph",
-          "title": null,
-          "url": null,
-          "version": null,
+          "id": "https://zenodo.org/records/20306788",
+          "title": "EPFL GraphOntology",
+          "url": "https://zenodo.org/records/20306788",
+          "version": "v1.0.1",
           "date": null,
           "evidence": [
             {
-              "source": "scholar-links.html#epfl-graph",
-              "field": "dataset_card_title",
-              "value": "EPFL GraphOntology"
+              "source": "rete/data/epfl-graph/SOURCES.md#sha256=2eed2d7ea5c5b14de7d579f24981a98cc6891c98d15c3d0e9034fa54d9d3fa33",
+              "field": "original_source",
+              "value": "# EPFL GraphOntology — source archives\r\n\r\n- **Source**: https://zenodo.org/records/20306788 (DOI 10.5281/zenodo.20306788), v1.0.1\r\n- **License**: Apache-2.0\r\n- **Downloaded**: 2026-07-15 (graph_ontology verified size+MD5 against the record API: md5:23fa73699ebd536798eaeb38c564a2d2)\r\n- **Files**: graph_ontology_2025-06-26.tar.gz (MySQL dump, 21 tables, 11.35 GB) + concepts_detection_2025-06-26.tar.gz (ES Wikipedia dump, 4.31 GB)\r\n- **Converted**: graph_ontology -> data/epfl-graph/parquet/<Table>/ via scripts/epfl-graph/sql_to_parquet.py; concepts -> data/openaire/parquet-concepts (2026-07-15). Local archives deleted after upload.\r\n"
             }
           ]
         }
@@ -3655,51 +2485,6 @@
               "source": "rete/data/ethz-research-collection/README.md#sha256=19214853d19f00e12359991e506c85ff10ae3bd1c45f6eaf5c87d4e3bdbcebbe",
               "field": "original_source",
               "value": "# ethz-research-collection\n\nComplete metadata harvest of the **ETH Research Collection** — the institutional\nrepository of ETH Zürich (DSpace 7.6), covering publications, theses, research\ndata, patents, presentations and more.\n\n- Source page: https://www.research-collection.ethz.ch/\n- Platform: DSpace 7.6 — REST API + OAI-PMH + sitemaps\n- OAI-PMH base: `https://www.research-collection.ethz.ch/server/oai/<context>`\n- OAI docs: https://unlimited.ethz.ch/spaces/RC/pages/194119646/OAI-PMH+interface\n- Snapshot: **2026-07-23** — `completeListSize = 306,835` records (context `all_items`)\n- Downloaded: 2026-07-23\n\n## What we harvested\n\nThe **`all_items`** OAI context (every reviewed item — 306,835 — not just the\n~114k with open full text), in **two** metadata formats:\n\n**`xoai`** — the raw DSpace registry and, on this instance, the **complete dump**.\nBeyond every stored metadata field it embeds two things no other OAI format gives\nand that otherwise require the REST API:\n\n- the **entity relationship graph**: `<relation>` → `isAuthorOfPublication`,\n  `isJournalOfPublication`, `isPub{New,Previous}VersionOfPub`, `isPubCitedByPub`,\n  `isPubReferencesPub`, `isPubHasPartPub`, `isSupervisorOfPublication`, … each\n  carrying the **linked entity UUID** + `virtual::` authority + confidence\n- the **file manifest** (no bytes): `<bundles>/<bundle>/<bitstreams>/<bitstream>`\n  with `name`, `format` (MIME), `size` (bytes), `url` (download link),\n  `checksum` + `checksumAlgorithm` (MD5) — verified to match the REST API exactly\n\ni.e. it is equivalent to `/items/{uuid}?embed=bundles,relationships` **without\ndownloading any dataset/PDF bytes** — the \"full enrichment\" in one cheap,\nresumable OAI stream (no 300k-request REST pass needed).\n\n**`oai_ethz`** — a curated, friendlier crosswalk of the same "
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ethz-research-collection/ethz-research-collection.rete",
-      "dataset": "ethz-research-collection",
-      "filename": "ethz-research-collection.rete",
-      "folder": "ethz-research-collection/",
-      "title": "ETH Research Collection",
-      "description": "ETH Research Collection",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "11.6 M",
-      "size_label": "206 MB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/ethz-research-collection/ethz-research-collection.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "ethz-research-collection",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#ethz-research-collection",
-              "field": "dataset_card_title",
-              "value": "ETH Research Collection"
             }
           ]
         }
@@ -3773,9 +2558,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/swissubase/swissubase.polyglot-demo.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-08"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -3880,51 +2665,6 @@
               "source": "scholar-links.html#enac-it4research",
               "field": "dataset_card_title",
               "value": "EPFL ENAC Open Science & ENAC-IT4Research"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "epfl-enac-it4research/build/merged-demo.rete",
-      "dataset": "enac-it4research",
-      "filename": "merged-demo.rete",
-      "folder": "epfl-enac-it4research/build/",
-      "title": null,
-      "description": "no Dataset Card",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": null,
-      "size_label": "201 KB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/epfl-enac-it4research/build/merged-demo.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "enac-it4research",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#enac-it4research",
-              "field": "dataset_card_title",
-              "value": "no Dataset Card"
             }
           ]
         }
@@ -4044,8 +2784,8 @@
         {
           "host": "HF",
           "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/hugging-face/hugging-face.rete",
-          "status": "HF copy differs",
-          "last_modified": "2026-08-08"
+          "status": "mirrored",
+          "last_modified": "2026-11-23"
         }
       ],
       "upstream": [
@@ -4125,51 +2865,6 @@
       ]
     },
     {
-      "id": "hugging-face/hugging-face-full.rete",
-      "dataset": "hugging-face",
-      "filename": "hugging-face-full.rete",
-      "folder": "hugging-face/",
-      "title": "Hugging Face Hub (full fidelity)",
-      "description": "Hugging Face Hub (full fidelity)",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "272.3 M",
-      "size_label": "2.7 GB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/hugging-face/hugging-face-full.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "hugging-face",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#hugging-face",
-              "field": "dataset_card_title",
-              "value": "Hugging Face Hub (full fidelity)"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "ecosyste-ms-papers/ecosyste-ms-papers.rete",
       "dataset": "ecosyste-ms",
       "filename": "ecosyste-ms-papers.rete",
@@ -4192,9 +2887,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/ecosyste-ms-papers/ecosyste-ms-papers.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-19"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -4237,9 +2932,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/ecosyste-ms-science/ecosyste-ms-science.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-19"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -4282,9 +2977,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/ecosyste-ms-services/ecosyste-ms-services.rete",
-          "status": "mirrored",
-          "last_modified": "2026-10-11"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -4687,9 +3382,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/deps-dev/deps-dev-cargo-2026-07-27.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-08"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -4732,9 +3427,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/deps-dev/deps-dev-cargo-2026-08-05.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-08"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -4755,391 +3450,31 @@
       ]
     },
     {
-      "id": "deps-dev/deps-dev-cargo.rete",
-      "dataset": "deps-dev",
-      "filename": "deps-dev-cargo.rete",
-      "folder": "deps-dev/",
-      "title": "deps.dev — Cargo (crates.io) dependency graph",
-      "description": "deps.dev — Cargo (crates.io) dependency graph",
-      "version": null,
-      "format_version": "0x05",
-      "engine": "build 0.3.2",
-      "triples_label": "42.4 M",
-      "size_label": "230 MB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/deps-dev/deps-dev-cargo.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "deps-dev",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#deps-dev",
-              "field": "dataset_card_title",
-              "value": "deps.dev — Cargo (crates.io) dependency graph"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "deps-dev/deps-dev-go.rete",
-      "dataset": "deps-dev",
-      "filename": "deps-dev-go.rete",
-      "folder": "deps-dev/",
-      "title": "deps.dev — Go dependency graph",
-      "description": "deps.dev — Go dependency graph",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "426.2 M",
-      "size_label": "3.0 GB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/deps-dev/deps-dev-go.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "deps-dev",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#deps-dev",
-              "field": "dataset_card_title",
-              "value": "deps.dev — Go dependency graph"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "deps-dev/deps-dev-maven.rete",
-      "dataset": "deps-dev",
-      "filename": "deps-dev-maven.rete",
-      "folder": "deps-dev/",
-      "title": "deps.dev — Maven dependency graph",
-      "description": "deps.dev — Maven dependency graph",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "389.5 M",
-      "size_label": "1.5 GB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/deps-dev/deps-dev-maven.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "deps-dev",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#deps-dev",
-              "field": "dataset_card_title",
-              "value": "deps.dev — Maven dependency graph"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "deps-dev/deps-dev-npm-0.rete",
-      "dataset": "deps-dev",
-      "filename": "deps-dev-npm-0.rete",
-      "folder": "deps-dev/",
-      "title": "deps.dev — npm dependency graph (shard 0/2)",
-      "description": "deps.dev — npm dependency graph (shard 0/2)",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "687.4 M",
-      "size_label": "3.3 GB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/deps-dev/deps-dev-npm-0.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "deps-dev",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#deps-dev",
-              "field": "dataset_card_title",
-              "value": "deps.dev — npm dependency graph (shard 0/2)"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "deps-dev/deps-dev-npm-1.rete",
-      "dataset": "deps-dev",
-      "filename": "deps-dev-npm-1.rete",
-      "folder": "deps-dev/",
-      "title": "deps.dev — npm dependency graph (shard 1/2)",
-      "description": "deps.dev — npm dependency graph (shard 1/2)",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "678.0 M",
-      "size_label": "3.2 GB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/deps-dev/deps-dev-npm-1.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "deps-dev",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#deps-dev",
-              "field": "dataset_card_title",
-              "value": "deps.dev — npm dependency graph (shard 1/2)"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "deps-dev/deps-dev-nuget.rete",
-      "dataset": "deps-dev",
-      "filename": "deps-dev-nuget.rete",
-      "folder": "deps-dev/",
-      "title": "deps.dev — NuGet dependency graph",
-      "description": "deps.dev — NuGet dependency graph",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "162.7 M",
-      "size_label": "779 MB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/deps-dev/deps-dev-nuget.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "deps-dev",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#deps-dev",
-              "field": "dataset_card_title",
-              "value": "deps.dev — NuGet dependency graph"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "deps-dev/deps-dev-pypi.rete",
-      "dataset": "deps-dev",
-      "filename": "deps-dev-pypi.rete",
-      "folder": "deps-dev/",
-      "title": "deps.dev — PyPI dependency graph",
-      "description": "deps.dev — PyPI dependency graph",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "149.0 M",
-      "size_label": "796 MB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/deps-dev/deps-dev-pypi.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "deps-dev",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#deps-dev",
-              "field": "dataset_card_title",
-              "value": "deps.dev — PyPI dependency graph"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "deps-dev/deps-dev-rubygems.rete",
-      "dataset": "deps-dev",
-      "filename": "deps-dev-rubygems.rete",
-      "folder": "deps-dev/",
-      "title": "deps.dev — RubyGems dependency graph",
-      "description": "deps.dev — RubyGems dependency graph",
-      "version": null,
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "20.0 M",
-      "size_label": "123 MB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": null,
-          "status": "deleted",
-          "last_modified": null
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/deps-dev/deps-dev-rubygems.rete",
-          "status": "HF only",
-          "last_modified": "2026-08-08"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "deps-dev",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#deps-dev",
-              "field": "dataset_card_title",
-              "value": "deps.dev — RubyGems dependency graph"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "gharchive/gharchive-2025-07.rete",
+      "id": "gharchive/gharchive-2025-07-31.rete",
       "dataset": "gharchive",
-      "filename": "gharchive-2025-07.rete",
+      "filename": "gharchive-2025-07-31.rete",
       "folder": "gharchive/",
-      "title": "GH Archive events, July 2025",
-      "description": "GH Archive events, July 2025",
-      "version": "2025-07 (file name)",
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "1.64 B",
-      "size_label": "17.1 GB",
+      "title": "a full month of GitHub: every public event of July 2025, 1.64 BILLION triples with RDF-star provenance",
+      "description": "a full month of GitHub: every public event of July 2025, 1.64 BILLION triples with RDF-star provenance",
+      "version": "2025-07-31",
+      "format_version": "0x08",
+      "engine": "convert 0.7.5",
+      "triples_label": "1.30 B",
+      "size_label": "16.9 GB",
       "catalog": true,
       "preferred": true,
       "locations": [
         {
           "host": "R2",
-          "url": "https://data.graphplaza.com/gharchive/gharchive-2025-07.rete",
+          "url": "https://data.graphplaza.com/gharchive/gharchive-2025-07-31.rete",
           "status": "available",
-          "last_modified": "2026-07-24"
+          "last_modified": "2026-11-21"
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/gharchive/gharchive-2025-07.rete",
+          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/gharchive/gharchive-2025-07-31.rete",
           "status": "mirrored",
-          "last_modified": "2026-08-08"
+          "last_modified": "2026-11-22"
         }
       ],
       "upstream": [
@@ -5153,38 +3488,38 @@
             {
               "source": "scholar-links.html#gharchive",
               "field": "dataset_card_title",
-              "value": "GH Archive events, July 2025"
+              "value": "a full month of GitHub: every public event of July 2025, 1.64 BILLION triples with RDF-star provenance"
             }
           ]
         }
       ]
     },
     {
-      "id": "gharchive/gharchive-2026-06.rete",
+      "id": "gharchive/gharchive-2026-06-30.rete",
       "dataset": "gharchive",
-      "filename": "gharchive-2026-06.rete",
+      "filename": "gharchive-2026-06-30.rete",
       "folder": "gharchive/",
-      "title": "GH Archive events, June 2026 (post-cut feed)",
-      "description": "GH Archive events, June 2026 (post-cut feed)",
-      "version": "2026-06 (file name)",
-      "format_version": "0x05",
-      "engine": null,
-      "triples_label": "729.7 M",
-      "size_label": "6.5 GB",
+      "title": "GitHub's public timeline AFTER the cut: June 2026, 730M triples",
+      "description": "GitHub's public timeline AFTER the cut: June 2026, 730M triples",
+      "version": "2026-06-30",
+      "format_version": "0x08",
+      "engine": "convert 0.7.4",
+      "triples_label": "633.1 M",
+      "size_label": "6.4 GB",
       "catalog": true,
       "preferred": true,
       "locations": [
         {
           "host": "R2",
-          "url": "https://data.graphplaza.com/gharchive/gharchive-2026-06.rete",
+          "url": "https://data.graphplaza.com/gharchive/gharchive-2026-06-30.rete",
           "status": "available",
-          "last_modified": "2026-07-24"
+          "last_modified": "2026-11-15"
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/gharchive/gharchive-2026-06.rete",
+          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/gharchive/gharchive-2026-06-30.rete",
           "status": "mirrored",
-          "last_modified": "2026-08-08"
+          "last_modified": "2026-11-15"
         }
       ],
       "upstream": [
@@ -5198,7 +3533,7 @@
             {
               "source": "scholar-links.html#gharchive",
               "field": "dataset_card_title",
-              "value": "GH Archive events, June 2026 (post-cut feed)"
+              "value": "GitHub's public timeline AFTER the cut: June 2026, 730M triples"
             }
           ]
         }
@@ -5227,9 +3562,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/gharchive/gharchive-2025-07-16-22.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-08"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -5272,9 +3607,9 @@
         },
         {
           "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/gharchive/gharchive-2025-07-22.rete",
-          "status": "mirrored",
-          "last_modified": "2026-08-08"
+          "url": null,
+          "status": "not on HF",
+          "last_modified": null
         }
       ],
       "upstream": [
@@ -5289,51 +3624,6 @@
               "source": "scholar-links.html#gharchive",
               "field": "dataset_card_title",
               "value": "GH Archive events 2025-07-22"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "gharchive/gharchive-2026-06-30.rete",
-      "dataset": "gharchive",
-      "filename": "gharchive-2026-06-30.rete",
-      "folder": "gharchive/",
-      "title": "GitHub's public timeline AFTER the cut: June 2026, 730M triples",
-      "description": "GitHub's public timeline AFTER the cut: June 2026, 730M triples",
-      "version": "2026-06-30",
-      "format_version": "0x08",
-      "engine": "convert 0.7.4",
-      "triples_label": "633.1 M",
-      "size_label": "6.4 GB",
-      "catalog": false,
-      "preferred": false,
-      "locations": [
-        {
-          "host": "R2",
-          "url": "https://data.graphplaza.com/gharchive/gharchive-2026-06-30.rete",
-          "status": "available",
-          "last_modified": "2026-11-15"
-        },
-        {
-          "host": "HF",
-          "url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/rete/gharchive/gharchive-2026-06-30.rete",
-          "status": "mirrored",
-          "last_modified": "2026-11-15"
-        }
-      ],
-      "upstream": [
-        {
-          "id": "gharchive",
-          "title": null,
-          "url": null,
-          "version": null,
-          "date": null,
-          "evidence": [
-            {
-              "source": "scholar-links.html#gharchive",
-              "field": "dataset_card_title",
-              "value": "GitHub's public timeline AFTER the cut: June 2026, 730M triples"
             }
           ]
         }
@@ -5508,17 +3798,6 @@
       "file_types": "build tally (JSON) 2",
       "newest": "2026-10-29",
       "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/rete/crossref"
-    },
-    {
-      "dataset": "crossref",
-      "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/crossref/",
-      "file_count": 1,
-      "size_label": "43.2 GB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-20",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/crossref"
     },
     {
       "dataset": "crossref",
@@ -5787,17 +4066,6 @@
     {
       "dataset": "opencitations-meta",
       "host": "HF",
-      "kind": ".rete backup",
-      "folder": "rete/opencitations/archive/",
-      "file_count": 25,
-      "size_label": "56.6 KB",
-      "file_types": "text 8 , log 6 , JSON 4 , out 3 +3 more",
-      "newest": "2026-10-27",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/rete/opencitations/archive"
-    },
-    {
-      "dataset": "opencitations-meta",
-      "host": "HF",
       "kind": "upstream sources",
       "folder": "sources/opencitations/",
       "file_count": 8,
@@ -5904,17 +4172,6 @@
       "file_types": "zip 20 , JSON 1 , TSV 1",
       "newest": "2026-10-25",
       "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/sources/opencitations-index/source-info-nt-v7"
-    },
-    {
-      "dataset": "openalex",
-      "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/openalex/",
-      "file_count": 2,
-      "size_label": "14.9 GB",
-      "file_types": "N-Quads (gzip) 2",
-      "newest": "2026-08-21",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/openalex"
     },
     {
       "dataset": "openalex",
@@ -6161,17 +4418,6 @@
     {
       "dataset": "openaire",
       "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/openaire-2021/",
-      "file_count": 7,
-      "size_label": "38.2 GB",
-      "file_types": "N-Quads (gzip) 7",
-      "newest": "2026-08-21",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/openaire-2021"
-    },
-    {
-      "dataset": "openaire",
-      "host": "HF",
       "kind": "upstream sources",
       "folder": "sources/openaire/2021-v3.0/",
       "file_count": 113,
@@ -6281,17 +4527,6 @@
     },
     {
       "dataset": "gotriple",
-      "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/gotriple/",
-      "file_count": 1,
-      "size_label": "676 MB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-19",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/gotriple"
-    },
-    {
-      "dataset": "gotriple",
       "host": "R2",
       "kind": "published folder",
       "folder": "go-triple/parquet/",
@@ -6344,17 +4579,6 @@
       "file_types": "embeddings (float32) 1 , embeddings index (JSON) 1",
       "newest": "2026-07-06",
       "url": "https://data.graphplaza.com/orkg-rag/orkg_emb.f32"
-    },
-    {
-      "dataset": "orkg",
-      "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/orkg/",
-      "file_count": 1,
-      "size_label": "388 KB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-19",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/orkg"
     },
     {
       "dataset": "orkg",
@@ -6434,17 +4658,6 @@
       "url": "https://data.graphplaza.com/biosyslit-rag/biosyslit_emb.f32"
     },
     {
-      "dataset": "biosyslit",
-      "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/biosyslit/",
-      "file_count": 1,
-      "size_label": "1.4 GB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-21",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/biosyslit"
-    },
-    {
       "dataset": "figshare",
       "host": "R2",
       "kind": "published folder",
@@ -6454,17 +4667,6 @@
       "file_types": "Parquet 1",
       "newest": "2026-07-27",
       "url": "https://data.graphplaza.com/figshare/figshare.parquet"
-    },
-    {
-      "dataset": "figshare",
-      "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/figshare/",
-      "file_count": 1,
-      "size_label": "215 MB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-21",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/figshare"
     },
     {
       "dataset": "figshare",
@@ -6509,17 +4711,6 @@
       "file_types": "embeddings (float32) 1 , embeddings index (JSON) 1",
       "newest": "2026-07-06",
       "url": "https://data.graphplaza.com/wikidata-zenodo-rag/wikidata-zenodo_emb.f32"
-    },
-    {
-      "dataset": "wikidata-zenodo",
-      "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/wikidata-zenodo/",
-      "file_count": 1,
-      "size_label": "1.1 GB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-21",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/wikidata-zenodo"
     },
     {
       "dataset": "orcid",
@@ -6568,17 +4759,6 @@
     {
       "dataset": "orcid",
       "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/orcid/",
-      "file_count": 1,
-      "size_label": "17.0 GB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-20",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/orcid"
-    },
-    {
-      "dataset": "orcid",
-      "host": "HF",
       "kind": "upstream sources",
       "folder": "sources/orcid/2025/",
       "file_count": 15,
@@ -6619,17 +4799,6 @@
       "file_types": "embeddings (float32) 1 , embeddings index (JSON) 1",
       "newest": "2026-07-21",
       "url": "https://data.graphplaza.com/ror-rag/ror_emb.f32"
-    },
-    {
-      "dataset": "ror",
-      "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/ror/",
-      "file_count": 1,
-      "size_label": "19.4 MB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-19",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/ror"
     },
     {
       "dataset": "ror",
@@ -6766,17 +4935,6 @@
     {
       "dataset": "epfl-infoscience",
       "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/epfl-infoscience/",
-      "file_count": 1,
-      "size_label": "1.4 GB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-19",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/epfl-infoscience"
-    },
-    {
-      "dataset": "epfl-infoscience",
-      "host": "HF",
       "kind": "upstream sources",
       "folder": "sources/epfl-infoscience/",
       "file_count": 5,
@@ -6909,17 +5067,6 @@
     {
       "dataset": "swissubase",
       "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/swissubase/",
-      "file_count": 1,
-      "size_label": "32.9 MB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-19",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/swissubase"
-    },
-    {
-      "dataset": "swissubase",
-      "host": "HF",
       "kind": "upstream sources",
       "folder": "sources/swissubase/",
       "file_count": 16,
@@ -6986,17 +5133,6 @@
     {
       "dataset": "imaging-plaza",
       "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/imaging-plaza/",
-      "file_count": 1,
-      "size_label": "94.5 KB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-19",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/imaging-plaza"
-    },
-    {
-      "dataset": "imaging-plaza",
-      "host": "HF",
       "kind": "upstream sources",
       "folder": "sources/imaging-plaza/",
       "file_count": 12,
@@ -7026,17 +5162,6 @@
       "file_types": "embeddings (float32) 1 , embeddings index (JSON) 1",
       "newest": "2026-07-21",
       "url": "https://data.graphplaza.com/enac-it4research-rag/enac-it4research_emb.f32"
-    },
-    {
-      "dataset": "enac-it4research",
-      "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/enac-it4research/",
-      "file_count": 1,
-      "size_label": "147 KB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-19",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/enac-it4research"
     },
     {
       "dataset": "enac-it4research",
@@ -7193,17 +5318,6 @@
       "url": "https://data.graphplaza.com/open-pulse-rag/open-pulse_emb.f32"
     },
     {
-      "dataset": "open-pulse",
-      "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/open-pulse/",
-      "file_count": 1,
-      "size_label": "41.4 MB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-21",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/open-pulse"
-    },
-    {
       "dataset": "hugging-face",
       "host": "R2",
       "kind": "published folder",
@@ -7213,17 +5327,6 @@
       "file_types": "Parquet 11",
       "newest": "2026-07-27",
       "url": "https://data.graphplaza.com/hugging-face/hugging-face-tables/followers.parquet"
-    },
-    {
-      "dataset": "hugging-face",
-      "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/hugging-face/",
-      "file_count": 1,
-      "size_label": "836 MB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-21",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/hugging-face"
     },
     {
       "dataset": "hugging-face",
@@ -7381,17 +5484,6 @@
     },
     {
       "dataset": "ecosyste-ms",
-      "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/ecosyste-ms-science/",
-      "file_count": 1,
-      "size_label": "104 MB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-21",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/ecosyste-ms-science"
-    },
-    {
-      "dataset": "ecosyste-ms",
       "host": "R2",
       "kind": "published folder",
       "folder": "ecosyste-ms-papers/",
@@ -7444,17 +5536,6 @@
       "file_types": "JSON 18",
       "newest": "2026-08-17",
       "url": "https://data.graphplaza.com/sources/ecosyste-ms-papers/projects/projects_p00001.json"
-    },
-    {
-      "dataset": "ecosyste-ms",
-      "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/ecosyste-ms-papers/",
-      "file_count": 1,
-      "size_label": "124 MB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-21",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/ecosyste-ms-papers"
     },
     {
       "dataset": "ecosyste-ms",
@@ -7532,17 +5613,6 @@
       "file_types": "JSON 41",
       "newest": "2026-08-17",
       "url": "https://data.graphplaza.com/sources/ecosyste-ms-services/sponsors/accounts.json"
-    },
-    {
-      "dataset": "ecosyste-ms",
-      "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/ecosyste-ms-services/",
-      "file_count": 1,
-      "size_label": "51.7 MB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-21",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/ecosyste-ms-services"
     },
     {
       "dataset": "ecosyste-ms",
@@ -7668,17 +5738,6 @@
     {
       "dataset": "deps-dev",
       "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/deps-dev/",
-      "file_count": 5,
-      "size_label": "7.1 GB",
-      "file_types": "N-Quads (gzip) 5",
-      "newest": "2026-08-21",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/deps-dev"
-    },
-    {
-      "dataset": "deps-dev",
-      "host": "HF",
       "kind": "upstream sources",
       "folder": "sources/deps-dev/",
       "file_count": 17,
@@ -7697,17 +5756,6 @@
       "file_types": "sh 6 , py 6 , pyc 1 , env 1 +1 more",
       "newest": "2026-08-11",
       "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/sources/deps-dev/scripts"
-    },
-    {
-      "dataset": "gharchive",
-      "host": "HF",
-      "kind": "N-Quads export",
-      "folder": "scholar/gharchive/",
-      "file_count": 1,
-      "size_label": "17.1 GB",
-      "file_types": "N-Quads (gzip) 1",
-      "newest": "2026-08-20",
-      "url": "https://huggingface.co/buckets/katospiegel/rete-public/tree/scholar/gharchive"
     },
     {
       "dataset": "gharchive",

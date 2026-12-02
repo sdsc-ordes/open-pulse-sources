@@ -81,6 +81,15 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **The scholar snapshot inventory points at files that exist.** The
+  2026-11-16 listing named 120 files; since then the mirrors moved to dated
+  or versioned names (`orcid-2025-10-01.rete`, `epfl-graph-v1.0.1.rete`,
+  `crossref-citations-2026-03.rete`) and dropped the undated aliases and the
+  Hugging Face-only copies, so the scholar catalog tools offered files that
+  answered 404. `config/scholar-snapshots.json` is re-imported from the
+  2026-12-02 listing (82 files in the same 31 groups, every URL checked), and
+  the upstream evidence of the three renamed files follows them.
+
 - **Non-locked installs produced an unimportable `pydantic_ai`.**
   `pydantic-ai-slim` declares `opentelemetry-api>=1.28.0` with no ceiling but
   imports `opentelemetry._events`, which OpenTelemetry removed in 1.44.0

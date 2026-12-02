@@ -94,16 +94,18 @@ def test_bundled_catalog_keeps_entire_inventory_and_does_not_promote_object_date
     from open_pulse_sources.service.scholar_catalog import load_catalog
 
     catalog = load_catalog()
-    assert len(catalog.entries) == 120
+    assert len(catalog.entries) == 82
     assert len({entry.dataset for entry in catalog.entries}) == 31
-    assert len({entry.id for entry in catalog.entries}) == 120
+    assert len({entry.id for entry in catalog.entries}) == 82
     by_id = {entry.id: entry for entry in catalog.entries}
-    orcid = by_id["orcid/orcid.rete"]
-    assert orcid.version is None
-    assert orcid.locations[0].last_modified == "2026-07-18"
-    assert orcid.upstream[0].date != "2026-07-18"
+    orcid = by_id["orcid/orcid-2025-10-01.rete"]
+    assert orcid.version == "2025-10-01"
+    assert orcid.locations[0].last_modified == "2026-11-21"
+    assert orcid.upstream[0].date == "2025-10-01"
+    assert orcid.upstream[0].date != orcid.locations[0].last_modified
     hf = by_id["hugging-face/hugging-face.rete"]
-    assert "differ" in hf.locations[1].status
+    assert hf.locations[1].status == "mirrored"
+    assert hf.artifact_url == "https://data.graphplaza.com/hugging-face/hugging-face.rete"
     assert any(folder.kind == "upstream sources" for folder in catalog.folders)
 
 
@@ -115,7 +117,7 @@ def test_original_exports_are_distinct_from_conversion_and_storage_metadata():
     assert ror.upstream[0].date == "2024-10-21"
     assert ror.upstream[0].version == "v1.54"
     assert ror.locations[0].last_modified == "2026-11-13"
-    assert entries["orcid/orcid.rete"].upstream[0].date == "2025-10-01"
+    assert entries["orcid/orcid-2025-10-01.rete"].upstream[0].date == "2025-10-01"
     datacite = entries["datacite/datacite.rete"]
     assert {source.version for source in datacite.upstream} == {"2023", "2024", "2025", "May 2025"}
     assert len(datacite.upstream) == 5
