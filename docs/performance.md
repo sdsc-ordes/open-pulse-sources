@@ -5,7 +5,7 @@ Keep `WORKERS=1`: DuckDB writers and indexing-job coordination still use
 process-local locks. More workers against the same writable index files are not
 a supported scaling strategy.
 
-The `0.2.0.dev2` local build improves two read-path bottlenecks:
+`0.2.0` (measured on its `0.2.0.dev2` build) improves two read-path bottlenecks:
 
 - Qdrant collection checks in 11 retrieval providers run in worker threads.
   A slow existence check no longer blocks the service's event loop. Searches

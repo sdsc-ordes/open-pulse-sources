@@ -4,6 +4,60 @@ All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] — 2026-12-02
+
+The service release that git-metadata-extractor `4.0.0` pairs with. GME no
+longer installs this package: it calls this service over authenticated HTTP
+(`SOURCES_API_URL` + `SOURCES_API_TOKEN` on the extractor, `API_TOKEN` here),
+and only this service mounts the index volume. Keep one worker.
+
+### Added
+
+- **Extractor operations over HTTP.** `/v2/retrieval/*` serves per-provider
+  search and hydration with their lineage, and `/v2/extractor/*` the bounded
+  source facts GME used to compute in-process: `category-ancestors`,
+  `infoscience-acronym`, `zenodo-community`, `epfl-concepts`, `epfl-related`,
+  and opt-in `ensure-indexed` jobs (202), which share locks with the GitHub
+  ingest jobs. Successful responses name the running service build for
+  extraction provenance. (`3b66de7`)
+- **Read-only MCP at `/mcp/`** on the same port, process and bearer token, with
+  the source retrieval and lookup tools (FastMCP 2.13.0.2). (`5fa6b0a`)
+- **Read-only Rete snapshot retrieval.** `GET /v2/snapshots/manifest` and
+  `POST /v2/snapshots/{provider}/{method}` read the Rete files listed in
+  `config/snapshots.yaml` (`SNAPSHOT_REGISTRY_PATH` for another registry). They
+  never ingest, start a Rete server or fall back to live providers. The image
+  ships the Rete CLI. (`12246f6`)
+- **Scholarly snapshot catalog with upstream lineage.**
+  `/v2/scholar-snapshots/list`, `/inspect`, `/search` and `/query`, also over
+  MCP, cover the imported inventory in `config/scholar-snapshots.json` (31
+  dataset groups, 120 Rete files; `SOURCES_SCHOLAR_CATALOG` overrides it).
+  Query results carry both the Rete file identity and the upstream export
+  metadata. (`95d31a4`)
+- **Bounded snapshot queries.** Each SPARQL query is parsed and checked before
+  it runs, with a memory budget (`RETE_QUERY_BUDGET_MB`). Identical concurrent
+  queries share one cached execution. (`a00bb3d`)
+
+### Changed
+
+- **Concurrent reads stay off the event loop.** Qdrant collection checks run
+  in worker threads, and cached retrieval providers reuse the RCP embedding and
+  reranking connection pools. (`a812bb2`)
+- **Infoscience concurrency** is tuned from live benchmark evidence. (`5b5a68d`)
+- **New dependencies:** `fastmcp==2.13.0.2` and `rdflib>=6.3.2,<8`. rdflib is
+  used only for the SPARQL parser; the range admits the extractor's pinned
+  `rdflib==6.3.2`, so both packages install into GME's contract-test
+  environment. (`95d31a4`, `e5c6ae9`)
+- Docs: Zenodo community bootstrap and its bounded coverage (`0de3862`); the
+  agent guide is refreshed (`ffe9be3`).
+
+### Fixed
+
+- **GitHub dependents pages parse again.** The parser asked BeautifulSoup for
+  `lxml`, which was never installed, so every call raised `FeatureNotFound`;
+  it now uses the standard library's `html.parser`. (`dc094c3`)
+- **The CI lint gate is green**, so the test suite and image jobs run on this
+  release again. (`8e8e686`)
+
 ## [0.1.2] — 2026-07-29
 
 Consumer note: this is the first release git-metadata-extractor pins as a

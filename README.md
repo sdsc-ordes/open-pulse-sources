@@ -131,8 +131,8 @@ longer installs `open_pulse_sources` or opens DuckDB/Qdrant itself.
   `SOURCES_API_TOKEN` to its configured `SOURCES_API_URL`.
 
 Local GME development places this independent checkout at
-`dev/open-pulse-sources`; it is not committed into GME. This branch's version
-is `0.2.0.dev2`, not a published release. Published `0.1.2` lacks the new routes.
+`dev/open-pulse-sources`; it is not committed into GME. These routes arrived in
+`0.2.0`; `0.1.2` lacks them.
 
 Keep sources at **one worker** while using DuckDB and process-local job locks.
 The new ensure-indexed jobs share locks with existing GitHub ingest jobs, and

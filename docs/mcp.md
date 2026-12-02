@@ -5,9 +5,9 @@ Protocol (MCP) catalog at `http://localhost:8080/mcp/`. FastMCP 2.13.0.2 serves
 Streamable HTTP inside the same FastAPI application and process as the `/v2`
 API. No additional service or port is needed.
 
-This is part of the local `0.2.0.dev2` development build, not published sources
-`0.1.2`. GME's existing agent tools and HTTP adapters remain available and
-unchanged. GME can adopt MCP later without moving index code into the extractor.
+MCP arrived in `0.2.0`; `0.1.2` does not serve it. GME's existing agent tools
+and HTTP adapters remain available and unchanged. GME can adopt MCP later
+without moving index code into the extractor.
 
 ## Start and connect
 
