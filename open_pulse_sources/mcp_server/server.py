@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field, JsonValue, ValidationError
 from open_pulse_sources.mcp_server.catalog import retrieval_tools, source_fact_tools
 from open_pulse_sources.mcp_server.direct import direct_tools
 from open_pulse_sources.mcp_server.discovery import discovery_tools
+from open_pulse_sources.mcp_server.rete import rete_tools
 from open_pulse_sources.mcp_server.scholar_snapshots import scholar_snapshot_tools
 from open_pulse_sources.mcp_server.spec import ToolSpec
 from open_pulse_sources.service.auth import verify_token
@@ -90,6 +91,7 @@ def create_mcp(state) -> FastMCP:
         *discovery_tools(),
         *direct_tools(),
         *scholar_snapshot_tools(),
+        *rete_tools(),
     ]:
         server.add_tool(
             SourceTool(

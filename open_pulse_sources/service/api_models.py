@@ -417,3 +417,252 @@ class IndexIngestJobAccepted(BaseModel):
     status: IndexIngestJobStatus
     status_url: str
     submitted_at: datetime
+
+
+# --- /v2/rete/* — remote .rete graph query surface -------------------------
+# Read-only SPARQL against immutable remote RDF files over HTTP range reads.
+# Datasets come from `config/rete/catalog.json`, so the dataset id is a plain
+# validated string rather than a Literal — editing the catalog must not require
+# a code change.
+
+# A SPARQL query is structurally larger than a free-text search string but
+# still needs a bound (audit parity with `_MAX_QUERY_CHARS`).
+_MAX_SPARQL_CHARS = 16_000
+
+
+class ReteQueryRequest(BaseModel):
+    """Body for `POST /v2/rete/query`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    dataset: str = Field(
+        min_length=1,
+        max_length=200,
+        description=(
+            "Dataset key from `GET /v2/rete/datasets` (e.g. `ror`, `orcid`, "
+            "`zenodo-records`)."
+        ),
+    )
+    sparql: str = Field(
+        min_length=1,
+        max_length=_MAX_SPARQL_CHARS,
+        description=(
+            "SPARQL query. SELECT, ASK, CONSTRUCT and DESCRIBE only — `.rete` "
+            "files are immutable, so Update forms are rejected."
+        ),
+    )
+    max_rows: int = Field(
+        default=1000, ge=1, le=10_000,
+        description=(
+            "Cap on rows in the response. Caps the payload, not the work — put "
+            "a LIMIT in the query itself to bound what the engine evaluates."
+        ),
+    )
+    timeout_seconds: float = Field(
+        default=60.0, gt=0, le=600,
+        description=(
+            "Wall-clock budget. On expiry the request returns 504; the "
+            "underlying range reads are abandoned, not cancelled."
+        ),
+    )
+    allow_full_scan: bool = Field(
+        default=False,
+        description=(
+            'Permit an unbounded query against a `query_cost="high"` dataset. '
+            "Off by default: an unbounded aggregate over a multi-GB remote file "
+            "can transfer the entire file (measured: 439 s / 2.55 GB for "
+            "COUNT(*) over ORCID)."
+        ),
+    )
+    reason: bool = Field(
+        default=False,
+        description=(
+            "Enable OWL 2 QL reasoning (rdfs:subClassOf / subPropertyOf / "
+            "domain / range) during evaluation."
+        ),
+    )
+
+
+class ReteDatasetSummary(BaseModel):
+    """One catalog entry as returned by `GET /v2/rete/datasets`."""
+
+    model_config = ConfigDict(extra="allow")
+
+    key: str
+    title: str
+    url: str
+    group: str
+    query_cost: str
+    has_card: bool
+    size_bytes: int | None = None
+    quads: int | None = None
+    terms: int | None = None
+    mirrors_index: str | None = None
+    note: str | None = None
+    description: str | None = None
+    license: str | None = None
+
+
+class ReteDatasetListResponse(BaseModel):
+    """Envelope for `GET /v2/rete/datasets`."""
+
+    count: int
+    catalog_path: str
+    docs: str | None = None
+    datasets: list[ReteDatasetSummary] = Field(default_factory=list)
+    warnings: list[str] = Field(
+        default_factory=list,
+        description="Catalog entries the loader rejected, so a typo is visible.",
+    )
+
+
+class FeedbackReproduction(BaseModel):
+    """How to see the problem again. Without this most reports are unusable."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    observed: str = Field(
+        min_length=1, max_length=4000,
+        description="What actually happened — the error, the wrong value, the surprise.",
+    )
+    expected: str = Field(
+        min_length=1, max_length=4000,
+        description="What should have happened instead, and why you expected it.",
+    )
+    steps: list[str] = Field(
+        default_factory=list, max_length=50,
+        description="Ordered actions to reproduce. One entry is fine for a single call.",
+    )
+    tool: str | None = Field(
+        default=None, max_length=200,
+        description="Tool or route involved, e.g. `search_index` or `POST /v2/rete/query`.",
+    )
+    arguments: dict[str, Any] | None = Field(
+        default=None,
+        description="Exact arguments used, verbatim. A paraphrase is not reproducible.",
+    )
+
+
+class FeedbackRequest(BaseModel):
+    """Body for `POST /v2/feedback`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal[
+        "definition", "bug", "data_quality", "missing_capability", "other",
+    ] = Field(
+        description=(
+            "`definition` — a tool/field/route description is wrong or unclear. "
+            "`bug` — an error or an impossible result. "
+            "`data_quality` — the data itself looks wrong. "
+            "`missing_capability` — the surface cannot express what was needed. "
+            "`other` — anything else."
+        ),
+    )
+    summary: str = Field(
+        min_length=1, max_length=200,
+        description="One line naming the problem.",
+    )
+    detail: str = Field(
+        default="", max_length=8000,
+        description="The full explanation: what is wrong and what it should say or do.",
+    )
+    severity: Literal["low", "medium", "high"] = "medium"
+    subject: str | None = Field(
+        default=None, max_length=200,
+        description=(
+            "What this is about — a tool name, index name, dataset key, or route. "
+            "Makes the report groupable later."
+        ),
+    )
+    reproducible: bool = Field(
+        default=True,
+        description=(
+            "Set false when the problem genuinely cannot be reproduced. Doing so "
+            "is fine and still useful; silently omitting a reproduction is not."
+        ),
+    )
+    reproduction: FeedbackReproduction | None = Field(
+        default=None,
+        description=(
+            "Required for `definition`, `bug` and `data_quality` unless "
+            "`reproducible` is false."
+        ),
+    )
+    reporter: str | None = Field(
+        default=None, max_length=200,
+        description="Who is reporting — an agent name, model id, or person.",
+    )
+    context: dict[str, Any] | None = Field(
+        default=None,
+        description="Any extra structured context worth keeping with the report.",
+    )
+
+
+class FeedbackRecordModel(BaseModel):
+    """A stored feedback record."""
+
+    model_config = ConfigDict(extra="allow")
+
+    id: str
+    created_at: str
+    kind: str
+    summary: str
+    detail: str
+    source: str = Field(description="`api` or `mcp` — how it was submitted.")
+    severity: str
+    subject: str | None = None
+    reproducible: bool = True
+    reproduction: dict[str, Any] | None = None
+    reporter: str | None = None
+    context: dict[str, Any] | None = None
+
+
+class FeedbackAccepted(BaseModel):
+    """Response for a successful `POST /v2/feedback`."""
+
+    id: str
+    created_at: str
+    stored_at: str = Field(description="Directory the record was written to.")
+    record: FeedbackRecordModel
+
+
+class FeedbackListResponse(BaseModel):
+    """Envelope for `GET /v2/feedback`."""
+
+    count: int
+    stored_at: str
+    items: list[FeedbackRecordModel] = Field(default_factory=list)
+
+
+class ReteQueryResponse(BaseModel):
+    """Envelope for `POST /v2/rete/query`."""
+
+    model_config = ConfigDict(extra="allow")
+
+    dataset: str
+    form: str = Field(description="SELECT | ASK | CONSTRUCT | DESCRIBE.")
+    row_count: int
+    truncated: bool = Field(
+        description="True when the result was clipped to `max_rows`.",
+    )
+    elapsed_seconds: float
+    rows: list[dict[str, Any]] | None = Field(
+        default=None,
+        description=(
+            "SELECT: one object per solution, variable -> term. CONSTRUCT / "
+            "DESCRIBE: one object per triple with subject/predicate/object. "
+            "Each term is `{kind, value, datatype?, lang?, python?}`. Absent "
+            "for ASK."
+        ),
+    )
+    boolean: bool | None = Field(
+        default=None, description="ASK result. Absent for other forms.",
+    )
+    bytes_fetched: int | None = Field(
+        default=None,
+        description="Bytes pulled over HTTP ranges to answer this query.",
+    )
+    range_requests: int | None = Field(
+        default=None, description="HTTP range requests issued for this query.",
+    )
