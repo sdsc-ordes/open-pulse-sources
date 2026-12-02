@@ -12,7 +12,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
   smoke-test and push an image for every push to any branch, tagged with the
   branch name and `sha-<commit>`. Now `main` publishes `latest`, a `vX.Y.Z` tag
   publishes `X.Y.Z` and `X.Y`, and other branches run the tests through their
-  pull request (or on `develop`) and publish nothing. Pin deployments to
+  pull request (or on `develop`) and publish nothing. A version tag no longer
+  moves `latest`, and images are pushed without a provenance attestation, so a
+  publish adds one package version instead of three. Pin deployments to
   `X.Y.Z` or a digest.
 
 ## [0.2.0] — 2026-12-02

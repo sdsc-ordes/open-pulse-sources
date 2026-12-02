@@ -94,6 +94,8 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: ghcr.io/${{ github.repository }}
+          # `latest` follows main only; by default a version tag moves it too.
+          flavor: latest=false
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
@@ -144,6 +146,9 @@ jobs:
           context: .
           file: tools/image/Dockerfile
           push: true
+          # One registry version per publish instead of an index, the image
+          # and a provenance attestation that nothing reads.
+          provenance: false
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
