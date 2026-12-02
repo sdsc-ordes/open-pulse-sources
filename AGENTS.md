@@ -130,8 +130,9 @@ explicitly asked. Fail fast naming the missing variable (never its value).
 - CI (`.github/workflows/ci.yml`): locked install → import-closure guard →
   non-live suite → Docker build → in-container smoke (`/health`,
   fail-closed auth, authenticated `/v2/manifest`) → publish to
-  `ghcr.io/<owner>/open-pulse-sources` (`latest` from main, branch tags,
-  `sha-*` for pinning). Ruff runs against the configured baseline, and a wheel
+  `ghcr.io/<owner>/open-pulse-sources` (`latest` from main, `X.Y.Z` / `X.Y`
+  from `v*` tags). The image steps run only for main and version tags; pull
+  requests and develop run the tests. Ruff runs against the configured baseline, and a wheel
   package-data guard checks SQL assets. A full type-checking gate remains future work.
 - GME's reusable `sources-contract.yml` also tests this exact commit against
   its HTTP client and separately built images. The production extractor must

@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- **Images are published only from `main` and version tags.** CI used to build,
+  smoke-test and push an image for every push to any branch, tagged with the
+  branch name and `sha-<commit>`. Now `main` publishes `latest`, a `vX.Y.Z` tag
+  publishes `X.Y.Z` and `X.Y`, and other branches run the tests through their
+  pull request (or on `develop`) and publish nothing. Pin deployments to
+  `X.Y.Z` or a digest.
+
 ## [0.2.0] — 2026-12-02
 
 The service release that git-metadata-extractor `4.0.0` pairs with. GME no

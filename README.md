@@ -96,7 +96,8 @@ just compose-up               # standalone stack: ops-sources + ops-qdrant + ops
   this image sharing the `gme-data` volume (DuckDB stores) and Qdrant with
   the extraction API.
 - **Published image**: CI pushes `ghcr.io/sdsc-ordes/open-pulse-sources`
-  (`latest` from `main`, branch tags, `sha-*` tags for pinning). Both compose
+  (`latest` from `main`, `X.Y.Z` and `X.Y` from version tags; pin `X.Y.Z`).
+  Other branches publish nothing. Both compose
   stacks default to it via `SOURCES_IMAGE`. Note: the GHCR package must be
   made public once (or deploy hosts `docker login ghcr.io`).
 
