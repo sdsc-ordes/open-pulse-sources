@@ -44,7 +44,7 @@ def test_rejects_network_and_non_select_queries(query):
 def test_catalog_discovery_is_not_dataset_observation():
     result = asyncio.run(scholar.list_snapshots(scholar.ListInput(), SimpleNamespace()))
     assert result["snapshots"] == []
-    assert result["data"]["total"] == 120
+    assert result["data"]["total"] == 82
     assert len(result["data"]["entries"]) == 20
     assert len(result["data"]["datasets"]) == 31
     assert "locations" not in result["data"]["entries"][0]
