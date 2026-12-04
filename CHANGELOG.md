@@ -6,6 +6,16 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-04
+
+Fills the EPFL Graph disciplines index without the EPFL network. The new
+`ingest-rete` command loads the categories from the published `epfl-graph`
+`.rete`, so a deployment outside EPFL no longer keeps an empty index, which
+gave git-metadata-extractor no discipline for any repository. The HTTP API is
+unchanged; git-metadata-extractor `4.3.0` pairs with this release. Existing
+deployments should run `ingest-rete`, `enrich-wikidata`, `enrich-wikipedia`
+and `embed` once if their index is empty.
+
 ### Added
 
 - **The EPFL Graph index fills from the published `.rete`**
