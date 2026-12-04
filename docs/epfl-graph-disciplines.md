@@ -19,6 +19,27 @@ The full payload returned by graphai for each category is also stored in
 the `categories.raw` JSON column so downstream consumers can reach into
 it without a re-fetch.
 
+graphai answers only inside the EPFL network. Outside it, `ingest-rete`
+fills the same two tables from the published
+[`epfl-graph` `.rete`](https://data.graphplaza.com/epfl-graph/epfl-graph-v1.0.1.rete)
+(EPFL GraphOntology v1.0.1, Zenodo
+[10.5281/zenodo.20306788](https://doi.org/10.5281/zenodo.20306788),
+Apache-2.0). It reads the 2,226 `epfl:Category` nodes by byte range,
+with the same category slugs, depths (0 for the root discipline, 4 for
+the leaves), parents and reference Wikipedia pages, and needs no
+credentials. Two differences from `ingest`:
+
+- **One anchor concept per category.** The snapshot carries each
+  category's representative page, not graphai's top-N concepts, so the
+  embedding text leans on the Wikipedia extract.
+- **`raw` holds provenance**, the snapshot URL and the category IRI, not
+  a graphai payload. Nothing reads `raw` at query time.
+
+Run `enrich-wikidata`, `enrich-wikipedia` and `embed` after it, as after
+`ingest`. Measured on 2026-12-03: 2,226 categories, 2,225 with a Wikidata
+QID, 1,638 with a Wikipedia extract and 2,179 embedded points (depth ≥ 3),
+in about 3.5 minutes.
+
 ## Storage layout
 
 ```
@@ -58,6 +79,8 @@ a Wikipedia extract (~36% of the catalogue — mostly EPFL-Graph synthetic
 ```bash
 just epfl-graph-status                                          # row counts + Qdrant collection name
 just epfl-graph-ingest                                          # walk the 2226-node tree (~25 min, polite ~5 req/s)
+just epfl-graph-ingest-rete                                     # or: the same categories from the .rete (~1 min, no credentials)
+just epfl-graph-enrich-wikidata                                 # fill Wikidata QIDs from the Wikipedia page ids
 just epfl-graph-enrich-wikipedia                                # fill Wikipedia extracts (~3 min, batched 50/req)
 just epfl-graph-embed                                           # push vectors to Qdrant (~5 min, batches of 32)
 just epfl-graph-search "extracting research metadata from GitHub" --top-k 10
@@ -70,6 +93,8 @@ Equivalent without `just`:
 ```bash
 python -m open_pulse_sources.index.epfl_graph status
 python -m open_pulse_sources.index.epfl_graph ingest [--limit N]
+python -m open_pulse_sources.index.epfl_graph ingest-rete [--url URL_OR_PATH] [--limit N]
+python -m open_pulse_sources.index.epfl_graph enrich-wikidata [--limit N]
 python -m open_pulse_sources.index.epfl_graph enrich-wikipedia [--limit N]
 python -m open_pulse_sources.index.epfl_graph embed [--limit N]
 python -m open_pulse_sources.index.epfl_graph search "<query>" --top-k 10 --candidate-k 50 --min-depth 4
@@ -91,7 +116,7 @@ The ones worth tuning per deployment:
 
 Env vars:
 
-- `EPFL_GRAPH_USERNAME`, `EPFL_GRAPH_PASSWORD` — required by `ingest` (the auth flows via `src/module/epfl_graph/auth.py`).
+- `EPFL_GRAPH_USERNAME`, `EPFL_GRAPH_PASSWORD` — required by `ingest` (the auth flows via `src/module/epfl_graph/auth.py`), not by `ingest-rete`.
 - `RCP_TOKEN` — required by `embed` and by `search` (the reranker is opt-in but on by default).
 - `INDEX_QDRANT_URL` / `INDEX_QDRANT_API_KEY` — Qdrant overrides.
 - `V2_EPFL_GRAPH_RAG_ENABLED` — opt-out flag for the v2 LLM-agent tool. Default `true`.
@@ -175,7 +200,8 @@ LLM: search_epfl_graph_disciplines(
 The ontology changes rarely (months between meaningful tree updates).
 Recommended cadence:
 
-- **Quarterly**: `just epfl-graph-ingest && just epfl-graph-enrich-wikipedia && just epfl-graph-embed`. Total ~35 min.
+- **Quarterly**: `just epfl-graph-ingest && just epfl-graph-enrich-wikidata && just epfl-graph-enrich-wikipedia && just epfl-graph-embed`. Total ~35 min.
+- **Outside the EPFL network**, or for a new deployment: `just epfl-graph-ingest-rete && just epfl-graph-enrich-wikidata && just epfl-graph-enrich-wikipedia && just epfl-graph-embed`. A deployment whose index is empty finds no discipline for any repository.
 - **Ad-hoc** when a new EPFL Graph deployment ships ontology changes you care about.
 
 The ingest is fully idempotent — re-running it upserts on `category_id`

@@ -6,6 +6,35 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-04
+
+Fills the EPFL Graph disciplines index without the EPFL network. The new
+`ingest-rete` command loads the categories from the published `epfl-graph`
+`.rete`, so a deployment outside EPFL no longer keeps an empty index, which
+gave git-metadata-extractor no discipline for any repository. The HTTP API is
+unchanged; git-metadata-extractor `4.3.0` pairs with this release. Existing
+deployments should run `ingest-rete`, `enrich-wikidata`, `enrich-wikipedia`
+and `embed` once if their index is empty.
+
+### Added
+
+- **The EPFL Graph index fills from the published `.rete`**
+  (`python -m open_pulse_sources.index.epfl_graph ingest-rete`, `just
+  epfl-graph-ingest-rete`). `ingest` walks graphai, which answers only inside
+  the EPFL network, so a deployment outside it had an empty index and
+  git-metadata-extractor found no discipline for any repository. The new
+  command reads the 2,226 categories of the rete catalog's `epfl-graph` file
+  (EPFL GraphOntology v1.0.1) by byte range, with the same slugs, depths,
+  parents and reference pages, and needs no credentials; `--url` takes
+  another file or a local path. Run `enrich-wikidata`, `enrich-wikipedia`
+  and `embed` after it, as after `ingest`. Measured on 2026-12-03: 2,226
+  categories, 2,225 Wikidata QIDs, 1,638 Wikipedia extracts and 2,179
+  embedded points in about 3.5 minutes; on 27 repositories, the number with
+  a discipline went from 0 to 14. Each category keeps one anchor concept,
+  where graphai gives up to twelve.
+- **`just epfl-graph-enrich-wikidata` and `just epfl-graph-enrich-wikipedia`**,
+  which the EPFL Graph guide already named.
+
 ## [0.3.0] — 2026-12-02
 
 The service release that git-metadata-extractor `4.1.0` pairs with. It adds a
