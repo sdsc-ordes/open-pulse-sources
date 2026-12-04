@@ -3,6 +3,8 @@
 Subcommands:
 
 - ``ingest`` — walk graphai's ontology tree and persist categories to DuckDB.
+- ``ingest-rete`` — load the same categories from the published ``.rete``
+  snapshot instead; no credentials or EPFL network needed.
 - ``embed``  — push embeddings of every category into Qdrant.
 - ``search`` — semantic retrieval (vector + optional RCP rerank).
 - ``status`` — row counts + Qdrant collection info + paths.
@@ -22,6 +24,10 @@ from open_pulse_sources.index.epfl_graph.embed.pipeline import (
     embed_disciplines,
 )
 from open_pulse_sources.index.epfl_graph.ingest.download import ingest_tree
+from open_pulse_sources.index.epfl_graph.ingest.from_rete import (
+    catalog_rete_url,
+    ingest_from_rete,
+)
 from open_pulse_sources.index.epfl_graph.ingest.wikidata_qids import fetch_wikidata_qids
 from open_pulse_sources.index.epfl_graph.ingest.wikipedia_extracts import (
     fetch_wikipedia_extracts,
@@ -42,6 +48,14 @@ def _cmd_ingest(args: argparse.Namespace) -> int:
     config = load_config()
     ingested = ingest_tree(config, limit=args.limit)
     _emit_json({"ingested": ingested, "duckdb_path": str(config.paths.duckdb_path)})
+    return 0
+
+
+def _cmd_ingest_rete(args: argparse.Namespace) -> int:
+    config = load_config()
+    url = args.url or catalog_rete_url()
+    ingested = ingest_from_rete(config, url=url, limit=args.limit)
+    _emit_json({"ingested": ingested, "source": url, "duckdb_path": str(config.paths.duckdb_path)})
     return 0
 
 
@@ -142,6 +156,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_ingest = sub.add_parser("ingest", help="Walk the ontology tree into DuckDB")
     p_ingest.add_argument("--limit", type=int, default=None)
     p_ingest.set_defaults(func=_cmd_ingest)
+
+    p_rete = sub.add_parser(
+        "ingest-rete",
+        help="Load the categories from the published .rete snapshot into DuckDB",
+    )
+    p_rete.add_argument(
+        "--url", default=None,
+        help="HTTP(S) URL or local path of an epfl-graph .rete (default: the rete catalog's epfl-graph file)",
+    )
+    p_rete.add_argument("--limit", type=int, default=None)
+    p_rete.set_defaults(func=_cmd_ingest_rete)
 
     p_embed = sub.add_parser("embed", help="Embed disciplines into Qdrant")
     p_embed.add_argument("--limit", type=int, default=None)

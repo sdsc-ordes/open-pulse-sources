@@ -268,11 +268,25 @@ zenodo-serve *ARGS:
 # ============================================================================
 # RAG index over the curated EPFL Graph academic ontology (~2226 categories,
 # 6 levels deep, each backed by 50-110 anchor Wikipedia concepts). Requires
-# EPFL_GRAPH_USERNAME / EPFL_GRAPH_PASSWORD for ingest, RCP_TOKEN for embed.
+# EPFL_GRAPH_USERNAME / EPFL_GRAPH_PASSWORD for ingest (not ingest-rete),
+# RCP_TOKEN for embed.
 
 # Walk the ontology tree and persist categories to DuckDB.
 epfl-graph-ingest *ARGS:
     .venv/bin/python -m open_pulse_sources.index.epfl_graph ingest {{ARGS}}
+
+# Load the same categories from the published epfl-graph .rete instead of
+# graphai (no credentials, no EPFL network). --url takes another .rete.
+epfl-graph-ingest-rete *ARGS:
+    .venv/bin/python -m open_pulse_sources.index.epfl_graph ingest-rete {{ARGS}}
+
+# Fill missing Wikidata QIDs from each category's Wikipedia page id.
+epfl-graph-enrich-wikidata *ARGS:
+    .venv/bin/python -m open_pulse_sources.index.epfl_graph enrich-wikidata {{ARGS}}
+
+# Fill missing Wikipedia extracts and rebuild the embedding text.
+epfl-graph-enrich-wikipedia *ARGS:
+    .venv/bin/python -m open_pulse_sources.index.epfl_graph enrich-wikipedia {{ARGS}}
 
 # Embed categories and push them into Qdrant collection `epfl_graph_disciplines`.
 epfl-graph-embed *ARGS:
