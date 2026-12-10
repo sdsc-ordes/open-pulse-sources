@@ -18,7 +18,9 @@
       "has_card": true,
       "mirrors_index": "ror",
       "description": "The Research Organization Registry (ROR v1.54): ~111k research organizations with ROR IDs, names, locations, types, relationships and external ids (GRID/ISNI/Wikidata/Crossref Funder ID). Org IRI = its ROR URL.",
-      "license": "CC0-1.0"
+      "license": "CC0-1.0",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/ror#",
+      "ontology_prefix": "ror"
     },
     {
       "key": "oss-github-benchmark",
@@ -34,7 +36,9 @@
       "mirrors_index": "github_repos",
       "note": "Digital Sustainability OSS GitHub benchmark",
       "description": "Open-source activity of 235 Swiss institutions on GitHub, from the Digital Sustainability OSS GitHub Benchmark (Bern University of Applied Sciences). 17,143 repositories, 127,180 people and 373 GitHub organizations across 14 economic sectors. Modelled to merge with the Open-Pulse graph: repositories",
-      "license": "GPL-3.0 (benchmark code); GitHub public metadata (facts)"
+      "license": "GPL-3.0 (benchmark code); GitHub public metadata (facts)",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/oss-github-benchmark#",
+      "ontology_prefix": "ossGithubBenchmark"
     },
     {
       "key": "swissubase",
@@ -49,7 +53,9 @@
       "has_card": true,
       "mirrors_index": "swissubase",
       "description": "Metadata graph of the SWISSUbase research-data catalogue (FORS / DaSCH / UNINE / UZH-LaRS), the Swiss national repository for the social sciences and humanities: 12,530 studies, 1,435 citable datasets over 1,772 published versions (DataCite DOIs, files, DDI-coded metadata, multilingual titles/abstra",
-      "license": "https://www.swissubase.ch/en/terms-of-use"
+      "license": "https://www.swissubase.ch/en/terms-of-use",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/swissubase#",
+      "ontology_prefix": "swissUbase"
     },
     {
       "key": "ethz-research-collection",
@@ -64,7 +70,9 @@
       "has_card": true,
       "mirrors_index": "ethz_research_collection",
       "description": "ETH Zürich institutional repository (DSpace 7.6): 306,835 publications & research data with authors+ORCID, ETH affiliation tree, journals, grants, external IDs, the DSpace relationship graph, and the ORIGINAL-file manifest (checksums/sizes/URLs). Harvested via OAI-PMH; aligned to the rete scholar hu",
-      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/ethz-research-collection#",
+      "ontology_prefix": "ethzResearchCollection"
     },
     {
       "key": "hugging-face",
@@ -79,7 +87,9 @@
       "has_card": true,
       "mirrors_index": "huggingface",
       "description": "The public Hugging Face Hub as a scholarly-social knowledge graph: 1.35M users and organizations, 2.9M models, 1.4M spaces, 972k dataset repos and 94k arXiv papers, linked by the ML derivation fabric (base-model genealogy, training datasets, space usage, paper citations) and the social network (foll",
-      "license": "Apache-2.0 (cfahlgren1/hub-stats) + Hugging Face Hub public metadata"
+      "license": "Apache-2.0 (cfahlgren1/hub-stats) + Hugging Face Hub public metadata",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/huggingface#",
+      "ontology_prefix": "huggingFace"
     },
     {
       "key": "epfl-infoscience",
@@ -94,7 +104,9 @@
       "has_card": true,
       "mirrors_index": "infoscience",
       "description": "EPFL Infoscience research repository (DSpace-CRIS, CC0): publications, researcher profiles, organizational units, journals, events, patents — authorship/affiliation graph + open-access full text. Joins the scholarly graph on DOI/ORCID.",
-      "license": "CC0-1.0"
+      "license": "CC0-1.0",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/infoscience#",
+      "ontology_prefix": "infoScience"
     },
     {
       "key": "biosyslit",
@@ -110,7 +122,9 @@
       "mirrors_index": "zenodo_records",
       "note": "Zenodo Biodiversity Literature Repository subset",
       "description": "The Biodiversity Literature Repository community on Zenodo: taxonomic treatments and biodiversity publications with Darwin Core taxonomy, IIIF manifests, usage stats and the DataCite relation network. Records join the scholarly graph on DOI (https://doi.org/{doi}).",
-      "license": "CC-BY-4.0"
+      "license": "CC-BY-4.0",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/biosyslit#",
+      "ontology_prefix": "biosyslit"
     },
     {
       "key": "zenodo-records",
@@ -125,7 +139,9 @@
       "has_card": true,
       "mirrors_index": "zenodo_records",
       "description": "Every published Zenodo record (7.76M) as DataCite kernel-4.5 metadata: creators (with ORCIDs), resource type, publisher and the related-identifier network (versions, parts, citations). Works mint at https://doi.org/{doi}, so Zenodo joins and auto-merges with the DataCite/OpenAIRE/ORCID/OpenCitations",
-      "license": "CC-BY-4.0"
+      "license": "CC-BY-4.0",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/zenodo#",
+      "ontology_prefix": "zenodo"
     },
     {
       "key": "epfl-graph",
@@ -140,7 +156,9 @@
       "has_card": true,
       "mirrors_index": "epfl_graph",
       "description": "The EPFL GraphOntology (Apache-2.0) as one range-queryable .rete: a Wikipedia-derived concept graph modelled on SKOS. 6.2M concept nodes (epfl:Concept) + Wikipedia categories, linked by the concept-concept relation network — epfl:related / epfl:relatedDirected, the 192.6M-edge embedding-similarity g",
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/epfl-graph#",
+      "ontology_prefix": "epflGraph"
     },
     {
       "key": "orcid",
@@ -155,7 +173,9 @@
       "has_card": true,
       "mirrors_index": "orcid",
       "description": "The ORCID 2025 summaries as one graph: 25M researchers, 149.8M works (78% with DOIs), 25M affiliations (ROR-linked where disambiguated), 1.8M fundings. Researcher IRIs are canonical https://orcid.org/ URLs; affiliations point at ROR organization IRIs, joining ror.rete directly.",
-      "license": "CC0-1.0"
+      "license": "CC0-1.0",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/orcid#",
+      "ontology_prefix": "orcid"
     },
     {
       "key": "imaging-plaza",
@@ -170,7 +190,9 @@
       "has_card": true,
       "note": "SDSC imaging-software catalogue",
       "description": "Catalogue of research imaging software and code from Imaging Plaza (EPFL / Swiss Data Science Center): 76 curated software entries described with the Imaging Plaza ontology (schema.org + Software Description Ontology + metadata4ing + bioschemas), each carrying a FAIR level, authors with ORCID iDs, f",
-      "license": "Metadata: attribution to the original source of code and data required (imaging-plaza.epfl.ch/terms). Ontology: CC-BY-SA"
+      "license": "Metadata: attribution to the original source of code and data required (imaging-plaza.epfl.ch/terms). Ontology: CC-BY-SA",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/imaging-plaza#",
+      "ontology_prefix": "imagingPlaza"
     },
     {
       "key": "enac-it4research",
@@ -185,7 +207,9 @@
       "has_card": true,
       "note": "EPFL ENAC open science / IT4Research",
       "description": "Open research software, open data and digital research projects of EPFL's School of Architecture, Civil and Environmental Engineering (ENAC): showcase projects, the school's open research scripts & software directory, student data-project offers, and the GitHub/GitLab organizations, repositories and",
-      "license": "CC-BY-4.0 (compilation); page text (c) EPFL, quoted with attribution"
+      "license": "CC-BY-4.0 (compilation); page text (c) EPFL, quoted with attribution",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/enac-it4research#",
+      "ontology_prefix": "enacIt4research"
     },
     {
       "key": "c4dt",
@@ -200,7 +224,9 @@
       "has_card": true,
       "note": "EPFL C4DT showcase",
       "description": "Research projects of the EPFL labs affiliated with the Center for Digital Trust (C4DT): 315 projects across 36 labs, with code repositories, publications, incubation history and controlled vocabularies. Aligned with the Open Pulse ontology so EPFL research-software queries span both graphs.",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/c4dt#",
+      "ontology_prefix": "c4dt"
     },
     {
       "key": "orkg",
@@ -214,7 +240,9 @@
       "terms": 20681,
       "has_card": true,
       "note": "Open Research Knowledge Graph contributions",
-      "license": "CC-BY"
+      "license": "CC-BY",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/orkg#",
+      "ontology_prefix": "orkg"
     },
     {
       "key": "figshare",
@@ -229,7 +257,9 @@
       "has_card": true,
       "note": "figshare repository records",
       "description": "figshare public research outputs harvested via OAI-PMH (oai_datacite), aligned to the rete DataCite ontology (federates with the DataCite/scholar hub on DOI). IN PROGRESS: currently 24 of 28 item types (~444k resources); figure/dataset/journal-contribution still harvesting, will update to the comple",
-      "license": "Metadata via figshare OAI-PMH; per-item file licenses vary"
+      "license": "Metadata via figshare OAI-PMH; per-item file licenses vary",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/figshare#",
+      "ontology_prefix": "figshare"
     },
     {
       "key": "cordis",
@@ -244,7 +274,9 @@
       "has_card": true,
       "note": "EU CORDIS funding — complements the snsf index",
       "description": "EU-funded research projects, grants, results and organisations (Horizon Europe / H2020 / FP7) as the EURIO knowledge graph.",
-      "license": "CC-BY-4.0"
+      "license": "CC-BY-4.0",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/cordis#",
+      "ontology_prefix": "cordis"
     },
     {
       "key": "gotriple",
@@ -257,7 +289,9 @@
       "quads": 57737598,
       "terms": 17144547,
       "has_card": true,
-      "note": "GoTriple SSH scholarly discovery"
+      "note": "GoTriple SSH scholarly discovery",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/gotriple#",
+      "ontology_prefix": "goTriple"
     },
     {
       "key": "wikidata-ontology",
@@ -272,7 +306,9 @@
       "has_card": true,
       "note": "Resolves the Wikidata QIDs used by op:discipline",
       "description": "The complete Wikidata class ontology, no instances: all 4.4M classes (wdt:P279 subjects/objects and wdt:P31 targets) with their full multilingual stars, the 5.1M-edge subclass hierarchy (wdt:P279 dual-emitted as rdfs:subClassOf, wdt:P31 as rdf:type), all property entities, and per-class direct-insta",
-      "license": "CC0-1.0"
+      "license": "CC0-1.0",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/wikidata-ontology#",
+      "ontology_prefix": "wikidataOntology"
     },
     {
       "key": "dblp",
@@ -287,7 +323,9 @@
       "has_card": true,
       "note": "DBLP computer-science bibliography",
       "description": "The DBLP computer-science bibliography (dblp.org, CC0): 12.74M publications and their author co-authorship network. Works mint at canonical DOI IRIs (else https://dblp.org/rec/{key}) and authors at https://orcid.org/{orcid} (else a DBLP-disambiguated name IRI), so the graph federates with the DataCi",
-      "license": "CC0-1.0"
+      "license": "CC0-1.0",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/dblp#",
+      "ontology_prefix": "dblp"
     },
     {
       "key": "opencitations",
@@ -302,7 +340,9 @@
       "has_card": true,
       "note": "OpenCitations Meta bibliographic graph (OCDM)",
       "description": "OpenCitations Meta (September 2026, RDF dump v9.2.1, CC0) in the OpenCitations Data Model: 147.4M bibliographic resources with titles, publication dates, venues (frbr:partOf up through issue, volume and journal), pages, the ordered authorship/editorship graph (pro:RoleInTime) and their DOI/OpenAlex/PMID/PMCID/ISSN/ISBN/ORCID identifiers, at OpenCitations' own IRIs (https://w3id.org/oc/meta/...). The citations themselves are the separate opencitations-index graph.",
-      "license": "CC0-1.0"
+      "license": "CC0-1.0",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/opencitations#",
+      "ontology_prefix": "openCitations"
     },
     {
       "key": "datacite",
@@ -317,7 +357,9 @@
       "has_card": true,
       "note": "DataCite dataset/software DOIs",
       "description": "DataCite Public Data File (CC0) as one range-queryable .rete: ~233M DOI-identified research outputs (datasets, software, text, images, …) with creators (reified, ORCID-keyed), funders, subjects and metadata, PLUS the ~761M-edge PID Graph — the typed relation network (Cites, IsSupplementTo, IsVersion",
-      "license": "CC0-1.0"
+      "license": "CC0-1.0",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/datacite#",
+      "ontology_prefix": "dataCite"
     },
     {
       "key": "crossref",
@@ -332,7 +374,9 @@
       "has_card": true,
       "note": "Crossref works metadata",
       "description": "The Crossref March 2026 Public Data File, work metadata: ~179.5M DOI-registered works (journal articles, book chapters, proceedings, datasets, preprints, ...) with title, container/venue, ISSN, publication year, publisher and authors (names + ORCID links), funders (Crossref Funder IDs) and reference counts. The citation edges between DOIs are the separate crossref-citations graph.",
-      "license": "CC-BY-4.0"
+      "license": "CC-BY-4.0",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/crossref#",
+      "ontology_prefix": "crossRef"
     },
     {
       "key": "crossref-citations",
@@ -347,7 +391,9 @@
       "has_card": true,
       "note": "Crossref citation links",
       "description": "The citation edges of the Crossref March 2026 Public Data File: ~1.97B cx:cites edges, citing work -> cited DOI, one per distinct DOI a work's deposited references name. References deposited with typographic dashes cite the registered DOI and keep the DOI as written on an RDF 1.2 reifier (cx:citedDOIAsWritten); reference DOI values that are not DOIs are kept as cx:citedDOIText. Work metadata is the crossref graph.",
-      "license": "CC0-1.0"
+      "license": "CC0-1.0",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/crossref#",
+      "ontology_prefix": "crossRef"
     },
     {
       "key": "deps-dev-cargo",
@@ -362,7 +408,9 @@
       "has_card": true,
       "note": "deps.dev Cargo/crates.io dependency graph",
       "description": "Version-pinned dependency and dependents network of the Rust/crates.io ecosystem from deps.dev (Open Source Insights), snapshot 2026-07-13: package versions, direct dependency edges, source projects, and security advisories.",
-      "license": "https://creativecommons.org/licenses/by/4.0/"
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/deps-dev#",
+      "ontology_prefix": "depsDev"
     },
     {
       "key": "deps-dev-pypi",
@@ -377,7 +425,9 @@
       "has_card": true,
       "note": "deps.dev PyPI dependency graph",
       "description": "Version-pinned dependency and dependents network of the Python/PyPI ecosystem from deps.dev (Open Source Insights), snapshot 2026-07-13: package versions, direct dependency edges, source projects, and security advisories.",
-      "license": "https://creativecommons.org/licenses/by/4.0/"
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/deps-dev#",
+      "ontology_prefix": "depsDev"
     },
     {
       "key": "deps-dev-npm-0",
@@ -392,7 +442,9 @@
       "has_card": true,
       "note": "deps.dev npm dependency graph (shard 0/2)",
       "description": "Version-pinned dependency and dependents network of the npm ecosystem from deps.dev, snapshot 2026-07-13. Shard 0 of 2 (by package-name hash); federates with shard 1.",
-      "license": "https://creativecommons.org/licenses/by/4.0/"
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/deps-dev#",
+      "ontology_prefix": "depsDev"
     },
     {
       "key": "gharchive-2026-06",
@@ -408,7 +460,9 @@
       "mirrors_index": "github_repos",
       "note": "GH Archive events, June 2026",
       "description": "One full month (June 2026) of the public GitHub event stream AFTER the Aug-Sep 2025 feed reduction: 112.2M events as PROV activities - 85% skeletal pushes (pushed ref only; commit lists gone from the feed), 14M branch/tag create/delete churn, 310,744 stars month-wide (~12x below July 2025, and the c",
-      "license": "Public GitHub timeline via gharchive.org; content (c) its authors"
+      "license": "Public GitHub timeline via gharchive.org; content (c) its authors",
+      "ontology_iri": "https://openpulse.science/ontology/platforms/gharchive#",
+      "ontology_prefix": "ghArchive"
     }
   ]
 }

@@ -291,6 +291,22 @@ class RealORCIDProvider(ORCIDProvider):
             label=f"orcid.get_person_by_orcid({normalized_orcid})",
         )
 
+    def get_raw_record(self, orcid_id: str) -> dict[str, Any] | None:
+        """Fetch the verbatim hyphenated ORCID v3.0 `/record` JSON payload."""
+        normalized_orcid = self._normalize_orcid(orcid_id)
+
+        def _fetch() -> dict[str, Any]:
+            return self._request(f"/{normalized_orcid}/record")
+
+        if self._cache is None:
+            return _fetch()
+        key = ProviderCache.make_key("orcid", "get_raw_record", orcid=normalized_orcid)
+        return self._cache.get_or_set(
+            key,
+            _fetch,
+            label=f"orcid.get_raw_record({normalized_orcid})",
+        )
+
     def search_persons(
         self,
         query: str,

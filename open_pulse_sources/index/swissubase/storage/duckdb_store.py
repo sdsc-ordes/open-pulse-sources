@@ -93,7 +93,10 @@ class SwissubaseStore:
         return self._conn
 
     def bootstrap(self) -> None:
-        self.connect().execute(_load_schema_sql())
+        conn = self.connect()
+        conn.execute(_load_schema_sql())
+        conn.execute("ALTER TABLE studies ADD COLUMN IF NOT EXISTS raw_main JSON")
+        conn.execute("ALTER TABLE studies ADD COLUMN IF NOT EXISTS raw JSON")
 
     def close(self) -> None:
         if self._conn is not None:
@@ -115,15 +118,34 @@ class SwissubaseStore:
         row: dict[str, Any],
         *,
         raw_overview: dict[str, Any] | None,
-        raw_dynamic_blocks: dict[str, Any] | None,
+        raw_dynamic_blocks: dict[str, Any] | list[Any] | None,
+        raw_main: dict[str, Any] | None = None,
+        raw: dict[str, Any] | None = None,
     ) -> None:
+        combined_raw = (
+            raw
+            if raw is not None
+            else (
+                {
+                    "overview": raw_overview,
+                    "main": raw_main,
+                    "dynamic_blocks": raw_dynamic_blocks,
+                }
+                if (
+                    raw_overview is not None
+                    or raw_main is not None
+                    or raw_dynamic_blocks is not None
+                )
+                else None
+            )
+        )
         sql = (
             "INSERT INTO studies "
             "(study_id, ref, title, description, description_language, "
             " start_date, end_date, progress, main_discipline, sub_discipline, "
             " version, data_availability, dataset_count, affiliation_match, "
-            " source_url, raw_overview, raw_dynamic_blocks, ingested_at) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+            " source_url, raw_overview, raw_main, raw_dynamic_blocks, raw, ingested_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
             "ON CONFLICT (study_id) DO UPDATE SET "
             "  ref = excluded.ref, title = excluded.title, "
             "  description = excluded.description, "
@@ -138,9 +160,11 @@ class SwissubaseStore:
             "  affiliation_match = excluded.affiliation_match, "
             "  source_url = excluded.source_url, "
             "  raw_overview = COALESCE(excluded.raw_overview, studies.raw_overview), "
+            "  raw_main = COALESCE(excluded.raw_main, studies.raw_main), "
             "  raw_dynamic_blocks = COALESCE("
             "    excluded.raw_dynamic_blocks, studies.raw_dynamic_blocks"
             "  ), "
+            "  raw = COALESCE(excluded.raw, studies.raw), "
             "  ingested_at = excluded.ingested_at"
         )
         self.connect().execute(
@@ -161,10 +185,21 @@ class SwissubaseStore:
                 row.get("dataset_count"),
                 bool(row.get("affiliation_match", False)),
                 row["source_url"],
-                json.dumps(raw_overview, ensure_ascii=False) if raw_overview else None,
+                (
+                    json.dumps(raw_overview, ensure_ascii=False)
+                    if raw_overview is not None else None
+                ),
+                (
+                    json.dumps(raw_main, ensure_ascii=False)
+                    if raw_main is not None else None
+                ),
                 (
                     json.dumps(raw_dynamic_blocks, ensure_ascii=False)
-                    if raw_dynamic_blocks else None
+                    if raw_dynamic_blocks is not None else None
+                ),
+                (
+                    json.dumps(combined_raw, ensure_ascii=False)
+                    if combined_raw is not None else None
                 ),
                 self._now(),
             ],

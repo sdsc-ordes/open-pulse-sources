@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS records (
     external_ids_json   JSON,
     relationships_json  JSON,
     record              JSON,
+    raw                 JSON,
     ror_release_version TEXT,
     ingested_at         TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

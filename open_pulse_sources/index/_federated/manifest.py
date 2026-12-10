@@ -27,6 +27,7 @@ import argparse
 import json
 from typing import Any
 
+from open_pulse_sources.common.platform_ontologies import resolve_store_ontology
 from open_pulse_sources.index._federated.registry import IndexAdapter, load_adapters
 
 # Defaults for the optional, declarative adapter attributes (see
@@ -40,7 +41,7 @@ _DEFAULT_ID_SHAPE = "url"
 def manifest_entry(adapter: IndexAdapter) -> dict[str, Any]:
     """Build one manifest entry from a registered adapter."""
     name = adapter.name
-    return {
+    entry: dict[str, Any] = {
         "name": name,
         "duckdb": f"{name}.duckdb",
         "entity_types": list(adapter.entity_types),
@@ -51,6 +52,12 @@ def manifest_entry(adapter: IndexAdapter) -> dict[str, Any]:
         "id_shape": getattr(adapter, "id_shape", _DEFAULT_ID_SHAPE),
         "structured_query": bool(getattr(adapter, "structured_query", False)),
     }
+    ont = getattr(adapter, "platform_ontology", None) or resolve_store_ontology(name)
+    if ont is not None:
+        entry["ontology_platform"] = ont.platform
+        entry["ontology_prefix"] = ont.prefix
+        entry["ontology_iri"] = ont.ontology_iri
+    return entry
 
 
 def build_manifest(*, sources_only: bool = False) -> list[dict[str, Any]]:
