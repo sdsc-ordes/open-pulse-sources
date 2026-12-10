@@ -196,8 +196,9 @@ async def _ingest_group_members(
             mrow = project_member(raw)
             if mrow is None:
                 continue
-            # Persist a stub user row so referential joins work.
-            store.upsert_user(
+            # Persist a stub user row so referential joins work without
+            # clobbering an existing user profile's `users.raw` payload.
+            store.ensure_user_from_member(
                 {
                     "user_id": mrow["user_id"],
                     "slug": mrow.get("slug"),
@@ -230,7 +231,7 @@ async def _ingest_project_members(
             mrow = project_member(raw)
             if mrow is None:
                 continue
-            store.upsert_user(
+            store.ensure_user_from_member(
                 {
                     "user_id": mrow["user_id"],
                     "slug": mrow.get("slug"),

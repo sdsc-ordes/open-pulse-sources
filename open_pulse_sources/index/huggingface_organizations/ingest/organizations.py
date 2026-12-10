@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, Any
 
+from open_pulse_sources.index._huggingface_base.client import extract_raw_wire
 from open_pulse_sources.index.huggingface_organizations.models import HFOrgRecord
 
 if TYPE_CHECKING:
@@ -43,7 +44,7 @@ def _record_from_overview(slug: str, overview: Any) -> HFOrgRecord:
         num_datasets=_coerce_int(_g("num_datasets") or _g("numDatasets")),
         num_spaces=_coerce_int(_g("num_spaces") or _g("numSpaces")),
         num_followers=_coerce_int(_g("num_followers") or _g("numFollowers")),
-        raw={"slug": slug},
+        raw=extract_raw_wire(overview, fallback={"slug": slug}),
     )
 
 

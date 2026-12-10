@@ -142,17 +142,42 @@ class RenkulabStore:
             ],
         )
 
-    def upsert_user(self, row: dict[str, Any], raw: dict[str, Any]) -> None:
-        sql = (
-            "INSERT INTO users "
-            "(user_id, slug, path, first_name, last_name, raw, ingested_at) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?) "
-            "ON CONFLICT (user_id) DO UPDATE SET "
-            "  slug = excluded.slug, path = excluded.path, "
-            "  first_name = excluded.first_name, "
-            "  last_name = excluded.last_name, "
-            "  raw = excluded.raw, ingested_at = excluded.ingested_at"
-        )
+    def upsert_user(
+        self,
+        row: dict[str, Any],
+        raw: dict[str, Any] | None,
+        *,
+        preserve_raw: bool = False,
+    ) -> None:
+        if preserve_raw:
+            sql = (
+                "INSERT INTO users "
+                "(user_id, slug, path, first_name, last_name, raw, ingested_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?) "
+                "ON CONFLICT (user_id) DO UPDATE SET "
+                "  slug = COALESCE(users.slug, excluded.slug), "
+                "  path = COALESCE(users.path, excluded.path), "
+                "  first_name = COALESCE(users.first_name, excluded.first_name), "
+                "  last_name = COALESCE(users.last_name, excluded.last_name), "
+                "  raw = CASE "
+                "    WHEN users.raw IS NOT NULL "
+                "     AND CAST(users.raw AS VARCHAR) NOT IN ('null', '{}') "
+                "    THEN users.raw "
+                "    ELSE excluded.raw "
+                "  END, "
+                "  ingested_at = COALESCE(users.ingested_at, excluded.ingested_at)"
+            )
+        else:
+            sql = (
+                "INSERT INTO users "
+                "(user_id, slug, path, first_name, last_name, raw, ingested_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?) "
+                "ON CONFLICT (user_id) DO UPDATE SET "
+                "  slug = excluded.slug, path = excluded.path, "
+                "  first_name = excluded.first_name, "
+                "  last_name = excluded.last_name, "
+                "  raw = excluded.raw, ingested_at = excluded.ingested_at"
+            )
         self.connect().execute(
             sql,
             [
@@ -161,10 +186,18 @@ class RenkulabStore:
                 row.get("path"),
                 row.get("first_name"),
                 row.get("last_name"),
-                json.dumps(raw, ensure_ascii=False),
+                json.dumps(raw, ensure_ascii=False) if raw is not None else None,
                 self._now(),
             ],
         )
+
+    def ensure_user_from_member(
+        self,
+        row: dict[str, Any],
+        raw: dict[str, Any] | None = None,
+    ) -> None:
+        """Insert a stub user row from member discovery without clobbering an existing user profile."""
+        self.upsert_user(row, raw=raw, preserve_raw=True)
 
     def upsert_data_connector(
         self,
