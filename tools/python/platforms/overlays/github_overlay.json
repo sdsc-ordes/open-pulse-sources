@@ -1,0 +1,97 @@
+{
+  "classes": {
+    "Repository": {
+      "subclass_of": ["schema:SoftwareSourceCode"]
+    },
+    "User": {
+      "subclass_of": ["schema:Person", "pulse:PlatformProfile"]
+    },
+    "Organization": {
+      "subclass_of": ["org:Organization", "pulse:OrganizationProfile"]
+    },
+    "SimpleUser": {
+      "subclass_of": ["pulse:PlatformProfile"]
+    },
+    "Contributor": {
+      "subclass_of": ["gitHub:SimpleUser", "pulse:Contribution"]
+    },
+    "License": {
+      "subclass_of": ["schema:CreativeWork"]
+    },
+    "Release": {
+      "subclass_of": ["schema:CreativeWork"]
+    }
+  },
+  "enumerations": {
+    "VisibilityEnumeration": {
+      "exact_matches": ["pulse:VisibilityEnumeration"],
+      "members": {
+        "public": ["pulse:PublicVisibility"],
+        "private": ["pulse:PrivateVisibility"],
+        "internal": ["pulse:InternalVisibility"]
+      }
+    }
+  },
+  "properties": {
+    "id": {"close_matches": ["pulse:platformInternalId"]},
+    "node_id": {"exact_matches": ["pulse:platformNodeId"]},
+    "name": {"exact_matches": ["schema:name"]},
+    "full_name": {"exact_matches": ["pulse:repositoryHandle"]},
+    "login": {"close_matches": ["pulse:platformUsername", "pulse:organizationHandle"]},
+    "description": {"exact_matches": ["schema:description"]},
+    "homepage": {"close_matches": ["schema:url"]},
+    "blog": {"close_matches": ["schema:url"]},
+    "html_url": {"close_matches": ["schema:codeRepository", "schema:url"]},
+    "avatar_url": {"close_matches": ["schema:image"]},
+    "default_branch": {"exact_matches": ["pulse:defaultBranch"]},
+    "language": {"exact_matches": ["schema:programmingLanguage"]},
+    "topics": {"exact_matches": ["pulse:tag"]},
+    "visibility": {"close_matches": ["pulse:visibility"]},
+    "archived": {"exact_matches": ["pulse:archived"]},
+    "is_template": {"exact_matches": ["pulse:isTemplate"]},
+    "stargazers_count": {"exact_matches": ["pulse:repositoryStars", "pulse:githubRepoStars"]},
+    "subscribers_count": {"exact_matches": ["pulse:watcherCount"]},
+    "forks_count": {"exact_matches": ["pulse:repositoryForks", "pulse:githubRepoForks"]},
+    "open_issues_count": {"exact_matches": ["pulse:openIssueCount"]},
+    "has_wiki": {"exact_matches": ["pulse:hasWiki"]},
+    "has_pages": {"exact_matches": ["pulse:hasPages"]},
+    "has_discussions": {"exact_matches": ["pulse:hasDiscussions"]},
+    "created_at": {"close_matches": ["schema:dateCreated"]},
+    "updated_at": {"close_matches": ["schema:dateModified"]},
+    "pushed_at": {"close_matches": ["pulse:pushedDate"]},
+    "published_at": {"close_matches": ["schema:datePublished"]},
+    "bio": {"exact_matches": ["pulse:biography"]},
+    "company": {"exact_matches": ["pulse:company"]},
+    "location": {"exact_matches": ["pulse:location"]},
+    "email": {"close_matches": ["schema:email"]},
+    "followers": {"exact_matches": ["pulse:followerCount", "pulse:githubOrgFollowers"]},
+    "following": {"exact_matches": ["pulse:followingCount"]},
+    "public_repos": {"exact_matches": ["pulse:publicRepositoryCount"]},
+    "contributions": {"exact_matches": ["pulse:contributionCount"]},
+    "download_count": {"exact_matches": ["pulse:downloadCount"]},
+    "tag_name": {"exact_matches": ["pulse:version"]},
+    "owner": {"close_matches": ["pulse:ownedBy"]},
+    "parent": {"close_matches": ["pulse:isForkOf"]},
+    "license": {"close_matches": ["schema:license"]},
+    "watchers_count": {
+      "editorial_notes": [
+        "TRAP: Equal to stargazers_count in GitHub REST v3! MUST NOT map to pulse:watcherCount; map gitHub:subscribers_count to pulse:watcherCount instead."
+      ]
+    },
+    "watchers": {
+      "editorial_notes": [
+        "TRAP: Equal to stargazers_count in GitHub REST v3; do not map to pulse:watcherCount."
+      ]
+    },
+    "size": {
+      "editorial_notes": [
+        "TRAP: On Repository, size is in KiB — NEVER map to pulse:fileCount."
+      ]
+    },
+    "spdx_id": {
+      "editorial_notes": [
+        "TRAP: Filter out 'NOASSERTION' (and null) before minting SPDX license IRIs for schema:license."
+      ]
+    }
+  }
+}

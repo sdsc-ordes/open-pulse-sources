@@ -1,0 +1,98 @@
+{
+  "platform": "huggingface",
+  "brand": "HuggingFace",
+  "prefix": "huggingFace",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/huggingface#",
+  "title": "Open Pulse Platform Ontology - Hugging Face Hub API",
+  "abstract": "Source-faithful ontology mirroring verbatim Hugging Face Hub REST API JSON wire payloads for models, datasets, spaces, papers, collections, users, and organizations.",
+  "see_also": [
+    "https://huggingface.co/docs/hub/api",
+    "https://huggingface.co/.well-known/openapi.json"
+  ],
+  "openapi_url": "https://huggingface.co/.well-known/openapi.json",
+  "default_headers": {
+    "Accept": "application/json"
+  },
+  "schema_class_aliases": {},
+  "inline_class_aliases": {
+    "Model.siblings": "SiblingFile",
+    "Dataset.siblings": "SiblingFile",
+    "Space.siblings": "SiblingFile",
+    "Model.cardData": "CardData",
+    "Dataset.cardData": "CardData",
+    "Space.cardData": "CardData",
+    "Model.safetensors": "SafetensorsInfo",
+    "Space.runtime": "SpaceRuntime",
+    "Paper.authors": "PaperAuthor",
+    "DailyPaper.paper": "Paper"
+  },
+  "openapi_endpoints": [
+    {
+      "method": "GET",
+      "route": "/api/papers/{paperId}",
+      "target_class": "Paper"
+    },
+    {
+      "method": "GET",
+      "route": "/api/daily_papers",
+      "target_class": "DailyPaper"
+    },
+    {
+      "method": "GET",
+      "route": "/api/collections/{namespace}/{slug}",
+      "target_class": "Collection"
+    },
+    {
+      "method": "GET",
+      "route": "/api/users/{username}/overview",
+      "target_class": "User"
+    },
+    {
+      "method": "GET",
+      "route": "/api/organizations/{name}/members",
+      "target_class": "OrganizationMember"
+    },
+    {
+      "method": "GET",
+      "route": "/api/spaces/hardware",
+      "target_class": "SpaceHardware"
+    }
+  ],
+  "probe_calls": [
+    {
+      "name": "model_qwen",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B?expand[]=author&expand[]=sha&expand[]=lastModified&expand[]=createdAt&expand[]=private&expand[]=disabled&expand[]=gated&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=trendingScore&expand[]=tags&expand[]=pipeline_tag&expand[]=library_name&expand[]=cardData&expand[]=config&expand[]=transformersInfo&expand[]=siblings&expand[]=spaces&expand[]=safetensors&expand[]=baseModels&expand[]=usedStorage",
+      "target_class": "Model"
+    },
+    {
+      "name": "model_bert",
+      "url": "https://huggingface.co/api/models/google-bert/bert-base-uncased",
+      "target_class": "Model"
+    },
+    {
+      "name": "dataset_squad",
+      "url": "https://huggingface.co/api/datasets/rajpurkar/squad?expand[]=author&expand[]=sha&expand[]=lastModified&expand[]=createdAt&expand[]=private&expand[]=disabled&expand[]=gated&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=trendingScore&expand[]=tags&expand[]=cardData&expand[]=citation&expand[]=description&expand[]=paperswithcode_id&expand[]=siblings&expand[]=usedStorage",
+      "target_class": "Dataset"
+    },
+    {
+      "name": "space_gradio",
+      "url": "https://huggingface.co/api/spaces/gradio/hello_world?expand[]=author&expand[]=sha&expand[]=lastModified&expand[]=createdAt&expand[]=private&expand[]=disabled&expand[]=likes&expand[]=trendingScore&expand[]=tags&expand[]=cardData&expand[]=runtime&expand[]=sdk&expand[]=siblings&expand[]=models&expand[]=datasets&expand[]=subdomain&expand[]=usedStorage",
+      "target_class": "Space"
+    },
+    {
+      "name": "paper_2310_06825",
+      "url": "https://huggingface.co/api/papers/2310.06825",
+      "target_class": "Paper"
+    },
+    {
+      "name": "user_julien_c",
+      "url": "https://huggingface.co/api/users/julien-c/overview",
+      "target_class": "User"
+    },
+    {
+      "name": "org_huggingface",
+      "url": "https://huggingface.co/api/organizations/huggingface/overview",
+      "target_class": "Organization"
+    }
+  ]
+}

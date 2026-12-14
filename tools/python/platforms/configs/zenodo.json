@@ -1,0 +1,83 @@
+{
+  "platform": "zenodo",
+  "brand": "Zenodo",
+  "prefix": "zenodo",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/zenodo#",
+  "title": "Open Pulse Platform Ontology - Zenodo API & Exporter Schemas",
+  "abstract": "Source-faithful ontology mirroring verbatim Zenodo REST API JSON wire payloads (/api/records and /api/communities) and published InvenioRDM / Zenodo schemas.",
+  "see_also": [
+    "https://developers.zenodo.org",
+    "https://github.com/inveniosoftware/invenio-rdm-records"
+  ],
+  "default_headers": {
+    "Accept": "application/json"
+  },
+  "json_schemas": [
+    {
+      "source": "https://raw.githubusercontent.com/inveniosoftware/invenio-rdm-records/master/invenio_rdm_records/records/jsonschemas/records/record-v6.0.0.json",
+      "target_class": "Record",
+      "label": "InvenioRDM record-v6.0.0.json"
+    },
+    {
+      "source": "https://raw.githubusercontent.com/inveniosoftware/invenio-communities/master/invenio_communities/communities/records/jsonschemas/communities/communities-v1.0.0.json",
+      "defs_sources": [
+        "https://raw.githubusercontent.com/inveniosoftware/invenio-communities/master/invenio_communities/communities/records/jsonschemas/communities/definitions-v2.0.0.json"
+      ],
+      "target_class": "Community",
+      "label": "Invenio Communities communities-v1.0.0.json"
+    },
+    {
+      "source": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/zenodo/schema.json",
+      "def_key": "metadata",
+      "target_class": "ParquetRecord",
+      "label": "Zenodo Parquet exporter schema.json ($defs.metadata)"
+    }
+  ],
+  "inline_class_aliases": {
+    "Record.metadata": "RecordMetadata",
+    "Record.files": "RecordFile",
+    "Record.stats": "RecordStats",
+    "Record.links": "Links",
+    "RecordMetadata.creators": "Creator",
+    "RecordMetadata.contributors": "Contributor",
+    "RecordMetadata.resource_type": "ResourceType",
+    "RecordMetadata.license": "LicenseRef",
+    "RecordMetadata.related_identifiers": "RelatedIdentifier",
+    "RecordMetadata.alternate_identifiers": "AlternateIdentifier",
+    "RecordMetadata.communities": "CommunityRef",
+    "RecordMetadata.grants": "Grant",
+    "Community.metadata": "CommunityMetadata",
+    "Community.access": "CommunityAccess",
+    "Community.links": "Links"
+  },
+  "probe_calls": [
+    {
+      "name": "records_search",
+      "url": "https://zenodo.org/api/records?size=6",
+      "fallback_url": "https://sandbox.zenodo.org/api/records?size=6",
+      "extract_path": "hits.hits",
+      "target_class": "Record"
+    },
+    {
+      "name": "records_rich_metadata",
+      "url": "https://zenodo.org/api/records?q=_exists_:metadata.related_identifiers&size=8",
+      "fallback_url": "https://sandbox.zenodo.org/api/records?q=_exists_:metadata.related_identifiers&size=8",
+      "extract_path": "hits.hits",
+      "target_class": "Record"
+    },
+    {
+      "name": "records_grants_communities",
+      "url": "https://zenodo.org/api/records?q=_exists_:metadata.keywords&size=6",
+      "fallback_url": "https://sandbox.zenodo.org/api/records?q=_exists_:metadata.keywords&size=6",
+      "extract_path": "hits.hits",
+      "target_class": "Record"
+    },
+    {
+      "name": "communities_search",
+      "url": "https://zenodo.org/api/communities?size=6",
+      "fallback_url": "https://sandbox.zenodo.org/api/communities?size=6",
+      "extract_path": "hits.hits",
+      "target_class": "Community"
+    }
+  ]
+}

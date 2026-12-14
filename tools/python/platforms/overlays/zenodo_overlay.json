@@ -1,0 +1,23 @@
+{
+  "classes": {
+    "Record": {"subclass_of": ["schema:CreativeWork", "schema:ScholarlyArticle", "pulse:Deposit"]},
+    "Community": {"subclass_of": ["org:Organization"]}
+  },
+  "properties": {
+    "id": {"close_matches": ["pulse:platformInternalId"]},
+    "doi": {"exact_matches": ["pulse:doi"]},
+    "conceptdoi": {
+      "close_matches": ["pulse:doi"],
+      "editorial_notes": [
+        "TRAP: conceptdoi is the all-versions concept DOI, distinct from the version-specific record `doi`!"
+      ]
+    },
+    "title": {"exact_matches": ["schema:name"]},
+    "description": {"exact_matches": ["schema:description"]},
+    "publication_date": {"close_matches": ["schema:datePublished"]},
+    "created": {"close_matches": ["schema:dateCreated"]},
+    "updated": {"close_matches": ["schema:dateModified"]},
+    "keywords": {"exact_matches": ["pulse:tag"]},
+    "orcid": {"exact_matches": ["pulse:orcidIdentifier"]}
+  }
+}

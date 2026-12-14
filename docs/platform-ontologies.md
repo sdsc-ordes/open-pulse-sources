@@ -143,3 +143,24 @@ data dump, separate from normalized SQL projection columns:
   in `bootstrap()`).
 - **GitHub, GitLab, Infoscience, ETHZ Research Collection, SNSF, Docker Hub, OA Monitor**:
   Continue storing verbatim REST / OAI-PMH / CSV-row JSON payloads in `raw`.
+
+---
+
+## 4. Upstream Schema Registry & Deterministic Ontology Compilers (`tools/python/platforms/`)
+
+`tools/python/platforms/` houses the deterministic upstream schema inventory and
+4-file Turtle (`definitions`, `enumerations`, `shapes`, `combined`) compilers
+corresponding to all 33 registered platforms:
+
+- `schemas_registry.json` & `fetch_schemas.py`: HTTP-verified catalog of `212`
+  official upstream schema URLs (OpenAPI 3.x / Swagger 2.0, JSON Schema, XSD/DTD,
+  GraphQL SDL, OWL/SHACL, Protobuf, CSV header schemas) and `173` reproducible
+  `GET` probe endpoints, validated offline via
+  `uv run python tools/python/platforms/fetch_schemas.py --check`.
+- `from_openapi_schema.py` (**Method 1**): deterministic compiler from published
+  OpenAPI / JSON Schema / RDF specifications into 4-file platform `.ttl` bundles.
+- `from_api_probes.py` (**Method 2**): deterministic compiler from live or
+  captured HTTP `GET` wire JSON payloads into 4-file platform `.ttl` bundles.
+- `turtle_emitter.py`, `configs/*.json`, `overlays/*_overlay.json`, and
+  `compare_multi_platforms.py`: shared IR, declarative `pulse:`/`schema:`
+  alignment & `TRAP:` overlay sidecars, and schema-vs-wire discrepancy evaluator.

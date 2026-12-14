@@ -1,0 +1,32 @@
+{
+  "classes": {
+    "Model": {"subclass_of": ["schema:SoftwareSourceCode"]},
+    "Dataset": {"subclass_of": ["schema:Dataset", "schema:SoftwareSourceCode"]},
+    "Space": {"subclass_of": ["schema:SoftwareApplication", "schema:SoftwareSourceCode"]},
+    "Paper": {"subclass_of": ["schema:ScholarlyArticle"]},
+    "User": {"subclass_of": ["schema:Person", "pulse:PlatformProfile"]},
+    "Organization": {"subclass_of": ["org:Organization", "pulse:OrganizationProfile"]}
+  },
+  "properties": {
+    "id": {"exact_matches": ["pulse:repositoryHandle"]},
+    "_id": {"exact_matches": ["pulse:platformInternalId"]},
+    "author": {"close_matches": ["pulse:ownedBy"]},
+    "downloads": {"exact_matches": ["pulse:downloadCount"]},
+    "likes": {"exact_matches": ["pulse:likeCount"]},
+    "pipeline_tag": {"exact_matches": ["pulse:pipelineTag"]},
+    "library_name": {"exact_matches": ["pulse:library"]},
+    "tags": {"exact_matches": ["pulse:tag"]},
+    "createdAt": {"close_matches": ["schema:dateCreated"]},
+    "lastModified": {"close_matches": ["pulse:pushedDate"]},
+    "publishedAt": {"close_matches": ["schema:datePublished"]},
+    "title": {"exact_matches": ["schema:name"]},
+    "fullname": {"exact_matches": ["schema:name"]},
+    "avatarUrl": {"close_matches": ["schema:image"]},
+    "gated": {
+      "close_matches": ["pulse:gated"],
+      "editorial_notes": [
+        "TRAP: Polymorphic on HF wire — boolean `false` when ungated, or string `'auto'` / `'manual'` when gated!"
+      ]
+    }
+  }
+}

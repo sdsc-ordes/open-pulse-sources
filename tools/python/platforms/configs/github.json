@@ -1,0 +1,158 @@
+{
+  "platform": "github",
+  "brand": "GitHub",
+  "prefix": "gitHub",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/github#",
+  "title": "Open Pulse Platform Ontology - GitHub API",
+  "abstract": "Source-faithful ontology mirroring verbatim GitHub REST API v3 JSON wire payloads for repositories, users, organizations, contributors, licenses, releases, tags, community health profiles, and social accounts.",
+  "see_also": [
+    "https://docs.github.com/en/rest",
+    "https://github.com/github/rest-api-description"
+  ],
+  "openapi_url": "https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json",
+  "default_headers": {
+    "Accept": "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28"
+  },
+  "schema_class_aliases": {
+    "full-repository": "Repository",
+    "repository": "Repository",
+    "nullable-repository": "Repository",
+    "simple-user": "SimpleUser",
+    "nullable-simple-user": "SimpleUser",
+    "public-user": "User",
+    "private-user": "User",
+    "organization-full": "Organization",
+    "contributor": "Contributor",
+    "license-simple": "License",
+    "nullable-license-simple": "License",
+    "release": "Release",
+    "release-asset": "ReleaseAsset",
+    "tag": "GitTag",
+    "community-profile": "CommunityProfile",
+    "community-profile-files": "CommunityFiles",
+    "nullable-community-health-file": "CommunityFileLink",
+    "code-of-conduct-simple": "CodeOfConductSimple",
+    "nullable-code-of-conduct-simple": "CodeOfConductSimple",
+    "social-account": "SocialAccount"
+  },
+  "inline_class_aliases": {
+    "Repository.owner": "SimpleUser",
+    "Repository.organization": "SimpleUser",
+    "Repository.license": "License",
+    "Repository.parent": "Repository",
+    "Repository.source": "Repository",
+    "Repository.template_repository": "Repository",
+    "Repository.permissions": "Permissions",
+    "Release.author": "SimpleUser",
+    "Release.assets": "ReleaseAsset",
+    "ReleaseAsset.uploader": "SimpleUser",
+    "CommunityProfile.files": "CommunityFiles",
+    "CommunityFiles.code_of_conduct": "CodeOfConductSimple",
+    "CommunityFiles.code_of_conduct_file": "CommunityFileLink",
+    "CommunityFiles.contributing": "CommunityFileLink",
+    "CommunityFiles.issue_template": "CommunityFileLink",
+    "CommunityFiles.pull_request_template": "CommunityFileLink",
+    "CommunityFiles.readme": "CommunityFileLink",
+    "CommunityFiles.license": "License"
+  },
+  "openapi_endpoints": [
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}",
+      "target_class": "Repository"
+    },
+    {
+      "method": "GET",
+      "route": "/users/{username}",
+      "target_class": "User"
+    },
+    {
+      "method": "GET",
+      "route": "/orgs/{org}",
+      "target_class": "Organization"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/contributors",
+      "target_class": "Contributor"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/releases",
+      "target_class": "Release"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/tags",
+      "target_class": "GitTag"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/community/profile",
+      "target_class": "CommunityProfile"
+    },
+    {
+      "method": "GET",
+      "route": "/users/{username}/social_accounts",
+      "target_class": "SocialAccount"
+    }
+  ],
+  "probe_calls": [
+    {
+      "name": "repo_gimie",
+      "url": "https://api.github.com/repos/sdsc-ordes/gimie",
+      "target_class": "Repository"
+    },
+    {
+      "name": "repo_fork_spoon_knife",
+      "url": "https://api.github.com/repos/octocat/Spoon-Knife",
+      "target_class": "Repository"
+    },
+    {
+      "name": "user_octocat",
+      "url": "https://api.github.com/users/octocat",
+      "target_class": "User"
+    },
+    {
+      "name": "user_sindresorhus",
+      "url": "https://api.github.com/users/sindresorhus",
+      "target_class": "User"
+    },
+    {
+      "name": "org_sdsc_ordes",
+      "url": "https://api.github.com/orgs/sdsc-ordes",
+      "target_class": "Organization"
+    },
+    {
+      "name": "org_github",
+      "url": "https://api.github.com/orgs/github",
+      "target_class": "Organization"
+    },
+    {
+      "name": "contributors_gimie",
+      "url": "https://api.github.com/repos/sdsc-ordes/gimie/contributors?per_page=5",
+      "target_class": "Contributor"
+    },
+    {
+      "name": "releases_cli",
+      "url": "https://api.github.com/repos/cli/cli/releases?per_page=2",
+      "target_class": "Release"
+    },
+    {
+      "name": "tags_gimie",
+      "url": "https://api.github.com/repos/sdsc-ordes/gimie/tags?per_page=5",
+      "target_class": "GitTag"
+    },
+    {
+      "name": "community_profile_flask",
+      "url": "https://api.github.com/repos/pallets/flask/community/profile",
+      "target_class": "CommunityProfile"
+    },
+    {
+      "name": "social_accounts_sindresorhus",
+      "url": "https://api.github.com/users/sindresorhus/social_accounts",
+      "target_class": "SocialAccount"
+    }
+  ]
+}
