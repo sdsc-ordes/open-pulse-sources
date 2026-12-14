@@ -4,14 +4,17 @@ from __future__ import annotations
 
 import logging
 import time
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from open_pulse_sources.common.canonicalization.orcid import parse_orcid
 from open_pulse_sources.common.providers.base import (
     ProviderError,
     ProviderNotFoundError,
 )
-from open_pulse_sources.index.orcid.ingest.orcid_client import build_orcid_provider
+from open_pulse_sources.index.orcid.ingest.orcid_client import (
+    OrcidIndexClient,
+    build_orcid_provider,
+)
 from open_pulse_sources.index.orcid.ingest.scope import post_filter_record
 
 if TYPE_CHECKING:
@@ -20,6 +23,19 @@ if TYPE_CHECKING:
     from open_pulse_sources.index.orcid.storage.duckdb_store import OrcidStore
 
 LOGGER = logging.getLogger(__name__)
+
+
+def _fetch_raw_record_safe(provider: object, normalized_id: str) -> dict[str, Any] | None:
+    """Fetch verbatim ORCID v3.0 `/record` JSON when supported by `provider`."""
+    getter = getattr(provider, "get_raw_record", None)
+    if not callable(getter):
+        return None
+    try:
+        raw = getter(normalized_id)
+    except Exception as exc:
+        LOGGER.warning("raw orcid record fetch failed for %s: %s", normalized_id, exc)
+        return None
+    return raw if isinstance(raw, dict) else None
 
 
 def ingest_single_orcid(
@@ -35,13 +51,14 @@ def ingest_single_orcid(
 
     Outcome is one of: ``"in_scope"``, ``"out_of_scope"``, ``"not_found"``,
     ``"error"``. ``provider`` can be passed by callers that want to reuse a
-    single :func:`build_orcid_provider` instance across many ids; otherwise
-    a fresh one is created.
+    single :func:`build_orcid_provider` / :class:`OrcidIndexClient` instance
+    across many ids; otherwise a fresh one is created.
     """
     if provider is None:
-        provider = build_orcid_provider(config)
+        provider = OrcidIndexClient(config)
+    normalized_id = parse_orcid(orcid_id) or orcid_id
     try:
-        record = provider.get_person_by_orcid(parse_orcid(orcid_id) or orcid_id)  # type: ignore[attr-defined]
+        record = provider.get_person_by_orcid(normalized_id)  # type: ignore[attr-defined]
     except ProviderNotFoundError:
         LOGGER.info("orcid not found, skipping: %s", orcid_id)
         return "not_found"
@@ -51,6 +68,7 @@ def ingest_single_orcid(
     except Exception as exc:
         LOGGER.warning("unexpected error for %s: %s", orcid_id, exc)
         return "error"
+    raw_record = _fetch_raw_record_safe(provider, normalized_id)
     in_scope, reason = post_filter_record(
         record,
         scope=scope,  # type: ignore[arg-type]
@@ -60,6 +78,7 @@ def ingest_single_orcid(
     _persist(
         store=store,
         record=record,
+        raw_record=raw_record,
         in_scope=in_scope,
         scope_reason=reason,
         discovered_via=discovered_via,
@@ -80,7 +99,7 @@ def ingest_persons(
     `priority_hints` is forwarded to `store.stream_seeds` so callers can
     steer the daily-quota slice toward a sub-corpus (e.g. ETHZ aliases).
     """
-    provider = build_orcid_provider(config)
+    provider = OrcidIndexClient(provider=build_orcid_provider(config))
     summary = {"fetched": 0, "in_scope": 0, "out_of_scope": 0, "errors": 0}
 
     min_interval = max(0.0, float(config.orcid.request_min_interval_seconds))
@@ -96,8 +115,9 @@ def ingest_persons(
             if elapsed < min_interval:
                 time.sleep(min_interval - elapsed)
         last_request_at = time.monotonic()
+        normalized_id = parse_orcid(orcid_id) or orcid_id
         try:
-            record = provider.get_person_by_orcid(parse_orcid(orcid_id) or orcid_id)
+            record = provider.get_person_by_orcid(normalized_id)
         except ProviderNotFoundError:
             LOGGER.info("orcid not found, skipping: %s", orcid_id)
             summary["errors"] += 1
@@ -110,6 +130,7 @@ def ingest_persons(
             LOGGER.warning("unexpected error for %s: %s", orcid_id, exc)
             summary["errors"] += 1
             continue
+        raw_record = _fetch_raw_record_safe(provider, normalized_id)
         summary["fetched"] += 1
         in_scope, reason = post_filter_record(
             record,
@@ -120,6 +141,7 @@ def ingest_persons(
         _persist(
             store=store,
             record=record,
+            raw_record=raw_record,
             in_scope=in_scope,
             scope_reason=reason,
             discovered_via=discovered_via,
@@ -138,6 +160,7 @@ def _persist(
     in_scope: bool,
     scope_reason: str | None,
     discovered_via: str,
+    raw_record: dict[str, Any] | None = None,
 ) -> None:
     given, family = _split_name(record.get("name") or "")
     person_row = {
@@ -150,13 +173,9 @@ def _persist(
         "scope_reason": scope_reason,
         "discovered_via": discovered_via,
     }
-    raw_payload = {
-        "orcid_id": record.get("orcid_id"),
-        "name": record.get("name"),
-        "employment": record.get("employment", []),
-        "education": record.get("education", []),
-        "affiliations": record.get("affiliations", []),
-    }
+    raw_payload: dict[str, Any] = (
+        raw_record if isinstance(raw_record, dict) else dict(record)
+    )
     store.upsert_person(person_row, raw=raw_payload)
     store.replace_affiliations(
         "employments",

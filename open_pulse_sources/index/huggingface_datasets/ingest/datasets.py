@@ -7,7 +7,13 @@ import re
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
+from huggingface_hub import hf_api as _hf_api
+
 from open_pulse_sources.common.canonicalization.huggingface import huggingface_iri
+from open_pulse_sources.index._huggingface_base.client import (
+    build_expand_properties,
+    extract_raw_wire,
+)
 from open_pulse_sources.index.huggingface_datasets.models import DatasetRecord
 
 if TYPE_CHECKING:
@@ -21,19 +27,30 @@ if TYPE_CHECKING:
 
 LOGGER = logging.getLogger(__name__)
 
-_DATASET_EXPAND: tuple[str, ...] = (
-    "sha",
-    "lastModified",
-    "downloads",
-    "downloadsAllTime",
-    "likes",
-    "gated",
-    "private",
-    "createdAt",
-    "tags",
-    "cardData",
-    "citation",
-    "paperswithcode_id",
+_DATASET_EXPAND: tuple[str, ...] = build_expand_properties(
+    (
+        "author",
+        "sha",
+        "lastModified",
+        "createdAt",
+        "private",
+        "disabled",
+        "gated",
+        "downloads",
+        "downloadsAllTime",
+        "likes",
+        "trendingScore",
+        "tags",
+        "cardData",
+        "citation",
+        "description",
+        "paperswithcode_id",
+        "siblings",
+        "usedStorage",
+        "resourceGroup",
+        "mainSize",
+    ),
+    getattr(_hf_api, "ExpandDatasetProperty_T", None),
 )
 
 # Match DOIs in free-form BibTeX text. Conservative — only catches the
@@ -132,7 +149,10 @@ def _record_from_info(repo_id: str, info: Any) -> DatasetRecord:
         citation_text=citation if isinstance(citation, str) else None,
         paperswithcode_url=_paperswithcode_url(pwc_id),
         citation_dois=_extract_citation_dois(citation),
-        raw={"repo_id": repo_id, "sha": getattr(info, "sha", None)},
+        raw=extract_raw_wire(
+            info,
+            fallback={"repo_id": repo_id, "sha": getattr(info, "sha", None)},
+        ),
     )
 
 

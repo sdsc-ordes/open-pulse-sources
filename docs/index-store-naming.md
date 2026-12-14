@@ -44,9 +44,18 @@ never parse names:
   "entity_types": ["community"],
   "backend": "duckdb",          // "vector" = own Qdrant collection; "duckdb" = SQL only
   "surface_as_source": true,    // show as a Hub "Sources" tile
-  "id_shape": "url"             // v3.0.0: every id is a canonical URL
+  "id_shape": "url",            // v3.0.0: every id is a canonical URL
+  "structured_query": false,
+  "ontology_platform": "zenodo",
+  "ontology_prefix": "zenodo",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/zenodo#"
 }
 ```
+
+Every registered store automatically exposes `ontology_platform`,
+`ontology_prefix`, and `ontology_iri` resolved via
+`open_pulse_sources.common.platform_ontologies.resolve_store_ontology` (see
+[`platform-ontologies.md`](platform-ontologies.md)).
 
 The same payload is served over HTTP at **`GET /v2/manifest`** (token-gated,
 `tags=["Indices"]`) — the Hub's preferred consumption path. `GET

@@ -501,6 +501,8 @@ class ReteDatasetSummary(BaseModel):
     note: str | None = None
     description: str | None = None
     license: str | None = None
+    ontology_iri: str | None = None
+    ontology_prefix: str | None = None
 
 
 class ReteDatasetListResponse(BaseModel):

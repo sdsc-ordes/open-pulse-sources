@@ -74,6 +74,8 @@ class ReteDataset:
     note: str | None = None
     description: str | None = None
     license: str | None = None
+    ontology_iri: str | None = None
+    ontology_prefix: str | None = None
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> ReteDataset:
@@ -100,6 +102,8 @@ class ReteDataset:
             note=raw.get("note"),
             description=raw.get("description"),
             license=raw.get("license"),
+            ontology_iri=raw.get("ontology_iri"),
+            ontology_prefix=raw.get("ontology_prefix"),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -112,8 +116,17 @@ class ReteDataset:
             "query_cost": self.query_cost,
             "has_card": self.has_card,
         }
-        for name in ("size_bytes", "quads", "terms", "mirrors_index", "note",
-                     "description", "license"):
+        for name in (
+            "size_bytes",
+            "quads",
+            "terms",
+            "mirrors_index",
+            "note",
+            "description",
+            "license",
+            "ontology_iri",
+            "ontology_prefix",
+        ):
             value = getattr(self, name)
             if value is not None:
                 out[name] = value

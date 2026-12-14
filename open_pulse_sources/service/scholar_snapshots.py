@@ -18,6 +18,7 @@ from pyparsing import Empty, ParseResults
 from rdflib.plugins.sparql.parser import parseQuery
 from rdflib.plugins.sparql.parserutils import CompValue
 
+from open_pulse_sources.common.platform_ontologies import resolve_dataset_ontology
 from open_pulse_sources.service.auth import verify_token
 from open_pulse_sources.service.scholar_catalog import load_catalog
 from open_pulse_sources.service.snapshots import StrictModel, envelope
@@ -315,11 +316,29 @@ async def _execute(entry, args, state, *, observed=True):
     return envelope(data, [descriptor] if observed else []), descriptor
 
 
+def _ontology_fields(dataset: str) -> dict[str, str]:
+    ont = resolve_dataset_ontology(dataset)
+    if ont is None:
+        return {}
+    return {
+        "ontology_iri": ont.ontology_iri,
+        "ontology_prefix": ont.prefix,
+    }
+
+
 async def list_snapshots(payload: ListInput, state):
     catalog = await asyncio.to_thread(_catalog)
     groups = {}
     for entry in catalog.entries:
-        group = groups.setdefault(entry.dataset, {"dataset": entry.dataset, "snapshot_count": 0, "preferred_count": 0})
+        group = groups.setdefault(
+            entry.dataset,
+            {
+                "dataset": entry.dataset,
+                "snapshot_count": 0,
+                "preferred_count": 0,
+                **_ontology_fields(entry.dataset),
+            },
+        )
         group["snapshot_count"] += 1
         group["preferred_count"] += int(entry.preferred)
     entries = [
@@ -330,7 +349,23 @@ async def list_snapshots(payload: ListInput, state):
     return envelope(
         {
             "entries": [
-                entry.model_dump(mode="json", include={"id", "dataset", "filename", "title", "version", "format_version", "preferred", "size_label", "triples_label"})
+                {
+                    **entry.model_dump(
+                        mode="json",
+                        include={
+                            "id",
+                            "dataset",
+                            "filename",
+                            "title",
+                            "version",
+                            "format_version",
+                            "preferred",
+                            "size_label",
+                            "triples_label",
+                        },
+                    ),
+                    **_ontology_fields(entry.dataset),
+                }
                 for entry in entries[payload.offset : payload.offset + payload.limit]
             ],
             "total": len(entries),
@@ -350,6 +385,7 @@ async def inspect_snapshot(payload: InspectInput, state):
         )
     data = {
         "catalog": entry.model_dump(mode="json"),
+        **_ontology_fields(entry.dataset),
         "capabilities": {
             "card": True,
             "schema": False,

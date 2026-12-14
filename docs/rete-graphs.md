@@ -73,9 +73,16 @@ changes — no restart needed. Only `key` and `url` are required:
   "query_cost": "low",
   "size_bytes": 30052795,
   "quads": 1875022,
-  "mirrors_index": "ror"
+  "mirrors_index": "ror",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/ror#",
+  "ontology_prefix": "ror"
 }
 ```
+
+Each shipped entry in `config/rete/catalog.json` declares `ontology_iri` and
+`ontology_prefix` pointing to its source-faithful Open Pulse platform ontology
+(see [`platform-ontologies.md`](platform-ontologies.md)), which `GET
+/v2/rete/datasets` echoes in every `ReteDatasetSummary`.
 
 Set `"enabled": false` to hide a dataset without deleting the entry.
 `$RETE_CATALOG_PATH` overrides the location — **required for wheel/container

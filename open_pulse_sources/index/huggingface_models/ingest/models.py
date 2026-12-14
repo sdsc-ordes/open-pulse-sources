@@ -7,7 +7,13 @@ import re
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
+from huggingface_hub import hf_api as _hf_api
+
 from open_pulse_sources.common.canonicalization.huggingface import huggingface_iri
+from open_pulse_sources.index._huggingface_base.client import (
+    build_expand_properties,
+    extract_raw_wire,
+)
 from open_pulse_sources.index.huggingface_models.models import ModelRecord
 
 if TYPE_CHECKING:
@@ -21,21 +27,44 @@ if TYPE_CHECKING:
 
 LOGGER = logging.getLogger(__name__)
 
-# Columns we always ask HF to expand on model_info calls. Lets us
-# populate downloads/likes/license/etc. in one round-trip.
-_MODEL_EXPAND: tuple[str, ...] = (
-    "sha",
-    "lastModified",
-    "pipeline_tag",
-    "library_name",
-    "downloads",
-    "downloadsAllTime",
-    "likes",
-    "gated",
-    "private",
-    "createdAt",
-    "tags",
-    "cardData",
+# Columns we always ask HF to expand on model_info calls.Requests the full
+# upstream Hub wire surface supported by the installed `huggingface_hub`
+# client so `models.raw` preserves the complete verbatim JSON payload.
+_MODEL_EXPAND: tuple[str, ...] = build_expand_properties(
+    (
+        "author",
+        "sha",
+        "lastModified",
+        "createdAt",
+        "private",
+        "disabled",
+        "gated",
+        "downloads",
+        "downloadsAllTime",
+        "likes",
+        "trendingScore",
+        "tags",
+        "pipeline_tag",
+        "library_name",
+        "mask_token",
+        "cardData",
+        "widgetData",
+        "model-index",
+        "config",
+        "transformersInfo",
+        "siblings",
+        "spaces",
+        "safetensors",
+        "gguf",
+        "inference",
+        "inferenceProviderMapping",
+        "baseModels",
+        "childrenModelCount",
+        "usedStorage",
+        "resourceGroup",
+        "evalResults",
+    ),
+    getattr(_hf_api, "ExpandModelProperty_T", None),
 )
 
 _ARXIV_TAG_RE = re.compile(r"^arxiv:(.+?)(?:v\d+)?$", re.IGNORECASE)
@@ -111,14 +140,15 @@ def _record_from_info(repo_id: str, info: Any) -> ModelRecord:
         card_data=card_data_dict if isinstance(card_data_dict, dict) else {},
         base_models=base_models,
         arxiv_dois=_extract_arxiv_dois(tags),
-        raw={
-            # Keep the minimal-but-useful subset; full ModelInfo objects
-            # don't serialise cleanly to JSON.
-            "repo_id": repo_id,
-            "sha": getattr(info, "sha", None),
-            "library_name": getattr(info, "library_name", None),
-            "pipeline_tag": getattr(info, "pipeline_tag", None),
-        },
+        raw=extract_raw_wire(
+            info,
+            fallback={
+                "repo_id": repo_id,
+                "sha": getattr(info, "sha", None),
+                "library_name": getattr(info, "library_name", None),
+                "pipeline_tag": getattr(info, "pipeline_tag", None),
+            },
+        ),
     )
 
 

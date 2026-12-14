@@ -29,7 +29,9 @@ CREATE TABLE IF NOT EXISTS studies (
     affiliation_match     BOOLEAN NOT NULL DEFAULT FALSE,
     source_url            TEXT NOT NULL,
     raw_overview          JSON,
+    raw_main              JSON,
     raw_dynamic_blocks    JSON,
+    raw                   JSON,
     ingested_at           TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

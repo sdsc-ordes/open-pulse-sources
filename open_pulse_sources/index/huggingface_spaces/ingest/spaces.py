@@ -6,7 +6,13 @@ import logging
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
+from huggingface_hub import hf_api as _hf_api
+
 from open_pulse_sources.common.canonicalization.huggingface import huggingface_iri
+from open_pulse_sources.index._huggingface_base.client import (
+    build_expand_properties,
+    extract_raw_wire,
+)
 from open_pulse_sources.index.huggingface_spaces.models import SpaceRecord
 
 if TYPE_CHECKING:
@@ -20,15 +26,28 @@ if TYPE_CHECKING:
 
 LOGGER = logging.getLogger(__name__)
 
-_SPACE_EXPAND: tuple[str, ...] = (
-    "sha",
-    "lastModified",
-    "sdk",
-    "likes",
-    "createdAt",
-    "tags",
-    "cardData",
-    "runtime",
+_SPACE_EXPAND: tuple[str, ...] = build_expand_properties(
+    (
+        "author",
+        "sha",
+        "lastModified",
+        "createdAt",
+        "private",
+        "disabled",
+        "likes",
+        "trendingScore",
+        "tags",
+        "cardData",
+        "sdk",
+        "runtime",
+        "models",
+        "datasets",
+        "siblings",
+        "subdomain",
+        "usedStorage",
+        "resourceGroup",
+    ),
+    getattr(_hf_api, "ExpandSpaceProperty_T", None),
 )
 
 
@@ -96,7 +115,10 @@ def _record_from_info(repo_id: str, info: Any) -> SpaceRecord:
         ),
         tags=tags,
         card_data=card_data_dict if isinstance(card_data_dict, dict) else {},
-        raw={"repo_id": repo_id, "sha": getattr(info, "sha", None)},
+        raw=extract_raw_wire(
+            info,
+            fallback={"repo_id": repo_id, "sha": getattr(info, "sha", None)},
+        ),
     )
 
 

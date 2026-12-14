@@ -170,6 +170,7 @@ def extract_record_columns(
         "external_ids_json": record.get("external_ids") or [],
         "relationships_json": record.get("relationships") or [],
         "record": record,
+        "raw": record,
         "ror_release_version": ror_release_version,
     }
 
@@ -230,6 +231,7 @@ _RECORD_COLS: tuple[str, ...] = (
     "external_ids_json",
     "relationships_json",
     "record",
+    "raw",
     "ror_release_version",
 )
 
@@ -243,6 +245,7 @@ _JSON_COLS: frozenset[str] = frozenset(
         "external_ids_json",
         "relationships_json",
         "record",
+        "raw",
     },
 )
 
@@ -296,6 +299,8 @@ class RorStore:
         """Apply the canonical schema. Safe to call repeatedly."""
         conn = self.connect()
         conn.execute(_load_schema_sql())
+        conn.execute("ALTER TABLE records ADD COLUMN IF NOT EXISTS raw JSON")
+        conn.execute("UPDATE records SET raw = record WHERE raw IS NULL")
         # Promote the per-release Zenodo DOI to canonical URL form.
         from open_pulse_sources.index._shared.doi import (
             migrate_doi_column_to_url,
@@ -727,6 +732,8 @@ def _row_values(columns: dict[str, Any]) -> list[Any]:
     out: list[Any] = []
     for col in _RECORD_COLS:
         v = columns.get(col)
+        if col == "raw" and v is None:
+            v = columns.get("record")
         if col in _JSON_COLS:
             out.append(json.dumps(v if v is not None else None, ensure_ascii=False))
         else:
@@ -742,6 +749,8 @@ def _csv_row(columns: dict[str, Any]) -> list[str]:
     out: list[str] = []
     for col in _RECORD_COLS:
         v = columns.get(col)
+        if col == "raw" and v is None:
+            v = columns.get("record")
         if v is None:
             out.append(_NULL_SENTINEL)
         elif col in _JSON_COLS:

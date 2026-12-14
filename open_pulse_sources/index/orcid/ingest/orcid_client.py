@@ -8,7 +8,7 @@ record fetch + expanded-search.
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import requests
 
@@ -16,6 +16,7 @@ from open_pulse_sources.common.providers.orcid_provider import RealORCIDProvider
 from open_pulse_sources.common.providers.rate_limiter import RateLimiter
 
 if TYPE_CHECKING:
+    from open_pulse_sources.common.providers.base import ORCIDRecord, ORCIDSearchHit
     from open_pulse_sources.index.orcid.config import OrcidIndexConfig
 
 LOGGER = logging.getLogger(__name__)
@@ -62,3 +63,46 @@ def build_orcid_provider(config: OrcidIndexConfig) -> RealORCIDProvider:
         rate_limiter=limiter,
         session=session,
     )
+
+
+class OrcidIndexClient:
+    """Thin index-facing wrapper around :class:`RealORCIDProvider`.
+
+    Exposes both projected ``ORCIDRecord`` fetches and the verbatim ORCID v3.0
+    ``/record`` wire payload via :meth:`get_raw_record`.
+    """
+
+    def __init__(
+        self,
+        config: OrcidIndexConfig | None = None,
+        *,
+        provider: RealORCIDProvider | None = None,
+    ) -> None:
+        if provider is None:
+            if config is None:
+                msg = "OrcidIndexClient requires either `config` or `provider`"
+                raise ValueError(msg)
+            provider = build_orcid_provider(config)
+        self._provider = provider
+
+    @property
+    def provider(self) -> RealORCIDProvider:
+        return self._provider
+
+    def get_person_by_orcid(self, orcid_id: str) -> ORCIDRecord:
+        return self._provider.get_person_by_orcid(orcid_id)
+
+    def get_raw_record(self, orcid_id: str) -> dict[str, Any] | None:
+        return self._provider.get_raw_record(orcid_id)
+
+    def search_persons(
+        self,
+        query: str,
+        *,
+        rows: int = 50,
+        start: int = 0,
+    ) -> list[ORCIDSearchHit]:
+        return self._provider.search_persons(query, rows=rows, start=start)
+
+    def close(self) -> None:
+        self._provider.close()

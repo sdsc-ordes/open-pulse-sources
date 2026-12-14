@@ -301,14 +301,24 @@ def persist_study(
     study_row: dict[str, Any],
     overview: dict[str, Any] | None,
     dynamic_blocks: Any,
+    main: dict[str, Any] | None = None,
 ) -> None:
     """Persist a fully projected study + its institutions/persons + edges."""
+    clean_overview = overview if isinstance(overview, dict) else None
+    clean_main = main if isinstance(main, dict) else None
+    clean_dynamic_blocks = (
+        dynamic_blocks if isinstance(dynamic_blocks, (dict, list)) else None
+    )
     store.upsert_study(
         study_row,
-        raw_overview=overview if isinstance(overview, dict) else None,
-        raw_dynamic_blocks=(
-            dynamic_blocks if isinstance(dynamic_blocks, (dict, list)) else None
-        ),
+        raw_overview=clean_overview,
+        raw_main=clean_main,
+        raw_dynamic_blocks=clean_dynamic_blocks,
+        raw={
+            "overview": clean_overview,
+            "main": clean_main,
+            "dynamic_blocks": clean_dynamic_blocks,
+        },
     )
 
     institutions = _project_institutions(overview)
@@ -408,6 +418,7 @@ def ingest_single_study(
         store=store,
         study_row=row,
         overview=overview if isinstance(overview, dict) else None,
+        main=main if isinstance(main, dict) else None,
         dynamic_blocks=dynamic_blocks,
     )
     return "persisted"
@@ -479,6 +490,7 @@ def ingest_studies(
             store=store,
             study_row=row,
             overview=overview if isinstance(overview, dict) else None,
+            main=main if isinstance(main, dict) else None,
             dynamic_blocks=dynamic_blocks,
         )
         ingested += 1

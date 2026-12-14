@@ -156,10 +156,12 @@ def _project_record(item: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _project_creators(item: dict[str, Any]) -> list[tuple[dict[str, Any], int]]:
+def _project_creators_with_raw(
+    item: dict[str, Any],
+) -> list[tuple[dict[str, Any], int, dict[str, Any]]]:
     metadata = item.get("metadata") or {}
     creators_raw = metadata.get("creators") or []
-    out: list[tuple[dict[str, Any], int]] = []
+    out: list[tuple[dict[str, Any], int, dict[str, Any]]] = []
     for position, raw in enumerate(creators_raw):
         if not isinstance(raw, dict):
             continue
@@ -181,9 +183,17 @@ def _project_creators(item: dict[str, Any]) -> list[tuple[dict[str, Any], int]]:
                     "affiliation": raw.get("affiliation"),
                 },
                 position,
+                dict(raw),
             ),
         )
     return out
+
+
+def _project_creators(item: dict[str, Any]) -> list[tuple[dict[str, Any], int]]:
+    return [
+        (creator_row, position)
+        for creator_row, position, _ in _project_creators_with_raw(item)
+    ]
 
 
 def _project_communities(item: dict[str, Any]) -> list[str]:
@@ -267,10 +277,10 @@ def persist_record(
         row["primary_community_id"] = communities[0]
     store.upsert_record(row, raw=item)
 
-    creators = _project_creators(item)
+    creators = _project_creators_with_raw(item)
     creator_positions: list[tuple[str, int]] = []
-    for creator_row, position in creators:
-        store.upsert_creator(creator_row, raw=creator_row)
+    for creator_row, position, raw_entry in creators:
+        store.upsert_creator(creator_row, raw=raw_entry)
         creator_positions.append((creator_row["creator_key"], position))
     if creator_positions:
         store.upsert_record_creators(record_id, creator_positions)

@@ -1,0 +1,145 @@
+# Source-Faithful Platform Ontologies & Verbatim `raw` Wire Fidelity
+
+Every upstream platform and scholarly `.rete` graph indexed or served by
+`open-pulse-sources` aligns to a standalone, source-faithful **Open Pulse
+Platform Ontology** package in `open-pulse-ontology/src/platforms/<platform>/`
+under the namespace pattern:
+
+```text
+https://openpulse.science/ontology/platforms/<platform>#
+```
+
+Platform ontologies mirror **verbatim upstream wire keys** (`snake_case`,
+`camelCase`, or `kebab-case`) while using collision-free **camelCase RDF
+prefixes** (`gitHub:`, `huggingFace:`, `openAlex:`, `dataCite:`, `infoScience:`,
+etc.) so raw JSON payloads validate directly via JSON-LD `@vocab` with zero key
+renaming:
+
+```json
+{
+  "@context": {
+    "@vocab": "https://openpulse.science/ontology/platforms/huggingface#"
+  },
+  "@id": "https://huggingface.co/google/flan-t5-base",
+  "@type": "Model"
+}
+```
+
+---
+
+## 1. Registry of All 33 Platform Ontologies
+
+`open_pulse_sources/common/platform_ontologies.py` is the single immutable
+registry (`PLATFORM_ONTOLOGIES`) and provides `resolve_store_ontology(store_name)`
+and `resolve_dataset_ontology(dataset_key)`.
+
+| Platform (`platform`) | Prefix (`prefix`) | Namespace IRI (`ontology_iri`) | Ontology Repo Path | Index Stores / Catalog Keys |
+|---|---|---|---|---|
+| `biosyslit` | `biosyslit` | `https://openpulse.science/ontology/platforms/biosyslit#` | `src/platforms/biosyslit` | `.rete`: `biosyslit` |
+| `c4dt` | `c4dt` | `https://openpulse.science/ontology/platforms/c4dt#` | `src/platforms/c4dt` | `.rete`: `c4dt` |
+| `cordis` | `cordis` | `https://openpulse.science/ontology/platforms/cordis#` | `src/platforms/cordis` | `.rete`: `cordis` |
+| `crossref` | `crossRef` | `https://openpulse.science/ontology/platforms/crossref#` | `src/platforms/crossref` | `.rete`: `crossref`, `crossref-citations` |
+| `datacite` | `dataCite` | `https://openpulse.science/ontology/platforms/datacite#` | `src/platforms/datacite` | `.rete`: `datacite` |
+| `dblp` | `dblp` | `https://openpulse.science/ontology/platforms/dblp#` | `src/platforms/dblp` | `.rete`: `dblp` |
+| `deps-dev` | `depsDev` | `https://openpulse.science/ontology/platforms/deps-dev#` | `src/platforms/deps-dev` | `.rete`: `deps-dev`, `deps-dev-{cargo,pypi,npm-0}` |
+| `dockerhub` | `dockerHub` | `https://openpulse.science/ontology/platforms/dockerhub#` | `src/platforms/dockerhub` | store: `dockerhub` |
+| `ecosyste-ms` | `ecosysteMs` | `https://openpulse.science/ontology/platforms/ecosyste-ms#` | `src/platforms/ecosyste-ms` | `.rete`: `ecosyste-ms`, `ecosyste-ms-{science,papers,services}` |
+| `enac-it4research` | `enacIt4research` | `https://openpulse.science/ontology/platforms/enac-it4research#` | `src/platforms/enac-it4research` | `.rete`: `enac-it4research`, `epfl-enac-it4research` |
+| `epfl-graph` | `epflGraph` | `https://openpulse.science/ontology/platforms/epfl-graph#` | `src/platforms/epfl-graph` | store: `epfl_graph`; `.rete`: `epfl-graph`, `graphontology` |
+| `ethz-research-collection` | `ethzResearchCollection` | `https://openpulse.science/ontology/platforms/ethz-research-collection#` | `src/platforms/ethz-research-collection` | store: `ethz_research_collection`; `.rete`: `ethz-research-collection` |
+| `figshare` | `figshare` | `https://openpulse.science/ontology/platforms/figshare#` | `src/platforms/figshare` | `.rete`: `figshare` |
+| `gharchive` | `ghArchive` | `https://openpulse.science/ontology/platforms/gharchive#` | `src/platforms/gharchive` | `.rete`: `gharchive`, `gharchive-2026-06`, `github-archive` |
+| `github` | `gitHub` | `https://openpulse.science/ontology/platforms/github#` | `src/platforms/github` | stores: `github_{repos,users,organizations}` |
+| `gitlab` | `gitLab` | `https://openpulse.science/ontology/platforms/gitlab#` | `src/platforms/gitlab` | stores: `gitlab_{epfl,ethz,datascience}_{projects,groups,users}` |
+| `gotriple` | `goTriple` | `https://openpulse.science/ontology/platforms/gotriple#` | `src/platforms/gotriple` | `.rete`: `gotriple`, `go-triple` |
+| `huggingface` | `huggingFace` | `https://openpulse.science/ontology/platforms/huggingface#` | `src/platforms/huggingface` | stores: `huggingface_{models,datasets,spaces,users,organizations,papers}`; `.rete`: `hugging-face` |
+| `imaging-plaza` | `imagingPlaza` | `https://openpulse.science/ontology/platforms/imaging-plaza#` | `src/platforms/imaging-plaza` | `.rete`: `imaging-plaza` |
+| `infoscience` | `infoScience` | `https://openpulse.science/ontology/platforms/infoscience#` | `src/platforms/infoscience` | store: `infoscience`; `.rete`: `epfl-infoscience` |
+| `oamonitor` | `oaMonitor` | `https://openpulse.science/ontology/platforms/oamonitor#` | `src/platforms/oamonitor` | store: `oamonitor` |
+| `openaire` | `openAire` | `https://openpulse.science/ontology/platforms/openaire#` | `src/platforms/openaire` | `.rete`: `openaire` |
+| `openalex` | `openAlex` | `https://openpulse.science/ontology/platforms/openalex#` | `src/platforms/openalex` | store: `openalex`; `.rete`: `openalex`, `semopenalex`, `openalex-astrocytes` |
+| `opencitations` | `openCitations` | `https://openpulse.science/ontology/platforms/opencitations#` | `src/platforms/opencitations` | `.rete`: `opencitations`, `opencitations-{meta,index}` |
+| `orcid` | `orcid` | `https://openpulse.science/ontology/platforms/orcid#` | `src/platforms/orcid` | store: `orcid`; `.rete`: `orcid` |
+| `orkg` | `orkg` | `https://openpulse.science/ontology/platforms/orkg#` | `src/platforms/orkg` | `.rete`: `orkg` |
+| `oss-github-benchmark` | `ossGithubBenchmark` | `https://openpulse.science/ontology/platforms/oss-github-benchmark#` | `src/platforms/oss-github-benchmark` | `.rete`: `oss-github-benchmark`, `digital-sustainability-oss-github-benchmark` |
+| `renkulab` | `renkuLab` | `https://openpulse.science/ontology/platforms/renkulab#` | `src/platforms/renkulab` | store: `renkulab` |
+| `ror` | `ror` | `https://openpulse.science/ontology/platforms/ror#` | `src/platforms/ror` | store: `ror`; `.rete`: `ror` |
+| `snsf` | `snsf` | `https://openpulse.science/ontology/platforms/snsf#` | `src/platforms/snsf` | store: `snsf` |
+| `swissubase` | `swissUbase` | `https://openpulse.science/ontology/platforms/swissubase#` | `src/platforms/swissubase` | store: `swissubase`; `.rete`: `swissubase` |
+| `wikidata-ontology` | `wikidataOntology` | `https://openpulse.science/ontology/platforms/wikidata-ontology#` | `src/platforms/wikidata-ontology` | `.rete`: `wikidata-ontology` |
+| `zenodo` | `zenodo` | `https://openpulse.science/ontology/platforms/zenodo#` | `src/platforms/zenodo` | stores: `zenodo_{records,communities}`; `.rete`: `zenodo-records` |
+
+---
+
+## 2. HTTP Discovery Surfaces
+
+The index, `.rete`, and scholar-catalog discovery endpoints surface
+`ontology_iri` and `ontology_prefix` so consumers never guess namespaces from
+store filenames or dataset slugs:
+
+1. **`GET /v2/manifest`** (`open_pulse_sources/index/_federated/manifest.py`):
+   Every registered store entry carries `ontology_platform`, `ontology_prefix`,
+   and `ontology_iri` whenever `adapter.platform_ontology` or
+   `resolve_store_ontology(adapter.name)` resolves (synthetic test adapters
+   with unknown names omit those optional keys).
+2. **`GET /v2/rete/datasets`** (`config/rete/catalog.json` +
+   `open_pulse_sources/index/_rete/catalog.py`):
+   Each catalog entry declares `"ontology_iri"` and `"ontology_prefix"`, echoed
+   through `ReteDataset.to_dict()` and `ReteDatasetSummary`.
+3. **`POST /v2/scholar-snapshots/list` & `POST /v2/scholar-snapshots/inspect`**
+   (`open_pulse_sources/service/scholar_snapshots.py`):
+   Snapshot summary items, per-dataset group summaries, and `inspect` responses
+   include `ontology_iri` and `ontology_prefix` resolved from `entry.dataset`
+   (non-platform synthetic entries such as `open-pulse` or `scholar` omit them).
+
+> **Note:** `GET /v2/snapshots/manifest` intentionally retains its strict
+> `SnapshotDescriptor` + `{available, methods}` schema without extra keys so
+> strict `extra="forbid"` extractor clients continue validating local snapshot
+> manifests unchanged.
+
+---
+
+## 3. Verbatim `raw` JSON Wire-Fidelity Contract
+
+Across every DuckDB index store, the `raw` `JSON` column preserves the
+**complete, unmutated upstream wire payload** as received from the source API or
+data dump, separate from normalized SQL projection columns:
+
+- **Hugging Face (`huggingface_{models,datasets,spaces,users,organizations,papers}`)**:
+  `HFClient` requests the full upstream `expand[]` property set supported by the
+  installed `huggingface_hub` client (`siblings`, `baseModels`, `config`,
+  `safetensors`, `gguf`, `transformersInfo`, `spaces`, `models`, `datasets`,
+  `disabled`, `private`, `subdomain`, `trendingScore`, `usedStorage`,
+  `resourceGroup`, etc.) and captures the unmutated HTTP JSON dict on
+  `info._raw_wire` before `ModelInfo` / `DatasetInfo` / `SpaceInfo` /
+  `Organization` / `User` mutates its input kwargs via `.pop()`.
+- **OpenAlex (`openalex`)**:
+  `iter_works`, `iter_authors`, `iter_institutions`, `iter_sources`,
+  `iter_topics`, and `iter_concepts` default to `select_fields=None` (no
+  server-side `select=` projection), persisting full OpenAlex entities in
+  `*.raw` matching `fetch_work()`.
+- **ORCID (`orcid`)**:
+  `RealORCIDProvider.get_raw_record` (`OrcidIndexClient.get_raw_record`) fetches
+  and caches `GET /{orcid}/record`, persisting the full hyphenated ORCID v3.0
+  JSON document in `persons.raw` (falling back to `dict(record)` only for
+  stub/fake test providers).
+- **Zenodo (`zenodo_records`, `zenodo_communities`)**:
+  `records.raw` stores the full Zenodo record JSON, `communities.raw` stores the
+  full community JSON, and `creators.raw` stores the verbatim upstream
+  `metadata.creators[i]` object (`name`, `affiliation`, `orcid`, `gnd`, `type`).
+- **RenkuLab (`renkulab`)**:
+  `projects.raw`, `groups.raw`, `users.raw`, and `data_connectors.raw` store the
+  full Renku v2 API payloads. Member discovery (`ensure_user_from_member` /
+  `preserve_raw=True`) inserts missing user stubs without clobbering an existing
+  user profile's `users.raw` with a membership `{role}` object.
+- **SWISSUbase (`swissubase`)**:
+  `studies` retains `raw_overview`, `raw_main`, and `raw_dynamic_blocks` plus a
+  unified `studies.raw` JSON column containing
+  `{"overview": overview, "main": main, "dynamic_blocks": dynamic_blocks}`
+  (migrated idempotently in `bootstrap()`).
+- **ROR (`ror`)**:
+  `records` retains `records.record` for existing readers and populates
+  `records.raw` identically (adding and backfilling `raw = record` idempotently
+  in `bootstrap()`).
+- **GitHub, GitLab, Infoscience, ETHZ Research Collection, SNSF, Docker Hub, OA Monitor**:
+  Continue storing verbatim REST / OAI-PMH / CSV-row JSON payloads in `raw`.
