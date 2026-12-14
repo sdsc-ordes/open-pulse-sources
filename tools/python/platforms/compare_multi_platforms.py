@@ -238,7 +238,7 @@ def run_one_platform(
     curated_ttl = (
         ontology_root / "src" / "platforms" / slug / f"{slug}-combined.ttl"
         if ontology_root is not None
-        else None
+        else REPO_ROOT / "platforms" / slug / f"{slug}-combined.ttl"
     )
     if curated_ttl is not None and curated_ttl.is_file():
         ev_pr = evaluate_platform_bundle(

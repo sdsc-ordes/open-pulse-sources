@@ -1,0 +1,208 @@
+@prefix gtr:     <https://w3id.org/rete/gotriple#> .
+@prefix scholar: <https://w3id.org/rete/scholar#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix schema:  <https://schema.org/> .
+@prefix fabio:   <http://purl.org/spar/fabio/> .
+
+#################################################################
+#  Ontology
+#################################################################
+
+gtr: a owl:Ontology ;
+    dcterms:title "GoTriple Ontology (rete)"@en ;
+    rdfs:comment """A domain ontology for the GoTriple metadata dataset (Zenodo
+        18185971, CC0): 6.07M Social-Sciences & Humanities publications with a
+        full-text link, harvested from the EU-funded GoTriple discovery platform
+        (gotriple.eu, TRIPLE project / OPERAS).
+
+        A gtr:Document is a scholarly work (schema.org CreativeWork + FaBiO), so
+        it aligns to the rete scholarly hub as a scholar:Work and — because every
+        record's gtr:doi is a scholar:doi and works mint at their canonical
+        https://doi.org/{doi} IRI — it AUTO-MERGES with the DataCite / Zenodo /
+        OpenAIRE / OpenCitations scholarly graphs on the shared DOI (see
+        data/scholar/scholar.ttl). GoTriple is SSH-focused, complementing the
+        STEM-heavy siblings.
+
+        Each document carries a multilingual title/abstract, its GoTriple
+        discipline (a SKOS scheme, gtr:disciplines), confidence-scored topics,
+        linked SSH-LCSH subject authorities (gtr:knowsAbout → gtr:Subject, the
+        semantics.gr concepts), authors, source provider/publisher, language,
+        access conditions and its full-text URL.
+
+        Kept within OWL 2 QL (domain/range, subClass/subProperty and existential
+        superclass restrictions only) so rete's lazy query-rewriting reasoner can
+        use it."""@en ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    rdfs:seeAlso scholar: , <https://www.gotriple.eu/> ,
+                 <https://doi.org/10.5281/zenodo.7371832> ;
+    owl:versionInfo "1.0.0 (2026-07-17)" .
+
+#################################################################
+#  Core classes
+#################################################################
+
+gtr:Document a owl:Class ;
+    rdfs:label "GoTriple document"@en ;
+    rdfs:comment "An SSH publication indexed by GoTriple (one JSON document per record), with a full-text link."@en ;
+    rdfs:subClassOf scholar:Work , schema:CreativeWork , fabio:Expression .
+
+gtr:Author a owl:Class ;
+    rdfs:label "Author"@en ;
+    rdfs:comment "An author of a GoTriple document (GoTriple author agg/fullname/id; rarely carries an ORCID)."@en ;
+    rdfs:subClassOf scholar:Person , foaf:Person .
+
+gtr:Discipline a owl:Class ;
+    rdfs:label "Discipline"@en ;
+    rdfs:comment "A GoTriple SSH discipline (the classification vocabulary the dataset is partitioned by)."@en ;
+    rdfs:subClassOf skos:Concept .
+
+gtr:Subject a owl:Class ;
+    rdfs:label "Subject"@en ;
+    rdfs:comment "A linked subject authority a document is about (gtr:knowsAbout) — an SSH-LCSH concept with multilingual labels and a semantics.gr authority URI."@en ;
+    rdfs:subClassOf skos:Concept .
+
+#################################################################
+#  Object properties
+#################################################################
+
+gtr:hasAuthor a owl:ObjectProperty ;
+    rdfs:label "has author"@en ;
+    rdfs:domain gtr:Document ; rdfs:range gtr:Author ;
+    rdfs:subPropertyOf dcterms:creator .
+
+gtr:inDiscipline a owl:ObjectProperty ;
+    rdfs:label "in discipline"@en ;
+    rdfs:comment "The GoTriple discipline the document is grouped under."@en ;
+    rdfs:domain gtr:Document ; rdfs:range gtr:Discipline ;
+    rdfs:subPropertyOf dcterms:subject .
+
+gtr:knowsAbout a owl:ObjectProperty ;
+    rdfs:label "knows about"@en ;
+    rdfs:comment "A linked SSH-LCSH subject authority the document is about."@en ;
+    rdfs:domain gtr:Document ; rdfs:range gtr:Subject ;
+    rdfs:subPropertyOf dcterms:subject .
+
+#################################################################
+#  Datatype properties
+#################################################################
+
+gtr:doi a owl:DatatypeProperty ;
+    rdfs:label "DOI"@en ;
+    rdfs:comment "The DOI of the document (first non-empty value). Primary cross-dataset join key; lowercase on join. ~69% of records carry one."@en ;
+    rdfs:domain gtr:Document ; rdfs:range xsd:string .
+
+gtr:gotripleId a owl:DatatypeProperty ;
+    rdfs:label "GoTriple id"@en ;
+    rdfs:comment "The native GoTriple document id (e.g. oai:doaj.org/article:…)."@en ;
+    rdfs:domain gtr:Document ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:identifier .
+
+gtr:title a owl:DatatypeProperty ;
+    rdfs:label "title"@en ;
+    rdfs:domain gtr:Document ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:title .
+
+gtr:abstract a owl:DatatypeProperty ;
+    rdfs:label "abstract"@en ;
+    rdfs:comment "An abstract (multilingual; GoTriple keeps detected-language + machine translations)."@en ;
+    rdfs:domain gtr:Document ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:abstract .
+
+gtr:keyword a owl:DatatypeProperty ;
+    rdfs:label "keyword"@en ;
+    rdfs:domain gtr:Document ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:subject .
+
+gtr:datePublished a owl:DatatypeProperty ;
+    rdfs:label "date published"@en ;
+    rdfs:domain gtr:Document ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:issued .
+
+gtr:language a owl:DatatypeProperty ;
+    rdfs:label "language"@en ;
+    rdfs:domain gtr:Document ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:language .
+
+gtr:provider a owl:DatatypeProperty ;
+    rdfs:label "provider"@en ;
+    rdfs:comment "The source aggregator/repository the record was harvested from (e.g. DOAJ, DNB, serval.unil.ch)."@en ;
+    rdfs:domain gtr:Document ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:source .
+
+gtr:publisherName a owl:DatatypeProperty ;
+    rdfs:label "publisher"@en ;
+    rdfs:domain gtr:Document ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:publisher .
+
+gtr:fullTextUrl a owl:DatatypeProperty ;
+    rdfs:label "full-text URL"@en ;
+    rdfs:comment "The document's landing / full-text URL."@en ;
+    rdfs:domain gtr:Document ; rdfs:range xsd:anyURI ; rdfs:subPropertyOf schema:url .
+
+gtr:license a owl:DatatypeProperty ;
+    rdfs:label "license"@en ;
+    rdfs:domain gtr:Document ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:license .
+
+gtr:conditionsOfAccess a owl:DatatypeProperty ;
+    rdfs:label "conditions of access"@en ;
+    rdfs:comment "Access status (e.g. acr_open-access / acr_closed-access)."@en ;
+    rdfs:domain gtr:Document ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:accessRights .
+
+gtr:spatialCoverage a owl:DatatypeProperty ;
+    rdfs:label "spatial coverage"@en ;
+    rdfs:domain gtr:Document ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:spatial .
+
+gtr:temporalCoverage a owl:DatatypeProperty ;
+    rdfs:label "temporal coverage"@en ;
+    rdfs:domain gtr:Document ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:temporal .
+
+gtr:authorName a owl:DatatypeProperty ;
+    rdfs:label "author name"@en ;
+    rdfs:domain gtr:Author ; rdfs:range xsd:string ; rdfs:subPropertyOf foaf:name .
+
+gtr:subjectUri a owl:DatatypeProperty ;
+    rdfs:label "subject authority URI"@en ;
+    rdfs:comment "The SSH-LCSH authority URI of a subject (semantics.gr)."@en ;
+    rdfs:domain gtr:Subject ; rdfs:range xsd:anyURI .
+
+#################################################################
+#  SKOS: the GoTriple discipline scheme
+#################################################################
+
+gtr:disciplines a skos:ConceptScheme ;
+    rdfs:label "GoTriple disciplines"@en ;
+    rdfs:seeAlso <https://gotriple.eu/ontology/triple/disciplines> .
+
+gtr:discipline-anthro-bio a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Biological Anthropology"@en .
+gtr:discipline-anthro-se  a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Social Anthropology and Ethnology"@en .
+gtr:discipline-archeo     a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Archaeology and Prehistory"@en .
+gtr:discipline-archi      a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Architecture and Space Management"@en .
+gtr:discipline-art        a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Art and Art History"@en .
+gtr:discipline-class      a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Classical Studies"@en .
+gtr:discipline-demo       a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Demography"@en .
+gtr:discipline-droit      a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Law"@en .
+gtr:discipline-eco        a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Economies and Finances"@en .
+gtr:discipline-edu        a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Education"@en .
+gtr:discipline-envir      a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Environmental studies"@en .
+gtr:discipline-genre      a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Gender Studies"@en .
+gtr:discipline-geo        a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Geography"@en .
+gtr:discipline-hisphilso  a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "History, Philosophy and Sociology of Sciences"@en .
+gtr:discipline-hist       a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "History"@en .
+gtr:discipline-info       a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Communication Sciences"@en .
+gtr:discipline-lang       a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Linguistics"@en .
+gtr:discipline-litt       a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Literature"@en .
+gtr:discipline-manag      a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Management"@en .
+gtr:discipline-museo      a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Cultural Heritage and Museology"@en .
+gtr:discipline-musiq      a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Musicology and Performing Arts"@en .
+gtr:discipline-phil       a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Philosophy"@en .
+gtr:discipline-psy        a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Psychology"@en .
+gtr:discipline-relig      a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Religions"@en .
+gtr:discipline-scipo      a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Political Science"@en .
+gtr:discipline-socio      a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Sociology"@en .
+gtr:discipline-stat       a gtr:Discipline ; skos:inScheme gtr:disciplines ; skos:prefLabel "Methods and Statistics"@en .
+
+#################################################################
+#  Hub alignment (also declared here so gtr: is usable stand-alone)
+#################################################################
+
+gtr:Document rdfs:subClassOf scholar:Work .
+gtr:Author   rdfs:subClassOf scholar:Person .
+gtr:doi      rdfs:subPropertyOf scholar:doi .

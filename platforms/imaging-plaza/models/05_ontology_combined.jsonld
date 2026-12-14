@@ -1,0 +1,5557 @@
+[
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Tensorflow_2_4",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Tensorflow 2.4"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/softwareVersion",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Version of the software instance."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Software version"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#AMD64",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ProcessorRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "AMD64"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Rendering",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Rendering"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Drawing"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#DigitalImageCorrelation",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Digital image correlation"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#OpticalFlow"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Preprocessing",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Preprocessing"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Ontology"
+    ],
+    "http://purl.org/dc/terms/abstract": [
+      {
+        "@value": "The Imaging Plaza ontology provides concepts (classes and properties) to model human and machine readable imaging software metadata. It is the result of re-using external pre-existing vocabularies such as schema.org and the software description ontology, together with custom imaging specific objects and properties."
+      }
+    ],
+    "http://purl.org/dc/terms/contributor": [
+      {
+        "@value": "Robin Franken"
+      },
+      {
+        "@value": "Carlos Vivar Rios"
+      }
+    ],
+    "http://purl.org/dc/terms/created": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2024-04-01"
+      }
+    ],
+    "http://purl.org/dc/terms/creator": [
+      {
+        "@value": "Robin Franken"
+      }
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "The Imaging Plaza ontology provides concepts (classes and properties) to model human and machine readable imaging software metadata. It is the result of re-using external pre-existing vocabularies such as schema.org and the software description ontology, together with custom imaging specific objects and properties. The ontology contains purely semantic information (labels, definitions etc.) and is meant to be used in conjuction with a graph of enumeration values and a graph containing SHACL shapes to provide more machine readable restrictions on values of properties."
+      }
+    ],
+    "http://purl.org/dc/terms/license": [
+      {
+        "@id": "https://spdx.org/licenses/CC-BY-SA-4.0.html"
+      }
+    ],
+    "http://purl.org/dc/terms/modified": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2025-06-23"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@value": "Imaging Plaza Ontology"
+      }
+    ],
+    "http://purl.org/vocab/vann/preferredNamespacePrefix": [
+      {
+        "@value": "imag"
+      }
+    ],
+    "http://purl.org/vocab/vann/preferredNamespaceUri": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#string",
+        "@value": "https://imaging-plaza.epfl.ch/ontology#"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#versionInfo": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#string",
+        "@value": "1.0.4"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#declare": [
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b1"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#entailment": [
+      {
+        "@id": "http://www.w3.org/ns/shacl#Rules"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b1",
+    "http://www.w3.org/ns/shacl#namespace": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#prefix": [
+      {
+        "@value": "imag"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/nfdi4ing/metadata4ing#hasRorId",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A Research Organization Registry identifier, that points to a research organization"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Has ROR ID"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/Thing-identifier",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/identifier"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#NRRD",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#DatasetFormatEnumeration"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "NRRD (Nearly Raw Raster Data)"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#readme",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "URL to the Readme file of a software component"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Readme"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+      {
+        "@id": "https://codemeta.github.io/terms/readme"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#hasParameter",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Property that indicates the parameters of a model configuration"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Has parameter"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#availableInRegistry",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "URL to registry of where software image can be found. For example, https://hub.docker.com/r/pytorch/pytorch"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Available in registry"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#hasDocumentation",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Pointer to the documentation of the model"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Has documentation"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/familyName",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Family name. In the U.S., the last name of a Person."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Family name"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Tensorflow_2_0",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Tensorflow 2.0"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Library",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ApplicationCategoryEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Library"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#bodySiteShape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://biomedit.ch/rdf/sphn-schema/sphn#bodySite"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#ApplicationCategoryEnum",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Enumeration class for application category"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Application Category Enumeration"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#EnumerationType"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#MorphologicalAnalysis",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Morphological analysis"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Grouping",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Grouping"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Segmentation"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#DriftCorrection",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Drift correction"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#OpticalFlow"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#IsPluginModuleOfEnum",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Enumeration class for plugin module"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Plugin Module Enumeration"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#EnumerationType"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#DatasetSpecification-hasFormat",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#hasFormat"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Napari",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#IsPluginModuleOfEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "napari"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/encodingFormat",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Expressed using a MIME format (http://www.iana.org/assignments/media-types/media-types.xhtml)."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Encoding format"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/Dataset-variableMeasured",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/variableMeasured"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#FundingInformation-fundingGrant",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#fundingGrant"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#MeshGeneration",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Mesh generation"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#fairlevel5Shape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#NodeShape"
+    ],
+    "http://www.w3.org/ns/shacl#and": [
+      {
+        "@list": [
+          {
+            "@id": "https://imaging-plaza.epfl.ch/ontology#fairlevel4Shape"
+          }
+        ]
+      }
+    ],
+    "http://www.w3.org/ns/shacl#description": [
+      {
+        "@value": "This shape defines the requirements for a software to be considered FAIR level 5 compliant. This is the highest level that can be achieved on the imaging plaza. It builds upon level 4 and adds more detailed metadata and requirements."
+      }
+    ],
+    "http://www.w3.org/ns/shacl#property": [
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b20"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#targetClass": [
+      {
+        "@id": "http://schema.org/SoftwareSourceCode"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b20",
+    "http://www.w3.org/ns/shacl#message": [
+      {
+        "@value": "Fair level 5"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#hasExecutableInstructions"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/CreativeWork-isBasedOn",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/isBasedOn"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#pattern": [
+      {
+        "@value": "^http.*"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#DatasetSpecification",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Class designed to describe a type of input or output used or produced by a model. For example, Topoflow has several inputs. One of them is a text file with precipitation values. The representation of this input is an instance of a dataset specification."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Dataset Specification"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://purl.org/linked-data/cube#DataStructureDefinition"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Voxelization",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Voxelization"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#MeshGeneration"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/Organization",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class",
+      "http://www.w3.org/ns/shacl#NodeShape"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "An organization such as a school, NGO, corporation, club, etc."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Organization"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://schema.org/Thing"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#property": [
+      {
+        "@id": "http://schema.org/Organization-legalName"
+      },
+      {
+        "@id": "http://w3id.org/nfdi4ing/metadata4ing#hasRorIdShape"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#DatasetFormatEnumeration",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Enumeration class for dataset formats"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Dataset Format Enumeration"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#EnumerationType"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#PixelClassification",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Pixel classification"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Segmentation"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#CUDA_10_1",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "CUDA 10.1"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Cplusplus",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ComputerLanguageEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "C++"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Reconstruction3d",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "3d reconstruction"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#SceneReconstruction"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#EPFL",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#AffiliationEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "EPFL"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#PoseDetection",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Pose detection"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#PoseEstimation"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/SoftwareApplication-softwareVersion",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/softwareVersion"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#pattern": [
+      {
+        "@value": "[0-9]+\\.[0-9]+\\.[0-9]+"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#QuPath",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#IsPluginModuleOfEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "qupath"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/keywords",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "The keywords/tags used to describe this content."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Keywords"
+      }
+    ]
+  },
+  {
+    "@id": "https://biomedit.ch/rdf/sphn-schema/sphn#bodySite",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "The part of the body that is being imaged."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Body site"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#OperatingSystemEnum",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Enumeration class for operating system"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Operating System Enumeration"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#EnumerationType"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#PyTorch_2_1",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "PyTorch 2.1"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#JPEG_PNG_TIFF",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#DatasetFormatEnumeration"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "JPEG/PNG/TIFF (Standard Image Formats)"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Drawing",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Drawing"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/SoftwareApplication-processorRequirements",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#in": [
+      {
+        "@list": [
+          {
+            "@value": "ARM64"
+          },
+          {
+            "@value": "AMD64"
+          },
+          {
+            "@value": "None"
+          }
+        ]
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/processorRequirements"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#NoneAffiliation",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#AffiliationEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "None"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#fairlevel2Shape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#NodeShape"
+    ],
+    "http://www.w3.org/ns/shacl#and": [
+      {
+        "@list": [
+          {
+            "@id": "https://imaging-plaza.epfl.ch/ontology#fairlevel1Shape"
+          }
+        ]
+      }
+    ],
+    "http://www.w3.org/ns/shacl#description": [
+      {
+        "@value": "This shape defines the requirements for a software to be considered FAIR level 2 compliant. It builds upon level 1 and adds more detailed metadata."
+      }
+    ],
+    "http://www.w3.org/ns/shacl#property": [
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b9"
+      },
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b11"
+      },
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b10"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#targetClass": [
+      {
+        "@id": "http://schema.org/SoftwareSourceCode"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b9",
+    "http://www.w3.org/ns/shacl#message": [
+      {
+        "@value": "Fair level 2"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#readme"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b11",
+    "http://www.w3.org/ns/shacl#message": [
+      {
+        "@value": "Fair level 2"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/featureList"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b10",
+    "http://www.w3.org/ns/shacl#message": [
+      {
+        "@value": "Fair level 2"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/programmingLanguage"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#PoseInformation",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Pose information"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#PoseEstimation"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Denoising",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Denoising"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#GoogleColab",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#HostTypeEnumeration"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Google Colab"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#fairLevelShape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#fairLevel"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#BeforeImage",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ImageObjectTagEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "before image"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#SoftwareApplication-hasDocumentation",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#hasDocumentation"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#pattern": [
+      {
+        "@value": "^http.*"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#fairlevel4Shape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#NodeShape"
+    ],
+    "http://www.w3.org/ns/shacl#and": [
+      {
+        "@list": [
+          {
+            "@id": "https://imaging-plaza.epfl.ch/ontology#fairlevel3Shape"
+          }
+        ]
+      }
+    ],
+    "http://www.w3.org/ns/shacl#description": [
+      {
+        "@value": "This shape defines the requirements for a software to be considered FAIR level 4 compliant. It builds upon level 3 and adds more detailed metadata and requirements."
+      }
+    ],
+    "http://www.w3.org/ns/shacl#property": [
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b18"
+      },
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b16"
+      },
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b17"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#targetClass": [
+      {
+        "@id": "http://schema.org/SoftwareSourceCode"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b18",
+    "http://www.w3.org/ns/shacl#message": [
+      {
+        "@value": "Fair level 4"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#hasSoftwareImage"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b16",
+    "http://www.w3.org/ns/shacl#message": [
+      {
+        "@value": "Fair level 4"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/memoryRequirements"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b17",
+    "http://www.w3.org/ns/shacl#message": [
+      {
+        "@value": "Fair level 4"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#hasDocumentation"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#OMERO",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#IsPluginModuleOfEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "OMERO"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#ImageSimplification",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Image simplification"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Preprocessing"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/SoftwareApplication-softwareRequirements",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/softwareRequirements"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#SoftwareImage-availableInRegistry",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#availableInRegistry"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#pattern": [
+      {
+        "@value": "^http.*"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#SoftwareApplication-hasExecutableNotebook",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#class": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#ExecutableNotebook"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#hasExecutableNotebook"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/CreativeWork-conditionsOfAccess",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/conditionsOfAccess"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/memoryRequirements",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Minimum RAM requirements in GB to run the software, 0 if not applicable."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Memory requirements"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#MRI",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ImagingModalityEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "MRI"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/SoftwareApplication-applicationCategory",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/applicationCategory"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/measurementTechnique",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A technique or technology used in a Dataset corresponding to the method used for measuring the corresponding variable(s)."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Measurement technique"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/DataFeed",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class",
+      "http://www.w3.org/ns/shacl#NodeShape"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A single feed providing structured information about one or more entities or topics."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Data feed"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://schema.org/Dataset"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#property": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#bodySiteShape"
+      },
+      {
+        "@id": "https://w3id.org/okn/o/sd#DatasetSpecification-hasDimensionality"
+      },
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#resolutionShape"
+      },
+      {
+        "@id": "http://schema.org/Dataset-measurementTechnique"
+      },
+      {
+        "@id": "http://schema.org/Thing-description"
+      },
+      {
+        "@id": "http://schema.org/Dataset-variableMeasured"
+      },
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#hasPhysicalQuantityShape"
+      },
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#datasetFormatShape"
+      },
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#SoftwareApplication-imagingModalityShape"
+      },
+      {
+        "@id": "http://schema.org/DataDownload-contentURL"
+      },
+      {
+        "@id": "http://schema.org/Thing-name"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/CreativeWork-license",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/license"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#pattern": [
+      {
+        "@value": ".*spdx\\.org.*"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Pyxu",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#IsPluginModuleOfEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "pyxu"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/author",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "The author of the software, this can be organizations or people that are maintainers and/or producers of the software."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Author"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/citation",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A DOI https URL citation to publication about this software. Use Zenodo to generate if needed. e.g. https://doi.org/10.1016/j.procs.2017.03.009"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Citation DOI"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/SoftwareApplication-operatingSystem",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#in": [
+      {
+        "@list": [
+          {
+            "@value": "Linux"
+          },
+          {
+            "@value": "Windows"
+          },
+          {
+            "@value": "MacOS"
+          },
+          {
+            "@value": "Other"
+          }
+        ]
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/operatingSystem"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/processorRequirements",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Processor architecture required to run the application."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Processor requirements"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/Thing-description",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#maxLength": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 2000
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/description"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#CAT",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ImagingModalityEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "CAT"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/DataDownload-contentURL",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/contentUrl"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#pattern": [
+      {
+        "@value": "^http.*"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Tracking",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Tracking"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/SoftwareSourceCode",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class",
+      "http://www.w3.org/ns/shacl#NodeShape"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A software application."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Software application"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://schema.org/CreativeWork"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#property": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#SoftwareApplication-hasAcknowledgements"
+      },
+      {
+        "@id": "http://schema.org/SoftwareApplication-supportingData"
+      },
+      {
+        "@id": "http://schema.org/SoftwareSourceCode-codeRepository"
+      },
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#SoftwareApplication-runnableExampleShape"
+      },
+      {
+        "@id": "https://w3id.org/okn/o/sd#SoftwareApplication-hasDocumentation"
+      },
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#fairLevelShape"
+      },
+      {
+        "@id": "http://schema.org/Thing-identifier"
+      },
+      {
+        "@id": "http://schema.org/SoftwareApplication-operatingSystem"
+      },
+      {
+        "@id": "http://schema.org/SoftwareApplication-processorRequirements"
+      },
+      {
+        "@id": "http://schema.org/Thing-image"
+      },
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#SoftwareApplication-imagingModalityShape"
+      },
+      {
+        "@id": "http://schema.org/SoftwareApplication-softwareRequirements"
+      },
+      {
+        "@id": "http://schema.org/CreativeWork-isAccessibleForFree"
+      },
+      {
+        "@id": "http://schema.org/CreativeWork-dateCreated"
+      },
+      {
+        "@id": "https://w3id.org/okn/o/sd#SoftwareApplication-hasParameter"
+      },
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#SoftwareApplication-requiresGPUShape"
+      },
+      {
+        "@id": "http://schema.org/CreativeWork-license"
+      },
+      {
+        "@id": "http://schema.org/SoftwareApplication-applicationCategory"
+      },
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#relatedToOrganizationShape"
+      },
+      {
+        "@id": "http://schema.org/SoftwareApplication-featureList"
+      },
+      {
+        "@id": "https://w3id.org/okn/o/sd#SoftwareApplication-readme"
+      },
+      {
+        "@id": "http://schema.org/CreativeWork-isBasedOn"
+      },
+      {
+        "@id": "http://schema.org/Thing-name"
+      },
+      {
+        "@id": "https://w3id.org/okn/o/sd#SoftwareApplication-hasExecutableInstructions"
+      },
+      {
+        "@id": "http://schema.org/CreativeWork-conditionsOfAccess"
+      },
+      {
+        "@id": "https://w3id.org/okn/o/sd#SoftwareConfiguration-hasSoftwareImage"
+      },
+      {
+        "@id": "http://schema.org/CreativeWork-citation"
+      },
+      {
+        "@id": "http://schema.org/CreativeWork-author"
+      },
+      {
+        "@id": "http://schema.org/SoftwareApplication-memoryRequirements"
+      },
+      {
+        "@id": "http://schema.org/Thing-description"
+      },
+      {
+        "@id": "http://schema.org/SoftwareSourceCode-programmingLanguage"
+      },
+      {
+        "@id": "http://schema.org/Thing-url"
+      },
+      {
+        "@id": "https://w3id.org/okn/o/sd#SoftwareApplication-hasFunding"
+      },
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#isPluginModuleOfShape"
+      },
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#SoftwareApplication-hasExecutableNotebook"
+      },
+      {
+        "@id": "http://schema.org/CreativeWork-datePublished"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#rule": [
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b24"
+      },
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b22"
+      },
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b26"
+      },
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#FeatureTaggerRule"
+      },
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b23"
+      },
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b25"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b24",
+    "@type": [
+      "http://www.w3.org/ns/shacl#TripleRule"
+    ],
+    "http://www.w3.org/ns/shacl#condition": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#fairlevel3Shape"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#object": [
+      {
+        "@value": "Fair level 3"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#predicate": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#fairLevel"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#subject": [
+      {
+        "@id": "http://www.w3.org/ns/shacl#this"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b22",
+    "@type": [
+      "http://www.w3.org/ns/shacl#TripleRule"
+    ],
+    "http://www.w3.org/ns/shacl#condition": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#fairlevel1Shape"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#object": [
+      {
+        "@value": "Fair level 1"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#predicate": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#fairLevel"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#subject": [
+      {
+        "@id": "http://www.w3.org/ns/shacl#this"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b26",
+    "@type": [
+      "http://www.w3.org/ns/shacl#TripleRule"
+    ],
+    "http://www.w3.org/ns/shacl#condition": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#fairlevel5Shape"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#object": [
+      {
+        "@value": "Fair level 5"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#predicate": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#fairLevel"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#subject": [
+      {
+        "@id": "http://www.w3.org/ns/shacl#this"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b23",
+    "@type": [
+      "http://www.w3.org/ns/shacl#TripleRule"
+    ],
+    "http://www.w3.org/ns/shacl#condition": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#fairlevel2Shape"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#object": [
+      {
+        "@value": "Fair level 2"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#predicate": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#fairLevel"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#subject": [
+      {
+        "@id": "http://www.w3.org/ns/shacl#this"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b25",
+    "@type": [
+      "http://www.w3.org/ns/shacl#TripleRule"
+    ],
+    "http://www.w3.org/ns/shacl#condition": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#fairlevel4Shape"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#object": [
+      {
+        "@value": "Fair level 4"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#predicate": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#fairLevel"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#subject": [
+      {
+        "@id": "http://www.w3.org/ns/shacl#this"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#TemplateMatching",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Template matching"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Segmentation"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#ObjectDetection",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Object detection"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Segmentation"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/contentUrl",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Actual bytes of the media object, for example the image file or video file."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Content URL"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#isPluginModuleOfShape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#isPluginModuleOf"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#relatedToOrganizationShape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#relatedToOrganization"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#QualityMetricMeasurement",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Quality metric measurement"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#StatisticsMeasurement"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/SoftwareApplication-featureList",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/featureList"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/ImageObject",
+    "@type": [
+      "http://www.w3.org/ns/shacl#NodeShape"
+    ],
+    "http://www.w3.org/ns/shacl#property": [
+      {
+        "@id": "http://schema.org/Thing-url"
+      },
+      {
+        "@id": "http://schema.org/CreativeWork-keywords"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/givenName",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Given name. In the U.S., the first name of a Person."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Given name"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/name",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "The name of a person, in the US their first and last name(s) seperated by spaces"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Name"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/operatingSystem",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Operating systems supported (Windows 7/10/11, OS X 10.6, Android 1.6)."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Operating system"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Icy",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#IsPluginModuleOfEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "icy"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/CreativeWork-encodingFormat",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/encodingFormat"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#pattern": [
+      {
+        "@value": ".*iana.org/assignments/media-types/.*"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#DimensionalityReduction",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Dimensionality reduction"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#FeatureExtraction"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#SoftwareConfiguration-hasSoftwareImage",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#class": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#SoftwareImage"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#hasSoftwareImage"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#fairlevel3Shape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#NodeShape"
+    ],
+    "http://www.w3.org/ns/shacl#and": [
+      {
+        "@list": [
+          {
+            "@id": "https://imaging-plaza.epfl.ch/ontology#fairlevel2Shape"
+          }
+        ]
+      }
+    ],
+    "http://www.w3.org/ns/shacl#description": [
+      {
+        "@value": "This shape defines the requirements for a software to be considered FAIR level 3 compliant. It builds upon level 2 and adds more detailed metadata and requirements."
+      }
+    ],
+    "http://www.w3.org/ns/shacl#property": [
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b14"
+      },
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b13"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#targetClass": [
+      {
+        "@id": "http://schema.org/SoftwareSourceCode"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b14",
+    "http://www.w3.org/ns/shacl#message": [
+      {
+        "@value": "Fair level 3"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/supportingData"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b13",
+    "http://www.w3.org/ns/shacl#message": [
+      {
+        "@value": "Fair level 3"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/softwareRequirements"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/Dataset-measurementTechnique",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/measurementTechnique"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/supportingData",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Supporting data for a SoftwareApplication."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Supporting data"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#PatternRecognition",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Pattern recognition"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Segmentation"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Csharp",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ComputerLanguageEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "C#"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/SoftwareSourceCode-programmingLanguage",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/programmingLanguage"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/conditionsOfAccess",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Conditions that affect the availability of, or method(s) of access to, an item. e.g. log-in required "
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Conditions of access"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#PoseEstimation",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Pose estimation"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#NoneSoftwareRequirement",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "None"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/legalName",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "The official name of the organization, e.g. the registered company name."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Legal name"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#ShadingEstimation",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Shading estimation"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#SceneReconstruction"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Java",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ComputerLanguageEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Java"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#PlazaGradioApplication",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#HostTypeEnumeration"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Plaza Gradio Application"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#JavaScript",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ComputerLanguageEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "JavaScript"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#SoftwareApplication-requiresGPUShape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#requiresGPU"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/url",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Fill in any URL related to this repository. e.g. related lab or project website."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "URL"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#EnumerationType",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "EnumerationType class used to group all enumeration classes under"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Enumeration Type"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://schema.org/Enumeration"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/valueRequired",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Whether the property must be filled in to complete the action. Default is false."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Value required"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#FeatureEnum",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Enumeration class for software features"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Feature Enumeration"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#EnumerationType"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#UZH",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#AffiliationEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "UZH"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#NIfTI",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#DatasetFormatEnumeration"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "NIfTI (Neuroimaging Informatics Technology Initiative)"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/Grant",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A grant, typically financial or otherwise quantifiable, of resources."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Grant"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://schema.org/Intangible"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Linux",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#OperatingSystemEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Linux"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#SoftwareApplication-hasParameter",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#class": [
+      {
+        "@id": "https://bioschemas.org/FormalParameter"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#hasParameter"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#hasFunding",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Property that links a software project to its funding information"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Has funding information"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#StatisticsMeasurement",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Statistics measurement"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Tensorflow_1_8",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Tensorflow 1.8"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#SoftwareApplication-runnableExampleShape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#class": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#RunnableExample"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#runnableExample"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Classification",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Classification"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Segmentation"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Plugin",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ApplicationCategoryEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Plugin"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/Thing-url",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/url"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#pattern": [
+      {
+        "@value": "^http.*"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#SoftwareApplication-hasExecutableInstructions",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#hasExecutableInstructions"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/affiliation",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "An organization that this person is affiliated with. For example, a university (EPFL/ETHZ), lab, company."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Affiliation"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Shell",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ComputerLanguageEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "shell"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#SoftwareApplication-imagingModalityShape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#imagingModality"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#hostTypeShape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#in": [
+      {
+        "@list": [
+          {
+            "@value": "plaza-gradio-application"
+          },
+          {
+            "@value": "renku-project"
+          },
+          {
+            "@value": "google-colab"
+          },
+          {
+            "@value": "wasm"
+          },
+          {
+            "@value": "other"
+          }
+        ]
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#hostType"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#GoLang",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ComputerLanguageEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "GoLang"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#R",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ComputerLanguageEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "R"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#MotionEstimation",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Motion estimation"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#OpticalFlow"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#OtherOS",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#OperatingSystemEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Other"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#CUDA_12_1",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "CUDA 12.1"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#NonePluginModule",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#IsPluginModuleOfEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "None"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#SoftwareApplication-hasAcknowledgements",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#hasAcknowledgements"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#RunnableExample",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class",
+      "http://www.w3.org/ns/shacl#NodeShape"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "A runnable example of the software component"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Runnable example"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#property": [
+      {
+        "@id": "http://schema.org/Thing-name"
+      },
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#hostTypeShape"
+      },
+      {
+        "@id": "http://schema.org/Thing-description"
+      },
+      {
+        "@id": "http://schema.org/Thing-url"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#AnimatedImage",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ImageObjectTagEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "animated image"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#MacOS",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#OperatingSystemEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "MacOS"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Deblurring",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Deblurring"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Denoising"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Bash",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ComputerLanguageEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "bash"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Segmentation",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Segmentation"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/SoftwareApplication-supportingData",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#class": [
+      {
+        "@id": "http://schema.org/DataFeed"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/supportingData"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#DirectionalImageAnalysis",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Directional image analysis"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#FeatureExtraction"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Annotation",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Annotation"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#ImageObjectTagEnum",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Enumeration class for image object tag"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Image Object Tag Enumeration"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#EnumerationType"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#OtherHostType",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#HostTypeEnumeration"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Other"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Smoothing",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Smoothing"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Denoising"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Filtering",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Filtering"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Preprocessing"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/variableMeasured",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "The variables that are measured in some dataset, described as text."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Variable measured"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#hasDimensionality",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Property to indicate dimensionality of the input or output of a dataset specification"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Has dimensionality"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Enumeration class for software requirements"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Software Requirements Enumeration"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#EnumerationType"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#resolution",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "The resolution of the image."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Resolution"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#isPluginModuleOf",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "The resource for which this tool is a plugin or module."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Is plugin/module of"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#RenkuProject",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#HostTypeEnumeration"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Renku Project"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#SoftwareApplication-hasFunding",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#class": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#FundingInformation"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#hasFunding"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#MorphologicalReconstruction",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Morphological reconstruction"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#SceneReconstruction"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#hasFormat",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Format followed by a file. For example, txt, nc, etc."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Has format"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Stitching",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Stitching"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#OpticalFlow"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Tensorflow_2_2",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Tensorflow 2.2"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#requiresGPU",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Stipulates whether something requires a graphical processing unit such as a NVIDEA or AMD graphics card"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Requires GPU"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#UNIL",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#AffiliationEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "UNIL"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#PyTorch_1_13",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "PyTorch 1.13"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#CSV_TSV",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#DatasetFormatEnumeration"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "CSV/TSV (Tabular Data)"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#AfterImage",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ImageObjectTagEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "after image"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#FeatureDetection",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Feature detection"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#MorphologicalAnalysis"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Wasm",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#HostTypeEnumeration"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "WebAssembly"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#HDF5",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#DatasetFormatEnumeration"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "HDF5 (Hierarchical Data Format)"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/codeRepository",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Primary link to the repository where the un-compiled, human readable code and related code is located (GitLab, GitHub, CodePlex etc.)."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Code repository"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#relatedToOrganization",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "The lab/institution/group/project/organization to which a software is related and/or affiliated to"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Related to organization"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#HostTypeEnumeration",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Enumeration class for host type"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Host Type Enumeration"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#EnumerationType"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#hasExecutableInstructions",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "URL to Human-readable instructions that indicate how a software component should be executed."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Has executable instructions"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#FundingInformation-fundingSource",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#class": [
+      {
+        "@id": "http://schema.org/Organization"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#fundingSource"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Notebook",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ApplicationCategoryEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Notebook"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#hostType",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "The type of host that the software component is running on. For example, plaza-gradio-application, renku-project, google-colab, wasm, other"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Host type"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Clustering",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Clustering"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Segmentation"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#InstanceSegmentation",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Instance segmentation"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Segmentation"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#ETHZ",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#AffiliationEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "ETHZ"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/softwareRequirements",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Special third party dependencies (e.g. CUDA, Tensorflow etc. related requirements)."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Software requirements"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/Thing-name",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#maxLength": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 60
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/name"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Tensorflow_1_4",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Tensorflow 1.4"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#DICOM",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#DatasetFormatEnumeration"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "DICOM (Medical Imaging Format)"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#CUDA_9_0",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "CUDA 9.0"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#ARM64",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ProcessorRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "ARM64"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Parquet",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#DatasetFormatEnumeration"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Parquet"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#OrientationAnalysis",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Orientation analysis"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#PoseEstimation"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/nfdi4ing/metadata4ing#orcidIdShape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://w3id.org/nfdi4ing/metadata4ing#orcidId"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/SoftwareApplication-memoryRequirements",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#or": [
+      {
+        "@list": [
+          {
+            "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b38"
+          },
+          {
+            "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b39"
+          }
+        ]
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/memoryRequirements"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b38",
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b39",
+    "http://www.w3.org/ns/shacl#hasValue": [
+      {
+        "@value": "None"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/nfdi4ing/metadata4ing#orcidId",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "The ORCID ID of a person"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Has ORCID ID"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#MINC",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#DatasetFormatEnumeration"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "MINC (Medical Imaging NetCDF)"
+      }
+    ]
+  },
+  {
+    "@id": "https://bioschemas.org/FormalParameter",
+    "@type": [
+      "http://www.w3.org/ns/shacl#NodeShape",
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "A FormalParameter is an identified variable used to stand for the actual value(s) that are consumed/produced by a set of steps"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Formal Parameter"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://purl.org/linked-data/cube#DataStructureDefinition"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#property": [
+      {
+        "@id": "http://schema.org/PropertyValueSpecification-valueRequired"
+      },
+      {
+        "@id": "https://w3id.org/okn/o/sd#DatasetSpecification-hasFormat"
+      },
+      {
+        "@id": "http://schema.org/Thing-name"
+      },
+      {
+        "@id": "http://schema.org/PropertyValueSpecification-defaultValue"
+      },
+      {
+        "@id": "https://w3id.org/okn/o/sd#DatasetSpecification-hasDimensionality"
+      },
+      {
+        "@id": "http://schema.org/Thing-description"
+      },
+      {
+        "@id": "http://schema.org/CreativeWork-encodingFormat"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/datePublished",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Latest published git release date, else, the publish date of the doi."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Date published"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Tensorflow_2_15",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Tensorflow 2.15"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Modelling",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Modelling"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/license",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A license document that applies to this content, typically indicated by URL."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "License"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Fiji",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#IsPluginModuleOfEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Fiji"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/programmingLanguage",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "The computer programming language."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Programming Language"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Registration",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Registration"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#OpticalFlow"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#RAW",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#DatasetFormatEnumeration"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "RAW (Unprocessed Binary Data)"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/CreativeWork-author",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#or": [
+      {
+        "@list": [
+          {
+            "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b34"
+          },
+          {
+            "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b35"
+          }
+        ]
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/author"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b34",
+    "http://www.w3.org/ns/shacl#class": [
+      {
+        "@id": "http://schema.org/Organization"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b35",
+    "http://www.w3.org/ns/shacl#class": [
+      {
+        "@id": "http://schema.org/Person"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#C",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ComputerLanguageEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "C"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/identifier",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Represents any kind of unique string to identify something, such as ISBNs, GTIN codes, UUIDs etc."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Identifier"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#FundingInformation",
+    "@type": [
+      "http://www.w3.org/ns/shacl#NodeShape",
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "A class to represent the funding information of a software project"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Funding Information"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#property": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#FundingInformation-fundingSource"
+      },
+      {
+        "@id": "http://schema.org/Thing-identifier"
+      },
+      {
+        "@id": "https://w3id.org/okn/o/sd#FundingInformation-fundingGrant"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#fundingGrant",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Grant number used for funding"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Funding grant"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+      {
+        "@id": "https://codemeta.github.io/terms/funding"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/CreativeWork-isAccessibleForFree",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/isAccessibleForFree"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#fairlevel1Shape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#NodeShape"
+    ],
+    "http://www.w3.org/ns/shacl#description": [
+      {
+        "@value": "This shape defines the minimum requirements for a software to be considered FAIR level 1 compliant. It includes basic metadata and identifiers."
+      }
+    ],
+    "http://www.w3.org/ns/shacl#property": [
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b6"
+      },
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b7"
+      },
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b2"
+      },
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b5"
+      },
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b8"
+      },
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b4"
+      },
+      {
+        "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b3"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#targetClass": [
+      {
+        "@id": "http://schema.org/SoftwareSourceCode"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b6",
+    "http://www.w3.org/ns/shacl#message": [
+      {
+        "@value": "Fair level 1"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/dateCreated"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b7",
+    "http://www.w3.org/ns/shacl#message": [
+      {
+        "@value": "Fair level 1"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/datePublished"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b2",
+    "http://www.w3.org/ns/shacl#message": [
+      {
+        "@value": "Fair level 1"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/license"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b5",
+    "http://www.w3.org/ns/shacl#message": [
+      {
+        "@value": "Fair level 1"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/url"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b8",
+    "http://www.w3.org/ns/shacl#message": [
+      {
+        "@value": "Fair level 1"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/image"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b4",
+    "http://www.w3.org/ns/shacl#message": [
+      {
+        "@value": "Fair level 1"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/description"
+      }
+    ]
+  },
+  {
+    "@id": "_:nb6db50f15d7242b889db36eaf2f746f8b3",
+    "http://www.w3.org/ns/shacl#message": [
+      {
+        "@value": "Fair level 1"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/citation"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#hasInput",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Property that links a model configuration to the input types expected by it."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Has input"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#XRay",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ImagingModalityEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "X-ray"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#datasetFormatShape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#in": [
+      {
+        "@list": [
+          {
+            "@value": "DICOM (Digital Imaging and Communications in Medicine)"
+          },
+          {
+            "@value": "NIfTI (Neuroimaging Informatics Technology Initiative)"
+          },
+          {
+            "@value": "MINC (Medical Imaging NetCDF)"
+          },
+          {
+            "@value": "NRRD (Nearly Raw Raster Data)"
+          },
+          {
+            "@value": "HDF5 (Hierarchical Data Format)"
+          },
+          {
+            "@value": "Parquet"
+          },
+          {
+            "@value": "CSV/TSV (Tabular Data)"
+          },
+          {
+            "@value": "JSON/XML (Structured Data Formats)"
+          },
+          {
+            "@value": "JPEG/PNG/TIFF (Standard Image Formats)"
+          },
+          {
+            "@value": "RAW (Unprocessed Binary Data)"
+          },
+          {
+            "@value": "Other"
+          }
+        ]
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#datasetFormat"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#OtherDatasetFormat",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#DatasetFormatEnumeration"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Other"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#JSON_XML",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#DatasetFormatEnumeration"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "JSON/XML (Structured Data Formats)"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/featureList",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Features or modules provided by this application (and possibly required by other applications)."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Feature list"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/CreativeWork-keywords",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#in": [
+      {
+        "@list": [
+          {
+            "@value": "logo"
+          },
+          {
+            "@value": "illustrative image"
+          },
+          {
+            "@value": "before image"
+          },
+          {
+            "@value": "after image"
+          }
+        ]
+      }
+    ],
+    "http://www.w3.org/ns/shacl#maxCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/keywords"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/CreativeWork-dateCreated",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#date"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#maxCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/dateCreated"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/SoftwareSourceCode-codeRepository",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#maxCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/codeRepository"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#pattern": [
+      {
+        "@value": "^http.*"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#SoftwareApplication-readme",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#readme"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#pattern": [
+      {
+        "@value": "^http.*"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/PropertyValueSpecification-defaultValue",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/defaultValue"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/Person-familyName",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/familyName"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#DepthEstimation",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Depth estimation"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#SceneReconstruction"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/nfdi4ing/metadata4ing#hasRorIdShape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://w3id.org/nfdi4ing/metadata4ing#hasRorId"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#pattern": [
+      {
+        "@value": "^http.*"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#DesktopApp",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ApplicationCategoryEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Desktop app"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Scala",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ComputerLanguageEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Scala"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/PropertyValueSpecification-valueRequired",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/valueRequired"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Labelling",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Labelling"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Annotation"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/ComputerLanguage",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "This type covers computer programming languages such as Scheme and Lisp, as well as other language-like computer representations. Natural languages are best represented with the Language type."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Computer language"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://schema.org/Intangible"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#FeatureExtraction",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Feature extraction"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#ObjectRecognition",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Object recognition"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Segmentation"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Rust",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ComputerLanguageEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Rust"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#DistributionMeasurements",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Distribution measurements"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#StatisticsMeasurement"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#ImageQualityAssessment",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Image quality assessment"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#StatisticsMeasurement"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/Person",
+    "@type": [
+      "http://www.w3.org/ns/shacl#NodeShape",
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A person (alive, dead, undead, or fictional)."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Person"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://schema.org/Thing"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#equivalentClass": [
+      {
+        "@id": "http://xmlns.com/foaf/0.1/Person"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#property": [
+      {
+        "@id": "http://schema.org/Person-affiliation"
+      },
+      {
+        "@id": "http://w3id.org/nfdi4ing/metadata4ing#orcidIdShape"
+      },
+      {
+        "@id": "http://schema.org/Thing-name"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#VisualQuestionAnswering",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Visual question answering"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#ComputerLanguageEnum",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Enumeration class for computer languages"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Computer Language Enumeration"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#EnumerationType"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#OpticalFlow",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Optical flow"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#CUDA_11_8",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "CUDA 11.8"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#DatasetSpecification-hasDimensionality",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#hasDimensionality"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#imagingModality",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Technique or method used to create images of the interior of a body or an object for which this software was designed."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Imaging modality"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Logo",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ImageObjectTagEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "logo"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Simulation",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Simulation"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Modelling"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/CreativeWork-citation",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/citation"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#pattern": [
+      {
+        "@value": "^http.*"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#WebApp",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ApplicationCategoryEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Web app"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Deconvolution",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Deconvolution"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Denoising"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/defaultValue",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "The default value of the input. For properties that expect a literal, the default is a literal value, for properties that expect an object, it's an ID reference to one of the current values."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Default value"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#fundingSource",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Link to an organization funding a software/component"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Funding source"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+      {
+        "@id": "http://www.w3.org/2002/07/owl#topObjectProperty"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#hasAcknowledgements",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "String with the people, organizations and other contributors acknowledged by the authors."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Has acknowledgements"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#resolutionShape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#resolution"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#ExecutableNotebook",
+    "@type": [
+      "http://www.w3.org/ns/shacl#NodeShape",
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "An object representing an executable notebook such as Jupyter Notebook"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Executable Notebook"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#property": [
+      {
+        "@id": "http://schema.org/Thing-description"
+      },
+      {
+        "@id": "http://schema.org/Thing-url"
+      },
+      {
+        "@id": "http://schema.org/Thing-name"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/distribution",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A downloadable form of this dataset, at a specific location, in a specific format."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Distribution"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#PyTorch_2_2",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "PyTorch 2.2"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/description",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A description of the item."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Description"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/isBasedOn",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A resource from which this work is derived or from which it is a modification or adaption."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Is based on"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#runnableExample",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "A runnable example of the software component"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Runnable example"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/Person-givenName",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/givenName"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/image",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "An image of the item."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Image"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Windows",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#OperatingSystemEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Windows"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#ModelGeneration3d",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "3d model generation"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#SceneReconstruction"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#FeatureTaggerRule",
+    "@type": [
+      "http://www.w3.org/ns/shacl#SPARQLRule"
+    ],
+    "http://www.w3.org/ns/shacl#construct": [
+      {
+        "@value": "\n    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n    PREFIX schema: <http://schema.org/>\n    PREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\t\t\tCONSTRUCT {\n\t\t\t\t$this schema:featureList ?parentFeatureLabel .\n                $this schema:featureList ?feature .\n\t\t\t}\n\t\t\tWHERE {\n\t\t\t\t$this schema:featureList ?feature .\n                ?featureClass rdfs:label ?feature .\n\t\t\t\t?featureClass skos:broader ?parentFeature.\n                ?parentFeature rdfs:label ?parentFeatureLabel .\n\t\t\t}\n\t\t\t"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#description": [
+      {
+        "@value": "This shape is used to extend the initial tagging of a software with it's higher level tags, for ease of retrieval/filtering"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#name": [
+      {
+        "@value": "Feature tagger"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#hasOutput",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Property that expresses what the outputs of a model are"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Has output"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Python",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ComputerLanguageEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Python"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/applicationCategory",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Type of software application, e.g. 'Plugin, gui, desktop app, library'."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Application category"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#MatLab",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ComputerLanguageEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "MATLAB"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#IllustrativeImage",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ImageObjectTagEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "illustrative image"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#hasSoftwareImage",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Function to link a function with its corresponding container"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Has software image"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/Person-affiliation",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/affiliation"
+      }
+    ]
+  },
+  {
+    "@id": "https://biomedit.ch/rdf/sphn-schema/dmib#hasPhysicalQuantity",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Property to indicate the physical quantity of the input or output of a dataset specification"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Has physical quantity"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#CurvatureEstimation",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Curvature estimation"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#SceneReconstruction"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/isAccessibleForFree",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A flag to signal that the item, event, or place is accessible for free."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Is accessible for free"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Tensorflow_1_5",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Tensorflow 1.5"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Visualization",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Visualization"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Drawing"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#Any",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ImagingModalityEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Any"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#datasetFormat",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "The format of the dataset. For example, dicom, nifti, tiff, png, jpg, etc."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Dataset format"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#fairLevel",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A score of 1-5 rating the Findability, Accessibility, Interoperability and Reusability of a piece of software based on the presence of certain properties for an instance of software"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "FAIR Level"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#SurfaceParameterisation",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Surface parameterisation"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#MeshGeneration"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#ProcessorRequirementsEnum",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Enumeration class for processor requirements"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Processor Requirements Enumeration"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#EnumerationType"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/Thing-image",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#class": [
+      {
+        "@id": "http://schema.org/ImageObject"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/image"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#NoneProcessorRequirement",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#ProcessorRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "None"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/CreativeWork-datePublished",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#date"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/datePublished"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#ImageObject",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "An image of the software, typically a screenshot, before/after or a logo."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Image object"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://schema.org/Intangible"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#hasPhysicalQuantityShape",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "https://biomedit.ch/rdf/sphn-schema/dmib#hasPhysicalQuantity"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/dateCreated",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "The date on which the repository was created."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Date created"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#AffiliationEnum",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Enumeration class for affiliation"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Affiliation Enumeration"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#EnumerationType"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#hasExecutableNotebook",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Property that links a software component with an executable notebook (e.g., Jupyter notebook)."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Has executable notebook"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#PyTorch_2_0",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "PyTorch 2.0"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/okn/o/sd#SoftwareImage",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class",
+      "http://www.w3.org/ns/shacl#NodeShape"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "An image that virtualizes the functionality of a given software. For example, a Docker container."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Software Image"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://w3id.org/okn/o/sd#Software"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#property": [
+      {
+        "@id": "http://schema.org/Thing-description"
+      },
+      {
+        "@id": "https://w3id.org/okn/o/sd#SoftwareImage-availableInRegistry"
+      },
+      {
+        "@id": "http://schema.org/Thing-name"
+      },
+      {
+        "@id": "http://schema.org/SoftwareApplication-softwareVersion"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#ImageEnhancement",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Image enhancement"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#Drawing"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#SceneReconstruction",
+    "@type": [
+      "https://imaging-plaza.epfl.ch/ontology#FeatureEnum"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Scene reconstruction"
+      }
+    ]
+  },
+  {
+    "@id": "http://schema.org/Organization-legalName",
+    "@type": [
+      "http://www.w3.org/ns/shacl#PropertyShape"
+    ],
+    "http://www.w3.org/ns/shacl#datatype": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#minCount": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://www.w3.org/ns/shacl#path": [
+      {
+        "@id": "http://schema.org/legalName"
+      }
+    ]
+  },
+  {
+    "@id": "https://imaging-plaza.epfl.ch/ontology#ImagingModalityEnum",
+    "@type": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Enumeration class for imaging modality"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Imaging Modality Enumeration"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://imaging-plaza.epfl.ch/ontology#EnumerationType"
+      }
+    ]
+  }
+]

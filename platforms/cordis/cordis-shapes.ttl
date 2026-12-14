@@ -1,0 +1,421 @@
+@prefix cordis: <https://openpulse.science/ontology/platforms/cordis#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — EU CORDIS / EURIO (s66:)
+# ---------------------------------------------------------
+# Open shapes (sh:closed false, zero sh:minCount) validating verbatim
+# CORDIS / EURIO RDF and JSON-LD payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/cordis#"}}
+
+cordis:ProjectShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Project ;
+    sh:closed false ;
+    rdfs:label "CORDIS Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO Project entities."@en ;
+    sh:property [ sh:path cordis:rcn ; sh:name "rcn" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:abstract ; sh:name "abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:keyword ; sh:name "keyword" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:projectStatus ; sh:name "projectStatus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:duration ; sh:name "duration" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:startDate ; sh:name "startDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:endDate ; sh:name "endDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:signatureDate ; sh:name "signatureDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:terminationDate ; sh:name "terminationDate" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:doi ; sh:name "doi" ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:url ; sh:name "url" ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ] ) ] ;
+    sh:property [ sh:path cordis:hasAcronym ; sh:name "hasAcronym" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:AcronymShape ] ;
+    sh:property [ sh:path cordis:isFundedBy ; sh:name "isFundedBy" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:GrantShape ] ;
+    sh:property [ sh:path cordis:hasTotalCost ; sh:name "hasTotalCost" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:MonetaryAmountShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:hasInvolvedParty ; sh:name "hasInvolvedParty" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasResult ; sh:name "hasResult" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:ResultShape ] ;
+    sh:property [ sh:path cordis:hasEuroSciVocClassification ; sh:name "hasEuroSciVocClassification" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:ConceptShape ] .
+
+cordis:GrantShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Grant ;
+    sh:closed false ;
+    rdfs:label "CORDIS Grant Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO Grant entities."@en ;
+    sh:property [ sh:path cordis:rcn ; sh:name "rcn" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:duration ; sh:name "duration" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:startDate ; sh:name "startDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:endDate ; sh:name "endDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:funds ; sh:name "funds" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:ProjectShape ] ;
+    sh:property [ sh:path cordis:hasFundingAmount ; sh:name "hasFundingAmount" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:MonetaryAmountShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:hasBeneficiary ; sh:name "hasBeneficiary" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:OrganisationRoleShape ] ;
+    sh:property [ sh:path cordis:hasPayment ; sh:name "hasPayment" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:GrantPaymentShape ] ;
+    sh:property [ sh:path cordis:isDisbursedBy ; sh:name "isDisbursedBy" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingAgencyShape ] ;
+    sh:property [ sh:path cordis:hasFundingSchemeProgramme ; sh:name "hasFundingSchemeProgramme" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingSchemeShape ] ;
+    sh:property [ sh:path cordis:hasFundingSchemeCall ; sh:name "hasFundingSchemeCall" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingSchemeShape ] ;
+    sh:property [ sh:path cordis:hasFundingSchemeType ; sh:name "hasFundingSchemeType" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingSchemeShape ] ;
+    sh:property [ sh:path cordis:hasFundingSchemeTopic ; sh:name "hasFundingSchemeTopic" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingSchemeShape ] .
+
+cordis:GrantPaymentShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:GrantPayment ;
+    sh:closed false ;
+    rdfs:label "CORDIS GrantPayment Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO GrantPayment entities."@en ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:isPaymentOf ; sh:name "isPaymentOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:GrantShape ] ;
+    sh:property [ sh:path cordis:hasPaymentAmount ; sh:name "hasPaymentAmount" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:MonetaryAmountShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:hasRecipient ; sh:name "hasRecipient" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:OrganisationRoleShape ] .
+
+cordis:OrganisationShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Organisation ;
+    sh:closed false ;
+    rdfs:label "CORDIS Organisation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO Organisation entities."@en ;
+    sh:property [ sh:path cordis:rcn ; sh:name "rcn" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:legalName ; sh:name "legalName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:vatNumber ; sh:name "vatNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:url ; sh:name "url" ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ] ) ] ;
+    sh:property [ sh:path cordis:hasAcronym ; sh:name "hasAcronym" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:AcronymShape ] ;
+    sh:property [ sh:path cordis:hasSite ; sh:name "hasSite" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:SiteShape ] ;
+    sh:property [ sh:path cordis:hasRole ; sh:name "hasRole" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:OrganisationRoleShape ] .
+
+cordis:ForProfitOrganisationShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:ForProfitOrganisation ;
+    sh:closed false ;
+    rdfs:label "CORDIS ForProfitOrganisation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ForProfitOrganisation entities."@en ;
+    sh:node cordis:OrganisationShape .
+
+cordis:SMEShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:SME ;
+    sh:closed false ;
+    rdfs:label "CORDIS SME Shape"@en ;
+    rdfs:comment "Open SHACL shape validating SME entities."@en ;
+    sh:node cordis:OrganisationShape .
+
+cordis:ResearchOrganisationShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:ResearchOrganisation ;
+    sh:closed false ;
+    rdfs:label "CORDIS ResearchOrganisation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ResearchOrganisation entities."@en ;
+    sh:node cordis:OrganisationShape .
+
+cordis:HigherOrSecondaryEducationShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:HigherOrSecondaryEducation ;
+    sh:closed false ;
+    rdfs:label "CORDIS HigherOrSecondaryEducation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating HigherOrSecondaryEducation entities."@en ;
+    sh:node cordis:OrganisationShape .
+
+cordis:PublicBodyShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:PublicBody ;
+    sh:closed false ;
+    rdfs:label "CORDIS PublicBody Shape"@en ;
+    rdfs:comment "Open SHACL shape validating PublicBody entities."@en ;
+    sh:node cordis:OrganisationShape .
+
+cordis:FundingAgencyShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:FundingAgency ;
+    sh:closed false ;
+    rdfs:label "CORDIS FundingAgency Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EURIO FundingAgency entities."@en ;
+    sh:property [ sh:path cordis:legalName ; sh:name "legalName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:implements ; sh:name "implements" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingSchemeShape ] ;
+    sh:property [ sh:path cordis:disburses ; sh:name "disburses" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:GrantShape ] .
+
+cordis:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Person ;
+    sh:closed false ;
+    rdfs:label "CORDIS Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EURIO Person entities."@en ;
+    sh:property [ sh:path cordis:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:givenName ; sh:name "givenName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:familyName ; sh:name "familyName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:fullName ; sh:name "fullName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:email ; sh:name "email" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:telephone ; sh:name "telephone" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:orcidId ; sh:name "orcidId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:hasRole ; sh:name "hasRole" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:PersonRoleShape ] .
+
+cordis:PersonRoleShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:PersonRole ;
+    sh:closed false ;
+    rdfs:label "CORDIS PersonRole Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EURIO PersonRole entities."@en ;
+    sh:property [ sh:path cordis:roleLabel ; sh:name "roleLabel" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:startDate ; sh:name "startDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:endDate ; sh:name "endDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:isRoleOf ; sh:name "isRoleOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:PersonShape ] ;
+    sh:property [ sh:path cordis:isInvolvedIn ; sh:name "isInvolvedIn" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:ProjectShape ] .
+
+cordis:OrganisationRoleShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:OrganisationRole ;
+    sh:closed false ;
+    rdfs:label "CORDIS OrganisationRole Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO OrganisationRole entities."@en ;
+    sh:property [ sh:path cordis:roleLabel ; sh:name "roleLabel" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:order ; sh:name "order" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:startDate ; sh:name "startDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:endDate ; sh:name "endDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:isRoleOf ; sh:name "isRoleOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:OrganisationShape ] ;
+    sh:property [ sh:path cordis:isInvolvedIn ; sh:name "isInvolvedIn" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:ProjectShape ] ;
+    sh:property [ sh:path cordis:isBeneficiaryOf ; sh:name "isBeneficiaryOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:GrantShape ] ;
+    sh:property [ sh:path cordis:isRecipientOf ; sh:name "isRecipientOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:GrantPaymentShape ] .
+
+cordis:ResultShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Result ;
+    sh:closed false ;
+    rdfs:label "CORDIS Result Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO Result entities."@en ;
+    sh:property [ sh:path cordis:rcn ; sh:name "rcn" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:language ; sh:name "language" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:url ; sh:name "url" ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ] ) ] ;
+    sh:property [ sh:path cordis:isResultOf ; sh:name "isResultOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:ProjectShape ] .
+
+cordis:ProjectDeliverableShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:ProjectDeliverable ;
+    sh:closed false ;
+    rdfs:label "CORDIS ProjectDeliverable Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO ProjectDeliverable entities."@en ;
+    sh:node cordis:ResultShape ;
+    sh:property [ sh:path cordis:hasResultType ; sh:name "hasResultType" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:ConceptShape ] .
+
+cordis:DeliverableShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Deliverable ;
+    sh:closed false ;
+    rdfs:label "CORDIS Deliverable Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS Deliverable entities."@en ;
+    sh:node cordis:ProjectDeliverableShape .
+
+cordis:ProjectPublicationShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:ProjectPublication ;
+    sh:closed false ;
+    rdfs:label "CORDIS ProjectPublication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO ProjectPublication entities."@en ;
+    sh:node cordis:ResultShape ;
+    sh:property [ sh:path cordis:doi ; sh:name "doi" ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:author ; sh:name "author" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:publishedYear ; sh:name "publishedYear" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:journalTitle ; sh:name "journalTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:journalNumber ; sh:name "journalNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:publishedPages ; sh:name "publishedPages" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:isbn ; sh:name "isbn" ; sh:datatype xsd:string ] .
+
+cordis:PublicationShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Publication ;
+    sh:closed false ;
+    rdfs:label "CORDIS Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS Publication entities."@en ;
+    sh:node cordis:ProjectPublicationShape .
+
+cordis:JournalPaperShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:JournalPaper ;
+    sh:closed false ;
+    rdfs:label "CORDIS JournalPaper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS JournalPaper entities."@en ;
+    sh:node cordis:ProjectPublicationShape .
+
+cordis:ProceedingsPaperShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:ProceedingsPaper ;
+    sh:closed false ;
+    rdfs:label "CORDIS ProceedingsPaper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS ProceedingsPaper entities."@en ;
+    sh:node cordis:ProjectPublicationShape .
+
+cordis:BookShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Book ;
+    sh:closed false ;
+    rdfs:label "CORDIS Book Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS Book entities."@en ;
+    sh:node cordis:ProjectPublicationShape .
+
+cordis:BookChapterShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:BookChapter ;
+    sh:closed false ;
+    rdfs:label "CORDIS BookChapter Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS BookChapter entities."@en ;
+    sh:node cordis:ProjectPublicationShape .
+
+cordis:ThesisDissertationShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:ThesisDissertation ;
+    sh:closed false ;
+    rdfs:label "CORDIS ThesisDissertation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS ThesisDissertation entities."@en ;
+    sh:node cordis:ProjectPublicationShape .
+
+cordis:ProjectReportSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:ProjectReportSummary ;
+    sh:closed false ;
+    rdfs:label "CORDIS ProjectReportSummary Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO ProjectReportSummary entities."@en ;
+    sh:node cordis:ResultShape ;
+    sh:property [ sh:path cordis:abstract ; sh:name "abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:periodNumber ; sh:name "periodNumber" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:periodFrom ; sh:name "periodFrom" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:periodTo ; sh:name "periodTo" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:workPerformed ; sh:name "workPerformed" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:finalResults ; sh:name "finalResults" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+cordis:FundingSchemeShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:FundingScheme ;
+    sh:closed false ;
+    rdfs:label "CORDIS FundingScheme Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO FundingScheme entities."@en ;
+    sh:property [ sh:path cordis:rcn ; sh:name "rcn" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:code ; sh:name "code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:keyword ; sh:name "keyword" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:duration ; sh:name "duration" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:startDate ; sh:name "startDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:endDate ; sh:name "endDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:hasFundingAmount ; sh:name "hasFundingAmount" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:MonetaryAmountShape ] ;
+    sh:property [ sh:path cordis:isImplementedBy ; sh:name "isImplementedBy" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingAgencyShape ] ;
+    sh:property [ sh:path cordis:hasFundingSchemeCategory ; sh:name "hasFundingSchemeCategory" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:ConceptShape ] ;
+    sh:property [ sh:path cordis:isSubSchemeOf ; sh:name "isSubSchemeOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingSchemeShape ] ;
+    sh:property [ sh:path cordis:hasSubScheme ; sh:name "hasSubScheme" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingSchemeShape ] ;
+    sh:property [ sh:path cordis:hasRelatedScheme ; sh:name "hasRelatedScheme" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingSchemeShape ] ;
+    sh:property [ sh:path cordis:hasGrant ; sh:name "hasGrant" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:GrantShape ] .
+
+cordis:ProgrammeDivisionShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:ProgrammeDivision ;
+    sh:closed false ;
+    rdfs:label "CORDIS ProgrammeDivision Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS ProgrammeDivision entities."@en ;
+    sh:node cordis:FundingSchemeShape .
+
+cordis:AcronymShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Acronym ;
+    sh:closed false ;
+    rdfs:label "CORDIS Acronym Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO Acronym nodes."@en ;
+    sh:property [ sh:path cordis:shortForm ; sh:name "shortForm" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:definition ; sh:name "definition" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:isAcronymOf ; sh:name "isAcronymOf" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+cordis:SiteShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Site ;
+    sh:closed false ;
+    rdfs:label "CORDIS Site Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO physical Site entities."@en ;
+    sh:property [ sh:path cordis:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:email ; sh:name "email" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:telephone ; sh:name "telephone" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:isSiteOf ; sh:name "isSiteOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:OrganisationShape ] ;
+    sh:property [ sh:path cordis:hasAddress ; sh:name "hasAddress" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:PostalAddressShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:hasCoordinates ; sh:name "hasCoordinates" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:CoordinatesShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:hasGeographicalLocation ; sh:name "hasGeographicalLocation" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+cordis:PostalAddressShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:PostalAddress ;
+    sh:closed false ;
+    rdfs:label "CORDIS PostalAddress Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO PostalAddress entities."@en ;
+    sh:property [ sh:path cordis:fullAddress ; sh:name "fullAddress" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:streetAddress ; sh:name "streetAddress" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:postalCode ; sh:name "postalCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:postOfficeBoxNumber ; sh:name "postOfficeBoxNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:addressLocality ; sh:name "addressLocality" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:addressCountry ; sh:name "addressCountry" ; sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:BlankNodeOrIRI ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] .
+
+cordis:CoordinatesShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Coordinates ;
+    sh:closed false ;
+    rdfs:label "CORDIS Coordinates Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO WGS84 Coordinates nodes."@en ;
+    sh:property [ sh:path cordis:latitude ; sh:name "latitude" ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:longitude ; sh:name "longitude" ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] .
+
+cordis:AdministrativeAreaShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:AdministrativeArea ;
+    sh:closed false ;
+    rdfs:label "CORDIS AdministrativeArea Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO NUTS AdministrativeArea entities."@en ;
+    sh:property [ sh:path cordis:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:hasEUCountryCode ; sh:name "hasEUCountryCode" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasISOCountryCode ; sh:name "hasISOCountryCode" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasNUTS0code ; sh:name "hasNUTS0code" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasNUTS1code ; sh:name "hasNUTS1code" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasNUTS2code ; sh:name "hasNUTS2code" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasNUTS-2code ; sh:name "hasNUTS-2code" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasNUTS3code ; sh:name "hasNUTS3code" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+cordis:CountryShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Country ;
+    sh:closed false ;
+    rdfs:label "CORDIS Country Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO Country entities."@en ;
+    sh:property [ sh:path cordis:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:hasEUCountryCode ; sh:name "hasEUCountryCode" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasISOCountryCode ; sh:name "hasISOCountryCode" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasNUTS0code ; sh:name "hasNUTS0code" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+cordis:MonetaryAmountShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:MonetaryAmount ;
+    sh:closed false ;
+    rdfs:label "CORDIS MonetaryAmount Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO MonetaryAmount nodes."@en ;
+    sh:property [ sh:path cordis:value ; sh:name "value" ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:currency ; sh:name "currency" ; sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:BlankNodeOrIRI ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] .
+
+cordis:ConceptShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Concept ;
+    sh:closed false ;
+    rdfs:label "CORDIS Concept Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EuroSciVoc and CORDIS classification Concept nodes."@en ;
+    sh:property [ sh:path cordis:prefLabel ; sh:name "prefLabel" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] .

@@ -1,0 +1,1268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/huggingface/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - Hugging Face Hub API",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/huggingface#.",
+  "x-platform": "huggingface",
+  "x-ontology-prefix": "huggingFace",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/huggingface#",
+  "$defs": {
+    "AccountTypeEnumeration": {
+      "type": "string",
+      "title": "Hugging Face Account Type Enumeration",
+      "description": "Wire values of huggingFace:type on User and Organization overview objects.",
+      "enum": [
+        "org",
+        "user"
+      ]
+    },
+    "BaseModelRelationEnumeration": {
+      "type": "string",
+      "title": "Hugging Face Base Model Relation Enumeration",
+      "description": "Wire values of huggingFace:base_model_relation in model CardData.",
+      "enum": [
+        "adapter",
+        "finetune",
+        "merge",
+        "quantized"
+      ]
+    },
+    "GatedModeEnumeration": {
+      "type": "string",
+      "title": "Hugging Face Gated Mode Enumeration",
+      "description": "String wire values observed for huggingFace:gated when access gating is enabled (or stringified false).",
+      "enum": [
+        "auto",
+        "false",
+        "manual"
+      ]
+    },
+    "ModalityTagEnumeration": {
+      "type": "string",
+      "title": "Hugging Face Modality Tag Enumeration",
+      "description": "Structured 'modality:<kind>' wire values emitted inside huggingFace:tags on Dataset payloads.",
+      "enum": [
+        "modality:audio",
+        "modality:image",
+        "modality:multimodal",
+        "modality:tabular",
+        "modality:text",
+        "modality:video"
+      ]
+    },
+    "SpaceSdkEnumeration": {
+      "type": "string",
+      "title": "Hugging Face Space SDK Enumeration",
+      "description": "Wire values of huggingFace:sdk on Space and CardData payloads.",
+      "enum": [
+        "docker",
+        "gradio",
+        "static",
+        "streamlit"
+      ]
+    },
+    "SpaceStageEnumeration": {
+      "type": "string",
+      "title": "Hugging Face Space Runtime Stage Enumeration",
+      "description": "Wire values of huggingFace:stage under SpaceRuntime on GET /api/spaces/{repo_id}.",
+      "enum": [
+        "APP_STARTING",
+        "BUILDING",
+        "BUILD_ERROR",
+        "CONFIG_ERROR",
+        "DELETING",
+        "NO_APP_FILE",
+        "PAUSED",
+        "RUNNING",
+        "RUNNING_BUILDING",
+        "RUNTIME_ERROR",
+        "SLEEPING",
+        "STOPPED"
+      ]
+    },
+    "CardData": {
+      "type": "object",
+      "title": "Hugging Face CardData",
+      "additionalProperties": true,
+      "properties": {
+        "app_file": {
+          "type": "string",
+          "description": "Entrypoint script path of a Gradio or Streamlit Space in cardData (e.g. 'app.py')."
+        },
+        "app_port": {
+          "type": "integer",
+          "description": "Exposed container HTTP port configured in a Docker Space's cardData."
+        },
+        "base_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Upstream model repository slug(s) or external URL(s) from which a model was fine-tuned, quantized, adapted, or merged (string or array of strings on cardData)."
+        },
+        "base_model_relation": {
+          "type": "string",
+          "enum": [
+            "finetune",
+            "adapter",
+            "merge",
+            "quantized"
+          ],
+          "description": "Derivation relationship kind to base_model ('finetune', 'adapter', 'merge', or 'quantized')."
+        },
+        "citation": {
+          "type": "string",
+          "description": "BibTeX citation text on a Dataset or CardData."
+        },
+        "configs": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Named dataset subset configuration descriptors in cardData (config_name projects to pulse:configuration)."
+        },
+        "dataset_info": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Structured dataset schema block (features, splits, download_size, dataset_size, config_name) on Dataset or CardData."
+        },
+        "datasets": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Hub dataset repository slugs referenced by a Model (training data in cardData) or used by a Space (top-level or cardData)."
+        },
+        "duplicated_from": {
+          "type": "string",
+          "description": "Upstream Space slug from which this Space was duplicated."
+        },
+        "extra_gated_fields": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Required form fields dictionary for requesting access to a gated repository in cardData."
+        },
+        "extra_gated_prompt": {
+          "type": "string",
+          "description": "Custom access-request prompt shown to users on gated models/datasets in cardData."
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "BCP-47 / ISO-639 natural language code(s) covered by a Model or Dataset in cardData (e.g. 'en', 'fr', 'multilingual'). | TRAP: Natural spoken/written language -> map to pulse:language, NEVER schema:programmingLanguage."
+        },
+        "library_name": {
+          "type": "string",
+          "description": "Primary ML software library used to load or run the model (e.g. 'transformers', 'diffusers', 'timm', 'peft', 'gguf')."
+        },
+        "license": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "SPDX or Hub license slug declared in cardData (e.g. 'apache-2.0', 'mit', 'cc-by-4.0', 'llama3.1', 'other')."
+        },
+        "license_link": {
+          "type": "string",
+          "description": "URL or relative file path to custom license text in cardData."
+        },
+        "license_name": {
+          "type": "string",
+          "description": "Custom license name declared in cardData when license is 'other'."
+        },
+        "metrics": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Evaluation metric identifiers declared in cardData (e.g. 'accuracy', 'f1', 'bleu')."
+        },
+        "models": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Hub model repository slugs used or showcased by a Space (top-level or cardData)."
+        },
+        "paperswithcode_id": {
+          "type": "string",
+          "description": "Papers With Code slug linking a Model or Dataset to its benchmark entry."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the Space is pinned on its owner's Hub profile via cardData."
+        },
+        "pipeline_tag": {
+          "type": "string",
+          "description": "Primary ML task tag of a Model (e.g. 'text-generation', 'image-classification', 'automatic-speech-recognition')."
+        },
+        "pretty_name": {
+          "type": "string",
+          "description": "Human-readable dataset or model title declared in cardData."
+        },
+        "sdk": {
+          "type": "string",
+          "description": "Interactive application framework SDK of a Space ('gradio', 'streamlit', 'docker', or 'static')."
+        },
+        "sdk_version": {
+          "type": "string",
+          "description": "Pinned SDK version string declared in a Space's cardData."
+        },
+        "short_description": {
+          "type": "string",
+          "description": "One-line tagline declared in a Space's cardData."
+        },
+        "size_categories": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Dataset row-count bucket labels in cardData (e.g. '10K<n<100K', '1M<n<10M')."
+        },
+        "tags": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Array of categorization and structured prefix tags on a Model, Dataset, or Space (including framework tags like 'pytorch'/'jax', 'arxiv:<id>', 'license:<spdx>', 'dataset:<slug>', 'base_model:<slug>', 'modality:<kind>', 'region:<code>')."
+        },
+        "task_categories": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Dataset task category labels in cardData (e.g. 'question-answering', 'text-classification')."
+        },
+        "task_ids": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Fine-grained ML task identifiers in cardData."
+        }
+      },
+      "description": "Parsed YAML frontmatter metadata object returned under cardData on a Model, Dataset, or Space."
+    },
+    "Collection": {
+      "type": "object",
+      "title": "Hugging Face Collection",
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Description text of a Collection."
+        },
+        "lastUpdated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when a Collection was most recently updated."
+        },
+        "owner": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Owning User or Organization object on a Collection."
+        },
+        "position": {
+          "type": "integer",
+          "description": "Display sort index of a Collection on its owner's profile."
+        },
+        "private": {
+          "type": "boolean",
+          "description": "Whether the Model, Dataset, Space, or Collection is private (boolean)."
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL slug identifier of a social Post or Collection."
+        },
+        "theme": {
+          "type": "string",
+          "description": "UI accent theme color name of a Collection."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of a Paper or Collection."
+        },
+        "upvotes": {
+          "type": "integer",
+          "description": "Community upvote count on a Paper or Collection."
+        }
+      },
+      "description": "Curated collection of models, datasets, Spaces, or papers returned by GET /api/collections/{namespace}/{slug}-{id}."
+    },
+    "Dataset": {
+      "type": "object",
+      "title": "Hugging Face Dataset",
+      "additionalProperties": true,
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "Immutable 24-character hexadecimal MongoDB ObjectId assigned internally by the Hugging Face Hub across renames."
+        },
+        "author": {
+          "type": "string",
+          "description": "Owning user or organization namespace handle string on Model, Dataset, or Space (or author account on Post)."
+        },
+        "cardData": {
+          "$ref": "#/$defs/CardData",
+          "description": "Parsed YAML frontmatter object extracted from the repository's README.md model/dataset/Space card."
+        },
+        "citation": {
+          "type": "string",
+          "description": "BibTeX citation text on a Dataset or CardData."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Hub repository or account was created."
+        },
+        "dataset_info": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Structured dataset schema block (features, splits, download_size, dataset_size, config_name) on Dataset or CardData."
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "Whether the repository has been disabled by Hub moderation or its owner."
+        },
+        "downloads": {
+          "type": "integer",
+          "description": "Rolling 30-day download count for a Model or Dataset."
+        },
+        "downloadsAllTime": {
+          "type": "integer",
+          "description": "Cumulative all-time download count for a Model or Dataset (returned when expand[]=downloadsAllTime)."
+        },
+        "gated": {
+          "description": "Access-gating state on a Model or Dataset: boolean false when ungated, or string 'auto' / 'manual' when users must accept license terms or request approval. | TRAP: Polymorphic wire type on HF Hub HTTP JSON! Returns boolean false when open, or string 'auto' / 'manual' (and occasionally string 'false') when gated. Never validate as pure xsd:boolean on raw wire payloads; coerce 'auto'/'manual'/true -> true^^xsd:boolean and false/'false' -> false^^xsd:boolean for pulse:gated."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical Hub repository slug '<namespace>/<name>' (on Model, Dataset, Space) or arXiv identifier 'YYMM.NNNNN' (on Paper)."
+        },
+        "lastModified": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp of the most recent commit or metadata modification on a Model, Dataset, or Space."
+        },
+        "likes": {
+          "type": "integer",
+          "description": "Number of user likes received by a Model, Dataset, or Space. | TRAP: Map to pulse:likeCount, NEVER pulse:repositoryStars (Open Pulse keeps HF likes distinct from GitHub/GitLab stars)."
+        },
+        "paperswithcode_id": {
+          "type": "string",
+          "description": "Papers With Code slug linking a Model or Dataset to its benchmark entry."
+        },
+        "private": {
+          "type": "boolean",
+          "description": "Whether the Model, Dataset, Space, or Collection is private (boolean)."
+        },
+        "sha": {
+          "type": "string",
+          "description": "40-character hexadecimal Git HEAD commit SHA-1 of the repository."
+        },
+        "siblings": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SiblingFile"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SiblingFile"
+              }
+            }
+          ],
+          "description": "List of SiblingFile entries enumerating files committed to the repository (length maps to pulse:fileCount)."
+        },
+        "spaces": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Hub Space repository slugs referencing a Model or Dataset (returned when expanded)."
+        },
+        "tags": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Array of categorization and structured prefix tags on a Model, Dataset, or Space (including framework tags like 'pytorch'/'jax', 'arxiv:<id>', 'license:<spdx>', 'dataset:<slug>', 'base_model:<slug>', 'modality:<kind>', 'region:<code>')."
+        },
+        "trendingScore": {
+          "type": "number",
+          "description": "Recent engagement velocity score computed by Hugging Face Hub."
+        },
+        "usedStorage": {
+          "type": "integer",
+          "description": "Total repository storage footprint in bytes across Git and LFS/Xet objects."
+        },
+        "xetEnabled": {
+          "type": "boolean",
+          "description": "Whether Xet chunk-deduplicated storage is enabled on the repository."
+        }
+      },
+      "description": "Dataset repository resource returned by GET /api/datasets/{repo_id} and GET /api/datasets."
+    },
+    "Model": {
+      "type": "object",
+      "title": "Hugging Face Model",
+      "additionalProperties": true,
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "Immutable 24-character hexadecimal MongoDB ObjectId assigned internally by the Hugging Face Hub across renames."
+        },
+        "author": {
+          "type": "string",
+          "description": "Owning user or organization namespace handle string on Model, Dataset, or Space (or author account on Post)."
+        },
+        "cardData": {
+          "$ref": "#/$defs/CardData",
+          "description": "Parsed YAML frontmatter object extracted from the repository's README.md model/dataset/Space card."
+        },
+        "config": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Parsed config.json architecture and tokenizer summary object on a Model."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Hub repository or account was created."
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "Whether the repository has been disabled by Hub moderation or its owner."
+        },
+        "downloads": {
+          "type": "integer",
+          "description": "Rolling 30-day download count for a Model or Dataset."
+        },
+        "downloadsAllTime": {
+          "type": "integer",
+          "description": "Cumulative all-time download count for a Model or Dataset (returned when expand[]=downloadsAllTime)."
+        },
+        "gated": {
+          "description": "Access-gating state on a Model or Dataset: boolean false when ungated, or string 'auto' / 'manual' when users must accept license terms or request approval. | TRAP: Polymorphic wire type on HF Hub HTTP JSON! Returns boolean false when open, or string 'auto' / 'manual' (and occasionally string 'false') when gated. Never validate as pure xsd:boolean on raw wire payloads; coerce 'auto'/'manual'/true -> true^^xsd:boolean and false/'false' -> false^^xsd:boolean for pulse:gated."
+        },
+        "gguf": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "GGUF quantized model metadata dictionary (total, architecture, context_length) on a Model."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical Hub repository slug '<namespace>/<name>' (on Model, Dataset, Space) or arXiv identifier 'YYMM.NNNNN' (on Paper)."
+        },
+        "inferenceProviderMapping": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Map of third-party serverless inference providers serving the Model."
+        },
+        "lastModified": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp of the most recent commit or metadata modification on a Model, Dataset, or Space."
+        },
+        "library_name": {
+          "type": "string",
+          "description": "Primary ML software library used to load or run the model (e.g. 'transformers', 'diffusers', 'timm', 'peft', 'gguf')."
+        },
+        "likes": {
+          "type": "integer",
+          "description": "Number of user likes received by a Model, Dataset, or Space. | TRAP: Map to pulse:likeCount, NEVER pulse:repositoryStars (Open Pulse keeps HF likes distinct from GitHub/GitLab stars)."
+        },
+        "modelId": {
+          "type": "string",
+          "description": "Legacy alias of id ('<namespace>/<name>') returned alongside id on GET /api/models/{repo_id}."
+        },
+        "paperswithcode_id": {
+          "type": "string",
+          "description": "Papers With Code slug linking a Model or Dataset to its benchmark entry."
+        },
+        "pipeline_tag": {
+          "type": "string",
+          "description": "Primary ML task tag of a Model (e.g. 'text-generation', 'image-classification', 'automatic-speech-recognition')."
+        },
+        "private": {
+          "type": "boolean",
+          "description": "Whether the Model, Dataset, Space, or Collection is private (boolean)."
+        },
+        "safetensors": {
+          "$ref": "#/$defs/SafetensorsInfo",
+          "description": "Safetensors parameter count and dtype breakdown object on a Model."
+        },
+        "sha": {
+          "type": "string",
+          "description": "40-character hexadecimal Git HEAD commit SHA-1 of the repository."
+        },
+        "siblings": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SiblingFile"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SiblingFile"
+              }
+            }
+          ],
+          "description": "List of SiblingFile entries enumerating files committed to the repository (length maps to pulse:fileCount)."
+        },
+        "spaces": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Hub Space repository slugs referencing a Model or Dataset (returned when expanded)."
+        },
+        "tags": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Array of categorization and structured prefix tags on a Model, Dataset, or Space (including framework tags like 'pytorch'/'jax', 'arxiv:<id>', 'license:<spdx>', 'dataset:<slug>', 'base_model:<slug>', 'modality:<kind>', 'region:<code>')."
+        },
+        "transformersInfo": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Auto-model class, pipeline tag, and processor metadata detected for Transformers models."
+        },
+        "trendingScore": {
+          "type": "number",
+          "description": "Recent engagement velocity score computed by Hugging Face Hub."
+        },
+        "usedStorage": {
+          "type": "integer",
+          "description": "Total repository storage footprint in bytes across Git and LFS/Xet objects."
+        },
+        "xetEnabled": {
+          "type": "boolean",
+          "description": "Whether Xet chunk-deduplicated storage is enabled on the repository."
+        }
+      },
+      "description": "Machine learning model repository resource returned by GET /api/models/{repo_id} and GET /api/models."
+    },
+    "Organization": {
+      "type": "object",
+      "title": "Hugging Face Organization",
+      "additionalProperties": true,
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "Immutable 24-character hexadecimal MongoDB ObjectId assigned internally by the Hugging Face Hub across renames."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Profile avatar image URL (or Hub-relative '/avatars/...' path) on a User or Organization."
+        },
+        "details": {
+          "type": "string",
+          "description": "Free-text biography or organizational description on a User or Organization overview."
+        },
+        "fullname": {
+          "type": "string",
+          "description": "Human-readable display name on a Hugging Face User or Organization overview."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical Hub repository slug '<namespace>/<name>' (on Model, Dataset, Space) or arXiv identifier 'YYMM.NNNNN' (on Paper)."
+        },
+        "isVerified": {
+          "type": "boolean",
+          "description": "Whether Hugging Face has verified the Organization namespace."
+        },
+        "name": {
+          "type": "string",
+          "description": "Account handle/slug on User or Organization overview payloads, or author display name on PaperAuthor."
+        },
+        "numBuckets": {
+          "type": "integer",
+          "description": "Count of Hub storage buckets owned by the User or Organization."
+        },
+        "numDatasets": {
+          "type": "integer",
+          "description": "Number of public datasets owned by the User or Organization."
+        },
+        "numDiscussions": {
+          "type": "integer",
+          "description": "Number of community discussions participated in by the User or Organization."
+        },
+        "numFollowers": {
+          "type": "integer",
+          "description": "Number of Hub users following the User or Organization."
+        },
+        "numKernels": {
+          "type": "integer",
+          "description": "Count of Hub compute kernels owned by the User or Organization."
+        },
+        "numModels": {
+          "type": "integer",
+          "description": "Number of public models owned by the User or Organization."
+        },
+        "numPapers": {
+          "type": "integer",
+          "description": "Number of arXiv papers claimed by the User or associated with the Organization."
+        },
+        "numSpaces": {
+          "type": "integer",
+          "description": "Number of public Spaces owned by the User or Organization."
+        },
+        "numUsers": {
+          "type": "integer",
+          "description": "Number of member users belonging to an Organization."
+        },
+        "plan": {
+          "type": "string",
+          "description": "Subscription tier of an Organization (e.g. 'team', 'enterprise', 'academia')."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "org",
+            "user"
+          ],
+          "description": "Account namespace discriminator ('user' or 'org')."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "Alias of isVerified on Organization overview payloads."
+        }
+      },
+      "description": "Public organization namespace resource returned by GET /api/organizations/{org}/overview and embedded organization summaries."
+    },
+    "Paper": {
+      "type": "object",
+      "title": "Hugging Face Paper",
+      "additionalProperties": true,
+      "properties": {
+        "aiKeywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "AI-extracted topical keywords on a Hugging Face Paper card."
+        },
+        "aiSummary": {
+          "type": "string",
+          "description": "AI-generated concise summary (TL;DR) on a Hugging Face Paper card."
+        },
+        "authors": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PaperAuthor"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PaperAuthor"
+              }
+            }
+          ],
+          "description": "Ordered list of PaperAuthor objects on a Paper."
+        },
+        "githubRepo": {
+          "type": "string",
+          "description": "Associated GitHub repository URL linked from a Hugging Face Paper card."
+        },
+        "githubStars": {
+          "type": "integer",
+          "description": "Cached star count of the Paper's linked GitHub repository."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical Hub repository slug '<namespace>/<name>' (on Model, Dataset, Space) or arXiv identifier 'YYMM.NNNNN' (on Paper)."
+        },
+        "isAuthorParticipating": {
+          "type": "boolean",
+          "description": "Whether a verified paper author has participated in the Hugging Face Paper discussion thread."
+        },
+        "linkedDatasets": {
+          "description": "Hub datasets linked to a Paper (repo slugs or summary objects)."
+        },
+        "linkedModels": {
+          "description": "Hub models linked to a Paper (repo slugs or summary objects)."
+        },
+        "linkedSpaces": {
+          "description": "Hub Spaces linked to a Paper (repo slugs or summary objects)."
+        },
+        "numComments": {
+          "type": "integer",
+          "description": "Number of discussion comments on a Paper or social Post."
+        },
+        "organization": {
+          "$ref": "#/$defs/Organization",
+          "description": "Hub Organization associated with a Paper."
+        },
+        "paper": {
+          "$ref": "#/$defs/Paper",
+          "description": "Nested Paper object returned inside Daily Papers list items."
+        },
+        "projectPage": {
+          "type": "string",
+          "description": "External project webpage URL linked from a Hugging Face Paper card."
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC publication timestamp on a Paper or social Post."
+        },
+        "submittedBy": {
+          "$ref": "#/$defs/User",
+          "description": "Hub User account that submitted the Paper to Daily Papers."
+        },
+        "submittedOnDailyAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when a Paper was featured on Hugging Face Daily Papers."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Abstract text of an arXiv Paper on Hugging Face Papers."
+        },
+        "thumbnail": {
+          "type": "string",
+          "description": "Preview thumbnail image URL of a Paper."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of a Paper or Collection."
+        },
+        "upvotes": {
+          "type": "integer",
+          "description": "Community upvote count on a Paper or Collection."
+        }
+      },
+      "description": "arXiv or Daily Papers scholarly article record returned by GET /api/papers/{arxiv_id} and GET /api/daily_papers."
+    },
+    "PaperAuthor": {
+      "type": "object",
+      "title": "Hugging Face Paper Author",
+      "additionalProperties": true,
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "Immutable 24-character hexadecimal MongoDB ObjectId assigned internally by the Hugging Face Hub across renames."
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "Whether a PaperAuthor entry is hidden from the Paper card header."
+        },
+        "name": {
+          "type": "string",
+          "description": "Account handle/slug on User or Organization overview payloads, or author display name on PaperAuthor."
+        },
+        "user": {
+          "$ref": "#/$defs/User",
+          "description": "Claimed Hub User object nested on a PaperAuthor (or username handle string inside that nested user block)."
+        }
+      },
+      "description": "Author entry nested under paper.authors[] on GET /api/papers/{arxiv_id}, pairing an author display name with an optional claimed Hub user object."
+    },
+    "Post": {
+      "type": "object",
+      "title": "Hugging Face Social Post",
+      "additionalProperties": true,
+      "properties": {
+        "author": {
+          "type": "string",
+          "description": "Owning user or organization namespace handle string on Model, Dataset, or Space (or author account on Post)."
+        },
+        "content": {
+          "type": "string",
+          "description": "Plain-text or Markdown body of a social Post."
+        },
+        "mentions": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Accounts mentioned in a social Post."
+        },
+        "numComments": {
+          "type": "integer",
+          "description": "Number of discussion comments on a Paper or social Post."
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC publication timestamp on a Paper or social Post."
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL slug identifier of a social Post or Collection."
+        },
+        "totalUniqueImpressions": {
+          "type": "integer",
+          "description": "Unique view impression count on a social Post."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when a Post was last edited."
+        }
+      },
+      "description": "Social feed post resource published by a Hugging Face Hub account."
+    },
+    "SafetensorsInfo": {
+      "type": "object",
+      "title": "Hugging Face Safetensors Metadata",
+      "additionalProperties": true,
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Map of tensor data type names (e.g. 'BF16', 'F16', 'F32', 'I8') to parameter counts in SafetensorsInfo."
+        },
+        "total": {
+          "type": "integer",
+          "description": "Total parameter count across all tensors in SafetensorsInfo."
+        }
+      },
+      "description": "Nested safetensors parameter count and per-dtype breakdown block returned under safetensors on GET /api/models/{repo_id}."
+    },
+    "SiblingFile": {
+      "type": "object",
+      "title": "Hugging Face Sibling File",
+      "additionalProperties": true,
+      "properties": {
+        "blobId": {
+          "type": "string",
+          "description": "Git blob identifier of a SiblingFile."
+        },
+        "lfs": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Git LFS pointer object ({sha256, size, pointerSize}) on LFS-backed SiblingFile items (count maps to pulse:lfsObjectCount)."
+        },
+        "rfilename": {
+          "type": "string",
+          "description": "Repository-relative file path of a SiblingFile (e.g. 'README.md', 'model.safetensors', 'config.json')."
+        },
+        "size": {
+          "type": "integer",
+          "description": "Size of a SiblingFile in bytes (present when expand[]=siblings with file metadata)."
+        }
+      },
+      "description": "Repository file manifest entry returned under siblings[] on GET /api/{models,datasets,spaces}/{repo_id}."
+    },
+    "Space": {
+      "type": "object",
+      "title": "Hugging Face Space",
+      "additionalProperties": true,
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "Immutable 24-character hexadecimal MongoDB ObjectId assigned internally by the Hugging Face Hub across renames."
+        },
+        "author": {
+          "type": "string",
+          "description": "Owning user or organization namespace handle string on Model, Dataset, or Space (or author account on Post)."
+        },
+        "cardData": {
+          "$ref": "#/$defs/CardData",
+          "description": "Parsed YAML frontmatter object extracted from the repository's README.md model/dataset/Space card."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Hub repository or account was created."
+        },
+        "datasets": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Hub dataset repository slugs referenced by a Model (training data in cardData) or used by a Space (top-level or cardData)."
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "Whether the repository has been disabled by Hub moderation or its owner."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical Hub repository slug '<namespace>/<name>' (on Model, Dataset, Space) or arXiv identifier 'YYMM.NNNNN' (on Paper)."
+        },
+        "lastModified": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp of the most recent commit or metadata modification on a Model, Dataset, or Space."
+        },
+        "likes": {
+          "type": "integer",
+          "description": "Number of user likes received by a Model, Dataset, or Space. | TRAP: Map to pulse:likeCount, NEVER pulse:repositoryStars (Open Pulse keeps HF likes distinct from GitHub/GitLab stars)."
+        },
+        "models": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Hub model repository slugs used or showcased by a Space (top-level or cardData)."
+        },
+        "private": {
+          "type": "boolean",
+          "description": "Whether the Model, Dataset, Space, or Collection is private (boolean)."
+        },
+        "runtime": {
+          "$ref": "#/$defs/SpaceRuntime",
+          "description": "Nested SpaceRuntime status and compute hardware block on GET /api/spaces/{repo_id}."
+        },
+        "sdk": {
+          "type": "string",
+          "enum": [
+            "gradio",
+            "streamlit",
+            "docker",
+            "static"
+          ],
+          "description": "Interactive application framework SDK of a Space ('gradio', 'streamlit', 'docker', or 'static')."
+        },
+        "sha": {
+          "type": "string",
+          "description": "40-character hexadecimal Git HEAD commit SHA-1 of the repository."
+        },
+        "siblings": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SiblingFile"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SiblingFile"
+              }
+            }
+          ],
+          "description": "List of SiblingFile entries enumerating files committed to the repository (length maps to pulse:fileCount)."
+        },
+        "subdomain": {
+          "type": "string",
+          "description": "Assigned *.hf.space host subdomain for a Space."
+        },
+        "tags": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Array of categorization and structured prefix tags on a Model, Dataset, or Space (including framework tags like 'pytorch'/'jax', 'arxiv:<id>', 'license:<spdx>', 'dataset:<slug>', 'base_model:<slug>', 'modality:<kind>', 'region:<code>')."
+        },
+        "trendingScore": {
+          "type": "number",
+          "description": "Recent engagement velocity score computed by Hugging Face Hub."
+        },
+        "usedStorage": {
+          "type": "integer",
+          "description": "Total repository storage footprint in bytes across Git and LFS/Xet objects."
+        }
+      },
+      "description": "Hosted interactive demo application repository returned by GET /api/spaces/{repo_id} and GET /api/spaces."
+    },
+    "SpaceRuntime": {
+      "type": "object",
+      "title": "Hugging Face Space Runtime",
+      "additionalProperties": true,
+      "properties": {
+        "hardware": {
+          "description": "Active compute hardware tier of a SpaceRuntime (e.g. 'cpu-basic', 't4-small', 'a10g-small', or nested {current, requested} object on detailed endpoints)."
+        },
+        "requestedHardware": {
+          "type": "string",
+          "description": "Owner-requested compute hardware tier on a SpaceRuntime."
+        },
+        "sleepTime": {
+          "type": "integer",
+          "description": "Inactivity timeout in seconds before a Space enters SLEEPING stage."
+        },
+        "stage": {
+          "type": "string",
+          "description": "Lifecycle execution stage of a SpaceRuntime (e.g. 'RUNNING', 'SLEEPING', 'BUILDING', 'PAUSED', 'RUNTIME_ERROR')."
+        }
+      },
+      "description": "Nested runtime status and hardware allocation block returned under runtime on GET /api/spaces/{repo_id}."
+    },
+    "User": {
+      "type": "object",
+      "title": "Hugging Face User",
+      "additionalProperties": true,
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "Immutable 24-character hexadecimal MongoDB ObjectId assigned internally by the Hugging Face Hub across renames."
+        },
+        "affiliation": {
+          "type": "string",
+          "description": "Affiliation string attached to a claimed author User block on a Paper."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Profile avatar image URL (or Hub-relative '/avatars/...' path) on a User or Organization."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Hub repository or account was created."
+        },
+        "details": {
+          "type": "string",
+          "description": "Free-text biography or organizational description on a User or Organization overview."
+        },
+        "fullname": {
+          "type": "string",
+          "description": "Human-readable display name on a Hugging Face User or Organization overview."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical Hub repository slug '<namespace>/<name>' (on Model, Dataset, Space) or arXiv identifier 'YYMM.NNNNN' (on Paper)."
+        },
+        "isPro": {
+          "type": "boolean",
+          "description": "Whether the Hugging Face User holds an active PRO subscription."
+        },
+        "name": {
+          "type": "string",
+          "description": "Account handle/slug on User or Organization overview payloads, or author display name on PaperAuthor."
+        },
+        "numBuckets": {
+          "type": "integer",
+          "description": "Count of Hub storage buckets owned by the User or Organization."
+        },
+        "numDatasets": {
+          "type": "integer",
+          "description": "Number of public datasets owned by the User or Organization."
+        },
+        "numDiscussions": {
+          "type": "integer",
+          "description": "Number of community discussions participated in by the User or Organization."
+        },
+        "numFollowers": {
+          "type": "integer",
+          "description": "Number of Hub users following the User or Organization."
+        },
+        "numFollowing": {
+          "type": "integer",
+          "description": "Number of Hub accounts followed by the User."
+        },
+        "numKernels": {
+          "type": "integer",
+          "description": "Count of Hub compute kernels owned by the User or Organization."
+        },
+        "numLikes": {
+          "type": "integer",
+          "description": "Number of repositories liked by the User."
+        },
+        "numModels": {
+          "type": "integer",
+          "description": "Number of public models owned by the User or Organization."
+        },
+        "numPapers": {
+          "type": "integer",
+          "description": "Number of arXiv papers claimed by the User or associated with the Organization."
+        },
+        "numSpaces": {
+          "type": "integer",
+          "description": "Number of public Spaces owned by the User or Organization."
+        },
+        "numUpvotes": {
+          "type": "integer",
+          "description": "Number of paper/post upvotes associated with the User."
+        },
+        "orgs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Organization"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Organization"
+              }
+            }
+          ],
+          "description": "Organizations to which a User belongs on GET /api/users/{username}/overview."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "user",
+            "org"
+          ],
+          "description": "Account namespace discriminator ('user' or 'org')."
+        },
+        "user": {
+          "type": "string",
+          "description": "Claimed Hub User object nested on a PaperAuthor (or username handle string inside that nested user block)."
+        }
+      },
+      "description": "Public user account resource returned by GET /api/users/{username}/overview and embedded user summaries on papers, posts, and collections."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data.graphplaza.com/wikidata-ontology/schemas/p279.schema.json",
+  "title": "Wikidata subclass edge",
+  "description": "A wdt:P279 (subclass of) edge: subject is a subclass of object.",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "type": "string",
+      "format": "uri"
+    },
+    "object": {
+      "type": "string",
+      "format": "uri"
+    }
+  },
+  "required": [
+    "subject",
+    "object"
+  ]
+}

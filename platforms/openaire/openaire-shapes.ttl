@@ -1,0 +1,736 @@
+@prefix openAire: <https://openpulse.science/ontology/platforms/openaire#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — OpenAIRE Graph Data Model v11.x & Graph API Wire Schema
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, devoid of sh:minCount) so raw
+# upstream payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/openaire#"}}
+# validate directly with zero key renaming.
+
+openAire:ResearchProductShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:ResearchProduct ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE ResearchProduct Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE Graph API /researchProducts and JSONL dump records across all 4 product kinds."@en ;
+    sh:property [ sh:path openAire:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:originalIds ; sh:name "originalIds" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAire:pids ;
+        sh:name "pids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:PidShape
+    ] ;
+    sh:property [ sh:path openAire:mainTitle ; sh:name "mainTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:subTitle ; sh:name "subTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:descriptions ; sh:name "descriptions" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAire:publicationDate ;
+        sh:name "publicationDate" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:embargoEndDate ;
+        sh:name "embargoEndDate" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:dateOfCollection ; sh:name "dateOfCollection" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:lastUpdateTimestamp ; sh:name "lastUpdateTimestamp" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:type ; sh:name "type" ; sh:datatype xsd:string ; sh:in ( "publication" "dataset" "software" "other" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:language ;
+        sh:name "language" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ControlledFieldShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:countries ;
+        sh:name "countries" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ControlledFieldShape
+    ] ;
+    sh:property [
+        sh:path openAire:subjects ;
+        sh:name "subjects" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:SubjectShape
+    ] ;
+    sh:property [
+        sh:path openAire:authors ;
+        sh:name "authors" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:AuthorShape
+    ] ;
+    sh:property [ sh:path openAire:contributors ; sh:name "contributors" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAire:bestAccessRight ;
+        sh:name "bestAccessRight" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:BestAccessRightShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:indicators ;
+        sh:name "indicators" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:IndicatorsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:instances ;
+        sh:name "instances" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:InstanceShape
+    ] ;
+    sh:property [ sh:path openAire:isGreen ; sh:name "isGreen" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:isInDiamondJournal ; sh:name "isInDiamondJournal" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:openAccessColor ; sh:name "openAccessColor" ; sh:datatype xsd:string ; sh:in ( "gold" "green" "hybrid" "bronze" "diamond" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:publiclyFunded ;
+        sh:name "publiclyFunded" ;
+        sh:or (
+            [ sh:datatype xsd:boolean ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:container ;
+        sh:name "container" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ContainerShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:projects ;
+        sh:name "projects" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ProjectShape
+    ] ;
+    sh:property [
+        sh:path openAire:organizations ;
+        sh:name "organizations" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:OrganizationShape
+    ] ;
+    sh:property [
+        sh:path openAire:datasources ;
+        sh:name "datasources" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:DataSourceShape
+    ] ;
+    sh:property [ sh:path openAire:formats ; sh:name "formats" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:coverages ; sh:name "coverages" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:sources ; sh:name "sources" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:size ; sh:name "size" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:version ; sh:name "version" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:geolocation ;
+        sh:name "geolocation" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:GeoLocationShape
+    ] ;
+    sh:property [ sh:path openAire:codeRepositoryUrl ; sh:name "codeRepositoryUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:programmingLanguage ; sh:name "programmingLanguage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:documentationUrl ; sh:name "documentationUrl" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:tool ; sh:name "tool" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:contactPerson ; sh:name "contactPerson" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:contactGroup ; sh:name "contactGroup" ; sh:datatype xsd:string ] .
+
+openAire:PublicationShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Publication ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE Publication records (type='publication')."@en ;
+    sh:node openAire:ResearchProductShape ;
+    sh:property [
+        sh:path openAire:container ;
+        sh:name "container" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ContainerShape ;
+        sh:maxCount 1
+    ] .
+
+openAire:DatasetShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Dataset ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Dataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE Dataset records (type='dataset')."@en ;
+    sh:node openAire:ResearchProductShape ;
+    sh:property [ sh:path openAire:size ; sh:name "size" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:version ; sh:name "version" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:geolocation ;
+        sh:name "geolocation" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:GeoLocationShape
+    ] .
+
+openAire:SoftwareShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Software ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Software Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE Software records (type='software')."@en ;
+    sh:node openAire:ResearchProductShape ;
+    sh:property [ sh:path openAire:codeRepositoryUrl ; sh:name "codeRepositoryUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:programmingLanguage ; sh:name "programmingLanguage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:documentationUrl ; sh:name "documentationUrl" ; sh:datatype xsd:string ] .
+
+openAire:OtherResearchProductShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:OtherResearchProduct ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE OtherResearchProduct Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE OtherResearchProduct records (type='other')."@en ;
+    sh:node openAire:ResearchProductShape ;
+    sh:property [ sh:path openAire:tool ; sh:name "tool" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:contactPerson ; sh:name "contactPerson" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:contactGroup ; sh:name "contactGroup" ; sh:datatype xsd:string ] .
+
+openAire:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Organization ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE /organizations records."@en ;
+    sh:property [ sh:path openAire:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:originalIds ; sh:name "originalIds" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAire:pids ;
+        sh:name "pids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:PidShape
+    ] ;
+    sh:property [ sh:path openAire:legalName ; sh:name "legalName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:legalShortName ; sh:name "legalShortName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:alternativeNames ; sh:name "alternativeNames" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:websiteUrl ; sh:name "websiteUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:country ;
+        sh:name "country" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ControlledFieldShape ;
+        sh:maxCount 1
+    ] .
+
+openAire:ProjectShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Project ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE /projects funded grant records."@en ;
+    sh:property [ sh:path openAire:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:originalIds ; sh:name "originalIds" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAire:pids ;
+        sh:name "pids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:PidShape
+    ] ;
+    sh:property [ sh:path openAire:code ; sh:name "code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:acronym ; sh:name "acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:callIdentifier ; sh:name "callIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:summary ; sh:name "summary" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:startDate ;
+        sh:name "startDate" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:endDate ;
+        sh:name "endDate" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:websiteUrl ; sh:name "websiteUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:openAccessMandateForPublications ; sh:name "openAccessMandateForPublications" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:openAccessMandateForDataset ; sh:name "openAccessMandateForDataset" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:fundings ;
+        sh:name "fundings" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:FundingShape
+    ] ;
+    sh:property [
+        sh:path openAire:granted ;
+        sh:name "granted" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:GrantedShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:h2020Programmes ;
+        sh:name "h2020Programmes" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:H2020ProgrammeShape
+    ] ;
+    sh:property [
+        sh:path openAire:subjects ;
+        sh:name "subjects" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:SubjectShape
+    ] ;
+    sh:property [ sh:path openAire:relOrganizationId ; sh:name "relOrganizationId" ; sh:datatype xsd:string ] .
+
+openAire:DataSourceShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:DataSource ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE DataSource Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE /dataSources repository and journal records."@en ;
+    sh:property [ sh:path openAire:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:originalIds ; sh:name "originalIds" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAire:pids ;
+        sh:name "pids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:PidShape
+    ] ;
+    sh:property [ sh:path openAire:officialName ; sh:name "officialName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:englishName ; sh:name "englishName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:websiteUrl ; sh:name "websiteUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:logoUrl ; sh:name "logoUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:openaireCompatibility ; sh:name "openaireCompatibility" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:dataSourceTypeName ; sh:name "dataSourceTypeName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:versioning ; sh:name "versioning" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:contentTypes ; sh:name "contentTypes" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:odLanguages ; sh:name "odLanguages" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:pidSystems ; sh:name "pidSystems" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAire:subjects ;
+        sh:name "subjects" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:SubjectShape
+    ] ;
+    sh:property [
+        sh:path openAire:journal ;
+        sh:name "journal" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ContainerShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:relOrganizationId ; sh:name "relOrganizationId" ; sh:datatype xsd:string ] .
+
+openAire:CommunityShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Community ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Community Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE research community and infrastructure records."@en ;
+    sh:property [ sh:path openAire:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:acronym ; sh:name "acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:zenodoCommunity ; sh:name "zenodoCommunity" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:subjects ;
+        sh:name "subjects" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:SubjectShape
+    ] .
+
+openAire:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Person ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating disambiguated OpenAIRE Person records."@en ;
+    sh:property [ sh:path openAire:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:givenName ; sh:name "givenName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:familyName ; sh:name "familyName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:alternativeNames ; sh:name "alternativeNames" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:biography ; sh:name "biography" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:consent ; sh:name "consent" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:pids ;
+        sh:name "pids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:PidShape
+    ] .
+
+openAire:AuthorShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Author ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Author Slot Shape"@en ;
+    rdfs:comment "Open SHACL shape validating researchProduct.authors[] slots."@en ;
+    sh:property [ sh:path openAire:fullName ; sh:name "fullName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:surname ; sh:name "surname" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:rank ; sh:name "rank" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:pid ;
+        sh:name "pid" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:PidShape ;
+        sh:maxCount 1
+    ] .
+
+openAire:InstanceShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Instance ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Instance Shape"@en ;
+    rdfs:comment "Open SHACL shape validating researchProduct.instances[] hosting items."@en ;
+    sh:property [ sh:path openAire:urls ; sh:name "urls" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:publicationDate ;
+        sh:name "publicationDate" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:refereed ; sh:name "refereed" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:accessRight ;
+        sh:name "accessRight" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:BestAccessRightShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:pids ;
+        sh:name "pids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:PidShape
+    ] ;
+    sh:property [
+        sh:path openAire:alternateIdentifiers ;
+        sh:name "alternateIdentifiers" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:PidShape
+    ] ;
+    sh:property [
+        sh:path openAire:hostedBy ;
+        sh:name "hostedBy" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:KeyValueShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:collectedFrom ;
+        sh:name "collectedFrom" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:KeyValueShape ;
+        sh:maxCount 1
+    ] .
+
+openAire:PidShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Pid ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Pid Shape"@en ;
+    rdfs:comment "Open SHACL shape validating {scheme, value} persistent identifier objects."@en ;
+    sh:property [ sh:path openAire:scheme ; sh:name "scheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAire:SubjectShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Subject ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Subject Shape"@en ;
+    rdfs:comment "Open SHACL shape validating subjects[] items."@en ;
+    sh:property [
+        sh:path openAire:subject ;
+        sh:name "subject" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ControlledFieldShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:scheme ; sh:name "scheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:provenance ;
+        sh:name "provenance" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ProvenanceShape ;
+        sh:maxCount 1
+    ] .
+
+openAire:BestAccessRightShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:BestAccessRight ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE BestAccessRight Shape"@en ;
+    rdfs:comment "Open SHACL shape validating bestAccessRight and instance.accessRight objects."@en ;
+    sh:property [ sh:path openAire:code ; sh:name "code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:scheme ; sh:name "scheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:openAccessRoute ; sh:name "openAccessRoute" ; sh:datatype xsd:string ; sh:in ( "gold" "green" "hybrid" "bronze" "diamond" ) ; sh:maxCount 1 ] .
+
+openAire:IndicatorsShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Indicators ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Indicators Shape"@en ;
+    rdfs:comment "Open SHACL shape validating researchProduct.indicators."@en ;
+    sh:property [
+        sh:path openAire:citationImpact ;
+        sh:name "citationImpact" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:MeasureShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:usageCounts ;
+        sh:name "usageCounts" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:MeasureShape ;
+        sh:maxCount 1
+    ] .
+
+openAire:MeasureShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Measure ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Measure Shape"@en ;
+    rdfs:comment "Open SHACL shape validating BIP! citationImpact and usageCounts blocks."@en ;
+    sh:property [
+        sh:path openAire:citationCount ;
+        sh:name "citationCount" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:citationClass ; sh:name "citationClass" ; sh:datatype xsd:string ; sh:in ( "C1" "C2" "C3" "C4" "C5" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:influence ;
+        sh:name "influence" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:influenceClass ; sh:name "influenceClass" ; sh:datatype xsd:string ; sh:in ( "C1" "C2" "C3" "C4" "C5" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:popularity ;
+        sh:name "popularity" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:popularityClass ; sh:name "popularityClass" ; sh:datatype xsd:string ; sh:in ( "C1" "C2" "C3" "C4" "C5" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:impulse ;
+        sh:name "impulse" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:impulseClass ; sh:name "impulseClass" ; sh:datatype xsd:string ; sh:in ( "C1" "C2" "C3" "C4" "C5" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:downloads ; sh:name "downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:views ; sh:name "views" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+openAire:ContainerShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Container ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Container Shape"@en ;
+    rdfs:comment "Open SHACL shape validating publication.container and dataSource.journal objects."@en ;
+    sh:property [ sh:path openAire:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:issnPrinted ; sh:name "issnPrinted" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:issnOnline ; sh:name "issnOnline" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:issnLinking ; sh:name "issnLinking" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:vol ; sh:name "vol" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:iss ; sh:name "iss" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:sp ; sh:name "sp" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:ep ; sh:name "ep" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:edition ; sh:name "edition" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:conferencePlace ; sh:name "conferencePlace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:conferenceDate ; sh:name "conferenceDate" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAire:GeoLocationShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:GeoLocation ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE GeoLocation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating dataset.geolocation[] items."@en ;
+    sh:property [ sh:path openAire:point ; sh:name "point" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:box ; sh:name "box" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:place ; sh:name "place" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAire:FundingShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Funding ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Funding Shape"@en ;
+    rdfs:comment "Open SHACL shape validating project.fundings[] items."@en ;
+    sh:property [ sh:path openAire:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:shortName ; sh:name "shortName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:jurisdiction ; sh:name "jurisdiction" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:fundingStream ;
+        sh:name "fundingStream" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:FundingStreamShape ;
+        sh:maxCount 1
+    ] .
+
+openAire:FundingStreamShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:FundingStream ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE FundingStream Shape"@en ;
+    rdfs:comment "Open SHACL shape validating funding.fundingStream objects."@en ;
+    sh:property [ sh:path openAire:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAire:GrantedShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Granted ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Granted Amount Shape"@en ;
+    rdfs:comment "Open SHACL shape validating project.granted financial blocks."@en ;
+    sh:property [ sh:path openAire:currency ; sh:name "currency" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:fundedAmount ;
+        sh:name "fundedAmount" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:totalCost ;
+        sh:name "totalCost" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+openAire:H2020ProgrammeShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:H2020Programme ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE H2020Programme Shape"@en ;
+    rdfs:comment "Open SHACL shape validating project.h2020Programmes[] items."@en ;
+    sh:property [ sh:path openAire:code ; sh:name "code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAire:ControlledFieldShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:ControlledField ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE ControlledField Shape"@en ;
+    rdfs:comment "Open SHACL shape validating {code, label, scheme, value} controlled value objects."@en ;
+    sh:property [ sh:path openAire:code ; sh:name "code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:scheme ; sh:name "scheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:provenance ;
+        sh:name "provenance" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ProvenanceShape ;
+        sh:maxCount 1
+    ] .
+
+openAire:ProvenanceShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Provenance ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Provenance Shape"@en ;
+    rdfs:comment "Open SHACL shape validating {provenance, trust} blocks."@en ;
+    sh:property [ sh:path openAire:provenance ; sh:name "provenance" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:trust ; sh:name "trust" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAire:KeyValueShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:KeyValue ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE KeyValue Reference Shape"@en ;
+    rdfs:comment "Open SHACL shape validating {key, value} entity references (hostedBy, collectedFrom)."@en ;
+    sh:property [ sh:path openAire:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAire:RelationshipShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Relationship ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Relationship Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE Graph inter-entity relationship records."@en ;
+    sh:property [ sh:path openAire:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:target ; sh:name "target" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:relType ;
+        sh:name "relType" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:RelTypeShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:provenance ;
+        sh:name "provenance" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ProvenanceShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:validated ; sh:name "validated" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+openAire:RelTypeShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:RelType ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE RelType Shape"@en ;
+    rdfs:comment "Open SHACL shape validating relationship.relType ({name, type})."@en ;
+    sh:property [ sh:path openAire:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

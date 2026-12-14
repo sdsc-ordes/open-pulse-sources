@@ -1,0 +1,1680 @@
+@prefix crossRef: <https://openpulse.science/ontology/platforms/crossref#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix cito: <http://purl.org/spar/cito/> .
+@prefix frapo: <http://purl.org/cerif/frapo/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix prism: <http://prismstandard.org/namespaces/basic/2.1/> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix reteCx: <https://w3id.org/rete/crossref#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Crossref REST API v1 & Public Data File Wire Schema
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/crossref#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Crossref API" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim kebab-case and uppercase JSON wire payloads of the Crossref REST API (GET /works/{doi}) and the Crossref Public Data File for DOI-registered scholarly works, contributors, affiliations, Crossref Funder Registry awards, licenses, Crossmark assertions, and outbound bibliographic references, aligned to Rete Crossref, FaBiO, CiTO, PRISM, FRAPO, and Open Pulse." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://api.crossref.org/>, <https://www.crossref.org/documentation/schema-library/>, <https://w3id.org/rete/crossref#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (Source-faithful API / dump entities)
+# ---------------------------------------------------------
+
+crossRef:Work a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref Work"@en ;
+    skos:definition "DOI-registered scholarly record returned under message by GET /works/{doi} and in the Crossref Public Data File (journal articles, proceedings papers, book chapters, preprints, datasets, grants, peer reviews, standards)."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle, fabio:Work ;
+    skos:exactMatch reteCx:Work .
+
+crossRef:Contributor a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref Contributor"@en ;
+    skos:definition "Contributor entry inside work.author[], work.editor[], work.chair[], or work.translator[] carrying given/family/name strings, ORCID URL, authenticated-orcid flag, sequence ('first'/'additional'), and affiliation[] list."@en ;
+    rdfs:subClassOf foaf:Agent ;
+    skos:closeMatch reteCx:Agent, reteCx:Contribution, schema:Person .
+
+crossRef:Affiliation a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref Affiliation"@en ;
+    skos:definition "Affiliation entry inside contributor.affiliation[] or work.institution[] carrying organization name and optional disambiguated ROR/ISNI/Wikidata identifiers in id[]."@en ;
+    skos:closeMatch org:Organization .
+
+crossRef:AffiliationIdentifier a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref Affiliation Identifier"@en ;
+    skos:definition "Structured organization identifier ({id, id-type, asserted-by}) inside affiliation.id[] or funder.id[] (e.g. id-type 'ROR' or 'DOI')."@en .
+
+crossRef:Funder a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref Funder"@en ;
+    skos:definition "Funding agency entry in work.funder[] carrying Crossref Funder Registry DOI (prefix 10.13039), funder name, doi-asserted-by, and award[] grant numbers."@en ;
+    rdfs:subClassOf org:Organization, frapo:FundingAgency ;
+    skos:exactMatch reteCx:Funder .
+
+crossRef:Assertion a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref Crossmark Assertion"@en ;
+    skos:definition "Publisher-deposited Crossmark metadata assertion entry in work.assertion[] (e.g. peer-review history, conflict-of-interest, funding, data availability)."@en .
+
+crossRef:License a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref License"@en ;
+    skos:definition "Time-bounded license entry in work.license[] carrying license URL, start DateParts, delay-in-days from publication, and content-version ('vor', 'am', 'tdm', 'unspecified')."@en .
+
+crossRef:Reference a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref Bibliographic Reference"@en ;
+    skos:definition "Outbound citation entry in work.reference[] carrying per-reference key, matched or publisher-deposited cited DOI, doi-asserted-by, unstructured raw citation string, and structured journal/volume/page/year fields."@en ;
+    rdfs:subClassOf bibo:BibliographicReference ;
+    skos:exactMatch reteCx:Reference .
+
+crossRef:Link a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref Full-Text Link"@en ;
+    skos:definition "Full-text or text-and-data-mining resource link in work.link[] carrying URL, MIME content-type, content-version, and intended-application ('text-mining', 'similarity-checking', 'syndication')."@en .
+
+crossRef:DateParts a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref DateParts Object"@en ;
+    skos:definition "Crossref partial-date structure ({date-parts: [[YYYY, MM?, DD?]], date-time, timestamp}) used across issued, published, published-print, published-online, accepted, created, deposited, and indexed."@en .
+
+crossRef:ClinicalTrialNumber a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref Clinical Trial Number"@en ;
+    skos:definition "Clinical trial linkage entry in work.clinical-trial-number[] carrying trial identifier, trial registry DOI, and trial relation stage ('preResults', 'results', 'postResults')."@en .
+
+crossRef:TypedIdentifier a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref Typed ISSN/ISBN"@en ;
+    skos:definition "Media-typed serial or book identifier entry ({value, type}) inside work.issn-type[] or work.isbn-type[] ('print', 'electronic', 'linking')."@en .
+
+crossRef:Update a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref Crossmark Update"@en ;
+    skos:definition "Correction, erratum, retraction, or withdrawal linkage in work.update-to[] or work.updated-by[] ({DOI, type, label, source, updated})."@en .
+
+crossRef:ContentDomain a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref Content Domain"@en ;
+    skos:definition "Crossmark content-domain object ({domain: [...], crossmark-restriction: bool}) governing domain restriction on publisher landing pages."@en .
+
+crossRef:Event a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref Conference Event"@en ;
+    skos:definition "Event descriptor in work.event for conference proceedings and papers (name, acronym, location, number, start, end, sponsor, theme)."@en .
+
+crossRef:JournalIssue a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref Embedded Journal Issue"@en ;
+    skos:definition "Nested work.journal-issue descriptor carrying issue number and issue-level published-print / published-online dates."@en .
+
+crossRef:ResourceLinks a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref Resource Links"@en ;
+    skos:definition "Nested work.resource container holding primary.URL (the canonical resolution URL registered in the DOI handle system)."@en .
+
+crossRef:PrimaryResource a rdfs:Class, owl:Class ;
+    skos:prefLabel "Crossref Primary Resource Link"@en ;
+    skos:definition "Nested work.resource.primary object holding URL."@en .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Upstream Wire Field Names
+# ---------------------------------------------------------
+
+# --- Core Identity, Registration & Container Properties ---
+
+crossRef:DOI a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DOI"@en ;
+    skos:definition "Bare Digital Object Identifier of a Work (e.g. '10.1038/nphys1170'), Crossref Funder Registry DOI (prefix '10.13039/...') on Funder, cited DOI on Reference, or target DOI on Update."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteCx:doi, pulse:doi, datacite:doi ;
+    skos:editorialNote "On Reference, crossRef:DOI is the cited work's DOI (matching reteCx:citedDOI) and maps to pulse:references via https://doi.org/{doi}."@en .
+
+crossRef:URL a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "URL"@en ;
+    skos:definition "Canonical https://doi.org/... URL on Work, license document URL on License, full-text endpoint URL on Link, assertion link on Assertion, or primary resolution landing page on PrimaryResource."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteCx:landingPage .
+
+crossRef:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Crossref kebab-case work type on Work (e.g. 'journal-article', 'proceedings-article', 'book-chapter', 'posted-content', 'dataset'), media type ('print'/'electronic') on TypedIdentifier, or update/trial type on Update and ClinicalTrialNumber."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:type ;
+    skos:exactMatch reteCx:workType ;
+    skos:closeMatch pulse:publicationType .
+
+crossRef:subtype a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subtype"@en ;
+    skos:definition "Posted-content subtype on preprints/working papers (e.g. 'preprint', 'working-paper', 'letter', 'report')."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string .
+
+crossRef:prefix a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prefix"@en ;
+    skos:definition "DOI registrant prefix namespace (e.g. '10.1038', '10.1145')."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteCx:prefix .
+
+crossRef:member a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "member"@en ;
+    skos:definition "Crossref member identifier of the depositing organization/publisher."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteCx:memberId .
+
+crossRef:source a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "Metadata registration source ('Crossref') on Work or update assertion source ('publisher') on Update."@en ;
+    rdfs:range xsd:string .
+
+crossRef:score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "score"@en ;
+    skos:definition "Search relevance score returned by Crossref REST /works?query=... queries."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:double .
+
+crossRef:alternative-id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "alternative-id"@en ;
+    skos:definition "Publisher-assigned internal article or manuscript identifiers."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string .
+
+crossRef:aliases a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "aliases"@en ;
+    skos:definition "Alias DOIs redirected to this primary DOI in Crossref."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string .
+
+crossRef:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Title array of the Work (JSON array of strings in Crossref REST)."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name, schema:headline ;
+    skos:exactMatch reteCx:title .
+
+crossRef:subtitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subtitle"@en ;
+    skos:definition "Subtitle array of the Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf prism:subtitle ;
+    skos:exactMatch reteCx:subtitle .
+
+crossRef:short-title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "short-title"@en ;
+    skos:definition "Abbreviated title array of the Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string .
+
+crossRef:original-title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "original-title"@en ;
+    skos:definition "Original-language untranslated title array of the Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string .
+
+crossRef:group-title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "group-title"@en ;
+    skos:definition "Preprint/posted-content subject group or track heading."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string .
+
+crossRef:container-title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "container-title"@en ;
+    skos:definition "Title(s) of the containing serial journal, conference proceedings, or edited book."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteCx:containerTitle .
+
+crossRef:short-container-title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "short-container-title"@en ;
+    skos:definition "Abbreviated title(s) of the containing journal or venue (e.g. ISO-4 abbreviation)."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string .
+
+crossRef:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Depositing publisher name string on the Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:publisher, schema:publisher ;
+    skos:exactMatch reteCx:publisherName .
+
+crossRef:publisher-location a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher-location"@en ;
+    skos:definition "Geographic city/country of the publisher."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string .
+
+crossRef:volume a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "volume"@en ;
+    skos:definition "Volume designation on a Work or Reference."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteCx:volume, prism:volume .
+
+crossRef:issue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issue"@en ;
+    skos:definition "Issue identifier on a Work, JournalIssue, or Reference."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteCx:issue, prism:issueIdentifier .
+
+crossRef:page a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "page"@en ;
+    skos:definition "Pagination range string (e.g. '145-162') on a Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteCx:page ;
+    skos:closeMatch prism:pageRange .
+
+crossRef:article-number a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "article-number"@en ;
+    skos:definition "Electronic article number for journals without continuous page ranges."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteCx:articleNumber .
+
+crossRef:edition-number a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "edition-number"@en ;
+    skos:definition "Edition number of a book or monograph."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string .
+
+crossRef:part-number a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "part-number"@en ;
+    skos:definition "Volume/book part number."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string .
+
+crossRef:ISSN a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ISSN"@en ;
+    skos:definition "ISSN strings ('XXXX-XXXX') of the containing serial on Work or cited serial on Reference."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteCx:issn, prism:issn, datacite:issn .
+
+crossRef:issn-type a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "issn-type"@en ;
+    skos:definition "Media-typed ISSN objects ({value, type}) on Work, or ISSN media type string on Reference."@en ;
+    rdfs:range crossRef:TypedIdentifier .
+
+crossRef:ISBN a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ISBN"@en ;
+    skos:definition "ISBN strings of a book, chapter container, proceedings, or cited Reference."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteCx:isbn, prism:isbn, datacite:isbn .
+
+crossRef:isbn-type a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isbn-type"@en ;
+    skos:definition "Media-typed ISBN objects ({value, type}) on Work, or ISBN type string on Reference."@en ;
+    rdfs:range crossRef:TypedIdentifier .
+
+crossRef:subject a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subject"@en ;
+    skos:definition "ASJC / publisher subject category labels deposited on the Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:discipline, pulse:keyword .
+
+crossRef:abstract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "abstract"@en ;
+    skos:definition "Abstract text deposited by the publisher (frequently JATS XML `<jats:p>...</jats:p>`)."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:abstract, schema:description ;
+    skos:exactMatch reteCx:abstract ;
+    skos:editorialNote "Crossref abstracts frequently retain inline JATS XML tags (<jats:p>, <jats:italic>); strip XML tags when plain text is required."@en .
+
+crossRef:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "ISO 639 language code of the Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:language ;
+    skos:exactMatch reteCx:language .
+
+crossRef:archive a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "archive"@en ;
+    skos:definition "Digital preservation archives holding the Work (e.g. 'Portico', 'CLOCKSS', 'LOCKSS')."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string .
+
+# --- Publication, Deposit & Indexing Dates ---
+
+crossRef:published a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "published"@en ;
+    skos:definition "Earliest publication DateParts across print and online editions."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:DateParts ;
+    skos:closeMatch schema:datePublished .
+
+crossRef:published-print a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "published-print"@en ;
+    skos:definition "Print publication DateParts on Work or JournalIssue."@en ;
+    rdfs:range crossRef:DateParts .
+
+crossRef:published-online a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "published-online"@en ;
+    skos:definition "Online publication DateParts on Work or JournalIssue."@en ;
+    rdfs:range crossRef:DateParts .
+
+crossRef:published-other a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "published-other"@en ;
+    skos:definition "Other edition publication DateParts on Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:DateParts .
+
+crossRef:issued a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "issued"@en ;
+    skos:definition "Earliest known publication DateParts (print or online)."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:DateParts ;
+    skos:closeMatch reteCx:issued, dct:issued, schema:datePublished .
+
+crossRef:accepted a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "accepted"@en ;
+    skos:definition "Manuscript peer-review acceptance DateParts."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:DateParts .
+
+crossRef:approved a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "approved"@en ;
+    skos:definition "Dissertation/standard approval DateParts."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:DateParts .
+
+crossRef:posted a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "posted"@en ;
+    skos:definition "Preprint/posted-content posting DateParts."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:DateParts .
+
+crossRef:deposited a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "deposited"@en ;
+    skos:definition "Most recent Crossref metadata deposit DateParts."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:DateParts ;
+    skos:closeMatch reteCx:deposited, dct:dateSubmitted .
+
+crossRef:indexed a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "indexed"@en ;
+    skos:definition "Most recent Crossref search-index refresh DateParts."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:DateParts ;
+    skos:closeMatch reteCx:indexed, dct:modified .
+
+crossRef:created a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "created"@en ;
+    skos:definition "Initial Crossref DOI registration DateParts."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:DateParts ;
+    skos:closeMatch reteCx:created, dct:created, schema:dateCreated .
+
+crossRef:content-created a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "content-created"@en ;
+    skos:definition "Dataset or component content creation DateParts."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:DateParts .
+
+crossRef:content-updated a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "content-updated"@en ;
+    skos:definition "Dataset or component content update DateParts."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:DateParts .
+
+crossRef:date-parts a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date-parts"@en ;
+    skos:definition "Nested [[YYYY, MM?, DD?]] integer date components inside DateParts."@en ;
+    rdfs:domain crossRef:DateParts ;
+    rdfs:range xsd:integer .
+
+crossRef:date-time a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date-time"@en ;
+    skos:definition "ISO-8601 UTC timestamp string inside DateParts."@en ;
+    rdfs:domain crossRef:DateParts ;
+    rdfs:range xsd:dateTime .
+
+crossRef:timestamp a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "timestamp"@en ;
+    skos:definition "Unix epoch timestamp in milliseconds inside DateParts."@en ;
+    rdfs:domain crossRef:DateParts ;
+    rdfs:range xsd:integer .
+
+# --- Contributors, Affiliations & Funding Properties ---
+
+crossRef:author a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "author"@en ;
+    skos:definition "Ordered Contributor objects representing authors of a Work (or first-author name string on a Reference)."@en ;
+    skos:closeMatch reteCx:author, schema:author .
+
+crossRef:editor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "editor"@en ;
+    skos:definition "Ordered Contributor objects representing editors of the Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:Contributor ;
+    skos:closeMatch reteCx:editor, pulse:contributor .
+
+crossRef:chair a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "chair"@en ;
+    skos:definition "Ordered Contributor objects representing conference/committee chairs of the Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:Contributor ;
+    skos:closeMatch pulse:contributor .
+
+crossRef:translator a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "translator"@en ;
+    skos:definition "Ordered Contributor objects representing translators of the Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:Contributor ;
+    skos:closeMatch pulse:contributor .
+
+crossRef:given a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "given"@en ;
+    skos:definition "Given (first/middle) name of a Contributor."@en ;
+    rdfs:domain crossRef:Contributor ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:givenName ;
+    skos:exactMatch reteCx:givenName .
+
+crossRef:family a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "family"@en ;
+    skos:definition "Family (surname) of a Contributor."@en ;
+    rdfs:domain crossRef:Contributor ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:familyName ;
+    skos:exactMatch reteCx:familyName .
+
+crossRef:suffix a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "suffix"@en ;
+    skos:definition "Generational or academic name suffix of a Contributor (e.g. 'Jr.', 'III')."@en ;
+    rdfs:domain crossRef:Contributor ;
+    rdfs:range xsd:string .
+
+crossRef:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Organizational contributor name on Contributor, institution name on Affiliation, funder name on Funder, event name on Event, or assertion identifier key on Assertion."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:closeMatch reteCx:agentName, reteCx:funderName, reteCx:affiliationName .
+
+crossRef:ORCID a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ORCID"@en ;
+    skos:definition "ORCID iD URL ('http://orcid.org/0000-...' or 'https://orcid.org/0000-...') deposited for a Contributor."@en ;
+    rdfs:domain crossRef:Contributor ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteCx:orcid ;
+    skos:closeMatch pulse:orcidIdentifier, datacite:orcid ;
+    skos:editorialNote "TRAP: Crossref emits http://orcid.org/... or https://orcid.org/... URLs; normalize to 19-char bare '0000-0000-0000-000X' when mapping to pulse:orcidIdentifier."@en .
+
+crossRef:authenticated-orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "authenticated-orcid"@en ;
+    skos:definition "Whether the publisher authenticated the Contributor's ORCID via OAuth."@en ;
+    rdfs:domain crossRef:Contributor ;
+    rdfs:range xsd:boolean .
+
+crossRef:sequence a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sequence"@en ;
+    skos:definition "Contributor ordering role ('first' or 'additional')."@en ;
+    rdfs:domain crossRef:Contributor ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteCx:sequence .
+
+crossRef:affiliation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "affiliation"@en ;
+    skos:definition "Institutional Affiliation objects ({name, id}) attached to a Contributor."@en ;
+    rdfs:domain crossRef:Contributor ;
+    rdfs:range crossRef:Affiliation .
+
+crossRef:institution a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "institution"@en ;
+    skos:definition "Institutional affiliation objects attached at Work level (common on preprints, reports, dissertations)."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:Affiliation ;
+    skos:closeMatch schema:sourceOrganization .
+
+crossRef:place a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "place"@en ;
+    skos:definition "Geographic city/country array on a work-level institution Affiliation."@en ;
+    rdfs:domain crossRef:Affiliation ;
+    rdfs:range xsd:string .
+
+crossRef:department a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "department"@en ;
+    skos:definition "Sub-organizational department names on a work-level institution Affiliation."@en ;
+    rdfs:domain crossRef:Affiliation ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:department .
+
+crossRef:acronym a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "acronym"@en ;
+    skos:definition "Acronym strings on an Affiliation or conference Event."@en ;
+    rdfs:range xsd:string .
+
+crossRef:id a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Disambiguated identifier entries ({id, id-type, asserted-by}) on Affiliation or Funder, or target identifier string inside Relation."@en ;
+    rdfs:range crossRef:AffiliationIdentifier .
+
+crossRef:id-type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id-type"@en ;
+    skos:definition "Identifier scheme token ('ROR', 'DOI', 'ISNI', 'Wikidata', 'ISSN', 'PMID') on AffiliationIdentifier or Relation."@en ;
+    rdfs:range xsd:string .
+
+crossRef:asserted-by a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "asserted-by"@en ;
+    skos:definition "Party that asserted an affiliation or relation identifier ('publisher' or 'crossref')."@en ;
+    rdfs:range xsd:string .
+
+crossRef:funder a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "funder"@en ;
+    skos:definition "Funding agency entries ({DOI, name, doi-asserted-by, award}) supporting the Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:Funder ;
+    skos:closeMatch reteCx:fundedBy, frapo:hasFundingAgency, schema:funder .
+
+crossRef:award a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "award"@en ;
+    skos:definition "Grant/award number strings under a Funder entry."@en ;
+    rdfs:domain crossRef:Funder ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf frapo:hasGrantNumber ;
+    skos:exactMatch reteCx:awardNumber .
+
+crossRef:doi-asserted-by a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi-asserted-by"@en ;
+    skos:definition "Party that matched/asserted the DOI on a Reference or Funder ('crossref' or 'publisher')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteCx:doiAssertedBy .
+
+# --- Citations, References, Licenses, Links & Crossmark Properties ---
+
+crossRef:reference a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "reference"@en ;
+    skos:definition "Deposited outbound bibliographic Reference entries of the Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:Reference ;
+    skos:exactMatch reteCx:hasReference ;
+    skos:closeMatch pulse:references, cito:cites .
+
+crossRef:reference-count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "reference-count"@en ;
+    skos:definition "Outbound reference count field alias returned by Crossref REST API (equal to references-count)."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:integer .
+
+crossRef:references-count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "references-count"@en ;
+    skos:definition "Number of outbound bibliographic references deposited by the Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteCx:referencesCount .
+
+crossRef:is-referenced-by-count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is-referenced-by-count"@en ;
+    skos:definition "Inbound citation count: number of Crossref DOIs whose deposited references cite this Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteCx:isReferencedByCount .
+
+crossRef:key a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "key"@en ;
+    skos:definition "Publisher-supplied per-reference identifier key within a Work's reference[] list."@en ;
+    rdfs:domain crossRef:Reference ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteCx:refKey .
+
+crossRef:unstructured a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unstructured"@en ;
+    skos:definition "Raw unstructured citation text string on a Reference."@en ;
+    rdfs:domain crossRef:Reference ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf bibo:content ;
+    skos:exactMatch reteCx:unstructured .
+
+crossRef:year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "year"@en ;
+    skos:definition "Cited publication year string on a Reference."@en ;
+    rdfs:domain crossRef:Reference ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteCx:citedYear, fabio:hasPublicationYear .
+
+crossRef:first-page a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "first-page"@en ;
+    skos:definition "Starting page string of the cited work on a Reference."@en ;
+    rdfs:domain crossRef:Reference ;
+    rdfs:range xsd:string ;
+    skos:closeMatch prism:startingPage .
+
+crossRef:journal-title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal-title"@en ;
+    skos:definition "Cited journal title on a Reference."@en ;
+    rdfs:domain crossRef:Reference ;
+    rdfs:range xsd:string .
+
+crossRef:article-title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "article-title"@en ;
+    skos:definition "Cited article or chapter title on a Reference."@en ;
+    rdfs:domain crossRef:Reference ;
+    rdfs:range xsd:string .
+
+crossRef:series-title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "series-title"@en ;
+    skos:definition "Cited book/proceedings series title on a Reference."@en ;
+    rdfs:domain crossRef:Reference ;
+    rdfs:range xsd:string .
+
+crossRef:volume-title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "volume-title"@en ;
+    skos:definition "Cited book or proceedings volume title on a Reference."@en ;
+    rdfs:domain crossRef:Reference ;
+    rdfs:range xsd:string .
+
+crossRef:edition a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "edition"@en ;
+    skos:definition "Cited edition designation on a Reference."@en ;
+    rdfs:domain crossRef:Reference ;
+    rdfs:range xsd:string .
+
+crossRef:component a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "component"@en ;
+    skos:definition "Cited component designator (figure, table, supplement) on a Reference."@en ;
+    rdfs:domain crossRef:Reference ;
+    rdfs:range xsd:string .
+
+crossRef:standard-designator a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "standard-designator"@en ;
+    skos:definition "Technical standard code cited on a Reference."@en ;
+    rdfs:domain crossRef:Reference ;
+    rdfs:range xsd:string .
+
+crossRef:standards-body a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "standards-body"@en ;
+    skos:definition "Standards organization object on a standard Work or string designator on a Reference."@en ;
+    rdfs:range owl:Thing .
+
+crossRef:license a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "Deposited License entries ({URL, start, delay-in-days, content-version}) on the Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:License ;
+    skos:closeMatch schema:license .
+
+crossRef:start a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "start"@en ;
+    skos:definition "Start DateParts on a License, Event, or free-to-read window."@en ;
+    rdfs:range crossRef:DateParts .
+
+crossRef:end a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "end"@en ;
+    skos:definition "End DateParts on an Event or free-to-read window."@en ;
+    rdfs:range crossRef:DateParts .
+
+crossRef:delay-in-days a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "delay-in-days"@en ;
+    skos:definition "Embargo delay in days between Work publication and License activation."@en ;
+    rdfs:domain crossRef:License ;
+    rdfs:range xsd:integer .
+
+crossRef:content-version a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "content-version"@en ;
+    skos:definition "Target manuscript version ('vor', 'am', 'tdm', 'unspecified') on a License or Link."@en ;
+    rdfs:range xsd:string .
+
+crossRef:link a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "link"@en ;
+    skos:definition "Full-text / TDM Link entries ({URL, content-type, content-version, intended-application}) on the Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:Link .
+
+crossRef:content-type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "content-type"@en ;
+    skos:definition "MIME media type (e.g. 'application/pdf', 'application/xml', 'unspecified') on a Link."@en ;
+    rdfs:domain crossRef:Link ;
+    rdfs:range xsd:string .
+
+crossRef:intended-application a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "intended-application"@en ;
+    skos:definition "Target automated processing use case ('text-mining', 'similarity-checking', 'syndication') on a Link."@en ;
+    rdfs:domain crossRef:Link ;
+    rdfs:range xsd:string .
+
+crossRef:relation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relation"@en ;
+    skos:definition "Typed inter-work relation map keyed by Crossref relation predicate (e.g. 'is-preprint-of', 'has-preprint', 'is-version-of', 'has-review', 'is-supplemented-by')."@en ;
+    rdfs:domain crossRef:Work ;
+    skos:closeMatch reteCx:isVersionOf, dct:relation .
+
+crossRef:resource a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "resource"@en ;
+    skos:definition "Nested ResourceLinks container holding primary resolution landing page URL."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:ResourceLinks .
+
+crossRef:primary a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "primary"@en ;
+    skos:definition "Primary landing-page object inside work.resource."@en ;
+    rdfs:domain crossRef:ResourceLinks ;
+    rdfs:range crossRef:PrimaryResource .
+
+crossRef:update-policy a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "update-policy"@en ;
+    skos:definition "DOI URL of the publisher's Crossmark update/corrections policy."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range xsd:string .
+
+crossRef:update-to a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "update-to"@en ;
+    skos:definition "Crossmark Update entries specifying earlier DOIs that this Work corrects, retracts, or updates."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:Update ;
+    skos:closeMatch reteCx:updates .
+
+crossRef:updated-by a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "updated-by"@en ;
+    skos:definition "Crossmark Update entries specifying later DOIs that update or retract this Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:Update ;
+    skos:closeMatch reteCx:isUpdatedBy .
+
+crossRef:updated a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "updated"@en ;
+    skos:definition "Effective DateParts of a Crossmark Update."@en ;
+    rdfs:domain crossRef:Update ;
+    rdfs:range crossRef:DateParts .
+
+crossRef:assertion a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "assertion"@en ;
+    skos:definition "Crossmark publisher Assertion entries ({name, label, value, URL, order}) on the Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:Assertion .
+
+crossRef:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "label"@en ;
+    skos:definition "Human-readable display label on an Assertion or Update."@en ;
+    rdfs:range xsd:string .
+
+crossRef:value a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "value"@en ;
+    skos:definition "Assertion text value on Assertion or ISSN/ISBN string inside TypedIdentifier."@en ;
+    rdfs:range xsd:string .
+
+crossRef:order a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "order"@en ;
+    skos:definition "Display ordering integer on a Crossmark Assertion."@en ;
+    rdfs:domain crossRef:Assertion ;
+    rdfs:range xsd:integer .
+
+crossRef:content-domain a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "content-domain"@en ;
+    skos:definition "Crossmark ContentDomain restriction descriptor."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:ContentDomain .
+
+crossRef:domain a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "domain"@en ;
+    skos:definition "Authorized web domain strings inside ContentDomain."@en ;
+    rdfs:domain crossRef:ContentDomain ;
+    rdfs:range xsd:string .
+
+crossRef:crossmark-restriction a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "crossmark-restriction"@en ;
+    skos:definition "Whether Crossmark validity is restricted to the listed domains."@en ;
+    rdfs:domain crossRef:ContentDomain ;
+    rdfs:range xsd:boolean .
+
+crossRef:clinical-trial-number a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "clinical-trial-number"@en ;
+    skos:definition "ClinicalTrialNumber entries on Work (or the trial identifier string inside ClinicalTrialNumber)."@en ;
+    rdfs:range crossRef:ClinicalTrialNumber .
+
+crossRef:registry a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "registry"@en ;
+    skos:definition "Clinical trial registry DOI inside ClinicalTrialNumber."@en ;
+    rdfs:domain crossRef:ClinicalTrialNumber ;
+    rdfs:range xsd:string .
+
+crossRef:event a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "event"@en ;
+    skos:definition "Conference or workshop Event metadata on a proceedings Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:Event .
+
+crossRef:location a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "location"@en ;
+    skos:definition "City/venue location string of a conference Event."@en ;
+    rdfs:domain crossRef:Event ;
+    rdfs:range xsd:string .
+
+crossRef:number a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "number"@en ;
+    skos:definition "Edition/iteration number of a conference Event."@en ;
+    rdfs:domain crossRef:Event ;
+    rdfs:range xsd:string .
+
+crossRef:journal-issue a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "journal-issue"@en ;
+    skos:definition "Embedded JournalIssue metadata on a journal article Work."@en ;
+    rdfs:domain crossRef:Work ;
+    rdfs:range crossRef:JournalIssue .
+
+crossRef:free-to-read a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "free-to-read"@en ;
+    skos:definition "Time window ({start-date, end-date}) during which a Work is free to read on the publisher site."@en ;
+    rdfs:domain crossRef:Work .
+
+crossRef:start-date a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "start-date"@en ;
+    skos:definition "Start DateParts of a free-to-read window."@en ;
+    rdfs:range crossRef:DateParts .
+
+crossRef:end-date a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "end-date"@en ;
+    skos:definition "End DateParts of a free-to-read window."@en ;
+    rdfs:range crossRef:DateParts .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Crossref REST API v1 & Public Data File Wire Schema
+# ---------------------------------------------------------
+# Each member carries skos:notation with the exact wire string emitted by the
+# upstream platform and skos:exactMatch / skos:closeMatch to Open Pulse and
+# community vocabularies where applicable.
+
+crossRef:WorkTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Crossref Work Type Enumeration"@en ;
+    skos:definition "Verbatim kebab-case wire values of crossRef:type on Crossref Work payloads."@en ;
+    skos:exactMatch pulse:PublicationTypeEnumeration .
+
+crossRef:type_journal_article a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal-article"@en ;
+    skos:notation "journal-article" ;
+    skos:definition "Peer-reviewed or serial journal article."@en ;
+    skos:exactMatch pulse:JournalArticle, reteCx:type-journal-article ;
+    skos:closeMatch fabio:JournalArticle .
+
+crossRef:type_proceedings_article a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "proceedings-article"@en ;
+    skos:notation "proceedings-article" ;
+    skos:definition "Paper published in conference or workshop proceedings."@en ;
+    skos:exactMatch pulse:ConferencePaper, reteCx:type-proceedings-article ;
+    skos:closeMatch fabio:ConferencePaper .
+
+crossRef:type_book_chapter a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book-chapter"@en ;
+    skos:notation "book-chapter" ;
+    skos:definition "Chapter within an authored or edited book."@en ;
+    skos:exactMatch pulse:BookChapter, reteCx:type-book-chapter ;
+    skos:closeMatch fabio:BookChapter .
+
+crossRef:type_posted_content a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "posted-content"@en ;
+    skos:notation "posted-content" ;
+    skos:definition "Preprint, working paper, or unrefereed posted manuscript."@en ;
+    skos:exactMatch pulse:Preprint, reteCx:type-posted-content ;
+    skos:closeMatch fabio:Preprint .
+
+crossRef:type_dataset a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dataset"@en ;
+    skos:notation "dataset" ;
+    skos:definition "Registered dataset or database component."@en ;
+    skos:exactMatch pulse:DatasetPublication, reteCx:type-dataset ;
+    skos:closeMatch schema:Dataset .
+
+crossRef:type_report a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "report"@en ;
+    skos:notation "report" ;
+    skos:definition "Technical, institutional, or policy report."@en ;
+    skos:exactMatch pulse:Report ;
+    skos:closeMatch fabio:ReportDocument .
+
+crossRef:type_report_component a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "report-component"@en ;
+    skos:notation "report-component" ;
+    skos:definition "Table, section, or annex of a report."@en ;
+    skos:closeMatch pulse:Report .
+
+crossRef:type_dissertation a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dissertation"@en ;
+    skos:notation "dissertation" ;
+    skos:definition "Academic thesis or doctoral dissertation."@en ;
+    skos:exactMatch pulse:Dissertation ;
+    skos:closeMatch fabio:Thesis .
+
+crossRef:type_book a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book"@en ;
+    skos:notation "book" ;
+    skos:definition "Complete book publication."@en ;
+    skos:closeMatch fabio:Book .
+
+crossRef:type_monograph a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "monograph"@en ;
+    skos:notation "monograph" ;
+    skos:definition "Single-subject scholarly monograph."@en ;
+    skos:closeMatch fabio:Book .
+
+crossRef:type_edited_book a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "edited-book"@en ;
+    skos:notation "edited-book" ;
+    skos:definition "Multi-author edited volume."@en ;
+    skos:closeMatch fabio:Book .
+
+crossRef:type_reference_book a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "reference-book"@en ;
+    skos:notation "reference-book" ;
+    skos:definition "Encyclopedia, dictionary, or handbook."@en ;
+    skos:closeMatch fabio:ReferenceBook .
+
+crossRef:type_reference_entry a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "reference-entry"@en ;
+    skos:notation "reference-entry" ;
+    skos:definition "Individual entry in a reference book."@en ;
+    skos:closeMatch fabio:ReferenceEntry .
+
+crossRef:type_peer_review a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "peer-review"@en ;
+    skos:notation "peer-review" ;
+    skos:definition "Published peer-review report."@en ;
+    skos:exactMatch reteCx:type-peer-review ;
+    skos:closeMatch fabio:Review .
+
+crossRef:type_standard a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "standard"@en ;
+    skos:notation "standard" ;
+    skos:definition "Published technical specification or standard."@en ;
+    skos:closeMatch fabio:TechnicalStandard .
+
+crossRef:type_component a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "component"@en ;
+    skos:notation "component" ;
+    skos:definition "Standalone DOI-registered figure, table, or supplementary file."@en ;
+    skos:exactMatch reteCx:type-component .
+
+crossRef:type_grant a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "grant"@en ;
+    skos:notation "grant" ;
+    skos:definition "Registered research grant award."@en ;
+    skos:closeMatch frapo:Grant .
+
+crossRef:type_journal a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal"@en ;
+    skos:notation "journal" ;
+    skos:definition "Serial journal title record."@en ;
+    skos:closeMatch fabio:Journal .
+
+crossRef:type_journal_issue a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal-issue"@en ;
+    skos:notation "journal-issue" ;
+    skos:definition "Single issue of a serial journal."@en ;
+    skos:closeMatch fabio:JournalIssue .
+
+crossRef:type_journal_volume a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal-volume"@en ;
+    skos:notation "journal-volume" ;
+    skos:definition "Single volume of a serial journal."@en ;
+    skos:closeMatch fabio:JournalVolume .
+
+crossRef:type_proceedings a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "proceedings"@en ;
+    skos:notation "proceedings" ;
+    skos:definition "Complete conference proceedings volume."@en ;
+    skos:closeMatch fabio:AcademicProceedings .
+
+crossRef:type_proceedings_series a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "proceedings-series"@en ;
+    skos:notation "proceedings-series" ;
+    skos:definition "Recurring conference proceedings series."@en .
+
+crossRef:type_book_series a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book-series"@en ;
+    skos:notation "book-series" ;
+    skos:definition "Numbered book series."@en ;
+    skos:closeMatch fabio:BookSeries .
+
+crossRef:type_book_set a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book-set"@en ;
+    skos:notation "book-set" ;
+    skos:definition "Multi-volume book set."@en .
+
+crossRef:type_book_section a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book-section"@en ;
+    skos:notation "book-section" ;
+    skos:definition "Section division within a book."@en .
+
+crossRef:type_book_part a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book-part"@en ;
+    skos:notation "book-part" ;
+    skos:definition "Part division within a book."@en .
+
+crossRef:type_book_track a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book-track"@en ;
+    skos:notation "book-track" ;
+    skos:definition "Audio or digital track within a book."@en .
+
+crossRef:type_report_series a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "report-series"@en ;
+    skos:notation "report-series" ;
+    skos:definition "Recurring technical report series."@en .
+
+crossRef:type_database a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "database"@en ;
+    skos:notation "database" ;
+    skos:definition "Continuously updated database collection."@en .
+
+crossRef:type_other a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:definition "Work not fitting standard Crossref deposit types."@en ;
+    skos:exactMatch pulse:OtherPublicationType .
+
+crossRef:SequenceEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Crossref Contributor Sequence Enumeration"@en ;
+    skos:definition "Wire values of crossRef:sequence on Contributor entries."@en .
+
+crossRef:seq_first a crossRef:SequenceEnumeration, skos:Concept ;
+    skos:prefLabel "first"@en ;
+    skos:notation "first" ;
+    skos:definition "Primary / lead listed contributor."@en .
+
+crossRef:seq_additional a crossRef:SequenceEnumeration, skos:Concept ;
+    skos:prefLabel "additional"@en ;
+    skos:notation "additional" ;
+    skos:definition "Subsequent listed contributor after the first."@en .
+
+crossRef:DoiAssertedByEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Crossref DOI Asserted-By Enumeration"@en ;
+    skos:definition "Wire values of crossRef:doi-asserted-by on Reference and Funder objects."@en ;
+    skos:exactMatch reteCx:AssertionSource .
+
+crossRef:asserted_crossref a crossRef:DoiAssertedByEnumeration, skos:Concept ;
+    skos:prefLabel "crossref"@en ;
+    skos:notation "crossref" ;
+    skos:definition "Cited or funder DOI matched automatically by Crossref."@en ;
+    skos:exactMatch reteCx:asserted-crossref .
+
+crossRef:asserted_publisher a crossRef:DoiAssertedByEnumeration, skos:Concept ;
+    skos:prefLabel "publisher"@en ;
+    skos:notation "publisher" ;
+    skos:definition "Cited or funder DOI explicitly deposited by the publisher."@en ;
+    skos:exactMatch reteCx:asserted-publisher .
+
+crossRef:ContentVersionEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Crossref Content Version Enumeration"@en ;
+    skos:definition "Wire values of crossRef:content-version on License and Link entries."@en .
+
+crossRef:version_vor a crossRef:ContentVersionEnumeration, skos:Concept ;
+    skos:prefLabel "vor"@en ;
+    skos:notation "vor" ;
+    skos:definition "Version of Record (final published version)."@en .
+
+crossRef:version_am a crossRef:ContentVersionEnumeration, skos:Concept ;
+    skos:prefLabel "am"@en ;
+    skos:notation "am" ;
+    skos:definition "Accepted Manuscript (post-peer-review author manuscript)."@en .
+
+crossRef:version_tdm a crossRef:ContentVersionEnumeration, skos:Concept ;
+    skos:prefLabel "tdm"@en ;
+    skos:notation "tdm" ;
+    skos:definition "Text and Data Mining specific license/resource."@en .
+
+crossRef:version_unspecified a crossRef:ContentVersionEnumeration, skos:Concept ;
+    skos:prefLabel "unspecified"@en ;
+    skos:notation "unspecified" ;
+    skos:definition "Applicable across unspecified content versions."@en .
+
+crossRef:IdentifierMediaTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Crossref ISSN/ISBN Media Type Enumeration"@en ;
+    skos:definition "Wire values of crossRef:type inside issn-type[] and isbn-type[] objects."@en .
+
+crossRef:media_print a crossRef:IdentifierMediaTypeEnumeration, skos:Concept ;
+    skos:prefLabel "print"@en ;
+    skos:notation "print" ;
+    skos:definition "Print edition ISSN or ISBN."@en .
+
+crossRef:media_electronic a crossRef:IdentifierMediaTypeEnumeration, skos:Concept ;
+    skos:prefLabel "electronic"@en ;
+    skos:notation "electronic" ;
+    skos:definition "Electronic / online edition ISSN or ISBN."@en .
+
+crossRef:media_linking a crossRef:IdentifierMediaTypeEnumeration, skos:Concept ;
+    skos:prefLabel "linking"@en ;
+    skos:notation "linking" ;
+    skos:definition "Linking ISSN (ISSN-L)."@en .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Crossref REST API v1 & Public Data File Wire Schema
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, devoid of sh:minCount) so raw
+# upstream payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/crossref#"}}
+# validate directly with zero key renaming.
+
+crossRef:WorkShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Work ;
+    sh:closed false ;
+    rdfs:label "Crossref Work Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim Crossref REST GET /works/{doi} message payloads and Public Data File work objects."@en ;
+    sh:property [ sh:path crossRef:DOI ; sh:name "DOI" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:URL ; sh:name "URL" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:subtype ; sh:name "subtype" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:prefix ; sh:name "prefix" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:member ; sh:name "member" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:score ;
+        sh:name "score" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path crossRef:title ; sh:name "title" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:subtitle ; sh:name "subtitle" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:short-title ; sh:name "short-title" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:original-title ; sh:name "original-title" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:group-title ; sh:name "group-title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:container-title ; sh:name "container-title" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:short-container-title ; sh:name "short-container-title" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:publisher-location ; sh:name "publisher-location" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:volume ; sh:name "volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:issue ; sh:name "issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:page ; sh:name "page" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:article-number ; sh:name "article-number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:edition-number ; sh:name "edition-number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:part-number ; sh:name "part-number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:published ;
+        sh:name "published" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:published-print ;
+        sh:name "published-print" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:published-online ;
+        sh:name "published-online" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:published-other ;
+        sh:name "published-other" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:issued ;
+        sh:name "issued" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:accepted ;
+        sh:name "accepted" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:approved ;
+        sh:name "approved" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:posted ;
+        sh:name "posted" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:deposited ;
+        sh:name "deposited" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:indexed ;
+        sh:name "indexed" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:created ;
+        sh:name "created" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:content-created ;
+        sh:name "content-created" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:content-updated ;
+        sh:name "content-updated" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:author ;
+        sh:name "author" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:ContributorShape
+    ] ;
+    sh:property [
+        sh:path crossRef:editor ;
+        sh:name "editor" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:ContributorShape
+    ] ;
+    sh:property [
+        sh:path crossRef:chair ;
+        sh:name "chair" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:ContributorShape
+    ] ;
+    sh:property [
+        sh:path crossRef:translator ;
+        sh:name "translator" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:ContributorShape
+    ] ;
+    sh:property [
+        sh:path crossRef:institution ;
+        sh:name "institution" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:AffiliationShape
+    ] ;
+    sh:property [
+        sh:path crossRef:funder ;
+        sh:name "funder" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:FunderShape
+    ] ;
+    sh:property [ sh:path crossRef:ISSN ; sh:name "ISSN" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path crossRef:issn-type ;
+        sh:name "issn-type" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:TypedIdentifierShape
+    ] ;
+    sh:property [ sh:path crossRef:ISBN ; sh:name "ISBN" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path crossRef:isbn-type ;
+        sh:name "isbn-type" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:TypedIdentifierShape
+    ] ;
+    sh:property [ sh:path crossRef:subject ; sh:name "subject" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:abstract ; sh:name "abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:license ;
+        sh:name "license" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:LicenseShape
+    ] ;
+    sh:property [
+        sh:path crossRef:reference ;
+        sh:name "reference" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:ReferenceShape
+    ] ;
+    sh:property [ sh:path crossRef:reference-count ; sh:name "reference-count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:references-count ; sh:name "references-count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:is-referenced-by-count ; sh:name "is-referenced-by-count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:relation ; sh:name "relation" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:link ;
+        sh:name "link" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:LinkShape
+    ] ;
+    sh:property [
+        sh:path crossRef:resource ;
+        sh:name "resource" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:ResourceLinksShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path crossRef:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:archive ; sh:name "archive" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:alternative-id ; sh:name "alternative-id" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:aliases ; sh:name "aliases" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:update-policy ; sh:name "update-policy" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:update-to ;
+        sh:name "update-to" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:UpdateShape
+    ] ;
+    sh:property [
+        sh:path crossRef:updated-by ;
+        sh:name "updated-by" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:UpdateShape
+    ] ;
+    sh:property [
+        sh:path crossRef:assertion ;
+        sh:name "assertion" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:AssertionShape
+    ] ;
+    sh:property [
+        sh:path crossRef:content-domain ;
+        sh:name "content-domain" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:ContentDomainShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:clinical-trial-number ;
+        sh:name "clinical-trial-number" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:ClinicalTrialNumberShape
+    ] ;
+    sh:property [
+        sh:path crossRef:event ;
+        sh:name "event" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:EventShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:journal-issue ;
+        sh:name "journal-issue" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:JournalIssueShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path crossRef:standards-body ; sh:name "standards-body" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:free-to-read ; sh:name "free-to-read" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+crossRef:ContributorShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Contributor ;
+    sh:closed false ;
+    rdfs:label "Crossref Contributor Shape"@en ;
+    rdfs:comment "Open SHACL shape validating author[], editor[], chair[], and translator[] items."@en ;
+    sh:property [ sh:path crossRef:given ; sh:name "given" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:family ; sh:name "family" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:suffix ; sh:name "suffix" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:ORCID ; sh:name "ORCID" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:authenticated-orcid ; sh:name "authenticated-orcid" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:sequence ; sh:name "sequence" ; sh:datatype xsd:string ; sh:in ( "first" "additional" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:affiliation ;
+        sh:name "affiliation" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:AffiliationShape
+    ] .
+
+crossRef:AffiliationShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Affiliation ;
+    sh:closed false ;
+    rdfs:label "Crossref Affiliation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating contributor.affiliation[] and work.institution[] items."@en ;
+    sh:property [ sh:path crossRef:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:place ; sh:name "place" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:department ; sh:name "department" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:acronym ; sh:name "acronym" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path crossRef:id ;
+        sh:name "id" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:AffiliationIdentifierShape
+    ] .
+
+crossRef:AffiliationIdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:AffiliationIdentifier ;
+    sh:closed false ;
+    rdfs:label "Crossref AffiliationIdentifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested affiliation.id[] and funder.id[] items."@en ;
+    sh:property [ sh:path crossRef:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:id-type ; sh:name "id-type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:asserted-by ; sh:name "asserted-by" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+crossRef:FunderShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Funder ;
+    sh:closed false ;
+    rdfs:label "Crossref Funder Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.funder[] entries."@en ;
+    sh:property [ sh:path crossRef:DOI ; sh:name "DOI" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:doi-asserted-by ; sh:name "doi-asserted-by" ; sh:datatype xsd:string ; sh:in ( "crossref" "publisher" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:award ; sh:name "award" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path crossRef:id ;
+        sh:name "id" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:AffiliationIdentifierShape
+    ] .
+
+crossRef:AssertionShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Assertion ;
+    sh:closed false ;
+    rdfs:label "Crossref Assertion Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Crossmark work.assertion[] entries."@en ;
+    sh:property [ sh:path crossRef:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:URL ; sh:name "URL" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:order ; sh:name "order" ; sh:datatype xsd:integer ; sh:maxCount 1 ] .
+
+crossRef:LicenseShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:License ;
+    sh:closed false ;
+    rdfs:label "Crossref License Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.license[] items."@en ;
+    sh:property [ sh:path crossRef:URL ; sh:name "URL" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:start ;
+        sh:name "start" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path crossRef:delay-in-days ; sh:name "delay-in-days" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:content-version ; sh:name "content-version" ; sh:datatype xsd:string ; sh:in ( "vor" "am" "tdm" "unspecified" ) ; sh:maxCount 1 ] .
+
+crossRef:ReferenceShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Reference ;
+    sh:closed false ;
+    rdfs:label "Crossref Reference Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.reference[] outbound citation items."@en ;
+    sh:property [ sh:path crossRef:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:DOI ; sh:name "DOI" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:doi-asserted-by ; sh:name "doi-asserted-by" ; sh:datatype xsd:string ; sh:in ( "crossref" "publisher" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:ISSN ; sh:name "ISSN" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:issn-type ; sh:name "issn-type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:ISBN ; sh:name "ISBN" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:isbn-type ; sh:name "isbn-type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:issue ; sh:name "issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:first-page ; sh:name "first-page" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:volume ; sh:name "volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:edition ; sh:name "edition" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:component ; sh:name "component" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:standard-designator ; sh:name "standard-designator" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:standards-body ; sh:name "standards-body" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:author ; sh:name "author" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:year ; sh:name "year" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:unstructured ; sh:name "unstructured" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:journal-title ; sh:name "journal-title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:article-title ; sh:name "article-title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:series-title ; sh:name "series-title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:volume-title ; sh:name "volume-title" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+crossRef:LinkShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Link ;
+    sh:closed false ;
+    rdfs:label "Crossref Link Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.link[] full-text / TDM links."@en ;
+    sh:property [ sh:path crossRef:URL ; sh:name "URL" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:content-type ; sh:name "content-type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:content-version ; sh:name "content-version" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:intended-application ; sh:name "intended-application" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+crossRef:DatePartsShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:DateParts ;
+    sh:closed false ;
+    rdfs:label "Crossref DateParts Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Crossref partial-date objects."@en ;
+    sh:property [ sh:path crossRef:date-parts ; sh:name "date-parts" ; sh:datatype xsd:integer ] ;
+    sh:property [
+        sh:path crossRef:date-time ;
+        sh:name "date-time" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path crossRef:timestamp ; sh:name "timestamp" ; sh:datatype xsd:integer ; sh:maxCount 1 ] .
+
+crossRef:ClinicalTrialNumberShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:ClinicalTrialNumber ;
+    sh:closed false ;
+    rdfs:label "Crossref ClinicalTrialNumber Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.clinical-trial-number[] entries."@en ;
+    sh:property [ sh:path crossRef:clinical-trial-number ; sh:name "clinical-trial-number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:registry ; sh:name "registry" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+crossRef:TypedIdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:TypedIdentifier ;
+    sh:closed false ;
+    rdfs:label "Crossref TypedIdentifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating issn-type[] and isbn-type[] items."@en ;
+    sh:property [ sh:path crossRef:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:type ; sh:name "type" ; sh:datatype xsd:string ; sh:in ( "print" "electronic" "linking" ) ; sh:maxCount 1 ] .
+
+crossRef:UpdateShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Update ;
+    sh:closed false ;
+    rdfs:label "Crossref Update Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Crossmark update-to[] and updated-by[] items."@en ;
+    sh:property [ sh:path crossRef:DOI ; sh:name "DOI" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:updated ;
+        sh:name "updated" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] .
+
+crossRef:ContentDomainShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:ContentDomain ;
+    sh:closed false ;
+    rdfs:label "Crossref ContentDomain Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Crossmark content-domain objects."@en ;
+    sh:property [ sh:path crossRef:domain ; sh:name "domain" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:crossmark-restriction ; sh:name "crossmark-restriction" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+crossRef:EventShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Event ;
+    sh:closed false ;
+    rdfs:label "Crossref Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating conference work.event descriptors."@en ;
+    sh:property [ sh:path crossRef:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:location ; sh:name "location" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:acronym ; sh:name "acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:number ; sh:name "number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:start ;
+        sh:name "start" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:end ;
+        sh:name "end" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] .
+
+crossRef:JournalIssueShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:JournalIssue ;
+    sh:closed false ;
+    rdfs:label "Crossref JournalIssue Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested work.journal-issue objects."@en ;
+    sh:property [ sh:path crossRef:issue ; sh:name "issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:published-print ;
+        sh:name "published-print" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:published-online ;
+        sh:name "published-online" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] .
+
+crossRef:ResourceLinksShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:ResourceLinks ;
+    sh:closed false ;
+    rdfs:label "Crossref ResourceLinks Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.resource landing page container."@en ;
+    sh:property [
+        sh:path crossRef:primary ;
+        sh:name "primary" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:PrimaryResourceShape ;
+        sh:maxCount 1
+    ] .
+
+crossRef:PrimaryResourceShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:PrimaryResource ;
+    sh:closed false ;
+    rdfs:label "Crossref PrimaryResource Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.resource.primary."@en ;
+    sh:property [ sh:path crossRef:URL ; sh:name "URL" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

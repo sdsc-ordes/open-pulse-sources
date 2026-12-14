@@ -1,0 +1,914 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/github/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - GitHub API",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/github#.",
+  "x-platform": "github",
+  "x-ontology-prefix": "gitHub",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/github#",
+  "$defs": {
+    "AccountTypeEnumeration": {
+      "type": "string",
+      "title": "GitHub Account Type Enumeration",
+      "description": "Wire values of gitHub:type on User, Organization, SimpleUser, and Contributor objects.",
+      "enum": [
+        "Bot",
+        "Mannequin",
+        "Organization",
+        "User"
+      ]
+    },
+    "PullRequestCreationPolicyEnumeration": {
+      "type": "string",
+      "title": "GitHub Pull Request Creation Policy Enumeration",
+      "description": "Wire values of gitHub:pull_request_creation_policy on Repository.",
+      "enum": [
+        "all",
+        "collaborators_only"
+      ]
+    },
+    "SocialProviderEnumeration": {
+      "type": "string",
+      "title": "GitHub GraphQL SocialAccountProvider Enumeration",
+      "description": "Wire values of gitHub:provider on GraphQL v4 SocialAccount nodes.",
+      "enum": [
+        "BLUESKY",
+        "FACEBOOK",
+        "GENERIC",
+        "HOMETOWN",
+        "INSTAGRAM",
+        "LINKEDIN",
+        "MASTODON",
+        "NPM",
+        "REDDIT",
+        "TWITCH",
+        "TWITTER",
+        "YOUTUBE"
+      ]
+    },
+    "VisibilityEnumeration": {
+      "type": "string",
+      "title": "GitHub Repository Visibility Enumeration",
+      "description": "Wire values of gitHub:visibility on GET /repos/{owner}/{repo}.",
+      "enum": [
+        "internal",
+        "private",
+        "public"
+      ]
+    },
+    "CommunityFileLink": {
+      "type": "object",
+      "title": "GitHub Community File Link",
+      "additionalProperties": true,
+      "properties": {
+        "html_url": {
+          "type": "string",
+          "description": "Browser-facing https://github.com/... URL of the repository, account, release, or file."
+        },
+        "key": {
+          "type": "string",
+          "description": "Lowercase GitHub license slug (e.g. 'apache-2.0', 'mit', 'other')."
+        },
+        "name": {
+          "type": "string",
+          "description": "Short repository name (on Repository), display name (on User, Organization, License, Release, ReleaseAsset), or tag name (on GitTag)."
+        },
+        "spdx_id": {
+          "type": "string",
+          "description": "SPDX license identifier string (e.g. 'Apache-2.0', 'MIT') or sentinel 'NOASSERTION' when unrecognized. | TRAP: Filter out 'NOASSERTION' (and null) before minting SPDX license IRIs for schema:license."
+        },
+        "url": {
+          "type": "string",
+          "description": "API self-URL on https://api.github.com/... for the resource (or external social URL on GraphQL SocialAccount)."
+        }
+      },
+      "description": "Descriptor for a detected community health file (url, html_url, name, key, spdx_id)."
+    },
+    "CommunityFiles": {
+      "type": "object",
+      "title": "GitHub Community Files",
+      "additionalProperties": true,
+      "properties": {
+        "code_of_conduct": {
+          "$ref": "#/$defs/CommunityFileLink",
+          "description": "Detected Code of Conduct descriptor on CommunityFiles (html_url maps to pulse:codeOfConduct)."
+        },
+        "code_of_conduct_file": {
+          "$ref": "#/$defs/CommunityFileLink",
+          "description": "Raw Code of Conduct file link on CommunityFiles."
+        },
+        "contributing": {
+          "$ref": "#/$defs/CommunityFileLink",
+          "description": "Detected CONTRIBUTING.md file link on CommunityFiles."
+        },
+        "issue_template": {
+          "$ref": "#/$defs/CommunityFileLink",
+          "description": "Detected issue template file link on CommunityFiles."
+        },
+        "license": {
+          "$ref": "#/$defs/CommunityFileLink",
+          "description": "Nested License summary object detected by Licensee on the repository (or CommunityFileLink inside CommunityFiles)."
+        },
+        "pull_request_template": {
+          "$ref": "#/$defs/CommunityFileLink",
+          "description": "Detected pull request template file link on CommunityFiles."
+        },
+        "readme": {
+          "$ref": "#/$defs/CommunityFileLink",
+          "description": "Detected README file link on CommunityFiles (html_url maps to pulse:readme)."
+        }
+      },
+      "description": "Nested map of detected governance files (code_of_conduct, contributing, issue_template, pull_request_template, license, readme) on CommunityProfile."
+    },
+    "CommunityProfile": {
+      "type": "object",
+      "title": "GitHub Community Profile",
+      "additionalProperties": true,
+      "properties": {
+        "content_reports_enabled": {
+          "type": "boolean",
+          "description": "Whether content moderation reports are enabled on CommunityProfile."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short text description of a Repository, Organization, or CommunityProfile."
+        },
+        "documentation": {
+          "type": "string",
+          "description": "Documentation URL detected on CommunityProfile (nullable)."
+        },
+        "files": {
+          "$ref": "#/$defs/CommunityFiles",
+          "description": "Nested CommunityFiles object listing detected governance and documentation files."
+        },
+        "health_percentage": {
+          "type": "integer",
+          "description": "Community standards checklist completion score (0-100) on CommunityProfile."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when resource metadata was most recently updated."
+        }
+      },
+      "description": "Community health metrics object returned by GET /repos/{owner}/{repo}/community/profile."
+    },
+    "Contributor": {
+      "type": "object",
+      "title": "GitHub Contributor",
+      "additionalProperties": true,
+      "properties": {
+        "contributions": {
+          "type": "integer",
+          "description": "Commit count attributed to a Contributor on the repository default branch by GET /repos/{owner}/{repo}/contributors."
+        }
+      },
+      "description": "Contributor item returned by GET /repos/{owner}/{repo}/contributors, extending SimpleUser with commit contributions count."
+    },
+    "GitTag": {
+      "type": "object",
+      "title": "GitHub Git Tag",
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Short repository name (on Repository), display name (on User, Organization, License, Release, ReleaseAsset), or tag name (on GitTag)."
+        },
+        "node_id": {
+          "type": "string",
+          "description": "Global base64/opaque GraphQL Relay node identifier (e.g. 'R_kgDOIksyxQ', 'O_kgDOBs1EqQ', 'MDQ6VXNlcjE=')."
+        },
+        "tarball_url": {
+          "type": "string",
+          "description": "API URL to download a .tar.gz source archive for a Release or GitTag."
+        },
+        "zipball_url": {
+          "type": "string",
+          "description": "API URL to download a .zip source archive for a Release or GitTag."
+        }
+      },
+      "description": "Tag summary object returned by GET /repos/{owner}/{repo}/tags."
+    },
+    "License": {
+      "type": "object",
+      "title": "GitHub License Summary",
+      "additionalProperties": true,
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "Lowercase GitHub license slug (e.g. 'apache-2.0', 'mit', 'other')."
+        },
+        "name": {
+          "type": "string",
+          "description": "Short repository name (on Repository), display name (on User, Organization, License, Release, ReleaseAsset), or tag name (on GitTag)."
+        },
+        "node_id": {
+          "type": "string",
+          "description": "Global base64/opaque GraphQL Relay node identifier (e.g. 'R_kgDOIksyxQ', 'O_kgDOBs1EqQ', 'MDQ6VXNlcjE=')."
+        },
+        "spdx_id": {
+          "type": "string",
+          "description": "SPDX license identifier string (e.g. 'Apache-2.0', 'MIT') or sentinel 'NOASSERTION' when unrecognized. | TRAP: Filter out 'NOASSERTION' (and null) before minting SPDX license IRIs for schema:license."
+        },
+        "url": {
+          "type": "string",
+          "description": "API self-URL on https://api.github.com/... for the resource (or external social URL on GraphQL SocialAccount)."
+        }
+      },
+      "description": "Nested license object returned under repository.license by GET /repos/{owner}/{repo}."
+    },
+    "Organization": {
+      "type": "object",
+      "title": "GitHub Organization",
+      "additionalProperties": true,
+      "properties": {
+        "archived_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when an organization or repository was archived (nullable)."
+        },
+        "avatar_url": {
+          "type": "string",
+          "description": "Avatar image URL for a User, Organization, or SimpleUser."
+        },
+        "blog": {
+          "type": "string",
+          "description": "Personal or institutional website URL string on a GitHub User or Organization profile."
+        },
+        "company": {
+          "type": "string",
+          "description": "Free-text affiliation/company string on a GitHub User or Organization profile (frequently contains @org mentions)."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the repository, user, organization, or release was created."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short text description of a Repository, Organization, or CommunityProfile."
+        },
+        "email": {
+          "type": "string",
+          "description": "Public contact email address on a GitHub User or Organization profile (nullable)."
+        },
+        "followers": {
+          "type": "integer",
+          "description": "Number of accounts following the User or Organization."
+        },
+        "following": {
+          "type": "integer",
+          "description": "Number of accounts that the User or Organization follows."
+        },
+        "has_organization_projects": {
+          "type": "boolean",
+          "description": "Whether organization-level Projects are enabled on the Organization."
+        },
+        "has_repository_projects": {
+          "type": "boolean",
+          "description": "Whether repository-level Projects are enabled across the Organization."
+        },
+        "html_url": {
+          "type": "string",
+          "description": "Browser-facing https://github.com/... URL of the repository, account, release, or file."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Immutable numeric internal GitHub database identifier (integer) across renames."
+        },
+        "is_verified": {
+          "type": "boolean",
+          "description": "Whether GitHub has verified the Organization's domain ownership."
+        },
+        "location": {
+          "type": "string",
+          "description": "Free-text geographic location on a GitHub User or Organization profile."
+        },
+        "login": {
+          "type": "string",
+          "description": "Bare GitHub account handle (1-39 alphanumeric/hyphen characters) on User, Organization, SimpleUser, or Contributor."
+        },
+        "name": {
+          "type": "string",
+          "description": "Short repository name (on Repository), display name (on User, Organization, License, Release, ReleaseAsset), or tag name (on GitTag)."
+        },
+        "node_id": {
+          "type": "string",
+          "description": "Global base64/opaque GraphQL Relay node identifier (e.g. 'R_kgDOIksyxQ', 'O_kgDOBs1EqQ', 'MDQ6VXNlcjE=')."
+        },
+        "public_gists": {
+          "type": "integer",
+          "description": "Count of public Gists owned by the User or Organization."
+        },
+        "public_repos": {
+          "type": "integer",
+          "description": "Count of public repositories owned by the User or Organization."
+        },
+        "socialAccounts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SocialAccount"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SocialAccount"
+              }
+            }
+          ],
+          "description": "GraphQL v4 social account nodes attached to a User or Organization (maps url to pulse:socialLink)."
+        },
+        "twitter_username": {
+          "type": "string",
+          "description": "X/Twitter handle string (without leading '@') on a GitHub User or Organization profile."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "Organization",
+            "User"
+          ],
+          "description": "GitHub account discriminator ('User', 'Organization', 'Bot', 'Mannequin') on User, Organization, SimpleUser, or Contributor."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when resource metadata was most recently updated."
+        },
+        "url": {
+          "type": "string",
+          "description": "API self-URL on https://api.github.com/... for the resource (or external social URL on GraphQL SocialAccount)."
+        }
+      },
+      "description": "Public organization account resource returned by GET /orgs/{org}."
+    },
+    "Permissions": {
+      "type": "object",
+      "title": "GitHub Repository Permissions",
+      "additionalProperties": true,
+      "properties": {
+        "admin": {
+          "type": "boolean",
+          "description": "Caller has administrative access to the repository."
+        },
+        "maintain": {
+          "type": "boolean",
+          "description": "Caller has maintainer access to the repository."
+        },
+        "pull": {
+          "type": "boolean",
+          "description": "Caller has read/pull access to the repository."
+        },
+        "push": {
+          "type": "boolean",
+          "description": "Caller has write/push access to the repository."
+        },
+        "triage": {
+          "type": "boolean",
+          "description": "Caller has triage access to the repository."
+        }
+      },
+      "description": "Nested caller permission flags object returned under repository.permissions."
+    },
+    "Release": {
+      "type": "object",
+      "title": "GitHub Release",
+      "additionalProperties": true,
+      "properties": {
+        "assets": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReleaseAsset"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ReleaseAsset"
+              }
+            }
+          ],
+          "description": "Attached binary/archive ReleaseAsset objects on a GitHub Release."
+        },
+        "body": {
+          "type": "string",
+          "description": "Markdown release notes body on a GitHub Release."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the repository, user, organization, or release was created."
+        },
+        "draft": {
+          "type": "boolean",
+          "description": "Whether the Release is an unpublished draft."
+        },
+        "html_url": {
+          "type": "string",
+          "description": "Browser-facing https://github.com/... URL of the repository, account, release, or file."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Immutable numeric internal GitHub database identifier (integer) across renames."
+        },
+        "name": {
+          "type": "string",
+          "description": "Short repository name (on Repository), display name (on User, Organization, License, Release, ReleaseAsset), or tag name (on GitTag)."
+        },
+        "node_id": {
+          "type": "string",
+          "description": "Global base64/opaque GraphQL Relay node identifier (e.g. 'R_kgDOIksyxQ', 'O_kgDOBs1EqQ', 'MDQ6VXNlcjE=')."
+        },
+        "prerelease": {
+          "type": "boolean",
+          "description": "Whether the Release is marked as a pre-release."
+        },
+        "published_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when a GitHub Release was published."
+        },
+        "tag_name": {
+          "type": "string",
+          "description": "Git tag name associated with a GitHub Release (e.g. 'v3.0.0')."
+        },
+        "tarball_url": {
+          "type": "string",
+          "description": "API URL to download a .tar.gz source archive for a Release or GitTag."
+        },
+        "zipball_url": {
+          "type": "string",
+          "description": "API URL to download a .zip source archive for a Release or GitTag."
+        }
+      },
+      "description": "Release object returned by GET /repos/{owner}/{repo}/releases."
+    },
+    "ReleaseAsset": {
+      "type": "object",
+      "title": "GitHub Release Asset",
+      "additionalProperties": true,
+      "properties": {
+        "browser_download_url": {
+          "type": "string",
+          "description": "Direct HTTPS download URL for a ReleaseAsset."
+        },
+        "content_type": {
+          "type": "string",
+          "description": "MIME media type of a ReleaseAsset."
+        },
+        "download_count": {
+          "type": "integer",
+          "description": "Download count of a ReleaseAsset."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Immutable numeric internal GitHub database identifier (integer) across renames."
+        },
+        "name": {
+          "type": "string",
+          "description": "Short repository name (on Repository), display name (on User, Organization, License, Release, ReleaseAsset), or tag name (on GitTag)."
+        },
+        "size": {
+          "type": "integer",
+          "description": "Size of the repository Git object store in kilobytes (KiB) on Repository, or asset size in bytes on ReleaseAsset. | TRAP: On Repository, size is in KiB (renamed size_kb in open-pulse-sources DuckDB) — NEVER map to pulse:fileCount."
+        }
+      },
+      "description": "Downloadable binary/archive asset attached to a GitHub Release under release.assets[]."
+    },
+    "Repository": {
+      "type": "object",
+      "title": "GitHub Repository",
+      "additionalProperties": true,
+      "properties": {
+        "allow_forking": {
+          "type": "boolean",
+          "description": "Whether forking is enabled on the repository."
+        },
+        "archived": {
+          "type": "boolean",
+          "description": "Whether the repository is archived and read-only."
+        },
+        "archived_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when an organization or repository was archived (nullable)."
+        },
+        "clone_url": {
+          "type": "string",
+          "description": "HTTPS Git clone URL (https://github.com/{owner}/{repo}.git)."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the repository, user, organization, or release was created."
+        },
+        "custom_properties": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Organization-defined custom key/value properties map on a repository."
+        },
+        "default_branch": {
+          "type": "string",
+          "description": "Default Git branch name (e.g. 'main' or 'master')."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short text description of a Repository, Organization, or CommunityProfile."
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "Whether the repository has been disabled by GitHub or organization administrators."
+        },
+        "fork": {
+          "type": "boolean",
+          "description": "Whether the repository is a fork of another repository."
+        },
+        "forks": {
+          "type": "integer",
+          "description": "Legacy alias of forks_count on GET /repos/{owner}/{repo}."
+        },
+        "forks_count": {
+          "type": "integer",
+          "description": "Number of forks of the repository."
+        },
+        "full_name": {
+          "type": "string",
+          "description": "Owner-qualified repository slug '<owner>/<name>' (e.g. 'sdsc-ordes/gimie')."
+        },
+        "git_url": {
+          "type": "string",
+          "description": "Read-only git:// protocol URL."
+        },
+        "has_discussions": {
+          "type": "boolean",
+          "description": "Whether GitHub Discussions are enabled on the repository."
+        },
+        "has_downloads": {
+          "type": "boolean",
+          "description": "Whether legacy downloads are enabled on the repository."
+        },
+        "has_issues": {
+          "type": "boolean",
+          "description": "Whether the GitHub Issues tab is enabled on the repository."
+        },
+        "has_pages": {
+          "type": "boolean",
+          "description": "Whether GitHub Pages hosting is enabled on the repository."
+        },
+        "has_projects": {
+          "type": "boolean",
+          "description": "Whether GitHub Projects are enabled on the repository."
+        },
+        "has_pull_requests": {
+          "type": "boolean",
+          "description": "Whether pull requests are enabled on the repository."
+        },
+        "has_wiki": {
+          "type": "boolean",
+          "description": "Whether the GitHub Wiki is enabled on the repository."
+        },
+        "homepage": {
+          "type": "string",
+          "description": "Free-text project website URL configured on a GitHub repository (may be empty string '', null, or bare domain without scheme)."
+        },
+        "html_url": {
+          "type": "string",
+          "description": "Browser-facing https://github.com/... URL of the repository, account, release, or file."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Immutable numeric internal GitHub database identifier (integer) across renames."
+        },
+        "is_template": {
+          "type": "boolean",
+          "description": "Whether the repository is marked as a template repository."
+        },
+        "language": {
+          "type": "string",
+          "description": "Primary programming language detected by GitHub Linguist on the repository (nullable string, e.g. 'Python')."
+        },
+        "license": {
+          "$ref": "#/$defs/License",
+          "description": "Nested License summary object detected by Licensee on the repository (or CommunityFileLink inside CommunityFiles)."
+        },
+        "mirror_url": {
+          "type": "string",
+          "description": "Upstream mirror URL if the repository mirrors an external Git remote (nullable)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Short repository name (on Repository), display name (on User, Organization, License, Release, ReleaseAsset), or tag name (on GitTag)."
+        },
+        "network_count": {
+          "type": "integer",
+          "description": "Total number of repositories across the entire fork network."
+        },
+        "node_id": {
+          "type": "string",
+          "description": "Global base64/opaque GraphQL Relay node identifier (e.g. 'R_kgDOIksyxQ', 'O_kgDOBs1EqQ', 'MDQ6VXNlcjE=')."
+        },
+        "open_issues": {
+          "type": "integer",
+          "description": "Legacy alias of open_issues_count on GET /repos/{owner}/{repo}."
+        },
+        "open_issues_count": {
+          "type": "integer",
+          "description": "Number of open issues and open pull requests combined on the repository."
+        },
+        "organization": {
+          "$ref": "#/$defs/SimpleUser",
+          "description": "Nested SimpleUser object present when the repository owner is an Organization."
+        },
+        "owner": {
+          "$ref": "#/$defs/SimpleUser",
+          "description": "Nested SimpleUser account (User or Organization) that owns the repository."
+        },
+        "parent": {
+          "$ref": "#/$defs/Repository",
+          "description": "Immediate upstream Repository object from which a fork was created (present on single-repo GET when fork is true)."
+        },
+        "permissions": {
+          "$ref": "#/$defs/Permissions",
+          "description": "Nested Permissions object reflecting the API caller's access level on the repository."
+        },
+        "private": {
+          "type": "boolean",
+          "description": "Whether the repository is private (boolean)."
+        },
+        "pull_request_creation_policy": {
+          "type": "string",
+          "enum": [
+            "all",
+            "collaborators_only"
+          ],
+          "description": "Policy governing pull request creation ('all' or 'collaborators_only')."
+        },
+        "pushed_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp of the most recent Git push to any branch in the repository."
+        },
+        "size": {
+          "type": "integer",
+          "description": "Size of the repository Git object store in kilobytes (KiB) on Repository, or asset size in bytes on ReleaseAsset. | TRAP: On Repository, size is in KiB (renamed size_kb in open-pulse-sources DuckDB) — NEVER map to pulse:fileCount."
+        },
+        "source": {
+          "$ref": "#/$defs/Repository",
+          "description": "Ultimate root upstream Repository object of a fork chain (present on single-repo GET when fork is true)."
+        },
+        "ssh_url": {
+          "type": "string",
+          "description": "SSH Git clone address (git@github.com:{owner}/{repo}.git)."
+        },
+        "stargazers_count": {
+          "type": "integer",
+          "description": "Number of users who have starred the repository."
+        },
+        "subscribers_count": {
+          "type": "integer",
+          "description": "True number of users watching/subscribing to notifications for the repository (only returned on single-repo GET /repos/{owner}/{repo})."
+        },
+        "svn_url": {
+          "type": "string",
+          "description": "Subversion-compatible repository URL."
+        },
+        "topics": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Categorization topic labels attached to a repository (JSON array of lowercase strings)."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when resource metadata was most recently updated."
+        },
+        "url": {
+          "type": "string",
+          "description": "API self-URL on https://api.github.com/... for the resource (or external social URL on GraphQL SocialAccount)."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "private",
+            "internal"
+          ],
+          "description": "Repository access visibility ('public', 'private', or 'internal')."
+        },
+        "watchers": {
+          "type": "integer",
+          "description": "Deprecated GitHub REST v3 alias of watchers_count (equal to stargazers_count). | TRAP: Equal to stargazers_count in GitHub REST v3; do not map to pulse:watcherCount."
+        },
+        "watchers_count": {
+          "type": "integer",
+          "description": "Legacy GitHub REST v3 counter equal to stargazers_count for backwards compatibility. | TRAP: Equal to stargazers_count in GitHub REST v3! MUST NOT map to pulse:watcherCount; map gitHub:subscribers_count to pulse:watcherCount instead."
+        },
+        "web_commit_signoff_required": {
+          "type": "boolean",
+          "description": "Whether contributors are required to sign off on web-based commits."
+        }
+      },
+      "description": "Repository resource returned by GET /repos/{owner}/{repo} (and nested parent/source objects on forks)."
+    },
+    "SimpleUser": {
+      "type": "object",
+      "title": "GitHub Simple User",
+      "additionalProperties": true,
+      "properties": {
+        "avatar_url": {
+          "type": "string",
+          "description": "Avatar image URL for a User, Organization, or SimpleUser."
+        },
+        "gravatar_id": {
+          "type": "string",
+          "description": "Legacy Gravatar hash string (usually empty string '' on modern GitHub REST responses)."
+        },
+        "html_url": {
+          "type": "string",
+          "description": "Browser-facing https://github.com/... URL of the repository, account, release, or file."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Immutable numeric internal GitHub database identifier (integer) across renames."
+        },
+        "login": {
+          "type": "string",
+          "description": "Bare GitHub account handle (1-39 alphanumeric/hyphen characters) on User, Organization, SimpleUser, or Contributor."
+        },
+        "node_id": {
+          "type": "string",
+          "description": "Global base64/opaque GraphQL Relay node identifier (e.g. 'R_kgDOIksyxQ', 'O_kgDOBs1EqQ', 'MDQ6VXNlcjE=')."
+        },
+        "site_admin": {
+          "type": "boolean",
+          "description": "Whether the account is a GitHub staff/enterprise site administrator."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "User",
+            "Organization",
+            "Bot",
+            "Mannequin"
+          ],
+          "description": "GitHub account discriminator ('User', 'Organization', 'Bot', 'Mannequin') on User, Organization, SimpleUser, or Contributor."
+        },
+        "url": {
+          "type": "string",
+          "description": "API self-URL on https://api.github.com/... for the resource (or external social URL on GraphQL SocialAccount)."
+        },
+        "user_view_type": {
+          "type": "string",
+          "description": "Account profile visibility tier returned by GitHub REST ('public' or 'private')."
+        }
+      },
+      "description": "Embedded account summary object returned in repository owner, repository organization, /users/{username}/orgs, and /orgs/{org}/public_members."
+    },
+    "SocialAccount": {
+      "type": "object",
+      "title": "GitHub Social Account",
+      "additionalProperties": true,
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "description": "Formatted handle or label of a GraphQL v4 SocialAccount."
+        },
+        "provider": {
+          "type": "string",
+          "description": "GraphQL v4 SocialAccountProvider enum string (e.g. 'LINKEDIN', 'MASTODON', 'BLUESKY', 'TWITTER', 'GENERIC')."
+        },
+        "url": {
+          "type": "string",
+          "description": "API self-URL on https://api.github.com/... for the resource (or external social URL on GraphQL SocialAccount)."
+        }
+      },
+      "description": "External social profile node returned by GitHub GraphQL v4 user.socialAccounts.nodes and organization.socialAccounts.nodes."
+    },
+    "User": {
+      "type": "object",
+      "title": "GitHub User",
+      "additionalProperties": true,
+      "properties": {
+        "avatar_url": {
+          "type": "string",
+          "description": "Avatar image URL for a User, Organization, or SimpleUser."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Free-text biography set on a GitHub User profile."
+        },
+        "blog": {
+          "type": "string",
+          "description": "Personal or institutional website URL string on a GitHub User or Organization profile."
+        },
+        "company": {
+          "type": "string",
+          "description": "Free-text affiliation/company string on a GitHub User or Organization profile (frequently contains @org mentions)."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the repository, user, organization, or release was created."
+        },
+        "email": {
+          "type": "string",
+          "description": "Public contact email address on a GitHub User or Organization profile (nullable)."
+        },
+        "followers": {
+          "type": "integer",
+          "description": "Number of accounts following the User or Organization."
+        },
+        "following": {
+          "type": "integer",
+          "description": "Number of accounts that the User or Organization follows."
+        },
+        "hireable": {
+          "type": "boolean",
+          "description": "Whether the GitHub User has opted into the 'Available for hire' indicator (nullable boolean)."
+        },
+        "html_url": {
+          "type": "string",
+          "description": "Browser-facing https://github.com/... URL of the repository, account, release, or file."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Immutable numeric internal GitHub database identifier (integer) across renames."
+        },
+        "location": {
+          "type": "string",
+          "description": "Free-text geographic location on a GitHub User or Organization profile."
+        },
+        "login": {
+          "type": "string",
+          "description": "Bare GitHub account handle (1-39 alphanumeric/hyphen characters) on User, Organization, SimpleUser, or Contributor."
+        },
+        "name": {
+          "type": "string",
+          "description": "Short repository name (on Repository), display name (on User, Organization, License, Release, ReleaseAsset), or tag name (on GitTag)."
+        },
+        "node_id": {
+          "type": "string",
+          "description": "Global base64/opaque GraphQL Relay node identifier (e.g. 'R_kgDOIksyxQ', 'O_kgDOBs1EqQ', 'MDQ6VXNlcjE=')."
+        },
+        "public_gists": {
+          "type": "integer",
+          "description": "Count of public Gists owned by the User or Organization."
+        },
+        "public_repos": {
+          "type": "integer",
+          "description": "Count of public repositories owned by the User or Organization."
+        },
+        "site_admin": {
+          "type": "boolean",
+          "description": "Whether the account is a GitHub staff/enterprise site administrator."
+        },
+        "socialAccounts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SocialAccount"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SocialAccount"
+              }
+            }
+          ],
+          "description": "GraphQL v4 social account nodes attached to a User or Organization (maps url to pulse:socialLink)."
+        },
+        "twitter_username": {
+          "type": "string",
+          "description": "X/Twitter handle string (without leading '@') on a GitHub User or Organization profile."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "User",
+            "Organization",
+            "Bot",
+            "Mannequin"
+          ],
+          "description": "GitHub account discriminator ('User', 'Organization', 'Bot', 'Mannequin') on User, Organization, SimpleUser, or Contributor."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when resource metadata was most recently updated."
+        },
+        "url": {
+          "type": "string",
+          "description": "API self-URL on https://api.github.com/... for the resource (or external social URL on GraphQL SocialAccount)."
+        }
+      },
+      "description": "Public user account resource returned by GET /users/{username} when type is 'User'."
+    }
+  }
+}

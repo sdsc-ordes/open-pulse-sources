@@ -74,7 +74,8 @@ def test_registry_contains_exact_33_platforms_with_unique_prefixes() -> None:
         assert isinstance(item, PlatformOntology)
         assert item.platform == platform
         assert item.ontology_iri == f"{PLATFORM_ONTOLOGY_BASE_IRI}/{platform}#"
-        assert item.ontology_repo_path == f"src/platforms/{platform}"
+        assert item.ontology_repo_path == f"platforms/{platform}"
+        assert item.models_repo_path == f"platforms/{platform}/models"
         assert get_platform_ontology(platform) == item
 
 
@@ -84,7 +85,8 @@ def test_registry_and_entries_are_immutable() -> None:
             platform="custom",
             prefix="custom",
             ontology_iri="https://example.org#",
-            ontology_repo_path="src/platforms/custom",
+            ontology_repo_path="platforms/custom",
+            models_repo_path="platforms/custom/models",
         )
     github = PLATFORM_ONTOLOGIES["github"]
     with pytest.raises(FrozenInstanceError):

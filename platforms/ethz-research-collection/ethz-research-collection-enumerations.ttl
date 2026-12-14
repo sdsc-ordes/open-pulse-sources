@@ -1,0 +1,162 @@
+@prefix ethzResearchCollection: <https://openpulse.science/ontology/platforms/ethz-research-collection#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Open Pulse Platform Ontology - ETH Research Collection
+# ---------------------------------------------------------
+
+ethzResearchCollection:AvailabilityEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ETH Research Collection Availability Enumeration"@en ;
+    skos:definition "Access availability values emitted on ETH Research Collection items (availability / rights)."@en ;
+    skos:exactMatch pulse:AccessRightEnumeration .
+
+ethzResearchCollection:avail_open_access a ethzResearchCollection:AvailabilityEnumeration, skos:Concept ;
+    skos:prefLabel "Open access"@en ;
+    skos:notation "Open access" ;
+    skos:definition "Freely downloadable open-access item."@en ;
+    skos:exactMatch pulse:OpenAccess .
+
+ethzResearchCollection:avail_embargoed a ethzResearchCollection:AvailabilityEnumeration, skos:Concept ;
+    skos:prefLabel "Embargoed"@en ;
+    skos:notation "Embargoed" ;
+    skos:definition "Item under temporary embargo before open release."@en ;
+    skos:exactMatch pulse:EmbargoedAccess .
+
+ethzResearchCollection:avail_ethz_users a ethzResearchCollection:AvailabilityEnumeration, skos:Concept ;
+    skos:prefLabel "ETHZ users"@en ;
+    skos:notation "ETHZ users" ;
+    skos:definition "Item accessible only to authenticated ETH Zurich members."@en ;
+    skos:exactMatch pulse:RestrictedAccess .
+
+ethzResearchCollection:avail_restricted a ethzResearchCollection:AvailabilityEnumeration, skos:Concept ;
+    skos:prefLabel "Restricted"@en ;
+    skos:notation "Restricted" ;
+    skos:definition "Item accessible only upon request or under specific conditions."@en ;
+    skos:exactMatch pulse:RestrictedAccess .
+
+ethzResearchCollection:avail_metadata_only a ethzResearchCollection:AvailabilityEnumeration, skos:Concept ;
+    skos:prefLabel "Metadata only"@en ;
+    skos:notation "Metadata only" ;
+    skos:definition "Bibliographic metadata record with no deposited bitstream."@en ;
+    skos:exactMatch pulse:ClosedAccess .
+
+ethzResearchCollection:avail_closed_access a ethzResearchCollection:AvailabilityEnumeration, skos:Concept ;
+    skos:prefLabel "Closed access"@en ;
+    skos:notation "Closed access" ;
+    skos:definition "Closed-access deposit not publicly downloadable."@en ;
+    skos:exactMatch pulse:ClosedAccess .
+
+ethzResearchCollection:ResourceTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ETH Research Collection Resource Type Enumeration"@en ;
+    skos:definition "Resource and publication type values (dc.type / resource_type / publicationType) in ETH Research Collection."@en ;
+    skos:exactMatch pulse:PublicationTypeEnumeration .
+
+ethzResearchCollection:rtype_JournalArticle a ethzResearchCollection:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Journal Article"@en ;
+    skos:notation "Journal Article" ;
+    skos:definition "Peer-reviewed journal article."@en ;
+    skos:exactMatch pulse:JournalArticle .
+
+ethzResearchCollection:rtype_ReviewArticle a ethzResearchCollection:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Review Article"@en ;
+    skos:notation "Review Article" ;
+    skos:definition "Review article in a scholarly journal."@en ;
+    skos:closeMatch pulse:JournalArticle .
+
+ethzResearchCollection:rtype_ConferencePaper a ethzResearchCollection:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Conference Paper"@en ;
+    skos:notation "Conference Paper" ;
+    skos:definition "Paper in conference proceedings."@en ;
+    skos:exactMatch pulse:ConferencePaper .
+
+ethzResearchCollection:rtype_DoctoralThesis a ethzResearchCollection:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Doctoral Thesis"@en ;
+    skos:notation "Doctoral Thesis" ;
+    skos:definition "ETH Zurich doctoral dissertation."@en ;
+    skos:exactMatch pulse:Dissertation .
+
+ethzResearchCollection:rtype_MasterThesis a ethzResearchCollection:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Master Thesis"@en ;
+    skos:notation "Master Thesis" ;
+    skos:definition "ETH Zurich master's thesis."@en ;
+    skos:closeMatch pulse:Dissertation .
+
+ethzResearchCollection:rtype_BookChapter a ethzResearchCollection:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Book Chapter"@en ;
+    skos:notation "Book Chapter" ;
+    skos:definition "Chapter in an edited book."@en ;
+    skos:exactMatch pulse:BookChapter .
+
+ethzResearchCollection:rtype_Report a ethzResearchCollection:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Report"@en ;
+    skos:notation "Report" ;
+    skos:definition "Technical or institutional report."@en ;
+    skos:exactMatch pulse:Report .
+
+ethzResearchCollection:rtype_WorkingPaper a ethzResearchCollection:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Working Paper"@en ;
+    skos:notation "Working Paper" ;
+    skos:definition "Working paper or preprint."@en ;
+    skos:closeMatch pulse:Preprint .
+
+ethzResearchCollection:rtype_Presentation a ethzResearchCollection:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Presentation"@en ;
+    skos:notation "Presentation" ;
+    skos:definition "Slide presentation or talk."@en ;
+    skos:exactMatch pulse:Presentation .
+
+ethzResearchCollection:rtype_Monograph a ethzResearchCollection:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Monograph"@en ;
+    skos:notation "Monograph" ;
+    skos:definition "Authored book or monograph."@en ;
+    skos:closeMatch pulse:OtherPublicationType .
+
+ethzResearchCollection:rtype_Dataset a ethzResearchCollection:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Dataset"@en ;
+    skos:notation "Dataset" ;
+    skos:definition "Research dataset deposit."@en ;
+    skos:exactMatch pulse:DatasetPublication .
+
+ethzResearchCollection:rtype_Software a ethzResearchCollection:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Software"@en ;
+    skos:notation "Software" ;
+    skos:definition "Research software deposit."@en ;
+    skos:exactMatch pulse:SoftwarePublication .
+
+ethzResearchCollection:rtype_OtherPublication a ethzResearchCollection:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Other Publication"@en ;
+    skos:notation "Other Publication" ;
+    skos:definition "Other scholarly output type."@en ;
+    skos:exactMatch pulse:OtherPublicationType .
+
+ethzResearchCollection:BundleTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ETH DSpace Bundle Type Enumeration"@en ;
+    skos:definition "Standard DSpace 7.6 bitstream bundle names in ETH Research Collection."@en .
+
+ethzResearchCollection:bundle_ORIGINAL a ethzResearchCollection:BundleTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ORIGINAL"@en ;
+    skos:notation "ORIGINAL" ;
+    skos:definition "Primary deposited files bundle."@en .
+
+ethzResearchCollection:bundle_TEXT a ethzResearchCollection:BundleTypeEnumeration, skos:Concept ;
+    skos:prefLabel "TEXT"@en ;
+    skos:notation "TEXT" ;
+    skos:definition "Extracted plain-text bundle used for full-text indexing."@en .
+
+ethzResearchCollection:bundle_LICENSE a ethzResearchCollection:BundleTypeEnumeration, skos:Concept ;
+    skos:prefLabel "LICENSE"@en ;
+    skos:notation "LICENSE" ;
+    skos:definition "Deposit license text bundle."@en .
+
+ethzResearchCollection:bundle_THUMBNAIL a ethzResearchCollection:BundleTypeEnumeration, skos:Concept ;
+    skos:prefLabel "THUMBNAIL"@en ;
+    skos:notation "THUMBNAIL" ;
+    skos:definition "Generated preview thumbnail bundle."@en .

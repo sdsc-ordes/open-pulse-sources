@@ -1,0 +1,338 @@
+@prefix orcid: <https://openpulse.science/ontology/platforms/orcid#> .
+@prefix reteOrcid: <https://w3id.org/rete/orcid#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — ORCID Public API v3.0 Vocabularies
+# ---------------------------------------------------------
+
+orcid:VisibilityEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ORCID Item Visibility Enumeration"@en ;
+    skos:definition "Wire values of orcid:visibility on ORCID v3.0 profile items and activity summaries."@en .
+
+orcid:visibility_public a orcid:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "public"@en ;
+    skos:notation "public" ;
+    skos:definition "Publicly visible to everyone via the ORCID Public API."@en ;
+    skos:closeMatch pulse:PublicVisibility .
+
+orcid:visibility_limited a orcid:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "limited"@en ;
+    skos:notation "limited" ;
+    skos:definition "Visible only to trusted ORCID member organizations granted permission by the researcher."@en ;
+    skos:closeMatch pulse:RestrictedAccess .
+
+orcid:visibility_private a orcid:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "private"@en ;
+    skos:notation "private" ;
+    skos:definition "Visible only to the researcher."@en ;
+    skos:closeMatch pulse:PrivateVisibility .
+
+orcid:visibility_registered_only a orcid:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "registered-only"@en ;
+    skos:notation "registered-only" ;
+    skos:definition "Legacy ORCID visibility tier restricted to registered parties."@en .
+
+# --- Disambiguated Organization Source Registry ---
+
+orcid:DisambiguationSourceEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ORCID Organization Disambiguation Source Enumeration"@en ;
+    skos:definition "Wire values of orcid:disambiguation-source identifying the external organization authority."@en ;
+    skos:closeMatch reteOrcid:OrgIdScheme .
+
+orcid:disambiguation_ROR a orcid:DisambiguationSourceEnumeration, skos:Concept ;
+    skos:prefLabel "ROR"@en ;
+    skos:notation "ROR" ;
+    skos:definition "Research Organization Registry (https://ror.org/)."@en ;
+    skos:exactMatch reteOrcid:orgscheme-ror .
+
+orcid:disambiguation_RINGGOLD a orcid:DisambiguationSourceEnumeration, skos:Concept ;
+    skos:prefLabel "RINGGOLD"@en ;
+    skos:notation "RINGGOLD" ;
+    skos:definition "Ringgold Organization Identifier registry."@en ;
+    skos:exactMatch pulse:Ringgold, reteOrcid:orgscheme-ringgold .
+
+orcid:disambiguation_GRID a orcid:DisambiguationSourceEnumeration, skos:Concept ;
+    skos:prefLabel "GRID"@en ;
+    skos:notation "GRID" ;
+    skos:definition "Global Research Identifier Database (legacy, superseded by ROR)."@en ;
+    skos:exactMatch pulse:GRID, reteOrcid:orgscheme-grid .
+
+orcid:disambiguation_FUNDREF a orcid:DisambiguationSourceEnumeration, skos:Concept ;
+    skos:prefLabel "FUNDREF"@en ;
+    skos:notation "FUNDREF" ;
+    skos:definition "Crossref Funder Registry (Open Funder Registry, DOI prefix 10.13039)."@en ;
+    skos:exactMatch reteOrcid:orgscheme-fundref .
+
+orcid:disambiguation_LEI a orcid:DisambiguationSourceEnumeration, skos:Concept ;
+    skos:prefLabel "LEI"@en ;
+    skos:notation "LEI" ;
+    skos:definition "Global Legal Entity Identifier Foundation (GLEIF) LEI."@en ;
+    skos:exactMatch reteOrcid:orgscheme-lei .
+
+# --- Affiliation Types -> pulse:MembershipTypeEnumeration ---
+
+orcid:AffiliationTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ORCID Affiliation Type Enumeration"@en ;
+    skos:definition "The seven affiliation categories supported by ORCID v3.0 activities."@en ;
+    skos:closeMatch pulse:MembershipTypeEnumeration .
+
+orcid:affiliation_employment a orcid:AffiliationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "employment"@en ;
+    skos:notation "employment" ;
+    skos:definition "Paid or formal employment affiliation."@en ;
+    skos:exactMatch pulse:Employment .
+
+orcid:affiliation_education a orcid:AffiliationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "education"@en ;
+    skos:notation "education" ;
+    skos:definition "Higher-education or academic training affiliation."@en ;
+    skos:exactMatch pulse:Education .
+
+orcid:affiliation_qualification a orcid:AffiliationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "qualification"@en ;
+    skos:notation "qualification" ;
+    skos:definition "Professional certification, continuing education, or qualification."@en ;
+    skos:closeMatch pulse:Education .
+
+orcid:affiliation_membership a orcid:AffiliationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "membership"@en ;
+    skos:notation "membership" ;
+    skos:definition "Membership in a learned society or professional association."@en ;
+    skos:exactMatch pulse:SocietyMembership .
+
+orcid:affiliation_service a orcid:AffiliationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "service"@en ;
+    skos:notation "service" ;
+    skos:definition "Voluntary professional, editorial, or committee service."@en ;
+    skos:closeMatch pulse:SocietyMembership .
+
+orcid:affiliation_invited_position a orcid:AffiliationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "invited-position"@en ;
+    skos:notation "invited-position" ;
+    skos:definition "Honorary fellow, visiting researcher, or invited academic position."@en ;
+    skos:closeMatch pulse:Employment .
+
+orcid:affiliation_distinction a orcid:AffiliationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "distinction"@en ;
+    skos:notation "distinction" ;
+    skos:definition "Honorary degree, prize, or distinction awarded by an organization."@en .
+
+# --- External Identifier Relationships ---
+
+orcid:ExternalIdRelationshipEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ORCID External Identifier Relationship Enumeration"@en ;
+    skos:definition "Wire values of orcid:external-id-relationship relating an identifier to the item."@en .
+
+orcid:rel_self a orcid:ExternalIdRelationshipEnumeration, skos:Concept ;
+    skos:prefLabel "self"@en ;
+    skos:notation "self" ;
+    skos:definition "The identifier directly identifies the person, work, funding, or affiliation."@en .
+
+orcid:rel_part_of a orcid:ExternalIdRelationshipEnumeration, skos:Concept ;
+    skos:prefLabel "part-of"@en ;
+    skos:notation "part-of" ;
+    skos:definition "The identifier identifies a parent container (e.g. journal ISSN or proceedings ISBN)."@en .
+
+orcid:rel_version_of a orcid:ExternalIdRelationshipEnumeration, skos:Concept ;
+    skos:prefLabel "version-of"@en ;
+    skos:notation "version-of" ;
+    skos:definition "The identifier identifies a concept/version parent of the work."@en .
+
+orcid:rel_funded_by a orcid:ExternalIdRelationshipEnumeration, skos:Concept ;
+    skos:prefLabel "funded-by"@en ;
+    skos:notation "funded-by" ;
+    skos:definition "The identifier identifies a grant funding the work."@en .
+
+# --- External Identifier Schemes -> pulse:IdentifierSchemeEnumeration ---
+
+orcid:ExternalIdSchemeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ORCID External Identifier Type Enumeration"@en ;
+    skos:definition "Common wire values of orcid:external-id-type across ORCID person profiles and work/funding summaries."@en ;
+    skos:closeMatch pulse:IdentifierSchemeEnumeration, reteOrcid:IdentifierScheme .
+
+orcid:scheme_doi a orcid:ExternalIdSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "doi"@en ;
+    skos:notation "doi" ;
+    skos:definition "Digital Object Identifier."@en ;
+    skos:exactMatch reteOrcid:scheme-doi .
+
+orcid:scheme_arxiv a orcid:ExternalIdSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "arxiv"@en ;
+    skos:notation "arxiv" ;
+    skos:definition "arXiv preprint identifier."@en ;
+    skos:exactMatch pulse:arXiv .
+
+orcid:scheme_isbn a orcid:ExternalIdSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "isbn"@en ;
+    skos:notation "isbn" ;
+    skos:definition "International Standard Book Number."@en ;
+    skos:exactMatch pulse:ISBN, reteOrcid:scheme-isbn .
+
+orcid:scheme_issn a orcid:ExternalIdSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "issn"@en ;
+    skos:notation "issn" ;
+    skos:definition "International Standard Serial Number."@en ;
+    skos:exactMatch pulse:ISSN, reteOrcid:scheme-issn .
+
+orcid:scheme_pmid a orcid:ExternalIdSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "pmid"@en ;
+    skos:notation "pmid" ;
+    skos:definition "PubMed identifier."@en ;
+    skos:exactMatch pulse:PMID, reteOrcid:scheme-pmid .
+
+orcid:scheme_eid a orcid:ExternalIdSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "eid"@en ;
+    skos:notation "eid" ;
+    skos:definition "Scopus work Electronic Identifier (EID)."@en ;
+    skos:exactMatch reteOrcid:scheme-eid .
+
+orcid:scheme_scopus_author a orcid:ExternalIdSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "Scopus Author ID"@en ;
+    skos:notation "Scopus Author ID" ;
+    skos:definition "Elsevier Scopus Author ID on ORCID person profiles."@en ;
+    skos:exactMatch pulse:Scopus .
+
+orcid:scheme_researcher_id a orcid:ExternalIdSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "ResearcherID"@en ;
+    skos:notation "ResearcherID" ;
+    skos:definition "Web of Science ResearcherID on ORCID person profiles."@en ;
+    skos:exactMatch pulse:ResearcherId .
+
+orcid:scheme_isni a orcid:ExternalIdSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "isni"@en ;
+    skos:notation "isni" ;
+    skos:definition "International Standard Name Identifier."@en ;
+    skos:exactMatch pulse:ISNI .
+
+orcid:scheme_swhid a orcid:ExternalIdSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "swhid"@en ;
+    skos:notation "swhid" ;
+    skos:definition "Software Heritage persistent identifier."@en ;
+    skos:exactMatch pulse:SWHID .
+
+# --- Work Types -> pulse:PublicationTypeEnumeration ---
+
+orcid:WorkTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ORCID Work Type Enumeration"@en ;
+    skos:definition "Wire values of orcid:type / orcid:work-type on ORCID v3.0 WorkSummary records."@en ;
+    skos:closeMatch pulse:PublicationTypeEnumeration .
+
+orcid:work_journal_article a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal-article"@en ; skos:notation "journal-article" ;
+    skos:definition "Peer-reviewed or serial journal article."@en ;
+    skos:exactMatch pulse:JournalArticle, reteOrcid:journal-article .
+
+orcid:work_conference_paper a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "conference-paper"@en ; skos:notation "conference-paper" ;
+    skos:definition "Paper published in conference proceedings."@en ;
+    skos:exactMatch pulse:ConferencePaper, reteOrcid:conference-paper .
+
+orcid:work_conference_poster a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "conference-poster"@en ; skos:notation "conference-poster" ;
+    skos:definition "Poster presented at an academic conference."@en ;
+    skos:exactMatch pulse:Poster .
+
+orcid:work_book a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book"@en ; skos:notation "book" ;
+    skos:definition "Authored or edited scholarly book."@en ;
+    skos:closeMatch pulse:OtherPublicationType ;
+    skos:exactMatch reteOrcid:book .
+
+orcid:work_book_chapter a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book-chapter"@en ; skos:notation "book-chapter" ;
+    skos:definition "Chapter within an edited book."@en ;
+    skos:exactMatch pulse:BookChapter, reteOrcid:book-chapter .
+
+orcid:work_dissertation_thesis a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dissertation-thesis"@en ; skos:notation "dissertation-thesis" ;
+    skos:definition "Doctoral dissertation or master's thesis (v3.0 code; supersedes v2 'dissertation')."@en ;
+    skos:exactMatch pulse:Dissertation, reteOrcid:dissertation .
+
+orcid:work_dissertation a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dissertation"@en ; skos:notation "dissertation" ;
+    skos:definition "Academic dissertation or thesis."@en ;
+    skos:exactMatch pulse:Dissertation, reteOrcid:dissertation .
+
+orcid:work_preprint a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "preprint"@en ; skos:notation "preprint" ;
+    skos:definition "Preprint manuscript shared prior to peer review."@en ;
+    skos:exactMatch pulse:Preprint, reteOrcid:preprint .
+
+orcid:work_working_paper a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "working-paper"@en ; skos:notation "working-paper" ;
+    skos:definition "Working paper or discussion paper."@en ;
+    skos:closeMatch pulse:Preprint .
+
+orcid:work_report a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "report"@en ; skos:notation "report" ;
+    skos:definition "Technical, institutional, or policy report."@en ;
+    skos:exactMatch pulse:Report, reteOrcid:report .
+
+orcid:work_data_set a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "data-set"@en ; skos:notation "data-set" ;
+    skos:definition "Research dataset deposit."@en ;
+    skos:exactMatch pulse:DatasetPublication, reteOrcid:dataset .
+
+orcid:work_software a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "software"@en ; skos:notation "software" ;
+    skos:definition "Research software or computer program output."@en ;
+    skos:exactMatch pulse:SoftwarePublication, reteOrcid:software .
+
+orcid:work_lecture_speech a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "lecture-speech"@en ; skos:notation "lecture-speech" ;
+    skos:definition "Recorded lecture, keynote, or presentation."@en ;
+    skos:closeMatch pulse:Presentation .
+
+orcid:work_patent a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "patent"@en ; skos:notation "patent" ;
+    skos:definition "Issued or pending patent."@en ;
+    skos:exactMatch reteOrcid:patent ;
+    skos:closeMatch pulse:OtherPublicationType .
+
+orcid:work_review a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "review"@en ; skos:notation "review" ;
+    skos:definition "Published book or literature review."@en ;
+    skos:exactMatch reteOrcid:review ;
+    skos:closeMatch pulse:OtherPublicationType .
+
+orcid:work_standard_and_policy a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "standard-and-policy"@en ; skos:notation "standard-and-policy" ;
+    skos:definition "Technical standard or policy document."@en ;
+    skos:exactMatch reteOrcid:standard ;
+    skos:closeMatch pulse:OtherPublicationType .
+
+orcid:work_other a orcid:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ; skos:notation "other" ;
+    skos:definition "Research output not covered by another ORCID work category."@en ;
+    skos:exactMatch pulse:OtherPublicationType, reteOrcid:other-work .
+
+# --- Funding Types ---
+
+orcid:FundingTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ORCID Funding Type Enumeration"@en ;
+    skos:definition "Wire values of orcid:type on ORCID v3.0 FundingSummary records."@en .
+
+orcid:funding_grant a orcid:FundingTypeEnumeration, skos:Concept ;
+    skos:prefLabel "grant"@en ; skos:notation "grant" ; skos:definition "Competitive or direct research grant."@en .
+
+orcid:funding_contract a orcid:FundingTypeEnumeration, skos:Concept ;
+    skos:prefLabel "contract"@en ; skos:notation "contract" ; skos:definition "Research or development contract."@en .
+
+orcid:funding_award a orcid:FundingTypeEnumeration, skos:Concept ;
+    skos:prefLabel "award"@en ; skos:notation "award" ; skos:definition "Monetary research prize or award."@en .
+
+orcid:funding_salary_award a orcid:FundingTypeEnumeration, skos:Concept ;
+    skos:prefLabel "salary-award"@en ; skos:notation "salary-award" ; skos:definition "Fellowship or salary support award."@en .

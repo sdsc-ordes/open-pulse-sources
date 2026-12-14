@@ -1,0 +1,284 @@
+@prefix renkuLab: <https://openpulse.science/ontology/platforms/renkulab#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — RenkuLab Data Services v2 & Search API
+# ---------------------------------------------------------
+
+renkuLab:ProjectShape
+    a sh:NodeShape ;
+    sh:targetClass renkuLab:Project ;
+    sh:closed false ;
+    rdfs:label "RenkuLab Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /api/data/projects/{id}, GET /api/data/projects, and /api/data/search/query Project items."@en ;
+    sh:property [ sh:path renkuLab:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:slug ; sh:name "slug" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path renkuLab:namespace ;
+        sh:name "namespace" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node renkuLab:NamespaceShape ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path renkuLab:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "private" "internal" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:documentation ; sh:name "documentation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path renkuLab:repositories ;
+        sh:name "repositories" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node renkuLab:RepositoryShape ]
+        )
+    ] ;
+    sh:property [ sh:path renkuLab:template_id ; sh:name "template_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:is_template ; sh:name "is_template" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:etag ; sh:name "etag" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path renkuLab:created_by ;
+        sh:name "created_by" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node renkuLab:UserShape ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renkuLab:createdBy ;
+        sh:name "createdBy" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node renkuLab:UserShape ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renkuLab:creation_date ;
+        sh:name "creation_date" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renkuLab:creationDate ;
+        sh:name "creationDate" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renkuLab:updated_at ;
+        sh:name "updated_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renkuLab:updatedAt ;
+        sh:name "updatedAt" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+renkuLab:UserShape
+    a sh:NodeShape ;
+    sh:targetClass renkuLab:User ;
+    sh:closed false ;
+    rdfs:label "RenkuLab User Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/data/users, GET /api/data/user, and /api/data/search/query?q=type:User items."@en ;
+    sh:property [ sh:path renkuLab:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:username ; sh:name "username" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:slug ; sh:name "slug" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:namespace ; sh:name "namespace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:first_name ; sh:name "first_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:firstName ; sh:name "firstName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:last_name ; sh:name "last_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:lastName ; sh:name "lastName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:is_admin ; sh:name "is_admin" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+renkuLab:GroupShape
+    a sh:NodeShape ;
+    sh:targetClass renkuLab:Group ;
+    sh:closed false ;
+    rdfs:label "RenkuLab Group Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/data/groups, GET /api/data/groups/{slug}, and /api/data/search/query?q=type:Group items."@en ;
+    sh:property [ sh:path renkuLab:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:slug ; sh:name "slug" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:etag ; sh:name "etag" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path renkuLab:created_by ;
+        sh:name "created_by" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node renkuLab:UserShape ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renkuLab:createdBy ;
+        sh:name "createdBy" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node renkuLab:UserShape ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renkuLab:creation_date ;
+        sh:name "creation_date" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renkuLab:creationDate ;
+        sh:name "creationDate" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+renkuLab:NamespaceShape
+    a sh:NodeShape ;
+    sh:targetClass renkuLab:Namespace ;
+    sh:closed false ;
+    rdfs:label "RenkuLab Namespace Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/data/namespaces/{slug} and nested namespace objects."@en ;
+    sh:property [ sh:path renkuLab:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:slug ; sh:name "slug" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:namespace_kind ; sh:name "namespace_kind" ; sh:datatype xsd:string ; sh:in ( "user" "group" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:created_by ; sh:name "created_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path renkuLab:creation_date ;
+        sh:name "creation_date" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+renkuLab:RepositoryShape
+    a sh:NodeShape ;
+    sh:targetClass renkuLab:Repository ;
+    sh:closed false ;
+    rdfs:label "RenkuLab Repository Shape"@en ;
+    rdfs:comment "Open SHACL shape validating linked external Git repository descriptors on a RenkuLab Project."@en ;
+    sh:property [ sh:path renkuLab:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:provider ; sh:name "provider" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+renkuLab:MemberShape
+    a sh:NodeShape ;
+    sh:targetClass renkuLab:Member ;
+    sh:closed false ;
+    rdfs:label "RenkuLab Member Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/data/projects/{id}/members and GET /api/data/groups/{slug}/members entries."@en ;
+    sh:property [ sh:path renkuLab:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:namespace ; sh:name "namespace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:slug ; sh:name "slug" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:first_name ; sh:name "first_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:firstName ; sh:name "firstName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:last_name ; sh:name "last_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:lastName ; sh:name "lastName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:role ; sh:name "role" ; sh:datatype xsd:string ; sh:in ( "owner" "editor" "viewer" ) ; sh:maxCount 1 ] .
+
+renkuLab:DataConnectorShape
+    a sh:NodeShape ;
+    sh:targetClass renkuLab:DataConnector ;
+    sh:closed false ;
+    rdfs:label "RenkuLab DataConnector Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/data/data_connectors and DataConnector search items."@en ;
+    sh:property [ sh:path renkuLab:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:slug ; sh:name "slug" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path renkuLab:namespace ;
+        sh:name "namespace" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node renkuLab:NamespaceShape ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path renkuLab:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "private" "internal" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path renkuLab:etag ; sh:name "etag" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:storageType ; sh:name "storageType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:readonly ; sh:name "readonly" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:created_by ; sh:name "created_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:createdBy ; sh:name "createdBy" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path renkuLab:creation_date ;
+        sh:name "creation_date" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renkuLab:creationDate ;
+        sh:name "creationDate" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renkuLab:storage ;
+        sh:name "storage" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node renkuLab:StorageConfigurationShape ;
+        sh:maxCount 1
+    ] .
+
+renkuLab:StorageConfigurationShape
+    a sh:NodeShape ;
+    sh:targetClass renkuLab:StorageConfiguration ;
+    sh:closed false ;
+    rdfs:label "RenkuLab StorageConfiguration Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested data_connector.storage blocks."@en ;
+    sh:property [ sh:path renkuLab:storage_type ; sh:name "storage_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:storageType ; sh:name "storageType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:source_path ; sh:name "source_path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:sourcePath ; sh:name "sourcePath" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:target_path ; sh:name "target_path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:targetPath ; sh:name "targetPath" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:readonly ; sh:name "readonly" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path renkuLab:configuration ; sh:name "configuration" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .

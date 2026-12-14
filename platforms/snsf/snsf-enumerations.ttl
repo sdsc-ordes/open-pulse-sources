@@ -1,0 +1,104 @@
+@prefix snsf: <https://openpulse.science/ontology/platforms/snsf#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — SNSF Data Portal Controlled Values
+# ---------------------------------------------------------
+
+snsf:GrantStateEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SNSF Grant State Enumeration"@en ;
+    skos:definition "Controlled lifecycle values of snsf:State in grants_with_abstracts.csv."@en .
+
+snsf:state_Ongoing a snsf:GrantStateEnumeration, skos:Concept ;
+    skos:prefLabel "Ongoing"@en ; skos:notation "Ongoing" ; skos:definition "Active grant currently within its funding period."@en .
+snsf:state_Completed a snsf:GrantStateEnumeration, skos:Concept ;
+    skos:prefLabel "Completed"@en ; skos:notation "Completed" ; skos:definition "Concluded grant whose funding period has ended."@en .
+snsf:state_Approved a snsf:GrantStateEnumeration, skos:Concept ;
+    skos:prefLabel "Approved"@en ; skos:notation "Approved" ; skos:definition "Approved grant scheduled to start."@en .
+snsf:state_Terminated a snsf:GrantStateEnumeration, skos:Concept ;
+    skos:prefLabel "Terminated"@en ; skos:notation "Terminated" ; skos:definition "Grant terminated prior to its scheduled completion."@en .
+
+snsf:FundingInstrumentLevel1Enumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SNSF Funding Instrument Level 1 Enumeration"@en ;
+    skos:definition "Top-level funding portfolio categories of snsf:FundingInstrumentLevel1."@en .
+
+snsf:instrument_Projects a snsf:FundingInstrumentLevel1Enumeration, skos:Concept ;
+    skos:prefLabel "Projects"@en ; skos:notation "Projects" ; skos:definition "Investigator-initiated project funding."@en .
+snsf:instrument_Careers a snsf:FundingInstrumentLevel1Enumeration, skos:Concept ;
+    skos:prefLabel "Careers"@en ; skos:notation "Careers" ; skos:definition "Fellowships and career grants (Ambizione, Postdoc.Mobility, Eccellenza, Starting Grants)."@en .
+snsf:instrument_Programmes a snsf:FundingInstrumentLevel1Enumeration, skos:Concept ;
+    skos:prefLabel "Programmes"@en ; skos:notation "Programmes" ; skos:definition "Thematic programmes, NCCRs, NRPs, and Sinergia consortia."@en .
+snsf:instrument_Infrastructure a snsf:FundingInstrumentLevel1Enumeration, skos:Concept ;
+    skos:prefLabel "Infrastructure"@en ; skos:notation "Infrastructure" ; skos:definition "Research infrastructure and equipment grants."@en .
+snsf:instrument_ScienceCommunication a snsf:FundingInstrumentLevel1Enumeration, skos:Concept ;
+    skos:prefLabel "Science communication"@en ; skos:notation "Science communication" ; skos:definition "Agora and public science communication grants."@en .
+
+snsf:PersonGrantRoleEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SNSF Person Grant Role Enumeration"@en ;
+    skos:definition "Participation roles linking an SNSF Person to GrantNumber columns in persons.csv."@en .
+
+snsf:role_responsible_applicant a snsf:PersonGrantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "Responsible Applicant"@en ; skos:notation "responsible_applicant" ; skos:definition "Lead principal investigator (ResponsibleApplicantGrantNumber)."@en .
+snsf:role_co_applicant a snsf:PersonGrantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "Co-Applicant"@en ; skos:notation "co_applicant" ; skos:definition "Co-principal investigator (CoApplicantGrantNumber)."@en .
+snsf:role_project_partner a snsf:PersonGrantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "Project Partner"@en ; skos:notation "project_partner" ; skos:definition "Collaborating project partner contributing specific services/expertise (ProjectPartnerGrantNumber)."@en .
+snsf:role_practice_partner a snsf:PersonGrantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "Practice Partner"@en ; skos:notation "practice_partner" ; skos:definition "Non-academic practice/application partner (PracticePartnerGrantNumber)."@en .
+snsf:role_employee a snsf:PersonGrantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "Employee"@en ; skos:notation "employee" ; skos:definition "Doctoral student, postdoc, or staff researcher funded by the grant (EmployeeGrantNumber)."@en .
+snsf:role_contact_person a snsf:PersonGrantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "Contact Person"@en ; skos:notation "contact_person" ; skos:definition "Administrative or scientific contact person (ContactPersonGrantNumber)."@en .
+snsf:role_applicant_abroad a snsf:PersonGrantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "Applicant Abroad"@en ; skos:notation "applicant_abroad" ; skos:definition "International co-applicant based outside Switzerland (ApplicantAbroadGrantNumber)."@en .
+
+snsf:ResearchInstitutionTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SNSF Research Institution Type Enumeration"@en ;
+    skos:definition "Wire values of snsf:ResearchInstitutionType on Grant, Person, and Institute."@en ;
+    skos:closeMatch pulse:OrganizationTypeEnumeration .
+
+snsf:inst_ETHDomain a snsf:ResearchInstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ETH Domain"@en ; skos:notation "ETH Domain" ; skos:definition "ETH Zurich, EPFL, PSI, WSL, Empa, and Eawag."@en ;
+    skos:closeMatch pulse:University, pulse:ResearchInstitution .
+snsf:inst_CantonalUniversity a snsf:ResearchInstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Cantonal university"@en ; skos:notation "Cantonal university" ; skos:definition "Swiss cantonal university."@en ;
+    skos:exactMatch pulse:University .
+snsf:inst_UAS a snsf:ResearchInstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "University of applied sciences"@en ; skos:notation "University of applied sciences" ; skos:definition "Swiss university of applied sciences (Fachhochschule / HES)."@en ;
+    skos:closeMatch pulse:University .
+snsf:inst_UTE a snsf:ResearchInstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "University of teacher education"@en ; skos:notation "University of teacher education" ; skos:definition "Swiss university of teacher education (PH / HEP)."@en ;
+    skos:closeMatch pulse:University .
+snsf:inst_OtherResearch a snsf:ResearchInstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Other research institution"@en ; skos:notation "Other research institution" ; skos:definition "Independent research institute or national research center."@en ;
+    skos:exactMatch pulse:ResearchInstitution .
+
+snsf:PublicationOpenAccessStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SNSF Publication Open Access Status Enumeration"@en ;
+    skos:definition "Wire values of snsf:ScientificPublication_OpenAccessStatus in output_data_scientific_publications.csv."@en ;
+    skos:closeMatch pulse:AccessRightEnumeration .
+
+snsf:oa_gold a snsf:PublicationOpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "gold"@en ; skos:notation "gold" ; skos:definition "Published in a pure Open Access venue."@en ;
+    skos:closeMatch pulse:OpenAccess .
+snsf:oa_green a snsf:PublicationOpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "green"@en ; skos:notation "green" ; skos:definition "Self-archived Open Access manuscript in an institutional or disciplinary repository."@en ;
+    skos:closeMatch pulse:OpenAccess .
+snsf:oa_hybrid a snsf:PublicationOpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "hybrid"@en ; skos:notation "hybrid" ; skos:definition "Open Access article in a subscription journal."@en ;
+    skos:closeMatch pulse:OpenAccess .
+snsf:oa_closed a snsf:PublicationOpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "closed"@en ; skos:notation "closed" ; skos:definition "Not openly accessible."@en ;
+    skos:exactMatch pulse:ClosedAccess .
+snsf:oa_other a snsf:PublicationOpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ; skos:notation "other" ; skos:definition "Other or unclassified Open Access status."@en .

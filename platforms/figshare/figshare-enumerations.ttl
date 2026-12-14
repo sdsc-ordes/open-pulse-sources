@@ -1,0 +1,247 @@
+@prefix figshare: <https://openpulse.science/ontology/platforms/figshare#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix dcite: <https://w3id.org/rete/datacite#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Figshare Wire Value Vocabularies
+# ---------------------------------------------------------
+
+# --- Complete 28-Member Figshare DefinedTypeEnumeration ---
+
+figshare:DefinedTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Figshare Defined Type Enumeration"@en ;
+    skos:definition "Complete 28-member wire value vocabulary of figshare:defined_type_name on REST v2 /v2/articles/{id} and OAI-PMH item_type sets."@en ;
+    skos:closeMatch pulse:PublicationTypeEnumeration, pulse:RepositoryTypeEnumeration .
+
+figshare:defined_type_figure a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "figure"@en ;
+    skos:notation "figure" ;
+    skos:definition "Scientific figure, chart, plot, or illustration (defined_type=1, OAI set item_type_1)."@en ;
+    skos:exactMatch pulse:Image ;
+    skos:closeMatch dcite:Image .
+
+figshare:defined_type_media a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "media"@en ;
+    skos:notation "media" ;
+    skos:definition "Video, audio, or multimedia research output (defined_type=2, OAI set item_type_2)."@en ;
+    skos:exactMatch pulse:Video ;
+    skos:closeMatch dcite:Audiovisual .
+
+figshare:defined_type_dataset a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dataset"@en ;
+    skos:notation "dataset" ;
+    skos:definition "Tabular, raw, or processed research dataset (defined_type=3, OAI set item_type_3)."@en ;
+    skos:exactMatch pulse:DatasetPublication ;
+    skos:closeMatch pulse:Data, dcite:Dataset .
+
+figshare:defined_type_fileset a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "fileset"@en ;
+    skos:notation "fileset" ;
+    skos:definition "Multi-file research archive or fileset bundle (defined_type=4)."@en ;
+    skos:closeMatch pulse:DatasetPublication, dcite:Collection .
+
+figshare:defined_type_poster a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "poster"@en ;
+    skos:notation "poster" ;
+    skos:definition "Conference or symposium poster (defined_type=5, OAI set item_type_5)."@en ;
+    skos:exactMatch pulse:Poster ;
+    skos:closeMatch dcite:Text .
+
+figshare:defined_type_journal_contribution a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal contribution"@en ;
+    skos:notation "journal contribution" ;
+    skos:definition "Peer-reviewed journal article or journal supplementary contribution (defined_type=6, OAI set item_type_6)."@en ;
+    skos:exactMatch pulse:JournalArticle ;
+    skos:closeMatch dcite:JournalArticle .
+
+figshare:defined_type_presentation a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "presentation"@en ;
+    skos:notation "presentation" ;
+    skos:definition "Slide deck or recorded scholarly talk (defined_type=7, OAI set item_type_7)."@en ;
+    skos:exactMatch pulse:Presentation ;
+    skos:closeMatch dcite:Text .
+
+figshare:defined_type_thesis a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "thesis"@en ;
+    skos:notation "thesis" ;
+    skos:definition "Doctoral dissertation or master's/bachelor's thesis (defined_type=8, OAI set item_type_8)."@en ;
+    skos:exactMatch pulse:Dissertation ;
+    skos:closeMatch dcite:Dissertation .
+
+figshare:defined_type_software a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "software"@en ;
+    skos:notation "software" ;
+    skos:definition "Research software source code or executable package (defined_type=9, OAI set item_type_9)."@en ;
+    skos:exactMatch pulse:SoftwarePublication ;
+    skos:closeMatch pulse:Software, dcite:Software .
+
+figshare:defined_type_online_resource a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "online resource"@en ;
+    skos:notation "online resource" ;
+    skos:definition "Interactive web resource or online scholarly asset (defined_type=11, OAI set item_type_11)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:InteractiveResource .
+
+figshare:defined_type_preprint a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "preprint"@en ;
+    skos:notation "preprint" ;
+    skos:definition "Preprint manuscript shared prior to formal peer review (defined_type=12, OAI set item_type_12)."@en ;
+    skos:exactMatch pulse:Preprint ;
+    skos:closeMatch dcite:Preprint .
+
+figshare:defined_type_book a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book"@en ;
+    skos:notation "book" ;
+    skos:definition "Authored or edited scholarly book (defined_type=13, OAI set item_type_13)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Book .
+
+figshare:defined_type_conference_contribution a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "conference contribution"@en ;
+    skos:notation "conference contribution" ;
+    skos:definition "Conference proceedings paper or extended abstract (defined_type=14, OAI set item_type_14)."@en ;
+    skos:exactMatch pulse:ConferencePaper ;
+    skos:closeMatch dcite:ConferencePaper .
+
+figshare:defined_type_chapter a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "chapter"@en ;
+    skos:notation "chapter" ;
+    skos:definition "Chapter or section in an edited book (defined_type=15, OAI set item_type_15)."@en ;
+    skos:exactMatch pulse:BookChapter ;
+    skos:closeMatch dcite:BookChapter .
+
+figshare:defined_type_peer_review a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "peer review"@en ;
+    skos:notation "peer review" ;
+    skos:definition "Open peer-review referee report (defined_type=16, OAI set item_type_16)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:PeerReview .
+
+figshare:defined_type_educational_resource a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "educational resource"@en ;
+    skos:notation "educational resource" ;
+    skos:definition "Teaching material, lecture notes, or courseware deposit (defined_type=17, OAI set item_type_17)."@en ;
+    skos:closeMatch pulse:EducationalResource, pulse:OtherPublicationType .
+
+figshare:defined_type_report a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "report"@en ;
+    skos:notation "report" ;
+    skos:definition "Technical, policy, or working research report (defined_type=18, OAI set item_type_18)."@en ;
+    skos:exactMatch pulse:Report ;
+    skos:closeMatch dcite:Report .
+
+figshare:defined_type_standard a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "standard"@en ;
+    skos:notation "standard" ;
+    skos:definition "Technical standard, specification, or normative guideline (defined_type=19, OAI set item_type_19)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Standard .
+
+figshare:defined_type_composition a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "composition"@en ;
+    skos:notation "composition" ;
+    skos:definition "Musical score or creative composition (defined_type=20, OAI set item_type_20)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Sound .
+
+figshare:defined_type_funding a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "funding"@en ;
+    skos:notation "funding" ;
+    skos:definition "Grant proposal or funding award record (defined_type=21, OAI set item_type_21)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Award .
+
+figshare:defined_type_physical_object a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "physical object"@en ;
+    skos:notation "physical object" ;
+    skos:definition "Physical sample, specimen, or hardware design deposit (defined_type=22, OAI set item_type_22)."@en ;
+    skos:exactMatch pulse:PhysicalObject ;
+    skos:closeMatch dcite:PhysicalObject .
+
+figshare:defined_type_data_management_plan a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "data management plan"@en ;
+    skos:notation "data management plan" ;
+    skos:definition "Research Data Management Plan (DMP) document (defined_type=23, OAI set item_type_23)."@en ;
+    skos:closeMatch pulse:Report, dcite:OutputManagementPlan .
+
+figshare:defined_type_workflow a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "workflow"@en ;
+    skos:notation "workflow" ;
+    skos:definition "Automated computational or laboratory workflow (defined_type=24, OAI set item_type_24)."@en ;
+    skos:exactMatch pulse:Workflow ;
+    skos:closeMatch dcite:Workflow .
+
+figshare:defined_type_monograph a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "monograph"@en ;
+    skos:notation "monograph" ;
+    skos:definition "Single-subject scholarly monograph (defined_type=25, OAI set item_type_25)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Book .
+
+figshare:defined_type_performance a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "performance"@en ;
+    skos:notation "performance" ;
+    skos:definition "Live or recorded artistic/dramatic performance output (defined_type=26, OAI set item_type_26)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Event .
+
+figshare:defined_type_event a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "event"@en ;
+    skos:notation "event" ;
+    skos:definition "Academic workshop, exhibition, or conference event record (defined_type=27, OAI set item_type_27)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Event .
+
+figshare:defined_type_service a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "service"@en ;
+    skos:notation "service" ;
+    skos:definition "Research infrastructure or web service description (defined_type=28, OAI set item_type_28)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Service .
+
+figshare:defined_type_model a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "model"@en ;
+    skos:notation "model" ;
+    skos:definition "Machine-learning, statistical, or simulation model (defined_type=29, OAI set item_type_29)."@en ;
+    skos:closeMatch pulse:Model, dcite:Model .
+
+# --- Article Lifecycle Status Enumeration ---
+
+figshare:ArticleStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Figshare Article Status Enumeration"@en ;
+    skos:definition "Wire values of figshare:status on REST API v2 Article objects."@en .
+
+figshare:status_public a figshare:ArticleStatusEnumeration, skos:Concept ;
+    skos:prefLabel "public"@en ;
+    skos:notation "public" ;
+    skos:definition "Published, publicly accessible Figshare article."@en ;
+    skos:closeMatch pulse:OpenAccess .
+
+figshare:status_draft a figshare:ArticleStatusEnumeration, skos:Concept ;
+    skos:prefLabel "draft"@en ;
+    skos:notation "draft" ;
+    skos:definition "Unpublished draft Figshare article."@en ;
+    skos:closeMatch pulse:ClosedAccess .
+
+figshare:status_private a figshare:ArticleStatusEnumeration, skos:Concept ;
+    skos:prefLabel "private"@en ;
+    skos:notation "private" ;
+    skos:definition "Privately shared or restricted Figshare article."@en ;
+    skos:closeMatch pulse:RestrictedAccess .
+
+# --- Embargo Type Enumeration ---
+
+figshare:EmbargoTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Figshare Embargo Type Enumeration"@en ;
+    skos:definition "Wire values of figshare:embargo_type on embargoed Figshare articles."@en .
+
+figshare:embargo_article a figshare:EmbargoTypeEnumeration, skos:Concept ;
+    skos:prefLabel "article"@en ;
+    skos:notation "article" ;
+    skos:definition "Entire article metadata and files remain under embargo until embargo_date."@en ;
+    skos:closeMatch pulse:EmbargoedAccess .
+
+figshare:embargo_file a figshare:EmbargoTypeEnumeration, skos:Concept ;
+    skos:prefLabel "file"@en ;
+    skos:notation "file" ;
+    skos:definition "Metadata is public while attached file downloads remain embargoed until embargo_date."@en ;
+    skos:closeMatch pulse:EmbargoedAccess .

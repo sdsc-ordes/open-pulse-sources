@@ -1,0 +1,154 @@
+@prefix wikidataOntology: <https://openpulse.science/ontology/platforms/wikidata-ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix wdt: <http://www.wikidata.org/prop/direct/> .
+@prefix rete: <https://w3id.org/rete/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Wikidata Class Ontology & Taxonomy
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/wikidata-ontology#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Wikidata Class Ontology & Taxonomy" ;
+    dct:abstract "Source-faithful ontology mirroring the 4 verbatim Wikidata Ontology Parquet/JSON Schema tables (Classes -> cls; P279 -> subject, object; Triplets -> subject, predicate, object, language; ClassCounts -> cls, n) and the rete Wikidata RDF taxonomy (<https://w3id.org/rete/wikidata-taxonomy>: WikidataClass, WikidataProperty, instanceCount, qid, subClassOf), aligned to wd:, skos:Concept, and Open Pulse pulse:discipline." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://www.wikidata.org/>, <https://w3id.org/rete/wikidata-taxonomy>, <https://data.graphplaza.com/wikidata-ontology/schemas/classes.schema.json>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES — 4 Verbatim Parquet/JSON Schema Tables + 2 RDF Taxonomy Classes
+# ---------------------------------------------------------
+
+wikidataOntology:Classes a rdfs:Class, owl:Class ;
+    skos:prefLabel "Wikidata Ontology Classes Row"@en ;
+    skos:definition "Verbatim row of the Wikidata Ontology classes Parquet table (classes.schema.json): every Wikidata item IRI (cls) that appears as a wdt:P279 subject or object, or as a wdt:P31 target in the truthy dump."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:closeMatch wikidataOntology:WikidataClass .
+
+wikidataOntology:P279 a rdfs:Class, owl:Class ;
+    skos:prefLabel "Wikidata Ontology P279 Subclass Edge Row"@en ;
+    skos:definition "Verbatim row of the Wikidata Ontology p279 Parquet table (p279.schema.json): a directed wdt:P279 ('subclass of') edge asserting that subject is a subclass of object."@en .
+
+wikidataOntology:Triplets a rdfs:Class, owl:Class ;
+    skos:prefLabel "Wikidata Ontology Truthy Triplets Row"@en ;
+    skos:definition "Verbatim row of the Wikidata Ontology triplets Parquet partitions (triplets.schema.json, piebro/wikidata-extraction): a truthy (wdt: / label / description / alias) Wikidata statement with subject, predicate, object (IRI or literal lexical form), and optional BCP-47 language."@en .
+
+wikidataOntology:ClassCounts a rdfs:Class, owl:Class ;
+    skos:prefLabel "Wikidata Ontology ClassCounts Row"@en ;
+    skos:definition "Verbatim row of the Wikidata Ontology class_counts Parquet table (class_counts.schema.json): direct instance count n (>= 1) of how many subjects assert wdt:P31 <cls> in the full Wikidata truthy dump."@en .
+
+wikidataOntology:WikidataClass a rdfs:Class, owl:Class ;
+    skos:prefLabel "Wikidata Taxonomy Class"@en ;
+    skos:definition "RDF class entity (wd:Q*) in <https://w3id.org/rete/wikidata-taxonomy> carrying English/multilingual labels, rdfs:subClassOf (wdt:P279) hierarchy edges, and rete:instanceCount, serving as the authoritative concept space for Open Pulse pulse:discipline (pulse:DisciplineEnumeration wd:Q* instances)."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:closeMatch pulse:DisciplineEnumeration, wd:Q16889133 .
+
+wikidataOntology:WikidataProperty a rdfs:Class, owl:Class ;
+    skos:prefLabel "Wikidata Taxonomy Property"@en ;
+    skos:definition "Wikidata property entity (wd:P* / wdt:P*) defining a relation or attribute predicate used across Triplets and <https://w3id.org/rete/wikidata-taxonomy>."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:closeMatch wd:Q18616576 .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Parquet/JSON Schema Columns & RDF Taxonomy Terms
+# ---------------------------------------------------------
+
+# --- Verbatim Parquet / JSON Schema Column Properties ---
+
+wikidataOntology:cls a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cls"@en ;
+    skos:definition "Full Wikidata class entity URI string (e.g. 'http://www.wikidata.org/entity/Q2539') on Classes and ClassCounts rows."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:discipline ;
+    skos:editorialNote "Mints or joins directly to wd:Q* (http://www.wikidata.org/entity/Q*) targets of pulse:discipline."@en .
+
+wikidataOntology:subject a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subject"@en ;
+    skos:definition "Subject entity URI string ('http://www.wikidata.org/entity/Q*' or 'P*') on P279 subclass edges and Triplets rows."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch rdf:subject .
+
+wikidataOntology:predicate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "predicate"@en ;
+    skos:definition "Predicate URI string (e.g. 'http://www.wikidata.org/prop/direct/P279', 'http://www.w3.org/2000/01/rdf-schema#label') on Triplets rows."@en ;
+    rdfs:domain wikidataOntology:Triplets ;
+    rdfs:range xsd:string ;
+    skos:closeMatch rdf:predicate .
+
+wikidataOntology:object a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "object"@en ;
+    skos:definition "Parent superclass entity URI string on P279 rows, or target IRI / literal lexical form string on Triplets rows."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch rdf:object .
+
+wikidataOntology:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "Nullable BCP-47 language tag (e.g. 'en', 'fr', 'de') when object is a monolingual text literal on Triplets rows."@en ;
+    rdfs:domain wikidataOntology:Triplets ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:language .
+
+wikidataOntology:n a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n"@en ;
+    skos:definition "Direct wdt:P31 instance count (integer >= 1) of cls in the full truthy Wikidata dump on ClassCounts rows."@en ;
+    rdfs:domain wikidataOntology:ClassCounts ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch rete:instanceCount, wikidataOntology:instanceCount .
+
+# --- RDF Taxonomy Properties (<https://w3id.org/rete/wikidata-taxonomy>) ---
+
+wikidataOntology:instanceCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "instanceCount"@en ;
+    skos:definition "Direct wdt:P31 instance count asserted via rete:instanceCount on a WikidataClass node in <https://w3id.org/rete/wikidata-taxonomy>."@en ;
+    rdfs:domain wikidataOntology:WikidataClass ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch rete:instanceCount .
+
+wikidataOntology:qid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "qid"@en ;
+    skos:definition "Canonical Wikidata item Q-identifier string (e.g. 'Q2539' for Machine learning), expanding under wd: (http://www.wikidata.org/entity/) to the IRI values of pulse:discipline."@en ;
+    rdfs:domain wikidataOntology:WikidataClass ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier, schema:identifier ;
+    skos:closeMatch pulse:discipline, pulse:platformInternalId .
+
+wikidataOntology:pid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pid"@en ;
+    skos:definition "Canonical Wikidata property P-identifier string (e.g. 'P279', 'P31') on a WikidataProperty."@en ;
+    rdfs:domain wikidataOntology:WikidataProperty ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier, schema:identifier .
+
+wikidataOntology:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "label"@en ;
+    skos:definition "Human-readable label (rdfs:label) of a WikidataClass or WikidataProperty in <https://w3id.org/rete/wikidata-taxonomy>."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf rdfs:label, skos:prefLabel, schema:name .
+
+wikidataOntology:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Short disambiguating description (schema:description) of a WikidataClass or WikidataProperty."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description, skos:definition .
+
+wikidataOntology:altLabel a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "altLabel"@en ;
+    skos:definition "Alternative synonym or alias label (skos:altLabel) of a WikidataClass or WikidataProperty."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:altLabel .
+
+wikidataOntology:subClassOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "subClassOf"@en ;
+    skos:definition "Direct superclass relationship (rdfs:subClassOf / wdt:P279) between WikidataClass nodes in <https://w3id.org/rete/wikidata-taxonomy>, mirroring pulse:DisciplineEnumeration subclass chains."@en ;
+    rdfs:domain wikidataOntology:WikidataClass ;
+    rdfs:range wikidataOntology:WikidataClass ;
+    rdfs:subPropertyOf rdfs:subClassOf, skos:broader ;
+    skos:exactMatch wdt:P279 .

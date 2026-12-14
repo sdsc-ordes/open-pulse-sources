@@ -1,0 +1,376 @@
+@prefix schema: <http://schema.org/>.
+@prefix sd: <https://w3id.org/okn/o/sd#>.
+@prefix bio: <https://bioschemas.org/>.
+@prefix spe: <https://openschemas.github.io/spec-container/specifications/>.
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix shsh: <http://www.w3.org/ns/shacl-shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix imag: <https://imaging-plaza.epfl.ch/ontology#> .
+@prefix md4i: <http://w3id.org/nfdi4ing/metadata4ing#>.
+@prefix dct: <http://purl.org/dc/terms/>.
+@prefix vann: <http://purl.org/vocab/vann/>.
+@prefix sphn: <https://biomedit.ch/rdf/sphn-schema/sphn#> .
+@prefix dmib: <https://biomedit.ch/rdf/sphn-schema/dmib#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://imaging-plaza.epfl.ch/ontology#>
+    a owl:Ontology ;
+    dct:abstract "The Imaging Plaza ontology provides concepts (classes and properties) to model human and machine readable imaging software metadata. It is the result of re-using external pre-existing vocabularies such as schema.org and the software description ontology, together with custom imaging specific objects and properties." ;
+    dct:contributor "Robin Franken", "Carlos Vivar Rios" ;
+    dct:created "2024-04-01"^^xsd:date ;
+    dct:creator "Robin Franken" ;
+    dct:description "The Imaging Plaza ontology provides concepts (classes and properties) to model human and machine readable imaging software metadata. It is the result of re-using external pre-existing vocabularies such as schema.org and the software description ontology, together with custom imaging specific objects and properties. The ontology contains purely semantic information (labels, definitions etc.) and is meant to be used in conjuction with a graph of enumeration values and a graph containing SHACL shapes to provide more machine readable restrictions on values of properties." ;
+    dct:license <https://spdx.org/licenses/CC-BY-SA-4.0.html> ;
+    dct:modified "2025-06-23"^^xsd:date ;
+    dct:title "Imaging Plaza Ontology" ;
+    vann:preferredNamespacePrefix "imag" ;
+    vann:preferredNamespaceUri "https://imaging-plaza.epfl.ch/ontology#"^^xsd:string ;
+    owl:versionInfo "1.0.4"^^xsd:string 
+    .
+
+schema:SoftwareSourceCode
+  a rdfs:Class ;
+  rdfs:comment "A software application." ;
+  rdfs:label "Software application" ;
+  rdfs:subClassOf schema:CreativeWork .
+
+schema:license a rdf:Property;
+  rdfs:comment "A license document that applies to this content, typically indicated by URL.";
+  rdfs:label "License" .
+
+schema:citation a rdf:Property;
+  rdfs:comment "A DOI https URL citation to publication about this software. Use Zenodo to generate if needed. e.g. https://doi.org/10.1016/j.procs.2017.03.009";
+  rdfs:label "Citation DOI" .
+
+schema:contentUrl a rdf:Property;
+  rdfs:comment "Actual bytes of the media object, for example the image file or video file.";
+  rdfs:label "Content URL".
+
+schema:dateCreated a rdf:Property;
+  rdfs:comment "The date on which the repository was created.";
+  rdfs:label "Date created" .
+
+schema:datePublished a rdf:Property;
+  rdfs:comment "Latest published git release date, else, the publish date of the doi.";
+  rdfs:label "Date published" .
+
+schema:author a rdf:Property;
+  rdfs:comment "The author of the software, this can be organizations or people that are maintainers and/or producers of the software.";
+  rdfs:label "Author" .
+
+schema:memoryRequirements a rdf:Property;
+  rdfs:comment "Minimum RAM requirements in GB to run the software, 0 if not applicable.";
+  rdfs:label "Memory requirements" .
+
+imag:fairLevel a rdf:Property;
+  rdfs:comment "A score of 1-5 rating the Findability, Accessibility, Interoperability and Reusability of a piece of software based on the presence of certain properties for an instance of software";
+  rdfs:label "FAIR Level" .
+
+schema:affiliation a rdf:Property;
+  rdfs:comment "An organization that this person is affiliated with. For example, a university (EPFL/ETHZ), lab, company." ;
+  rdfs:label "Affiliation". 
+
+schema:applicationCategory a rdf:Property;
+  rdfs:comment "Type of software application, e.g. 'Plugin, gui, desktop app, library'.";
+  rdfs:label "Application category" .
+
+schema:codeRepository a rdf:Property;
+  rdfs:comment "Primary link to the repository where the un-compiled, human readable code and related code is located (GitLab, GitHub, CodePlex etc.).";
+  rdfs:label "Code repository" .
+
+schema:conditionsOfAccess a rdf:Property;
+  rdfs:comment "Conditions that affect the availability of, or method(s) of access to, an item. e.g. log-in required ";
+  rdfs:label "Conditions of access" .
+
+schema:description a rdf:Property;
+  rdfs:comment "A description of the item.";
+  rdfs:label "Description" .
+
+schema:featureList a rdf:Property;
+  rdfs:comment "Features or modules provided by this application (and possibly required by other applications).";
+  rdfs:label "Feature list" .
+
+schema:image a rdf:Property;
+  rdfs:comment "An image of the item.";
+  rdfs:label "Image" .
+
+schema:isAccessibleForFree a rdf:Property;
+  rdfs:comment "A flag to signal that the item, event, or place is accessible for free.";
+  rdfs:label "Is accessible for free" .
+
+schema:isBasedOn a rdf:Property;
+  rdfs:comment "A resource from which this work is derived or from which it is a modification or adaption.";
+  rdfs:label "Is based on" .
+
+imag:isPluginModuleOf a rdf:Property;
+  rdfs:comment "The resource for which this tool is a plugin or module." ;
+  rdfs:label "Is plugin/module of" .
+
+imag:relatedToOrganization a rdf:Property ;
+  rdfs:comment "The lab/institution/group/project/organization to which a software is related and/or affiliated to" ;
+  rdfs:label "Related to organization" .
+
+schema:familyName a rdf:Property;
+  rdfs:comment "Family name. In the U.S., the last name of a Person.";
+  rdfs:label "Family name" .
+
+schema:givenName a rdf:Property;
+  rdfs:comment "Given name. In the U.S., the first name of a Person.";
+  rdfs:label "Given name" .
+
+schema:name a rdf:Property;
+  rdfs:comment "The name of a person, in the US their first and last name(s) seperated by spaces";
+  rdfs:label "Name" .
+
+md4i:orcidId a rdf:Property ;
+  rdfs:comment "The ORCID ID of a person" ;
+  rdfs:label "Has ORCID ID" .
+
+md4i:hasRorId a rdf:Property ;
+  rdfs:comment "A Research Organization Registry identifier, that points to a research organization" ;
+  rdfs:label "Has ROR ID" .
+
+schema:legalName a rdf:Property;
+  rdfs:comment "The official name of the organization, e.g. the registered company name.";
+  rdfs:label "Legal name" .
+
+schema:operatingSystem a rdf:Property;
+  rdfs:comment "Operating systems supported (Windows 7/10/11, OS X 10.6, Android 1.6).";
+  rdfs:label "Operating system" .
+
+schema:programmingLanguage a rdf:Property;
+  rdfs:comment "The computer programming language.";
+  rdfs:label "Programming Language" .
+
+schema:softwareRequirements a rdf:Property;
+  rdfs:comment "Special third party dependencies (e.g. CUDA, Tensorflow etc. related requirements).";
+  rdfs:label "Software requirements" .
+
+schema:softwareVersion a rdf:Property;
+  rdfs:comment "Version of the software instance.";
+  rdfs:label "Software version" .
+
+schema:url a rdf:Property;
+  rdfs:comment "Fill in any URL related to this repository. e.g. related lab or project website.";
+  rdfs:label "URL" .
+
+schema:identifier a rdf:Property;
+  rdfs:comment "Represents any kind of unique string to identify something, such as ISBNs, GTIN codes, UUIDs etc.";
+  rdfs:label "Identifier" .
+
+schema:defaultValue a rdf:Property;
+  rdfs:comment "The default value of the input. For properties that expect a literal, the default is a literal value, for properties that expect an object, it's an ID reference to one of the current values.";
+  rdfs:label "Default value" .
+
+schema:valueRequired a rdf:Property;
+  rdfs:comment "Whether the property must be filled in to complete the action. Default is false.";
+  rdfs:label "Value required" .
+
+schema:supportingData a rdf:Property;
+  rdfs:comment "Supporting data for a SoftwareApplication.";
+  rdfs:label "Supporting data" .
+
+schema:distribution a rdf:Property;
+  rdfs:comment "A downloadable form of this dataset, at a specific location, in a specific format." ;
+  rdfs:label "Distribution" .
+
+schema:encodingFormat a rdf:Property;
+  rdfs:comment "Expressed using a MIME format (http://www.iana.org/assignments/media-types/media-types.xhtml).";
+  rdfs:label "Encoding format" .
+
+schema:measurementTechnique a rdf:Property;
+  rdfs:comment "A technique or technology used in a Dataset corresponding to the method used for measuring the corresponding variable(s)." ;
+  rdfs:label "Measurement technique" .
+
+schema:variableMeasured a rdf:Property;
+  rdfs:comment "The variables that are measured in some dataset, described as text.";
+  rdfs:label "Variable measured" .
+
+imag:imagingModality a rdf:Property;
+  rdfs:comment "Technique or method used to create images of the interior of a body or an object for which this software was designed.";
+  rdfs:label "Imaging modality" .
+
+schema:keywords a rdf:Property;
+  rdfs:comment "The keywords/tags used to describe this content."@en;
+  rdfs:label "Keywords"@en .
+
+imag:requiresGPU a rdf:Property;
+  rdfs:comment "Stipulates whether something requires a graphical processing unit such as a NVIDEA or AMD graphics card";
+  rdfs:label "Requires GPU" .
+
+schema:processorRequirements a rdf:Property;
+  rdfs:comment "Processor architecture required to run the application.";
+  rdfs:label "Processor requirements" .
+
+sd:hasInput a rdf:Property;
+  rdfs:comment "Property that links a model configuration to the input types expected by it."@en;
+  rdfs:label "Has input"@en .
+
+sd:hasOutput a rdf:Property;
+  rdfs:comment "Property that expresses what the outputs of a model are"@en;
+  rdfs:label "Has output"@en .
+
+sd:hasParameter a rdf:Property;
+  rdfs:comment "Property that indicates the parameters of a model configuration"@en;
+  rdfs:label "Has parameter"@en .
+
+sd:hasFunding a rdf:Property;
+  rdfs:comment "Property that links a software project to its funding information"@en;
+  rdfs:label "Has funding information"@en .
+
+sd:hasSoftwareImage a rdf:Property;
+  rdfs:comment "Function to link a function with its corresponding container"@en;
+  rdfs:label "Has software image"@en .
+
+sd:fundingSource a rdf:Property;
+  rdfs:comment "Link to an organization funding a software/component"@en;
+  rdfs:label "Funding source"@en;
+  rdfs:subPropertyOf owl:topObjectProperty .
+
+sd:readme a rdf:Property;
+  rdfs:comment "URL to the Readme file of a software component"@en;
+  rdfs:label "Readme"@en;
+  rdfs:subPropertyOf <https://codemeta.github.io/terms/readme> .
+
+sd:hasDocumentation a rdf:Property;
+  rdfs:comment "Pointer to the documentation of the model"@en;
+  rdfs:label "Has documentation"@en .
+
+sd:hasExecutableInstructions a rdf:Property;
+  rdfs:comment "URL to Human-readable instructions that indicate how a software component should be executed."@en;
+  rdfs:label "Has executable instructions"@en .
+
+imag:hasExecutableNotebook a rdf:Property;
+  rdfs:comment "Property that links a software component with an executable notebook (e.g., Jupyter notebook)."@en;
+  rdfs:label "Has executable notebook"@en .
+
+sd:hasAcknowledgements a rdf:Property;
+  rdfs:comment "String with the people, organizations and other contributors acknowledged by the authors."@en;
+  rdfs:label "Has acknowledgements"@en .
+
+sd:fundingGrant a rdf:Property;
+  rdfs:comment "Grant number used for funding"@en;
+  rdfs:label "Funding grant"@en;
+  rdfs:subPropertyOf <https://codemeta.github.io/terms/funding> .
+
+sd:hasFormat a rdf:Property;
+  rdfs:comment "Format followed by a file. For example, txt, nc, etc."@en;
+  rdfs:label "Has format"@en .
+
+sd:availableInRegistry a rdf:Property;
+  rdfs:comment "URL to registry of where software image can be found. For example, https://hub.docker.com/r/pytorch/pytorch"@en;
+  rdfs:label "Available in registry"@en .
+
+imag:hostType a rdf:Property ;
+  rdfs:comment "The type of host that the software component is running on. For example, plaza-gradio-application, renku-project, google-colab, wasm, other"@en;
+  rdfs:label "Host type"@en .
+
+imag:datasetFormat a rdf:Property ;
+  rdfs:comment "The format of the dataset. For example, dicom, nifti, tiff, png, jpg, etc."@en;
+  rdfs:label "Dataset format"@en .
+
+sd:hasDimensionality a rdf:Property;
+  rdfs:comment "Property to indicate dimensionality of the input or output of a dataset specification"@en;
+  rdfs:label "Has dimensionality"@en .
+
+sphn:bodySite a rdf:Property;
+  rdfs:comment "The part of the body that is being imaged."@en;
+  rdfs:label "Body site"@en .
+
+imag:runnableExample a rdf:Property ;
+  rdfs:comment "A runnable example of the software component"@en ;
+  rdfs:label "Runnable example" .
+
+dmib:hasPhysicalQuantity a rdf:Property;
+  rdfs:comment "Property to indicate the physical quantity of the input or output of a dataset specification"@en;
+  rdfs:label "Has physical quantity"@en .
+
+imag:resolution a rdf:Property ;
+  rdfs:comment "The resolution of the image." ;
+  rdfs:label "Resolution" .
+#_______________________________________#
+
+
+schema:Person
+  a rdfs:Class ;
+  rdfs:comment "A person (alive, dead, undead, or fictional)." ;
+  rdfs:label "Person" ;
+  rdfs:subClassOf schema:Thing ;
+  owl:equivalentClass <http://xmlns.com/foaf/0.1/Person> ;
+.
+
+schema:Organization
+  a rdfs:Class ;
+  rdfs:comment "An organization such as a school, NGO, corporation, club, etc." ;
+  rdfs:label "Organization" ;
+  rdfs:subClassOf schema:Thing ;
+.
+
+schema:ComputerLanguage
+  a rdfs:Class ;
+  rdfs:comment "This type covers computer programming languages such as Scheme and Lisp, as well as other language-like computer representations. Natural languages are best represented with the Language type." ;
+  rdfs:label "Computer language" ;
+  rdfs:subClassOf schema:Intangible ;
+.
+
+imag:ImageObject a rdfs:Class ;
+  rdfs:comment "An image of the software, typically a screenshot, before/after or a logo." ;
+  rdfs:label "Image object" ;
+  rdfs:subClassOf schema:Intangible ;
+.
+
+schema:DataFeed
+  a rdfs:Class ;
+  rdfs:comment "A single feed providing structured information about one or more entities or topics." ;
+  rdfs:label "Data feed" ;
+  rdfs:subClassOf schema:Dataset ;
+.   
+
+
+schema:Grant
+  a rdfs:Class ;
+  rdfs:comment "A grant, typically financial or otherwise quantifiable, of resources." ;
+  rdfs:label "Grant" ;
+  rdfs:subClassOf schema:Intangible ;
+.
+
+imag:RunnableExample a rdfs:Class ;
+  rdfs:comment "A runnable example of the software component"@en ;
+  rdfs:label "Runnable example" ;
+.
+
+sd:FundingInformation a rdfs:Class ;
+    rdfs:comment "A class to represent the funding information of a software project"@en ;
+    rdfs:label "Funding Information"@en ; 
+    .
+
+
+sd:DatasetSpecification a rdfs:Class ;
+    rdfs:subClassOf <http://purl.org/linked-data/cube#DataStructureDefinition> ;
+    rdfs:comment "Class designed to describe a type of input or output used or produced by a model. For example, Topoflow has several inputs. One of them is a text file with precipitation values. The representation of this input is an instance of a dataset specification."@en ;
+    rdfs:label "Dataset Specification"@en ;
+    .
+
+bio:FormalParameter a rdfs:Class ;
+    rdfs:subClassOf <http://purl.org/linked-data/cube#DataStructureDefinition> ;
+    rdfs:comment "A FormalParameter is an identified variable used to stand for the actual value(s) that are consumed/produced by a set of steps"@en ;
+    rdfs:label "Formal Parameter"@en ;
+
+    .
+imag:ExecutableNotebook a rdfs:Class ;
+    rdfs:comment "An object representing an executable notebook such as Jupyter Notebook" ;
+    rdfs:label "Executable Notebook"@en ;
+    .
+
+sd:SoftwareImage
+    a rdfs:Class ;
+    rdfs:subClassOf sd:Software ;
+    rdfs:comment "An image that virtualizes the functionality of a given software. For example, a Docker container."@en ;
+    rdfs:label "Software Image"@en ;
+    .
+
+

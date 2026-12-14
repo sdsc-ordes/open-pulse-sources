@@ -1,0 +1,70 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix ossb:    <https://w3id.org/rete/oss-benchmark#> .
+@prefix schema:  <http://schema.org/> .
+@prefix org:     <http://www.w3.org/ns/org#> .
+@prefix pulse:   <https://open-pulse.epfl.ch/ontology#> .
+@prefix gme:     <https://openpulse.science/git-metadata-extractor#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+
+# SHACL Core shapes for the OSS GitHub Benchmark graph.
+#
+# rete implements SHACL Core (2017 Rec) — no SHACL-SPARQL — so every constraint
+# here is Core: cardinality, datatype, nodeKind, class, value range, sh:in,
+# sh:pattern and the property-pair constraints (sh:lessThanOrEquals).
+#
+# Run:  rete shacl /work/web/oss-github-benchmark.rete \
+#         --shapes /work/scripts/oss-github-benchmark/shapes.ttl
+# Exits non-zero when non-conformant, so it works as a CI gate.
+#
+# PERFORMANCE: validating all five shapes over 2.09M triples is slow — measured
+# on this graph, Sector 5s, Institution 22s, Organization 27s, while Person
+# (127,180 targets) and Repository (17,143 targets x 13 property shapes) each run
+# past 180s. For a quick check, validate one shape at a time by splitting this
+# file, or validate a subset graph.
+
+##############################################################################
+# Repository — the widest shape: identity, ownership, metrics and their
+# internal consistency (closed counts can never exceed totals).
+##############################################################################
+
+ossb:InstitutionShape a sh:NodeShape ;
+    sh:targetClass ossb:Institution ;
+    rdfs:label "Institution" ;
+
+    sh:property [
+        sh:path ossb:shortName ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ;
+        sh:message "Each institution carries exactly one benchmark shortname." ] ;
+
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ; sh:datatype xsd:string ] ;
+
+    sh:property [
+        sh:path ossb:sector ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:class ossb:Sector ;
+        sh:message "Every institution sits in exactly one of the 14 sectors." ] ;
+
+    sh:property [
+        sh:path ossb:numRepos ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
+
+    sh:property [
+        sh:path ossb:numOrgs ;
+        sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
+
+    sh:property [
+        sh:path ossb:totalIssuesClosed ;
+        sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ;
+        sh:lessThanOrEquals ossb:totalIssues ;
+        sh:message "Institution closed-issue total exceeds its issue total." ] ;
+
+    sh:property [
+        sh:path ossb:totalStars ;
+        sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] .
+
+##############################################################################
+# GitHub organization — must attach to an institution and to Open-Pulse's IRI shape.
+##############################################################################

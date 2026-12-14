@@ -1,0 +1,64 @@
+{
+  "platform": "orkg",
+  "prefix": "orkg",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/orkg#",
+  "primary_schema_strategy": "openapi",
+  "generated_ttl_files": [
+    {
+      "file": "../orkg-definitions.ttl",
+      "role": "definitions",
+      "bytes": 27292,
+      "sha256": "9c4a4d6e8f572aa78d87df91b9db1398edb3133695772e51efb4253c61708cd7"
+    },
+    {
+      "file": "../orkg-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 6697,
+      "sha256": "d733445752e5b65b3267680c88c1f728c99ae56df39d0c0eda26b35081adb691"
+    },
+    {
+      "file": "../orkg-shapes.ttl",
+      "role": "shapes",
+      "bytes": 25096,
+      "sha256": "267bfc5fcfaa7ffbc501efe01228ce170341a704b26f91fc864a02159f2f0c78"
+    },
+    {
+      "file": "../orkg-combined.ttl",
+      "role": "combined",
+      "bytes": 58464,
+      "sha256": "2ddf22392a3de054cb4085da59a04c4e23ceeb8c23bf98b0905009f814cd477b"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "orkg-combined.ttl",
+      "bytes": 47361,
+      "sha256": "a0f7938436ae78cba8e1540b775dd2d8cd928c69bf81b1844dd13aaf886637b8",
+      "sliced": false
+    },
+    {
+      "file": "01_api.slice.json",
+      "kind": "openapi",
+      "format": "openapi-3.x-domain-slice-json",
+      "source_url": "https://orkg.org/api",
+      "upstream_bytes": 2960558,
+      "upstream_sha256": "d39fa942cebdb581c01dde63930c48abd1f97c1f22047b690d174461eda5a3da",
+      "bytes": 402534,
+      "sha256": "c1a47540c55b0be944301e2538f35196b229cd287d582757036a2f5b678cd5d3",
+      "sliced": true
+    },
+    {
+      "file": "02_19632548.ttl",
+      "kind": "zenodo_rdf_tbox_manifest",
+      "format": "json",
+      "source_url": "https://zenodo.org/api/records/19632548",
+      "bytes": 6561,
+      "sha256": "56377430b41185af1610668c59daea9b210d2a9c81f6fda8496a9ee8b6961335",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

@@ -1,0 +1,258 @@
+@prefix biosyslit: <https://openpulse.science/ontology/platforms/biosyslit#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — BioSysLit (BLR / Plazi / Zenodo biosyslit)
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating
+# verbatim BLR/Plazi biodiversity entities and Zenodo biosyslit exporter rows.
+
+biosyslit:PublicationShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:Publication ;
+    sh:closed false ;
+    rdfs:label "BioSysLit Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Biodiversity Literature Repository publication records and Zenodo biosyslit rows."@en ;
+    sh:property [ sh:path biosyslit:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:record_id ; sh:name "record_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:parent_id ; sh:name "parent_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:parent_doi ; sh:name "parent_doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:plaziDocId ; sh:name "plaziDocId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:created ; sh:name "created" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:updated ; sh:name "updated" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:publication_date ; sh:name "publication_date" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:resource_type_id ; sh:name "resource_type_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:resource_type_title ; sh:name "resource_type_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:is_published ; sh:name "is_published" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:access_status ; sh:name "access_status" ; sh:datatype xsd:string ; sh:in ( "open" "embargoed" "restricted" "closed" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:communities ; sh:name "communities" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:views ; sh:name "views" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:unique_views ; sh:name "unique_views" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:downloads ; sh:name "downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:unique_downloads ; sh:name "unique_downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:file_count ; sh:name "file_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:total_bytes ; sh:name "total_bytes" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:iiif_manifest ; sh:name "iiif_manifest" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:journal_title ; sh:name "journal_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:journal_year ; sh:name "journal_year" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:journal_volume ; sh:name "journal_volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:journal_issue ; sh:name "journal_issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:journal_pages ; sh:name "journal_pages" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:creators ; sh:name "creators" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:CreatorShape ] ;
+    sh:property [ sh:path biosyslit:files ; sh:name "files" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:FileEntryShape ] ;
+    sh:property [ sh:path biosyslit:treatments ; sh:name "treatments" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:TaxonomicTreatmentShape ] ;
+    sh:property [ sh:path biosyslit:figures ; sh:name "figures" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:FigureShape ] ;
+    sh:property [ sh:path biosyslit:creators_json ; sh:name "creators_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:subjects_json ; sh:name "subjects_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:identifiers_json ; sh:name "identifiers_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:related_identifiers_json ; sh:name "related_identifiers_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:rights_json ; sh:name "rights_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:additional_descriptions_json ; sh:name "additional_descriptions_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:references_json ; sh:name "references_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:custom_fields_json ; sh:name "custom_fields_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:files_json ; sh:name "files_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:pids_json ; sh:name "pids_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:extra_json ; sh:name "extra_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+biosyslit:TaxonomicTreatmentShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:TaxonomicTreatment ;
+    sh:closed false ;
+    rdfs:label "BioSysLit TaxonomicTreatment Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Plazi / SIBiLS / Zenodo biosyslit taxonomic treatment records."@en ;
+    sh:node biosyslit:PublicationShape ;
+    sh:property [ sh:path biosyslit:treatmentBankId ; sh:name "treatmentBankId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:gbifTaxonKey ; sh:name "gbifTaxonKey" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:boldId ; sh:name "boldId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:lsid ; sh:name "lsid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:kingdom ; sh:name "kingdom" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:phylum ; sh:name "phylum" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:class ; sh:name "class" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:order ; sh:name "order" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:family ; sh:name "family" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:genus ; sh:name "genus" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:subgenus ; sh:name "subgenus" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:species ; sh:name "species" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:subspecies ; sh:name "subspecies" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:scientificName ; sh:name "scientificName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:rank ; sh:name "rank" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:status ; sh:name "status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:authority ; sh:name "authority" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:vernacularName ; sh:name "vernacularName" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path biosyslit:holotype ;
+        sh:name "holotype" ;
+        sh:or ( [ sh:datatype xsd:boolean ] [ sh:datatype xsd:string ] )
+    ] ;
+    sh:property [ sh:path biosyslit:typeLocality ; sh:name "typeLocality" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:parentPublication ; sh:name "parentPublication" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:PublicationShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:taxonConcept ; sh:name "taxonConcept" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:TaxonConceptShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:taxonName ; sh:name "taxonName" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:TaxonNameShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:materialCitations ; sh:name "materialCitations" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:MaterialCitationShape ] ;
+    sh:property [ sh:path biosyslit:treatmentCitations ; sh:name "treatmentCitations" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:TreatmentCitationShape ] .
+
+biosyslit:TaxonConceptShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:TaxonConcept ;
+    sh:closed false ;
+    rdfs:label "BioSysLit TaxonConcept Shape"@en ;
+    rdfs:comment "Open SHACL shape validating circumscribed TaxonConcept nodes linked to GBIF/BOLD."@en ;
+    sh:property [ sh:path biosyslit:scientificName ; sh:name "scientificName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:rank ; sh:name "rank" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:status ; sh:name "status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:authority ; sh:name "authority" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:gbifTaxonKey ; sh:name "gbifTaxonKey" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:boldId ; sh:name "boldId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:taxonName ; sh:name "taxonName" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:TaxonNameShape ; sh:maxCount 1 ] .
+
+biosyslit:TaxonNameShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:TaxonName ;
+    sh:closed false ;
+    rdfs:label "BioSysLit TaxonName Shape"@en ;
+    rdfs:comment "Open SHACL shape validating structured Linnaean TaxonName objects."@en ;
+    sh:property [ sh:path biosyslit:kingdom ; sh:name "kingdom" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:phylum ; sh:name "phylum" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:class ; sh:name "class" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:order ; sh:name "order" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:family ; sh:name "family" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:genus ; sh:name "genus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:subgenus ; sh:name "subgenus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:species ; sh:name "species" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:subspecies ; sh:name "subspecies" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:scientificName ; sh:name "scientificName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:rank ; sh:name "rank" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:status ; sh:name "status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:authority ; sh:name "authority" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:lsid ; sh:name "lsid" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+biosyslit:MaterialCitationShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:MaterialCitation ;
+    sh:closed false ;
+    rdfs:label "BioSysLit MaterialCitation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Darwin Core specimen MaterialCitation occurrences inside treatments."@en ;
+    sh:property [ sh:path biosyslit:gbifOccurrenceId ; sh:name "gbifOccurrenceId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:typeStatus ; sh:name "typeStatus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path biosyslit:holotype ;
+        sh:name "holotype" ;
+        sh:or ( [ sh:datatype xsd:boolean ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path biosyslit:typeLocality ; sh:name "typeLocality" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:country ; sh:name "country" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:stateProvince ; sh:name "stateProvince" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path biosyslit:decimalLatitude ;
+        sh:name "decimalLatitude" ;
+        sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] ) ;
+        sh:minInclusive -90 ;
+        sh:maxInclusive 90 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path biosyslit:decimalLongitude ;
+        sh:name "decimalLongitude" ;
+        sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] ) ;
+        sh:minInclusive -180 ;
+        sh:maxInclusive 180 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path biosyslit:elevation ; sh:name "elevation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:eventDate ; sh:name "eventDate" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:recordedBy ; sh:name "recordedBy" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:institutionCode ; sh:name "institutionCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:collectionCode ; sh:name "collectionCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:catalogNumber ; sh:name "catalogNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:basisOfRecord ; sh:name "basisOfRecord" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:sex ; sh:name "sex" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:individualCount ; sh:name "individualCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:specimen ; sh:name "specimen" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:SpecimenShape ; sh:maxCount 1 ] .
+
+biosyslit:FigureShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:Figure ;
+    sh:closed false ;
+    rdfs:label "BioSysLit Figure Shape"@en ;
+    rdfs:comment "Open SHACL shape validating BLR Figure deposits with IIIF manifests and captions."@en ;
+    sh:node biosyslit:PublicationShape ;
+    sh:property [ sh:path biosyslit:caption ; sh:name "caption" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:parentPublication ; sh:name "parentPublication" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:PublicationShape ; sh:maxCount 1 ] .
+
+biosyslit:SpecimenShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:Specimen ;
+    sh:closed false ;
+    rdfs:label "BioSysLit Specimen Shape"@en ;
+    rdfs:comment "Open SHACL shape validating vouchered museum/herbarium Specimen records."@en ;
+    sh:property [ sh:path biosyslit:catalogNumber ; sh:name "catalogNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:collectionCode ; sh:name "collectionCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:institutionCode ; sh:name "institutionCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:basisOfRecord ; sh:name "basisOfRecord" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:typeStatus ; sh:name "typeStatus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path biosyslit:holotype ;
+        sh:name "holotype" ;
+        sh:or ( [ sh:datatype xsd:boolean ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path biosyslit:boldId ; sh:name "boldId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:gbifOccurrenceId ; sh:name "gbifOccurrenceId" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+biosyslit:TreatmentCitationShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:TreatmentCitation ;
+    sh:closed false ;
+    rdfs:label "BioSysLit TreatmentCitation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nomenclatural and bibliographic TreatmentCitation links."@en ;
+    sh:property [ sh:path biosyslit:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:treatmentBankId ; sh:name "treatmentBankId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:scientificName ; sh:name "scientificName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:authority ; sh:name "authority" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:citation_text ; sh:name "citation_text" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+biosyslit:CreatorShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:Creator ;
+    sh:closed false ;
+    rdfs:label "BioSysLit Creator Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested creator objects."@en ;
+    sh:property [ sh:path biosyslit:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:givenName ; sh:name "givenName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:familyName ; sh:name "familyName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:affiliation ; sh:name "affiliation" ; sh:datatype xsd:string ] .
+
+biosyslit:FileEntryShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:FileEntry ;
+    sh:closed false ;
+    rdfs:label "BioSysLit FileEntry Shape"@en ;
+    rdfs:comment "Open SHACL shape validating attached file descriptors."@en ;
+    sh:property [ sh:path biosyslit:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:checksum ; sh:name "checksum" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:mimetype ; sh:name "mimetype" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+biosyslit:DeletedRecordShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:DeletedRecord ;
+    sh:closed false ;
+    rdfs:label "BioSysLit DeletedRecord Shape"@en ;
+    rdfs:comment "Open SHACL shape validating biosyslit_deleted tombstone rows."@en ;
+    sh:property [ sh:path biosyslit:record_id ; sh:name "record_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:parent_id ; sh:name "parent_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:parent_doi ; sh:name "parent_doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:removal_note ; sh:name "removal_note" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:removal_reason ; sh:name "removal_reason" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:removal_date ; sh:name "removal_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:citation_text ; sh:name "citation_text" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

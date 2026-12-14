@@ -1,0 +1,394 @@
+@prefix dockerHub: <https://openpulse.science/ontology/platforms/dockerhub#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Docker Hub REST API v2
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/dockerhub#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Docker Hub REST API v2" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim Docker Hub REST API v2 JSON wire payloads for container image repositories, tags, multi-architecture tag images, categories, and caller permissions, with direct mapping alignments to the Open Pulse ontology." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://docs.docker.com/reference/api/hub/latest/>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (PascalCase per Docker Hub REST v2 object type)
+# ---------------------------------------------------------
+
+dockerHub:Repository a rdfs:Class, owl:Class ;
+    skos:prefLabel "Docker Hub Repository"@en ;
+    skos:definition "Container image or OCI artifact repository resource returned by GET /v2/repositories/{namespace}/{name}."@en ;
+    rdfs:subClassOf schema:SoftwareApplication, schema:SoftwareSourceCode .
+
+dockerHub:Tag a rdfs:Class, owl:Class ;
+    skos:prefLabel "Docker Hub Tag"@en ;
+    skos:definition "Container image tag resource returned under results[] by GET /v2/repositories/{namespace}/{name}/tags."@en ;
+    rdfs:subClassOf schema:CreativeWork .
+
+dockerHub:TagImage a rdfs:Class, owl:Class ;
+    skos:prefLabel "Docker Hub Tag Image"@en ;
+    skos:definition "Platform-specific OCI/Docker image manifest descriptor nested under images[] on a Docker Hub Tag."@en ;
+    rdfs:subClassOf schema:MediaObject .
+
+dockerHub:Category a rdfs:Class, owl:Class ;
+    skos:prefLabel "Docker Hub Category"@en ;
+    skos:definition "Topic category descriptor ({name, slug}) nested under categories[] on a Docker Hub Repository."@en .
+
+dockerHub:RepositoryPermissions a rdfs:Class, owl:Class ;
+    skos:prefLabel "Docker Hub Repository Permissions"@en ;
+    skos:definition "Caller permission flags ({read, write, admin}) nested under permissions on a Docker Hub Repository."@en .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Docker Hub REST API v2 Wire Keys
+# ---------------------------------------------------------
+
+# --- Repository Identity, Descriptions & Classification ---
+
+dockerHub:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Bare repository name on Repository (e.g. 'pytorch'), tag label on Tag (e.g. 'latest' or '2.4.0-cuda12.4'), or category display name on Category."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:closeMatch pulse:version .
+
+dockerHub:namespace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "namespace"@en ;
+    skos:definition "Owning Docker Hub user or organization namespace slug (or 'library' for Docker Official Images)."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:organizationHandle, pulse:platformUsername, pulse:ownedBy ;
+    skos:editorialNote "Official images carry namespace='library' on REST v2 and canonical browser URL https://hub.docker.com/_/{name}; community images carry https://hub.docker.com/r/{namespace}/{name}. Combine '{namespace}/{name}' for pulse:repositoryHandle."@en .
+
+dockerHub:user a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "user"@en ;
+    skos:definition "Legacy alias of namespace returned alongside namespace on GET /v2/repositories/{namespace}/{name}."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:platformUsername, pulse:organizationHandle .
+
+dockerHub:hub_user a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "hub_user"@en ;
+    skos:definition "Docker Hub account handle associated with the repository."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:platformUsername .
+
+dockerHub:repository_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "repository_type"@en ;
+    skos:definition "Docker Hub repository artifact kind (typically 'image' or null)."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:string .
+
+dockerHub:status a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "status"@en ;
+    skos:definition "Repository activation status code on Repository (integer 1=active, 0=inactive) or image status string ('active', 'inactive') on TagImage."@en .
+
+dockerHub:status_description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "status_description"@en ;
+    skos:definition "Human-readable repository status label (e.g. 'active') on Repository."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:string .
+
+dockerHub:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Short repository summary tagline (up to 100 characters) on GET /v2/repositories/{namespace}/{name}."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+dockerHub:full_description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "full_description"@en ;
+    skos:definition "Full Markdown README document rendered on the Docker Hub repository overview tab."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:closeMatch pulse:readme .
+
+dockerHub:affiliation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliation"@en ;
+    skos:definition "Publisher trust/verification badge string on Docker Hub (e.g. 'verified_publisher', 'official', or empty)."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:string .
+
+dockerHub:media_types a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "media_types"@en ;
+    skos:definition "OCI and Docker manifest MIME media types present across tags in the Repository."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:string .
+
+dockerHub:content_types a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "content_types"@en ;
+    skos:definition "Artifact content categories stored in the Repository (e.g. 'image', 'helm')."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:string .
+
+dockerHub:categories a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "categories"@en ;
+    skos:definition "Assigned Docker Hub marketplace Category objects ({name, slug}) on a Repository."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range dockerHub:Category ;
+    skos:closeMatch pulse:tag .
+
+dockerHub:slug a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "slug"@en ;
+    skos:definition "URL-safe lowercase category identifier on a Category object (e.g. 'machine-learning-and-ai')."@en ;
+    rdfs:domain dockerHub:Category ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:tag .
+
+# --- Repository Flags, Metrics & Timestamps ---
+
+dockerHub:is_private a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_private"@en ;
+    skos:definition "Whether the Docker Hub Repository is private."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:boolean ;
+    skos:closeMatch pulse:visibility ;
+    skos:editorialNote "Map false -> pulse:PublicVisibility and true -> pulse:PrivateVisibility."@en .
+
+dockerHub:is_automated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_automated"@en ;
+    skos:definition "Whether Docker Hub automated builds from an external Git source are configured."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:boolean .
+
+dockerHub:can_edit a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "can_edit"@en ;
+    skos:definition "Whether the API caller has write permission to edit Repository settings."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:boolean .
+
+dockerHub:has_starred a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "has_starred"@en ;
+    skos:definition "Whether the authenticated API caller has starred the Repository."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:boolean .
+
+dockerHub:star_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "star_count"@en ;
+    skos:definition "Number of Docker Hub users who have starred the Repository."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:repositoryStars .
+
+dockerHub:pull_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pull_count"@en ;
+    skos:definition "Cumulative container image pull count recorded by Docker Hub."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:downloadCount .
+
+dockerHub:collaborator_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "collaborator_count"@en ;
+    skos:definition "Number of collaborator accounts granted access to the Repository."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:integer .
+
+dockerHub:storage_size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "storage_size"@en ;
+    skos:definition "Total compressed blob storage footprint of the Repository in bytes."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:integer .
+
+dockerHub:date_registered a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date_registered"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the Repository was first created on Docker Hub."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateCreated .
+
+dockerHub:last_updated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last_updated"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the Repository or Tag was most recently pushed or updated."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified ;
+    skos:closeMatch pulse:pushedDate .
+
+dockerHub:last_modified a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last_modified"@en ;
+    skos:definition "ISO-8601 UTC timestamp when Repository metadata was most recently modified."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+dockerHub:permissions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "permissions"@en ;
+    skos:definition "Nested RepositoryPermissions object ({read, write, admin}) for the caller."@en ;
+    rdfs:domain dockerHub:Repository ;
+    rdfs:range dockerHub:RepositoryPermissions .
+
+dockerHub:read a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "read"@en ;
+    skos:definition "Whether the caller has read permission on the Repository."@en ;
+    rdfs:domain dockerHub:RepositoryPermissions ;
+    rdfs:range xsd:boolean .
+
+dockerHub:write a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "write"@en ;
+    skos:definition "Whether the caller has write permission on the Repository."@en ;
+    rdfs:domain dockerHub:RepositoryPermissions ;
+    rdfs:range xsd:boolean .
+
+dockerHub:admin a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "admin"@en ;
+    skos:definition "Whether the caller has administrative permission on the Repository."@en ;
+    rdfs:domain dockerHub:RepositoryPermissions ;
+    rdfs:range xsd:boolean .
+
+# --- Tag & TagImage Properties ---
+
+dockerHub:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Numeric internal identifier of a Docker Hub Tag."@en ;
+    rdfs:domain dockerHub:Tag ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId .
+
+dockerHub:repository a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "repository"@en ;
+    skos:definition "Numeric internal identifier of the parent Repository on a Tag payload."@en ;
+    rdfs:domain dockerHub:Tag ;
+    rdfs:range xsd:integer .
+
+dockerHub:creator a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "creator"@en ;
+    skos:definition "Numeric Docker Hub user ID that initially created the Tag."@en ;
+    rdfs:domain dockerHub:Tag ;
+    rdfs:range xsd:integer .
+
+dockerHub:last_updater a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last_updater"@en ;
+    skos:definition "Numeric Docker Hub user ID that most recently pushed the Tag."@en ;
+    rdfs:domain dockerHub:Tag ;
+    rdfs:range xsd:integer .
+
+dockerHub:last_updater_username a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last_updater_username"@en ;
+    skos:definition "Docker Hub username of the account that most recently pushed the Tag."@en ;
+    rdfs:domain dockerHub:Tag ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:platformUsername .
+
+dockerHub:image_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "image_id"@en ;
+    skos:definition "Legacy Docker image identifier on a Tag (normally null for V2 manifests)."@en ;
+    rdfs:domain dockerHub:Tag ;
+    rdfs:range xsd:string .
+
+dockerHub:full_size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "full_size"@en ;
+    skos:definition "Compressed total size in bytes of the Tag."@en ;
+    rdfs:domain dockerHub:Tag ;
+    rdfs:range xsd:integer .
+
+dockerHub:v2 a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "v2"@en ;
+    skos:definition "Whether the Tag uses the Docker Registry HTTP API V2 manifest specification."@en ;
+    rdfs:domain dockerHub:Tag ;
+    rdfs:range xsd:boolean .
+
+dockerHub:tag_status a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tag_status"@en ;
+    skos:definition "Lifecycle status of the Tag ('active', 'inactive', or 'stale')."@en ;
+    rdfs:domain dockerHub:Tag ;
+    rdfs:range xsd:string .
+
+dockerHub:tag_last_pushed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tag_last_pushed"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the Tag was most recently pushed."@en ;
+    rdfs:domain dockerHub:Tag ;
+    rdfs:range xsd:dateTime ;
+    skos:closeMatch pulse:pushedDate .
+
+dockerHub:tag_last_pulled a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tag_last_pulled"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the Tag was most recently pulled (nullable)."@en ;
+    rdfs:domain dockerHub:Tag ;
+    rdfs:range xsd:dateTime .
+
+dockerHub:media_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "media_type"@en ;
+    skos:definition "Top-level OCI/Docker manifest MIME media type of the Tag."@en ;
+    rdfs:domain dockerHub:Tag ;
+    rdfs:range xsd:string .
+
+dockerHub:content_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "content_type"@en ;
+    skos:definition "Artifact content category of the Tag (e.g. 'image')."@en ;
+    rdfs:domain dockerHub:Tag ;
+    rdfs:range xsd:string .
+
+dockerHub:digest a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "digest"@en ;
+    skos:definition "Content-addressable cryptographic manifest digest ('sha256:...') on a Tag or TagImage."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+dockerHub:images a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "images"@en ;
+    skos:definition "Per-architecture TagImage manifest entries belonging to a multi-platform Tag."@en ;
+    rdfs:domain dockerHub:Tag ;
+    rdfs:range dockerHub:TagImage .
+
+dockerHub:architecture a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "architecture"@en ;
+    skos:definition "Target CPU instruction-set architecture of a TagImage (e.g. 'amd64', 'arm64', 'arm', 'ppc64le', 's390x', 'riscv64')."@en ;
+    rdfs:domain dockerHub:TagImage ;
+    rdfs:range xsd:string .
+
+dockerHub:os a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "os"@en ;
+    skos:definition "Target operating system of a TagImage (e.g. 'linux', 'windows')."@en ;
+    rdfs:domain dockerHub:TagImage ;
+    rdfs:range xsd:string .
+
+dockerHub:os_version a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "os_version"@en ;
+    skos:definition "Target OS build/kernel version constraint of a TagImage (nullable, primarily used for Windows containers)."@en ;
+    rdfs:domain dockerHub:TagImage ;
+    rdfs:range xsd:string .
+
+dockerHub:os_features a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "os_features"@en ;
+    skos:definition "Optional OS feature requirement flags on a TagImage."@en ;
+    rdfs:domain dockerHub:TagImage ;
+    rdfs:range xsd:string .
+
+dockerHub:variant a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "variant"@en ;
+    skos:definition "CPU architecture sub-variant of a TagImage (e.g. 'v8' for arm64, 'v7' for 32-bit ARM; nullable)."@en ;
+    rdfs:domain dockerHub:TagImage ;
+    rdfs:range xsd:string .
+
+dockerHub:features a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "features"@en ;
+    skos:definition "CPU feature requirement string on a TagImage (nullable)."@en ;
+    rdfs:domain dockerHub:TagImage ;
+    rdfs:range xsd:string .
+
+dockerHub:size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "size"@en ;
+    skos:definition "Compressed layer size total in bytes of a TagImage."@en ;
+    rdfs:domain dockerHub:TagImage ;
+    rdfs:range xsd:integer .
+
+dockerHub:last_pushed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last_pushed"@en ;
+    skos:definition "ISO-8601 UTC timestamp when a specific TagImage manifest was last pushed."@en ;
+    rdfs:domain dockerHub:TagImage ;
+    rdfs:range xsd:dateTime .
+
+dockerHub:last_pulled a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last_pulled"@en ;
+    skos:definition "ISO-8601 UTC timestamp when a specific TagImage manifest was last pulled."@en ;
+    rdfs:domain dockerHub:TagImage ;
+    rdfs:range xsd:dateTime .

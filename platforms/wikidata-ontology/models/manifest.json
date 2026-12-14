@@ -1,0 +1,107 @@
+{
+  "platform": "wikidata-ontology",
+  "prefix": "wikidataOntology",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/wikidata-ontology#",
+  "primary_schema_strategy": "openapi",
+  "generated_ttl_files": [
+    {
+      "file": "../wikidata-ontology-definitions.ttl",
+      "role": "definitions",
+      "bytes": 9521,
+      "sha256": "71328c0dce0abc78156001fa5d5ea52a234d5384cc6f61a9873fdd1cb3e241d8"
+    },
+    {
+      "file": "../wikidata-ontology-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 5576,
+      "sha256": "9ac9023621e15908d42d16ebd3802812b49bd5c09fd387ba8a1fc19bedaa9681"
+    },
+    {
+      "file": "../wikidata-ontology-shapes.ttl",
+      "role": "shapes",
+      "bytes": 6290,
+      "sha256": "9ac0ec915f013b77a574c9f8e8738e19f4d4857092d825d768acdb264a806096"
+    },
+    {
+      "file": "../wikidata-ontology-combined.ttl",
+      "role": "combined",
+      "bytes": 20614,
+      "sha256": "4b5e53f6de4ac9305f9eb2055af73ca4d5b505316a40617b08852dc6eb9f1e05"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "wikidata-ontology-combined.ttl",
+      "bytes": 9543,
+      "sha256": "3740ac2ad5f01c1f89dc34e589e60df6d42fd89ccc524f062623c6604e58f166",
+      "sliced": false
+    },
+    {
+      "file": "01_v1.json",
+      "kind": "openapi",
+      "format": "application/vnd.oai.openapi+json (OpenAPI 3.0.0)",
+      "source_url": "https://www.wikidata.org/w/rest.php/specs/v0/module/wikibase/v1",
+      "bytes": 80589,
+      "sha256": "b4f226c8194026b8bea0c28eaf943bffe4542d06bfb201dcaade877a49fcfadb",
+      "sliced": false
+    },
+    {
+      "file": "02_openapi.json",
+      "kind": "openapi",
+      "format": "application/vnd.oai.openapi+json (OpenAPI 3.1.0)",
+      "source_url": "https://raw.githubusercontent.com/wikimedia/mediawiki-extensions-Wikibase/master/repo/rest-api/src/openapi.json",
+      "bytes": 1401010,
+      "sha256": "3c9390064465cf385c57ceea808078dc8d1772e93fd44e6978d80f4077bcaf08",
+      "sliced": false
+    },
+    {
+      "file": "03_ontology.ttl",
+      "kind": "rdf-ontology",
+      "format": "application/rdf+xml (OWL)",
+      "source_url": "http://wikiba.se/ontology",
+      "bytes": 17294,
+      "sha256": "a0aff4425edba76f907595bb052fc85ba32a65e212c0934b5f04c89147add66a",
+      "sliced": false
+    },
+    {
+      "file": "04_classes.schema.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source_url": "https://data.graphplaza.com/wikidata-ontology/schemas/classes.schema.json",
+      "bytes": 448,
+      "sha256": "155931936edc482053a8a01b86592b39585dedd2bde94e248e6892556c76ad3c",
+      "sliced": false
+    },
+    {
+      "file": "05_class_counts.schema.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source_url": "https://data.graphplaza.com/wikidata-ontology/schemas/class_counts.schema.json",
+      "bytes": 526,
+      "sha256": "c9df32fe88fa5c219aece5fc67d03e0b7c5aadd4f64726a94bce75b3423b6a83",
+      "sliced": false
+    },
+    {
+      "file": "06_p279.schema.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source_url": "https://data.graphplaza.com/wikidata-ontology/schemas/p279.schema.json",
+      "bytes": 498,
+      "sha256": "ec2cba1437db9eadc0249111b9a57835daa074a1aa4347a191cabf09f497b4d7",
+      "sliced": false
+    },
+    {
+      "file": "07_triplets.schema.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source_url": "https://data.graphplaza.com/wikidata-ontology/schemas/triplets.schema.json",
+      "bytes": 886,
+      "sha256": "80e669f14d8f0b05e432e2afa874182a1e569c72d7d9a4d17fe7c56bcf43c720",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

@@ -1,0 +1,100 @@
+<https://w3id.org/rete/gharchive> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<https://w3id.org/rete/gharchive> <http://www.w3.org/2000/01/rdf-schema#label> "GH Archive events ontology" .
+<https://w3id.org/rete/gharchive#User> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#User> <http://www.w3.org/2000/01/rdf-schema#label> "GitHub user" .
+<https://w3id.org/rete/gharchive#User> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Agent> .
+<https://w3id.org/rete/gharchive#Bot> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#Bot> <http://www.w3.org/2000/01/rdf-schema#label> "GitHub bot account" .
+<https://w3id.org/rete/gharchive#Bot> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/rete/gharchive#User> .
+<https://w3id.org/rete/gharchive#Organization> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#Organization> <http://www.w3.org/2000/01/rdf-schema#label> "GitHub organization" .
+<https://w3id.org/rete/gharchive#Organization> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Agent> .
+<https://w3id.org/rete/gharchive#Repository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#Repository> <http://www.w3.org/2000/01/rdf-schema#label> "GitHub repository" .
+<https://w3id.org/rete/gharchive#PullRequest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#PullRequest> <http://www.w3.org/2000/01/rdf-schema#label> "pull request" .
+<https://w3id.org/rete/gharchive#Issue> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#Issue> <http://www.w3.org/2000/01/rdf-schema#label> "issue" .
+<https://w3id.org/rete/gharchive#Commit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#Commit> <http://www.w3.org/2000/01/rdf-schema#label> "commit" .
+<https://w3id.org/rete/gharchive#Release> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#Release> <http://www.w3.org/2000/01/rdf-schema#label> "release" .
+<https://w3id.org/rete/gharchive#PushEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#PushEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Push event" .
+<https://w3id.org/rete/gharchive#PushEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/rete/gharchive#PullRequestEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#PullRequestEvent> <http://www.w3.org/2000/01/rdf-schema#label> "PullRequest event" .
+<https://w3id.org/rete/gharchive#PullRequestEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/rete/gharchive#IssuesEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#IssuesEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Issues event" .
+<https://w3id.org/rete/gharchive#IssuesEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/rete/gharchive#IssueCommentEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#IssueCommentEvent> <http://www.w3.org/2000/01/rdf-schema#label> "IssueComment event" .
+<https://w3id.org/rete/gharchive#IssueCommentEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/rete/gharchive#WatchEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#WatchEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Watch event" .
+<https://w3id.org/rete/gharchive#WatchEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/rete/gharchive#ForkEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#ForkEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Fork event" .
+<https://w3id.org/rete/gharchive#ForkEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/rete/gharchive#CreateEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#CreateEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Create event" .
+<https://w3id.org/rete/gharchive#CreateEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/rete/gharchive#DeleteEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#DeleteEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Delete event" .
+<https://w3id.org/rete/gharchive#DeleteEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/rete/gharchive#ReleaseEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#ReleaseEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Release event" .
+<https://w3id.org/rete/gharchive#ReleaseEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/rete/gharchive#PullRequestReviewEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#PullRequestReviewEvent> <http://www.w3.org/2000/01/rdf-schema#label> "PullRequestReview event" .
+<https://w3id.org/rete/gharchive#PullRequestReviewEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/rete/gharchive#PullRequestReviewCommentEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#PullRequestReviewCommentEvent> <http://www.w3.org/2000/01/rdf-schema#label> "PullRequestReviewComment event" .
+<https://w3id.org/rete/gharchive#PullRequestReviewCommentEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/rete/gharchive#MemberEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#MemberEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Member event" .
+<https://w3id.org/rete/gharchive#MemberEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/rete/gharchive#CommitCommentEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#CommitCommentEvent> <http://www.w3.org/2000/01/rdf-schema#label> "CommitComment event" .
+<https://w3id.org/rete/gharchive#CommitCommentEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/rete/gharchive#PublicEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#PublicEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Public event" .
+<https://w3id.org/rete/gharchive#PublicEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/rete/gharchive#GollumEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#GollumEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Gollum event" .
+<https://w3id.org/rete/gharchive#GollumEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/rete/gharchive#DiscussionEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/rete/gharchive#DiscussionEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Discussion event" .
+<https://w3id.org/rete/gharchive#DiscussionEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/rete/gharchive#repo> <http://www.w3.org/2000/01/rdf-schema#label> "event happened in repository" .
+<https://w3id.org/rete/gharchive#inRepo> <http://www.w3.org/2000/01/rdf-schema#label> "belongs to repository" .
+<https://w3id.org/rete/gharchive#inOrg> <http://www.w3.org/2000/01/rdf-schema#label> "repository of organization" .
+<https://w3id.org/rete/gharchive#action> <http://www.w3.org/2000/01/rdf-schema#label> "payload action" .
+<https://w3id.org/rete/gharchive#starred> <http://www.w3.org/2000/01/rdf-schema#label> "starred" .
+<https://w3id.org/rete/gharchive#forked> <http://www.w3.org/2000/01/rdf-schema#label> "forked" .
+<https://w3id.org/rete/gharchive#forkOf> <http://www.w3.org/2000/01/rdf-schema#label> "is fork of" .
+<https://w3id.org/rete/gharchive#pushedTo> <http://www.w3.org/2000/01/rdf-schema#label> "pushed to" .
+<https://w3id.org/rete/gharchive#ref> <http://www.w3.org/2000/01/rdf-schema#label> "git ref" .
+<https://w3id.org/rete/gharchive#refType> <http://www.w3.org/2000/01/rdf-schema#label> "ref type" .
+<https://w3id.org/rete/gharchive#commit> <http://www.w3.org/2000/01/rdf-schema#label> "push contains commit" .
+<https://w3id.org/rete/gharchive#authorName> <http://www.w3.org/2000/01/rdf-schema#label> "commit author name" .
+<https://w3id.org/rete/gharchive#merged> <http://www.w3.org/2000/01/rdf-schema#label> "PR merged flag" .
+<https://w3id.org/rete/gharchive#mergedBy> <http://www.w3.org/2000/01/rdf-schema#label> "merged by" .
+<https://w3id.org/rete/gharchive#additions> <http://www.w3.org/2000/01/rdf-schema#label> "added lines" .
+<https://w3id.org/rete/gharchive#deletions> <http://www.w3.org/2000/01/rdf-schema#label> "deleted lines" .
+<https://w3id.org/rete/gharchive#changedFiles> <http://www.w3.org/2000/01/rdf-schema#label> "changed files" .
+<https://w3id.org/rete/gharchive#author> <http://www.w3.org/2000/01/rdf-schema#label> "authored by" .
+<https://w3id.org/rete/gharchive#label> <http://www.w3.org/2000/01/rdf-schema#label> "issue label" .
+<https://w3id.org/rete/gharchive#tag> <http://www.w3.org/2000/01/rdf-schema#label> "release tag" .
+<https://w3id.org/rete/gharchive#stars> <http://www.w3.org/2000/01/rdf-schema#label> "stargazer count (observed)" .
+<https://w3id.org/rete/gharchive#forks> <http://www.w3.org/2000/01/rdf-schema#label> "fork count (observed)" .
+<https://w3id.org/rete/gharchive#openIssues> <http://www.w3.org/2000/01/rdf-schema#label> "open issue count (observed)" .
+<https://w3id.org/rete/gharchive#pushedAt> <http://www.w3.org/2000/01/rdf-schema#label> "last push (observed)" .
+<https://w3id.org/rete/gharchive#sizeKB> <http://www.w3.org/2000/01/rdf-schema#label> "repo size in KB" .
+<https://w3id.org/rete/gharchive#isFork> <http://www.w3.org/2000/01/rdf-schema#label> "repository is a fork" .
+<https://w3id.org/rete/gharchive#archived> <http://www.w3.org/2000/01/rdf-schema#label> "repository archived" .
+<https://w3id.org/rete/gharchive#defaultBranch> <http://www.w3.org/2000/01/rdf-schema#label> "default branch" .
+<https://w3id.org/rete/gharchive#pullRequest> <http://www.w3.org/2000/01/rdf-schema#label> "event about PR" .
+<https://w3id.org/rete/gharchive#issue> <http://www.w3.org/2000/01/rdf-schema#label> "event about issue" .
+<https://w3id.org/rete/gharchive#release> <http://www.w3.org/2000/01/rdf-schema#label> "event about release" .

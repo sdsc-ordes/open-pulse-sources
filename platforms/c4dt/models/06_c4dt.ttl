@@ -1,0 +1,681 @@
+@prefix c4dt:   <https://w3id.org/rete/c4dt#> .
+# One prefix per concept scheme: Turtle forbids "/" inside a prefixed local
+# name, and every concept IRI is <https://w3id.org/rete/c4dt/{scheme}/{value}>.
+@prefix cscheme: <https://w3id.org/rete/c4dt/scheme/> .
+@prefix ccat:   <https://w3id.org/rete/c4dt/category/> .
+@prefix capp:   <https://w3id.org/rete/c4dt/application/> .
+@prefix cptype: <https://w3id.org/rete/c4dt/projectType/> .
+@prefix crtype: <https://w3id.org/rete/c4dt/resourceType/> .
+@prefix cprod:  <https://w3id.org/rete/c4dt/productType/> .
+@prefix cinc:   <https://w3id.org/rete/c4dt/incubationStatus/> .
+@prefix cmat:   <https://w3id.org/rete/c4dt/maturity/> .
+@prefix cplat:  <https://w3id.org/rete/c4dt/codePlatform/> .
+@prefix cown:   <https://w3id.org/rete/c4dt/codeOwnership/> .
+@prefix corg:   <https://w3id.org/rete/c4dt/organization/> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix org:    <http://www.w3.org/ns/org#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix wd:     <http://www.wikidata.org/entity/> .
+@prefix schema: <http://schema.org/> .
+@prefix schemas: <https://schema.org/> .
+@prefix pulse:  <https://open-pulse.epfl.ch/ontology#> .
+
+# ===========================================================================
+#  C4DT Showcase ontology
+#
+#  Models the EPFL Center for Digital Trust (C4DT) technology showcase
+#  (https://github.com/c4dt/showcase_v2): the research projects of the EPFL
+#  labs affiliated with C4DT, their code, publications, incubation history and
+#  editorial metadata.
+#
+#  DESIGN: this ontology is deliberately mostly ALIGNMENT, not invention. It
+#  reuses the Open Pulse ontology (https://open-pulse.epfl.ch/ontology#) —
+#  the EPFL/SDSC research-software vocabulary — wherever a term exists, so the
+#  two graphs answer queries together rather than side by side:
+#
+#    * a project's repository is minted at the SAME IRI open-pulse uses,
+#      https://github.com/<owner>/<repo>, and carries the same
+#      pulse:githubRepositoryHandle. 272 of 315 projects join for free, with
+#      no owl:sameAs and no reconciliation step.
+#    * c4dt:developedBy is a sub-property of pulse:ownedBy, so open-pulse's
+#      "who owns this software" queries return C4DT projects unchanged.
+#    * labs are org:unitOf <https://ror.org/02s376052> (EPFL), the same
+#      organisation IRI open-pulse hangs its EPFL labs off.
+#
+#  NAMESPACE NOTE: schema.org terms are used in their `http://schema.org/`
+#  form. `https://schema.org/` is schema.org's own canonical/preferred form
+#  today, but Open Pulse declares `http://schema.org/`, and an IRI that
+#  differs by one character does not join. Compatibility wins; the ALIGNMENT
+#  section at the end declares the https twins equivalent so queries written
+#  either way work under OWL 2 QL reasoning.
+#
+#  OWL 2 QL: only rdfs:subClassOf, rdfs:subPropertyOf, rdfs:domain,
+#  rdfs:range, owl:inverseOf and owl:equivalent* are used, so a lazy
+#  query-rewriting reasoner can consume this. No transitive, functional or
+#  cardinality axioms.
+#
+#  No owl:AllDisjointClasses is asserted, by design: a project is legitimately
+#  both a c4dt:Project and a schema:SoftwareSourceCode, and several relations
+#  are polymorphic over the real data (see c4dt:hasResource).
+# ===========================================================================
+
+<https://w3id.org/rete/c4dt#>
+    a owl:Ontology ;
+    dct:title "C4DT Showcase Ontology"@en ;
+    dct:description """Vocabulary for the EPFL C4DT technology showcase: research
+projects of C4DT-affiliated EPFL labs, their source code, publications,
+incubation status and editorial metadata. Aligned with the Open Pulse ontology
+so that C4DT projects and the EPFL/SDSC research-software graph join on shared
+GitHub repository and EPFL organisation IRIs."""@en ;
+    dct:license <https://spdx.org/licenses/AGPL-3.0-or-later.html> ;
+    dct:source <https://github.com/c4dt/showcase_v2> ;
+    dct:created "2026-07-20"^^xsd:date ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:seeAlso <https://github.com/sdsc-ordes/open-pulse-ontology> ,
+                 <https://c4dt.epfl.ch/> .
+
+# ---------------------------------------------------------------------------
+# 1. CORE CLASSES
+# ---------------------------------------------------------------------------
+
+c4dt:Project a owl:Class ;
+    rdfs:subClassOf schema:CreativeWork ;
+    rdfs:label "Showcase Project"@en ;
+    skos:definition """A research project catalogued in the C4DT showcase. A
+project is an editorial entry, not a repository: it may have no code at all
+(e.g. a research grant), and two different projects may point at the same
+repository when two labs collaborate on it."""@en .
+
+c4dt:SoftwareProject a owl:Class ;
+    rdfs:subClassOf c4dt:Project , schema:SoftwareSourceCode ;
+    rdfs:label "Software Project"@en ;
+    skos:definition """A showcase project that ships software — its project type
+is Application, Library, Framework, Toolset, Simulation or Experiments. Typed
+also as schema:SoftwareSourceCode, the Open Pulse repository class, so
+open-pulse software queries reach C4DT projects."""@en .
+
+c4dt:Lab a owl:Class ;
+    rdfs:subClassOf org:OrganizationalUnit ;
+    rdfs:label "Research Lab"@en ;
+    skos:definition """An EPFL research laboratory whose projects appear in the
+showcase. Always org:unitOf EPFL (https://ror.org/02s376052)."""@en .
+
+c4dt:Resource a owl:Class ;
+    rdfs:subClassOf schema:CreativeWork ;
+    rdfs:label "Related Resource"@en ;
+    skos:definition """A publication, video, blog post, demo or web page related
+to a project or a lab (the `information[]` entries of the source data).
+Resources are ADDITIONALLY typed with the matching schema.org class —
+schema:ScholarlyArticle for papers, schema:VideoObject for videos — so they are
+reachable by standard-vocabulary queries."""@en .
+
+c4dt:Note a owl:Class ;
+    rdfs:label "Resource Note"@en ;
+    skos:definition """A short editorial annotation attached to a resource, e.g.
+the venue of a paper or a link to its artifact."""@en .
+
+c4dt:Incubation a owl:Class ;
+    rdfs:label "C4DT Incubation"@en ;
+    skos:definition """A reified record of C4DT's engagement with a project: what
+the centre did, the current status, and the products that came out of it.
+Reified rather than flattened so the work description, the status and the
+resulting products stay attached to one another."""@en .
+
+c4dt:Product a owl:Class ;
+    rdfs:subClassOf schema:CreativeWork ;
+    rdfs:label "Incubation Product"@en ;
+    skos:definition """A deliverable produced by a C4DT incubation — a demo, a
+hands-on workshop, a pilot, an app, a blog series, a white paper or a
+report."""@en .
+
+c4dt:InterestRating a owl:Class ;
+    rdfs:subClassOf schema:Rating ;
+    rdfs:label "Showcase Interest Rating"@en ;
+    skos:definition """An internal C4DT staff rating (1-5) of how interesting a
+project is for the showcase. Reified as a schema:Rating so the score keeps its
+author; a bare integer on the project would lose who gave it.
+
+Present on 68 of 315 projects. NOTE: this field is absent from the source
+repository's own JSON Schema (utils/schemas/project.json) — it exists only in
+the YAML data."""@en .
+
+# ---------------------------------------------------------------------------
+# 2. CONCEPT CLASSES (SKOS)
+#
+# Every controlled vocabulary in the showcase is modelled as a SKOS concept
+# scheme rather than a string literal, so values are countable, labelled and
+# linkable. The closed vocabularies are enumerated in section 6; the open ones
+# (tags, languages, licenses) have their scheme declared here and their
+# concepts minted by the build from the data.
+# ---------------------------------------------------------------------------
+
+c4dt:Category a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Research Category"@en ;
+    skos:definition "A C4DT research pillar: Privacy, Blockchain, Verification, Security, Learning, Other."@en .
+
+c4dt:ApplicationDomain a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Application Domain"@en ;
+    skos:definition "An application vertical the project targets: Finance, Health, Gov, Infra, Info, Other."@en .
+
+c4dt:Tag a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Technical Tag"@en ;
+    skos:definition "A free-form technical topic tag. Open vocabulary; 64 tags in use."@en .
+
+c4dt:ProjectType a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Project Type"@en ;
+    skos:definition "The kind of artefact a project delivers."@en .
+
+c4dt:ResourceType a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Resource Type"@en ;
+    skos:definition "The kind of a related resource (paper, video, blog post, ...)."@en .
+
+c4dt:ProductType a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Product Type"@en ;
+    skos:definition "The kind of deliverable produced by a C4DT incubation."@en .
+
+c4dt:IncubationStatus a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Incubation Status"@en ;
+    skos:definition "The lifecycle state of a C4DT incubation."@en .
+
+c4dt:MaturityLevel a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Maturity Level"@en ;
+    skos:definition "How production-ready a project's code is, on a 0-3 scale."@en .
+
+c4dt:ProgrammingLanguage a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Programming Language"@en ;
+    skos:definition "A programming language a project is written in. Open vocabulary."@en .
+
+c4dt:License a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "License"@en ;
+    skos:definition """A software license. Concepts carrying a real SPDX identifier
+also get schema:url to the SPDX page; the vaguer source values ("other",
+"various", "non-commercial") remain label-only."""@en .
+
+c4dt:CodePlatform a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Code Hosting Platform"@en ;
+    skos:definition "Where a project's code lives: GitHub, GitLab, Zenodo or a plain download."@en .
+
+c4dt:CodeOwnership a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Code Ownership"@en ;
+    skos:definition """Whose account hosts the code: the lab, a personal account, a
+dedicated project org, C4DT itself, or a third party. Derived by splitting the
+source `code.type` field, which conflates this with the platform across 17
+inconsistent spellings."""@en .
+
+# ---------------------------------------------------------------------------
+# 3. OBJECT PROPERTIES
+# ---------------------------------------------------------------------------
+
+c4dt:developedBy a owl:ObjectProperty ;
+    rdfs:subPropertyOf pulse:ownedBy ;
+    rdfs:domain c4dt:Project ; rdfs:range c4dt:Lab ;
+    owl:inverseOf c4dt:develops ;
+    rdfs:label "developed by"@en ;
+    skos:definition """Links a showcase project to the EPFL lab that develops it.
+Sub-property of pulse:ownedBy so Open Pulse ownership queries also return C4DT
+projects."""@en .
+
+c4dt:develops a owl:ObjectProperty ;
+    rdfs:subPropertyOf pulse:owns ;
+    rdfs:domain c4dt:Lab ; rdfs:range c4dt:Project ;
+    rdfs:label "develops"@en .
+
+c4dt:hasResource a owl:ObjectProperty ;
+    rdfs:subPropertyOf dct:relation ;
+    rdfs:range c4dt:Resource ;
+    rdfs:label "has resource"@en ;
+    skos:definition """Links a project OR a lab to a related resource. NO
+rdfs:domain is declared on purpose: in the real data both projects and labs
+carry `information[]` entries, so a domain would force one to be inferred the
+other."""@en .
+
+c4dt:hasNote a owl:ObjectProperty ;
+    rdfs:domain c4dt:Resource ; rdfs:range c4dt:Note ;
+    rdfs:label "has note"@en .
+
+c4dt:incubation a owl:ObjectProperty ;
+    rdfs:domain c4dt:Project ; rdfs:range c4dt:Incubation ;
+    rdfs:label "incubation"@en ;
+    skos:definition "Links a project to the record of C4DT's engagement with it."@en .
+
+c4dt:hasProduct a owl:ObjectProperty ;
+    rdfs:domain c4dt:Incubation ; rdfs:range c4dt:Product ;
+    rdfs:label "has product"@en .
+
+c4dt:interestRating a owl:ObjectProperty ;
+    rdfs:domain c4dt:Project ; rdfs:range c4dt:InterestRating ;
+    rdfs:label "interest rating"@en .
+
+c4dt:category a owl:ObjectProperty ;
+    rdfs:subPropertyOf dct:subject ;
+    rdfs:domain c4dt:Project ; rdfs:range c4dt:Category ;
+    rdfs:label "category"@en .
+
+c4dt:applicationDomain a owl:ObjectProperty ;
+    rdfs:subPropertyOf dct:subject ;
+    rdfs:domain c4dt:Project ; rdfs:range c4dt:ApplicationDomain ;
+    rdfs:label "application domain"@en .
+
+c4dt:tag a owl:ObjectProperty ;
+    rdfs:subPropertyOf dct:subject ;
+    rdfs:domain c4dt:Project ; rdfs:range c4dt:Tag ;
+    rdfs:label "tag"@en .
+
+c4dt:projectType a owl:ObjectProperty ;
+    rdfs:subPropertyOf dct:type ;
+    rdfs:domain c4dt:Project ; rdfs:range c4dt:ProjectType ;
+    rdfs:label "project type"@en ;
+    skos:definition """The kind of artefact delivered. Multi-valued: the source
+field is documented as a single string but carries comma-separated combinations
+("Library, Application") on 20 projects."""@en .
+
+c4dt:resourceType a owl:ObjectProperty ;
+    rdfs:subPropertyOf dct:type ;
+    rdfs:domain c4dt:Resource ; rdfs:range c4dt:ResourceType ;
+    rdfs:label "resource type"@en .
+
+c4dt:productType a owl:ObjectProperty ;
+    rdfs:subPropertyOf dct:type ;
+    rdfs:domain c4dt:Product ; rdfs:range c4dt:ProductType ;
+    rdfs:label "product type"@en .
+
+c4dt:incubationStatus a owl:ObjectProperty ;
+    rdfs:domain c4dt:Incubation ; rdfs:range c4dt:IncubationStatus ;
+    rdfs:label "incubation status"@en .
+
+c4dt:maturityLevel a owl:ObjectProperty ;
+    rdfs:domain c4dt:Project ; rdfs:range c4dt:MaturityLevel ;
+    rdfs:label "maturity level"@en .
+
+c4dt:programmingLanguage a owl:ObjectProperty ;
+    rdfs:domain c4dt:Project ; rdfs:range c4dt:ProgrammingLanguage ;
+    rdfs:label "programming language"@en ;
+    skos:definition """The language a project is written in, as a concept.
+Complements schema:programmingLanguage (which Open Pulse uses with a plain
+string literal); both are emitted so either query style works."""@en .
+
+c4dt:license a owl:ObjectProperty ;
+    rdfs:subPropertyOf schema:license ;
+    rdfs:domain c4dt:Project ; rdfs:range c4dt:License ;
+    rdfs:label "license"@en .
+
+c4dt:codePlatform a owl:ObjectProperty ;
+    rdfs:domain c4dt:Project ; rdfs:range c4dt:CodePlatform ;
+    rdfs:label "code platform"@en .
+
+c4dt:codeOwnership a owl:ObjectProperty ;
+    rdfs:domain c4dt:Project ; rdfs:range c4dt:CodeOwnership ;
+    rdfs:label "code ownership"@en .
+
+c4dt:documentation a owl:ObjectProperty ;
+    rdfs:subPropertyOf dct:relation ;
+    rdfs:domain c4dt:Project ;
+    rdfs:label "documentation"@en ;
+    skos:definition "The project's documentation site."@en .
+
+c4dt:headOfLab a owl:ObjectProperty ;
+    rdfs:subPropertyOf org:hasMember ;
+    rdfs:domain c4dt:Lab ; rdfs:range schema:Person ;
+    rdfs:label "head of lab"@en ;
+    skos:definition """The professor leading the lab. A sub-property of
+org:hasMember (Organization -> Agent) — NOT org:member, whose domain is
+org:Membership and which would make the lab be inferred a membership. The
+reified org:Membership form is emitted alongside."""@en .
+
+# ---------------------------------------------------------------------------
+# 4. DATATYPE PROPERTIES
+# ---------------------------------------------------------------------------
+
+c4dt:laymanDescription a owl:DatatypeProperty ;
+    rdfs:subPropertyOf schema:description ;
+    rdfs:domain c4dt:Project ; rdfs:range xsd:string ;
+    rdfs:label "layman description"@en ;
+    skos:definition "A 2-3 sentence description for a general audience. Present on all projects."@en .
+
+c4dt:technicalDescription a owl:DatatypeProperty ;
+    rdfs:subPropertyOf schema:description ;
+    rdfs:domain c4dt:Project ; rdfs:range xsd:string ;
+    rdfs:label "technical description"@en ;
+    skos:definition "A 2-3 sentence description for a domain expert. Present on all projects."@en .
+
+c4dt:slug a owl:DatatypeProperty ;
+    rdfs:subPropertyOf schema:identifier ;
+    rdfs:domain c4dt:Project ; rdfs:range xsd:string ;
+    rdfs:label "slug"@en ;
+    skos:definition """The project's URL path segment in the showcase site. NOT
+globally unique — `meditron` is used by two different projects, in labs MLO and
+NLP — so it identifies a project only together with its lab."""@en .
+
+c4dt:labIdentifier a owl:DatatypeProperty ;
+    rdfs:subPropertyOf schema:identifier ;
+    rdfs:domain c4dt:Lab ; rdfs:range xsd:string ;
+    rdfs:label "lab identifier"@en ;
+    skos:definition "The lab's short code, e.g. \"DEDIS\", \"HexHive\"."@en .
+
+c4dt:maturity a owl:DatatypeProperty ;
+    rdfs:domain c4dt:Project ; rdfs:range xsd:integer ;
+    rdfs:label "maturity"@en ;
+    skos:definition """Code maturity, 0-3. The source JSON Schema documents 1-3
+only, but two projects use 0."""@en .
+
+c4dt:linesOfCode a owl:DatatypeProperty ;
+    rdfs:domain c4dt:Project ; rdfs:range xsd:integer ;
+    rdfs:label "lines of code"@en ;
+    skos:definition """Parsed line count. Where the source gives a "code / test"
+split the code figure is used; where it gives per-component counts they are
+summed. See c4dt:linesOfCodeRaw for the unparsed value."""@en .
+
+c4dt:linesOfCodeRaw a owl:DatatypeProperty ;
+    rdfs:domain c4dt:Project ; rdfs:range xsd:string ;
+    rdfs:label "lines of code (raw)"@en ;
+    skos:definition """The source string verbatim, e.g. "6500 / 1500" or
+"Flexus: 50000, Qemu: 100000"."""@en .
+
+c4dt:dateAdded a owl:DatatypeProperty ;
+    rdfs:subPropertyOf dct:date ;
+    rdfs:domain c4dt:Project ; rdfs:range xsd:date ;
+    rdfs:label "date added"@en ;
+    skos:definition "When the project was added to the showcase — not when the project began."@en .
+
+c4dt:dateUpdated a owl:DatatypeProperty ;
+    rdfs:subPropertyOf schema:dateModified ;
+    rdfs:domain c4dt:Project ; rdfs:range xsd:date ;
+    rdfs:label "date updated"@en ;
+    skos:definition "When the showcase entry was last revised."@en .
+
+c4dt:dateLastCommit a owl:DatatypeProperty ;
+    rdfs:subPropertyOf schema:dateModified ;
+    rdfs:range xsd:date ;
+    rdfs:label "date of last commit"@en ;
+    skos:definition """Last commit observed in the project's repository. No domain
+is declared: it is asserted on both the project and its repository node."""@en .
+
+c4dt:highlighted a owl:DatatypeProperty ;
+    rdfs:domain c4dt:Project ; rdfs:range xsd:boolean ;
+    rdfs:label "highlighted"@en ;
+    skos:definition "True for the projects featured on the showcase home page (data/config.yaml)."@en .
+
+c4dt:incubationWork a owl:DatatypeProperty ;
+    rdfs:subPropertyOf schema:description ;
+    rdfs:domain c4dt:Incubation ; rdfs:range xsd:string ;
+    rdfs:label "incubation work"@en ;
+    skos:definition "What C4DT actually did for the project."@en .
+
+c4dt:noteLabel a owl:DatatypeProperty ;
+    rdfs:domain c4dt:Note ; rdfs:range xsd:string ;
+    rdfs:label "note label"@en .
+
+c4dt:noteText a owl:DatatypeProperty ;
+    rdfs:domain c4dt:Note ; rdfs:range xsd:string ;
+    rdfs:label "note text"@en .
+
+c4dt:rater a owl:DatatypeProperty ;
+    rdfs:domain c4dt:InterestRating ; rdfs:range xsd:string ;
+    rdfs:label "rater"@en ;
+    skos:definition """The C4DT staff member who gave the interest score, by first
+name as recorded in the source. Kept as a literal rather than minted as a
+schema:Person: the source gives a bare first name with no identifier, and
+inventing person IRIs from it would assert an identity the data does not
+support."""@en .
+
+# ---------------------------------------------------------------------------
+# 5. CROSS-GRAPH JOIN KEYS
+#
+# Properties re-used verbatim (not sub-propertied) because their value is that
+# an Open Pulse query and a C4DT query match the SAME triple:
+#
+#   schema:codeRepository      project -> https://github.com/<owner>/<repo>
+#   pulse:githubRepositoryHandle  repo -> "<owner>/<repo>"
+#   pulse:repositoryType          repo -> pulse:Software
+#   pulse:discipline           project -> wd:Q21198 (computer science)
+#   org:unitOf                    lab  -> <https://ror.org/02s376052> (EPFL)
+#   schema:programmingLanguage project -> "Rust" (literal, open-pulse style)
+#   schema:citation            project -> a schema:ScholarlyArticle
+#
+# wd:Q21198 is declared an Open Pulse discipline below: the Open Pulse
+# DisciplineEnumeration covers theoretical computer science (wd:Q2878974) and
+# computer engineering (wd:Q428691) but not computer science itself, and their
+# SHACL DisciplineShape requires the value be a DisciplineEnumeration member.
+# Declaring it here extends that enumeration rather than violating it.
+# ---------------------------------------------------------------------------
+
+wd:Q21198 a pulse:DisciplineEnumeration ;
+    skos:prefLabel "Computer science"@en ;
+    rdfs:subClassOf wd:Q816264 .
+
+<https://ror.org/02s376052> a org:FormalOrganization , schema:Organization ;
+    schema:name "École Polytechnique Fédérale de Lausanne"@fr ,
+                "Swiss Federal Institute of Technology in Lausanne"@en ;
+    schema:identifier "https://ror.org/02s376052" ;
+    schema:sameAs wd:Q262760 ;
+    schema:url <https://www.epfl.ch/> .
+
+corg:C4DT a org:OrganizationalUnit , schema:Organization ;
+    schema:name "Center for Digital Trust"@en ;
+    schema:url <https://c4dt.epfl.ch/> ;
+    org:unitOf <https://ror.org/02s376052> ;
+    skos:definition "The EPFL centre that curates this showcase and runs the incubations."@en .
+
+# ---------------------------------------------------------------------------
+# 6. CLOSED CONTROLLED VOCABULARIES
+#
+# Enumerated here because they are stable and small. The open schemes (tag,
+# language, license) are minted from the data by scripts/c4dt/to_nt.py.
+# ---------------------------------------------------------------------------
+
+cscheme:category a skos:ConceptScheme ; skos:prefLabel "C4DT research categories"@en .
+cscheme:application a skos:ConceptScheme ; skos:prefLabel "C4DT application domains"@en .
+cscheme:tag a skos:ConceptScheme ; skos:prefLabel "C4DT technical tags"@en .
+cscheme:projectType a skos:ConceptScheme ; skos:prefLabel "C4DT project types"@en .
+cscheme:resourceType a skos:ConceptScheme ; skos:prefLabel "C4DT resource types"@en .
+cscheme:productType a skos:ConceptScheme ; skos:prefLabel "C4DT incubation product types"@en .
+cscheme:incubationStatus a skos:ConceptScheme ; skos:prefLabel "C4DT incubation statuses"@en .
+cscheme:maturity a skos:ConceptScheme ; skos:prefLabel "C4DT maturity levels"@en .
+cscheme:language a skos:ConceptScheme ; skos:prefLabel "Programming languages"@en .
+cscheme:license a skos:ConceptScheme ; skos:prefLabel "Software licenses"@en .
+cscheme:codePlatform a skos:ConceptScheme ; skos:prefLabel "Code hosting platforms"@en .
+cscheme:codeOwnership a skos:ConceptScheme ; skos:prefLabel "Code ownership"@en .
+
+ccat:Privacy      a c4dt:Category ; skos:inScheme cscheme:category ; skos:prefLabel "Privacy"@en ; skos:closeMatch wd:Q1207826 .
+ccat:Blockchain   a c4dt:Category ; skos:inScheme cscheme:category ; skos:prefLabel "Blockchain"@en ; skos:closeMatch wd:Q20514253 .
+ccat:Verification a c4dt:Category ; skos:inScheme cscheme:category ; skos:prefLabel "Verification"@en ; skos:closeMatch wd:Q1195739 .
+ccat:Security     a c4dt:Category ; skos:inScheme cscheme:category ; skos:prefLabel "Security"@en ; skos:closeMatch wd:Q3510521 .
+ccat:Learning     a c4dt:Category ; skos:inScheme cscheme:category ; skos:prefLabel "Learning"@en ; skos:closeMatch wd:Q2539 .
+ccat:Other        a c4dt:Category ; skos:inScheme cscheme:category ; skos:prefLabel "Other"@en .
+
+capp:Finance a c4dt:ApplicationDomain ; skos:inScheme cscheme:application ; skos:prefLabel "Finance"@en .
+capp:Health  a c4dt:ApplicationDomain ; skos:inScheme cscheme:application ; skos:prefLabel "Health"@en .
+capp:Gov     a c4dt:ApplicationDomain ; skos:inScheme cscheme:application ; skos:prefLabel "Government"@en ; skos:altLabel "Gov"@en .
+capp:Infra   a c4dt:ApplicationDomain ; skos:inScheme cscheme:application ; skos:prefLabel "Infrastructure"@en ; skos:altLabel "Infra"@en .
+capp:Info    a c4dt:ApplicationDomain ; skos:inScheme cscheme:application ; skos:prefLabel "Information"@en ; skos:altLabel "Info"@en .
+capp:Other   a c4dt:ApplicationDomain ; skos:inScheme cscheme:application ; skos:prefLabel "Other"@en .
+
+cptype:Application a c4dt:ProjectType ; skos:inScheme cscheme:projectType ; skos:prefLabel "Application"@en .
+cptype:Library     a c4dt:ProjectType ; skos:inScheme cscheme:projectType ; skos:prefLabel "Library"@en .
+cptype:Framework   a c4dt:ProjectType ; skos:inScheme cscheme:projectType ; skos:prefLabel "Framework"@en .
+cptype:Toolset     a c4dt:ProjectType ; skos:inScheme cscheme:projectType ; skos:prefLabel "Toolset"@en .
+cptype:Simulation  a c4dt:ProjectType ; skos:inScheme cscheme:projectType ; skos:prefLabel "Simulation"@en .
+cptype:Experiments a c4dt:ProjectType ; skos:inScheme cscheme:projectType ; skos:prefLabel "Experiments"@en .
+cptype:Grant       a c4dt:ProjectType ; skos:inScheme cscheme:projectType ; skos:prefLabel "Grant"@en ;
+    skos:scopeNote "Not in the source template's documented enum, but used by 3 projects."@en .
+cptype:Hands-on    a c4dt:ProjectType ; skos:inScheme cscheme:projectType ; skos:prefLabel "Hands-on"@en ;
+    skos:scopeNote "Not in the source template's documented enum, but used by 2 projects."@en .
+
+crtype:Paper         a c4dt:ResourceType ; skos:inScheme cscheme:resourceType ; skos:prefLabel "Paper"@en ; skos:altLabel "Relevant paper"@en .
+crtype:Video         a c4dt:ResourceType ; skos:inScheme cscheme:resourceType ; skos:prefLabel "Video"@en .
+crtype:BlogPost      a c4dt:ResourceType ; skos:inScheme cscheme:resourceType ; skos:prefLabel "Blog post"@en ; skos:altLabel "Blog"@en .
+crtype:Tutorial      a c4dt:ResourceType ; skos:inScheme cscheme:resourceType ; skos:prefLabel "Tutorial"@en .
+crtype:Article       a c4dt:ResourceType ; skos:inScheme cscheme:resourceType ; skos:prefLabel "Article"@en .
+crtype:Application   a c4dt:ResourceType ; skos:inScheme cscheme:resourceType ; skos:prefLabel "Application"@en ; skos:altLabel "Mobile App"@en .
+crtype:WebPage       a c4dt:ResourceType ; skos:inScheme cscheme:resourceType ; skos:prefLabel "Web page"@en ; skos:altLabel "Website"@en .
+crtype:Demo          a c4dt:ResourceType ; skos:inScheme cscheme:resourceType ; skos:prefLabel "Demo"@en .
+crtype:Report        a c4dt:ResourceType ; skos:inScheme cscheme:resourceType ; skos:prefLabel "Report"@en .
+crtype:Library       a c4dt:ResourceType ; skos:inScheme cscheme:resourceType ; skos:prefLabel "Library"@en .
+crtype:Presentation  a c4dt:ResourceType ; skos:inScheme cscheme:resourceType ; skos:prefLabel "Presentation"@en .
+crtype:SourceCode    a c4dt:ResourceType ; skos:inScheme cscheme:resourceType ; skos:prefLabel "Source code"@en ; skos:altLabel "Other Repos"@en .
+crtype:Documentation a c4dt:ResourceType ; skos:inScheme cscheme:resourceType ; skos:prefLabel "Documentation"@en .
+
+cprod:Demo             a c4dt:ProductType ; skos:inScheme cscheme:productType ; skos:prefLabel "Demo"@en .
+cprod:Hands-on         a c4dt:ProductType ; skos:inScheme cscheme:productType ; skos:prefLabel "Hands-on"@en .
+cprod:Pilot            a c4dt:ProductType ; skos:inScheme cscheme:productType ; skos:prefLabel "Pilot"@en .
+cprod:App              a c4dt:ProductType ; skos:inScheme cscheme:productType ; skos:prefLabel "App"@en .
+cprod:Library          a c4dt:ProductType ; skos:inScheme cscheme:productType ; skos:prefLabel "Library"@en .
+cprod:OSS-participation a c4dt:ProductType ; skos:inScheme cscheme:productType ; skos:prefLabel "OSS participation"@en .
+cprod:Archive          a c4dt:ProductType ; skos:inScheme cscheme:productType ; skos:prefLabel "Archive"@en .
+cprod:Project          a c4dt:ProductType ; skos:inScheme cscheme:productType ; skos:prefLabel "Project"@en .
+cprod:Blog             a c4dt:ProductType ; skos:inScheme cscheme:productType ; skos:prefLabel "Blog"@en .
+cprod:White-paper      a c4dt:ProductType ; skos:inScheme cscheme:productType ; skos:prefLabel "White paper"@en .
+cprod:Report           a c4dt:ProductType ; skos:inScheme cscheme:productType ; skos:prefLabel "Report"@en .
+
+cinc:incubated a c4dt:IncubationStatus ; skos:inScheme cscheme:incubationStatus ;
+    skos:prefLabel "Incubated"@en ; skos:definition "Currently being incubated by C4DT."@en .
+cinc:incubated_market a c4dt:IncubationStatus ; skos:inScheme cscheme:incubationStatus ;
+    skos:prefLabel "Incubated, on the market"@en ; skos:definition "Incubated and since brought to market."@en .
+cinc:retired a c4dt:IncubationStatus ; skos:inScheme cscheme:incubationStatus ;
+    skos:prefLabel "Retired"@en ; skos:definition "Incubation ended; the project is no longer active."@en .
+cinc:retired_archived a c4dt:IncubationStatus ; skos:inScheme cscheme:incubationStatus ;
+    skos:prefLabel "Retired and archived"@en ; skos:definition "Incubation ended and the artefacts have been archived."@en .
+
+cmat:0 a c4dt:MaturityLevel ; skos:inScheme cscheme:maturity ; skos:notation "0" ;
+    skos:prefLabel "Prototype"@en ; skos:scopeNote "Undocumented in the source schema; used by 2 projects."@en .
+cmat:1 a c4dt:MaturityLevel ; skos:inScheme cscheme:maturity ; skos:notation "1" ; skos:prefLabel "Research code"@en .
+cmat:2 a c4dt:MaturityLevel ; skos:inScheme cscheme:maturity ; skos:notation "2" ; skos:prefLabel "Usable"@en .
+cmat:3 a c4dt:MaturityLevel ; skos:inScheme cscheme:maturity ; skos:notation "3" ; skos:prefLabel "Production-ready"@en .
+
+cplat:GitHub   a c4dt:CodePlatform ; skos:inScheme cscheme:codePlatform ; skos:prefLabel "GitHub"@en .
+cplat:GitLab   a c4dt:CodePlatform ; skos:inScheme cscheme:codePlatform ; skos:prefLabel "GitLab"@en .
+cplat:Zenodo   a c4dt:CodePlatform ; skos:inScheme cscheme:codePlatform ; skos:prefLabel "Zenodo"@en .
+cplat:Download a c4dt:CodePlatform ; skos:inScheme cscheme:codePlatform ; skos:prefLabel "Direct download"@en .
+
+cown:Lab      a c4dt:CodeOwnership ; skos:inScheme cscheme:codeOwnership ; skos:prefLabel "Lab account"@en .
+cown:Personal a c4dt:CodeOwnership ; skos:inScheme cscheme:codeOwnership ; skos:prefLabel "Personal account"@en .
+cown:Project  a c4dt:CodeOwnership ; skos:inScheme cscheme:codeOwnership ; skos:prefLabel "Dedicated project org"@en .
+cown:NonLab   a c4dt:CodeOwnership ; skos:inScheme cscheme:codeOwnership ; skos:prefLabel "Third-party account"@en .
+cown:Private  a c4dt:CodeOwnership ; skos:inScheme cscheme:codeOwnership ; skos:prefLabel "Private repository"@en .
+cown:Public   a c4dt:CodeOwnership ; skos:inScheme cscheme:codeOwnership ; skos:prefLabel "Public account"@en .
+cown:C4DT     a c4dt:CodeOwnership ; skos:inScheme cscheme:codeOwnership ; skos:prefLabel "C4DT account"@en .
+
+# ---------------------------------------------------------------------------
+# 7. NAMESPACE ALIGNMENT (http:// <-> https:// schema.org)
+#
+# schema.org serves both http:// and https://. Open Pulse uses http://, which
+# is what this graph emits; these axioms let a query written against the
+# canonical https:// form match anyway under reasoning.
+#
+# Each pair is asserted THREE ways on purpose:
+#
+#   owl:equivalentClass / owl:equivalentProperty
+#       the semantically correct statement, for any standards-compliant
+#       OWL reasoner consuming this file.
+#
+#   rdfs:subClassOf / rdfs:subPropertyOf in BOTH directions
+#       operationally necessary here. rete's OWL 2 QL query rewriter
+#       (crates/rete-core/src/sparql/ql.rs, "Stage 1a") rewrites over
+#       rdfs:subClassOf, rdfs:subPropertyOf, rdfs:domain, rdfs:range and
+#       owl:inverseOf ONLY — it does not read owl:equivalent*. Asserting
+#       equivalence alone was VERIFIED to be a silent no-op: a query for
+#       <https://schema.org/SoftwareSourceCode> returned 0 rows with --entail
+#       just as it did without. A ≡ B is exactly A ⊑ B plus B ⊑ A, so the
+#       mutual subsumption pair is sound, OWL 2 QL-legal, and actually fires.
+# ---------------------------------------------------------------------------
+
+schema:CreativeWork        owl:equivalentClass schemas:CreativeWork ;
+    rdfs:subClassOf schemas:CreativeWork .
+schemas:CreativeWork        rdfs:subClassOf schema:CreativeWork .
+
+schema:SoftwareSourceCode  owl:equivalentClass schemas:SoftwareSourceCode ;
+    rdfs:subClassOf schemas:SoftwareSourceCode .
+schemas:SoftwareSourceCode  rdfs:subClassOf schema:SoftwareSourceCode .
+
+schema:ScholarlyArticle    owl:equivalentClass schemas:ScholarlyArticle ;
+    rdfs:subClassOf schemas:ScholarlyArticle .
+schemas:ScholarlyArticle    rdfs:subClassOf schema:ScholarlyArticle .
+
+schema:Person              owl:equivalentClass schemas:Person ;
+    rdfs:subClassOf schemas:Person .
+schemas:Person              rdfs:subClassOf schema:Person .
+
+schema:Organization        owl:equivalentClass schemas:Organization ;
+    rdfs:subClassOf schemas:Organization .
+schemas:Organization        rdfs:subClassOf schema:Organization .
+
+schema:Rating              owl:equivalentClass schemas:Rating ;
+    rdfs:subClassOf schemas:Rating .
+schemas:Rating              rdfs:subClassOf schema:Rating .
+
+schema:VideoObject         owl:equivalentClass schemas:VideoObject ;
+    rdfs:subClassOf schemas:VideoObject .
+schemas:VideoObject         rdfs:subClassOf schema:VideoObject .
+
+schema:BlogPosting         owl:equivalentClass schemas:BlogPosting ;
+    rdfs:subClassOf schemas:BlogPosting .
+schemas:BlogPosting         rdfs:subClassOf schema:BlogPosting .
+
+schema:WebPage             owl:equivalentClass schemas:WebPage ;
+    rdfs:subClassOf schemas:WebPage .
+schemas:WebPage             rdfs:subClassOf schema:WebPage .
+
+schema:SoftwareApplication owl:equivalentClass schemas:SoftwareApplication ;
+    rdfs:subClassOf schemas:SoftwareApplication .
+schemas:SoftwareApplication rdfs:subClassOf schema:SoftwareApplication .
+
+schema:name                owl:equivalentProperty schemas:name ;
+    rdfs:subPropertyOf schemas:name .
+schemas:name                rdfs:subPropertyOf schema:name .
+
+schema:url                 owl:equivalentProperty schemas:url ;
+    rdfs:subPropertyOf schemas:url .
+schemas:url                 rdfs:subPropertyOf schema:url .
+
+schema:description         owl:equivalentProperty schemas:description ;
+    rdfs:subPropertyOf schemas:description .
+schemas:description         rdfs:subPropertyOf schema:description .
+
+schema:license             owl:equivalentProperty schemas:license ;
+    rdfs:subPropertyOf schemas:license .
+schemas:license             rdfs:subPropertyOf schema:license .
+
+schema:codeRepository      owl:equivalentProperty schemas:codeRepository ;
+    rdfs:subPropertyOf schemas:codeRepository .
+schemas:codeRepository      rdfs:subPropertyOf schema:codeRepository .
+
+schema:programmingLanguage owl:equivalentProperty schemas:programmingLanguage ;
+    rdfs:subPropertyOf schemas:programmingLanguage .
+schemas:programmingLanguage rdfs:subPropertyOf schema:programmingLanguage .
+
+schema:citation            owl:equivalentProperty schemas:citation ;
+    rdfs:subPropertyOf schemas:citation .
+schemas:citation            rdfs:subPropertyOf schema:citation .
+
+schema:identifier          owl:equivalentProperty schemas:identifier ;
+    rdfs:subPropertyOf schemas:identifier .
+schemas:identifier          rdfs:subPropertyOf schema:identifier .
+
+schema:dateModified        owl:equivalentProperty schemas:dateModified ;
+    rdfs:subPropertyOf schemas:dateModified .
+schemas:dateModified        rdfs:subPropertyOf schema:dateModified .
+
+schema:author              owl:equivalentProperty schemas:author ;
+    rdfs:subPropertyOf schemas:author .
+schemas:author              rdfs:subPropertyOf schema:author .
+
+schema:ratingValue         owl:equivalentProperty schemas:ratingValue ;
+    rdfs:subPropertyOf schemas:ratingValue .
+schemas:ratingValue         rdfs:subPropertyOf schema:ratingValue .
+
+schema:email               owl:equivalentProperty schemas:email ;
+    rdfs:subPropertyOf schemas:email .
+schemas:email               rdfs:subPropertyOf schema:email .
+
+schema:image               owl:equivalentProperty schemas:image ;
+    rdfs:subPropertyOf schemas:image .
+schemas:image               rdfs:subPropertyOf schema:image .
+
+schema:logo                owl:equivalentProperty schemas:logo ;
+    rdfs:subPropertyOf schemas:logo .
+schemas:logo                rdfs:subPropertyOf schema:logo .

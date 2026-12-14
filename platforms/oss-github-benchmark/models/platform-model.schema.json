@@ -1,0 +1,620 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/oss-github-benchmark/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - Digital Sustainability OSS GitHub Benchmark",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/oss-github-benchmark#.",
+  "x-platform": "oss-github-benchmark",
+  "x-ontology-prefix": "ossGithubBenchmark",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/oss-github-benchmark#",
+  "$defs": {
+    "SectorEnumeration": {
+      "type": "string",
+      "title": "OSS GitHub Benchmark Sector Enumeration",
+      "description": "Closed 14-value taxonomy of Swiss economic and public-administration sectors in the Digital Sustainability OSS GitHub Benchmark.",
+      "enum": [
+        "Banking",
+        "Communities",
+        "FoodBeverage",
+        "Gov_Cantons",
+        "Gov_Cities",
+        "Gov_Companies",
+        "Gov_Federal",
+        "IT",
+        "Insurances",
+        "Media",
+        "NGOs",
+        "Others",
+        "Pharma",
+        "ResearchAndEducation"
+      ]
+    },
+    "Institution": {
+      "type": "object",
+      "title": "OSS Benchmark Institution",
+      "additionalProperties": true,
+      "properties": {
+        "avatar": {
+          "type": "string",
+          "description": "Avatar or logo image URL on an Institution, Organization, or Person."
+        },
+        "description": {
+          "type": "string",
+          "description": "Text description of a Repository, Organization, Institution, or Sector."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of an Institution, Organization, Repository, Person, or Sector."
+        },
+        "name_de": {
+          "type": "string",
+          "description": "German display name of a Swiss Institution in the upstream benchmark JSON feed."
+        },
+        "numOrgs": {
+          "type": "integer",
+          "description": "Number of GitHub organizations linked to the Institution."
+        },
+        "numRepos": {
+          "type": "integer",
+          "description": "Total number of public GitHub repositories attributed to the Institution or Organization."
+        },
+        "num_orgs": {
+          "type": "integer",
+          "description": "Snake-case JSON wire alias for numOrgs on Institution JSON payloads."
+        },
+        "num_repos": {
+          "type": "integer",
+          "description": "Snake-case JSON wire alias for numRepos on Institution and Organization JSON payloads."
+        },
+        "orgs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Organization"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Organization"
+              }
+            }
+          ],
+          "description": "Nested GitHub Organization accounts linked under an Institution JSON record."
+        },
+        "sector": {
+          "description": "Sector code string (e.g. 'ResearchAndEducation', 'Gov_Federal', 'IT') or Sector resource classifying an Institution."
+        },
+        "shortName": {
+          "type": "string",
+          "description": "Unique benchmark slug/identifier of a Swiss Institution (e.g. 'epfl', 'ethz', 'sbb')."
+        },
+        "shortname": {
+          "type": "string",
+          "description": "Lowercase JSON wire key alias for shortName on oss-benchmark.ch Institution JSON payloads."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Benchmark crawl snapshot timestamp recording when metrics were harvested."
+        },
+        "totalCommits": {
+          "type": "integer",
+          "description": "Aggregated commit count across all non-fork repositories attributed to the Institution."
+        },
+        "totalContributors": {
+          "type": "integer",
+          "description": "Aggregated contributor count across all repositories attributed to the Institution."
+        },
+        "totalForks": {
+          "type": "integer",
+          "description": "Aggregated fork count across all repositories attributed to the Institution."
+        },
+        "totalIssues": {
+          "type": "integer",
+          "description": "Aggregated total issue count (open + closed) across the Institution's repositories."
+        },
+        "totalIssuesClosed": {
+          "type": "integer",
+          "description": "Aggregated closed issue count across the Institution's repositories (never exceeds totalIssues)."
+        },
+        "totalPullRequests": {
+          "type": "integer",
+          "description": "Aggregated pull request count across the Institution's repositories."
+        },
+        "totalStars": {
+          "type": "integer",
+          "description": "Aggregated star count across all repositories attributed to the Institution."
+        },
+        "totalWatchers": {
+          "type": "integer",
+          "description": "Aggregated watcher count across the Institution's repositories."
+        },
+        "total_issues_all": {
+          "type": "integer",
+          "description": "Snake-case JSON wire alias for totalIssues on Institution JSON payloads."
+        },
+        "total_issues_closed": {
+          "type": "integer",
+          "description": "Snake-case JSON wire alias for totalIssuesClosed on Institution JSON payloads."
+        },
+        "total_num_commits": {
+          "type": "integer",
+          "description": "Snake-case JSON wire alias for totalCommits on Institution JSON payloads."
+        },
+        "total_num_contributors": {
+          "type": "integer",
+          "description": "Snake-case JSON wire alias for totalContributors on Institution JSON payloads."
+        },
+        "total_num_forks": {
+          "type": "integer",
+          "description": "Snake-case JSON wire alias for totalForks on Institution JSON payloads."
+        },
+        "total_num_stars": {
+          "type": "integer",
+          "description": "Snake-case JSON wire alias for totalStars on Institution JSON payloads."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web or GitHub URL of an Institution, Organization, or Repository."
+        }
+      },
+      "description": "Swiss university, research center, federal/cantonal/municipal administration, state-owned enterprise, company, NGO, or community tracked by the OSS GitHub Benchmark."
+    },
+    "Organization": {
+      "type": "object",
+      "title": "OSS Benchmark GitHub Organization",
+      "additionalProperties": true,
+      "properties": {
+        "avatar": {
+          "type": "string",
+          "description": "Avatar or logo image URL on an Institution, Organization, or Person."
+        },
+        "avatar_url": {
+          "type": "string",
+          "description": "GitHub avatar URL alias on a Person or Organization."
+        },
+        "blog": {
+          "type": "string",
+          "description": "Website/blog URL string on an Organization or Person."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 creation timestamp of a GitHub Organization, Repository, or Person account."
+        },
+        "description": {
+          "type": "string",
+          "description": "Text description of a Repository, Organization, Institution, or Sector."
+        },
+        "email": {
+          "type": "string",
+          "description": "Public email address on an Organization or Person."
+        },
+        "followers": {
+          "type": "integer",
+          "description": "Follower count on a GitHub Person or Organization."
+        },
+        "html_url": {
+          "type": "string",
+          "description": "Browser-facing GitHub URL of a Repository, Organization, or Person."
+        },
+        "institution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Parent Institution shortName string(s) on an Organization or Repository JSON payload."
+        },
+        "location": {
+          "type": "string",
+          "description": "Free-text geographic location on an Organization or Person."
+        },
+        "login": {
+          "type": "string",
+          "description": "Bare GitHub handle on a benchmarked Organization or Person."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of an Institution, Organization, Repository, Person, or Sector."
+        },
+        "numRepos": {
+          "type": "integer",
+          "description": "Total number of public GitHub repositories attributed to the Institution or Organization."
+        },
+        "num_repos": {
+          "type": "integer",
+          "description": "Snake-case JSON wire alias for numRepos on Institution and Organization JSON payloads."
+        },
+        "public_gists": {
+          "type": "integer",
+          "description": "Number of public GitHub Gists owned by a Person or Organization."
+        },
+        "public_repos": {
+          "type": "integer",
+          "description": "Number of public GitHub repositories owned by a Person or Organization."
+        },
+        "sector": {
+          "type": "string",
+          "description": "Sector code string (e.g. 'ResearchAndEducation', 'Gov_Federal', 'IT') or Sector resource classifying an Institution."
+        },
+        "twitter_username": {
+          "type": "string",
+          "description": "X/Twitter handle on a contributor Person or Organization."
+        },
+        "unitOf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Institution"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Institution"
+              }
+            }
+          ],
+          "description": "Links a benchmarked GitHub Organization to its parent Swiss Institution."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web or GitHub URL of an Institution, Organization, or Repository."
+        }
+      },
+      "description": "GitHub organization account affiliated with a benchmarked Swiss Institution."
+    },
+    "Person": {
+      "type": "object",
+      "title": "OSS Benchmark Contributor Person",
+      "additionalProperties": true,
+      "properties": {
+        "avatar": {
+          "type": "string",
+          "description": "Avatar or logo image URL on an Institution, Organization, or Person."
+        },
+        "avatar_url": {
+          "type": "string",
+          "description": "GitHub avatar URL alias on a Person or Organization."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Biography text on a contributor Person profile."
+        },
+        "blog": {
+          "type": "string",
+          "description": "Website/blog URL string on an Organization or Person."
+        },
+        "commits": {
+          "type": "integer",
+          "description": "Total commit count observed on a Repository (or contributed by a Person)."
+        },
+        "company": {
+          "type": "string",
+          "description": "Free-text company/affiliation string on a contributor Person profile."
+        },
+        "contributions": {
+          "type": "integer",
+          "description": "Commit contribution count attributed to a Person."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 creation timestamp of a GitHub Organization, Repository, or Person account."
+        },
+        "email": {
+          "type": "string",
+          "description": "Public email address on an Organization or Person."
+        },
+        "followers": {
+          "type": "integer",
+          "description": "Follower count on a GitHub Person or Organization."
+        },
+        "followers_count": {
+          "type": "integer",
+          "description": "Follower count alias on a Person record."
+        },
+        "following": {
+          "type": "integer",
+          "description": "Following count on a GitHub Person."
+        },
+        "githubUsername": {
+          "type": "string",
+          "description": "GitHub login handle of a contributor Person in the benchmark graph."
+        },
+        "html_url": {
+          "type": "string",
+          "description": "Browser-facing GitHub URL of a Repository, Organization, or Person."
+        },
+        "location": {
+          "type": "string",
+          "description": "Free-text geographic location on an Organization or Person."
+        },
+        "login": {
+          "type": "string",
+          "description": "Bare GitHub handle on a benchmarked Organization or Person."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of an Institution, Organization, Repository, Person, or Sector."
+        },
+        "publicGists": {
+          "type": "integer",
+          "description": "CamelCase property alias for public_gists in the benchmark RDF graph."
+        },
+        "public_gists": {
+          "type": "integer",
+          "description": "Number of public GitHub Gists owned by a Person or Organization."
+        },
+        "public_repos": {
+          "type": "integer",
+          "description": "Number of public GitHub repositories owned by a Person or Organization."
+        },
+        "twitter_username": {
+          "type": "string",
+          "description": "X/Twitter handle on a contributor Person or Organization."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 metadata update timestamp on a Repository or Person."
+        }
+      },
+      "description": "GitHub developer account contributing commits to benchmarked repositories."
+    },
+    "Repository": {
+      "type": "object",
+      "title": "OSS Benchmark Repository",
+      "additionalProperties": true,
+      "properties": {
+        "archived": {
+          "type": "boolean",
+          "description": "Whether the Repository is archived on GitHub."
+        },
+        "attributedToInstitution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Institution"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Institution"
+              }
+            }
+          ],
+          "description": "Multi-valued benchmark accounting relation linking a Repository to each credited Swiss Institution."
+        },
+        "comments_count": {
+          "type": "integer",
+          "description": "Issue and commit comment count on a Repository."
+        },
+        "commits": {
+          "type": "integer",
+          "description": "Total commit count observed on a Repository (or contributed by a Person)."
+        },
+        "contributors": {
+          "type": "integer",
+          "description": "Count of distinct contributors on a Repository JSON payload."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 creation timestamp of a GitHub Organization, Repository, or Person account."
+        },
+        "description": {
+          "type": "string",
+          "description": "Text description of a Repository, Organization, Institution, or Sector."
+        },
+        "fork": {
+          "description": "Whether the Repository is a fork (emitted as boolean or string 'true'/'false' in upstream benchmark JSON). | TRAP: Upstream OSS Benchmark API serializes fork as string 'true'/'false' on some endpoints — coerce to xsd:boolean."
+        },
+        "forks": {
+          "type": "integer",
+          "description": "Number of GitHub forks of the Repository."
+        },
+        "full_name": {
+          "type": "string",
+          "description": "Owner-qualified GitHub repository slug ('owner/repo')."
+        },
+        "has_own_commits": {
+          "type": "boolean",
+          "description": "Whether a forked Repository contains original commits beyond its upstream parent."
+        },
+        "homepage": {
+          "type": "string",
+          "description": "Configured homepage URL string on a Repository."
+        },
+        "html_url": {
+          "type": "string",
+          "description": "Browser-facing GitHub URL of a Repository, Organization, or Person."
+        },
+        "institution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Parent Institution shortName string(s) on an Organization or Repository JSON payload."
+        },
+        "isFork": {
+          "type": "boolean",
+          "description": "Normalized boolean fork indicator on a Repository."
+        },
+        "issuesAll": {
+          "type": "integer",
+          "description": "Total issue count (open + closed) on a Repository in the benchmark graph."
+        },
+        "issuesClosed": {
+          "type": "integer",
+          "description": "Closed issue count on a Repository in the benchmark graph."
+        },
+        "issues_all": {
+          "type": "integer",
+          "description": "Total issue count (open + closed) on a Repository JSON payload."
+        },
+        "issues_closed": {
+          "type": "integer",
+          "description": "Closed issue count on a Repository JSON payload."
+        },
+        "language": {
+          "type": "string",
+          "description": "Primary programming language detected by GitHub Linguist on the Repository."
+        },
+        "license": {
+          "type": "string",
+          "description": "SPDX license key, license name, or SPDX URI on the Repository (filter out 'none' / 'Other' / 'NOASSERTION' when projecting to schema:license). | TRAP: Upstream emits sentinel strings 'none' and 'Other' when unlicensed or unrecognized; drop those before minting https://spdx.org/licenses/{id}.html."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of an Institution, Organization, Repository, Person, or Sector."
+        },
+        "numCommits": {
+          "type": "integer",
+          "description": "Total commit count on a Repository in the benchmark graph."
+        },
+        "numContributors": {
+          "type": "integer",
+          "description": "Distinct contributor count on a Repository in the benchmark graph."
+        },
+        "open_issues": {
+          "type": "integer",
+          "description": "Open issue count on a Repository."
+        },
+        "organization": {
+          "type": "string",
+          "description": "Owning GitHub Organization login string on a Repository JSON payload."
+        },
+        "ownedBy": {
+          "$ref": "#/$defs/Organization",
+          "description": "Links a Repository to its single owning GitHub Organization."
+        },
+        "pullRequestsAll": {
+          "type": "integer",
+          "description": "Total pull request count on a Repository in the benchmark graph."
+        },
+        "pullRequestsClosed": {
+          "type": "integer",
+          "description": "Upstream closed pull-request counter on a Repository in the benchmark graph. | TRAP: Identical to issuesClosed due to upstream crawl defect; never enforce sh:lessThanOrEquals pullRequestsAll."
+        },
+        "pull_requests_all": {
+          "type": "integer",
+          "description": "Total pull request count on a Repository JSON payload."
+        },
+        "pull_requests_closed": {
+          "type": "integer",
+          "description": "Upstream closed pull-request counter on a Repository JSON payload. | TRAP: Upstream OSS Benchmark copies issues_closed into pull_requests_closed across all 17,661 records (frequently exceeding pull_requests_all); do not enforce pull_requests_closed <= pull_requests_all."
+        },
+        "pushed_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 latest Git commit push timestamp on a Repository."
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Number of GitHub stargazers on the Repository."
+        },
+        "subscribers_count": {
+          "type": "integer",
+          "description": "True GitHub notification subscriber count on a Repository."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Benchmark crawl snapshot timestamp recording when metrics were harvested."
+        },
+        "topics": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Categorization topic tags on the Repository."
+        },
+        "unlistedInstitutionKey": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Raw upstream institution slug preserved when a Repository references a stale institution key absent from the master directory."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 metadata update timestamp on a Repository or Person."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web or GitHub URL of an Institution, Organization, or Repository."
+        },
+        "watchers": {
+          "type": "integer",
+          "description": "Watcher count recorded on a benchmarked Repository."
+        }
+      },
+      "description": "Public GitHub repository attributed to one or more benchmarked Swiss Institutions."
+    },
+    "Sector": {
+      "type": "object",
+      "title": "OSS Benchmark Economic Sector",
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Text description of a Repository, Organization, Institution, or Sector."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable display label of a Sector."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of an Institution, Organization, Repository, Person, or Sector."
+        },
+        "notation": {
+          "type": "string",
+          "enum": [
+            "IT",
+            "Communities",
+            "Insurances",
+            "Banking",
+            "Media",
+            "Others",
+            "Gov_Companies",
+            "Gov_Federal",
+            "Gov_Cantons",
+            "Gov_Cities",
+            "ResearchAndEducation",
+            "NGOs",
+            "Pharma",
+            "FoodBeverage"
+          ],
+          "description": "Canonical 14-value benchmark sector code (e.g. 'ResearchAndEducation', 'Gov_Federal', 'IT')."
+        }
+      },
+      "description": "One of the 14 closed economic and public-sector categories classifying benchmarked Swiss institutions."
+    }
+  }
+}

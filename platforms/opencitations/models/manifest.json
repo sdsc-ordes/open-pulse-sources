@@ -1,0 +1,107 @@
+{
+  "platform": "opencitations",
+  "prefix": "openCitations",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/opencitations#",
+  "primary_schema_strategy": "rdf_ontology",
+  "generated_ttl_files": [
+    {
+      "file": "../opencitations-definitions.ttl",
+      "role": "definitions",
+      "bytes": 21722,
+      "sha256": "d9f4a01b859f77d7eada85262854d3cfb74225ddada3b1ec472423629404e89b"
+    },
+    {
+      "file": "../opencitations-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 15664,
+      "sha256": "1ba67611b4bbd831ca3b66253c25070334b9b87d2a9e38cb3fd5bca40f5e202d"
+    },
+    {
+      "file": "../opencitations-shapes.ttl",
+      "role": "shapes",
+      "bytes": 10441,
+      "sha256": "463afe8903d9395378f5644bfa41fab0bfe83a950a81a7bc24f08c98cb8418df"
+    },
+    {
+      "file": "../opencitations-combined.ttl",
+      "role": "combined",
+      "bytes": 46970,
+      "sha256": "4e838252e9b2dd434b59d65a3acb53e79e5e3d8857654e5d69c9c658b2f98b34"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "opencitations-combined.ttl",
+      "bytes": 16239,
+      "sha256": "8a4321de6e964fb6b7aa40dccc2b02a7624189214fd53a5920e70fb4743c329a",
+      "sliced": false
+    },
+    {
+      "file": "01_ontology.ttl",
+      "kind": "owl_ontology",
+      "format": "turtle",
+      "source_url": "https://w3id.org/oc/ontology.ttl",
+      "bytes": 37728,
+      "sha256": "d4d83467721658f9738027c9e716d44f23723f24aa1a3a72678b98345ebd0642",
+      "sliced": false
+    },
+    {
+      "file": "02_ontology.xml",
+      "kind": "owl_ontology",
+      "format": "rdf+xml",
+      "source_url": "https://w3id.org/oc/ontology.xml",
+      "bytes": 62052,
+      "sha256": "b366f1c2c135267d6f4a098e4cbcdb65f1172d7592e0a101d510596d084b0dfc",
+      "sliced": false
+    },
+    {
+      "file": "03_ontology.json",
+      "kind": "owl_ontology",
+      "format": "json-ld",
+      "source_url": "https://opencitations.github.io/ontology/current/ontology.json",
+      "bytes": 82566,
+      "sha256": "536978d55e7c1ea32167d40cf062e87fa4e8059de3860d243dff3d3b010497c1",
+      "sliced": false
+    },
+    {
+      "file": "04_index_v2.hf",
+      "kind": "ramose_api_spec",
+      "format": "ramose-hf",
+      "source_url": "https://raw.githubusercontent.com/opencitations/oc_api/main/src/api/index_v2.hf",
+      "bytes": 27133,
+      "sha256": "72e75ab705d20394272e483ba8427b60b6335981e362626aa4f1d927e3df7a5a",
+      "sliced": false
+    },
+    {
+      "file": "05_meta_v1.hf",
+      "kind": "ramose_api_spec",
+      "format": "ramose-hf",
+      "source_url": "https://raw.githubusercontent.com/opencitations/oc_api/main/src/api/meta_v1.hf",
+      "bytes": 40074,
+      "sha256": "8504f36991eacd4cd4e79799bc1b68c2c873bf70c1f798dc0f49c1170a6c3013",
+      "sliced": false
+    },
+    {
+      "file": "06_skgif_v1.hf",
+      "kind": "ramose_api_spec",
+      "format": "ramose-hf",
+      "source_url": "https://raw.githubusercontent.com/opencitations/oc_api/main/src/api/skgif_v1.hf",
+      "bytes": 92546,
+      "sha256": "1aecfacb45ef5222eb015579e7e9c048b3f0ff7d163389e23bd5b5127dd3bbe7",
+      "sliced": false
+    },
+    {
+      "file": "07_index_v2.hf",
+      "kind": "ramose_api_spec",
+      "format": "ramose-hf",
+      "source_url": "https://raw.githubusercontent.com/opencitations/api/master/index_v2.hf",
+      "bytes": 13826,
+      "sha256": "7eba3286088f9e62d9d042804d7874e44e87e3a540b7b4ebf3b353a63bc08b4f",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

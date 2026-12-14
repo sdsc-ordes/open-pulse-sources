@@ -1,0 +1,233 @@
+@prefix openAire: <https://openpulse.science/ontology/platforms/openaire#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix coar-access: <http://purl.org/coar/access_right/> .
+@prefix reteOaire: <https://w3id.org/rete/openaire#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — OpenAIRE Graph Data Model v11.x & Graph API Wire Schema
+# ---------------------------------------------------------
+# Each member carries skos:notation with the exact wire string emitted by the
+# upstream platform and skos:exactMatch / skos:closeMatch to Open Pulse and
+# community vocabularies where applicable.
+
+openAire:ProductTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAIRE Research Product Type Enumeration"@en ;
+    skos:definition "Four top-level OpenAIRE ResearchProduct type discriminators."@en ;
+    skos:closeMatch pulse:PublicationTypeEnumeration .
+
+openAire:product_publication a openAire:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "publication"@en ;
+    skos:notation "publication" ;
+    skos:definition "Textual scholarly publication (article, conference paper, book, thesis, preprint, report)."@en ;
+    skos:closeMatch pulse:JournalArticle .
+
+openAire:product_dataset a openAire:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dataset"@en ;
+    skos:notation "dataset" ;
+    skos:definition "Research dataset deposit."@en ;
+    skos:exactMatch pulse:DatasetPublication .
+
+openAire:product_software a openAire:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "software"@en ;
+    skos:notation "software" ;
+    skos:definition "Research software deposit or source-code release."@en ;
+    skos:exactMatch pulse:SoftwarePublication .
+
+openAire:product_other a openAire:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:definition "Other research output (workflow, protocol, patent, method)."@en ;
+    skos:exactMatch pulse:OtherPublicationType .
+
+openAire:AccessRightCodeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAIRE COAR Access Right Code Enumeration"@en ;
+    skos:definition "COAR Access Rights vocabulary codes used in openAire:bestAccessRight.code and openAire:accessRight.code."@en ;
+    skos:exactMatch pulse:AccessRightEnumeration, reteOaire:AccessRightValue .
+
+openAire:access_c_abf2 a openAire:AccessRightCodeEnumeration, skos:Concept ;
+    skos:prefLabel "open access (c_abf2)"@en ;
+    skos:notation "c_abf2" ;
+    skos:definition "COAR Open Access (OPEN)."@en ;
+    skos:exactMatch pulse:OpenAccess, coar-access:c_abf2, reteOaire:access-open .
+
+openAire:access_c_f1cf a openAire:AccessRightCodeEnumeration, skos:Concept ;
+    skos:prefLabel "embargoed access (c_f1cf)"@en ;
+    skos:notation "c_f1cf" ;
+    skos:definition "COAR Embargoed Access (EMBARGO)."@en ;
+    skos:exactMatch pulse:EmbargoedAccess, coar-access:c_f1cf, reteOaire:access-embargoed .
+
+openAire:access_c_16ec a openAire:AccessRightCodeEnumeration, skos:Concept ;
+    skos:prefLabel "restricted access (c_16ec)"@en ;
+    skos:notation "c_16ec" ;
+    skos:definition "COAR Restricted Access (RESTRICTED)."@en ;
+    skos:exactMatch pulse:RestrictedAccess, coar-access:c_16ec, reteOaire:access-restricted .
+
+openAire:access_c_14cb a openAire:AccessRightCodeEnumeration, skos:Concept ;
+    skos:prefLabel "closed access (c_14cb)"@en ;
+    skos:notation "c_14cb" ;
+    skos:definition "COAR Metadata Only / Closed Access (CLOSED)."@en ;
+    skos:exactMatch pulse:ClosedAccess, reteOaire:access-closed ;
+    skos:closeMatch coar-access:c_14cb .
+
+openAire:OpenAccessColorEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAIRE Open-Access Colour Enumeration"@en ;
+    skos:definition "Wire values of openAire:openAccessColor and openAire:openAccessRoute."@en ;
+    skos:exactMatch reteOaire:OpenAccessColour .
+
+openAire:oa_color_gold a openAire:OpenAccessColorEnumeration, skos:Concept ;
+    skos:prefLabel "gold"@en ;
+    skos:notation "gold" ;
+    skos:definition "Published in a fully open-access journal."@en ;
+    skos:exactMatch reteOaire:oa-gold ;
+    skos:closeMatch pulse:OpenAccess .
+
+openAire:oa_color_green a openAire:OpenAccessColorEnumeration, skos:Concept ;
+    skos:prefLabel "green"@en ;
+    skos:notation "green" ;
+    skos:definition "Self-archived open-access copy in a repository."@en ;
+    skos:exactMatch reteOaire:oa-green ;
+    skos:closeMatch pulse:OpenAccess .
+
+openAire:oa_color_hybrid a openAire:OpenAccessColorEnumeration, skos:Concept ;
+    skos:prefLabel "hybrid"@en ;
+    skos:notation "hybrid" ;
+    skos:definition "Openly licensed article in a subscription journal."@en ;
+    skos:exactMatch reteOaire:oa-hybrid ;
+    skos:closeMatch pulse:OpenAccess .
+
+openAire:oa_color_bronze a openAire:OpenAccessColorEnumeration, skos:Concept ;
+    skos:prefLabel "bronze"@en ;
+    skos:notation "bronze" ;
+    skos:definition "Free to read at publisher without an explicit open license."@en ;
+    skos:exactMatch reteOaire:oa-bronze ;
+    skos:closeMatch pulse:OpenAccess .
+
+openAire:oa_color_diamond a openAire:OpenAccessColorEnumeration, skos:Concept ;
+    skos:prefLabel "diamond"@en ;
+    skos:notation "diamond" ;
+    skos:definition "Published in a zero-APC full open-access journal."@en ;
+    skos:exactMatch reteOaire:oa-diamond ;
+    skos:closeMatch pulse:OpenAccess .
+
+openAire:ImpactClassEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAIRE BIP! Impact Class Enumeration"@en ;
+    skos:definition "Five-tier percentile impact classes on citationClass, influenceClass, popularityClass, and impulseClass."@en .
+
+openAire:impact_C1 a openAire:ImpactClassEnumeration, skos:Concept ;
+    skos:prefLabel "C1"@en ;
+    skos:notation "C1" ;
+    skos:definition "Top 0.01% impact tier."@en .
+
+openAire:impact_C2 a openAire:ImpactClassEnumeration, skos:Concept ;
+    skos:prefLabel "C2"@en ;
+    skos:notation "C2" ;
+    skos:definition "Top 0.1% impact tier."@en .
+
+openAire:impact_C3 a openAire:ImpactClassEnumeration, skos:Concept ;
+    skos:prefLabel "C3"@en ;
+    skos:notation "C3" ;
+    skos:definition "Top 1% impact tier."@en .
+
+openAire:impact_C4 a openAire:ImpactClassEnumeration, skos:Concept ;
+    skos:prefLabel "C4"@en ;
+    skos:notation "C4" ;
+    skos:definition "Top 10% impact tier."@en .
+
+openAire:impact_C5 a openAire:ImpactClassEnumeration, skos:Concept ;
+    skos:prefLabel "C5"@en ;
+    skos:notation "C5" ;
+    skos:definition "Bottom 90% baseline impact tier."@en .
+
+openAire:PidSchemeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAIRE PID Scheme Enumeration"@en ;
+    skos:definition "Lowercase persistent-identifier scheme tokens in openAire:pids[].scheme."@en ;
+    skos:exactMatch reteOaire:PidScheme ;
+    skos:closeMatch pulse:IdentifierSchemeEnumeration .
+
+openAire:pid_doi a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "doi"@en ;
+    skos:notation "doi" ;
+    skos:definition "Digital Object Identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-doi .
+
+openAire:pid_orcid a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "orcid"@en ;
+    skos:notation "orcid" ;
+    skos:definition "ORCID researcher identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-orcid .
+
+openAire:pid_ror a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "ror"@en ;
+    skos:notation "ror" ;
+    skos:definition "Research Organization Registry identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-ror .
+
+openAire:pid_grid a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "grid"@en ;
+    skos:notation "grid" ;
+    skos:definition "Global Research Identifier Database code."@en ;
+    skos:exactMatch reteOaire:pidscheme-grid, pulse:GRID .
+
+openAire:pid_isni a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "isni"@en ;
+    skos:notation "isni" ;
+    skos:definition "International Standard Name Identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-isni, pulse:ISNI .
+
+openAire:pid_pmid a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "pmid"@en ;
+    skos:notation "pmid" ;
+    skos:definition "PubMed identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-pmid, pulse:PMID .
+
+openAire:pid_pmc a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "pmc"@en ;
+    skos:notation "pmc" ;
+    skos:definition "PubMed Central identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-pmc .
+
+openAire:pid_handle a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "handle"@en ;
+    skos:notation "handle" ;
+    skos:definition "Handle.Net identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-handle .
+
+openAire:pid_arxiv a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "arxiv"@en ;
+    skos:notation "arxiv" ;
+    skos:definition "arXiv preprint identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-arxiv, pulse:arXiv .
+
+openAire:pid_issn a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "issn"@en ;
+    skos:notation "issn" ;
+    skos:definition "International Standard Serial Number."@en ;
+    skos:exactMatch reteOaire:pidscheme-issn, pulse:ISSN .
+
+openAire:pid_isbn a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "isbn"@en ;
+    skos:notation "isbn" ;
+    skos:definition "International Standard Book Number."@en ;
+    skos:exactMatch pulse:ISBN .
+
+openAire:pid_fundref a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "fundref"@en ;
+    skos:notation "fundref" ;
+    skos:definition "Crossref Funder Registry identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-fundref .
+
+openAire:pid_swhid a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "swhid"@en ;
+    skos:notation "swhid" ;
+    skos:definition "Software Heritage persistent identifier."@en ;
+    skos:exactMatch pulse:SWHID .

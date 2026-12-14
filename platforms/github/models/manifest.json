@@ -1,0 +1,77 @@
+{
+  "platform": "github",
+  "prefix": "gitHub",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/github#",
+  "primary_schema_strategy": "openapi",
+  "generated_ttl_files": [
+    {
+      "file": "../github-definitions.ttl",
+      "role": "definitions",
+      "bytes": 46973,
+      "sha256": "58b9e0c805e8dae2be3044e70decd2902666007af53471161084834dc82fb55e"
+    },
+    {
+      "file": "../github-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 6224,
+      "sha256": "4b46a0b221824768f97322ad0e78a05feb54cc0996368601dd39ea6a7fa4dce4"
+    },
+    {
+      "file": "../github-shapes.ttl",
+      "role": "shapes",
+      "bytes": 26590,
+      "sha256": "cd1d0f928d6a9e458013bc1be2a6e2d2e95a28c432184c76720168fd4c9807e1"
+    },
+    {
+      "file": "../github-combined.ttl",
+      "role": "combined",
+      "bytes": 79158,
+      "sha256": "98f696365c6ac71d85643fa43ac1ff1934c38065261f2d38a84776c6a969afce"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "github-combined.ttl",
+      "bytes": 36658,
+      "sha256": "a9c2a39dfc4e77da99e9ce7b0fbc5536c73f89ba8a018d8c9ac7044dfbcd8084",
+      "sliced": false
+    },
+    {
+      "file": "01_api.github.com.slice.json",
+      "kind": "openapi",
+      "format": "openapi-3.x-domain-slice-json",
+      "source_url": "https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json",
+      "upstream_bytes": 14599531,
+      "upstream_sha256": "9d7042f31b6b3a52eb271a15c7ccba0e9422efb2cbd1cc3c0696023c11a90de5",
+      "bytes": 192639,
+      "sha256": "d1beeda11e1ffc5dda138b65ec13876de083d9d97433318eba4846ab3470c8ab",
+      "sliced": true
+    }
+  ],
+  "external_large_schemas": [
+    {
+      "url": "https://raw.githubusercontent.com/github/rest-api-description/main/descriptions-next/api.github.com/api.github.com.json",
+      "kind": "openapi",
+      "format": "openapi-3.1.0-json",
+      "reported_bytes": 14720358,
+      "reason": "companion_large_spec_referenced_by_url"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/octokit/graphql-schema/main/schema.graphql",
+      "kind": "graphql-sdl",
+      "format": "graphql-sdl",
+      "reported_bytes": 1519559,
+      "reason": "companion_large_spec_referenced_by_url"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/octokit/graphql-schema/main/schema.json",
+      "kind": "graphql-introspection",
+      "format": "graphql-introspection-json",
+      "reported_bytes": 5821178,
+      "reason": "companion_large_spec_referenced_by_url"
+    }
+  ]
+}

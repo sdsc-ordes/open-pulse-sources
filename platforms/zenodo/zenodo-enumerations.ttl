@@ -1,0 +1,201 @@
+@prefix zenodo: <https://openpulse.science/ontology/platforms/zenodo#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Zenodo Wire Value Vocabularies
+# ---------------------------------------------------------
+# Each member carries skos:notation with the exact wire token emitted by
+# Zenodo REST payloads and skos:exactMatch / skos:closeMatch to Rete Zenodo
+# and Open Pulse raw/canonical enumerations.
+
+zenodo:AccessRightEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Zenodo Access Right Enumeration"@en ;
+    skos:definition "Wire values of zenodo:access_right on record.metadata."@en ;
+    skos:exactMatch pulse:AccessRightEnumeration .
+
+zenodo:access_open a zenodo:AccessRightEnumeration, skos:Concept ;
+    skos:prefLabel "open"@en ;
+    skos:notation "open" ;
+    skos:definition "Freely and immediately downloadable open-access deposit."@en ;
+    skos:exactMatch pulse:OpenAccess .
+
+zenodo:access_embargoed a zenodo:AccessRightEnumeration, skos:Concept ;
+    skos:prefLabel "embargoed"@en ;
+    skos:notation "embargoed" ;
+    skos:definition "Files remain closed until metadata.embargo_date, after which they become open access."@en ;
+    skos:exactMatch pulse:EmbargoedAccess .
+
+zenodo:access_restricted a zenodo:AccessRightEnumeration, skos:Concept ;
+    skos:prefLabel "restricted"@en ;
+    skos:notation "restricted" ;
+    skos:definition "Files require an explicit access request approved by the record owner under metadata.access_conditions."@en ;
+    skos:exactMatch pulse:RestrictedAccess .
+
+zenodo:access_closed a zenodo:AccessRightEnumeration, skos:Concept ;
+    skos:prefLabel "closed"@en ;
+    skos:notation "closed" ;
+    skos:definition "Metadata is public but attached files are not publicly accessible."@en ;
+    skos:exactMatch pulse:ClosedAccess .
+
+zenodo:UploadTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Zenodo Upload Type Enumeration"@en ;
+    skos:definition "Top-level wire values of zenodo:type under record.metadata.resource_type."@en ;
+    skos:closeMatch pulse:PublicationTypeEnumeration .
+
+zenodo:upload_publication a zenodo:UploadTypeEnumeration, skos:Concept ;
+    skos:prefLabel "publication"@en ;
+    skos:notation "publication" ;
+    skos:definition "Textual scholarly publication (further refined by resource_type.subtype)."@en ;
+    skos:closeMatch pulse:JournalArticle .
+
+zenodo:upload_poster a zenodo:UploadTypeEnumeration, skos:Concept ;
+    skos:prefLabel "poster"@en ;
+    skos:notation "poster" ;
+    skos:definition "Conference or symposium poster deposit."@en ;
+    skos:exactMatch pulse:Poster, <https://w3id.org/rete/zenodo#type-poster> .
+
+zenodo:upload_presentation a zenodo:UploadTypeEnumeration, skos:Concept ;
+    skos:prefLabel "presentation"@en ;
+    skos:notation "presentation" ;
+    skos:definition "Slide deck or recorded presentation deposit."@en ;
+    skos:exactMatch pulse:Presentation, <https://w3id.org/rete/zenodo#type-presentation> .
+
+zenodo:upload_dataset a zenodo:UploadTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dataset"@en ;
+    skos:notation "dataset" ;
+    skos:definition "Research dataset deposit."@en ;
+    skos:exactMatch pulse:DatasetPublication, <https://w3id.org/rete/zenodo#type-dataset> .
+
+zenodo:upload_image a zenodo:UploadTypeEnumeration, skos:Concept ;
+    skos:prefLabel "image"@en ;
+    skos:notation "image" ;
+    skos:definition "Image, figure, plot, drawing, diagram, or photo deposit."@en ;
+    skos:exactMatch pulse:Image, <https://w3id.org/rete/zenodo#type-image> .
+
+zenodo:upload_video a zenodo:UploadTypeEnumeration, skos:Concept ;
+    skos:prefLabel "video"@en ;
+    skos:notation "video" ;
+    skos:definition "Video or audio recording deposit."@en ;
+    skos:exactMatch pulse:Video, <https://w3id.org/rete/zenodo#type-video> .
+
+zenodo:upload_software a zenodo:UploadTypeEnumeration, skos:Concept ;
+    skos:prefLabel "software"@en ;
+    skos:notation "software" ;
+    skos:definition "Archived software release or source code snapshot (including GitHub-Zenodo webhook archives)."@en ;
+    skos:exactMatch pulse:SoftwarePublication, <https://w3id.org/rete/zenodo#type-software> .
+
+zenodo:upload_lesson a zenodo:UploadTypeEnumeration, skos:Concept ;
+    skos:prefLabel "lesson"@en ;
+    skos:notation "lesson" ;
+    skos:definition "Educational lesson, tutorial, or courseware deposit."@en ;
+    skos:closeMatch pulse:OtherPublicationType .
+
+zenodo:upload_physicalobject a zenodo:UploadTypeEnumeration, skos:Concept ;
+    skos:prefLabel "physicalobject"@en ;
+    skos:notation "physicalobject" ;
+    skos:definition "Physical object or hardware specimen/design deposit."@en ;
+    skos:exactMatch pulse:PhysicalObject .
+
+zenodo:upload_workflow a zenodo:UploadTypeEnumeration, skos:Concept ;
+    skos:prefLabel "workflow"@en ;
+    skos:notation "workflow" ;
+    skos:definition "Computational workflow deposit."@en ;
+    skos:exactMatch pulse:Workflow .
+
+zenodo:upload_other a zenodo:UploadTypeEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:definition "Research output not covered by another Zenodo upload category."@en ;
+    skos:exactMatch pulse:OtherPublicationType, <https://w3id.org/rete/zenodo#type-other> .
+
+zenodo:PublicationSubtypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Zenodo Publication Subtype Enumeration"@en ;
+    skos:definition "Wire values of zenodo:subtype on record.metadata.resource_type when type is 'publication'."@en ;
+    skos:closeMatch pulse:PublicationTypeEnumeration .
+
+zenodo:subtype_article a zenodo:PublicationSubtypeEnumeration, skos:Concept ;
+    skos:prefLabel "article"@en ; skos:notation "article" ; skos:definition "Peer-reviewed journal article."@en ;
+    skos:exactMatch pulse:JournalArticle, <https://w3id.org/rete/zenodo#type-publication-article> .
+zenodo:subtype_preprint a zenodo:PublicationSubtypeEnumeration, skos:Concept ;
+    skos:prefLabel "preprint"@en ; skos:notation "preprint" ; skos:definition "Preprint manuscript prior to formal peer review."@en ;
+    skos:exactMatch pulse:Preprint, <https://w3id.org/rete/zenodo#type-publication-preprint> .
+zenodo:subtype_conferencepaper a zenodo:PublicationSubtypeEnumeration, skos:Concept ;
+    skos:prefLabel "conferencepaper"@en ; skos:notation "conferencepaper" ; skos:definition "Conference proceedings paper."@en ;
+    skos:exactMatch pulse:ConferencePaper, <https://w3id.org/rete/zenodo#type-publication-conferencepaper> .
+zenodo:subtype_book a zenodo:PublicationSubtypeEnumeration, skos:Concept ;
+    skos:prefLabel "book"@en ; skos:notation "book" ; skos:definition "Authored or edited book or monograph."@en ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#type-publication-book> ; skos:closeMatch pulse:OtherPublicationType .
+zenodo:subtype_section a zenodo:PublicationSubtypeEnumeration, skos:Concept ;
+    skos:prefLabel "section"@en ; skos:notation "section" ; skos:definition "Book chapter or section."@en ;
+    skos:exactMatch pulse:BookChapter .
+zenodo:subtype_thesis a zenodo:PublicationSubtypeEnumeration, skos:Concept ;
+    skos:prefLabel "thesis"@en ; skos:notation "thesis" ; skos:definition "Doctoral, master's, or bachelor's thesis."@en ;
+    skos:exactMatch pulse:Dissertation, <https://w3id.org/rete/zenodo#type-publication-thesis> .
+zenodo:subtype_report a zenodo:PublicationSubtypeEnumeration, skos:Concept ;
+    skos:prefLabel "report"@en ; skos:notation "report" ; skos:definition "Technical or institutional research report."@en ;
+    skos:exactMatch pulse:Report, <https://w3id.org/rete/zenodo#type-publication-report> .
+zenodo:subtype_workingpaper a zenodo:PublicationSubtypeEnumeration, skos:Concept ;
+    skos:prefLabel "workingpaper"@en ; skos:notation "workingpaper" ; skos:definition "Working paper or discussion paper."@en ;
+    skos:closeMatch pulse:Preprint .
+zenodo:subtype_deliverable a zenodo:PublicationSubtypeEnumeration, skos:Concept ;
+    skos:prefLabel "deliverable"@en ; skos:notation "deliverable" ; skos:definition "Funded project deliverable document."@en ;
+    skos:closeMatch pulse:Report .
+zenodo:subtype_taxonomictreatment a zenodo:PublicationSubtypeEnumeration, skos:Concept ;
+    skos:prefLabel "taxonomictreatment"@en ; skos:notation "taxonomictreatment" ; skos:definition "Plazi/BioSysLit taxonomic treatment."@en ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#type-publication-taxonomictreatment> .
+
+zenodo:ContributorTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Zenodo Contributor Type Enumeration"@en ;
+    skos:definition "DataCite contributorType wire values of zenodo:type on record.metadata.contributors[]."@en .
+
+zenodo:contrib_ContactPerson a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ContactPerson"@en ; skos:notation "ContactPerson" ; skos:definition "Person with knowledge of how to access, troubleshoot, or otherwise field issues related to the resource."@en .
+zenodo:contrib_DataCollector a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "DataCollector"@en ; skos:notation "DataCollector" ; skos:definition "Person/institution responsible for finding, gathering, or collecting data under the guidelines of the author(s) or PI."@en .
+zenodo:contrib_DataCurator a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "DataCurator"@en ; skos:notation "DataCurator" ; skos:definition "Person tasked with reviewing, enhancing, cleaning, or standardizing metadata and associated data."@en .
+zenodo:contrib_DataManager a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "DataManager"@en ; skos:notation "DataManager" ; skos:definition "Person responsible for maintaining the finished data resource."@en .
+zenodo:contrib_Distributor a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Distributor"@en ; skos:notation "Distributor" ; skos:definition "Institution tasked with generating or disseminating copies of the resource."@en .
+zenodo:contrib_Editor a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Editor"@en ; skos:notation "Editor" ; skos:definition "Person who oversees the details related to the publication format of the resource."@en .
+zenodo:contrib_HostingInstitution a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "HostingInstitution"@en ; skos:notation "HostingInstitution" ; skos:definition "Organization hosting the resource."@en .
+zenodo:contrib_Producer a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Producer"@en ; skos:notation "Producer" ; skos:definition "Person or organization responsible for the artistry and form of a media product."@en .
+zenodo:contrib_ProjectLeader a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ProjectLeader"@en ; skos:notation "ProjectLeader" ; skos:definition "Person officially designated as head of project team or sub-project team instrumental in the work."@en .
+zenodo:contrib_ProjectManager a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ProjectManager"@en ; skos:notation "ProjectManager" ; skos:definition "Person officially designated as manager of a project."@en .
+zenodo:contrib_ProjectMember a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ProjectMember"@en ; skos:notation "ProjectMember" ; skos:definition "Person on the membership list of a designated project or project team."@en .
+zenodo:contrib_RegistrationAgency a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "RegistrationAgency"@en ; skos:notation "RegistrationAgency" ; skos:definition "Institution officially appointed by a Registration Authority to handle specific registration tasks."@en .
+zenodo:contrib_RegistrationAuthority a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "RegistrationAuthority"@en ; skos:notation "RegistrationAuthority" ; skos:definition "Standards-setting body from which Registration Agencies obtain official recognition."@en .
+zenodo:contrib_RelatedPerson a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "RelatedPerson"@en ; skos:notation "RelatedPerson" ; skos:definition "Person with no specifically defined role in the development of the resource, but who is someone the author wishes to recognize."@en .
+zenodo:contrib_Researcher a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Researcher"@en ; skos:notation "Researcher" ; skos:definition "Person involved in analyzing data or the results of an experiment or formal study."@en .
+zenodo:contrib_ResearchGroup a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ResearchGroup"@en ; skos:notation "ResearchGroup" ; skos:definition "Group of individuals with a lab, department, or division having a defined, common research goal."@en .
+zenodo:contrib_RightsHolder a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "RightsHolder"@en ; skos:notation "RightsHolder" ; skos:definition "Person or institution owning or managing property rights, including intellectual property rights over the resource."@en .
+zenodo:contrib_Sponsor a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Sponsor"@en ; skos:notation "Sponsor" ; skos:definition "Person or organization that issued a contract or under the auspices of which a work has been written or dataset collected."@en .
+zenodo:contrib_Supervisor a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Supervisor"@en ; skos:notation "Supervisor" ; skos:definition "Designated administrator over one or more groups/teams working to produce a resource or thesis."@en .
+zenodo:contrib_WorkPackageLeader a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "WorkPackageLeader"@en ; skos:notation "WorkPackageLeader" ; skos:definition "Work package leader responsible for a component of a larger research project."@en .
+zenodo:contrib_Other a zenodo:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ; skos:notation "Other" ; skos:definition "Any person or institution making a significant contribution whose role does not fit other DataCite contributor types."@en .

@@ -1,0 +1,692 @@
+prefix schema: <http://schema.org/>
+prefix sd: <https://w3id.org/okn/o/sd#>
+prefix bio: <https://bioschemas.org/>
+prefix spe: <https://openschemas.github.io/spec-container/specifications/>
+prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix sh:   <http://www.w3.org/ns/shacl#>
+prefix xsd:  <http://www.w3.org/2001/XMLSchema#>
+prefix shsh: <http://www.w3.org/ns/shacl-shacl#>
+prefix owl: <http://www.w3.org/2002/07/owl#>
+prefix dcterms: <http://purl.org/dc/terms/>
+prefix imag: <https://imaging-plaza.epfl.ch/ontology#>
+prefix md4i: <http://w3id.org/nfdi4ing/metadata4ing#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix dct: <http://purl.org/dc/terms/>
+prefix vann: <http://purl.org/vocab/vann/>
+prefix sphn: <https://biomedit.ch/rdf/sphn-schema/sphn#>
+prefix dmib: <https://biomedit.ch/rdf/sphn-schema/dmib#>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+
+<https://imaging-plaza.epfl.ch/ontology#>
+	a owl:Ontology ;
+	sh:entailment sh:Rules ;
+	sh:declare [
+		sh:prefix "imag" ;
+		sh:namespace <https://imaging-plaza.epfl.ch/ontology#> ;
+	] .
+
+  imag:fairlevel1Shape a sh:NodeShape ;
+    sh:description "This shape defines the minimum requirements for a software to be considered FAIR level 1 compliant. It includes basic metadata and identifiers." ;
+    sh:targetClass schema:SoftwareSourceCode ;
+        sh:property
+        [sh:path schema:license ;
+        sh:minCount 1;
+        sh:message "Fair level 1"] ,
+        
+        [sh:path schema:citation ;
+        sh:minCount 1;
+        sh:message "Fair level 1"] ,
+        
+        [sh:path schema:description ;
+        sh:minCount 1;
+        sh:message "Fair level 1"] ,
+        
+        [sh:path schema:url ;
+        sh:minCount 1;
+        sh:message "Fair level 1"] ,
+        
+        [sh:path schema:dateCreated ;
+        sh:minCount 1;
+        sh:message "Fair level 1"] ,
+        
+        [sh:path schema:datePublished ;
+        sh:minCount 1;
+        sh:message "Fair level 1"] ,
+        
+        [sh:path schema:image ;
+        sh:minCount 1;
+        sh:message "Fair level 1"] 
+  .
+
+  imag:fairlevel2Shape a sh:NodeShape ;
+    sh:description "This shape defines the requirements for a software to be considered FAIR level 2 compliant. It builds upon level 1 and adds more detailed metadata." ;
+    sh:targetClass schema:SoftwareSourceCode ;
+        sh:property 
+        [sh:path sd:readme ;
+        sh:minCount 1 ;
+        sh:message "Fair level 2"] ,
+        
+        [sh:path schema:programmingLanguage ;
+        sh:minCount 1 ;
+        sh:message "Fair level 2"] ,
+        
+        [sh:path schema:featureList ;
+        sh:minCount 1 ;
+        sh:message "Fair level 2"] ;
+    sh:and (imag:fairlevel1Shape)
+  .
+
+  imag:fairlevel3Shape a sh:NodeShape ;
+    sh:description "This shape defines the requirements for a software to be considered FAIR level 3 compliant. It builds upon level 2 and adds more detailed metadata and requirements." ;
+    sh:targetClass schema:SoftwareSourceCode ;
+        sh:property 
+        [sh:path schema:softwareRequirements ;
+        sh:minCount 1 ;
+        sh:message "Fair level 3"] ,
+        
+        [sh:path schema:supportingData ;
+        sh:minCount 1 ;
+        sh:message "Fair level 3"] ;
+    sh:and (imag:fairlevel2Shape) 
+  .
+
+  imag:fairlevel4Shape a sh:NodeShape ;
+    sh:description "This shape defines the requirements for a software to be considered FAIR level 4 compliant. It builds upon level 3 and adds more detailed metadata and requirements." ;
+    sh:targetClass schema:SoftwareSourceCode ;
+        sh:property 
+        [sh:path schema:memoryRequirements ;
+        sh:minCount 1;
+        sh:message "Fair level 4"] ,
+        
+        [sh:path sd:hasDocumentation ;
+        sh:minCount 1;
+        sh:message "Fair level 4"] ,
+        
+        [sh:path sd:hasSoftwareImage ;
+        sh:minCount 1;
+        sh:message "Fair level 4"] ;
+    sh:and (imag:fairlevel3Shape)
+  .
+
+  imag:fairlevel5Shape a sh:NodeShape ;
+    sh:description "This shape defines the requirements for a software to be considered FAIR level 5 compliant. This is the highest level that can be achieved on the imaging plaza. It builds upon level 4 and adds more detailed metadata and requirements." ;
+    sh:targetClass schema:SoftwareSourceCode ;
+        sh:property
+        [sh:path sd:hasExecutableInstructions ;
+        sh:minCount 1;
+        sh:message "Fair level 5"] ;
+        sh:and (imag:fairlevel4Shape)
+  .
+
+imag:FeatureTaggerRule a sh:SPARQLRule ;
+    sh:name "Feature tagger" ;
+    sh:description "This shape is used to extend the initial tagging of a software with it's higher level tags, for ease of retrieval/filtering" ;
+	sh:construct """
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX schema: <http://schema.org/>
+    PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+			CONSTRUCT {
+				$this schema:featureList ?parentFeatureLabel .
+                $this schema:featureList ?feature .
+			}
+			WHERE {
+				$this schema:featureList ?feature .
+                ?featureClass rdfs:label ?feature .
+				?featureClass skos:broader ?parentFeature.
+                ?parentFeature rdfs:label ?parentFeatureLabel .
+			}
+			""" .
+
+schema:SoftwareSourceCode
+a sh:NodeShape, rdfs:Class ;
+sh:property schema:SoftwareApplication-applicationCategory ,
+              schema:CreativeWork-citation ,
+              schema:SoftwareSourceCode-codeRepository ,
+              schema:CreativeWork-conditionsOfAccess ,
+              schema:CreativeWork-dateCreated ,
+              schema:CreativeWork-datePublished ,
+              schema:Thing-description ,
+              schema:SoftwareApplication-featureList ,
+              schema:Thing-image ,
+              schema:CreativeWork-isAccessibleForFree ,
+              schema:CreativeWork-isBasedOn ,
+              imag:isPluginModuleOfShape,
+              imag:relatedToOrganizationShape, 
+              schema:CreativeWork-license ,
+              schema:CreativeWork-author ,
+              schema:SoftwareApplication-memoryRequirements ,
+              schema:Thing-name ,
+              schema:SoftwareApplication-operatingSystem ,
+              schema:SoftwareSourceCode-programmingLanguage ,
+              schema:SoftwareApplication-softwareRequirements ,
+              schema:SoftwareApplication-processorRequirements ,
+              imag:SoftwareApplication-requiresGPUShape ,
+              schema:SoftwareApplication-supportingData ,
+              schema:Thing-url ,
+              schema:Thing-identifier ,
+              sd:SoftwareApplication-hasAcknowledgements ,
+              sd:SoftwareApplication-hasDocumentation ,
+              sd:SoftwareApplication-hasExecutableInstructions ,
+              imag:SoftwareApplication-hasExecutableNotebook ,
+              sd:SoftwareApplication-hasParameter ,
+              sd:SoftwareApplication-readme ,
+              sd:SoftwareApplication-hasFunding ,
+              sd:SoftwareConfiguration-hasSoftwareImage ,
+              imag:SoftwareApplication-imagingModalityShape ,
+              imag:fairLevelShape ,
+              imag:SoftwareApplication-runnableExampleShape ;   
+  sh:rule [
+		a sh:TripleRule ;
+		sh:subject sh:this ;
+		sh:predicate imag:fairLevel ;
+		sh:object "Fair level 1" ;
+		sh:condition imag:fairlevel1Shape ];           
+
+  sh:rule [
+		a sh:TripleRule ;
+		sh:subject sh:this ;
+		sh:predicate imag:fairLevel ;
+		sh:object "Fair level 2" ;
+		sh:condition imag:fairlevel2Shape ;
+	] ;
+  sh:rule [
+		a sh:TripleRule ;
+		sh:subject sh:this ;
+		sh:predicate imag:fairLevel ;
+		sh:object "Fair level 3" ;
+		sh:condition imag:fairlevel3Shape ;
+	] ;
+  sh:rule [
+		a sh:TripleRule ;
+		sh:subject sh:this ;
+		sh:predicate imag:fairLevel ;
+		sh:object "Fair level 4" ;
+		sh:condition imag:fairlevel4Shape
+	] ;
+  sh:rule [
+		a sh:TripleRule ;
+		sh:subject sh:this ;
+		sh:predicate imag:fairLevel ;
+		sh:object "Fair level 5" ;
+		sh:condition imag:fairlevel5Shape
+	] ;
+  sh:rule imag:FeatureTaggerRule ;
+.
+imag:fairLevelShape a sh:PropertyShape ;
+  sh:path imag:fairLevel ;
+  sh:datatype xsd:string ;
+  sh:minCount 1 ;
+  .
+
+imag:SoftwareApplication-imagingModalityShape 
+  a sh:PropertyShape ;
+  sh:path imag:imagingModality ;
+  sh:datatype xsd:string ;
+  .
+
+schema:SoftwareApplication-applicationCategory
+  a sh:PropertyShape ;
+  sh:path schema:applicationCategory ;
+  sh:datatype xsd:string ;
+  .
+schema:SoftwareApplication-processorRequirements
+  a sh:PropertyShape ;
+  sh:path schema:processorRequirements ;
+  sh:datatype xsd:string ;
+  sh:in ("ARM64" "AMD64" "None")
+  .
+
+imag:SoftwareApplication-requiresGPUShape
+  a sh:PropertyShape ;
+  sh:path imag:requiresGPU ;
+  sh:datatype xsd:boolean .
+
+schema:CreativeWork-citation
+  a sh:PropertyShape ;
+  sh:path schema:citation ;
+  sh:minCount 1 ;
+  sh:datatype xsd:string ;
+  sh:pattern "^http.*" ;
+.
+schema:SoftwareSourceCode-codeRepository
+  a sh:PropertyShape ;
+  sh:path schema:codeRepository ;
+  sh:pattern "^http.*" ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+.
+
+schema:CreativeWork-conditionsOfAccess
+  a sh:PropertyShape ;
+  sh:path schema:conditionsOfAccess ;
+  sh:datatype xsd:string ;
+
+.        
+
+schema:CreativeWork-dateCreated
+  a sh:PropertyShape ;
+  sh:path schema:dateCreated ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:datatype xsd:date ;
+  .
+
+schema:CreativeWork-datePublished
+  a sh:PropertyShape ;
+  sh:path schema:datePublished ;
+  sh:datatype xsd:date ;  
+  sh:minCount 1 ;
+.
+
+schema:Thing-description
+  a sh:PropertyShape ;
+  sh:path schema:description ;
+  sh:datatype xsd:string ;
+  sh:maxLength 2000 ;
+  sh:minCount 1 ;
+.
+
+schema:SoftwareApplication-featureList
+  a sh:PropertyShape ;
+  sh:path schema:featureList ;
+  sh:datatype xsd:string ;
+.
+
+schema:Thing-image
+  a sh:PropertyShape ;
+  sh:path schema:image ;
+  sh:class schema:ImageObject ; 
+  sh:minCount 1 ;
+.
+
+schema:ImageObject 
+  a sh:NodeShape ;
+  sh:property schema:Thing-url ;
+  sh:property schema:CreativeWork-keywords ;
+  .
+
+
+schema:CreativeWork-isAccessibleForFree
+  a sh:PropertyShape ;
+  sh:path schema:isAccessibleForFree ;
+  sh:datatype xsd:boolean ;
+.
+
+schema:CreativeWork-isBasedOn
+  a sh:PropertyShape ;
+  sh:path schema:isBasedOn ;
+  sh:pattern "^http.*" ;
+  .
+
+imag:isPluginModuleOfShape
+  a sh:PropertyShape ;
+  sh:path imag:isPluginModuleOf ;
+  sh:datatype xsd:string ;
+  .
+
+imag:relatedToOrganizationShape
+  a sh:PropertyShape ;
+  sh:path imag:relatedToOrganization ;
+  sh:datatype xsd:string ;
+  .
+
+schema:CreativeWork-keywords
+  a sh:PropertyShape ;
+  sh:path schema:keywords ;
+  sh:datatype xsd:string ;
+  sh:in ("logo" "illustrative image" "before image" "after image") ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+.
+
+schema:CreativeWork-license
+  a sh:PropertyShape ;
+  sh:path schema:license ;
+  sh:pattern ".*spdx\\.org.*" ;
+  sh:minCount 1 ;
+.
+
+schema:CreativeWork-author
+  a sh:PropertyShape ;
+  sh:path schema:author ;
+  sh:minCount 1 ;
+  sh:or (
+      [
+        sh:class schema:Organization ;
+      ]
+      [
+        sh:class schema:Person ;
+      ]
+    ) ;
+.
+
+schema:Person
+a sh:NodeShape ;
+  sh:property schema:Thing-name ;
+  sh:property md4i:orcidIdShape ;
+  sh:property schema:Person-affiliation 
+.
+
+schema:Person-familyName
+  a sh:PropertyShape ;
+  sh:path schema:familyName ;
+  sh:datatype xsd:string ;
+  sh:minCount 1 ;
+  .
+
+schema:Person-givenName
+  a sh:PropertyShape ;
+  sh:path schema:givenName ;
+  sh:datatype xsd:string ;
+  sh:minCount 1 ;
+.
+
+md4i:orcidIdShape
+  a sh:PropertyShape ;
+  sh:path md4i:orcidId ;
+  sh:datatype xsd:string ;
+  .
+
+schema:Person-affiliation
+  a sh:PropertyShape ;
+  sh:path schema:affiliation ;
+  sh:datatype xsd:string ;
+.
+
+schema:Organization
+a sh:NodeShape ;
+sh:property schema:Organization-legalName ;
+sh:property md4i:hasRorIdShape ;
+.
+
+schema:SoftwareApplication-memoryRequirements
+  a sh:PropertyShape ;
+  sh:path schema:memoryRequirements ;
+  sh:or (
+    [sh:datatype xsd:string ]
+    [sh:hasValue "None"])
+.
+
+schema:Thing-name
+  a sh:PropertyShape ;
+  sh:path schema:name ;
+  sh:datatype xsd:string ;
+  sh:minCount 1 ;
+  sh:maxLength 60
+.
+
+schema:SoftwareApplication-operatingSystem
+  a sh:PropertyShape ;
+  sh:path schema:operatingSystem ;
+  sh:in ("Linux" "Windows" "MacOS" "Other") ;
+.
+
+schema:SoftwareSourceCode-programmingLanguage
+  a sh:PropertyShape ;
+  sh:path schema:programmingLanguage ;
+  sh:datatype xsd:string ;
+.
+
+
+schema:SoftwareApplication-softwareRequirements
+  a sh:PropertyShape ;
+  sh:path schema:softwareRequirements ;
+  sh:datatype xsd:string ;
+.
+
+schema:SoftwareApplication-softwareVersion
+  a sh:PropertyShape ;
+  sh:path schema:softwareVersion ;
+  sh:datatype xsd:string ;
+  sh:pattern "[0-9]+\\.[0-9]+\\.[0-9]+" ;
+  sh:minCount 1 ;
+  .
+
+schema:SoftwareApplication-supportingData
+  a sh:PropertyShape ;
+  sh:path schema:supportingData ;
+  sh:class schema:DataFeed ;
+.
+
+schema:Thing-url
+  a sh:PropertyShape ;
+  sh:path schema:url ;
+  sh:pattern "^http.*" ;
+.
+
+sd:SoftwareApplication-hasAcknowledgements
+    a sh:PropertyShape ;
+    sh:path sd:hasAcknowledgements ;
+    sh:datatype xsd:string ;
+    .
+
+sd:SoftwareApplication-hasDocumentation
+    a sh:PropertyShape ;
+    sh:path sd:hasDocumentation ;
+    sh:pattern "^http.*" ;
+    .
+
+sd:SoftwareApplication-hasExecutableInstructions
+    a sh:PropertyShape ;
+    sh:path sd:hasExecutableInstructions ;
+    sh:datatype xsd:string ;
+    .                           
+
+imag:SoftwareApplication-hasExecutableNotebook
+    a sh:PropertyShape ;
+    sh:path imag:hasExecutableNotebook ;
+    sh:class imag:ExecutableNotebook ;
+    .
+
+sd:SoftwareApplication-hasParameter
+    a sh:PropertyShape ;
+    sh:path sd:hasParameter ;
+    sh:class bio:FormalParameter ;
+    .
+
+sd:SoftwareApplication-readme
+    a sh:PropertyShape ;
+    sh:path sd:readme ;
+    sh:pattern "^http.*" ;
+  .
+
+schema:DataFeed
+    a sh:NodeShape ;
+    sh:property schema:Thing-description ,
+              schema:DataDownload-contentURL ,
+              schema:Dataset-measurementTechnique ,
+              schema:Thing-name ,
+              schema:Dataset-variableMeasured ,
+              imag:datasetFormatShape ,
+              imag:bodySiteShape ,
+              imag:SoftwareApplication-imagingModalityShape  ,
+              sd:DatasetSpecification-hasDimensionality ,
+              imag:hasPhysicalQuantityShape ,
+              imag:resolutionShape ;
+    .
+
+imag:datasetFormatShape a sh:PropertyShape ;
+    sh:path imag:datasetFormat ;
+    sh:datatype xsd:string ;
+    sh:in ("DICOM (Digital Imaging and Communications in Medicine)"
+               "NIfTI (Neuroimaging Informatics Technology Initiative)"
+               "MINC (Medical Imaging NetCDF)"
+               "NRRD (Nearly Raw Raster Data)"
+               "HDF5 (Hierarchical Data Format)"
+               "Parquet"
+               "CSV/TSV (Tabular Data)"
+               "JSON/XML (Structured Data Formats)"
+               "JPEG/PNG/TIFF (Standard Image Formats)"
+               "RAW (Unprocessed Binary Data)"
+               "Other") ;
+    .
+
+imag:hasPhysicalQuantityShape a sh:PropertyShape ;
+    sh:path dmib:hasPhysicalQuantity ;
+    sh:datatype xsd:string ;
+    .
+
+imag:resolutionShape a sh:PropertyShape ;
+    sh:path imag:resolution ;
+    sh:datatype xsd:string ;
+    .
+
+imag:bodySiteShape a sh:PropertyShape ;
+    sh:path sphn:bodySite ;
+    sh:datatype xsd:string ;
+    .
+
+schema:DataDownload-contentURL
+  a sh:PropertyShape ;
+  sh:path schema:contentUrl ;
+  sh:pattern "^http.*" ;
+  sh:minCount 1 ;
+  .
+
+
+
+sd:SoftwareApplication-hasFunding
+    a sh:PropertyShape ;
+    sh:path sd:hasFunding ;
+    sh:class sd:FundingInformation ;
+    .
+    
+
+schema:Thing-identifier
+  a sh:PropertyShape ;
+  sh:path schema:identifier ;
+  sh:datatype xsd:string ;
+  sh:minCount 1 ;
+.
+
+sd:FundingInformation-fundingSource
+    a sh:PropertyShape ;
+    sh:path sd:fundingSource ;
+    sh:class schema:Organization ;
+    sh:minCount 1 ;
+    .
+sd:FundingInformation-fundingGrant a sh:PropertyShape ;
+	sh:path sd:fundingGrant ;
+	sh:datatype xsd:string ;
+	sh:minCount 1.
+
+sd:FundingInformation
+    a sh:NodeShape ;
+    sh:property schema:Thing-identifier,
+                sd:FundingInformation-fundingGrant,
+                sd:FundingInformation-fundingSource ;
+    .
+
+
+
+bio:FormalParameter
+    a sh:NodeShape ;
+    sh:property schema:Thing-description ,
+                schema:CreativeWork-encodingFormat,
+                schema:Thing-name,
+                sd:DatasetSpecification-hasDimensionality,
+                sd:DatasetSpecification-hasFormat ,
+                schema:PropertyValueSpecification-defaultValue,
+                schema:PropertyValueSpecification-valueRequired
+    .
+
+schema:CreativeWork-encodingFormat
+  a sh:PropertyShape ;
+  sh:path schema:encodingFormat ;
+  sh:pattern ".*iana.org/assignments/media-types/.*" ;
+.
+
+sd:DatasetSpecification-hasDimensionality
+    a sh:PropertyShape ;
+    sh:path sd:hasDimensionality ;
+    sh:datatype xsd:integer ;
+    .
+
+sd:DatasetSpecification-hasFormat
+    a sh:PropertyShape ;
+    sh:path sd:hasFormat ;
+    sh:datatype xsd:string ;
+    .
+
+schema:PropertyValueSpecification-defaultValue
+  a sh:PropertyShape ;
+  sh:path schema:defaultValue ;
+  sh:datatype xsd:string ;
+.
+
+schema:PropertyValueSpecification-valueRequired
+  a sh:PropertyShape ;
+  sh:path schema:valueRequired ;
+  sh:datatype xsd:boolean ;
+.
+
+sd:SoftwareConfiguration-hasSoftwareImage
+    a sh:PropertyShape ;
+    sh:path sd:hasSoftwareImage ;
+    sh:class sd:SoftwareImage;
+    .
+
+sd:SoftwareImage    a sh:NodeShape ;
+    sh:property schema:Thing-name ,
+                schema:Thing-description ,
+                schema:SoftwareApplication-softwareVersion ,
+                sd:SoftwareImage-availableInRegistry ;
+    .
+
+imag:ExecutableNotebook a sh:NodeShape ;
+     sh:property schema:Thing-name ,
+		 schema:Thing-description ,
+		 schema:Thing-url .
+
+imag:RunnableExample
+  a sh:NodeShape ;
+  sh:property schema:Thing-description ,
+              schema:Thing-url ,
+              schema:Thing-name ,
+              imag:hostTypeShape 
+              .
+
+
+sd:SoftwareImage-availableInRegistry
+    a sh:PropertyShape ;
+    sh:pattern "^http.*" ;
+    sh:path sd:availableInRegistry ;
+    .
+
+schema:Dataset-measurementTechnique
+  a sh:PropertyShape ;
+  sh:path schema:measurementTechnique ;
+  sh:datatype xsd:string ;
+.
+
+schema:Dataset-variableMeasured
+  a sh:PropertyShape ;
+  sh:path schema:variableMeasured ;
+        sh:datatype xsd:string ;
+.
+
+schema:Organization-legalName
+  a sh:PropertyShape ;
+  sh:path schema:legalName ;
+  sh:datatype xsd:string ;
+  sh:minCount 1 ;
+.
+
+md4i:hasRorIdShape
+  a sh:PropertyShape ;
+  sh:path md4i:hasRorId ;
+  sh:pattern "^http.*" ;
+  .
+
+imag:SoftwareApplication-runnableExampleShape
+  a sh:PropertyShape ;
+  sh:path imag:runnableExample ;
+  sh:class imag:RunnableExample ;
+  .
+
+
+imag:hostTypeShape a sh:PropertyShape ;
+  sh:path imag:hostType ;
+  sh:datatype xsd:string ;
+  sh:in ("plaza-gradio-application" "renku-project" "google-colab" "wasm" "other") ;
+  .

@@ -1,0 +1,125 @@
+{
+  "platform": "oss-github-benchmark",
+  "prefix": "ossGithubBenchmark",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/oss-github-benchmark#",
+  "primary_schema_strategy": "json_schema_rdf",
+  "generated_ttl_files": [
+    {
+      "file": "../oss-github-benchmark-definitions.ttl",
+      "role": "definitions",
+      "bytes": 30279,
+      "sha256": "d2d2e99414028b8dcd72a3526866158c69f88a44623f73ec9bb8cdcd68910234"
+    },
+    {
+      "file": "../oss-github-benchmark-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 5527,
+      "sha256": "f6f92085b24a48d0e9c8e53f86f585373fe4508d3396bf486ade3994bb2358a3"
+    },
+    {
+      "file": "../oss-github-benchmark-shapes.ttl",
+      "role": "shapes",
+      "bytes": 18463,
+      "sha256": "078421888a68d7ca845ef2b1c4d9103c04b164eb140ecc0ea6bf51f2484c5229"
+    },
+    {
+      "file": "../oss-github-benchmark-combined.ttl",
+      "role": "combined",
+      "bytes": 53529,
+      "sha256": "5e8ba58a1f965fdb4347a14b30fac0a029225a08e3981121ba91f4f24aa0ae2d"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "oss-github-benchmark-combined.ttl",
+      "bytes": 23543,
+      "sha256": "3cc88819045f09e26fc4305cc8b487fabc10ebae2dab0f4737e5d468ef96046a",
+      "sliced": false
+    },
+    {
+      "file": "01_interfaces.ts",
+      "kind": "typescript-interfaces",
+      "format": "application/typescript (NestJS MongoDB + REST wire types)",
+      "source_url": "https://raw.githubusercontent.com/digital-sustainability/oss-github-benchmark/main/oss-api/src/interfaces.ts",
+      "bytes": 51572,
+      "sha256": "c9b8e6dbe69f3cf4dcdf3debdad4461729a1dd48ed6f9e494fd84c571c0b32e8",
+      "sliced": false
+    },
+    {
+      "file": "02_institution-query.dto.ts",
+      "kind": "nestjs-dto",
+      "format": "application/typescript (`class-validator` DTO)",
+      "source_url": "https://raw.githubusercontent.com/digital-sustainability/oss-github-benchmark/main/oss-api/src/api/dto/institution-query.dto.ts",
+      "bytes": 631,
+      "sha256": "af2a3bf7699b05f31028deb2b11161cc9cd01eb22edb20704d2ddb5498cd2274",
+      "sliced": false
+    },
+    {
+      "file": "03_repository-query.dto.ts",
+      "kind": "nestjs-dto",
+      "format": "application/typescript (`class-validator` DTO)",
+      "source_url": "https://raw.githubusercontent.com/digital-sustainability/oss-github-benchmark/main/oss-api/src/api/dto/repository-query.dto.ts",
+      "bytes": 441,
+      "sha256": "691458d2981fa9e7e1e7dcab272bac0922589703bc92b306a810eb6790b02dad",
+      "sliced": false
+    },
+    {
+      "file": "04_user-query.dto.ts",
+      "kind": "nestjs-dto",
+      "format": "application/typescript (`class-validator` DTO)",
+      "source_url": "https://raw.githubusercontent.com/digital-sustainability/oss-github-benchmark/main/oss-api/src/api/dto/user-query.dto.ts",
+      "bytes": 364,
+      "sha256": "e09be6c2cbb0fed7e9d8bdcf9b87bee7144a085b6aacfe52c4b7fb012b760875",
+      "sliced": false
+    },
+    {
+      "file": "05_Repository.ttl",
+      "kind": "shacl-shapes",
+      "format": "text/turtle (SHACL Core)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/digital-sustainability-oss-github-benchmark/build/shapes_split/Repository.ttl",
+      "bytes": 5629,
+      "sha256": "f7b2ba49f8989e85121b60bffad0063bfe4d127ae45e74ecc0d0bfc5946ca6b6",
+      "sliced": false
+    },
+    {
+      "file": "06_Institution.ttl",
+      "kind": "shacl-shapes",
+      "format": "text/turtle (SHACL Core)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/digital-sustainability-oss-github-benchmark/build/shapes_split/Institution.ttl",
+      "bytes": 3136,
+      "sha256": "e818e420bbe735b07ae91bd1757dcc152fe8454c46f346dd7f9fd4e707320b9a",
+      "sliced": false
+    },
+    {
+      "file": "07_Person.ttl",
+      "kind": "shacl-shapes",
+      "format": "text/turtle (SHACL Core)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/digital-sustainability-oss-github-benchmark/build/shapes_split/Person.ttl",
+      "bytes": 2607,
+      "sha256": "9d37037b0832791a97615429d069000ec5467346f0d3f347a1fdac318b6039d2",
+      "sliced": false
+    },
+    {
+      "file": "08_Organization.ttl",
+      "kind": "shacl-shapes",
+      "format": "text/turtle (SHACL Core)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/digital-sustainability-oss-github-benchmark/build/shapes_split/Organization.ttl",
+      "bytes": 2358,
+      "sha256": "8672935d6726d8e0a5ff41d2af52f296dfc0d5f695dd4587722ec0d642aa89c2",
+      "sliced": false
+    },
+    {
+      "file": "09_Sector.ttl",
+      "kind": "shacl-shapes",
+      "format": "text/turtle (SHACL Core)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/digital-sustainability-oss-github-benchmark/build/shapes_split/Sector.ttl",
+      "bytes": 2371,
+      "sha256": "299c142e782cb3082dd5e4302b6a8b576929d104af4edf56ce887d64da7f6398",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

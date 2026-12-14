@@ -1,0 +1,828 @@
+@prefix gitHub: <https://openpulse.science/ontology/platforms/github#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — GitHub REST v3 & GraphQL v4
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/github#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - GitHub API" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim GitHub REST API v3 JSON wire payloads (and explicitly noted GraphQL v4 socialaccount extensions) for repositories, users, organizations, contributors, licenses, releases, tags, and community health profiles, with direct mapping alignments to the Open Pulse raw and canonical ontologies." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://docs.github.com/en/rest>, <https://docs.github.com/en/graphql>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (PascalCase per API object type; no internal DB tables)
+# ---------------------------------------------------------
+
+gitHub:Repository a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Repository"@en ;
+    skos:definition "Repository resource returned by GET /repos/{owner}/{repo} (and nested parent/source objects on forks)."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode .
+
+gitHub:User a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub User"@en ;
+    skos:definition "Public user account resource returned by GET /users/{username} when type is 'User'."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile .
+
+gitHub:Organization a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Organization"@en ;
+    skos:definition "Public organization account resource returned by GET /orgs/{org}."@en ;
+    rdfs:subClassOf org:Organization, pulse:OrganizationProfile .
+
+gitHub:SimpleUser a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Simple User"@en ;
+    skos:definition "Embedded account summary object returned in repository owner, repository organization, /users/{username}/orgs, and /orgs/{org}/public_members."@en ;
+    rdfs:subClassOf pulse:PlatformProfile .
+
+gitHub:Contributor a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Contributor"@en ;
+    skos:definition "Contributor item returned by GET /repos/{owner}/{repo}/contributors, extending SimpleUser with commit contributions count."@en ;
+    rdfs:subClassOf gitHub:SimpleUser, pulse:Contribution .
+
+gitHub:License a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub License Summary"@en ;
+    skos:definition "Nested license object returned under repository.license by GET /repos/{owner}/{repo}."@en ;
+    rdfs:subClassOf schema:CreativeWork .
+
+gitHub:Permissions a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Repository Permissions"@en ;
+    skos:definition "Nested caller permission flags object returned under repository.permissions."@en .
+
+gitHub:Release a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Release"@en ;
+    skos:definition "Release object returned by GET /repos/{owner}/{repo}/releases."@en ;
+    rdfs:subClassOf schema:CreativeWork .
+
+gitHub:ReleaseAsset a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Release Asset"@en ;
+    skos:definition "Downloadable binary/archive asset attached to a GitHub Release under release.assets[]." .
+
+gitHub:GitTag a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Git Tag"@en ;
+    skos:definition "Tag summary object returned by GET /repos/{owner}/{repo}/tags."@en .
+
+gitHub:CommunityProfile a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Community Profile"@en ;
+    skos:definition "Community health metrics object returned by GET /repos/{owner}/{repo}/community/profile."@en .
+
+gitHub:CommunityFiles a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Community Files"@en ;
+    skos:definition "Nested map of detected governance files (code_of_conduct, contributing, issue_template, pull_request_template, license, readme) on CommunityProfile."@en .
+
+gitHub:CommunityFileLink a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Community File Link"@en ;
+    skos:definition "Descriptor for a detected community health file (url, html_url, name, key, spdx_id)."@en .
+
+gitHub:SocialAccount a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Social Account"@en ;
+    skos:definition "External social profile node returned by GitHub GraphQL v4 user.socialAccounts.nodes and organization.socialAccounts.nodes."@en ;
+    skos:editorialNote "GraphQL-only extension (not present on REST v3 GET /users/{username} or GET /orgs/{org}, which expose only twitter_username and blog)."@en .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim GitHub API Wire Field Names
+# ---------------------------------------------------------
+
+# --- Shared Identity & URL Properties ---
+
+gitHub:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Immutable numeric internal GitHub database identifier (integer) across renames."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId ;
+    skos:editorialNote "Cast integer to xsd:string when mapping to pulse:platformInternalId."@en .
+
+gitHub:node_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "node_id"@en ;
+    skos:definition "Global base64/opaque GraphQL Relay node identifier (e.g. 'R_kgDOIksyxQ', 'O_kgDOBs1EqQ', 'MDQ6VXNlcjE=')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:platformNodeId .
+
+gitHub:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Short repository name (on Repository), display name (on User, Organization, License, Release, ReleaseAsset), or tag name (on GitTag)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+gitHub:full_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "full_name"@en ;
+    skos:definition "Owner-qualified repository slug '<owner>/<name>' (e.g. 'sdsc-ordes/gimie')."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:repositoryHandle .
+
+gitHub:login a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "login"@en ;
+    skos:definition "Bare GitHub account handle (1-39 alphanumeric/hyphen characters) on User, Organization, SimpleUser, or Contributor."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:platformUsername, pulse:organizationHandle ;
+    skos:editorialNote "Bare handle in REST JSON (e.g. 'octocat'); open-pulse-sources DuckDB overwrites login PK with canonical URL https://github.com/<login> while keeping bare login in raw.login."@en .
+
+gitHub:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "GitHub account discriminator ('User', 'Organization', 'Bot', 'Mannequin') on User, Organization, SimpleUser, or Contributor."@en ;
+    rdfs:range xsd:string ;
+    skos:editorialNote "MAPPING DRIFT NOTE: GME GitHubUsersParser currently renames REST 'type' to 'account_type', causing github/person.yaml 'sources: [type]' to miss in live mode."@en .
+
+gitHub:user_view_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "user_view_type"@en ;
+    skos:definition "Account profile visibility tier returned by GitHub REST ('public' or 'private')."@en ;
+    rdfs:range xsd:string .
+
+gitHub:site_admin a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "site_admin"@en ;
+    skos:definition "Whether the account is a GitHub staff/enterprise site administrator."@en ;
+    rdfs:range xsd:boolean .
+
+gitHub:html_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "html_url"@en ;
+    skos:definition "Browser-facing https://github.com/... URL of the repository, account, release, or file."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url, schema:codeRepository ;
+    skos:editorialNote "Use transform: web_iri when projecting to sh:IRI properties (schema:url, schema:codeRepository)."@en .
+
+gitHub:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "API self-URL on https://api.github.com/... for the resource (or external social URL on GraphQL SocialAccount)."@en ;
+    rdfs:range xsd:string .
+
+gitHub:avatar_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "avatar_url"@en ;
+    skos:definition "Avatar image URL for a User, Organization, or SimpleUser."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image ;
+    skos:editorialNote "Requires transform: web_iri when mapping to schema:image (sh:nodeKind sh:IRI)."@en .
+
+gitHub:gravatar_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "gravatar_id"@en ;
+    skos:definition "Legacy Gravatar hash string (usually empty string '' on modern GitHub REST responses)."@en ;
+    rdfs:range xsd:string .
+
+# --- Repository Metadata, Metrics & Flags ---
+
+gitHub:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Short text description of a Repository, Organization, or CommunityProfile."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+gitHub:homepage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "homepage"@en ;
+    skos:definition "Free-text project website URL configured on a GitHub repository (may be empty string '', null, or bare domain without scheme)."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:editorialNote "MUST use transform: web_iri when mapping to schema:url so bare domains or relative strings do not violate sh:IRI."@en .
+
+gitHub:default_branch a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "default_branch"@en ;
+    skos:definition "Default Git branch name (e.g. 'main' or 'master')."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:defaultBranch .
+
+gitHub:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "Primary programming language detected by GitHub Linguist on the repository (nullable string, e.g. 'Python')."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:programmingLanguage ;
+    skos:editorialNote "Map to schema:programmingLanguage (never natural-language pulse:language). Full multi-language byte breakdown comes from GET /repos/{owner}/{repo}/languages."@en .
+
+gitHub:topics a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "topics"@en ;
+    skos:definition "Categorization topic labels attached to a repository (JSON array of lowercase strings)."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:tag .
+
+gitHub:visibility a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "visibility"@en ;
+    skos:definition "Repository access visibility ('public', 'private', or 'internal')."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:visibility ;
+    skos:editorialNote "Use transform: enum mapping 'public' -> pulse:PublicVisibility, 'private' -> pulse:PrivateVisibility, 'internal' -> pulse:InternalVisibility."@en .
+
+gitHub:private a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "private"@en ;
+    skos:definition "Whether the repository is private (boolean)."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:boolean .
+
+gitHub:fork a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fork"@en ;
+    skos:definition "Whether the repository is a fork of another repository."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:boolean .
+
+gitHub:archived a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "archived"@en ;
+    skos:definition "Whether the repository is archived and read-only."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch pulse:archived .
+
+gitHub:disabled a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "disabled"@en ;
+    skos:definition "Whether the repository has been disabled by GitHub or organization administrators."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:boolean .
+
+gitHub:is_template a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_template"@en ;
+    skos:definition "Whether the repository is marked as a template repository."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch pulse:isTemplate .
+
+gitHub:allow_forking a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "allow_forking"@en ;
+    skos:definition "Whether forking is enabled on the repository."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:boolean .
+
+gitHub:web_commit_signoff_required a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "web_commit_signoff_required"@en ;
+    skos:definition "Whether contributors are required to sign off on web-based commits."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:boolean .
+
+gitHub:pull_request_creation_policy a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pull_request_creation_policy"@en ;
+    skos:definition "Policy governing pull request creation ('all' or 'collaborators_only')."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:string .
+
+gitHub:stargazers_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "stargazers_count"@en ;
+    skos:definition "Number of users who have starred the repository."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:repositoryStars ;
+    rdfs:subPropertyOf pulse:githubRepoStars .
+
+gitHub:watchers_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "watchers_count"@en ;
+    skos:definition "Legacy GitHub REST v3 counter equal to stargazers_count for backwards compatibility."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:integer ;
+    skos:editorialNote "TRAP: Equal to stargazers_count in GitHub REST v3! MUST NOT map to pulse:watcherCount; map gitHub:subscribers_count to pulse:watcherCount instead."@en .
+
+gitHub:watchers a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "watchers"@en ;
+    skos:definition "Deprecated GitHub REST v3 alias of watchers_count (equal to stargazers_count)."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:integer ;
+    skos:editorialNote "TRAP: Equal to stargazers_count in GitHub REST v3; do not map to pulse:watcherCount."@en .
+
+gitHub:subscribers_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subscribers_count"@en ;
+    skos:definition "True number of users watching/subscribing to notifications for the repository (only returned on single-repo GET /repos/{owner}/{repo})."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:watcherCount .
+
+gitHub:forks_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "forks_count"@en ;
+    skos:definition "Number of forks of the repository."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:repositoryForks ;
+    rdfs:subPropertyOf pulse:githubRepoForks .
+
+gitHub:forks a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "forks"@en ;
+    skos:definition "Legacy alias of forks_count on GET /repos/{owner}/{repo}."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:integer .
+
+gitHub:network_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "network_count"@en ;
+    skos:definition "Total number of repositories across the entire fork network."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:integer .
+
+gitHub:open_issues_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "open_issues_count"@en ;
+    skos:definition "Number of open issues and open pull requests combined on the repository."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:openIssueCount .
+
+gitHub:open_issues a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "open_issues"@en ;
+    skos:definition "Legacy alias of open_issues_count on GET /repos/{owner}/{repo}."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:integer .
+
+gitHub:size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "size"@en ;
+    skos:definition "Size of the repository Git object store in kilobytes (KiB) on Repository, or asset size in bytes on ReleaseAsset."@en ;
+    rdfs:range xsd:integer ;
+    skos:editorialNote "TRAP: On Repository, size is in KiB (renamed size_kb in open-pulse-sources DuckDB) — NEVER map to pulse:fileCount."@en .
+
+gitHub:has_issues a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "has_issues"@en ;
+    skos:definition "Whether the GitHub Issues tab is enabled on the repository."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:boolean .
+
+gitHub:has_projects a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "has_projects"@en ;
+    skos:definition "Whether GitHub Projects are enabled on the repository."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:boolean .
+
+gitHub:has_wiki a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "has_wiki"@en ;
+    skos:definition "Whether the GitHub Wiki is enabled on the repository."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch pulse:hasWiki .
+
+gitHub:has_pages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "has_pages"@en ;
+    skos:definition "Whether GitHub Pages hosting is enabled on the repository."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch pulse:hasPages .
+
+gitHub:has_discussions a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "has_discussions"@en ;
+    skos:definition "Whether GitHub Discussions are enabled on the repository."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch pulse:hasDiscussions .
+
+gitHub:has_downloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "has_downloads"@en ;
+    skos:definition "Whether legacy downloads are enabled on the repository."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:boolean .
+
+gitHub:has_pull_requests a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "has_pull_requests"@en ;
+    skos:definition "Whether pull requests are enabled on the repository."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:boolean .
+
+gitHub:mirror_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mirror_url"@en ;
+    skos:definition "Upstream mirror URL if the repository mirrors an external Git remote (nullable)."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:string .
+
+gitHub:clone_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "clone_url"@en ;
+    skos:definition "HTTPS Git clone URL (https://github.com/{owner}/{repo}.git)."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:string .
+
+gitHub:git_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "git_url"@en ;
+    skos:definition "Read-only git:// protocol URL."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:string .
+
+gitHub:ssh_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ssh_url"@en ;
+    skos:definition "SSH Git clone address (git@github.com:{owner}/{repo}.git)."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:string .
+
+gitHub:svn_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "svn_url"@en ;
+    skos:definition "Subversion-compatible repository URL."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:string .
+
+# --- Timestamps ---
+
+gitHub:created_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created_at"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the repository, user, organization, or release was created."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateCreated .
+
+gitHub:updated_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated_at"@en ;
+    skos:definition "ISO-8601 UTC timestamp when resource metadata was most recently updated."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+gitHub:pushed_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pushed_at"@en ;
+    skos:definition "ISO-8601 UTC timestamp of the most recent Git push to any branch in the repository."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range xsd:dateTime ;
+    skos:exactMatch pulse:pushedDate .
+
+gitHub:archived_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "archived_at"@en ;
+    skos:definition "ISO-8601 UTC timestamp when an organization or repository was archived (nullable)."@en ;
+    rdfs:range xsd:dateTime ;
+    skos:editorialNote "MAPPING DRIFT NOTE: Mapped by github/organization.yaml, but currently dropped by GME GitHubOrganizationsParser in live mode."@en .
+
+gitHub:published_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "published_at"@en ;
+    skos:definition "ISO-8601 UTC timestamp when a GitHub Release was published."@en ;
+    rdfs:domain gitHub:Release ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:datePublished .
+
+# --- Nested Repository Object Links ---
+
+gitHub:owner a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "owner"@en ;
+    skos:definition "Nested SimpleUser account (User or Organization) that owns the repository."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range gitHub:SimpleUser ;
+    rdfs:subPropertyOf pulse:ownedBy .
+
+gitHub:organization a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "organization"@en ;
+    skos:definition "Nested SimpleUser object present when the repository owner is an Organization."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range gitHub:SimpleUser .
+
+gitHub:license a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "Nested License summary object detected by Licensee on the repository (or CommunityFileLink inside CommunityFiles)."@en ;
+    rdfs:range gitHub:License ;
+    skos:closeMatch schema:license ;
+    skos:editorialNote "Project license.spdx_id (rejecting 'NOASSERTION') to https://spdx.org/licenses/{spdx_id}.html for schema:license."@en .
+
+gitHub:parent a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "parent"@en ;
+    skos:definition "Immediate upstream Repository object from which a fork was created (present on single-repo GET when fork is true)."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range gitHub:Repository ;
+    rdfs:subPropertyOf pulse:isForkOf .
+
+gitHub:source a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "Ultimate root upstream Repository object of a fork chain (present on single-repo GET when fork is true)."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range gitHub:Repository .
+
+gitHub:permissions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "permissions"@en ;
+    skos:definition "Nested Permissions object reflecting the API caller's access level on the repository."@en ;
+    rdfs:domain gitHub:Repository ;
+    rdfs:range gitHub:Permissions .
+
+gitHub:custom_properties a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "custom_properties"@en ;
+    skos:definition "Organization-defined custom key/value properties map on a repository."@en ;
+    rdfs:domain gitHub:Repository .
+
+# --- Nested License Properties ---
+
+gitHub:key a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "key"@en ;
+    skos:definition "Lowercase GitHub license slug (e.g. 'apache-2.0', 'mit', 'other')."@en ;
+    rdfs:range xsd:string .
+
+gitHub:spdx_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "spdx_id"@en ;
+    skos:definition "SPDX license identifier string (e.g. 'Apache-2.0', 'MIT') or sentinel 'NOASSERTION' when unrecognized."@en ;
+    rdfs:range xsd:string ;
+    skos:editorialNote "TRAP: Filter out 'NOASSERTION' (and null) before minting SPDX license IRIs for schema:license."@en .
+
+# --- Nested Permissions Properties ---
+
+gitHub:admin a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "admin"@en ;
+    skos:definition "Caller has administrative access to the repository."@en ;
+    rdfs:domain gitHub:Permissions ;
+    rdfs:range xsd:boolean .
+
+gitHub:maintain a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "maintain"@en ;
+    skos:definition "Caller has maintainer access to the repository."@en ;
+    rdfs:domain gitHub:Permissions ;
+    rdfs:range xsd:boolean .
+
+gitHub:push a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "push"@en ;
+    skos:definition "Caller has write/push access to the repository."@en ;
+    rdfs:domain gitHub:Permissions ;
+    rdfs:range xsd:boolean .
+
+gitHub:triage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "triage"@en ;
+    skos:definition "Caller has triage access to the repository."@en ;
+    rdfs:domain gitHub:Permissions ;
+    rdfs:range xsd:boolean .
+
+gitHub:pull a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pull"@en ;
+    skos:definition "Caller has read/pull access to the repository."@en ;
+    rdfs:domain gitHub:Permissions ;
+    rdfs:range xsd:boolean .
+
+# --- User & Organization Profile Properties ---
+
+gitHub:bio a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "bio"@en ;
+    skos:definition "Free-text biography set on a GitHub User profile."@en ;
+    rdfs:domain gitHub:User ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:biography .
+
+gitHub:company a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "company"@en ;
+    skos:definition "Free-text affiliation/company string on a GitHub User or Organization profile (frequently contains @org mentions)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:company .
+
+gitHub:blog a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "blog"@en ;
+    skos:definition "Personal or institutional website URL string on a GitHub User or Organization profile."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:editorialNote "Requires transform: web_iri because GitHub does not enforce an http(s):// prefix on blog."@en .
+
+gitHub:location a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "location"@en ;
+    skos:definition "Free-text geographic location on a GitHub User or Organization profile."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:location .
+
+gitHub:email a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "email"@en ;
+    skos:definition "Public contact email address on a GitHub User or Organization profile (nullable)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:email ;
+    skos:editorialNote "PRIVACY: On Person/User nodes, GME anonymizes personal emails via SHA-256 in stages/privacy.py; organization contact emails remain plain."@en .
+
+gitHub:twitter_username a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "twitter_username"@en ;
+    skos:definition "X/Twitter handle string (without leading '@') on a GitHub User or Organization profile."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:socialLink .
+
+gitHub:hireable a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "hireable"@en ;
+    skos:definition "Whether the GitHub User has opted into the 'Available for hire' indicator (nullable boolean)."@en ;
+    rdfs:domain gitHub:User ;
+    rdfs:range xsd:boolean ;
+    skos:editorialNote "MAPPING DRIFT NOTE: Mapped by github/person.yaml, but currently omitted by GME GitHubUserMetadata in live mode."@en .
+
+gitHub:public_repos a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "public_repos"@en ;
+    skos:definition "Count of public repositories owned by the User or Organization."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:publicRepositoryCount .
+
+gitHub:public_gists a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "public_gists"@en ;
+    skos:definition "Count of public Gists owned by the User or Organization."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:publicGistCount .
+
+gitHub:followers a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "followers"@en ;
+    skos:definition "Number of accounts following the User or Organization."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:followerCount ;
+    rdfs:subPropertyOf pulse:githubOrgFollowers .
+
+gitHub:following a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "following"@en ;
+    skos:definition "Number of accounts that the User or Organization follows."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:followingCount .
+
+gitHub:is_verified a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_verified"@en ;
+    skos:definition "Whether GitHub has verified the Organization's domain ownership."@en ;
+    rdfs:domain gitHub:Organization ;
+    rdfs:range xsd:boolean ;
+    skos:editorialNote "MAPPING DRIFT NOTE: Mapped by github/organization.yaml, but currently dropped by GME GitHubOrganizationsParser in live mode."@en .
+
+gitHub:has_organization_projects a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "has_organization_projects"@en ;
+    skos:definition "Whether organization-level Projects are enabled on the Organization."@en ;
+    rdfs:domain gitHub:Organization ;
+    rdfs:range xsd:boolean ;
+    skos:editorialNote "MAPPING DRIFT NOTE: Mapped by github/organization.yaml, but currently dropped by GME GitHubOrganizationsParser in live mode."@en .
+
+gitHub:has_repository_projects a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "has_repository_projects"@en ;
+    skos:definition "Whether repository-level Projects are enabled across the Organization."@en ;
+    rdfs:domain gitHub:Organization ;
+    rdfs:range xsd:boolean ;
+    skos:editorialNote "MAPPING DRIFT NOTE: Mapped by github/organization.yaml, but currently dropped by GME GitHubOrganizationsParser in live mode."@en .
+
+# --- Contributor, Release, Tag, Community Profile & GraphQL Social Properties ---
+
+gitHub:contributions a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contributions"@en ;
+    skos:definition "Commit count attributed to a Contributor on the repository default branch by GET /repos/{owner}/{repo}/contributors."@en ;
+    rdfs:domain gitHub:Contributor ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:contributionCount .
+
+gitHub:tag_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tag_name"@en ;
+    skos:definition "Git tag name associated with a GitHub Release (e.g. 'v3.0.0')."@en ;
+    rdfs:domain gitHub:Release ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:version .
+
+gitHub:body a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "body"@en ;
+    skos:definition "Markdown release notes body on a GitHub Release."@en ;
+    rdfs:domain gitHub:Release ;
+    rdfs:range xsd:string .
+
+gitHub:draft a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "draft"@en ;
+    skos:definition "Whether the Release is an unpublished draft."@en ;
+    rdfs:domain gitHub:Release ;
+    rdfs:range xsd:boolean .
+
+gitHub:prerelease a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prerelease"@en ;
+    skos:definition "Whether the Release is marked as a pre-release."@en ;
+    rdfs:domain gitHub:Release ;
+    rdfs:range xsd:boolean .
+
+gitHub:tarball_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tarball_url"@en ;
+    skos:definition "API URL to download a .tar.gz source archive for a Release or GitTag."@en ;
+    rdfs:range xsd:string .
+
+gitHub:zipball_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "zipball_url"@en ;
+    skos:definition "API URL to download a .zip source archive for a Release or GitTag."@en ;
+    rdfs:range xsd:string .
+
+gitHub:assets a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "assets"@en ;
+    skos:definition "Attached binary/archive ReleaseAsset objects on a GitHub Release."@en ;
+    rdfs:domain gitHub:Release ;
+    rdfs:range gitHub:ReleaseAsset .
+
+gitHub:content_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "content_type"@en ;
+    skos:definition "MIME media type of a ReleaseAsset."@en ;
+    rdfs:domain gitHub:ReleaseAsset ;
+    rdfs:range xsd:string .
+
+gitHub:download_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "download_count"@en ;
+    skos:definition "Download count of a ReleaseAsset."@en ;
+    rdfs:domain gitHub:ReleaseAsset ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:downloadCount .
+
+gitHub:browser_download_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "browser_download_url"@en ;
+    skos:definition "Direct HTTPS download URL for a ReleaseAsset."@en ;
+    rdfs:domain gitHub:ReleaseAsset ;
+    rdfs:range xsd:string .
+
+gitHub:health_percentage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "health_percentage"@en ;
+    skos:definition "Community standards checklist completion score (0-100) on CommunityProfile."@en ;
+    rdfs:domain gitHub:CommunityProfile ;
+    rdfs:range xsd:integer .
+
+gitHub:documentation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "documentation"@en ;
+    skos:definition "Documentation URL detected on CommunityProfile (nullable)."@en ;
+    rdfs:domain gitHub:CommunityProfile ;
+    rdfs:range xsd:string .
+
+gitHub:content_reports_enabled a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "content_reports_enabled"@en ;
+    skos:definition "Whether content moderation reports are enabled on CommunityProfile."@en ;
+    rdfs:domain gitHub:CommunityProfile ;
+    rdfs:range xsd:boolean .
+
+gitHub:files a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "files"@en ;
+    skos:definition "Nested CommunityFiles object listing detected governance and documentation files."@en ;
+    rdfs:domain gitHub:CommunityProfile ;
+    rdfs:range gitHub:CommunityFiles .
+
+gitHub:code_of_conduct a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "code_of_conduct"@en ;
+    skos:definition "Detected Code of Conduct descriptor on CommunityFiles (html_url maps to pulse:codeOfConduct)."@en ;
+    rdfs:domain gitHub:CommunityFiles ;
+    rdfs:range gitHub:CommunityFileLink ;
+    skos:closeMatch pulse:codeOfConduct .
+
+gitHub:code_of_conduct_file a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "code_of_conduct_file"@en ;
+    skos:definition "Raw Code of Conduct file link on CommunityFiles."@en ;
+    rdfs:domain gitHub:CommunityFiles ;
+    rdfs:range gitHub:CommunityFileLink .
+
+gitHub:contributing a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contributing"@en ;
+    skos:definition "Detected CONTRIBUTING.md file link on CommunityFiles."@en ;
+    rdfs:domain gitHub:CommunityFiles ;
+    rdfs:range gitHub:CommunityFileLink .
+
+gitHub:issue_template a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "issue_template"@en ;
+    skos:definition "Detected issue template file link on CommunityFiles."@en ;
+    rdfs:domain gitHub:CommunityFiles ;
+    rdfs:range gitHub:CommunityFileLink .
+
+gitHub:pull_request_template a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "pull_request_template"@en ;
+    skos:definition "Detected pull request template file link on CommunityFiles."@en ;
+    rdfs:domain gitHub:CommunityFiles ;
+    rdfs:range gitHub:CommunityFileLink .
+
+gitHub:readme a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "readme"@en ;
+    skos:definition "Detected README file link on CommunityFiles (html_url maps to pulse:readme)."@en ;
+    rdfs:domain gitHub:CommunityFiles ;
+    rdfs:range gitHub:CommunityFileLink ;
+    skos:closeMatch pulse:readme .
+
+gitHub:socialAccounts a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "socialAccounts"@en ;
+    skos:definition "GraphQL v4 social account nodes attached to a User or Organization (maps url to pulse:socialLink)."@en ;
+    rdfs:range gitHub:SocialAccount ;
+    skos:closeMatch pulse:socialLink ;
+    skos:editorialNote "GraphQL v4 property name (user.socialAccounts.nodes / organization.socialAccounts.nodes)."@en .
+
+gitHub:provider a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "provider"@en ;
+    skos:definition "GraphQL v4 SocialAccountProvider enum string (e.g. 'LINKEDIN', 'MASTODON', 'BLUESKY', 'TWITTER', 'GENERIC')."@en ;
+    rdfs:domain gitHub:SocialAccount ;
+    rdfs:range xsd:string .
+
+gitHub:displayName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "displayName"@en ;
+    skos:definition "Formatted handle or label of a GraphQL v4 SocialAccount."@en ;
+    rdfs:domain gitHub:SocialAccount ;
+    rdfs:range xsd:string .
+
+# --- Hypermedia Template URL Properties Returned on REST Payloads ---
+# Declared with verbatim REST names so raw JSON payloads parsed with @vocab have
+# 100% declared vocabulary coverage without custom filtering.
+
+gitHub:archive_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "archive_url"@en ; skos:definition "URI template for downloading repository archives."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:assignees_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "assignees_url"@en ; skos:definition "URI template for repository assignees."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:blobs_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "blobs_url"@en ; skos:definition "URI template for Git blobs."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:branches_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "branches_url"@en ; skos:definition "URI template for repository branches."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:collaborators_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "collaborators_url"@en ; skos:definition "URI template for repository collaborators."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:comments_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "comments_url"@en ; skos:definition "URI template for commit comments."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:commits_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "commits_url"@en ; skos:definition "URI template for repository commits."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:compare_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "compare_url"@en ; skos:definition "URI template for comparing two refs."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:contents_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "contents_url"@en ; skos:definition "URI template for repository file contents."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:contributors_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "contributors_url"@en ; skos:definition "API endpoint URL listing repository contributors."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:deployments_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "deployments_url"@en ; skos:definition "API endpoint URL listing repository deployments."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:downloads_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "downloads_url"@en ; skos:definition "API endpoint URL for repository downloads."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:events_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "events_url"@en ; skos:definition "API endpoint or URI template for activity events."@en ; rdfs:range xsd:string .
+gitHub:followers_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "followers_url"@en ; skos:definition "API endpoint URL listing account followers."@en ; rdfs:range xsd:string .
+gitHub:following_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "following_url"@en ; skos:definition "URI template for accounts followed by a user."@en ; rdfs:range xsd:string .
+gitHub:forks_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "forks_url"@en ; skos:definition "API endpoint URL listing repository forks."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:gists_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "gists_url"@en ; skos:definition "URI template for user Gists."@en ; rdfs:range xsd:string .
+gitHub:git_commits_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "git_commits_url"@en ; skos:definition "URI template for low-level Git commit objects."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:git_refs_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "git_refs_url"@en ; skos:definition "URI template for Git references."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:git_tags_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "git_tags_url"@en ; skos:definition "URI template for annotated Git tag objects."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:hooks_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "hooks_url"@en ; skos:definition "API endpoint URL for repository or organization webhooks."@en ; rdfs:range xsd:string .
+gitHub:issue_comment_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "issue_comment_url"@en ; skos:definition "URI template for issue comments."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:issue_events_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "issue_events_url"@en ; skos:definition "URI template for issue events."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:issues_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "issues_url"@en ; skos:definition "API endpoint or URI template for issues."@en ; rdfs:range xsd:string .
+gitHub:keys_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "keys_url"@en ; skos:definition "URI template for deploy keys."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:labels_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "labels_url"@en ; skos:definition "URI template for issue labels."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:languages_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "languages_url"@en ; skos:definition "API endpoint URL returning repository language byte counts."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:members_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "members_url"@en ; skos:definition "URI template for organization members."@en ; rdfs:domain gitHub:Organization ; rdfs:range xsd:string .
+gitHub:merges_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "merges_url"@en ; skos:definition "API endpoint URL for branch merges."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:milestones_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "milestones_url"@en ; skos:definition "URI template for repository milestones."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:notifications_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "notifications_url"@en ; skos:definition "URI template for repository notifications."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:organizations_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "organizations_url"@en ; skos:definition "API endpoint URL listing user organizations."@en ; rdfs:range xsd:string .
+gitHub:public_members_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "public_members_url"@en ; skos:definition "URI template for public organization members."@en ; rdfs:domain gitHub:Organization ; rdfs:range xsd:string .
+gitHub:pulls_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "pulls_url"@en ; skos:definition "URI template for pull requests."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:received_events_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "received_events_url"@en ; skos:definition "API endpoint URL for events received by a user."@en ; rdfs:range xsd:string .
+gitHub:releases_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "releases_url"@en ; skos:definition "URI template for repository releases."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:repos_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "repos_url"@en ; skos:definition "API endpoint URL listing repositories of a user or organization."@en ; rdfs:range xsd:string .
+gitHub:starred_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "starred_url"@en ; skos:definition "URI template for repositories starred by a user."@en ; rdfs:range xsd:string .
+gitHub:stargazers_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "stargazers_url"@en ; skos:definition "API endpoint URL listing repository stargazers."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:statuses_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "statuses_url"@en ; skos:definition "URI template for commit statuses."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:subscribers_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "subscribers_url"@en ; skos:definition "API endpoint URL listing repository subscribers/watchers."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:subscription_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "subscription_url"@en ; skos:definition "API endpoint URL for repository subscription state."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:subscriptions_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "subscriptions_url"@en ; skos:definition "API endpoint URL listing user subscriptions."@en ; rdfs:range xsd:string .
+gitHub:tags_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "tags_url"@en ; skos:definition "API endpoint URL listing repository Git tags."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:teams_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "teams_url"@en ; skos:definition "API endpoint URL listing repository teams."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .
+gitHub:trees_url a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "trees_url"@en ; skos:definition "URI template for Git trees."@en ; rdfs:domain gitHub:Repository ; rdfs:range xsd:string .

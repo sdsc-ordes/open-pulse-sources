@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/wikidata-ontology/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - Wikidata Class Ontology & Taxonomy",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/wikidata-ontology#.",
+  "x-platform": "wikidata-ontology",
+  "x-ontology-prefix": "wikidataOntology",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/wikidata-ontology#",
+  "$defs": {
+    "CoreTaxonomicPredicateEnumeration": {
+      "type": "string",
+      "title": "Wikidata Core Taxonomic Predicate Enumeration",
+      "description": "Core predicate URI strings occurring in wikidataOntology:predicate on Triplets rows for class taxonomy, equivalence, and lexical labeling.",
+      "enum": [
+        "http://schema.org/description",
+        "http://www.w3.org/2000/01/rdf-schema#label",
+        "http://www.w3.org/2004/02/skos/core#altLabel",
+        "http://www.wikidata.org/prop/direct/P1269",
+        "http://www.wikidata.org/prop/direct/P1628",
+        "http://www.wikidata.org/prop/direct/P1709",
+        "http://www.wikidata.org/prop/direct/P279",
+        "http://www.wikidata.org/prop/direct/P31",
+        "http://www.wikidata.org/prop/direct/P361",
+        "http://www.wikidata.org/prop/direct/P460"
+      ]
+    },
+    "EntityNamespaceEnumeration": {
+      "type": "string",
+      "title": "Wikidata Entity Namespace Enumeration",
+      "description": "Canonical Wikidata URI namespaces appearing in Classes, P279, Triplets, ClassCounts, and <https://w3id.org/rete/wikidata-taxonomy>.",
+      "enum": [
+        "http://www.wikidata.org/entity/",
+        "http://www.wikidata.org/prop/direct/"
+      ]
+    },
+    "ClassCounts": {
+      "type": "object",
+      "title": "Wikidata Ontology ClassCounts Row",
+      "additionalProperties": true,
+      "properties": {
+        "cls": {
+          "type": "string",
+          "description": "Full Wikidata class entity URI string (e.g. 'http://www.wikidata.org/entity/Q2539') on Classes and ClassCounts rows."
+        },
+        "n": {
+          "type": "integer",
+          "description": "Direct wdt:P31 instance count (integer >= 1) of cls in the full truthy Wikidata dump on ClassCounts rows."
+        }
+      },
+      "description": "Verbatim row of the Wikidata Ontology class_counts Parquet table (class_counts.schema.json): direct instance count n (>= 1) of how many subjects assert wdt:P31 <cls> in the full Wikidata truthy dump."
+    },
+    "Classes": {
+      "type": "object",
+      "title": "Wikidata Ontology Classes Row",
+      "additionalProperties": true,
+      "properties": {
+        "cls": {
+          "type": "string",
+          "description": "Full Wikidata class entity URI string (e.g. 'http://www.wikidata.org/entity/Q2539') on Classes and ClassCounts rows."
+        }
+      },
+      "description": "Verbatim row of the Wikidata Ontology classes Parquet table (classes.schema.json): every Wikidata item IRI (cls) that appears as a wdt:P279 subject or object, or as a wdt:P31 target in the truthy dump."
+    },
+    "P279": {
+      "type": "object",
+      "title": "Wikidata Ontology P279 Subclass Edge Row",
+      "additionalProperties": true,
+      "properties": {
+        "object": {
+          "type": "string",
+          "description": "Parent superclass entity URI string on P279 rows, or target IRI / literal lexical form string on Triplets rows."
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject entity URI string ('http://www.wikidata.org/entity/Q*' or 'P*') on P279 subclass edges and Triplets rows."
+        }
+      },
+      "description": "Verbatim row of the Wikidata Ontology p279 Parquet table (p279.schema.json): a directed wdt:P279 ('subclass of') edge asserting that subject is a subclass of object."
+    },
+    "Triplets": {
+      "type": "object",
+      "title": "Wikidata Ontology Truthy Triplets Row",
+      "additionalProperties": true,
+      "properties": {
+        "language": {
+          "type": "string",
+          "description": "Nullable BCP-47 language tag (e.g. 'en', 'fr', 'de') when object is a monolingual text literal on Triplets rows."
+        },
+        "object": {
+          "type": "string",
+          "description": "Parent superclass entity URI string on P279 rows, or target IRI / literal lexical form string on Triplets rows."
+        },
+        "predicate": {
+          "type": "string",
+          "description": "Predicate URI string (e.g. 'http://www.wikidata.org/prop/direct/P279', 'http://www.w3.org/2000/01/rdf-schema#label') on Triplets rows."
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject entity URI string ('http://www.wikidata.org/entity/Q*' or 'P*') on P279 subclass edges and Triplets rows."
+        }
+      },
+      "description": "Verbatim row of the Wikidata Ontology triplets Parquet partitions (triplets.schema.json, piebro/wikidata-extraction): a truthy (wdt: / label / description / alias) Wikidata statement with subject, predicate, object (IRI or literal lexical form), and optional BCP-47 language."
+    },
+    "WikidataClass": {
+      "type": "object",
+      "title": "Wikidata Taxonomy Class",
+      "additionalProperties": true,
+      "properties": {
+        "altLabel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Alternative synonym or alias label (skos:altLabel) of a WikidataClass or WikidataProperty."
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Short disambiguating description (schema:description) of a WikidataClass or WikidataProperty."
+        },
+        "instanceCount": {
+          "type": "integer",
+          "description": "Direct wdt:P31 instance count asserted via rete:instanceCount on a WikidataClass node in <https://w3id.org/rete/wikidata-taxonomy>."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable label (rdfs:label) of a WikidataClass or WikidataProperty in <https://w3id.org/rete/wikidata-taxonomy>."
+        },
+        "qid": {
+          "type": "string",
+          "description": "Canonical Wikidata item Q-identifier string (e.g. 'Q2539' for Machine learning), expanding under wd: (http://www.wikidata.org/entity/) to the IRI values of pulse:discipline."
+        },
+        "subClassOf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WikidataClass"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/WikidataClass"
+              }
+            }
+          ],
+          "description": "Direct superclass relationship (rdfs:subClassOf / wdt:P279) between WikidataClass nodes in <https://w3id.org/rete/wikidata-taxonomy>, mirroring pulse:DisciplineEnumeration subclass chains."
+        }
+      },
+      "description": "RDF class entity (wd:Q*) in <https://w3id.org/rete/wikidata-taxonomy> carrying English/multilingual labels, rdfs:subClassOf (wdt:P279) hierarchy edges, and rete:instanceCount, serving as the authoritative concept space for Open Pulse pulse:discipline (pulse:DisciplineEnumeration wd:Q* instances)."
+    },
+    "WikidataProperty": {
+      "type": "object",
+      "title": "Wikidata Taxonomy Property",
+      "additionalProperties": true,
+      "properties": {
+        "altLabel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Alternative synonym or alias label (skos:altLabel) of a WikidataClass or WikidataProperty."
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Short disambiguating description (schema:description) of a WikidataClass or WikidataProperty."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable label (rdfs:label) of a WikidataClass or WikidataProperty in <https://w3id.org/rete/wikidata-taxonomy>."
+        },
+        "pid": {
+          "type": "string",
+          "description": "Canonical Wikidata property P-identifier string (e.g. 'P279', 'P31') on a WikidataProperty."
+        }
+      },
+      "description": "Wikidata property entity (wd:P* / wdt:P*) defining a relation or attribute predicate used across Triplets and <https://w3id.org/rete/wikidata-taxonomy>."
+    }
+  }
+}

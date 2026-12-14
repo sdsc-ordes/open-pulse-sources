@@ -1,0 +1,857 @@
+@prefix ecosysteMs: <https://openpulse.science/ontology/platforms/ecosyste-ms#> .
+@prefix reteEco: <https://w3id.org/rete/ecosystems#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Ecosyste.ms REST APIs
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/ecosyste-ms#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Ecosyste.ms REST APIs" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim JSON wire payloads across the Ecosyste.ms open-source infrastructure services (packages.ecosyste.ms, repos.ecosyste.ms, papers.ecosyste.ms, ost.ecosyste.ms / science, advisories.ecosyste.ms, funds.ecosyste.ms, and awesome.ecosyste.ms), aligned via skos:exactMatch to https://w3id.org/rete/ecosystems# and the Open Pulse raw and canonical ontologies." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://ecosyste.ms/>, <https://packages.ecosyste.ms/docs>, <https://repos.ecosyste.ms/docs>, <https://advisories.ecosyste.ms/docs>, <https://w3id.org/rete/ecosystems#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (PascalCase per Ecosyste.ms service resource)
+# ---------------------------------------------------------
+
+ecosysteMs:Package a rdfs:Class, owl:Class ;
+    skos:prefLabel "Ecosyste.ms Package"@en ;
+    skos:definition "Package resource returned by GET https://packages.ecosyste.ms/api/v1/registries/{registry}/packages/{package}."@en ;
+    rdfs:subClassOf schema:SoftwareApplication ;
+    skos:exactMatch reteEco:Package .
+
+ecosysteMs:PackageVersion a rdfs:Class, owl:Class ;
+    skos:prefLabel "Ecosyste.ms Package Version"@en ;
+    skos:definition "Published version object returned under package.versions[] or GET /registries/{registry}/packages/{package}/versions/{version}."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch reteEco:Release .
+
+ecosysteMs:PackageRankings a rdfs:Class, owl:Class ;
+    skos:prefLabel "Ecosyste.ms Package Rankings"@en ;
+    skos:definition "Percentile ranking scores object nested under package.rankings (downloads, dependent_packages_count, dependent_repos_count, stargazers_count, forks_count, average)."@en .
+
+ecosysteMs:Maintainer a rdfs:Class, owl:Class ;
+    skos:prefLabel "Ecosyste.ms Package Maintainer"@en ;
+    skos:definition "Registry maintainer account returned inside package.maintainers[]."@en ;
+    rdfs:subClassOf pulse:PlatformProfile ;
+    skos:exactMatch reteEco:Agent, reteEco:Contributor .
+
+ecosysteMs:Repository a rdfs:Class, owl:Class ;
+    skos:prefLabel "Ecosyste.ms Repository"@en ;
+    skos:definition "Source-code repository resource returned by GET https://repos.ecosyste.ms/api/v1/hosts/{host}/repositories/{owner}/{repo}."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode ;
+    skos:exactMatch reteEco:Repository .
+
+ecosysteMs:Owner a rdfs:Class, owl:Class ;
+    skos:prefLabel "Ecosyste.ms Repository Owner"@en ;
+    skos:definition "Host account resource returned by GET https://repos.ecosyste.ms/api/v1/hosts/{host}/owners/{owner} and repository.owner_details."@en ;
+    rdfs:subClassOf pulse:PlatformProfile ;
+    skos:exactMatch reteEco:Owner .
+
+ecosysteMs:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "Ecosyste.ms Open-Source / Scientific Project"@en ;
+    skos:definition "Open-source or scientific software project resource returned by ost.ecosyste.ms and ecosyste.ms science (carrying science_score, indicators, citation_file, and linked collective)."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode ;
+    skos:exactMatch reteEco:Project, reteEco:ScientificProject .
+
+ecosysteMs:Paper a rdfs:Class, owl:Class ;
+    skos:prefLabel "Ecosyste.ms Software-Mentioning Paper"@en ;
+    skos:definition "Scholarly publication resource returned by papers.ecosyste.ms tracking software package and repository mentions."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle ;
+    skos:exactMatch reteEco:Paper .
+
+ecosysteMs:Advisory a rdfs:Class, owl:Class ;
+    skos:prefLabel "Ecosyste.ms Security Advisory"@en ;
+    skos:definition "Vulnerability advisory resource returned by GET https://advisories.ecosyste.ms/api/v1/advisories/{uuid} and package.advisories[]."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch reteEco:Advisory .
+
+ecosysteMs:AdvisoryPackage a rdfs:Class, owl:Class ;
+    skos:prefLabel "Ecosyste.ms Advisory Affected Package"@en ;
+    skos:definition "Affected package range entry inside advisory.packages[]."@en .
+
+ecosysteMs:Collective a rdfs:Class, owl:Class ;
+    skos:prefLabel "Ecosyste.ms Open Collective"@en ;
+    skos:definition "Open Collective fiscal sponsorship and donation profile returned by funds.ecosyste.ms and project.collective."@en ;
+    rdfs:subClassOf org:Organization ;
+    skos:exactMatch reteEco:Collective .
+
+ecosysteMs:SponsorAccount a rdfs:Class, owl:Class ;
+    skos:prefLabel "Ecosyste.ms GitHub Sponsors Account"@en ;
+    skos:definition "Sponsorable developer or organization account profile returned by funds.ecosyste.ms."@en ;
+    rdfs:subClassOf pulse:PlatformProfile ;
+    skos:exactMatch reteEco:SponsorAccount .
+
+ecosysteMs:AwesomeList a rdfs:Class, owl:Class ;
+    skos:prefLabel "Ecosyste.ms Curated Awesome List"@en ;
+    skos:definition "Curated topic list of open-source projects tracked by awesome.ecosyste.ms."@en ;
+    rdfs:subClassOf pulse:Collection, schema:CreativeWork ;
+    skos:exactMatch reteEco:AwesomeList .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Ecosyste.ms REST JSON Keys
+# ---------------------------------------------------------
+
+# --- Shared Identity, Metadata & URL Properties ---
+
+ecosysteMs:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Numeric internal Ecosyste.ms service database identifier."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId .
+
+ecosysteMs:uuid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "uuid"@en ;
+    skos:definition "Global UUID identifier on Advisory, Maintainer, or Repository resources."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch pulse:platformInternalId .
+
+ecosysteMs:ecosystem a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ecosystem"@en ;
+    skos:definition "Lowercase package registry name (e.g. 'pypi', 'npm', 'cargo', 'maven', 'cran', 'bioconductor', 'rubygems', 'go')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteEco:ecosystem .
+
+ecosysteMs:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Package name, repository short name, project title, maintainer display name, or collective name."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch reteEco:name .
+
+ecosysteMs:namespace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "namespace"@en ;
+    skos:definition "Package scope or groupId namespace (e.g. '@types' on npm or 'org.apache' on Maven, nullable)."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:string .
+
+ecosysteMs:purl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "purl"@en ;
+    skos:definition "Canonical Package URL (e.g. 'pkg:pypi/numpy') joining packages across Ecosyste.ms and deps.dev."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier, schema:identifier ;
+    skos:exactMatch reteEco:purl .
+
+ecosysteMs:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Text summary or description on Package, Repository, Project, Advisory, Collective, or AwesomeList."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:exactMatch reteEco:description .
+
+ecosysteMs:homepage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "homepage"@en ;
+    skos:definition "External project homepage URL string on Package, Repository, Project, or Collective."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:closeMatch reteEco:homepage .
+
+ecosysteMs:repository_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "repository_url"@en ;
+    skos:definition "Upstream source-code repository URL string (e.g. 'https://github.com/numpy/numpy') on Package, Project, or Collective."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:codeRepository ;
+    skos:closeMatch reteEco:sourceUrl .
+
+ecosysteMs:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Ecosyste.ms REST API self-URL for the resource."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteEco:apiUrl .
+
+ecosysteMs:html_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "html_url"@en ;
+    skos:definition "Browser-facing web URL (either upstream host URL on Repository/Owner or Ecosyste.ms web page URL on Package/Advisory)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:closeMatch reteEco:htmlUrl .
+
+ecosysteMs:created_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created_at"@en ;
+    skos:definition "ISO-8601 timestamp when the record or upstream entity was created."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateCreated ;
+    skos:exactMatch reteEco:createdAt .
+
+ecosysteMs:updated_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated_at"@en ;
+    skos:definition "ISO-8601 timestamp when the record was most recently updated."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified ;
+    skos:exactMatch reteEco:updatedAt .
+
+ecosysteMs:last_synced_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last_synced_at"@en ;
+    skos:definition "ISO-8601 timestamp when Ecosyste.ms last harvested upstream metadata for this record."@en ;
+    rdfs:range xsd:dateTime ;
+    skos:exactMatch reteEco:lastSyncedAt ;
+    skos:editorialNote "TRAP: last_synced_at is Ecosyste.ms harvest provenance, NOT upstream entity modification date — never map to schema:dateModified."@en .
+
+# --- Package Properties (packages.ecosyste.ms) ---
+
+ecosysteMs:licenses a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "licenses"@en ;
+    skos:definition "Raw license string declared in the upstream package manifest."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:string .
+
+ecosysteMs:normalized_licenses a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "normalized_licenses"@en ;
+    skos:definition "Array of SPDX-normalized license identifiers computed by Ecosyste.ms (e.g. ['BSD-3-Clause', 'MIT'])."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:license .
+
+ecosysteMs:keywords_array a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keywords_array"@en ;
+    skos:definition "Array of keyword strings declared on a Package."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:keyword, reteEco:keyword .
+
+ecosysteMs:versions_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "versions_count"@en ;
+    skos:definition "Total number of published versions of the Package."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:integer ;
+    skos:closeMatch pulse:releaseCount .
+
+ecosysteMs:first_release_published_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "first_release_published_at"@en ;
+    skos:definition "ISO-8601 timestamp of the earliest published release of the Package."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:dateTime .
+
+ecosysteMs:latest_release_number a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "latest_release_number"@en ;
+    skos:definition "Version string of the latest published release of the Package."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:version .
+
+ecosysteMs:latest_release_published_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "latest_release_published_at"@en ;
+    skos:definition "ISO-8601 timestamp when latest_release_number was published."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:datePublished .
+
+ecosysteMs:registry_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "registry_url"@en ;
+    skos:definition "Upstream package registry landing page URL."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:string .
+
+ecosysteMs:documentation_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "documentation_url"@en ;
+    skos:definition "Package documentation website URL."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:string .
+
+ecosysteMs:install_command a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "install_command"@en ;
+    skos:definition "CLI command to install the package (e.g. 'pip install numpy')."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:string .
+
+ecosysteMs:downloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "downloads"@en ;
+    skos:definition "Recent download count of a Package/Project (integer), or percentile download score (float) inside PackageRankings."@en ;
+    skos:closeMatch pulse:downloadCount, reteEco:monthlyDownloads .
+
+ecosysteMs:downloads_period a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "downloads_period"@en ;
+    skos:definition "Aggregation window for package downloads (e.g. 'last-month', 'last-week', 'total')."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:string .
+
+ecosysteMs:dependent_packages_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dependent_packages_count"@en ;
+    skos:definition "Count of downstream packages depending on this Package/Project (or percentile rank float inside PackageRankings)."@en ;
+    skos:exactMatch pulse:dependentCount, reteEco:dependentPackages .
+
+ecosysteMs:dependent_repos_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dependent_repos_count"@en ;
+    skos:definition "Count of downstream public source repositories depending on this Package/Project (or percentile rank float inside PackageRankings)."@en ;
+    skos:exactMatch reteEco:dependentRepositories .
+
+ecosysteMs:docker_dependents_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "docker_dependents_count"@en ;
+    skos:definition "Number of Docker images installing this Package."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:integer .
+
+ecosysteMs:docker_downloads_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "docker_downloads_count"@en ;
+    skos:definition "Aggregate pulls across Docker images depending on this Package."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:integer .
+
+ecosysteMs:rankings a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "rankings"@en ;
+    skos:definition "Nested PackageRankings percentile score object on a Package."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range ecosysteMs:PackageRankings .
+
+ecosysteMs:average a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "average"@en ;
+    skos:definition "Mean composite ecosystem percentile score inside PackageRankings."@en ;
+    rdfs:domain ecosysteMs:PackageRankings .
+
+ecosysteMs:maintainers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "maintainers"@en ;
+    skos:definition "Array of Maintainer accounts with publish rights on a Package."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range ecosysteMs:Maintainer ;
+    skos:closeMatch pulse:contributor .
+
+ecosysteMs:advisories a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "advisories"@en ;
+    skos:definition "Array of security Advisory records affecting a Package."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range ecosysteMs:Advisory .
+
+ecosysteMs:versions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "versions"@en ;
+    skos:definition "Array of PackageVersion release objects on a Package."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range ecosysteMs:PackageVersion ;
+    skos:closeMatch reteEco:hasRelease .
+
+ecosysteMs:version_numbers_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version_numbers_url"@en ;
+    skos:definition "API endpoint URL listing all version numbers of a Package."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:string .
+
+ecosysteMs:dependent_repositories_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dependent_repositories_url"@en ;
+    skos:definition "API endpoint URL listing repositories depending on a Package."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:string .
+
+ecosysteMs:docker_usage_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "docker_usage_url"@en ;
+    skos:definition "API endpoint URL listing Docker images using a Package."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:string .
+
+ecosysteMs:usage_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "usage_url"@en ;
+    skos:definition "API endpoint URL for package dependency usage statistics."@en ;
+    rdfs:domain ecosysteMs:Package ;
+    rdfs:range xsd:string .
+
+ecosysteMs:metadata a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "metadata"@en ;
+    skos:definition "Registry-specific raw manifest metadata object on a Package."@en ;
+    rdfs:domain ecosysteMs:Package .
+
+ecosysteMs:repo_metadata a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "repo_metadata"@en ;
+    skos:definition "Embedded upstream repository snapshot object on a Package."@en ;
+    rdfs:domain ecosysteMs:Package .
+
+# --- PackageVersion Properties ---
+
+ecosysteMs:number a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "number"@en ;
+    skos:definition "Semantic version or release tag string on a PackageVersion."@en ;
+    rdfs:domain ecosysteMs:PackageVersion ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:version .
+
+ecosysteMs:published_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "published_at"@en ;
+    skos:definition "ISO-8601 publication timestamp on a PackageVersion, Paper, or Advisory."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:datePublished .
+
+ecosysteMs:spdx_expression a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "spdx_expression"@en ;
+    skos:definition "Normalized SPDX license expression on a PackageVersion."@en ;
+    rdfs:domain ecosysteMs:PackageVersion ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:license .
+
+ecosysteMs:original_license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "original_license"@en ;
+    skos:definition "Raw license value declared on a PackageVersion."@en ;
+    rdfs:domain ecosysteMs:PackageVersion ;
+    rdfs:range xsd:string .
+
+ecosysteMs:download_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "download_url"@en ;
+    skos:definition "Direct artifact tarball/wheel download URL on a PackageVersion."@en ;
+    rdfs:domain ecosysteMs:PackageVersion ;
+    rdfs:range xsd:string .
+
+ecosysteMs:integrity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "integrity"@en ;
+    skos:definition "Subresource cryptographic hash digest string (e.g. sha256/sha512) on a PackageVersion."@en ;
+    rdfs:domain ecosysteMs:PackageVersion ;
+    rdfs:range xsd:string .
+
+ecosysteMs:dependencies_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dependencies_url"@en ;
+    skos:definition "API endpoint URL listing manifest dependencies of a PackageVersion."@en ;
+    rdfs:domain ecosysteMs:PackageVersion ;
+    rdfs:range xsd:string .
+
+# --- Repository, Owner & Maintainer Properties (repos.ecosyste.ms) ---
+
+ecosysteMs:host a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "host"@en ;
+    skos:definition "Code forge hostname on a Repository or Owner (e.g. 'GitHub', 'GitLab', 'Codeberg')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:platform .
+
+ecosysteMs:full_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "full_name"@en ;
+    skos:definition "Owner-qualified repository handle ('owner/repo') on a Repository."@en ;
+    rdfs:domain ecosysteMs:Repository ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:repositoryHandle .
+
+ecosysteMs:owner a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "owner"@en ;
+    skos:definition "Owner account login string on a Repository."@en ;
+    rdfs:domain ecosysteMs:Repository ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:ownedBy, reteEco:ownedBy .
+
+ecosysteMs:owner_details a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "owner_details"@en ;
+    skos:definition "Nested Owner profile object on a Repository."@en ;
+    rdfs:domain ecosysteMs:Repository ;
+    rdfs:range ecosysteMs:Owner ;
+    rdfs:subPropertyOf pulse:ownedBy ;
+    skos:exactMatch reteEco:ownedBy .
+
+ecosysteMs:login a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "login"@en ;
+    skos:definition "Account handle/username on Maintainer, Owner, or SponsorAccount."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:platformUsername, pulse:organizationHandle, reteEco:login .
+
+ecosysteMs:kind a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "kind"@en ;
+    skos:definition "Account discriminator ('user' or 'organization') on Owner and SponsorAccount."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteEco:agentKind .
+
+ecosysteMs:role a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "role"@en ;
+    skos:definition "Maintainer permission role string on a Package."@en ;
+    rdfs:domain ecosysteMs:Maintainer ;
+    rdfs:range xsd:string .
+
+ecosysteMs:packages_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "packages_count"@en ;
+    skos:definition "Number of packages maintained by a Maintainer."@en ;
+    rdfs:domain ecosysteMs:Maintainer ;
+    rdfs:range xsd:integer .
+
+ecosysteMs:email a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "email"@en ;
+    skos:definition "Contact email address on Maintainer or Owner."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:email .
+
+ecosysteMs:company a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "company"@en ;
+    skos:definition "Free-text affiliation/company string on an Owner profile."@en ;
+    rdfs:domain ecosysteMs:Owner ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:company, reteEco:company .
+
+ecosysteMs:location a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "location"@en ;
+    skos:definition "Geographic location string on an Owner profile."@en ;
+    rdfs:domain ecosysteMs:Owner ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:location, reteEco:location .
+
+ecosysteMs:bio a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "bio"@en ;
+    skos:definition "Biography string on an Owner profile."@en ;
+    rdfs:domain ecosysteMs:Owner ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:biography .
+
+ecosysteMs:avatar_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "avatar_url"@en ;
+    skos:definition "Avatar image URL on an Owner profile."@en ;
+    rdfs:domain ecosysteMs:Owner ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image .
+
+ecosysteMs:followers a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "followers"@en ;
+    skos:definition "Follower count on an Owner profile."@en ;
+    rdfs:domain ecosysteMs:Owner ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:followerCount, reteEco:followers .
+
+ecosysteMs:following a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "following"@en ;
+    skos:definition "Following count on an Owner profile."@en ;
+    rdfs:domain ecosysteMs:Owner ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:followingCount .
+
+ecosysteMs:public_repos a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "public_repos"@en ;
+    skos:definition "Public repository count on an Owner profile."@en ;
+    rdfs:domain ecosysteMs:Owner ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:publicRepositoryCount .
+
+ecosysteMs:fork a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fork"@en ;
+    skos:definition "Whether the Repository is a fork."@en ;
+    rdfs:domain ecosysteMs:Repository ;
+    rdfs:range xsd:boolean .
+
+ecosysteMs:archived a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "archived"@en ;
+    skos:definition "Whether the Repository is archived."@en ;
+    rdfs:domain ecosysteMs:Repository ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch pulse:archived, reteEco:archived .
+
+ecosysteMs:pushed_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pushed_at"@en ;
+    skos:definition "ISO-8601 timestamp of the latest Git push on a Repository."@en ;
+    rdfs:domain ecosysteMs:Repository ;
+    rdfs:range xsd:dateTime ;
+    skos:exactMatch pulse:pushedDate .
+
+ecosysteMs:size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "size"@en ;
+    skos:definition "Repository storage size in KiB."@en ;
+    rdfs:domain ecosysteMs:Repository ;
+    rdfs:range xsd:integer .
+
+ecosysteMs:stargazers_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "stargazers_count"@en ;
+    skos:definition "Repository star count (integer on Repository/Project, percentile float inside PackageRankings)."@en ;
+    skos:exactMatch pulse:repositoryStars, reteEco:stars .
+
+ecosysteMs:forks_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "forks_count"@en ;
+    skos:definition "Repository fork count (integer on Repository/Project, percentile float inside PackageRankings)."@en ;
+    skos:exactMatch pulse:repositoryForks, reteEco:forks .
+
+ecosysteMs:open_issues_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "open_issues_count"@en ;
+    skos:definition "Open issue count on a Repository."@en ;
+    rdfs:domain ecosysteMs:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:openIssueCount .
+
+ecosysteMs:subscribers_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subscribers_count"@en ;
+    skos:definition "Watcher/subscriber count on a Repository."@en ;
+    rdfs:domain ecosysteMs:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:watcherCount .
+
+ecosysteMs:default_branch a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "default_branch"@en ;
+    skos:definition "Default Git branch name on a Repository."@en ;
+    rdfs:domain ecosysteMs:Repository ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:defaultBranch .
+
+ecosysteMs:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "Primary programming language detected on a Repository or Project."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:programmingLanguage ;
+    skos:exactMatch reteEco:programmingLanguage .
+
+ecosysteMs:license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "SPDX license identifier string detected on a Repository or Project."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:license .
+
+ecosysteMs:topics a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "topics"@en ;
+    skos:definition "Categorization topic labels on a Repository, Project, Paper, or AwesomeList."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:tag ;
+    skos:closeMatch reteEco:hasTopic .
+
+# --- Science & OST Project Scoring Properties ---
+
+ecosysteMs:score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "score"@en ;
+    skos:definition "Ecosyste.ms composite popularity/impact ranking score on a Repository or Project."@en ;
+    skos:exactMatch reteEco:rank ;
+    skos:editorialNote "TRAP: ecosysteMs:score is general ecosystem popularity (reteEco:rank), distinct from ecosysteMs:science_score (0-100 research-software likelihood)."@en .
+
+ecosysteMs:science_score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "science_score"@en ;
+    skos:definition "Percentage score (0 to 100) from Ecosyste.ms Science measuring how strongly a Project exhibits research-software indicators."@en ;
+    rdfs:domain ecosysteMs:Project ;
+    skos:exactMatch reteEco:scienceScore .
+
+ecosysteMs:indicators a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "indicators"@en ;
+    skos:definition "Satisfied rubric indicator codes contributing to science_score (e.g. 'citation_cff', 'zenodo_doi', 'joss_paper', 'research_paper_mention')."@en ;
+    rdfs:domain ecosysteMs:Project ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteEco:hasIndicator .
+
+ecosysteMs:citation_file a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citation_file"@en ;
+    skos:definition "Verbatim contents of a Project's CITATION.cff / CITATION.bib file harvested by Ecosyste.ms Science."@en ;
+    rdfs:domain ecosysteMs:Project ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteEco:citationFile .
+
+ecosysteMs:fields a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fields"@en ;
+    skos:definition "Research discipline/field labels associated with a scientific Project."@en ;
+    rdfs:domain ecosysteMs:Project ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:discipline, reteEco:inField .
+
+ecosysteMs:category a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "category"@en ;
+    skos:definition "Primary open-source taxonomy category on ost.ecosyste.ms Projects."@en ;
+    rdfs:domain ecosysteMs:Project ;
+    rdfs:range xsd:string .
+
+ecosysteMs:sub_category a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sub_category"@en ;
+    skos:definition "Secondary taxonomy sub-category on ost.ecosyste.ms Projects."@en ;
+    rdfs:domain ecosysteMs:Project ;
+    rdfs:range xsd:string .
+
+ecosysteMs:collective a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "collective"@en ;
+    skos:definition "Linked Open Collective funding account object on a Project."@en ;
+    rdfs:domain ecosysteMs:Project ;
+    rdfs:range ecosysteMs:Collective ;
+    skos:closeMatch schema:funder, reteEco:fundsProject .
+
+# --- Papers & Software Mentions Properties (papers.ecosyste.ms) ---
+
+ecosysteMs:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Digital Object Identifier string of a software-mentioning Paper."@en ;
+    rdfs:domain ecosysteMs:Paper ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier ;
+    skos:exactMatch pulse:doi, reteEco:doi .
+
+ecosysteMs:openalex_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openalex_id"@en ;
+    skos:definition "OpenAlex work identifier (e.g. 'https://openalex.org/W...') on a Paper."@en ;
+    rdfs:domain ecosysteMs:Paper ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteEco:openAlexId .
+
+ecosysteMs:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Publication title on a Paper or summary headline on an Advisory."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name, schema:headline .
+
+ecosysteMs:publication_year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication_year"@en ;
+    skos:definition "Four-digit publication year on a Paper."@en ;
+    rdfs:domain ecosysteMs:Paper ;
+    rdfs:range xsd:integer .
+
+ecosysteMs:journal a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal"@en ;
+    skos:definition "Publishing journal or venue title on a Paper."@en ;
+    rdfs:domain ecosysteMs:Paper ;
+    rdfs:range xsd:string .
+
+ecosysteMs:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Publisher name string on a Paper."@en ;
+    rdfs:domain ecosysteMs:Paper ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:publisher .
+
+ecosysteMs:mentions_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mentions_count"@en ;
+    skos:definition "Count of scholarly paper mentions of a Package/Project/Repository, or count of software mentions made by a Paper."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteEco:mentionsCount .
+
+ecosysteMs:packages a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "packages"@en ;
+    skos:definition "Mentioned Package entries on a Paper, or affected AdvisoryPackage entries on an Advisory."@en ;
+    skos:closeMatch reteEco:mentions, reteEco:affectsPackage .
+
+ecosysteMs:repositories a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "repositories"@en ;
+    skos:definition "Mentioned Repository entries on a Paper or listed repositories on an AwesomeList."@en ;
+    rdfs:range ecosysteMs:Repository ;
+    skos:closeMatch pulse:relatedRepository, pulse:collectionIncludes, reteEco:listsProject .
+
+# --- Security Advisory Properties (advisories.ecosyste.ms) ---
+
+ecosysteMs:origin a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "origin"@en ;
+    skos:definition "Upstream advisory feed identifier (e.g. 'GHSA', 'OSV', 'NVD', 'RUBYSEC')."@en ;
+    rdfs:domain ecosysteMs:Advisory ;
+    rdfs:range xsd:string .
+
+ecosysteMs:source_kind a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source_kind"@en ;
+    skos:definition "Source feed type of an Advisory."@en ;
+    rdfs:domain ecosysteMs:Advisory ;
+    rdfs:range xsd:string .
+
+ecosysteMs:severity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "severity"@en ;
+    skos:definition "Qualitative severity tier ('LOW', 'MODERATE', 'MEDIUM', 'HIGH', 'CRITICAL', 'UNKNOWN') on an Advisory."@en ;
+    rdfs:domain ecosysteMs:Advisory ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteEco:severity .
+
+ecosysteMs:cvss_score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cvss_score"@en ;
+    skos:definition "Numeric CVSS base vulnerability score (0.0 to 10.0) on an Advisory."@en ;
+    rdfs:domain ecosysteMs:Advisory ;
+    skos:exactMatch reteEco:cvssScore .
+
+ecosysteMs:cvss_vector a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cvss_vector"@en ;
+    skos:definition "CVSS vector string on an Advisory."@en ;
+    rdfs:domain ecosysteMs:Advisory ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteEco:cvssVector .
+
+ecosysteMs:epss_percentage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "epss_percentage"@en ;
+    skos:definition "Exploit Prediction Scoring System (EPSS) exploitation probability on an Advisory."@en ;
+    rdfs:domain ecosysteMs:Advisory ;
+    skos:exactMatch reteEco:epssPercentage .
+
+ecosysteMs:epss_percentile a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "epss_percentile"@en ;
+    skos:definition "EPSS percentile rank on an Advisory."@en ;
+    rdfs:domain ecosysteMs:Advisory .
+
+ecosysteMs:blast_radius a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "blast_radius"@en ;
+    skos:definition "Ecosyste.ms dependency-graph propagation blast radius score of an Advisory."@en ;
+    rdfs:domain ecosysteMs:Advisory ;
+    skos:exactMatch reteEco:blastRadius .
+
+ecosysteMs:identifiers a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "identifiers"@en ;
+    skos:definition "Array of CVE, GHSA, and OSV vulnerability identifier strings on an Advisory."@en ;
+    rdfs:domain ecosysteMs:Advisory ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+ecosysteMs:references a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "references"@en ;
+    skos:definition "Array of patch, disclosure, and tracker reference URLs on an Advisory."@en ;
+    rdfs:domain ecosysteMs:Advisory ;
+    rdfs:range xsd:string .
+
+ecosysteMs:withdrawn_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "withdrawn_at"@en ;
+    skos:definition "ISO-8601 timestamp if the Advisory was withdrawn (nullable)."@en ;
+    rdfs:domain ecosysteMs:Advisory ;
+    rdfs:range xsd:dateTime .
+
+ecosysteMs:package_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "package_name"@en ;
+    skos:definition "Affected package name on an AdvisoryPackage."@en ;
+    rdfs:domain ecosysteMs:AdvisoryPackage ;
+    rdfs:range xsd:string .
+
+ecosysteMs:vulnerable_version_range a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "vulnerable_version_range"@en ;
+    skos:definition "Version range expression of vulnerable versions on an AdvisoryPackage."@en ;
+    rdfs:domain ecosysteMs:AdvisoryPackage ;
+    rdfs:range xsd:string .
+
+ecosysteMs:first_patched_version a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "first_patched_version"@en ;
+    skos:definition "Earliest patched version string on an AdvisoryPackage."@en ;
+    rdfs:domain ecosysteMs:AdvisoryPackage ;
+    rdfs:range xsd:string .
+
+# --- Funding Properties (funds.ecosyste.ms) ---
+
+ecosysteMs:slug a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "slug"@en ;
+    skos:definition "URL handle slug of an Open Collective account."@en ;
+    rdfs:domain ecosysteMs:Collective ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:organizationHandle .
+
+ecosysteMs:currency a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "currency"@en ;
+    skos:definition "ISO 4217 currency code (e.g. 'USD', 'EUR', 'CHF') on a Collective or SponsorAccount."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteEco:currency .
+
+ecosysteMs:total_donations a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "total_donations"@en ;
+    skos:definition "Cumulative total donations received by an Open Collective."@en ;
+    rdfs:domain ecosysteMs:Collective ;
+    skos:exactMatch reteEco:totalDonations .
+
+ecosysteMs:current_balance a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "current_balance"@en ;
+    skos:definition "Current available balance held by an Open Collective."@en ;
+    rdfs:domain ecosysteMs:Collective ;
+    skos:exactMatch reteEco:currentBalance .
+
+ecosysteMs:yearly_income a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "yearly_income"@en ;
+    skos:definition "Estimated annual recurring income of an Open Collective."@en ;
+    rdfs:domain ecosysteMs:Collective .
+
+ecosysteMs:backers_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "backers_count"@en ;
+    skos:definition "Number of financial backers supporting an Open Collective."@en ;
+    rdfs:domain ecosysteMs:Collective ;
+    rdfs:range xsd:integer .
+
+ecosysteMs:sponsors_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sponsors_count"@en ;
+    skos:definition "Total cumulative sponsors count on a GitHub SponsorAccount."@en ;
+    rdfs:domain ecosysteMs:SponsorAccount ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteEco:sponsorsCount .
+
+ecosysteMs:active_sponsors_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "active_sponsors_count"@en ;
+    skos:definition "Currently active sponsors count on a GitHub SponsorAccount."@en ;
+    rdfs:domain ecosysteMs:SponsorAccount ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteEco:activeSponsorsCount .
+
+ecosysteMs:minimum_sponsorship_amount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "minimum_sponsorship_amount"@en ;
+    skos:definition "Lowest monthly tier amount offered on a GitHub SponsorAccount."@en ;
+    rdfs:domain ecosysteMs:SponsorAccount ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteEco:minimumSponsorshipAmount .

@@ -1,0 +1,116 @@
+{
+  "platform": "imaging-plaza",
+  "prefix": "imagingPlaza",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/imaging-plaza#",
+  "primary_schema_strategy": "rdf_ontology",
+  "generated_ttl_files": [
+    {
+      "file": "../imaging-plaza-definitions.ttl",
+      "role": "definitions",
+      "bytes": 30913,
+      "sha256": "34fcc3eb38d3fdb2eb5d498a6283749b3676a0f3f9a0d9fa575a308c028a5a02"
+    },
+    {
+      "file": "../imaging-plaza-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 57742,
+      "sha256": "04cbc3bc8e513dc92a540de67d78f663554f66db854316893b87856c14daf090"
+    },
+    {
+      "file": "../imaging-plaza-shapes.ttl",
+      "role": "shapes",
+      "bytes": 15852,
+      "sha256": "42694cdecd361beb9594cdb0723c5943da53f57a742c1d5bc7dac85810e316ce"
+    },
+    {
+      "file": "../imaging-plaza-combined.ttl",
+      "role": "combined",
+      "bytes": 103852,
+      "sha256": "09d5951bb9f99518deb5d9eb6df81edb45a95ba126e6a550b49b0f856b4cbbe2"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "imaging-plaza-combined.ttl",
+      "bytes": 33558,
+      "sha256": "8c8571f997c17f86d50c75be067b1cfb4547efce1eca3c3efd7898864b0e521e",
+      "sliced": false
+    },
+    {
+      "file": "01_ImagingOntology.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle (RDFS/OWL classes & properties)",
+      "source_url": "https://raw.githubusercontent.com/sdsc-ordes/imaging-plaza-ontology/main/src/imaging-ontology/ImagingOntology.ttl",
+      "bytes": 16076,
+      "sha256": "a539efe05800317bb6a122ace65b11aa35a610db0fddafbed3c5801a8414fb37",
+      "sliced": false
+    },
+    {
+      "file": "02_ImagingOntologyEnumeration.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle (SKOS / schema:Enumeration vocabularies)",
+      "source_url": "https://raw.githubusercontent.com/sdsc-ordes/imaging-plaza-ontology/main/src/imaging-ontology/ImagingOntologyEnumeration.ttl",
+      "bytes": 15705,
+      "sha256": "6c6ff0cde3c5cec72f7d32fd346ac331c719c61732c01aa4c8cb6f156f849e7e",
+      "sliced": false
+    },
+    {
+      "file": "03_ImagingOntologyShapes.ttl",
+      "kind": "shacl-shapes",
+      "format": "text/turtle (SHACL Core + SHACL Rules)",
+      "source_url": "https://raw.githubusercontent.com/sdsc-ordes/imaging-plaza-ontology/main/src/imaging-ontology/ImagingOntologyShapes.ttl",
+      "bytes": 18819,
+      "sha256": "659017189f7327acf92d98d814ca9445987fa62e7ca8905561d44a510848a4ee",
+      "sliced": false
+    },
+    {
+      "file": "04_ontology_combined.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle (combined ontology + enumerations + SHACL shapes)",
+      "source_url": "https://raw.githubusercontent.com/sdsc-ordes/imaging-plaza-ontology/main/build/ontology_combined.ttl",
+      "bytes": 47741,
+      "sha256": "39c096faa66d8df813cd95262aedc47bfb10fb54d571e4591e25dd74ed9312f8",
+      "sliced": false
+    },
+    {
+      "file": "05_ontology_combined.jsonld",
+      "kind": "rdf-ontology",
+      "format": "application/ld+json (combined ontology JSON-LD)",
+      "source_url": "https://raw.githubusercontent.com/sdsc-ordes/imaging-plaza-ontology/main/build/ontology_combined.jsonld",
+      "bytes": 141834,
+      "sha256": "ab606d6c0e9c3fc9d6f46464e35ff34950abeaec0365c50f22ee0f0a89d06c59",
+      "sliced": false
+    },
+    {
+      "file": "06_schema.json",
+      "kind": "ui-locale-schema",
+      "format": "application/json (ontology form/locale labels)",
+      "source_url": "https://raw.githubusercontent.com/sdsc-ordes/imaging-plaza-ontology/main/build/locales/en/schema.json",
+      "bytes": 20036,
+      "sha256": "4d50c6fa3adb83f7bdacb0b48d020ae70466fb889c446710e5e7444113200090",
+      "sliced": false
+    },
+    {
+      "file": "07_ImagingOntologyShapes.ttl",
+      "kind": "shacl-shapes",
+      "format": "text/turtle (SHACL Core + SHACL Rules, Rete mirror)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/imaging-plaza/ImagingOntologyShapes.ttl",
+      "bytes": 18819,
+      "sha256": "659017189f7327acf92d98d814ca9445987fa62e7ca8905561d44a510848a4ee",
+      "sliced": false
+    },
+    {
+      "file": "08_ontology_combined.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle (combined ontology + SHACL shapes, Rete mirror)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/imaging-plaza/ontology_combined.ttl",
+      "bytes": 47741,
+      "sha256": "39c096faa66d8df813cd95262aedc47bfb10fb54d571e4591e25dd74ed9312f8",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

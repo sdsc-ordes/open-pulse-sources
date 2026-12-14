@@ -1,0 +1,1397 @@
+@prefix ghArchive: <https://openpulse.science/ontology/platforms/gharchive#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix reteGh: <https://w3id.org/rete/gharchive#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — GH Archive Public Event Stream
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/gharchive#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - GH Archive Event Stream" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim GH Archive hourly NDJSON GitHub timeline event payloads (https://data.gharchive.org/YYYY-MM-DD-H.json.gz) across envelope objects (Actor, RepoRef, OrgRef, Payload), nested PR/Issue/Commit/Comment/Release/Forkee payloads, and all 16 prov:Activity event subclasses, aligned to the Open Pulse ontology and the rete GH Archive RDF-star knowledge graph." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://www.gharchive.org/>, <https://docs.github.com/en/rest/using-the-rest-api/github-event-types>, <https://w3id.org/rete/gharchive>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES — Event Envelope, Typed prov:Activity Subclasses & Payloads
+# ---------------------------------------------------------
+
+ghArchive:Event a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive Timeline Event"@en ;
+    skos:definition "Root GitHub public timeline event envelope recorded in GH Archive hourly NDJSON streams."@en ;
+    rdfs:subClassOf prov:Activity .
+
+ghArchive:PushEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive PushEvent"@en ;
+    skos:definition "Git push activity event emitted when one or more commits are pushed to a repository branch or tag."@en ;
+    rdfs:subClassOf ghArchive:Event, prov:Activity ;
+    skos:exactMatch reteGh:PushEvent .
+
+ghArchive:PullRequestEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive PullRequestEvent"@en ;
+    skos:definition "Activity event emitted when a pull request is opened, closed, merged, reopened, synchronized, or labeled."@en ;
+    rdfs:subClassOf ghArchive:Event, prov:Activity ;
+    skos:exactMatch reteGh:PullRequestEvent .
+
+ghArchive:IssuesEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive IssuesEvent"@en ;
+    skos:definition "Activity event emitted when an issue is opened, closed, reopened, edited, assigned, or labeled."@en ;
+    rdfs:subClassOf ghArchive:Event, prov:Activity ;
+    skos:exactMatch reteGh:IssuesEvent .
+
+ghArchive:IssueCommentEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive IssueCommentEvent"@en ;
+    skos:definition "Activity event emitted when a comment on an issue or pull request conversation is created, edited, or deleted."@en ;
+    rdfs:subClassOf ghArchive:Event, prov:Activity ;
+    skos:exactMatch reteGh:IssueCommentEvent .
+
+ghArchive:WatchEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive WatchEvent"@en ;
+    skos:definition "Activity event emitted with action='started' when an actor stars a GitHub repository."@en ;
+    rdfs:subClassOf ghArchive:Event, prov:Activity ;
+    skos:exactMatch reteGh:WatchEvent ;
+    skos:editorialNote "TRAP: In the GitHub Events API and GH Archive, WatchEvent means the actor STARRED the repository (reteGh:starred / pulse:repositoryStars delta), NOT notification subscription watching!"@en .
+
+ghArchive:ForkEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive ForkEvent"@en ;
+    skos:definition "Activity event emitted when an actor forks a repository, carrying the newly created forkee repository snapshot."@en ;
+    rdfs:subClassOf ghArchive:Event, prov:Activity ;
+    skos:exactMatch reteGh:ForkEvent .
+
+ghArchive:CreateEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive CreateEvent"@en ;
+    skos:definition "Activity event emitted when a Git repository, branch, or tag is created."@en ;
+    rdfs:subClassOf ghArchive:Event, prov:Activity ;
+    skos:exactMatch reteGh:CreateEvent .
+
+ghArchive:DeleteEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive DeleteEvent"@en ;
+    skos:definition "Activity event emitted when a Git branch or tag is deleted."@en ;
+    rdfs:subClassOf ghArchive:Event, prov:Activity ;
+    skos:exactMatch reteGh:DeleteEvent .
+
+ghArchive:ReleaseEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive ReleaseEvent"@en ;
+    skos:definition "Activity event emitted when a GitHub Release is published, edited, or created."@en ;
+    rdfs:subClassOf ghArchive:Event, prov:Activity ;
+    skos:exactMatch reteGh:ReleaseEvent .
+
+ghArchive:MemberEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive MemberEvent"@en ;
+    skos:definition "Activity event emitted when a user is added as a collaborator to a repository."@en ;
+    rdfs:subClassOf ghArchive:Event, prov:Activity ;
+    skos:exactMatch reteGh:MemberEvent .
+
+ghArchive:PublicEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive PublicEvent"@en ;
+    skos:definition "Activity event emitted when a previously private repository is made open-source/public."@en ;
+    rdfs:subClassOf ghArchive:Event, prov:Activity ;
+    skos:exactMatch reteGh:PublicEvent .
+
+ghArchive:CommitCommentEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive CommitCommentEvent"@en ;
+    skos:definition "Activity event emitted when a comment is posted directly on a Git commit."@en ;
+    rdfs:subClassOf ghArchive:Event, prov:Activity ;
+    skos:exactMatch reteGh:CommitCommentEvent .
+
+ghArchive:PullRequestReviewEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive PullRequestReviewEvent"@en ;
+    skos:definition "Activity event emitted when a pull request review is submitted, edited, or dismissed."@en ;
+    rdfs:subClassOf ghArchive:Event, prov:Activity ;
+    skos:exactMatch reteGh:PullRequestReviewEvent .
+
+ghArchive:PullRequestReviewCommentEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive PullRequestReviewCommentEvent"@en ;
+    skos:definition "Activity event emitted when an inline diff comment on a pull request review is created or edited."@en ;
+    rdfs:subClassOf ghArchive:Event, prov:Activity ;
+    skos:exactMatch reteGh:PullRequestReviewCommentEvent .
+
+ghArchive:GollumEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive GollumEvent"@en ;
+    skos:definition "Activity event emitted when one or more repository Wiki pages are created or updated."@en ;
+    rdfs:subClassOf ghArchive:Event, prov:Activity ;
+    skos:exactMatch reteGh:GollumEvent .
+
+ghArchive:DiscussionEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive DiscussionEvent"@en ;
+    skos:definition "Activity event emitted for GitHub Discussions timeline actions."@en ;
+    rdfs:subClassOf ghArchive:Event, prov:Activity ;
+    skos:exactMatch reteGh:DiscussionEvent .
+
+# --- Envelope & Nested Payload Classes ---
+
+ghArchive:Actor a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive Actor"@en ;
+    skos:definition "Embedded account summary ({id, login, display_login, gravatar_id, url, avatar_url}) under event.actor or payload.member."@en ;
+    rdfs:subClassOf prov:Agent, pulse:PlatformProfile ;
+    skos:closeMatch reteGh:User, reteGh:Bot .
+
+ghArchive:RepoRef a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive Repository Reference"@en ;
+    skos:definition "Embedded target repository reference ({id, name, url}) under event.repo where name is '<owner>/<repo>'."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode ;
+    skos:closeMatch reteGh:Repository .
+
+ghArchive:OrgRef a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive Organization Reference"@en ;
+    skos:definition "Embedded owning organization reference ({id, login, gravatar_id, url, avatar_url}) under event.org."@en ;
+    rdfs:subClassOf org:Organization, prov:Agent, pulse:OrganizationProfile ;
+    skos:closeMatch reteGh:Organization .
+
+ghArchive:Payload a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive Event Payload"@en ;
+    skos:definition "Polymorphic per-event-type detail object returned under event.payload."@en .
+
+ghArchive:CommitPayload a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive Push Commit"@en ;
+    skos:definition "Commit descriptor ({sha, author, message, distinct, url}) inside payload.commits[] on pre-Aug-2025 PushEvents."@en ;
+    skos:exactMatch reteGh:Commit .
+
+ghArchive:CommitAuthor a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive Commit Author"@en ;
+    skos:definition "Git commit author signature ({name, email}) nested inside CommitPayload.author."@en ;
+    rdfs:subClassOf schema:Person .
+
+ghArchive:PullRequestPayload a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive Pull Request Payload"@en ;
+    skos:definition "Embedded pull request object returned under payload.pull_request on PullRequestEvent, PullRequestReviewEvent, and PullRequestReviewCommentEvent."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch reteGh:PullRequest .
+
+ghArchive:IssuePayload a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive Issue Payload"@en ;
+    skos:definition "Embedded issue object returned under payload.issue on IssuesEvent and IssueCommentEvent."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch reteGh:Issue .
+
+ghArchive:CommentPayload a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive Comment Payload"@en ;
+    skos:definition "Embedded comment object returned under payload.comment on IssueCommentEvent, CommitCommentEvent, and PullRequestReviewCommentEvent."@en ;
+    rdfs:subClassOf schema:Comment .
+
+ghArchive:ReleasePayload a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive Release Payload"@en ;
+    skos:definition "Embedded release object returned under payload.release on ReleaseEvent."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch reteGh:Release .
+
+ghArchive:ForkeePayload a rdfs:Class, owl:Class ;
+    skos:prefLabel "GH Archive Forkee Repository Snapshot"@en ;
+    skos:definition "Embedded newly created fork repository snapshot returned under payload.forkee on ForkEvent."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode ;
+    skos:closeMatch reteGh:Repository .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim GH Archive NDJSON Wire Keys
+# ---------------------------------------------------------
+
+# --- Common Event Envelope Properties ---
+
+ghArchive:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Globally unique numeric event ID string on Event (e.g. '50123456789'), or numeric integer ID on Actor, RepoRef, OrgRef, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, and ForkeePayload."@en ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId .
+
+ghArchive:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "GitHub event class name on Event (e.g. 'PushEvent', 'PullRequestEvent', 'WatchEvent') or account type on embedded users."@en ;
+    rdfs:range xsd:string .
+
+ghArchive:public a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "public"@en ;
+    skos:definition "Whether the timeline event is public (always true in GH Archive streams)."@en ;
+    rdfs:domain ghArchive:Event ;
+    rdfs:range xsd:boolean .
+
+ghArchive:created_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created_at"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the Event, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, or ForkeePayload was created."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateCreated ;
+    skos:closeMatch prov:atTime .
+
+ghArchive:actor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "actor"@en ;
+    skos:definition "Embedded Actor account that triggered the Event."@en ;
+    rdfs:domain ghArchive:Event ;
+    rdfs:range ghArchive:Actor ;
+    rdfs:subPropertyOf prov:wasAssociatedWith .
+
+ghArchive:repo a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "repo"@en ;
+    skos:definition "Embedded RepoRef identifying the repository where the Event occurred."@en ;
+    rdfs:domain ghArchive:Event ;
+    rdfs:range ghArchive:RepoRef ;
+    skos:exactMatch reteGh:repo .
+
+ghArchive:org a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "org"@en ;
+    skos:definition "Embedded OrgRef present when the target repository belongs to a GitHub organization."@en ;
+    rdfs:domain ghArchive:Event ;
+    rdfs:range ghArchive:OrgRef ;
+    skos:closeMatch reteGh:inOrg .
+
+ghArchive:payload a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "payload"@en ;
+    skos:definition "Nested Payload object containing event-type-specific activity details."@en ;
+    rdfs:domain ghArchive:Event ;
+    rdfs:range ghArchive:Payload .
+
+# --- Actor, RepoRef & OrgRef Properties ---
+
+ghArchive:login a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "login"@en ;
+    skos:definition "GitHub username handle on Actor or organization handle on OrgRef."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:platformUsername, pulse:organizationHandle .
+
+ghArchive:display_login a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "display_login"@en ;
+    skos:definition "UI display handle on Actor (omits trailing '[bot]' suffix on GitHub App actors)."@en ;
+    rdfs:domain ghArchive:Actor ;
+    rdfs:range xsd:string .
+
+ghArchive:gravatar_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "gravatar_id"@en ;
+    skos:definition "Legacy Gravatar hash string on Actor or OrgRef (typically empty string '')."@en ;
+    rdfs:range xsd:string .
+
+ghArchive:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "GitHub REST API URL ('https://api.github.com/...') on Actor, RepoRef, OrgRef, CommitPayload, or nested objects."@en ;
+    rdfs:range xsd:string .
+
+ghArchive:avatar_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "avatar_url"@en ;
+    skos:definition "Avatar image URL on Actor or OrgRef."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image .
+
+ghArchive:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Owner-qualified repository slug '<owner>/<repo>' on RepoRef, author name on CommitAuthor, release title on ReleasePayload, or short repo name on ForkeePayload."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:closeMatch pulse:repositoryHandle, reteGh:authorName, pulse:gitAuthorName ;
+    skos:editorialNote "On event.repo (RepoRef), name is the full '<owner>/<repo>' handle (unlike REST v3 Repository where name is short and full_name is '<owner>/<repo>')."@en .
+
+# --- Event Payload Core Properties ---
+
+ghArchive:action a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "action"@en ;
+    skos:definition "Lifecycle verb performed by the event (e.g. 'opened', 'closed', 'reopened', 'created', 'published', 'started', 'added', 'submitted')."@en ;
+    rdfs:domain ghArchive:Payload ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteGh:action .
+
+ghArchive:push_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "push_id"@en ;
+    skos:definition "Unique numeric identifier of a Git push operation in PushEvent payloads."@en ;
+    rdfs:domain ghArchive:Payload ;
+    rdfs:range xsd:integer .
+
+ghArchive:repository_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "repository_id"@en ;
+    skos:definition "Numeric GitHub repository ID included inside PushEvent payloads."@en ;
+    rdfs:domain ghArchive:Payload ;
+    rdfs:range xsd:integer .
+
+ghArchive:ref a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ref"@en ;
+    skos:definition "Full Git ref (e.g. 'refs/heads/main') on PushEvent, or branch/tag name on CreateEvent and DeleteEvent (null when ref_type is 'repository')."@en ;
+    rdfs:domain ghArchive:Payload ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteGh:ref .
+
+ghArchive:ref_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ref_type"@en ;
+    skos:definition "Kind of Git object created or deleted on CreateEvent / DeleteEvent ('branch', 'tag', or 'repository')."@en ;
+    rdfs:domain ghArchive:Payload ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteGh:refType .
+
+ghArchive:master_branch a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "master_branch"@en ;
+    skos:definition "Repository default branch name emitted inside CreateEvent payloads."@en ;
+    rdfs:domain ghArchive:Payload ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:defaultBranch, reteGh:defaultBranch .
+
+ghArchive:pusher_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pusher_type"@en ;
+    skos:definition "Actor credential kind on CreateEvent / DeleteEvent ('user' or 'deploy_key')."@en ;
+    rdfs:domain ghArchive:Payload ;
+    rdfs:range xsd:string .
+
+ghArchive:head a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "head"@en ;
+    skos:definition "40-character hexadecimal Git commit SHA of the ref tip after a PushEvent (or head ref branch object on PullRequestPayload)."@en ;
+    rdfs:range xsd:string .
+
+ghArchive:before a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "before"@en ;
+    skos:definition "40-character hexadecimal Git commit SHA of the ref tip prior to a PushEvent."@en ;
+    rdfs:domain ghArchive:Payload ;
+    rdfs:range xsd:string .
+
+ghArchive:size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "size"@en ;
+    skos:definition "Number of commits in a PushEvent payload (pre-Aug-2025 era), or repository object-store size in KiB on ForkeePayload."@en ;
+    rdfs:range xsd:integer ;
+    skos:closeMatch reteGh:sizeKB ;
+    skos:editorialNote "FEED CUT WARNING: Around Aug-Sep 2025, GitHub stripped size, distinct_size, and commits[] from public PushEvent timeline payloads, leaving only push_id, ref, head, and before."@en .
+
+ghArchive:distinct_size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "distinct_size"@en ;
+    skos:definition "Count of distinct new commits in a pre-Aug-2025 PushEvent payload."@en ;
+    rdfs:domain ghArchive:Payload ;
+    rdfs:range xsd:integer .
+
+ghArchive:number a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "number"@en ;
+    skos:definition "Sequential pull request or issue number on Payload, PullRequestPayload, or IssuePayload."@en ;
+    rdfs:range xsd:integer .
+
+ghArchive:commits a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "commits"@en ;
+    skos:definition "Up to 20 CommitPayload objects included in a pre-Aug-2025 PushEvent payload (or integer commit count on PullRequestPayload)."@en ;
+    skos:closeMatch reteGh:commit .
+
+ghArchive:pull_request a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "pull_request"@en ;
+    skos:definition "Embedded PullRequestPayload object on PullRequestEvent, PullRequestReviewEvent, and PullRequestReviewCommentEvent."@en ;
+    rdfs:domain ghArchive:Payload ;
+    rdfs:range ghArchive:PullRequestPayload ;
+    skos:exactMatch reteGh:pullRequest .
+
+ghArchive:issue a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "issue"@en ;
+    skos:definition "Embedded IssuePayload object on IssuesEvent and IssueCommentEvent."@en ;
+    rdfs:domain ghArchive:Payload ;
+    rdfs:range ghArchive:IssuePayload ;
+    skos:exactMatch reteGh:issue .
+
+ghArchive:comment a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "comment"@en ;
+    skos:definition "Embedded CommentPayload object on IssueCommentEvent, CommitCommentEvent, and PullRequestReviewCommentEvent."@en ;
+    rdfs:domain ghArchive:Payload ;
+    rdfs:range ghArchive:CommentPayload .
+
+ghArchive:review a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "review"@en ;
+    skos:definition "Embedded review object ({id, user, body, state, html_url, submitted_at}) on PullRequestReviewEvent."@en ;
+    rdfs:domain ghArchive:Payload .
+
+ghArchive:release a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "release"@en ;
+    skos:definition "Embedded ReleasePayload object on ReleaseEvent."@en ;
+    rdfs:domain ghArchive:Payload ;
+    rdfs:range ghArchive:ReleasePayload ;
+    skos:exactMatch reteGh:release .
+
+ghArchive:forkee a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "forkee"@en ;
+    skos:definition "Embedded ForkeePayload repository snapshot created by a ForkEvent."@en ;
+    rdfs:domain ghArchive:Payload ;
+    rdfs:range ghArchive:ForkeePayload ;
+    skos:closeMatch reteGh:forked, reteGh:forkOf .
+
+ghArchive:member a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "member"@en ;
+    skos:definition "Embedded Actor account added or modified on a MemberEvent."@en ;
+    rdfs:domain ghArchive:Payload ;
+    rdfs:range ghArchive:Actor .
+
+ghArchive:pages a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "pages"@en ;
+    skos:definition "Array of wiki page change descriptors ({page_name, title, action, sha, html_url}) on a GollumEvent."@en ;
+    rdfs:domain ghArchive:Payload .
+
+# --- Nested Commit, PullRequest, Issue, Comment, Release & Forkee Properties ---
+
+ghArchive:sha a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sha"@en ;
+    skos:definition "40-character hexadecimal Git commit SHA-1 on a CommitPayload."@en ;
+    rdfs:domain ghArchive:CommitPayload ;
+    rdfs:range xsd:string .
+
+ghArchive:message a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "message"@en ;
+    skos:definition "Git commit message text on a CommitPayload."@en ;
+    rdfs:domain ghArchive:CommitPayload ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf rdfs:comment .
+
+ghArchive:distinct a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "distinct"@en ;
+    skos:definition "Whether a CommitPayload introduces a new commit not previously seen in the repository."@en ;
+    rdfs:domain ghArchive:CommitPayload ;
+    rdfs:range xsd:boolean .
+
+ghArchive:author a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "author"@en ;
+    skos:definition "Nested CommitAuthor ({name, email}) on CommitPayload, or release author Actor on ReleasePayload."@en ;
+    skos:closeMatch reteGh:author, schema:author .
+
+ghArchive:email a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "email"@en ;
+    skos:definition "Raw Git commit author email on CommitAuthor."@en ;
+    rdfs:domain ghArchive:CommitAuthor ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:gitAuthorEmail ;
+    skos:editorialNote "PRIVACY: Commit author emails are deliberately excluded from the public rete GH Archive RDF export (to_rdf.py) and must be anonymized under Open Pulse privacy rules."@en .
+
+ghArchive:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Title of a PullRequestPayload or IssuePayload."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+ghArchive:body a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "body"@en ;
+    skos:definition "Markdown body text of a PullRequestPayload, IssuePayload, CommentPayload, or ReleasePayload."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+ghArchive:state a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "state"@en ;
+    skos:definition "Lifecycle state of a PullRequestPayload or IssuePayload ('open' or 'closed')."@en ;
+    rdfs:range xsd:string .
+
+ghArchive:html_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "html_url"@en ;
+    skos:definition "Browser-facing https://github.com/... URL of a PR, Issue, Comment, Release, or Forkee."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+ghArchive:user a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "user"@en ;
+    skos:definition "Creator Actor object on a PullRequestPayload, IssuePayload, or CommentPayload."@en ;
+    rdfs:range ghArchive:Actor ;
+    skos:exactMatch reteGh:author .
+
+ghArchive:merged a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "merged"@en ;
+    skos:definition "Whether a PullRequestPayload has been merged."@en ;
+    rdfs:domain ghArchive:PullRequestPayload ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteGh:merged .
+
+ghArchive:merged_by a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "merged_by"@en ;
+    skos:definition "Actor account that merged a PullRequestPayload (nullable)."@en ;
+    rdfs:domain ghArchive:PullRequestPayload ;
+    rdfs:range ghArchive:Actor ;
+    skos:exactMatch reteGh:mergedBy .
+
+ghArchive:merged_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "merged_at"@en ;
+    skos:definition "ISO-8601 UTC timestamp when a PullRequestPayload was merged (nullable)."@en ;
+    rdfs:domain ghArchive:PullRequestPayload ;
+    rdfs:range xsd:dateTime .
+
+ghArchive:merge_commit_sha a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "merge_commit_sha"@en ;
+    skos:definition "Commit SHA of the merge commit on a PullRequestPayload."@en ;
+    rdfs:domain ghArchive:PullRequestPayload ;
+    rdfs:range xsd:string .
+
+ghArchive:additions a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "additions"@en ;
+    skos:definition "Number of added lines in a PullRequestPayload."@en ;
+    rdfs:domain ghArchive:PullRequestPayload ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteGh:additions .
+
+ghArchive:deletions a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "deletions"@en ;
+    skos:definition "Number of deleted lines in a PullRequestPayload."@en ;
+    rdfs:domain ghArchive:PullRequestPayload ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteGh:deletions .
+
+ghArchive:changed_files a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "changed_files"@en ;
+    skos:definition "Number of modified files in a PullRequestPayload."@en ;
+    rdfs:domain ghArchive:PullRequestPayload ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteGh:changedFiles .
+
+ghArchive:comments a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "comments"@en ;
+    skos:definition "Conversation comment count on a PullRequestPayload or IssuePayload."@en ;
+    rdfs:range xsd:integer .
+
+ghArchive:review_comments a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "review_comments"@en ;
+    skos:definition "Inline diff review comment count on a PullRequestPayload."@en ;
+    rdfs:domain ghArchive:PullRequestPayload ;
+    rdfs:range xsd:integer .
+
+ghArchive:draft a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "draft"@en ;
+    skos:definition "Whether a PullRequestPayload or ReleasePayload is a draft."@en ;
+    rdfs:range xsd:boolean .
+
+ghArchive:prerelease a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prerelease"@en ;
+    skos:definition "Whether a ReleasePayload is marked as a pre-release."@en ;
+    rdfs:domain ghArchive:ReleasePayload ;
+    rdfs:range xsd:boolean .
+
+ghArchive:tag_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tag_name"@en ;
+    skos:definition "Git tag name of a ReleasePayload (e.g. 'v3.1.0')."@en ;
+    rdfs:domain ghArchive:ReleasePayload ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteGh:tag ;
+    skos:closeMatch pulse:version .
+
+ghArchive:target_commitish a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "target_commitish"@en ;
+    skos:definition "Target branch or commit SHA pointed to by a ReleasePayload."@en ;
+    rdfs:domain ghArchive:ReleasePayload ;
+    rdfs:range xsd:string .
+
+ghArchive:labels a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "labels"@en ;
+    skos:definition "Issue/PR label objects ({id, name, color, description}) attached to an IssuePayload or PullRequestPayload."@en ;
+    skos:closeMatch reteGh:label .
+
+ghArchive:commit_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "commit_id"@en ;
+    skos:definition "Target commit SHA on a CommitCommentEvent or PullRequestReviewCommentEvent CommentPayload."@en ;
+    rdfs:domain ghArchive:CommentPayload ;
+    rdfs:range xsd:string .
+
+ghArchive:path a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "path"@en ;
+    skos:definition "Repository-relative file path commented on in a CommentPayload."@en ;
+    rdfs:domain ghArchive:CommentPayload ;
+    rdfs:range xsd:string .
+
+ghArchive:position a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "position"@en ;
+    skos:definition "Diff line index on a CommentPayload (nullable)."@en ;
+    rdfs:domain ghArchive:CommentPayload ;
+    rdfs:range xsd:integer .
+
+ghArchive:updated_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated_at"@en ;
+    skos:definition "ISO-8601 UTC modification timestamp on nested PR, Issue, Comment, or Forkee payloads."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+ghArchive:closed_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "closed_at"@en ;
+    skos:definition "ISO-8601 UTC closure timestamp on a PullRequestPayload or IssuePayload (nullable)."@en ;
+    rdfs:range xsd:dateTime .
+
+ghArchive:published_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "published_at"@en ;
+    skos:definition "ISO-8601 UTC publication timestamp on a ReleasePayload."@en ;
+    rdfs:domain ghArchive:ReleasePayload ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:datePublished .
+
+# --- Forkee Embedded Repository Snapshot Properties ---
+
+ghArchive:full_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "full_name"@en ;
+    skos:definition "Owner-qualified repository slug '<owner>/<repo>' on ForkeePayload."@en ;
+    rdfs:domain ghArchive:ForkeePayload ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:repositoryHandle .
+
+ghArchive:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Repository description on CreateEvent Payload or ForkeePayload."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+ghArchive:fork a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fork"@en ;
+    skos:definition "Whether the embedded ForkeePayload repository is a fork."@en ;
+    rdfs:domain ghArchive:ForkeePayload ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteGh:isFork .
+
+ghArchive:archived a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "archived"@en ;
+    skos:definition "Whether the embedded ForkeePayload repository is archived."@en ;
+    rdfs:domain ghArchive:ForkeePayload ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch pulse:archived, reteGh:archived .
+
+ghArchive:default_branch a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "default_branch"@en ;
+    skos:definition "Default Git branch on ForkeePayload."@en ;
+    rdfs:domain ghArchive:ForkeePayload ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:defaultBranch, reteGh:defaultBranch .
+
+ghArchive:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "Primary programming language on ForkeePayload."@en ;
+    rdfs:domain ghArchive:ForkeePayload ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:programmingLanguage .
+
+ghArchive:homepage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "homepage"@en ;
+    skos:definition "Homepage URL string on ForkeePayload."@en ;
+    rdfs:domain ghArchive:ForkeePayload ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+ghArchive:topics a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "topics"@en ;
+    skos:definition "Repository topic strings on ForkeePayload."@en ;
+    rdfs:domain ghArchive:ForkeePayload ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:tag .
+
+ghArchive:stargazers_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "stargazers_count"@en ;
+    skos:definition "Point-in-time observed stargazer count on an embedded repository snapshot."@en ;
+    rdfs:domain ghArchive:ForkeePayload ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:repositoryStars, reteGh:stars .
+
+ghArchive:forks_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "forks_count"@en ;
+    skos:definition "Point-in-time observed fork count on an embedded repository snapshot."@en ;
+    rdfs:domain ghArchive:ForkeePayload ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:repositoryForks, reteGh:forks .
+
+ghArchive:open_issues_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "open_issues_count"@en ;
+    skos:definition "Point-in-time observed open issue count on an embedded repository snapshot."@en ;
+    rdfs:domain ghArchive:ForkeePayload ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:openIssueCount, reteGh:openIssues .
+
+ghArchive:pushed_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pushed_at"@en ;
+    skos:definition "Point-in-time observed last-push timestamp on an embedded repository snapshot."@en ;
+    rdfs:domain ghArchive:ForkeePayload ;
+    rdfs:range xsd:dateTime ;
+    skos:exactMatch pulse:pushedDate, reteGh:pushedAt .
+
+ghArchive:owner a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "owner"@en ;
+    skos:definition "Owning Actor account on ForkeePayload."@en ;
+    rdfs:domain ghArchive:ForkeePayload ;
+    rdfs:range ghArchive:Actor ;
+    rdfs:subPropertyOf pulse:ownedBy .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — GH Archive Event Stream Vocabularies
+# ---------------------------------------------------------
+
+ghArchive:EventTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GH Archive Event Type Enumeration"@en ;
+    skos:definition "Wire values of ghArchive:type discriminating the 16 public GitHub timeline event classes in GH Archive."@en .
+
+ghArchive:event_PushEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "PushEvent"@en ; skos:notation "PushEvent" ;
+    skos:definition "Git push to a repository branch or tag."@en ; skos:closeMatch reteGh:PushEvent .
+ghArchive:event_PullRequestEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "PullRequestEvent"@en ; skos:notation "PullRequestEvent" ;
+    skos:definition "Pull request lifecycle action."@en ; skos:closeMatch reteGh:PullRequestEvent .
+ghArchive:event_IssuesEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IssuesEvent"@en ; skos:notation "IssuesEvent" ;
+    skos:definition "Issue lifecycle action."@en ; skos:closeMatch reteGh:IssuesEvent .
+ghArchive:event_IssueCommentEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IssueCommentEvent"@en ; skos:notation "IssueCommentEvent" ;
+    skos:definition "Comment on an issue or pull request thread."@en ; skos:closeMatch reteGh:IssueCommentEvent .
+ghArchive:event_WatchEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "WatchEvent"@en ; skos:notation "WatchEvent" ;
+    skos:definition "Repository star action (action='started')."@en ; skos:closeMatch reteGh:WatchEvent .
+ghArchive:event_ForkEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ForkEvent"@en ; skos:notation "ForkEvent" ;
+    skos:definition "Repository fork creation."@en ; skos:closeMatch reteGh:ForkEvent .
+ghArchive:event_CreateEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "CreateEvent"@en ; skos:notation "CreateEvent" ;
+    skos:definition "Repository, branch, or tag creation."@en ; skos:closeMatch reteGh:CreateEvent .
+ghArchive:event_DeleteEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "DeleteEvent"@en ; skos:notation "DeleteEvent" ;
+    skos:definition "Branch or tag deletion."@en ; skos:closeMatch reteGh:DeleteEvent .
+ghArchive:event_ReleaseEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ReleaseEvent"@en ; skos:notation "ReleaseEvent" ;
+    skos:definition "GitHub Release publication or update."@en ; skos:closeMatch reteGh:ReleaseEvent .
+ghArchive:event_MemberEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "MemberEvent"@en ; skos:notation "MemberEvent" ;
+    skos:definition "Repository collaborator membership change."@en ; skos:closeMatch reteGh:MemberEvent .
+ghArchive:event_PublicEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "PublicEvent"@en ; skos:notation "PublicEvent" ;
+    skos:definition "Private repository switched to public visibility."@en ; skos:closeMatch reteGh:PublicEvent .
+ghArchive:event_CommitCommentEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "CommitCommentEvent"@en ; skos:notation "CommitCommentEvent" ;
+    skos:definition "Comment posted on a commit."@en ; skos:closeMatch reteGh:CommitCommentEvent .
+ghArchive:event_PullRequestReviewEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "PullRequestReviewEvent"@en ; skos:notation "PullRequestReviewEvent" ;
+    skos:definition "Pull request review submission, edit, or dismissal."@en ; skos:closeMatch reteGh:PullRequestReviewEvent .
+ghArchive:event_PullRequestReviewCommentEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "PullRequestReviewCommentEvent"@en ; skos:notation "PullRequestReviewCommentEvent" ;
+    skos:definition "Inline diff comment on a pull request review."@en ; skos:closeMatch reteGh:PullRequestReviewCommentEvent .
+ghArchive:event_GollumEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "GollumEvent"@en ; skos:notation "GollumEvent" ;
+    skos:definition "Wiki page creation or edit."@en ; skos:closeMatch reteGh:GollumEvent .
+ghArchive:event_DiscussionEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "DiscussionEvent"@en ; skos:notation "DiscussionEvent" ;
+    skos:definition "GitHub Discussions activity."@en ; skos:closeMatch reteGh:DiscussionEvent .
+
+ghArchive:RefTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GH Archive Ref Type Enumeration"@en ;
+    skos:definition "Wire values of ghArchive:ref_type inside CreateEvent and DeleteEvent payloads."@en .
+
+ghArchive:ref_type_branch a ghArchive:RefTypeEnumeration, skos:Concept ;
+    skos:prefLabel "branch"@en ;
+    skos:notation "branch" ;
+    skos:definition "Git branch reference."@en .
+
+ghArchive:ref_type_tag a ghArchive:RefTypeEnumeration, skos:Concept ;
+    skos:prefLabel "tag"@en ;
+    skos:notation "tag" ;
+    skos:definition "Git tag reference."@en .
+
+ghArchive:ref_type_repository a ghArchive:RefTypeEnumeration, skos:Concept ;
+    skos:prefLabel "repository"@en ;
+    skos:notation "repository" ;
+    skos:definition "Entire Git repository (CreateEvent only)."@en .
+
+ghArchive:PayloadActionEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GH Archive Payload Action Enumeration"@en ;
+    skos:definition "Common wire values of ghArchive:action across GH Archive event payloads."@en .
+
+ghArchive:action_opened a ghArchive:PayloadActionEnumeration, skos:Concept ;
+    skos:prefLabel "opened"@en ; skos:notation "opened" ; skos:definition "Issue or pull request opened."@en .
+ghArchive:action_closed a ghArchive:PayloadActionEnumeration, skos:Concept ;
+    skos:prefLabel "closed"@en ; skos:notation "closed" ; skos:definition "Issue or pull request closed (or merged when pull_request.merged is true)."@en .
+ghArchive:action_reopened a ghArchive:PayloadActionEnumeration, skos:Concept ;
+    skos:prefLabel "reopened"@en ; skos:notation "reopened" ; skos:definition "Issue or pull request reopened."@en .
+ghArchive:action_created a ghArchive:PayloadActionEnumeration, skos:Concept ;
+    skos:prefLabel "created"@en ; skos:notation "created" ; skos:definition "Comment, review comment, or release created."@en .
+ghArchive:action_published a ghArchive:PayloadActionEnumeration, skos:Concept ;
+    skos:prefLabel "published"@en ; skos:notation "published" ; skos:definition "Release published."@en .
+ghArchive:action_started a ghArchive:PayloadActionEnumeration, skos:Concept ;
+    skos:prefLabel "started"@en ; skos:notation "started" ; skos:definition "WatchEvent action signifying that the actor starred the repository."@en .
+ghArchive:action_added a ghArchive:PayloadActionEnumeration, skos:Concept ;
+    skos:prefLabel "added"@en ; skos:notation "added" ; skos:definition "Collaborator added in MemberEvent."@en .
+ghArchive:action_submitted a ghArchive:PayloadActionEnumeration, skos:Concept ;
+    skos:prefLabel "submitted"@en ; skos:notation "submitted" ; skos:definition "Pull request review submitted."@en .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — GH Archive Public Event Stream
+# ---------------------------------------------------------
+
+ghArchive:EventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:Event ;
+    sh:closed false ;
+    rdfs:label "GH Archive Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GH Archive hourly NDJSON event envelopes."@en ;
+    sh:property [
+        sh:path ghArchive:id ;
+        sh:name "id" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:type ;
+        sh:name "type" ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "PushEvent" "PullRequestEvent" "IssuesEvent" "IssueCommentEvent"
+            "WatchEvent" "ForkEvent" "CreateEvent" "DeleteEvent" "ReleaseEvent"
+            "MemberEvent" "PublicEvent" "CommitCommentEvent"
+            "PullRequestReviewEvent" "PullRequestReviewCommentEvent"
+            "GollumEvent" "DiscussionEvent"
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ghArchive:public ; sh:name "public" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:actor ;
+        sh:name "actor" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ActorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:repo ;
+        sh:name "repo" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:RepoRefShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:org ;
+        sh:name "org" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:OrgRefShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:payload ;
+        sh:name "payload" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:PayloadShape ;
+        sh:maxCount 1
+    ] .
+
+# --- Concrete prov:Activity Event Subclass Shapes ---
+
+ghArchive:PushEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:PushEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive PushEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for PushEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:PullRequestEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:PullRequestEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive PullRequestEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for PullRequestEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:IssuesEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:IssuesEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive IssuesEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for IssuesEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:IssueCommentEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:IssueCommentEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive IssueCommentEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for IssueCommentEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:WatchEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:WatchEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive WatchEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for WatchEvent (star) activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:ForkEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:ForkEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive ForkEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for ForkEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:CreateEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:CreateEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive CreateEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for CreateEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:DeleteEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:DeleteEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive DeleteEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for DeleteEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:ReleaseEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:ReleaseEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive ReleaseEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for ReleaseEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:MemberEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:MemberEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive MemberEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for MemberEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:PublicEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:PublicEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive PublicEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for PublicEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:CommitCommentEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:CommitCommentEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive CommitCommentEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for CommitCommentEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:PullRequestReviewEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:PullRequestReviewEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive PullRequestReviewEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for PullRequestReviewEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:PullRequestReviewCommentEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:PullRequestReviewCommentEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive PullRequestReviewCommentEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for PullRequestReviewCommentEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:GollumEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:GollumEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive GollumEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for GollumEvent wiki activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:DiscussionEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:DiscussionEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive DiscussionEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for DiscussionEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+# --- Embedded Envelope & Payload Shapes ---
+
+ghArchive:ActorShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:Actor ;
+    sh:closed false ;
+    rdfs:label "GH Archive Actor Shape"@en ;
+    rdfs:comment "Open SHACL shape validating embedded event.actor and payload user/member objects."@en ;
+    sh:property [ sh:path ghArchive:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:login ; sh:name "login" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:display_login ; sh:name "display_login" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:gravatar_id ; sh:name "gravatar_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ghArchive:RepoRefShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:RepoRef ;
+    sh:closed false ;
+    rdfs:label "GH Archive RepoRef Shape"@en ;
+    rdfs:comment "Open SHACL shape validating embedded event.repo references ({id, name, url})."@en ;
+    sh:property [ sh:path ghArchive:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:name ; sh:name "name" ; sh:datatype xsd:string ; sh:pattern "^[^/\\s]+/[^/\\s]+$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ghArchive:OrgRefShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:OrgRef ;
+    sh:closed false ;
+    rdfs:label "GH Archive OrgRef Shape"@en ;
+    rdfs:comment "Open SHACL shape validating embedded event.org references ({id, login, gravatar_id, url, avatar_url})."@en ;
+    sh:property [ sh:path ghArchive:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:login ; sh:name "login" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:gravatar_id ; sh:name "gravatar_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ghArchive:PayloadShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:Payload ;
+    sh:closed false ;
+    rdfs:label "GH Archive Payload Shape"@en ;
+    rdfs:comment "Open SHACL shape validating polymorphic event.payload objects across all GH Archive event types."@en ;
+    sh:property [ sh:path ghArchive:action ; sh:name "action" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:push_id ; sh:name "push_id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:repository_id ; sh:name "repository_id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:distinct_size ; sh:name "distinct_size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:ref ; sh:name "ref" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:ref_type ; sh:name "ref_type" ; sh:datatype xsd:string ; sh:in ( "branch" "tag" "repository" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:master_branch ; sh:name "master_branch" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:pusher_type ; sh:name "pusher_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:head ; sh:name "head" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:before ; sh:name "before" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:number ; sh:name "number" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:commits ;
+        sh:name "commits" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:CommitPayloadShape
+    ] ;
+    sh:property [
+        sh:path ghArchive:pull_request ;
+        sh:name "pull_request" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:PullRequestPayloadShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:issue ;
+        sh:name "issue" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:IssuePayloadShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:comment ;
+        sh:name "comment" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:CommentPayloadShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ghArchive:review ; sh:name "review" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:release ;
+        sh:name "release" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ReleasePayloadShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:forkee ;
+        sh:name "forkee" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ForkeePayloadShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:member ;
+        sh:name "member" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ActorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ghArchive:pages ; sh:name "pages" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+ghArchive:CommitPayloadShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:CommitPayload ;
+    sh:closed false ;
+    rdfs:label "GH Archive CommitPayload Shape"@en ;
+    rdfs:comment "Open SHACL shape validating payload.commits[] items."@en ;
+    sh:property [ sh:path ghArchive:sha ; sh:name "sha" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:message ; sh:name "message" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:distinct ; sh:name "distinct" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:author ;
+        sh:name "author" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:CommitAuthorShape ;
+        sh:maxCount 1
+    ] .
+
+ghArchive:CommitAuthorShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:CommitAuthor ;
+    sh:closed false ;
+    rdfs:label "GH Archive CommitAuthor Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CommitPayload.author ({name, email})."@en ;
+    sh:property [ sh:path ghArchive:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ghArchive:PullRequestPayloadShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:PullRequestPayload ;
+    sh:closed false ;
+    rdfs:label "GH Archive PullRequestPayload Shape"@en ;
+    rdfs:comment "Open SHACL shape validating payload.pull_request objects."@en ;
+    sh:property [ sh:path ghArchive:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:number ; sh:name "number" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:state ; sh:name "state" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:body ; sh:name "body" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:draft ; sh:name "draft" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:merged ; sh:name "merged" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:merge_commit_sha ; sh:name "merge_commit_sha" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:commits ; sh:name "commits" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:additions ; sh:name "additions" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:deletions ; sh:name "deletions" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:changed_files ; sh:name "changed_files" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:comments ; sh:name "comments" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:review_comments ; sh:name "review_comments" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:user ;
+        sh:name "user" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ActorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:merged_by ;
+        sh:name "merged_by" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ActorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ghArchive:labels ; sh:name "labels" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [
+        sh:path ghArchive:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:updated_at ;
+        sh:name "updated_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:closed_at ;
+        sh:name "closed_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:merged_at ;
+        sh:name "merged_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+ghArchive:IssuePayloadShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:IssuePayload ;
+    sh:closed false ;
+    rdfs:label "GH Archive IssuePayload Shape"@en ;
+    rdfs:comment "Open SHACL shape validating payload.issue objects."@en ;
+    sh:property [ sh:path ghArchive:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:number ; sh:name "number" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:state ; sh:name "state" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:body ; sh:name "body" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:comments ; sh:name "comments" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:user ;
+        sh:name "user" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ActorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ghArchive:labels ; sh:name "labels" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [
+        sh:path ghArchive:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:updated_at ;
+        sh:name "updated_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:closed_at ;
+        sh:name "closed_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+ghArchive:CommentPayloadShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:CommentPayload ;
+    sh:closed false ;
+    rdfs:label "GH Archive CommentPayload Shape"@en ;
+    rdfs:comment "Open SHACL shape validating payload.comment objects."@en ;
+    sh:property [ sh:path ghArchive:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:body ; sh:name "body" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:commit_id ; sh:name "commit_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:position ; sh:name "position" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:user ;
+        sh:name "user" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ActorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:updated_at ;
+        sh:name "updated_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+ghArchive:ReleasePayloadShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:ReleasePayload ;
+    sh:closed false ;
+    rdfs:label "GH Archive ReleasePayload Shape"@en ;
+    rdfs:comment "Open SHACL shape validating payload.release objects."@en ;
+    sh:property [ sh:path ghArchive:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:tag_name ; sh:name "tag_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:target_commitish ; sh:name "target_commitish" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:body ; sh:name "body" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:draft ; sh:name "draft" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:prerelease ; sh:name "prerelease" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:author ;
+        sh:name "author" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ActorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:published_at ;
+        sh:name "published_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+ghArchive:ForkeePayloadShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:ForkeePayload ;
+    sh:closed false ;
+    rdfs:label "GH Archive ForkeePayload Shape"@en ;
+    rdfs:comment "Open SHACL shape validating payload.forkee embedded repository snapshots."@en ;
+    sh:property [ sh:path ghArchive:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:full_name ; sh:name "full_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:default_branch ; sh:name "default_branch" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:topics ; sh:name "topics" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ghArchive:fork ; sh:name "fork" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:archived ; sh:name "archived" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:stargazers_count ; sh:name "stargazers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:forks_count ; sh:name "forks_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:open_issues_count ; sh:name "open_issues_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:owner ;
+        sh:name "owner" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ActorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:updated_at ;
+        sh:name "updated_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:pushed_at ;
+        sh:name "pushed_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .

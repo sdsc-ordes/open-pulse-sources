@@ -1,0 +1,355 @@
+@prefix swissUbase: <https://openpulse.science/ontology/platforms/swissubase#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — SWISSUbase Public Catalogue API
+# ---------------------------------------------------------
+# Open shapes (sh:closed false, zero sh:minCount) validating verbatim
+# SWISSUbase camelCase JSON payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/swissubase#"}}
+
+swissUbase:StudyShape
+    a sh:NodeShape ;
+    sh:targetClass swissUbase:Study ;
+    sh:closed false ;
+    rdfs:label "SWISSUbase Study Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim SWISSUbase search-studies, overview-block, and main study JSON payloads."@en ;
+    sh:property [ sh:path swissUbase:studyVersionId ; sh:name "studyVersionId" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:studyId ; sh:name "studyId" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:referenceNumber ; sh:name "referenceNumber" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:studyRef ; sh:name "studyRef" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:studyVersionNumber ; sh:name "studyVersionNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:studyVer ; sh:name "studyVer" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path swissUbase:title ;
+        sh:name "title" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:BlankNodeOrIRI ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path swissUbase:mainTitle ; sh:name "mainTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:studyTitle ; sh:name "studyTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:studyVersionMainTitle ; sh:name "studyVersionMainTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path swissUbase:studyVersionTitle ;
+        sh:name "studyVersionTitle" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:BlankNodeOrIRI ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path swissUbase:abstract ;
+        sh:name "abstract" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:BlankNodeOrIRI ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path swissUbase:studyAbstract ; sh:name "studyAbstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:metadataLanguageCode ; sh:name "metadataLanguageCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path swissUbase:startDate ;
+        sh:name "startDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path swissUbase:endDate ;
+        sh:name "endDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path swissUbase:progressString ; sh:name "progressString" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:statusCode ; sh:name "statusCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:datasetsCount ; sh:name "datasetsCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:licenseTypes ; sh:name "licenseTypes" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:licenseTypesText ; sh:name "licenseTypesText" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path swissUbase:dataAccessInformation ;
+        sh:name "dataAccessInformation" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:BlankNodeOrIRI ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path swissUbase:availability ; sh:name "availability" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:dataServiceUnit ; sh:name "dataServiceUnit" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:disciplines ; sh:name "disciplines" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path swissUbase:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path swissUbase:country ; sh:name "country" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path swissUbase:versionNumber ;
+        sh:name "versionNumber" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node swissUbase:VersionNumberShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path swissUbase:persons ;
+        sh:name "persons" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node swissUbase:AuthorShape
+    ] ;
+    sh:property [
+        sh:path swissUbase:authors ;
+        sh:name "authors" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node swissUbase:AuthorShape
+    ] ;
+    sh:property [
+        sh:path swissUbase:institutions ;
+        sh:name "institutions" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node swissUbase:InstitutionShape
+    ] ;
+    sh:property [
+        sh:path swissUbase:fundingAgencies ;
+        sh:name "fundingAgencies" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node swissUbase:FundingAgencyShape
+    ] ;
+    sh:property [
+        sh:path swissUbase:datasets ;
+        sh:name "datasets" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node swissUbase:DatasetVersionShape
+    ] .
+
+swissUbase:VersionNumberShape
+    a sh:NodeShape ;
+    sh:targetClass swissUbase:VersionNumber ;
+    sh:closed false ;
+    rdfs:label "SWISSUbase VersionNumber Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested overview-block versionNumber objects."@en ;
+    sh:property [ sh:path swissUbase:majorVersion ; sh:name "majorVersion" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:minorVersion ; sh:name "minorVersion" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+swissUbase:DatasetShape
+    a sh:NodeShape ;
+    sh:targetClass swissUbase:Dataset ;
+    sh:closed false ;
+    rdfs:label "SWISSUbase Dataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating version-independent SWISSUbase Dataset records."@en ;
+    sh:property [ sh:path swissUbase:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:datasetReferenceNumber ; sh:name "datasetReferenceNumber" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:datasetRef ; sh:name "datasetRef" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:studyRef ; sh:name "studyRef" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:canonicalDoi ; sh:name "canonicalDoi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:canonicalDoiBare ; sh:name "canonicalDoiBare" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:mainTitle ; sh:name "mainTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:schemaCode ; sh:name "schemaCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+swissUbase:DatasetVersionShape
+    a sh:NodeShape ;
+    sh:targetClass swissUbase:DatasetVersion ;
+    sh:closed false ;
+    rdfs:label "SWISSUbase DatasetVersion Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim SWISSUbase DatasetVersion payloads."@en ;
+    sh:property [ sh:path swissUbase:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:datasetVersionId ; sh:name "datasetVersionId" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:datasetReferenceNumber ; sh:name "datasetReferenceNumber" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:datasetRef ; sh:name "datasetRef" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:datasetVersionNumber ; sh:name "datasetVersionNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:datasetVer ; sh:name "datasetVer" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:studyRef ; sh:name "studyRef" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:studyVersionNumber ; sh:name "studyVersionNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:studyVer ; sh:name "studyVer" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:datasetVersionUUID ; sh:name "datasetVersionUUID" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:doiBare ; sh:name "doiBare" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:canonicalDoi ; sh:name "canonicalDoi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:canonicalDoiBare ; sh:name "canonicalDoiBare" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:forsDoi ; sh:name "forsDoi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:latestPublishedDoi ; sh:name "latestPublishedDoi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:mainTitle ; sh:name "mainTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path swissUbase:title ;
+        sh:name "title" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:BlankNodeOrIRI ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path swissUbase:languageCode ; sh:name "languageCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:resourceLanguage ; sh:name "resourceLanguage" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path swissUbase:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:documentationRemarks ; sh:name "documentationRemarks" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:versionMajor ; sh:name "versionMajor" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:versionMinor ; sh:name "versionMinor" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:versionLegacyPatch ; sh:name "versionLegacyPatch" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:versionLabel ; sh:name "versionLabel" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:versionNotes ; sh:name "versionNotes" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path swissUbase:publicationDate ;
+        sh:name "publicationDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path swissUbase:embargoEndDate ;
+        sh:name "embargoEndDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path swissUbase:withdrawalDate ;
+        sh:name "withdrawalDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path swissUbase:withdrawalReasonCode ; sh:name "withdrawalReasonCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:md5 ; sh:name "md5" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:schemaCode ; sh:name "schemaCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:statusCode ; sh:name "statusCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:isLatestOverall ; sh:name "isLatestOverall" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:isLatestInOwnStatus ; sh:name "isLatestInOwnStatus" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:datasetDepositPolicyCode ; sh:name "datasetDepositPolicyCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:depositPolicyId ; sh:name "depositPolicyId" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:dataUrl ; sh:name "dataUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:dataAvailability ; sh:name "dataAvailability" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:availability ; sh:name "availability" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:dataVisualization ; sh:name "dataVisualization" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:errata ; sh:name "errata" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:bibliographicalCitation ; sh:name "bibliographicalCitation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:usageLicense ; sh:name "usageLicense" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:licenseIconCode ; sh:name "licenseIconCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:licenseAccessLevelCode ; sh:name "licenseAccessLevelCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:licensePermissionCode ; sh:name "licensePermissionCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:licenseLink ; sh:name "licenseLink" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path swissUbase:disciplines ; sh:name "disciplines" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path swissUbase:authors ;
+        sh:name "authors" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node swissUbase:AuthorShape
+    ] ;
+    sh:property [
+        sh:path swissUbase:files ;
+        sh:name "files" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node swissUbase:DataFileShape
+    ] ;
+    sh:property [
+        sh:path swissUbase:domainSpecificMetadata ;
+        sh:name "domainSpecificMetadata" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node swissUbase:DomainMetadataShape
+    ] .
+
+swissUbase:DataFileShape
+    a sh:NodeShape ;
+    sh:targetClass swissUbase:DataFile ;
+    sh:closed false ;
+    rdfs:label "SWISSUbase DataFile Shape"@en ;
+    rdfs:comment "Open SHACL shape validating files attached to a SWISSUbase DatasetVersion."@en ;
+    sh:property [ sh:path swissUbase:datasetVersionId ; sh:name "datasetVersionId" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:datasetReferenceNumber ; sh:name "datasetReferenceNumber" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:fileRef ; sh:name "fileRef" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:fileVer ; sh:name "fileVer" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:mimeType ; sh:name "mimeType" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+swissUbase:DomainMetadataShape
+    a sh:NodeShape ;
+    sh:targetClass swissUbase:DomainMetadata ;
+    sh:closed false ;
+    rdfs:label "SWISSUbase DomainMetadata Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DDI domain-specific metadata blocks on DatasetVersion."@en ;
+    sh:property [ sh:path swissUbase:datasetVersionId ; sh:name "datasetVersionId" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:configBlockId ; sh:name "configBlockId" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:schemaVersion ; sh:name "schemaVersion" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:dataType ; sh:name "dataType" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:timeMethod ; sh:name "timeMethod" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:dataCollector ; sh:name "dataCollector" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:consentOfRespondents ; sh:name "consentOfRespondents" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:otherDataCollectorFreeText ; sh:name "otherDataCollectorFreeText" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:resourceType ; sh:name "resourceType" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] .
+
+swissUbase:AuthorShape
+    a sh:NodeShape ;
+    sh:targetClass swissUbase:Author ;
+    sh:closed false ;
+    rdfs:label "SWISSUbase Author Shape"@en ;
+    rdfs:comment "Open SHACL shape validating overview-block persons[] and dataset authors[] entries."@en ;
+    sh:property [ sh:path swissUbase:personId ; sh:name "personId" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:refNumber ; sh:name "refNumber" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:firstName ; sh:name "firstName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:lastName ; sh:name "lastName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:displayName ; sh:name "displayName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:isPI ; sh:name "isPI" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:active ; sh:name "active" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:sort ; sh:name "sort" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:role ; sh:name "role" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:affiliation ; sh:name "affiliation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path swissUbase:institutions ;
+        sh:name "institutions" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node swissUbase:InstitutionShape
+    ] .
+
+swissUbase:InstitutionShape
+    a sh:NodeShape ;
+    sh:targetClass swissUbase:Institution ;
+    sh:closed false ;
+    rdfs:label "SWISSUbase Institution Shape"@en ;
+    rdfs:comment "Open SHACL shape validating study overview-block institutions[] entries."@en ;
+    sh:property [ sh:path swissUbase:institutionId ; sh:name "institutionId" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:refNumber ; sh:name "refNumber" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:fullName ; sh:name "fullName" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path swissUbase:mainAddress ;
+        sh:name "mainAddress" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node swissUbase:AddressShape ;
+        sh:maxCount 1
+    ] .
+
+swissUbase:AddressShape
+    a sh:NodeShape ;
+    sh:targetClass swissUbase:Address ;
+    sh:closed false ;
+    rdfs:label "SWISSUbase Address Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested institution.mainAddress objects."@en ;
+    sh:property [ sh:path swissUbase:address1 ; sh:name "address1" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:address2 ; sh:name "address2" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:postalNumber ; sh:name "postalNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:city ; sh:name "city" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:country ; sh:name "country" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+swissUbase:FundingAgencyShape
+    a sh:NodeShape ;
+    sh:targetClass swissUbase:FundingAgency ;
+    sh:closed false ;
+    rdfs:label "SWISSUbase FundingAgency Shape"@en ;
+    rdfs:comment "Open SHACL shape validating study fundingAgencies[] entries."@en ;
+    sh:property [ sh:path swissUbase:agencyId ; sh:name "agencyId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:grantNumber ; sh:name "grantNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:grantTitle ; sh:name "grantTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+swissUbase:DataServiceUnitShape
+    a sh:NodeShape ;
+    sh:targetClass swissUbase:DataServiceUnit ;
+    sh:closed false ;
+    rdfs:label "SWISSUbase DataServiceUnit Shape"@en ;
+    rdfs:comment "Open SHACL shape validating SWISSUbase Data Service Unit entities."@en ;
+    sh:property [ sh:path swissUbase:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:dataServiceUnit ; sh:name "dataServiceUnit" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+swissUbase:VocabularyConceptShape
+    a sh:NodeShape ;
+    sh:targetClass swissUbase:VocabularyConcept ;
+    sh:closed false ;
+    rdfs:label "SWISSUbase VocabularyConcept Shape"@en ;
+    rdfs:comment "Open SHACL shape validating SWISSUbase controlled vocabulary facet terms."@en ;
+    sh:property [ sh:path swissUbase:facetName ; sh:name "facetName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:filterId ; sh:name "filterId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:parentFilterId ; sh:name "parentFilterId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:level ; sh:name "level" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:translation ; sh:name "translation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path swissUbase:docCount ; sh:name "docCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .

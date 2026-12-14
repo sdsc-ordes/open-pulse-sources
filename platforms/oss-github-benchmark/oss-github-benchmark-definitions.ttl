@@ -1,0 +1,622 @@
+@prefix ossGithubBenchmark: <https://openpulse.science/ontology/platforms/oss-github-benchmark#> .
+@prefix reteOssb: <https://w3id.org/rete/oss-benchmark#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Digital Sustainability OSS GitHub Benchmark
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/oss-github-benchmark#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Digital Sustainability OSS GitHub Benchmark" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim entities and metrics of the Swiss Digital Sustainability Open Source Software (OSS) GitHub Benchmark (Bern University of Applied Sciences, oss-benchmark.ch) across Swiss public/private Institutions, GitHub Organizations, Repositories, contributor Persons, and the 14 economic Sectors, aligned to Open Pulse and https://w3id.org/rete/oss-benchmark#." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://oss-benchmark.ch/>, <https://github.com/digitalsustainability/OSS-Benchmark>, <https://w3id.org/rete/oss-benchmark#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (PascalCase per OSS GitHub Benchmark entity type)
+# ---------------------------------------------------------
+
+ossGithubBenchmark:Institution a rdfs:Class, owl:Class ;
+    skos:prefLabel "OSS Benchmark Institution"@en ;
+    skos:definition "Swiss university, research center, federal/cantonal/municipal administration, state-owned enterprise, company, NGO, or community tracked by the OSS GitHub Benchmark."@en ;
+    rdfs:subClassOf org:Organization ;
+    skos:exactMatch reteOssb:Institution .
+
+ossGithubBenchmark:Organization a rdfs:Class, owl:Class ;
+    skos:prefLabel "OSS Benchmark GitHub Organization"@en ;
+    skos:definition "GitHub organization account affiliated with a benchmarked Swiss Institution."@en ;
+    rdfs:subClassOf org:Organization, pulse:OrganizationProfile .
+
+ossGithubBenchmark:Repository a rdfs:Class, owl:Class ;
+    skos:prefLabel "OSS Benchmark Repository"@en ;
+    skos:definition "Public GitHub repository attributed to one or more benchmarked Swiss Institutions."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode .
+
+ossGithubBenchmark:Person a rdfs:Class, owl:Class ;
+    skos:prefLabel "OSS Benchmark Contributor Person"@en ;
+    skos:definition "GitHub developer account contributing commits to benchmarked repositories."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile .
+
+ossGithubBenchmark:Sector a rdfs:Class, owl:Class ;
+    skos:prefLabel "OSS Benchmark Economic Sector"@en ;
+    skos:definition "One of the 14 closed economic and public-sector categories classifying benchmarked Swiss institutions."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch reteOssb:Sector .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim OSS GitHub Benchmark API & Graph Keys
+# ---------------------------------------------------------
+
+# --- Institution Properties ---
+
+ossGithubBenchmark:shortName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "shortName"@en ;
+    skos:definition "Unique benchmark slug/identifier of a Swiss Institution (e.g. 'epfl', 'ethz', 'sbb')."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteOssb:shortName ;
+    skos:closeMatch pulse:organizationHandle .
+
+ossGithubBenchmark:shortname a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "shortname"@en ;
+    skos:definition "Lowercase JSON wire key alias for shortName on oss-benchmark.ch Institution JSON payloads."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOssb:shortName .
+
+ossGithubBenchmark:name_de a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name_de"@en ;
+    skos:definition "German display name of a Swiss Institution in the upstream benchmark JSON feed."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+ossGithubBenchmark:sector a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sector"@en ;
+    skos:definition "Sector code string (e.g. 'ResearchAndEducation', 'Gov_Federal', 'IT') or Sector resource classifying an Institution."@en ;
+    skos:exactMatch reteOssb:sector ;
+    skos:closeMatch pulse:organizationType .
+
+ossGithubBenchmark:numOrgs a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "numOrgs"@en ;
+    skos:definition "Number of GitHub organizations linked to the Institution."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:numOrgs .
+
+ossGithubBenchmark:num_orgs a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "num_orgs"@en ;
+    skos:definition "Snake-case JSON wire alias for numOrgs on Institution JSON payloads."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:numOrgs .
+
+ossGithubBenchmark:numRepos a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "numRepos"@en ;
+    skos:definition "Total number of public GitHub repositories attributed to the Institution or Organization."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:numRepos ;
+    skos:closeMatch pulse:publicRepositoryCount .
+
+ossGithubBenchmark:num_repos a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "num_repos"@en ;
+    skos:definition "Snake-case JSON wire alias for numRepos on Institution and Organization JSON payloads."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:numRepos .
+
+ossGithubBenchmark:totalStars a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "totalStars"@en ;
+    skos:definition "Aggregated star count across all repositories attributed to the Institution."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:totalStars .
+
+ossGithubBenchmark:total_num_stars a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "total_num_stars"@en ;
+    skos:definition "Snake-case JSON wire alias for totalStars on Institution JSON payloads."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:totalStars .
+
+ossGithubBenchmark:totalForks a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "totalForks"@en ;
+    skos:definition "Aggregated fork count across all repositories attributed to the Institution."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:integer .
+
+ossGithubBenchmark:total_num_forks a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "total_num_forks"@en ;
+    skos:definition "Snake-case JSON wire alias for totalForks on Institution JSON payloads."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:integer .
+
+ossGithubBenchmark:totalCommits a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "totalCommits"@en ;
+    skos:definition "Aggregated commit count across all non-fork repositories attributed to the Institution."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:integer .
+
+ossGithubBenchmark:total_num_commits a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "total_num_commits"@en ;
+    skos:definition "Snake-case JSON wire alias for totalCommits on Institution JSON payloads."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:integer .
+
+ossGithubBenchmark:totalContributors a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "totalContributors"@en ;
+    skos:definition "Aggregated contributor count across all repositories attributed to the Institution."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:integer .
+
+ossGithubBenchmark:total_num_contributors a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "total_num_contributors"@en ;
+    skos:definition "Snake-case JSON wire alias for totalContributors on Institution JSON payloads."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:integer .
+
+ossGithubBenchmark:totalIssues a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "totalIssues"@en ;
+    skos:definition "Aggregated total issue count (open + closed) across the Institution's repositories."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:totalIssues .
+
+ossGithubBenchmark:total_issues_all a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "total_issues_all"@en ;
+    skos:definition "Snake-case JSON wire alias for totalIssues on Institution JSON payloads."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:totalIssues .
+
+ossGithubBenchmark:totalIssuesClosed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "totalIssuesClosed"@en ;
+    skos:definition "Aggregated closed issue count across the Institution's repositories (never exceeds totalIssues)."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:totalIssuesClosed .
+
+ossGithubBenchmark:total_issues_closed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "total_issues_closed"@en ;
+    skos:definition "Snake-case JSON wire alias for totalIssuesClosed on Institution JSON payloads."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:totalIssuesClosed .
+
+ossGithubBenchmark:totalPullRequests a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "totalPullRequests"@en ;
+    skos:definition "Aggregated pull request count across the Institution's repositories."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:integer .
+
+ossGithubBenchmark:totalWatchers a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "totalWatchers"@en ;
+    skos:definition "Aggregated watcher count across the Institution's repositories."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range xsd:integer .
+
+ossGithubBenchmark:orgs a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "orgs"@en ;
+    skos:definition "Nested GitHub Organization accounts linked under an Institution JSON record."@en ;
+    rdfs:domain ossGithubBenchmark:Institution ;
+    rdfs:range ossGithubBenchmark:Organization ;
+    rdfs:subPropertyOf org:hasUnit .
+
+# --- Shared Profile & Metadata Properties ---
+
+ossGithubBenchmark:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Display name of an Institution, Organization, Repository, Person, or Sector."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+ossGithubBenchmark:login a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "login"@en ;
+    skos:definition "Bare GitHub handle on a benchmarked Organization or Person."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:platformUsername, pulse:organizationHandle .
+
+ossGithubBenchmark:githubUsername a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "githubUsername"@en ;
+    skos:definition "GitHub login handle of a contributor Person in the benchmark graph."@en ;
+    rdfs:domain ossGithubBenchmark:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:platformUsername .
+
+ossGithubBenchmark:avatar a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "avatar"@en ;
+    skos:definition "Avatar or logo image URL on an Institution, Organization, or Person."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image .
+
+ossGithubBenchmark:avatar_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "avatar_url"@en ;
+    skos:definition "GitHub avatar URL alias on a Person or Organization."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image .
+
+ossGithubBenchmark:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Text description of a Repository, Organization, Institution, or Sector."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+ossGithubBenchmark:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Web or GitHub URL of an Institution, Organization, or Repository."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+ossGithubBenchmark:html_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "html_url"@en ;
+    skos:definition "Browser-facing GitHub URL of a Repository, Organization, or Person."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url, schema:codeRepository .
+
+ossGithubBenchmark:homepage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "homepage"@en ;
+    skos:definition "Configured homepage URL string on a Repository."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+ossGithubBenchmark:blog a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "blog"@en ;
+    skos:definition "Website/blog URL string on an Organization or Person."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+ossGithubBenchmark:location a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "location"@en ;
+    skos:definition "Free-text geographic location on an Organization or Person."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:location .
+
+ossGithubBenchmark:email a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "email"@en ;
+    skos:definition "Public email address on an Organization or Person."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:email ;
+    skos:editorialNote "PRIVACY: Anonymize personal contributor emails on Person nodes via SHA-256; institutional Organization contact emails remain plain."@en .
+
+ossGithubBenchmark:company a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "company"@en ;
+    skos:definition "Free-text company/affiliation string on a contributor Person profile."@en ;
+    rdfs:domain ossGithubBenchmark:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:company .
+
+ossGithubBenchmark:bio a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "bio"@en ;
+    skos:definition "Biography text on a contributor Person profile."@en ;
+    rdfs:domain ossGithubBenchmark:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:biography .
+
+ossGithubBenchmark:twitter_username a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "twitter_username"@en ;
+    skos:definition "X/Twitter handle on a contributor Person or Organization."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:socialLink .
+
+ossGithubBenchmark:created_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created_at"@en ;
+    skos:definition "ISO-8601 creation timestamp of a GitHub Organization, Repository, or Person account."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateCreated .
+
+ossGithubBenchmark:updated_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated_at"@en ;
+    skos:definition "ISO-8601 metadata update timestamp on a Repository or Person."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+ossGithubBenchmark:pushed_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pushed_at"@en ;
+    skos:definition "ISO-8601 latest Git commit push timestamp on a Repository."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:dateTime ;
+    skos:exactMatch pulse:pushedDate .
+
+ossGithubBenchmark:timestamp a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "timestamp"@en ;
+    skos:definition "Benchmark crawl snapshot timestamp recording when metrics were harvested."@en ;
+    rdfs:range xsd:dateTime .
+
+ossGithubBenchmark:followers a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "followers"@en ;
+    skos:definition "Follower count on a GitHub Person or Organization."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:followerCount .
+
+ossGithubBenchmark:followers_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "followers_count"@en ;
+    skos:definition "Follower count alias on a Person record."@en ;
+    rdfs:domain ossGithubBenchmark:Person ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:followerCount .
+
+ossGithubBenchmark:following a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "following"@en ;
+    skos:definition "Following count on a GitHub Person."@en ;
+    rdfs:domain ossGithubBenchmark:Person ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:followingCount .
+
+ossGithubBenchmark:public_repos a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "public_repos"@en ;
+    skos:definition "Number of public GitHub repositories owned by a Person or Organization."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:publicRepositoryCount .
+
+ossGithubBenchmark:public_gists a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "public_gists"@en ;
+    skos:definition "Number of public GitHub Gists owned by a Person or Organization."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:publicGistCount, reteOssb:publicGists .
+
+ossGithubBenchmark:publicGists a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publicGists"@en ;
+    skos:definition "CamelCase property alias for public_gists in the benchmark RDF graph."@en ;
+    rdfs:domain ossGithubBenchmark:Person ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:publicGistCount, reteOssb:publicGists .
+
+# --- Organization & Repository Ownership / Attribution Links ---
+
+ossGithubBenchmark:unitOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "unitOf"@en ;
+    skos:definition "Links a benchmarked GitHub Organization to its parent Swiss Institution."@en ;
+    rdfs:domain ossGithubBenchmark:Organization ;
+    rdfs:range ossGithubBenchmark:Institution ;
+    rdfs:subPropertyOf org:unitOf .
+
+ossGithubBenchmark:institution a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institution"@en ;
+    skos:definition "Parent Institution shortName string(s) on an Organization or Repository JSON payload."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOssb:attributedToInstitution .
+
+ossGithubBenchmark:organization a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "organization"@en ;
+    skos:definition "Owning GitHub Organization login string on a Repository JSON payload."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:ownedBy .
+
+ossGithubBenchmark:ownedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "ownedBy"@en ;
+    skos:definition "Links a Repository to its single owning GitHub Organization."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range ossGithubBenchmark:Organization ;
+    rdfs:subPropertyOf pulse:ownedBy .
+
+ossGithubBenchmark:attributedToInstitution a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "attributedToInstitution"@en ;
+    skos:definition "Multi-valued benchmark accounting relation linking a Repository to each credited Swiss Institution."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range ossGithubBenchmark:Institution ;
+    skos:exactMatch reteOssb:attributedToInstitution .
+
+ossGithubBenchmark:unlistedInstitutionKey a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unlistedInstitutionKey"@en ;
+    skos:definition "Raw upstream institution slug preserved when a Repository references a stale institution key absent from the master directory."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOssb:unlistedInstitutionKey .
+
+# --- Repository Metrics & Metadata Properties ---
+
+ossGithubBenchmark:full_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "full_name"@en ;
+    skos:definition "Owner-qualified GitHub repository slug ('owner/repo')."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:repositoryHandle .
+
+ossGithubBenchmark:fork a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fork"@en ;
+    skos:definition "Whether the Repository is a fork (emitted as boolean or string 'true'/'false' in upstream benchmark JSON)."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    skos:exactMatch reteOssb:isFork ;
+    skos:editorialNote "TRAP: Upstream OSS Benchmark API serializes fork as string 'true'/'false' on some endpoints — coerce to xsd:boolean."@en .
+
+ossGithubBenchmark:isFork a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isFork"@en ;
+    skos:definition "Normalized boolean fork indicator on a Repository."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOssb:isFork .
+
+ossGithubBenchmark:has_own_commits a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "has_own_commits"@en ;
+    skos:definition "Whether a forked Repository contains original commits beyond its upstream parent."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:boolean .
+
+ossGithubBenchmark:archived a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "archived"@en ;
+    skos:definition "Whether the Repository is archived on GitHub."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch pulse:archived .
+
+ossGithubBenchmark:stars a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "stars"@en ;
+    skos:definition "Number of GitHub stargazers on the Repository."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:repositoryStars .
+
+ossGithubBenchmark:forks a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "forks"@en ;
+    skos:definition "Number of GitHub forks of the Repository."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:repositoryForks .
+
+ossGithubBenchmark:watchers a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "watchers"@en ;
+    skos:definition "Watcher count recorded on a benchmarked Repository."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer .
+
+ossGithubBenchmark:subscribers_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subscribers_count"@en ;
+    skos:definition "True GitHub notification subscriber count on a Repository."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:watcherCount .
+
+ossGithubBenchmark:commits a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "commits"@en ;
+    skos:definition "Total commit count observed on a Repository (or contributed by a Person)."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:numCommits ;
+    skos:closeMatch pulse:contributionCount .
+
+ossGithubBenchmark:numCommits a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "numCommits"@en ;
+    skos:definition "Total commit count on a Repository in the benchmark graph."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:numCommits .
+
+ossGithubBenchmark:contributors a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contributors"@en ;
+    skos:definition "Count of distinct contributors on a Repository JSON payload."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:numContributors .
+
+ossGithubBenchmark:numContributors a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "numContributors"@en ;
+    skos:definition "Distinct contributor count on a Repository in the benchmark graph."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:numContributors .
+
+ossGithubBenchmark:contributions a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contributions"@en ;
+    skos:definition "Commit contribution count attributed to a Person."@en ;
+    rdfs:domain ossGithubBenchmark:Person ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:contributionCount .
+
+ossGithubBenchmark:open_issues a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "open_issues"@en ;
+    skos:definition "Open issue count on a Repository."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:openIssueCount .
+
+ossGithubBenchmark:issues_all a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issues_all"@en ;
+    skos:definition "Total issue count (open + closed) on a Repository JSON payload."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:issuesAll .
+
+ossGithubBenchmark:issuesAll a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issuesAll"@en ;
+    skos:definition "Total issue count (open + closed) on a Repository in the benchmark graph."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:issuesAll .
+
+ossGithubBenchmark:issues_closed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issues_closed"@en ;
+    skos:definition "Closed issue count on a Repository JSON payload."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:issuesClosed .
+
+ossGithubBenchmark:issuesClosed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issuesClosed"@en ;
+    skos:definition "Closed issue count on a Repository in the benchmark graph."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:issuesClosed .
+
+ossGithubBenchmark:pull_requests_all a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pull_requests_all"@en ;
+    skos:definition "Total pull request count on a Repository JSON payload."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:pullRequestsAll .
+
+ossGithubBenchmark:pullRequestsAll a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pullRequestsAll"@en ;
+    skos:definition "Total pull request count on a Repository in the benchmark graph."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:pullRequestsAll .
+
+ossGithubBenchmark:pull_requests_closed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pull_requests_closed"@en ;
+    skos:definition "Upstream closed pull-request counter on a Repository JSON payload."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:pullRequestsClosed ;
+    skos:editorialNote "TRAP: Upstream OSS Benchmark copies issues_closed into pull_requests_closed across all 17,661 records (frequently exceeding pull_requests_all); do not enforce pull_requests_closed <= pull_requests_all."@en .
+
+ossGithubBenchmark:pullRequestsClosed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pullRequestsClosed"@en ;
+    skos:definition "Upstream closed pull-request counter on a Repository in the benchmark graph."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOssb:pullRequestsClosed ;
+    skos:editorialNote "TRAP: Identical to issuesClosed due to upstream crawl defect; never enforce sh:lessThanOrEquals pullRequestsAll."@en .
+
+ossGithubBenchmark:comments_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "comments_count"@en ;
+    skos:definition "Issue and commit comment count on a Repository."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:integer .
+
+ossGithubBenchmark:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "Primary programming language detected by GitHub Linguist on the Repository."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:programmingLanguage .
+
+ossGithubBenchmark:license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "SPDX license key, license name, or SPDX URI on the Repository (filter out 'none' / 'Other' / 'NOASSERTION' when projecting to schema:license)."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:license ;
+    skos:editorialNote "TRAP: Upstream emits sentinel strings 'none' and 'Other' when unlicensed or unrecognized; drop those before minting https://spdx.org/licenses/{id}.html."@en .
+
+ossGithubBenchmark:topics a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "topics"@en ;
+    skos:definition "Categorization topic tags on the Repository."@en ;
+    rdfs:domain ossGithubBenchmark:Repository ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:tag .
+
+# --- Sector Properties ---
+
+ossGithubBenchmark:notation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "notation"@en ;
+    skos:definition "Canonical 14-value benchmark sector code (e.g. 'ResearchAndEducation', 'Gov_Federal', 'IT')."@en ;
+    rdfs:domain ossGithubBenchmark:Sector ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:notation .
+
+ossGithubBenchmark:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "label"@en ;
+    skos:definition "Human-readable display label of a Sector."@en ;
+    rdfs:domain ossGithubBenchmark:Sector ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:prefLabel .

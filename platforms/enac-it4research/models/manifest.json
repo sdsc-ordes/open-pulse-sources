@@ -1,0 +1,62 @@
+{
+  "platform": "enac-it4research",
+  "prefix": "enacIt4research",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/enac-it4research#",
+  "primary_schema_strategy": "json_schema_rdf",
+  "generated_ttl_files": [
+    {
+      "file": "../enac-it4research-definitions.ttl",
+      "role": "definitions",
+      "bytes": 32050,
+      "sha256": "c3ffd6412020b4663394448cb2579a2cbb21fc42ed0b225f456317672908d4da"
+    },
+    {
+      "file": "../enac-it4research-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 8356,
+      "sha256": "59b2aa0150cc1515031db369009965df9785dfbadf4d1c9668fc791494d2eb2e"
+    },
+    {
+      "file": "../enac-it4research-shapes.ttl",
+      "role": "shapes",
+      "bytes": 19591,
+      "sha256": "6bb0a9b2631f0e230b4960b8e6daa5da866e7edfa1363c3de3bdf7b4830866ac"
+    },
+    {
+      "file": "../enac-it4research-combined.ttl",
+      "role": "combined",
+      "bytes": 59330,
+      "sha256": "aa929795a8abe6fe79e95dd9a452bba8a4f1f0ea171dd617bd38d8401928b3fc"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "enac-it4research-combined.ttl",
+      "bytes": 33000,
+      "sha256": "b89679764ae7b9719f9d0c9da82e1567b75858dee347a6ee5145a4ce0a7541a4",
+      "sliced": false
+    },
+    {
+      "file": "01_enacit4r.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle (OWL 2 QL)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/epfl-enac-it4research/enacit4r.ttl",
+      "bytes": 20019,
+      "sha256": "dc5832a8fd84936019e9b87f0b88937d8dcab295cd398ced57ad428689320c50",
+      "sliced": false
+    },
+    {
+      "file": "02_schema.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/epfl-enac-it4research/schema.json",
+      "bytes": 8106,
+      "sha256": "b7566be2aa04006ba41dc10512c1777c0b45ac704b0dc4be24b8ee30c5c07d67",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

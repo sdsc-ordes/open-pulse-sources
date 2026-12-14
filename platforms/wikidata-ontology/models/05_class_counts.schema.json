@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data.graphplaza.com/wikidata-ontology/schemas/class_counts.schema.json",
+  "title": "Wikidata class instance count",
+  "description": "Direct instance count per class: how many subjects have `wdt:P31 <cls>` in the full truthy dump.",
+  "type": "object",
+  "properties": {
+    "cls": {
+      "type": "string",
+      "format": "uri"
+    },
+    "n": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "cls",
+    "n"
+  ]
+}

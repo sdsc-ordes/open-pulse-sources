@@ -1,0 +1,270 @@
+@prefix gitLab: <https://openpulse.science/ontology/platforms/gitlab#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — GitLab REST API v4
+# ---------------------------------------------------------
+
+gitLab:ProjectShape
+    a sh:NodeShape ;
+    sh:targetClass gitLab:Project ;
+    sh:closed false ;
+    rdfs:label "GitLab Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /api/v4/projects/{id} and GET /api/v4/projects items."@en ;
+    sh:property [ sh:path gitLab:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:name_with_namespace ; sh:name "name_with_namespace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:path_with_namespace ; sh:name "path_with_namespace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:web_url ; sh:name "web_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:http_url_to_repo ; sh:name "http_url_to_repo" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:ssh_url_to_repo ; sh:name "ssh_url_to_repo" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:readme_url ; sh:name "readme_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:license_url ; sh:name "license_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "internal" "private" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:default_branch ; sh:name "default_branch" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:topics ; sh:name "topics" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path gitLab:tag_list ; sh:name "tag_list" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path gitLab:star_count ; sh:name "star_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:forks_count ; sh:name "forks_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:open_issues_count ; sh:name "open_issues_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:creator_id ; sh:name "creator_id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:import_status ; sh:name "import_status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:archived ; sh:name "archived" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:empty_repo ; sh:name "empty_repo" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:mirror ; sh:name "mirror" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:request_access_enabled ; sh:name "request_access_enabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:issues_enabled ; sh:name "issues_enabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:merge_requests_enabled ; sh:name "merge_requests_enabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:wiki_enabled ; sh:name "wiki_enabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:jobs_enabled ; sh:name "jobs_enabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:snippets_enabled ; sh:name "snippets_enabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:container_registry_enabled ; sh:name "container_registry_enabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:packages_enabled ; sh:name "packages_enabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:service_desk_enabled ; sh:name "service_desk_enabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:issues_access_level ; sh:name "issues_access_level" ; sh:datatype xsd:string ; sh:in ( "disabled" "private" "enabled" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:repository_access_level ; sh:name "repository_access_level" ; sh:datatype xsd:string ; sh:in ( "disabled" "private" "enabled" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:merge_requests_access_level ; sh:name "merge_requests_access_level" ; sh:datatype xsd:string ; sh:in ( "disabled" "private" "enabled" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:forking_access_level ; sh:name "forking_access_level" ; sh:datatype xsd:string ; sh:in ( "disabled" "private" "enabled" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:wiki_access_level ; sh:name "wiki_access_level" ; sh:datatype xsd:string ; sh:in ( "disabled" "private" "enabled" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:builds_access_level ; sh:name "builds_access_level" ; sh:datatype xsd:string ; sh:in ( "disabled" "private" "enabled" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:snippets_access_level ; sh:name "snippets_access_level" ; sh:datatype xsd:string ; sh:in ( "disabled" "private" "enabled" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:pages_access_level ; sh:name "pages_access_level" ; sh:datatype xsd:string ; sh:in ( "disabled" "private" "enabled" "public" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path gitLab:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitLab:updated_at ;
+        sh:name "updated_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitLab:last_activity_at ;
+        sh:name "last_activity_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitLab:namespace ;
+        sh:name "namespace" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitLab:NamespaceShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitLab:owner ;
+        sh:name "owner" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitLab:UserShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitLab:forked_from_project ;
+        sh:name "forked_from_project" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitLab:ProjectShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitLab:license ;
+        sh:name "license" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitLab:ProjectLicenseShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitLab:statistics ;
+        sh:name "statistics" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitLab:ProjectStatisticsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitLab:permissions ;
+        sh:name "permissions" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitLab:PermissionsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path gitLab:_links ; sh:name "_links" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+gitLab:GroupShape
+    a sh:NodeShape ;
+    sh:targetClass gitLab:Group ;
+    sh:closed false ;
+    rdfs:label "GitLab Group Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /api/v4/groups/{id} and GET /api/v4/groups items."@en ;
+    sh:property [ sh:path gitLab:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:full_name ; sh:name "full_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:full_path ; sh:name "full_path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "internal" "private" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:web_url ; sh:name "web_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:parent_id ; sh:name "parent_id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:request_access_enabled ; sh:name "request_access_enabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:project_creation_level ; sh:name "project_creation_level" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:subgroup_creation_level ; sh:name "subgroup_creation_level" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path gitLab:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+gitLab:UserShape
+    a sh:NodeShape ;
+    sh:targetClass gitLab:User ;
+    sh:closed false ;
+    rdfs:label "GitLab User Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/v4/users/{id}, embedded project.owner, and project/group member items."@en ;
+    sh:property [ sh:path gitLab:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:username ; sh:name "username" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:state ; sh:name "state" ; sh:datatype xsd:string ; sh:in ( "active" "blocked" "deactivated" "banned" "ldap_blocked" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:locked ; sh:name "locked" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:web_url ; sh:name "web_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:bio ; sh:name "bio" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:location ; sh:name "location" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:public_email ; sh:name "public_email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:skype ; sh:name "skype" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:linkedin ; sh:name "linkedin" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:twitter ; sh:name "twitter" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:discord ; sh:name "discord" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:website_url ; sh:name "website_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:organization ; sh:name "organization" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:job_title ; sh:name "job_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:pronouns ; sh:name "pronouns" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:bot ; sh:name "bot" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:work_information ; sh:name "work_information" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:followers ; sh:name "followers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:following ; sh:name "following" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:access_level ; sh:name "access_level" ; sh:datatype xsd:integer ; sh:in ( 10 20 30 40 50 ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:expires_at ; sh:name "expires_at" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path gitLab:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+gitLab:NamespaceShape
+    a sh:NodeShape ;
+    sh:targetClass gitLab:Namespace ;
+    sh:closed false ;
+    rdfs:label "GitLab Namespace Shape"@en ;
+    rdfs:comment "Open SHACL shape validating embedded project.namespace objects."@en ;
+    sh:property [ sh:path gitLab:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:kind ; sh:name "kind" ; sh:datatype xsd:string ; sh:in ( "group" "user" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:full_path ; sh:name "full_path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:parent_id ; sh:name "parent_id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:web_url ; sh:name "web_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+gitLab:ProjectStatisticsShape
+    a sh:NodeShape ;
+    sh:targetClass gitLab:ProjectStatistics ;
+    sh:closed false ;
+    rdfs:label "GitLab ProjectStatistics Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested project.statistics payloads."@en ;
+    sh:property [ sh:path gitLab:commit_count ; sh:name "commit_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:storage_size ; sh:name "storage_size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:repository_size ; sh:name "repository_size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:wiki_size ; sh:name "wiki_size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:lfs_objects_size ; sh:name "lfs_objects_size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:job_artifacts_size ; sh:name "job_artifacts_size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:pipeline_artifacts_size ; sh:name "pipeline_artifacts_size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:packages_size ; sh:name "packages_size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:snippets_size ; sh:name "snippets_size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:uploads_size ; sh:name "uploads_size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+gitLab:PermissionsShape
+    a sh:NodeShape ;
+    sh:targetClass gitLab:Permissions ;
+    sh:closed false ;
+    rdfs:label "GitLab Permissions Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested project.permissions objects."@en ;
+    sh:property [
+        sh:path gitLab:project_access ;
+        sh:name "project_access" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitLab:AccessGrantShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitLab:group_access ;
+        sh:name "group_access" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitLab:AccessGrantShape ;
+        sh:maxCount 1
+    ] .
+
+gitLab:AccessGrantShape
+    a sh:NodeShape ;
+    sh:targetClass gitLab:AccessGrant ;
+    sh:closed false ;
+    rdfs:label "GitLab AccessGrant Shape"@en ;
+    rdfs:comment "Open SHACL shape validating project_access and group_access grant descriptors."@en ;
+    sh:property [ sh:path gitLab:access_level ; sh:name "access_level" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:notification_level ; sh:name "notification_level" ; sh:datatype xsd:integer ; sh:maxCount 1 ] .
+
+gitLab:ProjectLicenseShape
+    a sh:NodeShape ;
+    sh:targetClass gitLab:ProjectLicense ;
+    sh:closed false ;
+    rdfs:label "GitLab ProjectLicense Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested project.license objects."@en ;
+    sh:property [ sh:path gitLab:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:nickname ; sh:name "nickname" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitLab:source_url ; sh:name "source_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

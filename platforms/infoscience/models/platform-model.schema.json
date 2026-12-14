@@ -1,0 +1,1128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/infoscience/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - EPFL Infoscience API",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/infoscience#.",
+  "x-platform": "infoscience",
+  "x-ontology-prefix": "infoScience",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/infoscience#",
+  "$defs": {
+    "DiscoverConfigurationEnumeration": {
+      "type": "string",
+      "title": "Infoscience Discover Configuration Enumeration",
+      "description": "Search configuration parameter values accepted by GET /server/api/discover/search/objects.",
+      "enum": [
+        "event",
+        "funding",
+        "journal",
+        "orgunit",
+        "person",
+        "researchoutputs"
+      ]
+    },
+    "EntityTypeEnumeration": {
+      "type": "string",
+      "title": "Infoscience DSpace-CRIS Entity Type Enumeration",
+      "description": "Wire values of entityType / entity_type across EPFL Infoscience DSpace-CRIS items.",
+      "enum": [
+        "Event",
+        "Funding",
+        "Journal",
+        "OrgUnit",
+        "Patent",
+        "Person",
+        "Product",
+        "Publication"
+      ]
+    },
+    "OpenAccessStatusEnumeration": {
+      "type": "string",
+      "title": "Infoscience Access Rights Enumeration",
+      "description": "Wire values of datacite.rights / open_access_status in EPFL Infoscience.",
+      "enum": [
+        "closed",
+        "embargo",
+        "metadata-only",
+        "openaccess",
+        "restricted"
+      ]
+    },
+    "OrgUnitTypeEnumeration": {
+      "type": "string",
+      "title": "Infoscience Organizational Unit Type Enumeration",
+      "description": "Wire values of dc.type / org_type_dspace on EPFL Infoscience OrgUnitEntity records.",
+      "enum": [
+        "center",
+        "central service",
+        "group",
+        "institute",
+        "lab",
+        "school",
+        "section"
+      ]
+    },
+    "Bitstream": {
+      "type": "object",
+      "title": "DSpace Bitstream",
+      "additionalProperties": true,
+      "properties": {
+        "_links": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "HAL hypermedia links map (_links.self, _links.bundles, _links.content, _links.thumbnail, etc.) on DSpace REST responses."
+        },
+        "bundleName": {
+          "type": "string",
+          "description": "Name of the parent DSpace Bundle ('ORIGINAL', 'TEXT', 'LICENSE', 'THUMBNAIL') reported on a Bitstream."
+        },
+        "checkSum": {
+          "$ref": "#/$defs/BitstreamChecksum",
+          "description": "Nested BitstreamChecksum object carrying checkSumAlgorithm and digest value."
+        },
+        "id": {
+          "type": "string",
+          "description": "DSpace REST resource identifier (UUID string on Item/Bundle/Bitstream, or nullable identifier on DiscoverResponse)."
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "DSpace 7.6 metadata dictionary mapping dotted schema.element[.qualifier] field names (e.g. 'dc.title', 'dc.contributor.author', 'epfl.sciperId') to arrays of MetadataValue objects."
+        },
+        "name": {
+          "type": "string",
+          "description": "Primary display name of the DSpace Item (dc.title), Bundle name (e.g. 'ORIGINAL', 'TEXT'), or Bitstream filename. | TRAP: Infoscience stores person names (`dc.title` on PersonEntity and `dc.contributor.author` on PublicationEntity) in 'Last, First' order (22,653 of 22,662 person records in the 2026-07-18 export). Live DSpace Solr search matches either word order, whereas substring/exact snapshot search MUST query both 'First Last' and 'Last, First' (see GME SnapshotInfoscienceProvider.search_person)."
+        },
+        "sequenceId": {
+          "type": "integer",
+          "description": "Internal sequence number of a Bitstream within an Item."
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "description": "Size of a DSpace Bitstream file in bytes."
+        },
+        "type": {
+          "type": "string",
+          "description": "HAL resource type string on DSpace REST payloads ('item', 'bundle', 'bitstream', 'discover')."
+        },
+        "uuid": {
+          "type": "string",
+          "description": "Immutable DSpace 7.6 UUIDv4 identifier of an Item, Bundle, or Bitstream."
+        }
+      },
+      "description": "Deposited file or extracted full-text stream inside a Bundle returned by GET /server/api/core/bundles/{uuid}/bitstreams."
+    },
+    "BitstreamChecksum": {
+      "type": "object",
+      "title": "DSpace Bitstream Checksum",
+      "additionalProperties": true,
+      "properties": {
+        "checkSumAlgorithm": {
+          "type": "string",
+          "description": "Cryptographic hash algorithm name on BitstreamChecksum (typically 'MD5' or 'SHA-256')."
+        },
+        "value": {
+          "type": "string",
+          "description": "String value inside a DSpace MetadataValue entry or BitstreamChecksum hex digest."
+        }
+      },
+      "description": "Nested checkSum object on a DSpace Bitstream specifying checkSumAlgorithm (e.g. MD5) and hex digest value."
+    },
+    "Bundle": {
+      "type": "object",
+      "title": "DSpace Item Bundle",
+      "additionalProperties": true,
+      "properties": {
+        "_embedded": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "HAL embedded resources container (_embedded.searchResult, _embedded.objects, _embedded.indexableObject, _embedded.bundles, _embedded.bitstreams)."
+        },
+        "_links": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "HAL hypermedia links map (_links.self, _links.bundles, _links.content, _links.thumbnail, etc.) on DSpace REST responses."
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "DSpace 7.6 metadata dictionary mapping dotted schema.element[.qualifier] field names (e.g. 'dc.title', 'dc.contributor.author', 'epfl.sciperId') to arrays of MetadataValue objects."
+        },
+        "name": {
+          "type": "string",
+          "description": "Primary display name of the DSpace Item (dc.title), Bundle name (e.g. 'ORIGINAL', 'TEXT'), or Bitstream filename. | TRAP: Infoscience stores person names (`dc.title` on PersonEntity and `dc.contributor.author` on PublicationEntity) in 'Last, First' order (22,653 of 22,662 person records in the 2026-07-18 export). Live DSpace Solr search matches either word order, whereas substring/exact snapshot search MUST query both 'First Last' and 'Last, First' (see GME SnapshotInfoscienceProvider.search_person)."
+        },
+        "type": {
+          "type": "string",
+          "description": "HAL resource type string on DSpace REST payloads ('item', 'bundle', 'bitstream', 'discover')."
+        },
+        "uuid": {
+          "type": "string",
+          "description": "Immutable DSpace 7.6 UUIDv4 identifier of an Item, Bundle, or Bitstream."
+        }
+      },
+      "description": "Container bundle attached to an Infoscience Item via GET /server/api/core/items/{uuid}/bundles (e.g. ORIGINAL, TEXT, LICENSE, THUMBNAIL)."
+    },
+    "DiscoverResponse": {
+      "type": "object",
+      "title": "DSpace Discover Search Response",
+      "additionalProperties": true,
+      "properties": {
+        "_embedded": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "HAL embedded resources container (_embedded.searchResult, _embedded.objects, _embedded.indexableObject, _embedded.bundles, _embedded.bitstreams)."
+        },
+        "_links": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "HAL hypermedia links map (_links.self, _links.bundles, _links.content, _links.thumbnail, etc.) on DSpace REST responses."
+        },
+        "appliedFilters": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Applied discovery filter descriptors echoed on a DSpace DiscoverResponse."
+        },
+        "configuration": {
+          "type": "string",
+          "description": "DSpace discovery search configuration name ('researchoutputs', 'person', 'orgunit', 'journal', 'event')."
+        },
+        "id": {
+          "type": "string",
+          "description": "DSpace REST resource identifier (UUID string on Item/Bundle/Bitstream, or nullable identifier on DiscoverResponse)."
+        },
+        "query": {
+          "type": "string",
+          "description": "Solr query string echoed on a DSpace DiscoverResponse."
+        },
+        "scope": {
+          "type": "string",
+          "description": "Optional community/collection UUID scope echoed on a DSpace DiscoverResponse."
+        },
+        "sort": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Sort descriptor object echoed on a DSpace DiscoverResponse."
+        },
+        "type": {
+          "type": "string",
+          "description": "HAL resource type string on DSpace REST payloads ('item', 'bundle', 'bitstream', 'discover')."
+        },
+        "uniqueType": {
+          "type": "string",
+          "description": "Qualified DSpace HAL resource discriminator (e.g. 'item', 'discover.discover')."
+        }
+      },
+      "description": "Top-level HAL JSON response returned by GET /server/api/discover/search/objects."
+    },
+    "EventEntity": {
+      "type": "object",
+      "title": "Infoscience Event Entity",
+      "additionalProperties": true,
+      "properties": {
+        "conference_date": {
+          "type": "string",
+          "description": "Conference date range string (oaire.citation.conferenceDate)."
+        },
+        "event_acronym": {
+          "type": "string",
+          "description": "Conference series acronym (oairecerif.acronym on EventEntity)."
+        },
+        "event_place": {
+          "type": "string",
+          "description": "Conference or event location (oairecerif.event.place)."
+        }
+      },
+      "description": "Conference, workshop, or symposium authority item in Infoscience with entityType 'Event'."
+    },
+    "FulltextRecord": {
+      "type": "object",
+      "title": "Infoscience Extracted Fulltext Record",
+      "additionalProperties": true,
+      "properties": {
+        "doi": {
+          "type": "string",
+          "description": "Digital Object Identifier from dc.identifier.doi (bare lowercased DOI string)."
+        },
+        "handle": {
+          "type": "string",
+          "description": "Persistent Handle.Net identifier in Infoscience (e.g. '20.500.14299/53470')."
+        },
+        "n_chars": {
+          "type": "integer",
+          "description": "Character count of the extracted open-access text in a FulltextRecord."
+        },
+        "n_text_bitstreams": {
+          "type": "integer",
+          "description": "Count of DSpace TEXT bundle bitstreams concatenated into a FulltextRecord."
+        },
+        "name": {
+          "type": "string",
+          "description": "Primary display name of the DSpace Item (dc.title), Bundle name (e.g. 'ORIGINAL', 'TEXT'), or Bitstream filename. | TRAP: Infoscience stores person names (`dc.title` on PersonEntity and `dc.contributor.author` on PublicationEntity) in 'Last, First' order (22,653 of 22,662 person records in the 2026-07-18 export). Live DSpace Solr search matches either word order, whereas substring/exact snapshot search MUST query both 'First Last' and 'Last, First' (see GME SnapshotInfoscienceProvider.search_person)."
+        },
+        "text": {
+          "type": "string",
+          "description": "Extracted open-access full text from the DSpace TEXT bundle (~100k chars cap per file)."
+        },
+        "uuid": {
+          "type": "string",
+          "description": "Immutable DSpace 7.6 UUIDv4 identifier of an Item, Bundle, or Bitstream."
+        }
+      },
+      "description": "Open-access extracted full-text companion record from infoscience/schema.json ($defs.fulltext), aggregating DSpace TEXT bundle bitstreams."
+    },
+    "FundingEntity": {
+      "type": "object",
+      "title": "Infoscience Funding Entity",
+      "additionalProperties": true,
+      "properties": {
+        "award_number": {
+          "type": "string",
+          "description": "Grant or award number on a FundingEntity."
+        },
+        "funder_name": {
+          "type": "string",
+          "description": "Funding agency name on a FundingEntity."
+        }
+      },
+      "description": "Research grant or funding award item in EPFL Infoscience with entityType 'Funding'."
+    },
+    "Item": {
+      "type": "object",
+      "title": "Infoscience DSpace Item",
+      "additionalProperties": true,
+      "properties": {
+        "_embedded": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "HAL embedded resources container (_embedded.searchResult, _embedded.objects, _embedded.indexableObject, _embedded.bundles, _embedded.bitstreams)."
+        },
+        "_links": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "HAL hypermedia links map (_links.self, _links.bundles, _links.content, _links.thumbnail, etc.) on DSpace REST responses."
+        },
+        "discoverable": {
+          "type": "boolean",
+          "description": "Whether the DSpace item is publicly discoverable in search results."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Digital Object Identifier from dc.identifier.doi (bare lowercased DOI string)."
+        },
+        "entityType": {
+          "type": "string",
+          "description": "DSpace-CRIS entity type discriminator on wire Item payloads ('Publication', 'Person', 'OrgUnit', 'Journal', 'Event', 'Patent', 'Product', 'Funding')."
+        },
+        "entity_type": {
+          "type": "string",
+          "description": "Verbatim infoscience/schema.json entity type column corresponding to DSpace Item.entityType."
+        },
+        "handle": {
+          "type": "string",
+          "description": "Persistent Handle.Net identifier in Infoscience (e.g. '20.500.14299/53470')."
+        },
+        "id": {
+          "type": "string",
+          "description": "DSpace REST resource identifier (UUID string on Item/Bundle/Bitstream, or nullable identifier on DiscoverResponse)."
+        },
+        "inArchive": {
+          "type": "boolean",
+          "description": "DSpace REST boolean flag indicating whether the item is archived in the repository."
+        },
+        "in_archive": {
+          "type": "boolean",
+          "description": "Verbatim infoscience/schema.json boolean column corresponding to DSpace Item.inArchive."
+        },
+        "infoscience_url": {
+          "type": "string",
+          "description": "Canonical Infoscience entity URL (https://infoscience.epfl.ch/entities/{kind}/{uuid}) emitted by open-pulse-sources and read by GME mapping/config/infoscience/*.yaml."
+        },
+        "lastModified": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the DSpace item was last modified."
+        },
+        "last_modified": {
+          "type": "string",
+          "description": "Verbatim infoscience/schema.json ISO-8601 timestamp corresponding to DSpace Item.lastModified."
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "DSpace 7.6 metadata dictionary mapping dotted schema.element[.qualifier] field names (e.g. 'dc.title', 'dc.contributor.author', 'epfl.sciperId') to arrays of MetadataValue objects."
+        },
+        "metadata_json": {
+          "type": "string",
+          "description": "Serialized JSON string of the complete DSpace-CRIS metadata map in infoscience/schema.json."
+        },
+        "name": {
+          "type": "string",
+          "description": "Primary display name of the DSpace Item (dc.title), Bundle name (e.g. 'ORIGINAL', 'TEXT'), or Bitstream filename. | TRAP: Infoscience stores person names (`dc.title` on PersonEntity and `dc.contributor.author` on PublicationEntity) in 'Last, First' order (22,653 of 22,662 person records in the 2026-07-18 export). Live DSpace Solr search matches either word order, whereas substring/exact snapshot search MUST query both 'First Last' and 'Last, First' (see GME SnapshotInfoscienceProvider.search_person)."
+        },
+        "orcid": {
+          "type": "string",
+          "description": "Researcher ORCID iD from person.identifier.orcid (bare 0000-0000-0000-000X or https://orcid.org/...)."
+        },
+        "sciper": {
+          "type": "string",
+          "description": "6-digit EPFL SCIPER person identifier (epfl.sciperId) in infoscience/schema.json."
+        },
+        "type": {
+          "type": "string",
+          "description": "HAL resource type string on DSpace REST payloads ('item', 'bundle', 'bitstream', 'discover')."
+        },
+        "uniqueType": {
+          "type": "string",
+          "description": "Qualified DSpace HAL resource discriminator (e.g. 'item', 'discover.discover')."
+        },
+        "uri": {
+          "type": "string",
+          "description": "Persistent handle or external URI from dc.identifier.uri."
+        },
+        "url": {
+          "type": "string",
+          "description": "Normalized Infoscience entity landing page URL (https://infoscience.epfl.ch/entities/publication/{uuid})."
+        },
+        "uuid": {
+          "type": "string",
+          "description": "Immutable DSpace 7.6 UUIDv4 identifier of an Item, Bundle, or Bitstream."
+        },
+        "withdrawn": {
+          "type": "boolean",
+          "description": "Whether the DSpace item has been withdrawn from public circulation."
+        }
+      },
+      "description": "Base DSpace 7.6 item wire object returned by GET /server/api/core/items/{uuid} and embedded as _embedded.indexableObject in GET /server/api/discover/search/objects."
+    },
+    "JournalEntity": {
+      "type": "object",
+      "title": "Infoscience Journal Entity",
+      "additionalProperties": true,
+      "properties": {
+        "eissn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Electronic ISSN of a journal from dc.identifier.eissn."
+        },
+        "issn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Print or linking ISSN of a journal from dc.identifier.issn."
+        },
+        "journal_title": {
+          "type": "string",
+          "description": "Journal or proceedings title from dc.relation.journal / dc.source."
+        },
+        "publisher": {
+          "type": "string",
+          "description": "Publisher name from dc.publisher."
+        }
+      },
+      "description": "Academic journal or serial authority item in Infoscience with entityType 'Journal'."
+    },
+    "MetadataValue": {
+      "type": "object",
+      "title": "DSpace Metadata Value Entry",
+      "additionalProperties": true,
+      "properties": {
+        "authority": {
+          "type": "string",
+          "description": "Authority-controlled target entity UUID (e.g. Infoscience PersonEntity or OrgUnitEntity UUID) on a DSpace MetadataValue entry."
+        },
+        "confidence": {
+          "type": "integer",
+          "description": "DSpace authority confidence score on a MetadataValue entry (600 = accepted authority match, -1 = uncontrolled)."
+        },
+        "language": {
+          "type": "string",
+          "description": "ISO language code on a DSpace MetadataValue entry (e.g. 'en', 'fr') or publication language."
+        },
+        "place": {
+          "type": "integer",
+          "description": "Zero-based position index of a MetadataValue within its multi-valued DSpace metadata field array (preserves author order)."
+        },
+        "value": {
+          "type": "string",
+          "description": "String value inside a DSpace MetadataValue entry or BitstreamChecksum hex digest."
+        }
+      },
+      "description": "Element of a DSpace 7.6 metadata.<field>[] array carrying the string value, language tag, authority-controlled target UUID, authority confidence score, and ordering place."
+    },
+    "OrgUnitEntity": {
+      "type": "object",
+      "title": "Infoscience Organizational Unit Entity",
+      "additionalProperties": true,
+      "properties": {
+        "acronym": {
+          "type": "string",
+          "description": "EPFL organizational unit acronym from oairecerif.acronym (e.g. 'SDSC', 'ENAC-LMS', 'LTS2')."
+        },
+        "aliases": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Alternative unit names from organization.alternateName."
+        },
+        "description": {
+          "type": "string",
+          "description": "Text description of an organizational unit or item (dc.description)."
+        },
+        "director": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PersonEntity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PersonEntity"
+              }
+            }
+          ],
+          "description": "Authority-resolved link from an OrgUnitEntity to its director PersonEntity (crisou.director)."
+        },
+        "director_name": {
+          "type": "string",
+          "description": "Name of the unit director / head of lab from crisou.director."
+        },
+        "founding_date": {
+          "type": "string",
+          "description": "Unit founding date from organization.foundingDate."
+        },
+        "infoscience_code": {
+          "type": "string",
+          "description": "U-prefixed Infoscience unit identifier from epfl.unit.infoscienceCode (e.g. 'U13781')."
+        },
+        "org_type_dspace": {
+          "type": "string",
+          "description": "Organizational unit classification in DSpace dc.type ('school', 'institute', 'lab', 'section', 'center', 'group')."
+        },
+        "org_unit_active": {
+          "type": "boolean",
+          "description": "Whether the EPFL organizational unit is currently active (epfl.orgUnit.active)."
+        },
+        "org_unit_level": {
+          "type": "string",
+          "description": "Hierarchy level label of an EPFL organizational unit (epfl.orgUnit.level)."
+        },
+        "parentOrg": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrgUnitEntity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/OrgUnitEntity"
+              }
+            }
+          ],
+          "description": "Authority-resolved link from an OrgUnitEntity to its parent EPFL OrgUnitEntity."
+        },
+        "parent_acronym": {
+          "type": "string",
+          "description": "Parent EPFL school or institute acronym from organization.parentOrganization (e.g. 'IC', 'ENAC', 'SB', 'STI', 'SV')."
+        },
+        "parent_organization": {
+          "type": "string",
+          "description": "Parent organization name or acronym from organization.parentOrganization."
+        },
+        "ror_id": {
+          "type": "string",
+          "description": "Research Organization Registry (ROR) identifier when present on an OrgUnit."
+        },
+        "sciper_unit_id": {
+          "type": "string",
+          "description": "EPFL directory unit identifier from cris.virtual.unitId / epfl.unitId / epfl.unit.code."
+        },
+        "unit_code": {
+          "type": "string",
+          "description": "Numeric EPFL unit/CF code from epfl.unit.code."
+        },
+        "unit_manager_name": {
+          "type": "string",
+          "description": "Name of the unit manager from cris.virtual.unitManager."
+        }
+      },
+      "description": "EPFL school, institute, section, center, or research laboratory item in Infoscience with entityType 'OrgUnit'."
+    },
+    "PageInfo": {
+      "type": "object",
+      "title": "DSpace HAL Page Metadata",
+      "additionalProperties": true,
+      "properties": {
+        "number": {
+          "type": "integer",
+          "description": "Zero-based current page number in DSpace HAL PageInfo."
+        },
+        "size": {
+          "type": "string",
+          "description": "Page size in DSpace HAL PageInfo (or dc.size extent string on publications)."
+        },
+        "totalElements": {
+          "type": "integer",
+          "description": "Total number of matching records in DSpace HAL PageInfo."
+        },
+        "totalPages": {
+          "type": "integer",
+          "description": "Total number of pages in DSpace HAL PageInfo."
+        }
+      },
+      "description": "HAL pagination descriptor (number, size, totalElements, totalPages) on DSpace search, bundle, and bitstream listings."
+    },
+    "PatentEntity": {
+      "type": "object",
+      "title": "Infoscience Patent Entity",
+      "additionalProperties": true,
+      "properties": {
+        "patent_country": {
+          "type": "string",
+          "description": "Patent jurisdiction country code (oairecerif.patent.country)."
+        },
+        "patent_date": {
+          "type": "string",
+          "description": "Patent publication/filing date (epfl.patent.date)."
+        },
+        "patent_kind_code": {
+          "type": "string",
+          "description": "WIPO patent kind code (epfl.patent.kindcode)."
+        },
+        "patent_number": {
+          "type": "string",
+          "description": "Patent publication/application number (dc.identifier.patentno)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary publication or item title (dc.title)."
+        }
+      },
+      "description": "Patent record item in EPFL Infoscience with entityType 'Patent'."
+    },
+    "PersonEntity": {
+      "type": "object",
+      "title": "Infoscience Person Entity",
+      "additionalProperties": true,
+      "properties": {
+        "affiliatedWith": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrgUnitEntity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/OrgUnitEntity"
+              }
+            }
+          ],
+          "description": "Authority-resolved link from a PersonEntity or PublicationEntity to an EPFL OrgUnitEntity."
+        },
+        "affiliation_end_date": {
+          "type": "string",
+          "description": "End date of an EPFL unit affiliation (oairecerif.affiliation.endDate)."
+        },
+        "affiliation_role": {
+          "type": "string",
+          "description": "Role held within an affiliated EPFL unit (oairecerif.affiliation.role)."
+        },
+        "affiliation_start_date": {
+          "type": "string",
+          "description": "Start date of an EPFL unit affiliation (oairecerif.affiliation.startDate)."
+        },
+        "biography": {
+          "type": "string",
+          "description": "Researcher biography from person.biography or dc.description."
+        },
+        "email": {
+          "type": "string",
+          "description": "Contact email address on a PersonEntity (person.email / eperson.email)."
+        },
+        "employment_status": {
+          "type": "string",
+          "description": "EPFL employment/accreditation status mapped by GME infoscience/person.yaml."
+        },
+        "family_name": {
+          "type": "string",
+          "description": "Person family/last name from person.familyName or eperson.lastname."
+        },
+        "full_name": {
+          "type": "string",
+          "description": "Full display name of a PersonEntity (dc.title). | TRAP: Infoscience stores person names (`dc.title` on PersonEntity and `dc.contributor.author` on PublicationEntity) in 'Last, First' order (22,653 of 22,662 person records in the 2026-07-18 export). Live DSpace Solr search matches either word order, whereas substring/exact snapshot search MUST query both 'First Last' and 'Last, First' (see GME SnapshotInfoscienceProvider.search_person)."
+        },
+        "given_name": {
+          "type": "string",
+          "description": "Person given/first name from person.givenName or eperson.firstname."
+        },
+        "homepage": {
+          "type": "string",
+          "description": "Personal or lab website URL on a PersonEntity (oairecerif.identifier.url)."
+        },
+        "name_variant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Alternative or variant name spelling on a PersonEntity (crisrp.name.variant)."
+        },
+        "openalex_author_id": {
+          "type": "string",
+          "description": "OpenAlex Author identifier from person.identifier.openalex."
+        },
+        "orcid": {
+          "type": "string",
+          "description": "Researcher ORCID iD from person.identifier.orcid (bare 0000-0000-0000-000X or https://orcid.org/...)."
+        },
+        "orcid_id": {
+          "type": "string",
+          "description": "Normalized researcher ORCID identifier from person.identifier.orcid."
+        },
+        "position": {
+          "type": "string",
+          "description": "Academic or staff position title (oairecerif.person.position / person.jobTitle)."
+        },
+        "primary_affiliation": {
+          "type": "string",
+          "description": "Primary EPFL organizational unit name on a PersonEntity (person.affiliation.name)."
+        },
+        "profileUrl": {
+          "type": "string",
+          "description": "CamelCase Infoscience person profile URL emitted by GME RealInfoscienceProvider.search_person."
+        },
+        "profile_url": {
+          "type": "string",
+          "description": "Canonical Infoscience person profile URL (https://infoscience.epfl.ch/entities/person/{uuid})."
+        },
+        "research_interests": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Research interest keywords on a PersonEntity (person.researchInterests)."
+        },
+        "researcher_id": {
+          "type": "string",
+          "description": "Web of Science ResearcherID from person.identifier.rid."
+        },
+        "sciper": {
+          "type": "string",
+          "description": "6-digit EPFL SCIPER person identifier (epfl.sciperId) in infoscience/schema.json."
+        },
+        "sciper_active": {
+          "type": "boolean",
+          "description": "Whether the researcher's EPFL SCIPER accreditation is currently active (epfl.sciper.active)."
+        },
+        "sciper_id": {
+          "type": "string",
+          "description": "EPFL SCIPER person identifier extracted from epfl.sciperId / cris.virtual.sciperId."
+        },
+        "scopus_id": {
+          "type": "string",
+          "description": "Scopus Author ID from person.identifier.scopus-author-id."
+        },
+        "synchronization_date": {
+          "type": "string",
+          "description": "Last EPFL directory synchronization timestamp (epfl.synchronization.date)."
+        }
+      },
+      "description": "Researcher authority profile item in EPFL Infoscience with entityType 'Person', keyed by DSpace UUID, EPFL SCIPER ID, and ORCID."
+    },
+    "ProductEntity": {
+      "type": "object",
+      "title": "Infoscience Research Product Entity",
+      "additionalProperties": true,
+      "properties": {
+        "abstract": {
+          "type": "string",
+          "description": "Publication abstract from dc.description.abstract."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Digital Object Identifier from dc.identifier.doi (bare lowercased DOI string)."
+        },
+        "open_access_status": {
+          "type": "string",
+          "description": "Access rights code from datacite.rights ('openaccess', 'embargo', 'restricted', 'metadata-only', 'closed')."
+        },
+        "repository_url": {
+          "type": "string",
+          "description": "Linked GitHub or GitLab source-code repository URL extracted from dc.relation.uri."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary publication or item title (dc.title)."
+        }
+      },
+      "description": "Research dataset, software, or multimedia output item in EPFL Infoscience with entityType 'Product'."
+    },
+    "PublicationEntity": {
+      "type": "object",
+      "title": "Infoscience Publication Entity",
+      "additionalProperties": true,
+      "properties": {
+        "abstract": {
+          "type": "string",
+          "description": "Publication abstract from dc.description.abstract."
+        },
+        "affiliatedWith": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrgUnitEntity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/OrgUnitEntity"
+              }
+            }
+          ],
+          "description": "Authority-resolved link from a PersonEntity or PublicationEntity to an EPFL OrgUnitEntity."
+        },
+        "author_authorities": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Parallel list of DSpace authority UUIDs for dc.contributor.author entries (UUID for EPFL authors, null for external authors)."
+        },
+        "authors": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Ordered list of author display names from dc.contributor.author. | TRAP: Infoscience stores person names (`dc.title` on PersonEntity and `dc.contributor.author` on PublicationEntity) in 'Last, First' order (22,653 of 22,662 person records in the 2026-07-18 export). Live DSpace Solr search matches either word order, whereas substring/exact snapshot search MUST query both 'First Last' and 'Last, First' (see GME SnapshotInfoscienceProvider.search_person)."
+        },
+        "date_accepted": {
+          "type": "string",
+          "description": "Manuscript acceptance date from dc.date.accepted."
+        },
+        "date_accessioned": {
+          "type": "string",
+          "description": "Repository accession timestamp from dc.date.accessioned."
+        },
+        "date_available": {
+          "type": "string",
+          "description": "Public availability date (post-embargo) from dc.date.available."
+        },
+        "date_created": {
+          "type": "string",
+          "description": "Creation date from dc.date.created."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Digital Object Identifier from dc.identifier.doi (bare lowercased DOI string)."
+        },
+        "eissn": {
+          "type": "string",
+          "description": "Electronic ISSN of a journal from dc.identifier.eissn."
+        },
+        "hasAdvisor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PersonEntity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PersonEntity"
+              }
+            }
+          ],
+          "description": "Authority-resolved link from a ThesisEntity/PublicationEntity to a thesis supervisor PersonEntity (dc.contributor.advisor)."
+        },
+        "hasAuthor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PersonEntity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PersonEntity"
+              }
+            }
+          ],
+          "description": "Authority-resolved link from a PublicationEntity to an Infoscience PersonEntity (dc.contributor.author)."
+        },
+        "inJournal": {
+          "$ref": "#/$defs/JournalEntity",
+          "description": "Authority-resolved link from a PublicationEntity to a JournalEntity."
+        },
+        "isbn": {
+          "type": "string",
+          "description": "ISBN of a book, monograph, or proceedings volume from dc.identifier.isbn."
+        },
+        "issn": {
+          "type": "string",
+          "description": "Print or linking ISSN of a journal from dc.identifier.issn."
+        },
+        "journal_title": {
+          "type": "string",
+          "description": "Journal or proceedings title from dc.relation.journal / dc.source."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Author or controlled subject keywords from dc.subject."
+        },
+        "lab": {
+          "type": "string",
+          "description": "Affiliated EPFL laboratory name from cris.virtual.department or dc.contributor.affiliation."
+        },
+        "language": {
+          "type": "string",
+          "description": "ISO language code on a DSpace MetadataValue entry (e.g. 'en', 'fr') or publication language."
+        },
+        "open_access_status": {
+          "type": "string",
+          "description": "Access rights code from datacite.rights ('openaccess', 'embargo', 'restricted', 'metadata-only', 'closed')."
+        },
+        "peer_reviewed": {
+          "type": "boolean",
+          "description": "Whether the publication underwent peer review (epfl.peerReviewed / REVIEWED status)."
+        },
+        "presentedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EventEntity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/EventEntity"
+              }
+            }
+          ],
+          "description": "Authority-resolved link from a PublicationEntity to an EventEntity."
+        },
+        "publication_date": {
+          "type": "string",
+          "description": "Publication issue date from dc.date.issued (YYYY-MM-DD or YYYY)."
+        },
+        "publication_type": {
+          "type": "string",
+          "description": "Publication or resource type from dc.type (e.g. 'journal article', 'conference paper', 'thesis')."
+        },
+        "publisher": {
+          "type": "string",
+          "description": "Publisher name from dc.publisher."
+        },
+        "publisher_place": {
+          "type": "string",
+          "description": "Place of publication from dc.publisher.place."
+        },
+        "repository_url": {
+          "type": "string",
+          "description": "Linked GitHub or GitLab source-code repository URL extracted from dc.relation.uri."
+        },
+        "size": {
+          "type": "string",
+          "description": "Page size in DSpace HAL PageInfo (or dc.size extent string on publications)."
+        },
+        "source": {
+          "type": "string",
+          "description": "Source container string from dc.source."
+        },
+        "sponsorship": {
+          "type": "string",
+          "description": "Funding acknowledgement statement from dc.description.sponsorship."
+        },
+        "subjects": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Subject classifications from dc.subject."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary publication or item title (dc.title)."
+        },
+        "written_at": {
+          "type": "string",
+          "description": "Institution where the work was written (epfl.writtenAt)."
+        },
+        "year": {
+          "type": "integer",
+          "description": "Four-digit publication year parsed from dc.date.issued."
+        }
+      },
+      "description": "Scholarly work item in EPFL Infoscience with entityType 'Publication' (articles, conference papers, preprints, reports, book chapters, theses)."
+    },
+    "SearchObject": {
+      "type": "object",
+      "title": "DSpace Discover Search Object Hit",
+      "additionalProperties": true,
+      "properties": {
+        "_embedded": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "HAL embedded resources container (_embedded.searchResult, _embedded.objects, _embedded.indexableObject, _embedded.bundles, _embedded.bitstreams)."
+        },
+        "_links": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "HAL hypermedia links map (_links.self, _links.bundles, _links.content, _links.thumbnail, etc.) on DSpace REST responses."
+        },
+        "hitHighlights": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Matched snippet highlights map on a DSpace SearchObject hit."
+        },
+        "type": {
+          "type": "string",
+          "description": "HAL resource type string on DSpace REST payloads ('item', 'bundle', 'bitstream', 'discover')."
+        },
+        "uniqueType": {
+          "type": "string",
+          "description": "Qualified DSpace HAL resource discriminator (e.g. 'item', 'discover.discover')."
+        }
+      },
+      "description": "Single search hit entry inside searchResult._embedded.objects[], wrapping hitHighlights and _embedded.indexableObject."
+    },
+    "SearchResult": {
+      "type": "object",
+      "title": "DSpace Embedded SearchResult",
+      "additionalProperties": true,
+      "properties": {
+        "_embedded": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "HAL embedded resources container (_embedded.searchResult, _embedded.objects, _embedded.indexableObject, _embedded.bundles, _embedded.bitstreams)."
+        },
+        "_links": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "HAL hypermedia links map (_links.self, _links.bundles, _links.content, _links.thumbnail, etc.) on DSpace REST responses."
+        },
+        "page": {
+          "$ref": "#/$defs/PageInfo",
+          "description": "HAL PageInfo pagination object on DSpace search and collection endpoints."
+        }
+      },
+      "description": "Embedded _embedded.searchResult payload inside a DSpace DiscoverResponse containing page metadata and result objects."
+    },
+    "ThesisEntity": {
+      "type": "object",
+      "title": "Infoscience Thesis Entity",
+      "additionalProperties": true,
+      "properties": {
+        "doctoral_school": {
+          "type": "string",
+          "description": "EPFL doctoral program name on a ThesisEntity (epfl.thesis.doctoralSchool)."
+        },
+        "faculty": {
+          "type": "string",
+          "description": "EPFL school/faculty on a ThesisEntity (epfl.thesis.faculty)."
+        },
+        "institute": {
+          "type": "string",
+          "description": "EPFL institute on a ThesisEntity (epfl.thesis.institute)."
+        },
+        "jury": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Thesis examination jury members on a ThesisEntity (epfl.thesis.jury)."
+        },
+        "public_defense_year": {
+          "type": "string",
+          "description": "Public thesis defense date/year (epfl.thesis.publicDefenseYear)."
+        },
+        "thesis_number": {
+          "type": "string",
+          "description": "Official EPFL thesis number on a ThesisEntity (epfl.thesis.number)."
+        }
+      },
+      "description": "EPFL doctoral or master thesis item in Infoscience (dc.type thesis::...), carrying EPFL doctoral school, thesis number, jury, and defense year metadata."
+    }
+  }
+}

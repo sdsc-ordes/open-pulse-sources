@@ -1,0 +1,889 @@
+<https://dblp.org/rdf/schema#> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<https://dblp.org/rdf/schema#> <http://purl.org/dc/terms/title> "dblp RDF schema" .
+<https://dblp.org/rdf/schema#> <http://purl.org/dc/terms/description> "This ontology describes the RDF representation of the contents of the dblp computer science bibliography."@en .
+<https://dblp.org/rdf/schema#> <http://purl.org/dc/terms/creator> <https://dblp.org> .
+<https://dblp.org/rdf/schema#> <http://purl.org/dc/terms/abstract> "The dblp RDF schema is an ontology that models the semantic contents of the dblp computer science bibliography."@en .
+<https://dblp.org/rdf/schema#> <http://www.w3.org/2002/07/owl#versionIRI> <https://dblp.org/rdf/schema-2026-09-07> .
+<https://dblp.org/rdf/schema#> <http://www.w3.org/2002/07/owl#versionInfo> "Mon 07 Sep 2026" .
+<https://dblp.org/rdf/schema#> <http://www.w3.org/2002/07/owl#priorVersion> <https://dblp.org/rdf/schema-2024-06-14> .
+<https://dblp.org/rdf/schema#Entity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Entity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Entity> <http://www.w3.org/2000/01/rdf-schema#label> "Entity"@en .
+<https://dblp.org/rdf/schema#Entity> <http://www.w3.org/2000/01/rdf-schema#comment> "An abstract, identifiable entity in dblp."@en .
+<https://dblp.org/rdf/schema#Entity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2002/07/owl#Thing> .
+<https://dblp.org/rdf/schema#Entity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/Thing> .
+<https://dblp.org/rdf/schema#Entity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.wikidata.org/entity/Q35120> .
+<https://dblp.org/rdf/schema#identifier> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#identifier> <http://www.w3.org/2000/01/rdf-schema#label> "identifier"@en .
+<https://dblp.org/rdf/schema#identifier> <http://www.w3.org/2000/01/rdf-schema#comment> "An abstract identifier."@en .
+<https://dblp.org/rdf/schema#identifier> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Entity> .
+<https://dblp.org/rdf/schema#identifier> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#anyUri> .
+<https://dblp.org/rdf/schema#identifier> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://id.loc.gov/vocabulary/identifiers/id> .
+<https://dblp.org/rdf/schema#wikidata> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#wikidata> <http://www.w3.org/2000/01/rdf-schema#label> "wikidata"@en .
+<https://dblp.org/rdf/schema#wikidata> <http://www.w3.org/2000/01/rdf-schema#comment> "A wikidata item."@en .
+<https://dblp.org/rdf/schema#wikidata> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Entity> .
+<https://dblp.org/rdf/schema#wikidata> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#anyUri> .
+<https://dblp.org/rdf/schema#wikidata> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#identifier> .
+<https://dblp.org/rdf/schema#wikidata> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/spar/datacite/wikidata> .
+<https://dblp.org/rdf/schema#wikidata> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://id.loc.gov/vocabulary/identifiers/wikidata> .
+<https://dblp.org/rdf/schema#webpage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#webpage> <http://www.w3.org/2000/01/rdf-schema#label> "webpage"@en .
+<https://dblp.org/rdf/schema#webpage> <http://www.w3.org/2000/01/rdf-schema#comment> "The URL of a web page about this item."@en .
+<https://dblp.org/rdf/schema#webpage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Entity> .
+<https://dblp.org/rdf/schema#webpage> <http://www.w3.org/2000/01/rdf-schema#range> <http://xmlns.com/foaf/0.1/Document> .
+<https://dblp.org/rdf/schema#webpage> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://schema.org/url> .
+<https://dblp.org/rdf/schema#webpage> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.wikidata.org/entity/P2699> .
+<https://dblp.org/rdf/schema#webpage> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://xmlns.com/foaf/0.1/page> .
+<https://dblp.org/rdf/schema#archivedWebpage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#archivedWebpage> <http://www.w3.org/2000/01/rdf-schema#label> "archivedWebpage"@en .
+<https://dblp.org/rdf/schema#archivedWebpage> <http://www.w3.org/2000/01/rdf-schema#comment> "The URL of an archived web page about this item, which may no longer be available in the web."@en .
+<https://dblp.org/rdf/schema#archivedWebpage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Entity> .
+<https://dblp.org/rdf/schema#archivedWebpage> <http://www.w3.org/2000/01/rdf-schema#range> <http://xmlns.com/foaf/0.1/Document> .
+<https://dblp.org/rdf/schema#archivedWebpage> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#webpage> .
+<https://dblp.org/rdf/schema#wikipedia> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#wikipedia> <http://www.w3.org/2000/01/rdf-schema#label> "wikipedia"@en .
+<https://dblp.org/rdf/schema#wikipedia> <http://www.w3.org/2000/01/rdf-schema#comment> "The URL of an (English) Wikipedia article about this item."@en .
+<https://dblp.org/rdf/schema#wikipedia> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Entity> .
+<https://dblp.org/rdf/schema#wikipedia> <http://www.w3.org/2000/01/rdf-schema#range> <http://xmlns.com/foaf/0.1/Document> .
+<https://dblp.org/rdf/schema#wikipedia> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#webpage> .
+<https://dblp.org/rdf/schema#hasLocation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#hasLocation> <http://www.w3.org/2000/01/rdf-schema#label> "hasLocation"@en .
+<https://dblp.org/rdf/schema#hasLocation> <http://www.w3.org/2000/01/rdf-schema#comment> "A location of the entity."@en .
+<https://dblp.org/rdf/schema#hasLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Entity> .
+<https://dblp.org/rdf/schema#hasLocation> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Location> .
+<https://dblp.org/rdf/schema#note> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#note> <http://www.w3.org/2000/01/rdf-schema#label> "note"@en .
+<https://dblp.org/rdf/schema#note> <http://www.w3.org/2000/01/rdf-schema#comment> "An additional note about the entity."@en .
+<https://dblp.org/rdf/schema#note> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Entity> .
+<https://dblp.org/rdf/schema#note> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#Creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Creator> <http://www.w3.org/2000/01/rdf-schema#label> "Creator"@en .
+<https://dblp.org/rdf/schema#Creator> <http://www.w3.org/2000/01/rdf-schema#comment> "A creator of a publication."@en .
+<https://dblp.org/rdf/schema#Creator> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Entity> .
+<https://dblp.org/rdf/schema#Creator> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://id.loc.gov/ontologies/bibframe/Agent> .
+<https://dblp.org/rdf/schema#Creator> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://dbpedia.org/ontology/Agent> .
+<https://dblp.org/rdf/schema#Creator> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/dc/terms/Agent> .
+<https://dblp.org/rdf/schema#Creator> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://xmlns.com/foaf/0.1/Agent> .
+<https://dblp.org/rdf/schema#Creator> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.wikidata.org/entity/Q24229398> .
+<https://dblp.org/rdf/schema#AmbiguousCreator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#AmbiguousCreator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#AmbiguousCreator> <http://www.w3.org/2000/01/rdf-schema#label> "AmbiguousCreator"@en .
+<https://dblp.org/rdf/schema#AmbiguousCreator> <http://www.w3.org/2000/01/rdf-schema#comment> "Not an actual creator, but an ambiguous proxy for an unknown number of unrelated actual creators of the same name. Associated publications do not have their true creators determined yet."@en .
+<https://dblp.org/rdf/schema#AmbiguousCreator> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#AmbiguousCreator> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.wikidata.org/entity/Q48522> .
+<https://dblp.org/rdf/schema#Person> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Person> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Person> <http://www.w3.org/2000/01/rdf-schema#label> "Person"@en .
+<https://dblp.org/rdf/schema#Person> <http://www.w3.org/2000/01/rdf-schema#comment> "An actual person, who is a creator of a publication."@en .
+<https://dblp.org/rdf/schema#Person> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#Person> <http://www.w3.org/2002/07/owl#equivalentClass> <http://id.loc.gov/ontologies/bibframe/Person> .
+<https://dblp.org/rdf/schema#Person> <http://www.w3.org/2002/07/owl#equivalentClass> <http://dbpedia.org/ontology/Person> .
+<https://dblp.org/rdf/schema#Person> <http://www.w3.org/2002/07/owl#equivalentClass> <http://xmlns.com/foaf/0.1/Person> .
+<https://dblp.org/rdf/schema#Person> <http://www.w3.org/2002/07/owl#equivalentClass> <https://schema.org/Person> .
+<https://dblp.org/rdf/schema#Person> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.wikidata.org/entity/Q5> .
+<https://dblp.org/rdf/schema#Group> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Group> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Group> <http://www.w3.org/2000/01/rdf-schema#label> "Group"@en .
+<https://dblp.org/rdf/schema#Group> <http://www.w3.org/2000/01/rdf-schema#comment> "A creator alias used by a group or consortium of persons."@en .
+<https://dblp.org/rdf/schema#Group> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#Group> <http://www.w3.org/2002/07/owl#equivalentClass> <http://id.loc.gov/ontologies/bibframe/Organisation> .
+<https://dblp.org/rdf/schema#Group> <http://www.w3.org/2002/07/owl#equivalentClass> <http://dbpedia.org/ontology/Organisation> .
+<https://dblp.org/rdf/schema#Group> <http://www.w3.org/2002/07/owl#equivalentClass> <http://xmlns.com/foaf/0.1/Group> .
+<https://dblp.org/rdf/schema#Group> <http://www.w3.org/2002/07/owl#equivalentClass> <https://schema.org/Organization> .
+<https://dblp.org/rdf/schema#Group> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.wikidata.org/entity/Q43229> .
+<https://dblp.org/rdf/schema#orcid> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#orcid> <http://www.w3.org/2000/01/rdf-schema#label> "orcid"@en .
+<https://dblp.org/rdf/schema#orcid> <http://www.w3.org/2000/01/rdf-schema#comment> "An Open Researcher and Contributor ID."@en .
+<https://dblp.org/rdf/schema#orcid> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#orcid> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#anyUri> .
+<https://dblp.org/rdf/schema#orcid> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#identifier> .
+<https://dblp.org/rdf/schema#orcid> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/spar/datacite/orcid> .
+<https://dblp.org/rdf/schema#orcid> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://id.loc.gov/vocabulary/identifiers/orcid> .
+<https://dblp.org/rdf/schema#creatorName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#creatorName> <http://www.w3.org/2000/01/rdf-schema#label> "creatorName"@en .
+<https://dblp.org/rdf/schema#creatorName> <http://www.w3.org/2000/01/rdf-schema#comment> "The full name of the creator."@en .
+<https://dblp.org/rdf/schema#creatorName> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#creatorName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#creatorName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://xmlns.com/foaf/0.1/name> .
+<https://dblp.org/rdf/schema#creatorName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://schema.org/name> .
+<https://dblp.org/rdf/schema#creatorName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.wikidata.org/entity/P2561> .
+<https://dblp.org/rdf/schema#primaryCreatorName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#primaryCreatorName> <http://www.w3.org/2000/01/rdf-schema#label> "primaryCreatorName"@en .
+<https://dblp.org/rdf/schema#primaryCreatorName> <http://www.w3.org/2000/01/rdf-schema#comment> "The primary full name of the creator."@en .
+<https://dblp.org/rdf/schema#primaryCreatorName> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#primaryCreatorName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#primaryCreatorName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#creatorName> .
+<https://dblp.org/rdf/schema#primaryCreatorName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://dbpedia.org/ontology/commonName> .
+<https://dblp.org/rdf/schema#affiliatedWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#affiliatedWith> <http://www.w3.org/2000/01/rdf-schema#label> "affiliatedWith"@en .
+<https://dblp.org/rdf/schema#affiliatedWith> <http://www.w3.org/2000/01/rdf-schema#comment> "A (past or present) affiliation of the creator."@en .
+<https://dblp.org/rdf/schema#affiliatedWith> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#affiliatedWith> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#affiliatedWith> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://dbpedia.org/ontology/affiliation> .
+<https://dblp.org/rdf/schema#affiliatedWith> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://schema.org/affiliation> .
+<https://dblp.org/rdf/schema#affiliatedWith> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.wikidata.org/entity/P1416> .
+<https://dblp.org/rdf/schema#affiliatedWith> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#affiliates> .
+<https://dblp.org/rdf/schema#hasAffiliation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#hasAffiliation> <http://www.w3.org/2000/01/rdf-schema#label> "hasAffiliation"@en .
+<https://dblp.org/rdf/schema#hasAffiliation> <http://www.w3.org/2000/01/rdf-schema#comment> "A (past or present) affiliation that links this creator to an institution."@en .
+<https://dblp.org/rdf/schema#hasAffiliation> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#hasAffiliation> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Affiliation> .
+<https://dblp.org/rdf/schema#hasAffiliation> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#affiliationCreator> .
+<https://dblp.org/rdf/schema#affiliation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DeprecatedProperty> .
+<https://dblp.org/rdf/schema#affiliation> <http://www.w3.org/2000/01/rdf-schema#label> "affiliation"@en .
+<https://dblp.org/rdf/schema#affiliation> <http://www.w3.org/2000/01/rdf-schema#comment> "A (past or present) affiliation of the creator. DEPRECATED: dropped in favor of the much more expressive dblp:Affiliation entities"@en .
+<https://dblp.org/rdf/schema#affiliation> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#affiliation> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#affiliation> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#note> .
+<https://dblp.org/rdf/schema#affiliation> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://dbpedia.org/ontology/affiliation> .
+<https://dblp.org/rdf/schema#affiliation> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://schema.org/affiliation> .
+<https://dblp.org/rdf/schema#affiliation> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.wikidata.org/entity/P1416> .
+<https://dblp.org/rdf/schema#primaryAffiliation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DeprecatedProperty> .
+<https://dblp.org/rdf/schema#primaryAffiliation> <http://www.w3.org/2000/01/rdf-schema#label> "primaryAffiliation"@en .
+<https://dblp.org/rdf/schema#primaryAffiliation> <http://www.w3.org/2000/01/rdf-schema#comment> "The primary affiliation of the creator. DEPRECATED: dropped in favor of the much more expressive dblp:PrimaryAffiliation entities"@en .
+<https://dblp.org/rdf/schema#primaryAffiliation> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#primaryAffiliation> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#primaryAffiliation> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#affiliation> .
+<https://dblp.org/rdf/schema#awardWebpage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#awardWebpage> <http://www.w3.org/2000/01/rdf-schema#label> "awardwebpage"@en .
+<https://dblp.org/rdf/schema#awardWebpage> <http://www.w3.org/2000/01/rdf-schema#comment> "The URL of a web page about an award received by this creator."@en .
+<https://dblp.org/rdf/schema#awardWebpage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#awardWebpage> <http://www.w3.org/2000/01/rdf-schema#range> <http://xmlns.com/foaf/0.1/Document> .
+<https://dblp.org/rdf/schema#awardWebpage> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#webpage> .
+<https://dblp.org/rdf/schema#homepage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#homepage> <http://www.w3.org/2000/01/rdf-schema#label> "homepage"@en .
+<https://dblp.org/rdf/schema#homepage> <http://www.w3.org/2000/01/rdf-schema#comment> "The URL of an academic homepage of this creator."@en .
+<https://dblp.org/rdf/schema#homepage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#homepage> <http://www.w3.org/2000/01/rdf-schema#range> <http://xmlns.com/foaf/0.1/Document> .
+<https://dblp.org/rdf/schema#homepage> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#webpage> .
+<https://dblp.org/rdf/schema#homepage> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://xmlns.com/foaf/0.1/homepage> .
+<https://dblp.org/rdf/schema#homepage> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.wikidata.org/entity/P856> .
+<https://dblp.org/rdf/schema#primaryHomepage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#primaryHomepage> <http://www.w3.org/2000/01/rdf-schema#label> "primaryHomepage"@en .
+<https://dblp.org/rdf/schema#primaryHomepage> <http://www.w3.org/2000/01/rdf-schema#comment> "The primary URL of an academic homepage of this creator."@en .
+<https://dblp.org/rdf/schema#primaryHomepage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#primaryHomepage> <http://www.w3.org/2000/01/rdf-schema#range> <http://xmlns.com/foaf/0.1/Document> .
+<https://dblp.org/rdf/schema#primaryHomepage> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#homepage> .
+<https://dblp.org/rdf/schema#creatorOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#creatorOf> <http://www.w3.org/2000/01/rdf-schema#label> "creatorOf"@en .
+<https://dblp.org/rdf/schema#creatorOf> <http://www.w3.org/2000/01/rdf-schema#comment> "The creator of the publication."@en .
+<https://dblp.org/rdf/schema#creatorOf> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#creatorOf> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#creatorOf> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#createdBy> .
+<https://dblp.org/rdf/schema#creatorOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://xmlns.com/foaf/0.1/made> .
+<https://dblp.org/rdf/schema#authorOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#authorOf> <http://www.w3.org/2000/01/rdf-schema#label> "authorOf"@en .
+<https://dblp.org/rdf/schema#authorOf> <http://www.w3.org/2000/01/rdf-schema#comment> "The creator is the author of the publication."@en .
+<https://dblp.org/rdf/schema#authorOf> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#authorOf> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#authorOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#creatorOf> .
+<https://dblp.org/rdf/schema#authorOf> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#authoredBy> .
+<https://dblp.org/rdf/schema#editorOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#editorOf> <http://www.w3.org/2000/01/rdf-schema#label> "editorOf"@en .
+<https://dblp.org/rdf/schema#editorOf> <http://www.w3.org/2000/01/rdf-schema#comment> "The creator is the editor of the publication."@en .
+<https://dblp.org/rdf/schema#editorOf> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#editorOf> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#editorOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#creatorOf> .
+<https://dblp.org/rdf/schema#editorOf> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#editedBy> .
+<https://dblp.org/rdf/schema#coCreatorWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#coCreatorWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty> .
+<https://dblp.org/rdf/schema#coCreatorWith> <http://www.w3.org/2000/01/rdf-schema#label> "coCreatorWith"@en .
+<https://dblp.org/rdf/schema#coCreatorWith> <http://www.w3.org/2000/01/rdf-schema#comment> "The creator is co-creator with the other creator."@en .
+<https://dblp.org/rdf/schema#coCreatorWith> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#coCreatorWith> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#coCreatorWith> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://xmlns.com/foaf/0.1/knows> .
+<https://dblp.org/rdf/schema#coAuthorWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#coAuthorWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty> .
+<https://dblp.org/rdf/schema#coAuthorWith> <http://www.w3.org/2000/01/rdf-schema#label> "coAuthorWith"@en .
+<https://dblp.org/rdf/schema#coAuthorWith> <http://www.w3.org/2000/01/rdf-schema#comment> "The creator is co-author with the other creator."@en .
+<https://dblp.org/rdf/schema#coAuthorWith> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#coAuthorWith> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#coAuthorWith> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#coCreatorWith> .
+<https://dblp.org/rdf/schema#coEditorWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#coEditorWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty> .
+<https://dblp.org/rdf/schema#coEditorWith> <http://www.w3.org/2000/01/rdf-schema#label> "coEditorWith"@en .
+<https://dblp.org/rdf/schema#coEditorWith> <http://www.w3.org/2000/01/rdf-schema#comment> "The creator is co-editor with the other creator."@en .
+<https://dblp.org/rdf/schema#coEditorWith> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#coEditorWith> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#coEditorWith> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#coCreatorWith> .
+<https://dblp.org/rdf/schema#homonymousCreator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#homonymousCreator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty> .
+<https://dblp.org/rdf/schema#homonymousCreator> <http://www.w3.org/2000/01/rdf-schema#label> "homonymousCreator"@en .
+<https://dblp.org/rdf/schema#homonymousCreator> <http://www.w3.org/2000/01/rdf-schema#comment> "This creator shares a homonymous name with the other creator."@en .
+<https://dblp.org/rdf/schema#homonymousCreator> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#homonymousCreator> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#possibleActualCreator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#possibleActualCreator> <http://www.w3.org/2000/01/rdf-schema#label> "possibleActualCreator"@en .
+<https://dblp.org/rdf/schema#possibleActualCreator> <http://www.w3.org/2000/01/rdf-schema#comment> "This ambiguous creator may be (or may be not) just a disambiguation proxy for the other creator. Further actual creator candidates are possible."@en .
+<https://dblp.org/rdf/schema#possibleActualCreator> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#AmbiguousCreator> .
+<https://dblp.org/rdf/schema#possibleActualCreator> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#possibleActualCreator> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#proxyAmbiguousCreator> .
+<https://dblp.org/rdf/schema#possibleActualCreator> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#homonymousCreator> .
+<https://dblp.org/rdf/schema#proxyAmbiguousCreator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#proxyAmbiguousCreator> <http://www.w3.org/2000/01/rdf-schema#label> "proxyAmbiguousCreator"@en .
+<https://dblp.org/rdf/schema#proxyAmbiguousCreator> <http://www.w3.org/2000/01/rdf-schema#comment> "This creator (and any of her fellow homonymous creators) is also represented by the given ambiguous creator in cases where the authorship of a publication is undetermined."@en .
+<https://dblp.org/rdf/schema#proxyAmbiguousCreator> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#proxyAmbiguousCreator> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#AmbiguousCreator> .
+<https://dblp.org/rdf/schema#proxyAmbiguousCreator> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#homonymousCreator> .
+<https://dblp.org/rdf/schema#proxyAmbiguousCreator> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#possibleActualCreator> .
+<https://dblp.org/rdf/schema#Signature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Signature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Signature> <http://www.w3.org/2000/01/rdf-schema#label> "Signature"@en .
+<https://dblp.org/rdf/schema#Signature> <http://www.w3.org/2000/01/rdf-schema#comment> "The information that links a publication to a creator."@en .
+<https://dblp.org/rdf/schema#AuthorSignature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#AuthorSignature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#AuthorSignature> <http://www.w3.org/2000/01/rdf-schema#label> "AuthorSignature"@en .
+<https://dblp.org/rdf/schema#AuthorSignature> <http://www.w3.org/2000/01/rdf-schema#comment> "The information that links a publication to an author."@en .
+<https://dblp.org/rdf/schema#AuthorSignature> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Signature> .
+<https://dblp.org/rdf/schema#EditorSignature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#EditorSignature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#EditorSignature> <http://www.w3.org/2000/01/rdf-schema#label> "EditorSignature"@en .
+<https://dblp.org/rdf/schema#EditorSignature> <http://www.w3.org/2000/01/rdf-schema#comment> "The information that links a publication to an editor."@en .
+<https://dblp.org/rdf/schema#EditorSignature> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Signature> .
+<https://dblp.org/rdf/schema#signatureCreator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#signatureCreator> <http://www.w3.org/2000/01/rdf-schema#label> "signatureCreator"@en .
+<https://dblp.org/rdf/schema#signatureCreator> <http://www.w3.org/2000/01/rdf-schema#comment> "A linked creator of the publication."@en .
+<https://dblp.org/rdf/schema#signatureCreator> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Signature> .
+<https://dblp.org/rdf/schema#signatureCreator> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#signatureDblpName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#signatureDblpName> <http://www.w3.org/2000/01/rdf-schema#label> "signatureDblpName"@en .
+<https://dblp.org/rdf/schema#signatureDblpName> <http://www.w3.org/2000/01/rdf-schema#comment> "A dblp name (including any possible trailing homonym number) that links the publication to a creator."@en .
+<https://dblp.org/rdf/schema#signatureDblpName> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Signature> .
+<https://dblp.org/rdf/schema#signatureDblpName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#signatureInstitution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#signatureInstitution> <http://www.w3.org/2000/01/rdf-schema#label> "signatureInstitution"@en .
+<https://dblp.org/rdf/schema#signatureInstitution> <http://www.w3.org/2000/01/rdf-schema#comment> "An affiliated institution of the linked creator."@en .
+<https://dblp.org/rdf/schema#signatureInstitution> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Signature> .
+<https://dblp.org/rdf/schema#signatureInstitution> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#signatureInstitutionRawString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#signatureInstitutionRawString> <http://www.w3.org/2000/01/rdf-schema#label> "signatureInstitutionRawString"@en .
+<https://dblp.org/rdf/schema#signatureInstitutionRawString> <http://www.w3.org/2000/01/rdf-schema#comment> "A raw (and not necessarily well-structured) affiliation string that describes the institution of the linked creator."@en .
+<https://dblp.org/rdf/schema#signatureInstitutionRawString> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Signature> .
+<https://dblp.org/rdf/schema#signatureInstitutionRawString> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#signatureOrcid> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#signatureOrcid> <http://www.w3.org/2000/01/rdf-schema#label> "signatureOrcid"@en .
+<https://dblp.org/rdf/schema#signatureOrcid> <http://www.w3.org/2000/01/rdf-schema#comment> "An ORCID that links the publication to a creator."@en .
+<https://dblp.org/rdf/schema#signatureOrcid> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Signature> .
+<https://dblp.org/rdf/schema#signatureOrcid> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#anyUri> .
+<https://dblp.org/rdf/schema#signatureOrdinal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#signatureOrdinal> <http://www.w3.org/2000/01/rdf-schema#label> "signatureOrdinal"@en .
+<https://dblp.org/rdf/schema#signatureOrdinal> <http://www.w3.org/2000/01/rdf-schema#comment> "The ordinal number of this signature for the publication, starting with 1."@en .
+<https://dblp.org/rdf/schema#signatureOrdinal> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Signature> .
+<https://dblp.org/rdf/schema#signatureOrdinal> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://dblp.org/rdf/schema#signaturePublication> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#signaturePublication> <http://www.w3.org/2000/01/rdf-schema#label> "signaturePublication"@en .
+<https://dblp.org/rdf/schema#signaturePublication> <http://www.w3.org/2000/01/rdf-schema#comment> "The publication of this signature."@en .
+<https://dblp.org/rdf/schema#signaturePublication> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Signature> .
+<https://dblp.org/rdf/schema#signaturePublication> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#signaturePublication> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#hasSignature> .
+<https://dblp.org/rdf/schema#Publication> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Publication> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Publication> <http://www.w3.org/2000/01/rdf-schema#label> "Publication"@en .
+<https://dblp.org/rdf/schema#Publication> <http://www.w3.org/2000/01/rdf-schema#comment> "A publication."@en .
+<https://dblp.org/rdf/schema#Publication> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Entity> .
+<https://dblp.org/rdf/schema#Publication> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://id.loc.gov/ontologies/bibframe/Work> .
+<https://dblp.org/rdf/schema#Publication> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://dbpedia.org/ontology/WrittenWork> .
+<https://dblp.org/rdf/schema#Publication> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/dc/terms/BibliographicResource> .
+<https://dblp.org/rdf/schema#Publication> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/ontology/bibo/Document> .
+<https://dblp.org/rdf/schema#Publication> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://xmlns.com/foaf/0.1/Document> .
+<https://dblp.org/rdf/schema#Publication> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/CreativeWork> .
+<https://dblp.org/rdf/schema#Publication> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.wikidata.org/entity/Q591041> .
+<https://dblp.org/rdf/schema#Book> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Book> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Book> <http://www.w3.org/2000/01/rdf-schema#label> "Book"@en .
+<https://dblp.org/rdf/schema#Book> <http://www.w3.org/2000/01/rdf-schema#comment> "A book or a thesis."@en .
+<https://dblp.org/rdf/schema#Book> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#Book> <http://www.w3.org/2002/07/owl#equivalentClass> <http://dbpedia.org/ontology/Book> .
+<https://dblp.org/rdf/schema#Book> <http://www.w3.org/2002/07/owl#equivalentClass> <https://schema.org/Book> .
+<https://dblp.org/rdf/schema#Book> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.wikidata.org/entity/Q571> .
+<https://dblp.org/rdf/schema#Book> <http://www.w3.org/2002/07/owl#equivalentClass> <http://purl.org/ontology/bibo/Book> .
+<https://dblp.org/rdf/schema#Article> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Article> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Article> <http://www.w3.org/2000/01/rdf-schema#label> "Article"@en .
+<https://dblp.org/rdf/schema#Article> <http://www.w3.org/2000/01/rdf-schema#comment> "A journal article."@en .
+<https://dblp.org/rdf/schema#Article> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#Article> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/Article> .
+<https://dblp.org/rdf/schema#Article> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.wikidata.org/entity/Q13442814> .
+<https://dblp.org/rdf/schema#Article> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/ontology/bibo/AcademicArticle> .
+<https://dblp.org/rdf/schema#Article> <http://www.w3.org/2002/07/owl#equivalentClass> <http://dbpedia.org/ontology/Article> .
+<https://dblp.org/rdf/schema#Inproceedings> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Inproceedings> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Inproceedings> <http://www.w3.org/2000/01/rdf-schema#label> "Inproceedings"@en .
+<https://dblp.org/rdf/schema#Inproceedings> <http://www.w3.org/2000/01/rdf-schema#comment> "A conference or workshop paper."@en .
+<https://dblp.org/rdf/schema#Inproceedings> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#Inproceedings> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/Chapter> .
+<https://dblp.org/rdf/schema#Inproceedings> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.wikidata.org/entity/Q13442814> .
+<https://dblp.org/rdf/schema#Inproceedings> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/ontology/bibo/AcademicArticle> .
+<https://dblp.org/rdf/schema#Incollection> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Incollection> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Incollection> <http://www.w3.org/2000/01/rdf-schema#label> "Incollection"@en .
+<https://dblp.org/rdf/schema#Incollection> <http://www.w3.org/2000/01/rdf-schema#comment> "A part/chapter in a book or a collection."@en .
+<https://dblp.org/rdf/schema#Incollection> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#Incollection> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/Chapter> .
+<https://dblp.org/rdf/schema#Incollection> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.wikidata.org/entity/Q13442814> .
+<https://dblp.org/rdf/schema#Incollection> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/ontology/bibo/AcademicArticle> .
+<https://dblp.org/rdf/schema#Editorship> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Editorship> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Editorship> <http://www.w3.org/2000/01/rdf-schema#label> "Editorship"@en .
+<https://dblp.org/rdf/schema#Editorship> <http://www.w3.org/2000/01/rdf-schema#comment> "An edited publication."@en .
+<https://dblp.org/rdf/schema#Editorship> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#Reference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Reference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Reference> <http://www.w3.org/2000/01/rdf-schema#label> "Reference"@en .
+<https://dblp.org/rdf/schema#Reference> <http://www.w3.org/2000/01/rdf-schema#comment> "A reference work entry."@en .
+<https://dblp.org/rdf/schema#Reference> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#Reference> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.wikidata.org/entity/Q10389811> .
+<https://dblp.org/rdf/schema#Reference> <http://www.w3.org/2002/07/owl#equivalentClass> <http://purl.org/ontology/bibo/ReferenceSource> .
+<https://dblp.org/rdf/schema#Data> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Data> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Data> <http://www.w3.org/2000/01/rdf-schema#label> "Data"@en .
+<https://dblp.org/rdf/schema#Data> <http://www.w3.org/2000/01/rdf-schema#comment> "Research data or artifacts."@en .
+<https://dblp.org/rdf/schema#Data> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#Data> <http://www.w3.org/2002/07/owl#equivalentClass> <https://schema.org/Dataset> .
+<https://dblp.org/rdf/schema#Data> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.wikidata.org/entity/Q17051824> .
+<https://dblp.org/rdf/schema#Informal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Informal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Informal> <http://www.w3.org/2000/01/rdf-schema#label> "Informal"@en .
+<https://dblp.org/rdf/schema#Informal> <http://www.w3.org/2000/01/rdf-schema#comment> "An informal or other publication."@en .
+<https://dblp.org/rdf/schema#Informal> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#Informal> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.wikidata.org/entity/Q1148359> .
+<https://dblp.org/rdf/schema#Withdrawn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Withdrawn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Withdrawn> <http://www.w3.org/2000/01/rdf-schema#label> "Withdrawn"@en .
+<https://dblp.org/rdf/schema#Withdrawn> <http://www.w3.org/2000/01/rdf-schema#comment> "A withdrawn publication item."@en .
+<https://dblp.org/rdf/schema#Withdrawn> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#Withdrawn> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.wikidata.org/entity/Q45182324> .
+<https://dblp.org/rdf/schema#doi> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#doi> <http://www.w3.org/2000/01/rdf-schema#label> "doi"@en .
+<https://dblp.org/rdf/schema#doi> <http://www.w3.org/2000/01/rdf-schema#comment> "A Digital Object Identifier."@en .
+<https://dblp.org/rdf/schema#doi> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#doi> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#anyUri> .
+<https://dblp.org/rdf/schema#doi> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#identifier> .
+<https://dblp.org/rdf/schema#doi> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/spar/datacite/doi> .
+<https://dblp.org/rdf/schema#doi> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://id.loc.gov/vocabulary/identifiers/doi> .
+<https://dblp.org/rdf/schema#isbn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#isbn> <http://www.w3.org/2000/01/rdf-schema#label> "isbn"@en .
+<https://dblp.org/rdf/schema#isbn> <http://www.w3.org/2000/01/rdf-schema#comment> "An International Standard Book Number."@en .
+<https://dblp.org/rdf/schema#isbn> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#isbn> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#anyUri> .
+<https://dblp.org/rdf/schema#isbn> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#identifier> .
+<https://dblp.org/rdf/schema#isbn> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/spar/datacite/isbn> .
+<https://dblp.org/rdf/schema#isbn> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://id.loc.gov/vocabulary/identifiers/isbn> .
+<https://dblp.org/rdf/schema#omid> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#omid> <http://www.w3.org/2000/01/rdf-schema#label> "omid"@en .
+<https://dblp.org/rdf/schema#omid> <http://www.w3.org/2000/01/rdf-schema#comment> "An OpenCitations Meta Identifier."@en .
+<https://dblp.org/rdf/schema#omid> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#omid> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#anyUri> .
+<https://dblp.org/rdf/schema#omid> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#identifier> .
+<https://dblp.org/rdf/schema#omid> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/spar/datacite/omid> .
+<https://dblp.org/rdf/schema#title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#title> <http://www.w3.org/2000/01/rdf-schema#label> "title"@en .
+<https://dblp.org/rdf/schema#title> <http://www.w3.org/2000/01/rdf-schema#comment> "The title of the publication."@en .
+<https://dblp.org/rdf/schema#title> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#title> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#title> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://purl.org/dc/elements/1.1/title> .
+<https://dblp.org/rdf/schema#title> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://schema.org/name> .
+<https://dblp.org/rdf/schema#title> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/dc/terms/title> .
+<https://dblp.org/rdf/schema#title> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.wikidata.org/entity/P1476> .
+<https://dblp.org/rdf/schema#bibtexType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#bibtexType> <http://www.w3.org/2000/01/rdf-schema#label> "bibtexType"@en .
+<https://dblp.org/rdf/schema#bibtexType> <http://www.w3.org/2000/01/rdf-schema#comment> "The bibtex type of the publication, e.g. book, inproceedings, etc."@en .
+<https://dblp.org/rdf/schema#bibtexType> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#bibtexType> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.org/net/nknouf/ns/bibtex#Entry> .
+<https://dblp.org/rdf/schema#createdBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#createdBy> <http://www.w3.org/2000/01/rdf-schema#label> "createdBy"@en .
+<https://dblp.org/rdf/schema#createdBy> <http://www.w3.org/2000/01/rdf-schema#comment> "The publication is created by the creator."@en .
+<https://dblp.org/rdf/schema#createdBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#createdBy> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#createdBy> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://purl.org/dc/elements/1.1/creator> .
+<https://dblp.org/rdf/schema#createdBy> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://xmlns.com/foaf/0.1/maker> .
+<https://dblp.org/rdf/schema#createdBy> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#creatorOf> .
+<https://dblp.org/rdf/schema#createdBy> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/dc/terms/creator> .
+<https://dblp.org/rdf/schema#createdBy> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://id.loc.gov/vocabulary/relators/cre> .
+<https://dblp.org/rdf/schema#createdBy> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://schema.org/creator> .
+<https://dblp.org/rdf/schema#createdBy> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.wikidata.org/entity/P170> .
+<https://dblp.org/rdf/schema#authoredBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#authoredBy> <http://www.w3.org/2000/01/rdf-schema#label> "authoredBy"@en .
+<https://dblp.org/rdf/schema#authoredBy> <http://www.w3.org/2000/01/rdf-schema#comment> "The publication is authored by the creator."@en .
+<https://dblp.org/rdf/schema#authoredBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#authoredBy> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#authoredBy> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#createdBy> .
+<https://dblp.org/rdf/schema#authoredBy> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#authorOf> .
+<https://dblp.org/rdf/schema#authoredBy> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://dbpedia.org/ontology/author> .
+<https://dblp.org/rdf/schema#authoredBy> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://id.loc.gov/vocabulary/relators/aut> .
+<https://dblp.org/rdf/schema#authoredBy> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://schema.org/author> .
+<https://dblp.org/rdf/schema#authoredBy> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.wikidata.org/entity/P50> .
+<https://dblp.org/rdf/schema#editedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#editedBy> <http://www.w3.org/2000/01/rdf-schema#label> "editedBy"@en .
+<https://dblp.org/rdf/schema#editedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "The publication is edited by the creator."@en .
+<https://dblp.org/rdf/schema#editedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#editedBy> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#editedBy> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#createdBy> .
+<https://dblp.org/rdf/schema#editedBy> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#editorOf> .
+<https://dblp.org/rdf/schema#editedBy> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://dbpedia.org/ontology/editor> .
+<https://dblp.org/rdf/schema#editedBy> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://id.loc.gov/vocabulary/relators/edt> .
+<https://dblp.org/rdf/schema#editedBy> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://schema.org/editor> .
+<https://dblp.org/rdf/schema#editedBy> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.wikidata.org/entity/P98> .
+<https://dblp.org/rdf/schema#editedBy> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/ontology/bibo/editor> .
+<https://dblp.org/rdf/schema#numberOfCreators> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#numberOfCreators> <http://www.w3.org/2000/01/rdf-schema#label> "numberOfCreators"@en .
+<https://dblp.org/rdf/schema#numberOfCreators> <http://www.w3.org/2000/01/rdf-schema#comment> "The number of creators who created this publication."@en .
+<https://dblp.org/rdf/schema#numberOfCreators> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#numberOfCreators> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://dblp.org/rdf/schema#hasSignature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#hasSignature> <http://www.w3.org/2000/01/rdf-schema#label> "hasSignature"@en .
+<https://dblp.org/rdf/schema#hasSignature> <http://www.w3.org/2000/01/rdf-schema#comment> "A signature that links this publication to an creator."@en .
+<https://dblp.org/rdf/schema#hasSignature> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#hasSignature> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Signature> .
+<https://dblp.org/rdf/schema#hasSignature> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#signaturePublication> .
+<https://dblp.org/rdf/schema#documentPage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#documentPage> <http://www.w3.org/2000/01/rdf-schema#label> "documentPage"@en .
+<https://dblp.org/rdf/schema#documentPage> <http://www.w3.org/2000/01/rdf-schema#comment> "The URL of the electronic edition of the publication."@en .
+<https://dblp.org/rdf/schema#documentPage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#documentPage> <http://www.w3.org/2000/01/rdf-schema#range> <http://xmlns.com/foaf/0.1/Document> .
+<https://dblp.org/rdf/schema#documentPage> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#webpage> .
+<https://dblp.org/rdf/schema#documentPage> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://id.loc.gov/ontologies/bibframe/electronicLocator> .
+<https://dblp.org/rdf/schema#documentPage> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/ontology/bibo/uri> .
+<https://dblp.org/rdf/schema#primaryDocumentPage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#primaryDocumentPage> <http://www.w3.org/2000/01/rdf-schema#label> "primaryDocumentPage"@en .
+<https://dblp.org/rdf/schema#primaryDocumentPage> <http://www.w3.org/2000/01/rdf-schema#comment> "The primary URL of the electronic edition of the publication."@en .
+<https://dblp.org/rdf/schema#primaryDocumentPage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#primaryDocumentPage> <http://www.w3.org/2000/01/rdf-schema#range> <http://xmlns.com/foaf/0.1/Document> .
+<https://dblp.org/rdf/schema#primaryDocumentPage> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#documentPage> .
+<https://dblp.org/rdf/schema#listedOnTocPage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#listedOnTocPage> <http://www.w3.org/2000/01/rdf-schema#label> "listedOnTocPage"@en .
+<https://dblp.org/rdf/schema#listedOnTocPage> <http://www.w3.org/2000/01/rdf-schema#comment> "The url of the dblp table of contents page listing this publication."@en .
+<https://dblp.org/rdf/schema#listedOnTocPage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#listedOnTocPage> <http://www.w3.org/2000/01/rdf-schema#range> <http://xmlns.com/foaf/0.1/Document> .
+<https://dblp.org/rdf/schema#publishedInStream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#publishedInStream> <http://www.w3.org/2000/01/rdf-schema#label> "publishedInStream"@en .
+<https://dblp.org/rdf/schema#publishedInStream> <http://www.w3.org/2000/01/rdf-schema#comment> "The conference series, the journal, or the repository in which the publication has been published."@en .
+<https://dblp.org/rdf/schema#publishedInStream> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#publishedInStream> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#publishedInStream> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://schema.org/isPartOf> .
+<https://dblp.org/rdf/schema#publishedInStream> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.wikidata.org/entity/P1433> .
+<https://dblp.org/rdf/schema#publishedIn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DeprecatedProperty> .
+<https://dblp.org/rdf/schema#publishedIn> <http://www.w3.org/2000/01/rdf-schema#label> "publishedIn"@en .
+<https://dblp.org/rdf/schema#publishedIn> <http://www.w3.org/2000/01/rdf-schema#comment> "The name of the series, the journal, or the book in which the publication has been published. DEPRECATED: dropped in favor of dblp:publishedInStream and the much more expressive dblp:Stream entities"@en .
+<https://dblp.org/rdf/schema#publishedIn> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#publishedIn> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#publishedIn> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://schema.org/isPartOf> .
+<https://dblp.org/rdf/schema#publishedIn> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.wikidata.org/entity/P1433> .
+<https://dblp.org/rdf/schema#publishedInSeries> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DeprecatedProperty> .
+<https://dblp.org/rdf/schema#publishedInSeries> <http://www.w3.org/2000/01/rdf-schema#label> "publishedInSeries"@en .
+<https://dblp.org/rdf/schema#publishedInSeries> <http://www.w3.org/2000/01/rdf-schema#comment> "The name of the series in which the publication has been published. DEPRECATED: dropped in favor of dblp:publishedInStream and the much more expressive dblp:Series entities"@en .
+<https://dblp.org/rdf/schema#publishedInSeries> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#publishedInSeries> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#publishedInSeries> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#publishedIn> .
+<https://dblp.org/rdf/schema#publishedInSeriesVolume> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#publishedInSeriesVolume> <http://www.w3.org/2000/01/rdf-schema#label> "publishedInSeriesVolume"@en .
+<https://dblp.org/rdf/schema#publishedInSeriesVolume> <http://www.w3.org/2000/01/rdf-schema#comment> "The volume of the series in which the publication has been published. (Remark: This is currently an intermediate property that will be removed once table of contents are modelled as proper entities.)"@en .
+<https://dblp.org/rdf/schema#publishedInSeriesVolume> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#publishedInSeriesVolume> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#publishedInSeriesVolume> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://schema.org/volumeNumber> .
+<https://dblp.org/rdf/schema#publishedInSeriesVolume> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.wikidata.org/entity/P478> .
+<https://dblp.org/rdf/schema#publishedInSeriesVolume> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/ontology/bibo/volume> .
+<https://dblp.org/rdf/schema#publishedInJournal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DeprecatedProperty> .
+<https://dblp.org/rdf/schema#publishedInJournal> <http://www.w3.org/2000/01/rdf-schema#label> "publishedInJournal"@en .
+<https://dblp.org/rdf/schema#publishedInJournal> <http://www.w3.org/2000/01/rdf-schema#comment> "The name of the journal in which the publication has been published. DEPRECATED: dropped in favor of dblp:publishedInStream and the much more expressive dblp:Journal entities"@en .
+<https://dblp.org/rdf/schema#publishedInJournal> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#publishedInJournal> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#publishedInJournal> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#publishedIn> .
+<https://dblp.org/rdf/schema#publishedInJournalVolume> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#publishedInJournalVolume> <http://www.w3.org/2000/01/rdf-schema#label> "publishedInJournalVolume"@en .
+<https://dblp.org/rdf/schema#publishedInJournalVolume> <http://www.w3.org/2000/01/rdf-schema#comment> "The volume of the journal in which the publication has been published. (Remark: This is currently an intermediate property that will be removed once table of contents are modelled as proper entities.)"@en .
+<https://dblp.org/rdf/schema#publishedInJournalVolume> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#publishedInJournalVolume> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#publishedInJournalVolume> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://schema.org/volumeNumber> .
+<https://dblp.org/rdf/schema#publishedInJournalVolume> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.wikidata.org/entity/P478> .
+<https://dblp.org/rdf/schema#publishedInJournalVolume> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/ontology/bibo/volume> .
+<https://dblp.org/rdf/schema#publishedInJournalVolumeIssue> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#publishedInJournalVolumeIssue> <http://www.w3.org/2000/01/rdf-schema#label> "publishedInJournalIssue"@en .
+<https://dblp.org/rdf/schema#publishedInJournalVolumeIssue> <http://www.w3.org/2000/01/rdf-schema#comment> "The issue of the journal in which the publication has been published. (Remark: This is currently an intermediate property that will be removed once table of contents are modelled as proper entities.)"@en .
+<https://dblp.org/rdf/schema#publishedInJournalVolumeIssue> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#publishedInJournalVolumeIssue> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#publishedInJournalVolumeIssue> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://schema.org/issueNumber> .
+<https://dblp.org/rdf/schema#publishedInJournalVolumeIssue> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.wikidata.org/entity/P433> .
+<https://dblp.org/rdf/schema#publishedInJournalVolumeIssue> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/ontology/bibo/issue> .
+<https://dblp.org/rdf/schema#publishedInBook> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#publishedInBook> <http://www.w3.org/2000/01/rdf-schema#label> "publishedInBook"@en .
+<https://dblp.org/rdf/schema#publishedInBook> <http://www.w3.org/2000/01/rdf-schema#comment> "The name of the book in which the publication has been published. (Remark: This is currently an intermediate property that will be removed once table of contents are modelled as proper entities.)"@en .
+<https://dblp.org/rdf/schema#publishedInBook> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#publishedInBook> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#publishedInBook> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#publishedIn> .
+<https://dblp.org/rdf/schema#publishedInBookChapter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#publishedInBookChapter> <http://www.w3.org/2000/01/rdf-schema#label> "publishedInBookChapter"@en .
+<https://dblp.org/rdf/schema#publishedInBookChapter> <http://www.w3.org/2000/01/rdf-schema#comment> "The chapter of the book in which the publication has been published. (Remark: This is currently an intermediate property that will be removed once table of contents are modelled as proper entities.)"@en .
+<https://dblp.org/rdf/schema#publishedInBookChapter> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#publishedInBookChapter> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#publishedInBookChapter> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://schema.org/position> .
+<https://dblp.org/rdf/schema#publishedInBookChapter> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.wikidata.org/entity/P792> .
+<https://dblp.org/rdf/schema#publishedInBookChapter> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/ontology/bibo/chapter> .
+<https://dblp.org/rdf/schema#publicationNumber> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#publicationNumber> <http://www.w3.org/2000/01/rdf-schema#label> "publicationNumber"@en .
+<https://dblp.org/rdf/schema#publicationNumber> <http://www.w3.org/2000/01/rdf-schema#comment> "The identifier or number of a publication within an issue or volume. This number may replace the page numbers, but this is not mandatory."@en .
+<https://dblp.org/rdf/schema#publicationNumber> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#publicationNumber> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#publicationNumber> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.wikidata.org/entity/P2322> .
+<https://dblp.org/rdf/schema#publicationNumber> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/ontology/bibo/number> .
+<https://dblp.org/rdf/schema#pagination> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#pagination> <http://www.w3.org/2000/01/rdf-schema#label> "pagination"@en .
+<https://dblp.org/rdf/schema#pagination> <http://www.w3.org/2000/01/rdf-schema#comment> "The page numbers where the publication can be found, or just the number of pages if a publication number is also present."@en .
+<https://dblp.org/rdf/schema#pagination> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#pagination> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#pagination> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://schema.org/pagination> .
+<https://dblp.org/rdf/schema#pagination> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.wikidata.org/entity/P304> .
+<https://dblp.org/rdf/schema#pagination> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/ontology/bibo/pages> .
+<https://dblp.org/rdf/schema#yearOfEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#yearOfEvent> <http://www.w3.org/2000/01/rdf-schema#label> "yearOfEvent"@en .
+<https://dblp.org/rdf/schema#yearOfEvent> <http://www.w3.org/2000/01/rdf-schema#comment> "The year associated with the conference or workshop at which the publication was presented."@en .
+<https://dblp.org/rdf/schema#yearOfEvent> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#yearOfEvent> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#gYear> .
+<https://dblp.org/rdf/schema#yearOfPublication> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#yearOfPublication> <http://www.w3.org/2000/01/rdf-schema#label> "yearOfPublication"@en .
+<https://dblp.org/rdf/schema#yearOfPublication> <http://www.w3.org/2000/01/rdf-schema#comment> "The year the publication's issue or volume has been published."@en .
+<https://dblp.org/rdf/schema#yearOfPublication> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#yearOfPublication> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#gYear> .
+<https://dblp.org/rdf/schema#yearOfPublication> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://dbpedia.org/ontology/publicationDate> .
+<https://dblp.org/rdf/schema#yearOfPublication> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/dc/terms/issued> .
+<https://dblp.org/rdf/schema#yearOfPublication> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://schema.org/publication> .
+<https://dblp.org/rdf/schema#yearOfPublication> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.wikidata.org/entity/P577> .
+<https://dblp.org/rdf/schema#monthOfPublication> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#monthOfPublication> <http://www.w3.org/2000/01/rdf-schema#label> "monthOfPublication"@en .
+<https://dblp.org/rdf/schema#monthOfPublication> <http://www.w3.org/2000/01/rdf-schema#comment> "The month the publication has been published."@en .
+<https://dblp.org/rdf/schema#monthOfPublication> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#monthOfPublication> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#gMonth> .
+<https://dblp.org/rdf/schema#monthOfPublication> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.wikidata.org/entity/P2922> .
+<https://dblp.org/rdf/schema#publishedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#publishedBy> <http://www.w3.org/2000/01/rdf-schema#label> "publishedBy"@en .
+<https://dblp.org/rdf/schema#publishedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "The publisher of the publication. (Remark: This property currently just gives literal xsd:string values until publishers are modelled as proper entities.)"@en .
+<https://dblp.org/rdf/schema#publishedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#publishedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#publishedBy> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://purl.org/dc/elements/1.1/publisher> .
+<https://dblp.org/rdf/schema#publishedBy> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/dc/terms/publisher> .
+<https://dblp.org/rdf/schema#publishedBy> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://schema.org/publisher> .
+<https://dblp.org/rdf/schema#publishedBy> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.wikidata.org/entity/P123> .
+<https://dblp.org/rdf/schema#publishersAddress> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#publishersAddress> <http://www.w3.org/2000/01/rdf-schema#label> "publishersAddress"@en .
+<https://dblp.org/rdf/schema#publishersAddress> <http://www.w3.org/2000/01/rdf-schema#comment> "The address of the publisher. (Remark: This is currently an intermediate property that will be removed once publishers are modelled as proper entities.)"@en .
+<https://dblp.org/rdf/schema#publishersAddress> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#publishersAddress> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#thesisAcceptedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#thesisAcceptedBy> <http://www.w3.org/2000/01/rdf-schema#label> "thesisAcceptedBy"@en .
+<https://dblp.org/rdf/schema#thesisAcceptedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "The institution where the publication (typically a thesis) has been accepted."@en .
+<https://dblp.org/rdf/schema#thesisAcceptedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#thesisAcceptedBy> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#thesisAcceptedBySchool> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#thesisAcceptedBySchool> <http://www.w3.org/2000/01/rdf-schema#label> "thesisAcceptedBySchool"@en .
+<https://dblp.org/rdf/schema#thesisAcceptedBySchool> <http://www.w3.org/2000/01/rdf-schema#comment> "The raw string description of the school where the publication (typically a thesis) has been accepted."@en .
+<https://dblp.org/rdf/schema#thesisAcceptedBySchool> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#thesisAcceptedBySchool> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#publishedAsPartOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#publishedAsPartOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#TransitiveProperty> .
+<https://dblp.org/rdf/schema#publishedAsPartOf> <http://www.w3.org/2000/01/rdf-schema#label> "publishedAsPartOf"@en .
+<https://dblp.org/rdf/schema#publishedAsPartOf> <http://www.w3.org/2000/01/rdf-schema#comment> "The publication has been published as a part of the other publication."@en .
+<https://dblp.org/rdf/schema#publishedAsPartOf> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#publishedAsPartOf> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#publishedAsPartOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://schema.org/isPartOf> .
+<https://dblp.org/rdf/schema#publishedAsPartOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.wikidata.org/entity/P1433> .
+<https://dblp.org/rdf/schema#hasVersion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#hasVersion> <http://www.w3.org/2000/01/rdf-schema#label> "hasVersion"@en .
+<https://dblp.org/rdf/schema#hasVersion> <http://www.w3.org/2000/01/rdf-schema#comment> "The publication has a different, more specific (instance) publication as its version."@en .
+<https://dblp.org/rdf/schema#hasVersion> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#hasVersion> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#VersionRelation> .
+<https://dblp.org/rdf/schema#hasVersion> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#versionConcept> .
+<https://dblp.org/rdf/schema#isVersion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#isVersion> <http://www.w3.org/2000/01/rdf-schema#label> "isVersion"@en .
+<https://dblp.org/rdf/schema#isVersion> <http://www.w3.org/2000/01/rdf-schema#comment> "The publication is a version of another, more general (concept) publication."@en .
+<https://dblp.org/rdf/schema#isVersion> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#isVersion> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#VersionRelation> .
+<https://dblp.org/rdf/schema#isVersion> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#versionInstance> .
+<https://dblp.org/rdf/schema#isVersionOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#isVersionOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#TransitiveProperty> .
+<https://dblp.org/rdf/schema#isVersionOf> <http://www.w3.org/2000/01/rdf-schema#label> "isVersionOf"@en .
+<https://dblp.org/rdf/schema#isVersionOf> <http://www.w3.org/2000/01/rdf-schema#comment> "The publication is a version of another, more general (concept) publication."@en .
+<https://dblp.org/rdf/schema#isVersionOf> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#isVersionOf> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#isVersionOf> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.wikidata.org/entity/P747> .
+<https://dblp.org/rdf/schema#VersionRelation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#VersionRelation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#VersionRelation> <http://www.w3.org/2000/01/rdf-schema#label> "VersionRelation"@en .
+<https://dblp.org/rdf/schema#VersionRelation> <http://www.w3.org/2000/01/rdf-schema#comment> "The information that links an (instanced) publication version to its general (concept) publication."@en .
+<https://dblp.org/rdf/schema#versionConcept> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#versionConcept> <http://www.w3.org/2000/01/rdf-schema#label> "versionConcept"@en .
+<https://dblp.org/rdf/schema#versionConcept> <http://www.w3.org/2000/01/rdf-schema#comment> "The linked general (concept) publication."@en .
+<https://dblp.org/rdf/schema#versionConcept> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#VersionRelation> .
+<https://dblp.org/rdf/schema#versionConcept> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#versionInstance> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#versionInstance> <http://www.w3.org/2000/01/rdf-schema#label> "versionInstance"@en .
+<https://dblp.org/rdf/schema#versionInstance> <http://www.w3.org/2000/01/rdf-schema#comment> "The linked specific (instance) publication version."@en .
+<https://dblp.org/rdf/schema#versionInstance> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#VersionRelation> .
+<https://dblp.org/rdf/schema#versionInstance> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Publication> .
+<https://dblp.org/rdf/schema#versionUri> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#versionUri> <http://www.w3.org/2000/01/rdf-schema#label> "versionUri"@en .
+<https://dblp.org/rdf/schema#versionUri> <http://www.w3.org/2000/01/rdf-schema#comment> "An (optional) URI of identifying the linked specific (instance) publication version."@en .
+<https://dblp.org/rdf/schema#versionUri> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#VersionRelation> .
+<https://dblp.org/rdf/schema#versionUri> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#anyUri> .
+<https://dblp.org/rdf/schema#versionLabel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#versionLabel> <http://www.w3.org/2000/01/rdf-schema#label> "versionLabel"@en .
+<https://dblp.org/rdf/schema#versionLabel> <http://www.w3.org/2000/01/rdf-schema#comment> "The human-readable version label of the specific (instance) publication version."@en .
+<https://dblp.org/rdf/schema#versionLabel> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#VersionRelation> .
+<https://dblp.org/rdf/schema#versionLabel> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#versionOrdinal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#versionOrdinal> <http://www.w3.org/2000/01/rdf-schema#label> "versionOrdinal"@en .
+<https://dblp.org/rdf/schema#versionOrdinal> <http://www.w3.org/2000/01/rdf-schema#comment> "The ordinal number of the specific (instance) publication version. This number is solely intended for sorting purposes: bigger numbers indicate later versions. Version ordinals do not need to describe a complete number range, nor is there a necessary relationship to the version labels."@en .
+<https://dblp.org/rdf/schema#versionOrdinal> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#VersionRelation> .
+<https://dblp.org/rdf/schema#versionOrdinal> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://dblp.org/rdf/schema#Stream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Stream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Stream> <http://www.w3.org/2000/01/rdf-schema#label> "Stream"@en .
+<https://dblp.org/rdf/schema#Stream> <http://www.w3.org/2000/01/rdf-schema#comment> "A publication stream, i.e., a venue or source for publications."@en .
+<https://dblp.org/rdf/schema#Stream> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Entity> .
+<https://dblp.org/rdf/schema#Stream> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/CreativeWorkSeries> .
+<https://dblp.org/rdf/schema#Conference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Conference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Conference> <http://www.w3.org/2000/01/rdf-schema#label> "Conference"@en .
+<https://dblp.org/rdf/schema#Conference> <http://www.w3.org/2000/01/rdf-schema#comment> "A conference or workshop series."@en .
+<https://dblp.org/rdf/schema#Conference> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#Conference> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.wikidata.org/entity/Q47258130> .
+<https://dblp.org/rdf/schema#Journal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Journal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Journal> <http://www.w3.org/2000/01/rdf-schema#label> "Journal"@en .
+<https://dblp.org/rdf/schema#Journal> <http://www.w3.org/2000/01/rdf-schema#comment> "A periodically published journal."@en .
+<https://dblp.org/rdf/schema#Journal> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#Journal> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/Periodical> .
+<https://dblp.org/rdf/schema#Journal> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.wikidata.org/entity/Q5633421> .
+<https://dblp.org/rdf/schema#Series> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Series> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Series> <http://www.w3.org/2000/01/rdf-schema#label> "Series"@en .
+<https://dblp.org/rdf/schema#Series> <http://www.w3.org/2000/01/rdf-schema#comment> "A published series of volumes."@en .
+<https://dblp.org/rdf/schema#Series> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#Series> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.wikidata.org/entity/Q2217301> .
+<https://dblp.org/rdf/schema#Repository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Repository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Repository> <http://www.w3.org/2000/01/rdf-schema#label> "Repository"@en .
+<https://dblp.org/rdf/schema#Repository> <http://www.w3.org/2000/01/rdf-schema#comment> "A source of data and/or artifact publications."@en .
+<https://dblp.org/rdf/schema#Repository> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#Repository> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.wikidata.org/entity/Q5227240> .
+<https://dblp.org/rdf/schema#streamTitle> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#streamTitle> <http://www.w3.org/2000/01/rdf-schema#label> "streamTitle"@en .
+<https://dblp.org/rdf/schema#streamTitle> <http://www.w3.org/2000/01/rdf-schema#comment> "A title of the stream."@en .
+<https://dblp.org/rdf/schema#streamTitle> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#streamTitle> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#streamTitle> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://xmlns.com/foaf/0.1/name> .
+<https://dblp.org/rdf/schema#streamTitle> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://schema.org/name> .
+<https://dblp.org/rdf/schema#streamTitle> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.wikidata.org/entity/P2561> .
+<https://dblp.org/rdf/schema#primaryStreamTitle> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#primaryStreamTitle> <http://www.w3.org/2000/01/rdf-schema#label> "primaryStreamTitle"@en .
+<https://dblp.org/rdf/schema#primaryStreamTitle> <http://www.w3.org/2000/01/rdf-schema#comment> "The primary title of the stream."@en .
+<https://dblp.org/rdf/schema#primaryStreamTitle> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#primaryStreamTitle> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#primaryStreamTitle> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#streamTitle> .
+<https://dblp.org/rdf/schema#primaryStreamTitle> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://dbpedia.org/ontology/commonName> .
+<https://dblp.org/rdf/schema#formerStreamTitle> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#formerStreamTitle> <http://www.w3.org/2000/01/rdf-schema#label> "formerStreamTitle"@en .
+<https://dblp.org/rdf/schema#formerStreamTitle> <http://www.w3.org/2000/01/rdf-schema#comment> "A former title of the stream."@en .
+<https://dblp.org/rdf/schema#formerStreamTitle> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#formerStreamTitle> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#formerStreamTitle> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#streamTitle> .
+<https://dblp.org/rdf/schema#issn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#issn> <http://www.w3.org/2000/01/rdf-schema#label> "issn"@en .
+<https://dblp.org/rdf/schema#issn> <http://www.w3.org/2000/01/rdf-schema#comment> "An International Standard Serial Number."@en .
+<https://dblp.org/rdf/schema#issn> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#issn> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#anyUri> .
+<https://dblp.org/rdf/schema#issn> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#identifier> .
+<https://dblp.org/rdf/schema#issn> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/spar/datacite/issn> .
+<https://dblp.org/rdf/schema#issn> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://id.loc.gov/vocabulary/identifiers/issn> .
+<https://dblp.org/rdf/schema#iso4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#iso4> <http://www.w3.org/2000/01/rdf-schema#label> "iso4"@en .
+<https://dblp.org/rdf/schema#iso4> <http://www.w3.org/2000/01/rdf-schema#comment> "The stream's ISO4 abbreviation."@en .
+<https://dblp.org/rdf/schema#iso4> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#iso4> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#iso4> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.wikidata.org/entity/P1160> .
+<https://dblp.org/rdf/schema#indexPage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#indexPage> <http://www.w3.org/2000/01/rdf-schema#label> "indexPage"@en .
+<https://dblp.org/rdf/schema#indexPage> <http://www.w3.org/2000/01/rdf-schema#comment> "The URL of the dblp stream index page for this stream."@en .
+<https://dblp.org/rdf/schema#indexPage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#indexPage> <http://www.w3.org/2000/01/rdf-schema#range> <http://xmlns.com/foaf/0.1/Document> .
+<https://dblp.org/rdf/schema#indexPage> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#webpage> .
+<https://dblp.org/rdf/schema#relatedStream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#relatedStream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty> .
+<https://dblp.org/rdf/schema#relatedStream> <http://www.w3.org/2000/01/rdf-schema#label> "relatedStream"@en .
+<https://dblp.org/rdf/schema#relatedStream> <http://www.w3.org/2000/01/rdf-schema#comment> "This stream is related to the other stream in some unspecified way."@en .
+<https://dblp.org/rdf/schema#relatedStream> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#relatedStream> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#superStream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#superStream> <http://www.w3.org/2000/01/rdf-schema#label> "superStream"@en .
+<https://dblp.org/rdf/schema#superStream> <http://www.w3.org/2000/01/rdf-schema#comment> "This stream has (or had) the other stream as a part."@en .
+<https://dblp.org/rdf/schema#superStream> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#superStream> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#superStream> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#relatedStream> .
+<https://dblp.org/rdf/schema#superStream> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#subStream> .
+<https://dblp.org/rdf/schema#subStream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#subStream> <http://www.w3.org/2000/01/rdf-schema#label> "subStream"@en .
+<https://dblp.org/rdf/schema#subStream> <http://www.w3.org/2000/01/rdf-schema#comment> "This stream is (or was) a part of the other stream."@en .
+<https://dblp.org/rdf/schema#subStream> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#subStream> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#subStream> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#relatedStream> .
+<https://dblp.org/rdf/schema#subStream> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#superStream> .
+<https://dblp.org/rdf/schema#predecessorStream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#predecessorStream> <http://www.w3.org/2000/01/rdf-schema#label> "predecessorStream"@en .
+<https://dblp.org/rdf/schema#predecessorStream> <http://www.w3.org/2000/01/rdf-schema#comment> "This stream is a predecessor of the other stream."@en .
+<https://dblp.org/rdf/schema#predecessorStream> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#predecessorStream> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#predecessorStream> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#relatedStream> .
+<https://dblp.org/rdf/schema#predecessorStream> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#successorStream> .
+<https://dblp.org/rdf/schema#successorStream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#successorStream> <http://www.w3.org/2000/01/rdf-schema#label> "successorStream"@en .
+<https://dblp.org/rdf/schema#successorStream> <http://www.w3.org/2000/01/rdf-schema#comment> "This stream is a successor of the other stream."@en .
+<https://dblp.org/rdf/schema#successorStream> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#successorStream> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Stream> .
+<https://dblp.org/rdf/schema#successorStream> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#relatedStream> .
+<https://dblp.org/rdf/schema#successorStream> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#predecessorStream> .
+<https://dblp.org/rdf/schema#Affiliation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Affiliation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Affiliation> <http://www.w3.org/2000/01/rdf-schema#label> "Affiliation"@en .
+<https://dblp.org/rdf/schema#Affiliation> <http://www.w3.org/2000/01/rdf-schema#comment> "The information that links a creator to a (past or present) affiliated institution."@en .
+<https://dblp.org/rdf/schema#PrimaryAffiliation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#PrimaryAffiliation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#PrimaryAffiliation> <http://www.w3.org/2000/01/rdf-schema#label> "PrimaryAffiliation"@en .
+<https://dblp.org/rdf/schema#PrimaryAffiliation> <http://www.w3.org/2000/01/rdf-schema#comment> "The information that links a creator to their primarily affiliated institution."@en .
+<https://dblp.org/rdf/schema#PrimaryAffiliation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Affiliation> .
+<https://dblp.org/rdf/schema#FormerAffiliation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#FormerAffiliation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#FormerAffiliation> <http://www.w3.org/2000/01/rdf-schema#label> "FormerAffiliation"@en .
+<https://dblp.org/rdf/schema#FormerAffiliation> <http://www.w3.org/2000/01/rdf-schema#comment> "The information that links a creator to an former affiliated institution."@en .
+<https://dblp.org/rdf/schema#FormerAffiliation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Affiliation> .
+<https://dblp.org/rdf/schema#affiliationCreator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#affiliationCreator> <http://www.w3.org/2000/01/rdf-schema#label> "affiliationCreator"@en .
+<https://dblp.org/rdf/schema#affiliationCreator> <http://www.w3.org/2000/01/rdf-schema#comment> "The creator with this affiliation."@en .
+<https://dblp.org/rdf/schema#affiliationCreator> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Affiliation> .
+<https://dblp.org/rdf/schema#affiliationCreator> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#affiliationInstitution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#affiliationInstitution> <http://www.w3.org/2000/01/rdf-schema#label> "affiliationInstitution"@en .
+<https://dblp.org/rdf/schema#affiliationInstitution> <http://www.w3.org/2000/01/rdf-schema#comment> "An affiliated institution."@en .
+<https://dblp.org/rdf/schema#affiliationInstitution> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Affiliation> .
+<https://dblp.org/rdf/schema#affiliationInstitution> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#affiliationInstitution> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#hasAffiliation> .
+<https://dblp.org/rdf/schema#affiliationInstitutionRawString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#affiliationInstitutionRawString> <http://www.w3.org/2000/01/rdf-schema#label> "affiliationInstitutionRawString"@en .
+<https://dblp.org/rdf/schema#affiliationInstitutionRawString> <http://www.w3.org/2000/01/rdf-schema#comment> "A raw (and not necessarily well-structured) string that describes the affiliated institution."@en .
+<https://dblp.org/rdf/schema#affiliationInstitutionRawString> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Affiliation> .
+<https://dblp.org/rdf/schema#affiliationInstitutionRawString> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#affiliationSpan> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#affiliationSpan> <http://www.w3.org/2000/01/rdf-schema#label> "affiliationSpan"@en .
+<https://dblp.org/rdf/schema#affiliationSpan> <http://www.w3.org/2000/01/rdf-schema#comment> "A period of time that the affiliation lasted."@en .
+<https://dblp.org/rdf/schema#affiliationSpan> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Affiliation> .
+<https://dblp.org/rdf/schema#affiliationSpan> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2006/time#Interval> .
+<https://dblp.org/rdf/schema#Institution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Institution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Institution> <http://www.w3.org/2000/01/rdf-schema#label> "Institution"@en .
+<https://dblp.org/rdf/schema#Institution> <http://www.w3.org/2000/01/rdf-schema#comment> "An institution where reasearch takes place."@en .
+<https://dblp.org/rdf/schema#Institution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://dblp.org/rdf/schema#Entity> .
+<https://dblp.org/rdf/schema#Institution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://dbpedia.org/ontology/Organisation> .
+<https://dblp.org/rdf/schema#Institution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://xmlns.com/foaf/0.1/Organization> .
+<https://dblp.org/rdf/schema#Institution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/Organization> .
+<https://dblp.org/rdf/schema#Institution> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.wikidata.org/entity/Q43229> .
+<https://dblp.org/rdf/schema#ror> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#ror> <http://www.w3.org/2000/01/rdf-schema#label> "ror"@en .
+<https://dblp.org/rdf/schema#ror> <http://www.w3.org/2000/01/rdf-schema#comment> "An Research Organization Registry ID."@en .
+<https://dblp.org/rdf/schema#ror> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#ror> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#anyUri> .
+<https://dblp.org/rdf/schema#ror> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#identifier> .
+<https://dblp.org/rdf/schema#ror> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://purl.org/spar/datacite/ror> .
+<https://dblp.org/rdf/schema#ror> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://id.loc.gov/vocabulary/identifiers/ror> .
+<https://dblp.org/rdf/schema#institutionName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#institutionName> <http://www.w3.org/2000/01/rdf-schema#label> "institutionName"@en .
+<https://dblp.org/rdf/schema#institutionName> <http://www.w3.org/2000/01/rdf-schema#comment> "The name of an institution."@en .
+<https://dblp.org/rdf/schema#institutionName> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#institutionName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#institutionName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://xmlns.com/foaf/0.1/name> .
+<https://dblp.org/rdf/schema#institutionName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://schema.org/name> .
+<https://dblp.org/rdf/schema#institutionName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.wikidata.org/entity/P2561> .
+<https://dblp.org/rdf/schema#primaryInstitutionName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#primaryInstitutionName> <http://www.w3.org/2000/01/rdf-schema#label> "primaryInstitutionName"@en .
+<https://dblp.org/rdf/schema#primaryInstitutionName> <http://www.w3.org/2000/01/rdf-schema#comment> "The primary name of an institution."@en .
+<https://dblp.org/rdf/schema#primaryInstitutionName> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#primaryInstitutionName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#primaryInstitutionName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#institutionName> .
+<https://dblp.org/rdf/schema#primaryInstitutionName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://dbpedia.org/ontology/commonName> .
+<https://dblp.org/rdf/schema#formerInstitutionName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#formerInstitutionName> <http://www.w3.org/2000/01/rdf-schema#label> "formerInstitutionName"@en .
+<https://dblp.org/rdf/schema#formerInstitutionName> <http://www.w3.org/2000/01/rdf-schema#comment> "The former name of an institution."@en .
+<https://dblp.org/rdf/schema#formerInstitutionName> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#formerInstitutionName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#formerInstitutionName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#institutionName> .
+<https://dblp.org/rdf/schema#affiliates> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#affiliates> <http://www.w3.org/2000/01/rdf-schema#label> "affiliates"@en .
+<https://dblp.org/rdf/schema#affiliates> <http://www.w3.org/2000/01/rdf-schema#comment> "A creator that has been (past or presently) affiliated with this institution."@en .
+<https://dblp.org/rdf/schema#affiliates> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#affiliates> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Creator> .
+<https://dblp.org/rdf/schema#affiliates> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#affiliatedWith> .
+<https://dblp.org/rdf/schema#relatedInstitution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#relatedInstitution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty> .
+<https://dblp.org/rdf/schema#relatedInstitution> <http://www.w3.org/2000/01/rdf-schema#label> "relatedInstitution"@en .
+<https://dblp.org/rdf/schema#relatedInstitution> <http://www.w3.org/2000/01/rdf-schema#comment> "This institution is related to the other institution in some unspecified way."@en .
+<https://dblp.org/rdf/schema#relatedInstitution> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#relatedInstitution> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#superInstitution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#superInstitution> <http://www.w3.org/2000/01/rdf-schema#label> "superInstitution"@en .
+<https://dblp.org/rdf/schema#superInstitution> <http://www.w3.org/2000/01/rdf-schema#comment> "This institution has (or had) the other institution as a part."@en .
+<https://dblp.org/rdf/schema#superInstitution> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#superInstitution> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#superInstitution> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#relatedInstitution> .
+<https://dblp.org/rdf/schema#superInstitution> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#subInstitution> .
+<https://dblp.org/rdf/schema#subInstitution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#subInstitution> <http://www.w3.org/2000/01/rdf-schema#label> "subInstitution"@en .
+<https://dblp.org/rdf/schema#subInstitution> <http://www.w3.org/2000/01/rdf-schema#comment> "This institution is (or was) a part of the other institution."@en .
+<https://dblp.org/rdf/schema#subInstitution> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#subInstitution> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#subInstitution> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#relatedInstitution> .
+<https://dblp.org/rdf/schema#subInstitution> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#superInstitution> .
+<https://dblp.org/rdf/schema#predecessorInstitution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#predecessorInstitution> <http://www.w3.org/2000/01/rdf-schema#label> "predecessorInstitution"@en .
+<https://dblp.org/rdf/schema#predecessorInstitution> <http://www.w3.org/2000/01/rdf-schema#comment> "This institution is a predecessor of the other institution."@en .
+<https://dblp.org/rdf/schema#predecessorInstitution> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#predecessorInstitution> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#predecessorInstitution> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#relatedInstitution> .
+<https://dblp.org/rdf/schema#predecessorInstitution> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#successorInstitution> .
+<https://dblp.org/rdf/schema#successorInstitution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#successorInstitution> <http://www.w3.org/2000/01/rdf-schema#label> "successorInstitution"@en .
+<https://dblp.org/rdf/schema#successorInstitution> <http://www.w3.org/2000/01/rdf-schema#comment> "This institution is a successor of the other institution."@en .
+<https://dblp.org/rdf/schema#successorInstitution> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#successorInstitution> <http://www.w3.org/2000/01/rdf-schema#range> <https://dblp.org/rdf/schema#Institution> .
+<https://dblp.org/rdf/schema#successorInstitution> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://dblp.org/rdf/schema#relatedInstitution> .
+<https://dblp.org/rdf/schema#successorInstitution> <http://www.w3.org/2002/07/owl#inverseOf> <https://dblp.org/rdf/schema#predecessorInstitution> .
+<https://dblp.org/rdf/schema#Location> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://dblp.org/rdf/schema#Location> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://dblp.org/rdf/schema#Location> <http://www.w3.org/2000/01/rdf-schema#label> "Location"@en .
+<https://dblp.org/rdf/schema#Location> <http://www.w3.org/2000/01/rdf-schema#comment> "A location of an entity."@en .
+<https://dblp.org/rdf/schema#Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.opengis.net/ont/geosparql#Feature> .
+<https://dblp.org/rdf/schema#Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/dc/terms/Location> .
+<https://dblp.org/rdf/schema#Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/Place> .
+<https://dblp.org/rdf/schema#Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.wikidata.org/entity/Q2221906> .
+<https://dblp.org/rdf/schema#cityName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#cityName> <http://www.w3.org/2000/01/rdf-schema#label> "cityName"@en .
+<https://dblp.org/rdf/schema#cityName> <http://www.w3.org/2000/01/rdf-schema#comment> "The name of the city the location is in."@en .
+<https://dblp.org/rdf/schema#cityName> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Location> .
+<https://dblp.org/rdf/schema#cityName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#cityName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://xmlns.com/foaf/0.1/name> .
+<https://dblp.org/rdf/schema#cityName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://schema.org/name> .
+<https://dblp.org/rdf/schema#cityName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.wikidata.org/entity/P2561> .
+<https://dblp.org/rdf/schema#stateName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#stateName> <http://www.w3.org/2000/01/rdf-schema#label> "stateName"@en .
+<https://dblp.org/rdf/schema#stateName> <http://www.w3.org/2000/01/rdf-schema#comment> "The name of the state the location is in."@en .
+<https://dblp.org/rdf/schema#stateName> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Location> .
+<https://dblp.org/rdf/schema#stateName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#stateName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://xmlns.com/foaf/0.1/name> .
+<https://dblp.org/rdf/schema#stateName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://schema.org/name> .
+<https://dblp.org/rdf/schema#stateName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.wikidata.org/entity/P2561> .
+<https://dblp.org/rdf/schema#countryName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://dblp.org/rdf/schema#countryName> <http://www.w3.org/2000/01/rdf-schema#label> "countryName"@en .
+<https://dblp.org/rdf/schema#countryName> <http://www.w3.org/2000/01/rdf-schema#comment> "The name of the country the location is in."@en .
+<https://dblp.org/rdf/schema#countryName> <http://www.w3.org/2000/01/rdf-schema#domain> <https://dblp.org/rdf/schema#Location> .
+<https://dblp.org/rdf/schema#countryName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://dblp.org/rdf/schema#countryName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://xmlns.com/foaf/0.1/name> .
+<https://dblp.org/rdf/schema#countryName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://schema.org/name> .
+<https://dblp.org/rdf/schema#countryName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.wikidata.org/entity/P2561> .

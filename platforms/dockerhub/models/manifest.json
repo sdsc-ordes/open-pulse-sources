@@ -1,0 +1,80 @@
+{
+  "platform": "dockerhub",
+  "prefix": "dockerHub",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/dockerhub#",
+  "primary_schema_strategy": "openapi",
+  "generated_ttl_files": [
+    {
+      "file": "../dockerhub-definitions.ttl",
+      "role": "definitions",
+      "bytes": 18370,
+      "sha256": "962189db508250504d0bbc166a2d9fa8d4e305b158150c1ef8c285027562be3a"
+    },
+    {
+      "file": "../dockerhub-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 6057,
+      "sha256": "c937581c6732ffb709292245614bcd08a72e5562249303b092496651153ee2ca"
+    },
+    {
+      "file": "../dockerhub-shapes.ttl",
+      "role": "shapes",
+      "bytes": 10297,
+      "sha256": "db5104b252af2d465cf17f113781a6291d4577c81c513bef5a526833a3e71c45"
+    },
+    {
+      "file": "../dockerhub-combined.ttl",
+      "role": "combined",
+      "bytes": 34139,
+      "sha256": "fb115bb135fd683de338b7b5d164d35955b8d77211fc3f55379d830a067b48b2"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "dockerhub-combined.ttl",
+      "bytes": 14595,
+      "sha256": "3bd40c7611b7f4592ddf7426ff7f3d56fcd10513815ea4ff55cf0dde514eb377",
+      "sliced": false
+    },
+    {
+      "file": "01_latest.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.2.0-yaml",
+      "source_url": "https://docs.docker.com/reference/api/hub/latest.yaml",
+      "bytes": 175089,
+      "sha256": "7c280db399f81e7eaaf40c86b7cdfd9317c819b7589353e3a26e78d6a5a8d373",
+      "sliced": false
+    },
+    {
+      "file": "02_latest.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.2.0-yaml",
+      "source_url": "https://raw.githubusercontent.com/docker/docs/main/content/reference/api/hub/latest.yaml",
+      "bytes": 175089,
+      "sha256": "7c280db399f81e7eaaf40c86b7cdfd9317c819b7589353e3a26e78d6a5a8d373",
+      "sliced": false
+    },
+    {
+      "file": "03_latest.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.2.0-yaml",
+      "source_url": "https://docs.docker.com/reference/api/registry/latest.yaml",
+      "bytes": 45427,
+      "sha256": "6676db9e3e34f6529e34a9a5574d4dfa1a20e534e42c2d5810a5fcf8b3dd7453",
+      "sliced": false
+    },
+    {
+      "file": "04_latest.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.2.0-yaml",
+      "source_url": "https://docs.docker.com/reference/api/dvp/latest.yaml",
+      "bytes": 28130,
+      "sha256": "46e011a53a41887ab2771250758f9f35c0e59c378b09d1c799f3f2348689eb00",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

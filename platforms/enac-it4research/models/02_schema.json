@@ -1,0 +1,592 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://w3id.org/rete/epfl-enac-it4research/schema.json",
+ "title": "epfl-enac-it4research — Parquet table schemas",
+ "description": "Row schemas for the epfl-enac-it4research Parquet tables.",
+ "$defs": {
+  "code_orgs": {
+   "type": "object",
+   "title": "code_orgs",
+   "description": "25 rows.",
+   "properties": {
+    "iri": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "platform": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "owner": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "labels": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "referenced_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "datasets": {
+   "type": "object",
+   "title": "datasets",
+   "description": "12 rows.",
+   "properties": {
+    "iri": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "platform": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "kind": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "labels": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "referenced_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "labs": {
+   "type": "object",
+   "title": "labs",
+   "description": "90 rows.",
+   "properties": {
+    "code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "institute": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "unit_type": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "code_repositories": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "head": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "campus": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "in_directory": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "links": {
+   "type": "object",
+   "title": "links",
+   "description": "282 rows.",
+   "properties": {
+    "source_type": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "label": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "kind": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "platform": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "canonical": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "owner": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "people": {
+   "type": "object",
+   "title": "people",
+   "description": "25 rows.",
+   "properties": {
+    "iri": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "epfl_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lab": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "institute": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "projects": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "projects": {
+   "type": "object",
+   "title": "projects",
+   "description": "52 rows.",
+   "properties": {
+    "slug": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "title": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "date": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "categories": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source_lists": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "excerpt": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "image": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "quote": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "quote_author": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lab": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "institute": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "labs_mentioned": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "technologies": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "contact": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "enacit4r_contribution": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "fields": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sections": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "body": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "links": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "publications": {
+   "type": "object",
+   "title": "publications",
+   "description": "20 rows.",
+   "properties": {
+    "iri": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "platform": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "labels": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "referenced_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "repositories": {
+   "type": "object",
+   "title": "repositories",
+   "description": "38 rows.",
+   "properties": {
+    "iri": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "platform": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "owner": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "labels": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "referenced_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "software": {
+   "type": "object",
+   "title": "software",
+   "description": "40 rows.",
+   "properties": {
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "description": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lab": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "institute": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "canonical": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "kind": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "platform": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "student_projects": {
+   "type": "object",
+   "title": "student_projects",
+   "description": "54 rows.",
+   "properties": {
+    "slug": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "title": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "theme": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lab": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "description": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "links": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "contacts": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+}

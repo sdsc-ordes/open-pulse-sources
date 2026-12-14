@@ -1,0 +1,496 @@
+@prefix c4dt: <https://openpulse.science/ontology/platforms/c4dt#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — EPFL Center for Digital Trust (C4DT) Showcase
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/c4dt#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - EPFL C4DT Showcase" ;
+    dct:abstract "Source-faithful platform ontology modeling 100% verbatim c4dt/schema.json tables (projects, labs, products, resources, concepts, notes, ratings) and controlled vocabularies from the EPFL Center for Digital Trust (C4DT) technology showcase, aligned with rete/c4dt# and Open Pulse." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://c4dt.epfl.ch/>, <https://github.com/c4dt/showcase_v2>, <https://w3id.org/rete/c4dt#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES
+# ---------------------------------------------------------
+
+c4dt:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Showcase Project"@en ;
+    skos:definition "Research project catalogued in the EPFL Center for Digital Trust (C4DT) technology showcase ($defs.projects, 315 rows)."@en ;
+    rdfs:subClassOf schema:CreativeWork, schema:Project ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Project> .
+
+c4dt:SoftwareProject a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Software Project"@en ;
+    skos:definition "C4DT showcase project delivering software (Application, Library, Framework, Toolset, Simulation, or Experiments)."@en ;
+    rdfs:subClassOf c4dt:Project, schema:SoftwareSourceCode ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#SoftwareProject> .
+
+c4dt:Lab a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Affiliated EPFL Research Lab"@en ;
+    skos:definition "EPFL research laboratory whose projects appear in the C4DT showcase ($defs.labs, 36 rows), always org:unitOf EPFL (https://ror.org/02s376052)."@en ;
+    rdfs:subClassOf org:Organization, org:OrganizationalUnit, pulse:OrganizationProfile ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Lab> .
+
+c4dt:Product a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Incubation Product"@en ;
+    skos:definition "Deliverable produced by a C4DT incubation ($defs.products, 19 rows): demo, hands-on workshop, pilot, app, library, white paper, or report."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Product> .
+
+c4dt:Resource a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Related Resource"@en ;
+    skos:definition "Publication, video, blog post, tutorial, demo, or web page linked to a C4DT project or lab ($defs.resources, 275 rows)."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Resource> .
+
+c4dt:Concept a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Controlled Vocabulary Concept"@en ;
+    skos:definition "Controlled or open SKOS concept entry in the C4DT showcase ($defs.concepts, 149 rows across category, application, projectType, resourceType, productType, incubationStatus, maturity, language, license, tag, codePlatform, codeOwnership)."@en ;
+    rdfs:subClassOf skos:Concept .
+
+c4dt:Note a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Resource Note"@en ;
+    skos:definition "Editorial annotation attached to a C4DT Resource ($defs.notes, 166 rows), such as paper venue or artifact link."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Note> .
+
+c4dt:Rating a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Showcase Interest Rating"@en ;
+    skos:definition "Internal C4DT staff showcase interest rating (score 1-5 with rater attribution; $defs.ratings, 81 rows)."@en ;
+    rdfs:subClassOf schema:Rating ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#InterestRating> .
+
+c4dt:Incubation a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Incubation Record"@en ;
+    skos:definition "Reified record of C4DT's incubation engagement with a project (status, work description, and resulting products)."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Incubation> .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Upstream Wire & Schema Field Names
+# ---------------------------------------------------------
+
+c4dt:project_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "project_id"@en ;
+    skos:definition "Composite showcase project identifier (<lab_id>/<slug>) in $defs.projects, products, notes, and ratings."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId .
+
+c4dt:slug a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "slug"@en ;
+    skos:definition "URL path slug of a C4DT showcase project ($defs.projects.slug; scoped to lab_id)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#slug> .
+
+c4dt:lab_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lab_id"@en ;
+    skos:definition "Short EPFL laboratory identifier code (e.g. 'DEDIS', 'SPRING', 'HexHive', 'MLO') in $defs.labs.lab_id and $defs.projects.lab_id."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#labIdentifier> ;
+    skos:closeMatch pulse:organizationHandle .
+
+c4dt:product_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "product_id"@en ;
+    skos:definition "Unique incubation product identifier in $defs.products.product_id."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+c4dt:resource_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource_id"@en ;
+    skos:definition "Unique related resource identifier in $defs.resources.resource_id and $defs.notes.resource_id."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+c4dt:concept_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "concept_id"@en ;
+    skos:definition "Canonical concept IRI or identifier in $defs.concepts.concept_id."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+c4dt:note_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "note_id"@en ;
+    skos:definition "Unique editorial note identifier in $defs.notes.note_id."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+c4dt:rating_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rating_id"@en ;
+    skos:definition "Unique showcase interest rating identifier in $defs.ratings.rating_id."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+c4dt:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Display title of a C4DT Project, Product, or Resource ($defs.projects.title, products.title, resources.title)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+c4dt:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Summary description of a C4DT Project or Lab ($defs.projects.description, labs.description)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+c4dt:layman_desc a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "layman_desc"@en ;
+    skos:definition "2-3 sentence general-audience description of a C4DT Project ($defs.projects.layman_desc)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#laymanDescription> .
+
+c4dt:tech_desc a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tech_desc"@en ;
+    skos:definition "2-3 sentence domain-expert technical description of a C4DT Project ($defs.projects.tech_desc)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#technicalDescription> .
+
+c4dt:notes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "notes"@en ;
+    skos:definition "Free-text editorial notes field on a C4DT Project or Lab ($defs.projects.notes, labs.notes)."@en ;
+    rdfs:range xsd:string .
+
+c4dt:types a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "types"@en ;
+    skos:definition "Deliverable artefact types array on a C4DT Project ($defs.projects.types, e.g. 'Library', 'Application', 'Framework')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#projectType>, pulse:repositoryType .
+
+c4dt:categories a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "categories"@en ;
+    skos:definition "C4DT research pillar categories array on a Project ($defs.projects.categories: Privacy, Blockchain, Verification, Security, Learning, Other)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#category>, pulse:tag .
+
+c4dt:applications a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "applications"@en ;
+    skos:definition "Target application domain verticals array on a Project ($defs.projects.applications: Finance, Health, Gov, Infra, Info, Other)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#applicationDomain>, pulse:tag .
+
+c4dt:tags a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tags"@en ;
+    skos:definition "Technical topic tags array on a C4DT Project ($defs.projects.tags)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:tag ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#tag> .
+
+c4dt:languages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "languages"@en ;
+    skos:definition "Programming languages array in which a C4DT Project is implemented ($defs.projects.languages)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:programmingLanguage ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#programmingLanguage> .
+
+c4dt:license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "Software license label or SPDX identifier on a C4DT Project ($defs.projects.license)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#license>, schema:license .
+
+c4dt:license_iri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license_iri"@en ;
+    skos:definition "Resolved SPDX license URI on a C4DT Project ($defs.projects.license_iri)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:license .
+
+c4dt:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Primary web URL of a C4DT Project, Lab, Product, Resource, or Note ($defs.projects, labs, products, resources, notes)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+c4dt:doc_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doc_url"@en ;
+    skos:definition "Documentation website URL of a C4DT Project ($defs.projects.doc_url)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#documentation> .
+
+c4dt:logo a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "logo"@en ;
+    skos:definition "Logo image URL or path of a C4DT Project or Lab ($defs.projects.logo, labs.logo)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image .
+
+c4dt:code_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code_url"@en ;
+    skos:definition "Source-code repository or download URL on a C4DT Project or Product ($defs.projects.code_url, products.code_url)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:codeRepository .
+
+c4dt:code_type_raw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code_type_raw"@en ;
+    skos:definition "Raw unsplit code.type string from the upstream showcase YAML ($defs.projects.code_type_raw)."@en ;
+    rdfs:range xsd:string .
+
+c4dt:code_platform a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code_platform"@en ;
+    skos:definition "Normalized hosting platform of a C4DT Project's code ($defs.projects.code_platform: 'GitHub', 'GitLab', 'Zenodo', 'Download')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#codePlatform>, pulse:platform .
+
+c4dt:code_ownership a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code_ownership"@en ;
+    skos:definition "Account ownership tier of a C4DT Project's code ($defs.projects.code_ownership: 'Lab', 'Personal', 'Project', 'NonLab', 'Private', 'Public', 'C4DT')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#codeOwnership> .
+
+c4dt:github_handle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "github_handle"@en ;
+    skos:definition "Normalized '<owner>/<repo>' GitHub repository slug ($defs.projects.github_handle), joining directly with Open Pulse repositories."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:repositoryHandle .
+
+c4dt:date_last_commit a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date_last_commit"@en ;
+    skos:definition "ISO-8601 date of the last observed repository commit ($defs.projects.date_last_commit)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#dateLastCommit> ;
+    skos:closeMatch pulse:pushedDate .
+
+c4dt:date_added a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date_added"@en ;
+    skos:definition "ISO-8601 date when the project was added to the C4DT showcase ($defs.projects.date_added)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateCreated ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#dateAdded> .
+
+c4dt:date_updated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date_updated"@en ;
+    skos:definition "ISO-8601 date when the showcase entry was last updated ($defs.projects.date_updated)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateModified ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#dateUpdated> .
+
+c4dt:lines_of_code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lines_of_code"@en ;
+    skos:definition "Parsed integer source lines of code ($defs.projects.lines_of_code)."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#linesOfCode> .
+
+c4dt:lines_of_code_raw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lines_of_code_raw"@en ;
+    skos:definition "Verbatim unparsed lines-of-code string from upstream YAML ($defs.projects.lines_of_code_raw, e.g. '6500 / 1500')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#linesOfCodeRaw> .
+
+c4dt:maturity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "maturity"@en ;
+    skos:definition "Integer code maturity score 0..3 ($defs.projects.maturity: 0=Prototype, 1=Research code, 2=Usable, 3=Production-ready)."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#maturity> .
+
+c4dt:maturity_label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "maturity_label"@en ;
+    skos:definition "Human-readable code maturity level label ($defs.projects.maturity_label)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#maturityLevel> .
+
+c4dt:incubated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "incubated"@en ;
+    skos:definition "Boolean flag indicating whether C4DT ran an incubation with the project ($defs.projects.incubated)."@en ;
+    rdfs:range xsd:boolean .
+
+c4dt:incubator_status a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "incubator_status"@en ;
+    skos:definition "Lifecycle status of the C4DT incubation ($defs.projects.incubator_status: 'incubated', 'incubated_market', 'retired', 'retired_archived')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#incubationStatus> .
+
+c4dt:incubator_work a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "incubator_work"@en ;
+    skos:definition "Description of engineering/transfer work performed by C4DT during incubation ($defs.projects.incubator_work)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#incubationWork> .
+
+c4dt:highlighted a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "highlighted"@en ;
+    skos:definition "Whether the project is featured on the C4DT showcase home page ($defs.projects.highlighted)."@en ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#highlighted> .
+
+c4dt:resource_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource_count"@en ;
+    skos:definition "Count of related Resource entries attached to a Project ($defs.projects.resource_count)."@en ;
+    rdfs:range xsd:integer .
+
+c4dt:product_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "product_count"@en ;
+    skos:definition "Count of incubation Product deliverables attached to a Project ($defs.projects.product_count)."@en ;
+    rdfs:range xsd:integer .
+
+c4dt:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Full name of an EPFL research laboratory ($defs.labs.name)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+c4dt:prof_name_parts a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof_name_parts"@en ;
+    skos:definition "Tokenized name parts array of the professor heading the lab ($defs.labs.prof_name_parts)."@en ;
+    rdfs:range xsd:string .
+
+c4dt:prof_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof_name"@en ;
+    skos:definition "Full display name of the professor heading the lab ($defs.labs.prof_name)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#headOfLab> .
+
+c4dt:prof_family_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof_family_name"@en ;
+    skos:definition "Family/last name of the professor heading the lab ($defs.labs.prof_family_name)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:familyName .
+
+c4dt:prof_given_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof_given_name"@en ;
+    skos:definition "Given/first name of the professor heading the lab ($defs.labs.prof_given_name)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:givenName .
+
+c4dt:prof_email a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof_email"@en ;
+    skos:definition "EPFL contact email of the professor heading the lab ($defs.labs.prof_email)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:email .
+
+c4dt:prof_picture a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof_picture"@en ;
+    skos:definition "Portrait image URL/path of the professor heading the lab ($defs.labs.prof_picture)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image .
+
+c4dt:information_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "information_count"@en ;
+    skos:definition "Count of related Resource (`information[]`) entries attached to a Lab ($defs.labs.information_count)."@en ;
+    rdfs:range xsd:integer .
+
+c4dt:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Normalized deliverable type on Product ($defs.products.type) or resource type on Resource ($defs.resources.type)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#productType>, <https://w3id.org/rete/c4dt#resourceType> .
+
+c4dt:type_raw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type_raw"@en ;
+    skos:definition "Verbatim upstream resource type label before normalization ($defs.resources.type_raw, e.g. 'Relevant paper', 'Other Repos')."@en ;
+    rdfs:range xsd:string .
+
+c4dt:owner_kind a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "owner_kind"@en ;
+    skos:definition "Parent entity kind ('project' or 'lab') owning a Resource ($defs.resources.owner_kind)."@en ;
+    rdfs:range xsd:string .
+
+c4dt:owner_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "owner_id"@en ;
+    skos:definition "Identifier of the parent project or lab owning a Resource ($defs.resources.owner_id)."@en ;
+    rdfs:range xsd:string .
+
+c4dt:scheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "scheme"@en ;
+    skos:definition "Concept scheme slug in $defs.concepts.scheme (e.g. 'category', 'application', 'projectType', 'language', 'license', 'tag')."@en ;
+    rdfs:range xsd:string .
+
+c4dt:notation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "notation"@en ;
+    skos:definition "Short code or wire notation of a concept in $defs.concepts.notation."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:notation .
+
+c4dt:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "label"@en ;
+    skos:definition "Display label of a Concept ($defs.concepts.label) or Note ($defs.notes.label)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#noteLabel> .
+
+c4dt:count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "count"@en ;
+    skos:definition "Usage count of a Concept across C4DT showcase projects ($defs.concepts.count)."@en ;
+    rdfs:range xsd:integer .
+
+c4dt:text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "text"@en ;
+    skos:definition "Annotation body text on a Resource Note ($defs.notes.text)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#noteText> .
+
+c4dt:rater a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rater"@en ;
+    skos:definition "First name/handle of the C4DT staff member who authored an interest Rating ($defs.ratings.rater)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#rater> .
+
+c4dt:score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "score"@en ;
+    skos:definition "Integer showcase interest score (1..5) on a Rating ($defs.ratings.score)."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf schema:ratingValue .
+
+c4dt:developedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "developedBy"@en ;
+    skos:definition "Links a C4DT Project to the EPFL Lab that develops it."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:Lab ;
+    rdfs:subPropertyOf pulse:ownedBy ;
+    owl:inverseOf c4dt:develops ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#developedBy> .
+
+c4dt:develops a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "develops"@en ;
+    skos:definition "Links an EPFL Lab to a C4DT Project it develops."@en ;
+    rdfs:domain c4dt:Lab ;
+    rdfs:range c4dt:Project ;
+    rdfs:subPropertyOf pulse:owns ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#develops> .
+
+c4dt:hasResource a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasResource"@en ;
+    skos:definition "Links a C4DT Project or Lab to a related Resource."@en ;
+    rdfs:range c4dt:Resource ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#hasResource> .
+
+c4dt:hasNote a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasNote"@en ;
+    skos:definition "Links a C4DT Resource to an editorial Note."@en ;
+    rdfs:domain c4dt:Resource ;
+    rdfs:range c4dt:Note ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#hasNote> .
+
+c4dt:incubation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "incubation"@en ;
+    skos:definition "Links a C4DT Project to its reified Incubation record."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:Incubation ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#incubation> .
+
+c4dt:hasProduct a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasProduct"@en ;
+    skos:definition "Links a C4DT Incubation to a resulting Product deliverable."@en ;
+    rdfs:domain c4dt:Incubation ;
+    rdfs:range c4dt:Product ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#hasProduct> .
+
+c4dt:interestRating a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "interestRating"@en ;
+    skos:definition "Links a C4DT Project to a staff Rating node."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:Rating ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#interestRating> .
+
+c4dt:headOfLab a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "headOfLab"@en ;
+    skos:definition "Links a C4DT Lab to the professor leading it."@en ;
+    rdfs:domain c4dt:Lab ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#headOfLab> .

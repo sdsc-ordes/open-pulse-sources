@@ -1,0 +1,89 @@
+{
+  "platform": "huggingface",
+  "prefix": "huggingFace",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/huggingface#",
+  "primary_schema_strategy": "hybrid_openapi_probes",
+  "generated_ttl_files": [
+    {
+      "file": "../huggingface-definitions.ttl",
+      "role": "definitions",
+      "bytes": 43000,
+      "sha256": "5a5a5efd3d8c52805891a3b4c07d52fb1ef47530bbe344ab917bf07ddd4da1b0"
+    },
+    {
+      "file": "../huggingface-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 10183,
+      "sha256": "1630acc2626412028315099820da18712be5072386a8a1ae6dd3508bddb885d8"
+    },
+    {
+      "file": "../huggingface-shapes.ttl",
+      "role": "shapes",
+      "bytes": 30991,
+      "sha256": "13ae2c2b8588d40f33a60c7c62f55f9e21feb9cd18ec4899e3aa7c4d27be4228"
+    },
+    {
+      "file": "../huggingface-combined.ttl",
+      "role": "combined",
+      "bytes": 83525,
+      "sha256": "ecf2b367eda34b21149b9e57a063c3809801bf19de46dc59c3737fa816218466"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "huggingface-combined.ttl",
+      "bytes": 47312,
+      "sha256": "7222b29287e23b0b73647c25ba69de6910b8d4d036afc7fbc8c2a0682110b880",
+      "sliced": false
+    },
+    {
+      "file": "01_openapi.json",
+      "kind": "openapi",
+      "format": "openapi-3.1.0-json",
+      "source_url": "https://huggingface.co/.well-known/openapi.json",
+      "bytes": 1278857,
+      "sha256": "0ff5e1a512e2dd69c6821ad7b997c91f6692011ef47a82d36102bc62eadd29f8",
+      "sliced": false
+    },
+    {
+      "file": "02_hugging-face.ttl",
+      "kind": "rdf-ontology",
+      "format": "turtle",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/hugging-face/hugging-face.ttl",
+      "bytes": 12576,
+      "sha256": "69c610d7d5fcb5d8dbf6c3adb5b2fd07bea7479035a7ee6afd0f779ecb11e4b2",
+      "sliced": false
+    },
+    {
+      "file": "03_eval_results.yaml",
+      "kind": "yaml-template-spec",
+      "format": "yaml",
+      "source_url": "https://raw.githubusercontent.com/huggingface/hub-docs/main/eval_results.yaml",
+      "bytes": 1874,
+      "sha256": "b5103a4fff1b79312efa05d02b15a5e1c316882544d282c8a79d828945a8e063",
+      "sliced": false
+    },
+    {
+      "file": "04_modelcard.md",
+      "kind": "card-frontmatter-spec",
+      "format": "markdown-yaml-frontmatter",
+      "source_url": "https://raw.githubusercontent.com/huggingface/hub-docs/main/modelcard.md",
+      "bytes": 4186,
+      "sha256": "a6c095bb0a010efd70570d71f9eb1cd16790a5e4ecfdf47d202501ebb30773fe",
+      "sliced": false
+    },
+    {
+      "file": "05_datasetcard.md",
+      "kind": "card-frontmatter-spec",
+      "format": "markdown-yaml-frontmatter",
+      "source_url": "https://raw.githubusercontent.com/huggingface/hub-docs/main/datasetcard.md",
+      "bytes": 4909,
+      "sha256": "9a5702df6b90d5749a7f480e683136cd8b59b55395ebd0cffd9d8a2d13b1fe4a",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

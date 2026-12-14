@@ -1,0 +1,143 @@
+{
+  "platform": "openaire",
+  "prefix": "openAire",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/openaire#",
+  "primary_schema_strategy": "openapi",
+  "generated_ttl_files": [
+    {
+      "file": "../openaire-definitions.ttl",
+      "role": "definitions",
+      "bytes": 51746,
+      "sha256": "bf5b26a4ddd98bd6bff62ee4fad4f6a13daf35457a3b2e07fb5aa77d1bf2b6b0"
+    },
+    {
+      "file": "../openaire-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 10352,
+      "sha256": "7b76d25e457b73aefcd9abe158ff7296aa003cfff12598082a5b0c671d805a2d"
+    },
+    {
+      "file": "../openaire-shapes.ttl",
+      "role": "shapes",
+      "bytes": 33977,
+      "sha256": "dcb4657dde35c1dbb9544b0c4f39ecc03200bbde93a0d5a9ded52ed854d3957e"
+    },
+    {
+      "file": "../openaire-combined.ttl",
+      "role": "combined",
+      "bytes": 95383,
+      "sha256": "ff17ffad4747275824f118bd874d1011978aa8a6c435069b816ea7153e074424"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "openaire-combined.ttl",
+      "bytes": 53385,
+      "sha256": "8b53cb0c0fd1e627f331fe6ac8662a18db4f8709dc59facf6077c7de159ac69e",
+      "sliced": false
+    },
+    {
+      "file": "01_api-docs.json",
+      "kind": "openapi",
+      "format": "openapi-3.0.1+json",
+      "source_url": "https://api.openaire.eu/graph/v3/api-docs",
+      "bytes": 149178,
+      "sha256": "c014b613262bda6afdb986bcf75ebd03b150a624ff9c7b7d067bc281f67241c7",
+      "sliced": false
+    },
+    {
+      "file": "02_Graph_20API_20V3_20_E2_80_94_20Parameter-based_20Queries.json",
+      "kind": "openapi",
+      "format": "openapi-3.0.1+json",
+      "source_url": "https://api.openaire.eu/graph/v3/api-docs/Graph%20API%20V3%20%E2%80%94%20Parameter-based%20Queries",
+      "bytes": 71710,
+      "sha256": "0e8387f33a91a84b4199b555352d1df1fe8e33253ec3be30e4f15833b7515d74",
+      "sliced": false
+    },
+    {
+      "file": "03_Graph_20API_20V4_20_BETA_20_E2_80_94_20Filter-based_20Queries.json",
+      "kind": "openapi",
+      "format": "openapi-3.0.1+json",
+      "source_url": "https://api.openaire.eu/graph/v3/api-docs/Graph%20API%20V4%20(BETA)%20%E2%80%94%20Filter-based%20Queries",
+      "bytes": 38045,
+      "sha256": "c285fe551f6ff33fc744b958ab886f0d551d5d253e38c8aba45233a86febcb05",
+      "sliced": false
+    },
+    {
+      "file": "04_SKG-IF_20OpenAPI_20V1.json",
+      "kind": "openapi",
+      "format": "openapi-3.0.1+json",
+      "source_url": "https://api.openaire.eu/graph/v3/api-docs/SKG-IF%20OpenAPI%20V1",
+      "bytes": 18224,
+      "sha256": "c8b5f5e04ae4ef36dc794cc0b388b502dc79a85d8d83682fd3df34de50bb5c80",
+      "sliced": false
+    },
+    {
+      "file": "05_content.json",
+      "kind": "json_schema",
+      "format": "json-schema-draft-07",
+      "source_url": "https://zenodo.org/api/records/22639639/files/product_schema.json/content",
+      "bytes": 18885,
+      "sha256": "2bf61ba78775bdd7abfbe274910d12bc3f203b09977dce5dac7f97815e0c1516",
+      "sliced": false
+    },
+    {
+      "file": "06_content.json",
+      "kind": "json_schema",
+      "format": "json-schema-draft-07",
+      "source_url": "https://zenodo.org/api/records/22639639/files/organization_schema.json/content",
+      "bytes": 1622,
+      "sha256": "baaac230c115166951db1ddd7b397b83c214a1b825b72e74aced6a6078c0a465",
+      "sliced": false
+    },
+    {
+      "file": "07_content.json",
+      "kind": "json_schema",
+      "format": "json-schema-draft-07",
+      "source_url": "https://zenodo.org/api/records/22639639/files/project_schema.json/content",
+      "bytes": 4908,
+      "sha256": "ad7a90e6e363b95f5b6bd85e04f9e3f807f856caaa5c2614d20141046d50e8da",
+      "sliced": false
+    },
+    {
+      "file": "08_content.json",
+      "kind": "json_schema",
+      "format": "json-schema-draft-07",
+      "source_url": "https://zenodo.org/api/records/22639639/files/datasource_schema.json/content",
+      "bytes": 6417,
+      "sha256": "60d7cc75166beed98339b396e943cefa7abd415af3e6a8eca3a79210c8d3901c",
+      "sliced": false
+    },
+    {
+      "file": "09_content.json",
+      "kind": "json_schema",
+      "format": "json-schema-draft-07",
+      "source_url": "https://zenodo.org/api/records/22639639/files/person_schema.json/content",
+      "bytes": 1126,
+      "sha256": "b6fba201e95101733648047f4e00560d331d444d669da2653a59317fb0ca8460",
+      "sliced": false
+    },
+    {
+      "file": "10_content.json",
+      "kind": "json_schema",
+      "format": "json-schema-draft-07",
+      "source_url": "https://zenodo.org/api/records/22639639/files/community_infrastructure_schema.json/content",
+      "bytes": 1215,
+      "sha256": "f1d9fade26ba5d8059c278db16842a401857556284af9f7eb98d6ce62ebd8efd",
+      "sliced": false
+    },
+    {
+      "file": "11_content.json",
+      "kind": "json_schema",
+      "format": "json-schema-draft-07",
+      "source_url": "https://zenodo.org/api/records/22639639/files/relation_schema.json/content",
+      "bytes": 1475,
+      "sha256": "a3c454662b52f1cbb79131eacbae456d6006210132c1f92b8c122be0eba9bf28",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

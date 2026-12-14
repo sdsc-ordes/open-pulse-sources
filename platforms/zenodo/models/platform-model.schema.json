@@ -1,0 +1,981 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/zenodo/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - Zenodo API",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/zenodo#.",
+  "x-platform": "zenodo",
+  "x-ontology-prefix": "zenodo",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/zenodo#",
+  "$defs": {
+    "AccessRightEnumeration": {
+      "type": "string",
+      "title": "Zenodo Access Right Enumeration",
+      "description": "Wire values of zenodo:access_right on record.metadata.",
+      "enum": [
+        "closed",
+        "embargoed",
+        "open",
+        "restricted"
+      ]
+    },
+    "ContributorTypeEnumeration": {
+      "type": "string",
+      "title": "Zenodo Contributor Type Enumeration",
+      "description": "DataCite contributorType wire values of zenodo:type on record.metadata.contributors[].",
+      "enum": [
+        "ContactPerson",
+        "DataCollector",
+        "DataCurator",
+        "DataManager",
+        "Distributor",
+        "Editor",
+        "HostingInstitution",
+        "Other",
+        "Producer",
+        "ProjectLeader",
+        "ProjectManager",
+        "ProjectMember",
+        "RegistrationAgency",
+        "RegistrationAuthority",
+        "RelatedPerson",
+        "ResearchGroup",
+        "Researcher",
+        "RightsHolder",
+        "Sponsor",
+        "Supervisor",
+        "WorkPackageLeader"
+      ]
+    },
+    "PublicationSubtypeEnumeration": {
+      "type": "string",
+      "title": "Zenodo Publication Subtype Enumeration",
+      "description": "Wire values of zenodo:subtype on record.metadata.resource_type when type is 'publication'.",
+      "enum": [
+        "article",
+        "book",
+        "conferencepaper",
+        "deliverable",
+        "preprint",
+        "report",
+        "section",
+        "taxonomictreatment",
+        "thesis",
+        "workingpaper"
+      ]
+    },
+    "UploadTypeEnumeration": {
+      "type": "string",
+      "title": "Zenodo Upload Type Enumeration",
+      "description": "Top-level wire values of zenodo:type under record.metadata.resource_type.",
+      "enum": [
+        "dataset",
+        "image",
+        "lesson",
+        "other",
+        "physicalobject",
+        "poster",
+        "presentation",
+        "publication",
+        "software",
+        "video",
+        "workflow"
+      ]
+    },
+    "AlternateIdentifier": {
+      "type": "object",
+      "title": "Zenodo Alternate Identifier",
+      "additionalProperties": true,
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "description": "External persistent identifier value on RelatedIdentifier, AlternateIdentifier, or LicenseRef."
+        },
+        "scheme": {
+          "type": "string",
+          "description": "Persistent identifier registry scheme token on RelatedIdentifier or AlternateIdentifier (e.g. 'doi', 'url', 'arxiv', 'pmid', 'isbn', 'issn', 'swh')."
+        }
+      },
+      "description": "Alternate external identifier entry (identifier, scheme) returned in record.metadata.alternate_identifiers[]."
+    },
+    "Community": {
+      "type": "object",
+      "title": "Zenodo Community",
+      "additionalProperties": true,
+      "properties": {
+        "access": {
+          "$ref": "#/$defs/CommunityAccess",
+          "description": "Nested CommunityAccess policy object on a Zenodo Community."
+        },
+        "created": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the record or community was first created on Zenodo."
+        },
+        "id": {
+          "type": "string",
+          "description": "Numeric Zenodo version-record identifier (recid) on Record, UUID/slug string on Community, CommunityRef, RecordFile, LicenseRef, Grant, or OrganizationRef."
+        },
+        "links": {
+          "$ref": "#/$defs/Links",
+          "description": "Hypermedia Links dictionary on Record, RecordFile, Funder, or Community."
+        },
+        "metadata": {
+          "$ref": "#/$defs/CommunityMetadata",
+          "description": "Nested RecordMetadata block on a Record or CommunityMetadata block on a Community."
+        },
+        "revision": {
+          "type": "integer",
+          "description": "Monotonically increasing integer revision counter of the record or community document."
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL-safe short slug identifying a Zenodo Community on GET /api/communities/{slug} (e.g. 'epfl', 'biosyslit', 'cernopenlab')."
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp of the most recent metadata or file revision on the record or community."
+        }
+      },
+      "description": "Curated community collection resource returned by GET /api/communities/{slug} and GET /api/communities hits.hits[]."
+    },
+    "CommunityAccess": {
+      "type": "object",
+      "title": "Zenodo Community Access Policy",
+      "additionalProperties": true,
+      "properties": {
+        "member_policy": {
+          "type": "string",
+          "description": "Community membership admission policy ('open' or 'closed') under community.access."
+        },
+        "record_policy": {
+          "type": "string",
+          "description": "Community record submission policy ('open', 'closed', or 'restricted') under community.access."
+        },
+        "visibility": {
+          "type": "string",
+          "description": "Visibility level of a Zenodo Community under community.access.visibility ('public' or 'restricted')."
+        }
+      },
+      "description": "Visibility and membership/record review policy block returned under community.access on InvenioRDM communities."
+    },
+    "CommunityMetadata": {
+      "type": "object",
+      "title": "Zenodo Community Metadata",
+      "additionalProperties": true,
+      "properties": {
+        "curation_policy": {
+          "type": "string",
+          "description": "HTML-formatted editorial and curation policy text of a Zenodo Community (frequently naming curators)."
+        },
+        "description": {
+          "type": "string",
+          "description": "HTML-formatted abstract or description on RecordMetadata or CommunityMetadata."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Free-text subject keywords array attached to RecordMetadata."
+        },
+        "organizations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrganizationRef"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/OrganizationRef"
+              }
+            }
+          ],
+          "description": "Affiliated OrganizationRef entries listed on CommunityMetadata."
+        },
+        "page": {
+          "type": "string",
+          "description": "Extended HTML information/about page content on CommunityMetadata."
+        },
+        "size": {
+          "type": "integer",
+          "description": "File size in bytes on RecordFile, or total member record count on CommunityMetadata."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary human-readable title of a RecordMetadata, ResourceType, Grant, CommunityRef, or CommunityMetadata."
+        },
+        "website": {
+          "type": "string",
+          "description": "External institutional or project website URL configured on CommunityMetadata."
+        }
+      },
+      "description": "Nested descriptive metadata block returned under community.metadata on GET /api/communities/{slug}."
+    },
+    "CommunityRef": {
+      "type": "object",
+      "title": "Zenodo Community Reference",
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Numeric Zenodo version-record identifier (recid) on Record, UUID/slug string on Community, CommunityRef, RecordFile, LicenseRef, Grant, or OrganizationRef."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary human-readable title of a RecordMetadata, ResourceType, Grant, CommunityRef, or CommunityMetadata."
+        }
+      },
+      "description": "Lightweight community membership object ({'id': '<slug>'}) returned in record.metadata.communities[]."
+    },
+    "Contributor": {
+      "type": "object",
+      "title": "Zenodo Contributor",
+      "additionalProperties": true,
+      "properties": {
+        "affiliation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Free-text institutional affiliation string on a Creator or Contributor."
+        },
+        "gnd": {
+          "type": "string",
+          "description": "German National Library GND authority identifier on Creator or Contributor."
+        },
+        "name": {
+          "type": "string",
+          "description": "Person name (typically 'Family, Given') on Creator or Contributor, funder name on Funder, or organization name on OrganizationRef."
+        },
+        "orcid": {
+          "type": "string",
+          "description": "Bare 16-character ORCID iD (e.g. '0000-0002-1825-0097') on Creator or Contributor."
+        },
+        "type": {
+          "type": "string",
+          "description": "Top-level upload category on ResourceType (e.g. 'publication', 'dataset', 'software'), DataCite role on Contributor (e.g. 'Supervisor'), or file extension on RecordFile."
+        }
+      },
+      "description": "Secondary contributor entry with DataCite role returned in record.metadata.contributors[]."
+    },
+    "Creator": {
+      "type": "object",
+      "title": "Zenodo Creator",
+      "additionalProperties": true,
+      "properties": {
+        "affiliation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Free-text institutional affiliation string on a Creator or Contributor."
+        },
+        "gnd": {
+          "type": "string",
+          "description": "German National Library GND authority identifier on Creator or Contributor."
+        },
+        "name": {
+          "type": "string",
+          "description": "Person name (typically 'Family, Given') on Creator or Contributor, funder name on Funder, or organization name on OrganizationRef."
+        },
+        "orcid": {
+          "type": "string",
+          "description": "Bare 16-character ORCID iD (e.g. '0000-0002-1825-0097') on Creator or Contributor."
+        }
+      },
+      "description": "Primary author/creator entry returned in record.metadata.creators[]."
+    },
+    "Funder": {
+      "type": "object",
+      "title": "Zenodo Funder",
+      "additionalProperties": true,
+      "properties": {
+        "acronyms": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Funder acronym strings array on Funder (e.g. ['EC'], ['SNSF'])."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Version-specific DataCite DOI string on Record and RecordMetadata (e.g. '10.5281/zenodo.3909400'), Funder DOI on Funder, or DOI resolver link in Links."
+        },
+        "links": {
+          "$ref": "#/$defs/Links",
+          "description": "Hypermedia Links dictionary on Record, RecordFile, Funder, or Community."
+        },
+        "name": {
+          "type": "string",
+          "description": "Person name (typically 'Family, Given') on Creator or Contributor, funder name on Funder, or organization name on OrganizationRef."
+        }
+      },
+      "description": "Funding organization descriptor nested under grant.funder in record.metadata.grants[]."
+    },
+    "Grant": {
+      "type": "object",
+      "title": "Zenodo Grant",
+      "additionalProperties": true,
+      "properties": {
+        "acronym": {
+          "type": "string",
+          "description": "Funded project acronym on Grant."
+        },
+        "code": {
+          "type": "string",
+          "description": "Grant award code/number on Grant (e.g. '101060684' or '200021_188501')."
+        },
+        "funder": {
+          "$ref": "#/$defs/Funder",
+          "description": "Nested Funder organization object on Grant."
+        },
+        "id": {
+          "type": "string",
+          "description": "Numeric Zenodo version-record identifier (recid) on Record, UUID/slug string on Community, CommunityRef, RecordFile, LicenseRef, Grant, or OrganizationRef."
+        },
+        "internal_id": {
+          "type": "string",
+          "description": "Zenodo/OpenAIRE composite funder-and-award identifier string on Grant (e.g. '10.13039/501100000780::101060684')."
+        },
+        "program": {
+          "type": "string",
+          "description": "Funding framework programme label on Grant (e.g. 'H2020', 'HORIZON', 'FP7')."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary human-readable title of a RecordMetadata, ResourceType, Grant, CommunityRef, or CommunityMetadata."
+        },
+        "url": {
+          "type": "string",
+          "description": "External grant landing URL on Grant."
+        }
+      },
+      "description": "OpenAIRE-backed funding grant reference returned in record.metadata.grants[]."
+    },
+    "LicenseRef": {
+      "type": "object",
+      "title": "Zenodo License Reference",
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Numeric Zenodo version-record identifier (recid) on Record, UUID/slug string on Community, CommunityRef, RecordFile, LicenseRef, Grant, or OrganizationRef."
+        },
+        "identifier": {
+          "type": "string",
+          "description": "External persistent identifier value on RelatedIdentifier, AlternateIdentifier, or LicenseRef."
+        }
+      },
+      "description": "Nested license identifier object (e.g. {'id': 'cc-by-4.0'}) returned under record.metadata.license."
+    },
+    "Links": {
+      "type": "object",
+      "title": "Zenodo Hypermedia Links",
+      "additionalProperties": true,
+      "properties": {
+        "archive": {
+          "type": "string",
+          "description": "ZIP archive download URL for all files in links.archive."
+        },
+        "badge": {
+          "type": "string",
+          "description": "SVG DOI badge URL in links.badge."
+        },
+        "bucket": {
+          "type": "string",
+          "description": "Invenio Files-REST storage bucket UUID on RecordFile or bucket API URL on Links."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Version-specific DataCite DOI string on Record and RecordMetadata (e.g. '10.5281/zenodo.3909400'), Funder DOI on Funder, or DOI resolver link in Links."
+        },
+        "download": {
+          "type": "string",
+          "description": "Direct bitstream download URL on RecordFile links.download."
+        },
+        "files": {
+          "type": "string",
+          "description": "Array of attached RecordFile objects on a published open-access Record."
+        },
+        "html": {
+          "type": "string",
+          "description": "Browser-facing HTML landing page URL in links.html."
+        },
+        "iiif_api": {
+          "type": "string",
+          "description": "IIIF Image API base endpoint URL in links.iiif_api."
+        },
+        "iiif_manifest": {
+          "type": "string",
+          "description": "IIIF Presentation manifest URL for image records in links.iiif_manifest."
+        },
+        "latest": {
+          "type": "string",
+          "description": "API URL of the latest published version in links.latest."
+        },
+        "latest_html": {
+          "type": "string",
+          "description": "HTML URL of the latest published version in links.latest_html."
+        },
+        "parent": {
+          "type": "string",
+          "description": "Concept-record parent API URL in links.parent."
+        },
+        "parent_doi": {
+          "type": "string",
+          "description": "Concept DOI resolver URL in links.parent_doi."
+        },
+        "parent_html": {
+          "type": "string",
+          "description": "Concept-record parent HTML URL in links.parent_html."
+        },
+        "self": {
+          "type": "string",
+          "description": "API self-URL of the resource in links.self."
+        },
+        "self_html": {
+          "type": "string",
+          "description": "Browser-facing HTML URL of the record or community in links.self_html."
+        },
+        "versions": {
+          "type": "string",
+          "description": "API endpoint URL listing all versions of the record in links.versions."
+        }
+      },
+      "description": "Hypermedia link dictionary returned under links on Record, RecordFile, and Community payloads."
+    },
+    "OrganizationRef": {
+      "type": "object",
+      "title": "Zenodo Affiliated Organization Reference",
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Numeric Zenodo version-record identifier (recid) on Record, UUID/slug string on Community, CommunityRef, RecordFile, LicenseRef, Grant, or OrganizationRef."
+        },
+        "name": {
+          "type": "string",
+          "description": "Person name (typically 'Family, Given') on Creator or Contributor, funder name on Funder, or organization name on OrganizationRef."
+        }
+      },
+      "description": "Organization entry (ROR/OpenAIRE ID and name) returned in community.metadata.organizations[]."
+    },
+    "Record": {
+      "type": "object",
+      "title": "Zenodo Record",
+      "additionalProperties": true,
+      "properties": {
+        "conceptdoi": {
+          "type": "string",
+          "description": "Version-independent parent concept DOI resolving to the latest version of the deposit. | TRAP: Map conceptdoi to pulse:conceptDoi, NEVER to version-specific pulse:doi."
+        },
+        "conceptrecid": {
+          "type": "string",
+          "description": "Parent concept record identifier grouping all published versions of a Zenodo deposit. | TRAP: conceptrecid resolves via HTTP redirect to the latest version; never overwrite version-specific recid with conceptrecid."
+        },
+        "created": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the record or community was first created on Zenodo."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Version-specific DataCite DOI string on Record and RecordMetadata (e.g. '10.5281/zenodo.3909400'), Funder DOI on Funder, or DOI resolver link in Links."
+        },
+        "doi_url": {
+          "type": "string",
+          "description": "Full HTTPS https://doi.org/... resolver URL for the record's version DOI."
+        },
+        "files": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordFile"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/RecordFile"
+              }
+            }
+          ],
+          "description": "Array of attached RecordFile objects on a published open-access Record."
+        },
+        "id": {
+          "description": "Numeric Zenodo version-record identifier (recid) on Record, UUID/slug string on Community, CommunityRef, RecordFile, LicenseRef, Grant, or OrganizationRef."
+        },
+        "links": {
+          "$ref": "#/$defs/Links",
+          "description": "Hypermedia Links dictionary on Record, RecordFile, Funder, or Community."
+        },
+        "metadata": {
+          "$ref": "#/$defs/RecordMetadata",
+          "description": "Nested RecordMetadata block on a Record or CommunityMetadata block on a Community."
+        },
+        "modified": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the record was last modified (legacy Invenio v1 alias of updated)."
+        },
+        "owners": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          ],
+          "description": "Internal integer Zenodo user IDs of accounts owning the deposit (or nested owner objects on InvenioRDM endpoints)."
+        },
+        "recid": {
+          "type": "string",
+          "description": "Stringified Zenodo version-record identifier returned alongside integer id on REST record payloads."
+        },
+        "revision": {
+          "type": "integer",
+          "description": "Monotonically increasing integer revision counter of the record or community document."
+        },
+        "state": {
+          "type": "string",
+          "description": "Deposit submission state on Zenodo ('done', 'inprogress', 'unsubmitted', or 'error')."
+        },
+        "stats": {
+          "$ref": "#/$defs/RecordStats",
+          "description": "Nested RecordStats usage counters object on a Zenodo Record."
+        },
+        "status": {
+          "type": "string",
+          "description": "Publication lifecycle status string on a Zenodo Record (e.g. 'published')."
+        },
+        "submitted": {
+          "type": "boolean",
+          "description": "Whether the deposit has been formally submitted and published on Zenodo."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary human-readable title of a RecordMetadata, ResourceType, Grant, CommunityRef, or CommunityMetadata."
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp of the most recent metadata or file revision on the record or community."
+        }
+      },
+      "description": "Published deposit version resource returned by GET /api/records/{id} and items in GET /api/records hits.hits[]."
+    },
+    "RecordFile": {
+      "type": "object",
+      "title": "Zenodo Record File",
+      "additionalProperties": true,
+      "properties": {
+        "bucket": {
+          "type": "string",
+          "description": "Invenio Files-REST storage bucket UUID on RecordFile or bucket API URL on Links."
+        },
+        "checksum": {
+          "type": "string",
+          "description": "Algorithm-prefixed integrity digest of a RecordFile (e.g. 'md5:d41d8cd98f00b204e9800998ecf8427e')."
+        },
+        "id": {
+          "type": "string",
+          "description": "Numeric Zenodo version-record identifier (recid) on Record, UUID/slug string on Community, CommunityRef, RecordFile, LicenseRef, Grant, or OrganizationRef."
+        },
+        "key": {
+          "type": "string",
+          "description": "Filename key of an attached file in record.files[] (e.g. 'dataset_v1.parquet')."
+        },
+        "links": {
+          "$ref": "#/$defs/Links",
+          "description": "Hypermedia Links dictionary on Record, RecordFile, Funder, or Community."
+        },
+        "size": {
+          "type": "integer",
+          "description": "File size in bytes on RecordFile, or total member record count on CommunityMetadata."
+        },
+        "type": {
+          "type": "string",
+          "description": "Top-level upload category on ResourceType (e.g. 'publication', 'dataset', 'software'), DataCite role on Contributor (e.g. 'Supervisor'), or file extension on RecordFile."
+        }
+      },
+      "description": "Attached downloadable file descriptor returned in record.files[] on GET /api/records/{id}."
+    },
+    "RecordMetadata": {
+      "type": "object",
+      "title": "Zenodo Record Metadata",
+      "additionalProperties": true,
+      "properties": {
+        "access_conditions": {
+          "type": "string",
+          "description": "HTML statement of conditions required to request access to a restricted Zenodo record."
+        },
+        "access_right": {
+          "type": "string",
+          "enum": [
+            "open",
+            "embargoed",
+            "restricted",
+            "closed"
+          ],
+          "description": "OpenAIRE-aligned access status wire token ('open', 'embargoed', 'restricted', or 'closed') on RecordMetadata."
+        },
+        "access_right_category": {
+          "type": "string",
+          "description": "UI badge color category string for access_right (e.g. 'success', 'warning', 'danger')."
+        },
+        "alternate_identifiers": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AlternateIdentifier"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AlternateIdentifier"
+              }
+            }
+          ],
+          "description": "Alternate external identifiers for the same work (e.g. arXiv ID, Plazi treatment URL) on RecordMetadata."
+        },
+        "communities": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CommunityRef"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CommunityRef"
+              }
+            }
+          ],
+          "description": "Curated Zenodo CommunityRef objects to which the record belongs."
+        },
+        "conference_acronym": {
+          "type": "string",
+          "description": "Short acronym of the conference (e.g. 'NeurIPS 2025', 'ISWC 2025')."
+        },
+        "conference_dates": {
+          "type": "string",
+          "description": "Free-text conference date range string on RecordMetadata."
+        },
+        "conference_place": {
+          "type": "string",
+          "description": "City and country where the conference took place."
+        },
+        "conference_title": {
+          "type": "string",
+          "description": "Full name of the conference at which the paper, poster, or presentation was delivered."
+        },
+        "conference_url": {
+          "type": "string",
+          "description": "Conference website URL on RecordMetadata."
+        },
+        "contributors": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Contributor"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Contributor"
+              }
+            }
+          ],
+          "description": "List of secondary Contributor objects with DataCite roles on RecordMetadata."
+        },
+        "creators": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Creator"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Creator"
+              }
+            }
+          ],
+          "description": "Ordered list of primary Creator objects on RecordMetadata."
+        },
+        "description": {
+          "type": "string",
+          "description": "HTML-formatted abstract or description on RecordMetadata or CommunityMetadata."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Version-specific DataCite DOI string on Record and RecordMetadata (e.g. '10.5281/zenodo.3909400'), Funder DOI on Funder, or DOI resolver link in Links."
+        },
+        "embargo_date": {
+          "type": "string",
+          "format": "date",
+          "description": "ISO date (YYYY-MM-DD) when an embargoed Zenodo record automatically becomes open access."
+        },
+        "grants": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Grant"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Grant"
+              }
+            }
+          ],
+          "description": "Funding Grant awards linked to the deposit on RecordMetadata."
+        },
+        "imprint_isbn": {
+          "type": "string",
+          "description": "ISBN of the book or monograph in record.metadata.imprint_isbn."
+        },
+        "imprint_place": {
+          "type": "string",
+          "description": "Place of publication for an imprint on RecordMetadata."
+        },
+        "imprint_publisher": {
+          "type": "string",
+          "description": "Book, report, or original publisher name in record.metadata.imprint_publisher."
+        },
+        "journal_issue": {
+          "type": "string",
+          "description": "Journal issue string on RecordMetadata."
+        },
+        "journal_pages": {
+          "type": "string",
+          "description": "Page range string within the journal issue on RecordMetadata."
+        },
+        "journal_title": {
+          "type": "string",
+          "description": "Title of the journal in which the deposited article was published."
+        },
+        "journal_volume": {
+          "type": "string",
+          "description": "Journal volume string on RecordMetadata."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Free-text subject keywords array attached to RecordMetadata."
+        },
+        "language": {
+          "type": "string",
+          "description": "ISO 639-2/639-3 primary natural language code of the deposit (e.g. 'eng', 'fra')."
+        },
+        "license": {
+          "$ref": "#/$defs/LicenseRef",
+          "description": "Nested LicenseRef object ({'id': 'cc-by-4.0'}) on RecordMetadata specifying the deposit's SPDX/Invenio license."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional free-text or HTML notes supplied by the depositor on RecordMetadata."
+        },
+        "partof_pages": {
+          "type": "string",
+          "description": "Page range within the parent book or proceedings volume."
+        },
+        "partof_title": {
+          "type": "string",
+          "description": "Title of the parent book or proceedings volume containing a book section."
+        },
+        "publication_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Human-assigned ISO date (YYYY-MM-DD, YYYY-MM, or YYYY) of publication in record.metadata."
+        },
+        "references": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Raw cited bibliographic reference strings in record.metadata.references[]."
+        },
+        "related_identifiers": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RelatedIdentifier"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/RelatedIdentifier"
+              }
+            }
+          ],
+          "description": "Typed DataCite relation links (e.g. GitHub release URL via isSupplementTo, cited DOIs, parent versions) on RecordMetadata."
+        },
+        "resource_type": {
+          "$ref": "#/$defs/ResourceType",
+          "description": "Nested ResourceType object (type, subtype, title) on RecordMetadata (or target resource type string on RelatedIdentifier)."
+        },
+        "thesis_university": {
+          "type": "string",
+          "description": "Degree-granting university name for thesis/dissertation deposits."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary human-readable title of a RecordMetadata, ResourceType, Grant, CommunityRef, or CommunityMetadata."
+        },
+        "version": {
+          "type": "string",
+          "description": "User-supplied version string (e.g. '1.2.0' or 'v3.0') of the deposit in RecordMetadata."
+        }
+      },
+      "description": "Nested descriptive metadata block returned under record.metadata on GET /api/records/{id}."
+    },
+    "RecordStats": {
+      "type": "object",
+      "title": "Zenodo Record Usage Statistics",
+      "additionalProperties": true,
+      "properties": {
+        "downloads": {
+          "type": "integer",
+          "description": "Total file downloads aggregated across all versions of the concept record in RecordStats."
+        },
+        "unique_downloads": {
+          "type": "integer",
+          "description": "Unique session downloads aggregated across all versions of the concept record in RecordStats."
+        },
+        "unique_views": {
+          "type": "integer",
+          "description": "Unique landing-page session views aggregated across all versions in RecordStats."
+        },
+        "version_downloads": {
+          "type": "integer",
+          "description": "Total file downloads for this specific record version only in RecordStats."
+        },
+        "version_unique_downloads": {
+          "type": "integer",
+          "description": "Unique session file downloads for this specific record version only in RecordStats."
+        },
+        "version_unique_views": {
+          "type": "integer",
+          "description": "Unique session landing-page views for this specific record version only in RecordStats."
+        },
+        "version_views": {
+          "type": "integer",
+          "description": "Landing-page views for this specific record version only in RecordStats."
+        },
+        "version_volume": {
+          "type": "number",
+          "description": "Total data transfer volume in bytes downloaded for this specific version in RecordStats."
+        },
+        "views": {
+          "type": "integer",
+          "description": "Total landing-page views aggregated across all versions of the concept record in RecordStats."
+        },
+        "volume": {
+          "type": "number",
+          "description": "Total data transfer volume in bytes downloaded across all versions in RecordStats."
+        }
+      },
+      "description": "Aggregated concept-wide and version-specific view and download counters returned under record.stats."
+    },
+    "RelatedIdentifier": {
+      "type": "object",
+      "title": "Zenodo Related Identifier",
+      "additionalProperties": true,
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "description": "External persistent identifier value on RelatedIdentifier, AlternateIdentifier, or LicenseRef."
+        },
+        "relation": {
+          "type": "string",
+          "description": "DataCite relation predicate token on RelatedIdentifier (e.g. 'isSupplementTo', 'cites', 'isPartOf', 'isVersionOf', 'isIdenticalTo')."
+        },
+        "resource_type": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Nested ResourceType object (type, subtype, title) on RecordMetadata (or target resource type string on RelatedIdentifier)."
+        },
+        "scheme": {
+          "type": "string",
+          "description": "Persistent identifier registry scheme token on RelatedIdentifier or AlternateIdentifier (e.g. 'doi', 'url', 'arxiv', 'pmid', 'isbn', 'issn', 'swh')."
+        }
+      },
+      "description": "Typed DataCite relation link (identifier, relation, scheme, resource_type) returned in record.metadata.related_identifiers[]."
+    },
+    "ResourceType": {
+      "type": "object",
+      "title": "Zenodo Resource Type",
+      "additionalProperties": true,
+      "properties": {
+        "subtype": {
+          "type": "string",
+          "description": "Granular publication or image subtype code on ResourceType (e.g. 'article', 'preprint', 'conferencepaper', 'thesis', 'figure')."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary human-readable title of a RecordMetadata, ResourceType, Grant, CommunityRef, or CommunityMetadata."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "publication",
+            "poster",
+            "presentation",
+            "dataset",
+            "image",
+            "video",
+            "software",
+            "lesson",
+            "physicalobject",
+            "workflow",
+            "other"
+          ],
+          "description": "Top-level upload category on ResourceType (e.g. 'publication', 'dataset', 'software'), DataCite role on Contributor (e.g. 'Supervisor'), or file extension on RecordFile."
+        }
+      },
+      "description": "Structured upload type and publication/image subtype descriptor returned under record.metadata.resource_type."
+    }
+  }
+}

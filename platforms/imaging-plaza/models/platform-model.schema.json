@@ -1,0 +1,1042 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/imaging-plaza/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - Imaging Plaza",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/imaging-plaza#.",
+  "x-platform": "imaging-plaza",
+  "x-ontology-prefix": "imagingPlaza",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/imaging-plaza#",
+  "$defs": {
+    "AffiliationEnum": {
+      "type": "string",
+      "title": "Affiliation Enumeration",
+      "description": "Enumeration class for affiliation",
+      "enum": [
+        "EPFL",
+        "ETHZ",
+        "None",
+        "UNIL",
+        "UZH"
+      ]
+    },
+    "ApplicationCategoryEnum": {
+      "type": "string",
+      "title": "Application Category Enumeration",
+      "description": "Enumeration class for application category",
+      "enum": [
+        "Desktop app",
+        "Library",
+        "Notebook",
+        "Plugin",
+        "Web app"
+      ]
+    },
+    "ComputerLanguageEnum": {
+      "type": "string",
+      "title": "Computer Language Enumeration",
+      "description": "Enumeration class for computer languages",
+      "enum": [
+        "C",
+        "C#",
+        "C++",
+        "GoLang",
+        "Java",
+        "JavaScript",
+        "MATLAB",
+        "Python",
+        "R",
+        "Rust",
+        "Scala",
+        "bash",
+        "shell"
+      ]
+    },
+    "DatasetFormatEnumeration": {
+      "type": "string",
+      "title": "Dataset Format Enumeration",
+      "description": "Enumeration class for dataset formats",
+      "enum": [
+        "CSV/TSV (Tabular Data)",
+        "DICOM (Medical Imaging Format)",
+        "HDF5 (Hierarchical Data Format)",
+        "JPEG/PNG/TIFF (Standard Image Formats)",
+        "JSON/XML (Structured Data Formats)",
+        "MINC (Medical Imaging NetCDF)",
+        "NIfTI (Neuroimaging Informatics Technology Initiative)",
+        "NRRD (Nearly Raw Raster Data)",
+        "Other",
+        "Parquet",
+        "RAW (Unprocessed Binary Data)"
+      ]
+    },
+    "EnumerationType": {
+      "type": "string",
+      "title": "Imaging Plaza Enumeration Type",
+      "description": "Base class grouping all Imaging Plaza controlled enumeration classes."
+    },
+    "FairLevelEnumeration": {
+      "type": "string",
+      "title": "Imaging Plaza FAIR Level Enumeration",
+      "description": "Rule-inferred FAIR software compliance tiers ('Fair level 1' through 'Fair level 5') on Imaging Plaza.",
+      "enum": [
+        "Fair level 1",
+        "Fair level 2",
+        "Fair level 3",
+        "Fair level 4",
+        "Fair level 5"
+      ]
+    },
+    "FeatureEnum": {
+      "type": "string",
+      "title": "Feature Enumeration",
+      "description": "Enumeration class for software features",
+      "enum": [
+        "3d model generation",
+        "3d reconstruction",
+        "Annotation",
+        "Classification",
+        "Clustering",
+        "Curvature estimation",
+        "Deblurring",
+        "Deconvolution",
+        "Denoising",
+        "Depth estimation",
+        "Digital image correlation",
+        "Dimensionality reduction",
+        "Directional image analysis",
+        "Distribution measurements",
+        "Drawing",
+        "Drift correction",
+        "Feature detection",
+        "Feature extraction",
+        "Filtering",
+        "Grouping",
+        "Image enhancement",
+        "Image quality assessment",
+        "Image simplification",
+        "Instance segmentation",
+        "Labelling",
+        "Mesh generation",
+        "Modelling",
+        "Morphological analysis",
+        "Morphological reconstruction",
+        "Motion estimation",
+        "Object detection",
+        "Object recognition",
+        "Optical flow",
+        "Orientation analysis",
+        "Pattern recognition",
+        "Pixel classification",
+        "Pose detection",
+        "Pose estimation",
+        "Pose information",
+        "Preprocessing",
+        "Quality metric measurement",
+        "Registration",
+        "Rendering",
+        "Scene reconstruction",
+        "Segmentation",
+        "Shading estimation",
+        "Simulation",
+        "Smoothing",
+        "Statistics measurement",
+        "Stitching",
+        "Surface parameterisation",
+        "Template matching",
+        "Tracking",
+        "Visual question answering",
+        "Visualization",
+        "Voxelization"
+      ]
+    },
+    "HostTypeEnumeration": {
+      "type": "string",
+      "title": "Host Type Enumeration",
+      "description": "Enumeration class for host type",
+      "enum": [
+        "google-colab",
+        "other",
+        "plaza-gradio-application",
+        "renku-project",
+        "wasm"
+      ]
+    },
+    "ImageObjectTagEnum": {
+      "type": "string",
+      "title": "Image Object Tag Enumeration",
+      "description": "Enumeration class for image object tag",
+      "enum": [
+        "after image",
+        "animated image",
+        "before image",
+        "illustrative image",
+        "logo"
+      ]
+    },
+    "ImagingModalityEnum": {
+      "type": "string",
+      "title": "Imaging Modality Enumeration",
+      "description": "Enumeration class for imaging modality",
+      "enum": [
+        "Any",
+        "CAT",
+        "MRI",
+        "X-ray"
+      ]
+    },
+    "IsPluginModuleOfEnum": {
+      "type": "string",
+      "title": "Plugin Module Enumeration",
+      "description": "Enumeration class for plugin module",
+      "enum": [
+        "Fiji",
+        "None",
+        "OMERO",
+        "icy",
+        "napari",
+        "pyxu",
+        "qupath"
+      ]
+    },
+    "OperatingSystemEnum": {
+      "type": "string",
+      "title": "Operating System Enumeration",
+      "description": "Enumeration class for operating system",
+      "enum": [
+        "Linux",
+        "MacOS",
+        "Other",
+        "Windows"
+      ]
+    },
+    "ProcessorRequirementsEnum": {
+      "type": "string",
+      "title": "Processor Requirements Enumeration",
+      "description": "Enumeration class for processor requirements",
+      "enum": [
+        "AMD64",
+        "ARM64",
+        "None"
+      ]
+    },
+    "SoftwareRequirementsEnum": {
+      "type": "string",
+      "title": "Software Requirements Enumeration",
+      "description": "Enumeration class for software requirements",
+      "enum": [
+        "CUDA 10.1",
+        "CUDA 11.8",
+        "CUDA 12.1",
+        "CUDA 9.0",
+        "None",
+        "PyTorch 1.13",
+        "PyTorch 2.0",
+        "PyTorch 2.1",
+        "PyTorch 2.2",
+        "Tensorflow 1.4",
+        "Tensorflow 1.5",
+        "Tensorflow 1.8",
+        "Tensorflow 2.0",
+        "Tensorflow 2.15",
+        "Tensorflow 2.2",
+        "Tensorflow 2.4"
+      ]
+    },
+    "ComputerLanguage": {
+      "type": "object",
+      "title": "Imaging Plaza Computer Language",
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display name of the software, person, notebook, runnable example, container image, parameter, or data feed."
+        }
+      },
+      "description": "Programming or scripting language representation on Imaging Plaza."
+    },
+    "DataFeed": {
+      "type": "object",
+      "title": "Imaging Plaza Supporting Data Feed",
+      "additionalProperties": true,
+      "properties": {
+        "bodySite": {
+          "type": "string",
+          "description": "Anatomical body site imaged in a biomedical DataFeed (sphn:bodySite)."
+        },
+        "contentUrl": {
+          "type": "string",
+          "description": "Direct download URL for the bytes of a DataFeed or media distribution."
+        },
+        "datasetFormat": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Imaging or scientific dataset format supported by a DataFeed (e.g. DICOM, NIfTI, MINC, NRRD, HDF5, Parquet, CSV/TSV, JSON/XML, JPEG/PNG/TIFF, RAW, Other)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of the imaging software, dataset, parameter, or example."
+        },
+        "distribution": {
+          "type": "string",
+          "description": "Downloadable distribution descriptor of a dataset."
+        },
+        "hasDimensionality": {
+          "type": "integer",
+          "description": "Integer dimensionality (e.g. 2, 3, 4) of a DatasetSpecification, DataFeed, or FormalParameter."
+        },
+        "hasPhysicalQuantity": {
+          "type": "string",
+          "description": "Physical quantity represented in an imaging DataFeed or DatasetSpecification (dmib:hasPhysicalQuantity)."
+        },
+        "imagingModality": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Imaging modality for which the software or dataset was designed (e.g. 'MRI', 'CAT', 'X-ray', 'Any')."
+        },
+        "measurementTechnique": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Experimental or imaging technique used to acquire a DataFeed."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the software, person, notebook, runnable example, container image, parameter, or data feed."
+        },
+        "resolution": {
+          "type": "string",
+          "description": "Spatial or temporal resolution descriptor of an imaging DataFeed."
+        },
+        "variableMeasured": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Measured physical or biological variable in a DataFeed."
+        }
+      },
+      "description": "Structured supporting dataset or sample imaging feed linked to an Imaging Plaza software entry."
+    },
+    "DatasetSpecification": {
+      "type": "object",
+      "title": "Imaging Plaza Dataset Specification",
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of the imaging software, dataset, parameter, or example."
+        },
+        "hasDimensionality": {
+          "type": "integer",
+          "description": "Integer dimensionality (e.g. 2, 3, 4) of a DatasetSpecification, DataFeed, or FormalParameter."
+        },
+        "hasFormat": {
+          "type": "string",
+          "description": "File format extension or identifier on a DatasetSpecification or FormalParameter."
+        },
+        "hasPhysicalQuantity": {
+          "type": "string",
+          "description": "Physical quantity represented in an imaging DataFeed or DatasetSpecification (dmib:hasPhysicalQuantity)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the software, person, notebook, runnable example, container image, parameter, or data feed."
+        }
+      },
+      "description": "Specification of an input or output data structure consumed or produced by an imaging software model."
+    },
+    "ExecutableNotebook": {
+      "type": "object",
+      "title": "Imaging Plaza Executable Notebook",
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of the imaging software, dataset, parameter, or example."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the software, person, notebook, runnable example, container image, parameter, or data feed."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web URL of the software homepage, notebook, runnable example, or image file."
+        }
+      },
+      "description": "Executable interactive notebook (e.g. Jupyter Notebook) demonstrating an imaging software tool."
+    },
+    "FormalParameter": {
+      "type": "object",
+      "title": "Imaging Plaza Formal Parameter",
+      "additionalProperties": true,
+      "properties": {
+        "defaultValue": {
+          "type": "string",
+          "description": "Default value of a configurable FormalParameter."
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of the imaging software, dataset, parameter, or example."
+        },
+        "encodingFormat": {
+          "type": "string",
+          "description": "IANA MIME media type URI of a FormalParameter or file."
+        },
+        "hasDimensionality": {
+          "type": "integer",
+          "description": "Integer dimensionality (e.g. 2, 3, 4) of a DatasetSpecification, DataFeed, or FormalParameter."
+        },
+        "hasFormat": {
+          "type": "string",
+          "description": "File format extension or identifier on a DatasetSpecification or FormalParameter."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the software, person, notebook, runnable example, container image, parameter, or data feed."
+        },
+        "valueRequired": {
+          "type": "boolean",
+          "description": "Boolean flag indicating whether a FormalParameter must be supplied."
+        }
+      },
+      "description": "Identified configurable parameter variable consumed or produced by an imaging software workflow."
+    },
+    "FundingInformation": {
+      "type": "object",
+      "title": "Imaging Plaza Funding Information",
+      "additionalProperties": true,
+      "properties": {
+        "fundingGrant": {
+          "type": "string",
+          "description": "Grant or award number inside a FundingInformation node."
+        },
+        "fundingSource": {
+          "$ref": "#/$defs/Organization",
+          "description": "Funding Organization linked from a FundingInformation node."
+        },
+        "identifier": {
+          "type": "string",
+          "description": "Unique identifier string (UUID, DOI, or handle) of the software, grant, or item."
+        }
+      },
+      "description": "Grant and funding-source descriptor attached to an imaging software project."
+    },
+    "Grant": {
+      "type": "object",
+      "title": "Imaging Plaza Grant",
+      "additionalProperties": true,
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "description": "Unique identifier string (UUID, DOI, or handle) of the software, grant, or item."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the software, person, notebook, runnable example, container image, parameter, or data feed."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web URL of the software homepage, notebook, runnable example, or image file."
+        }
+      },
+      "description": "Financial grant or award supporting imaging software development."
+    },
+    "ImageObject": {
+      "type": "object",
+      "title": "Imaging Plaza Image Object",
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of the imaging software, dataset, parameter, or example."
+        },
+        "keywords": {
+          "type": "string",
+          "description": "Tag classifying an ImageObject ('logo', 'illustrative image', 'before image', 'after image') or software keywords."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the software, person, notebook, runnable example, container image, parameter, or data feed."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web URL of the software homepage, notebook, runnable example, or image file."
+        }
+      },
+      "description": "Illustrative screenshot, before/after comparison, animated preview, or logo attached to an imaging software record."
+    },
+    "Organization": {
+      "type": "object",
+      "title": "Imaging Plaza Organization",
+      "additionalProperties": true,
+      "properties": {
+        "hasRorId": {
+          "type": "string",
+          "description": "Research Organization Registry (ROR) URL identifier of an Organization."
+        },
+        "legalName": {
+          "type": "string",
+          "description": "Official legal name of an Organization."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the software, person, notebook, runnable example, container image, parameter, or data feed."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web URL of the software homepage, notebook, runnable example, or image file."
+        }
+      },
+      "description": "Affiliated university, research laboratory, or funding organization on Imaging Plaza."
+    },
+    "Person": {
+      "type": "object",
+      "title": "Imaging Plaza Person",
+      "additionalProperties": true,
+      "properties": {
+        "affiliation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Organization affiliation string on a Person (e.g. 'EPFL', 'ETHZ')."
+        },
+        "familyName": {
+          "type": "string",
+          "description": "Family/last name of a Person."
+        },
+        "givenName": {
+          "type": "string",
+          "description": "Given/first name of a Person."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the software, person, notebook, runnable example, container image, parameter, or data feed."
+        },
+        "orcidId": {
+          "type": "string",
+          "description": "ORCID identifier string of a Person."
+        }
+      },
+      "description": "Software author, maintainer, or contributor on Imaging Plaza."
+    },
+    "RunnableExample": {
+      "type": "object",
+      "title": "Imaging Plaza Runnable Example",
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of the imaging software, dataset, parameter, or example."
+        },
+        "hostType": {
+          "type": "string",
+          "description": "Execution host platform of a RunnableExample ('plaza-gradio-application', 'renku-project', 'google-colab', 'wasm', 'other')."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the software, person, notebook, runnable example, container image, parameter, or data feed."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web URL of the software homepage, notebook, runnable example, or image file."
+        }
+      },
+      "description": "Interactive runnable example (e.g. Plaza Gradio app, Renku project, Google Colab, WebAssembly) of an imaging software component."
+    },
+    "SoftwareImage": {
+      "type": "object",
+      "title": "Imaging Plaza Software Container Image",
+      "additionalProperties": true,
+      "properties": {
+        "availableInRegistry": {
+          "type": "string",
+          "description": "Container registry URL where a SoftwareImage can be pulled (e.g. Docker Hub or GHCR URL)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of the imaging software, dataset, parameter, or example."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the software, person, notebook, runnable example, container image, parameter, or data feed."
+        },
+        "softwareVersion": {
+          "type": "string",
+          "description": "Semantic version string (e.g. '1.2.0') of a SoftwareImage or software release."
+        }
+      },
+      "description": "Container image (e.g. Docker / OCI image) virtualizing an imaging software tool."
+    },
+    "SoftwareSourceCode": {
+      "type": "object",
+      "title": "Imaging Plaza Software Application",
+      "additionalProperties": true,
+      "properties": {
+        "applicationCategory": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Software application category ('Desktop app', 'Library', 'Notebook', 'Plugin', 'Web app')."
+        },
+        "author": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Author Person or Organization of an imaging software entry."
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "HTTPS DOI URL of a scholarly publication citing or describing the software."
+        },
+        "codeRepository": {
+          "type": "string",
+          "description": "Primary GitHub or GitLab source-code repository URL of the software."
+        },
+        "conditionsOfAccess": {
+          "type": "string",
+          "description": "Access conditions affecting software or data availability (e.g. login or license acceptance)."
+        },
+        "dateCreated": {
+          "type": "string",
+          "description": "Date on which the imaging software repository was created."
+        },
+        "datePublished": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Latest software release or DOI publication date."
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of the imaging software, dataset, parameter, or example."
+        },
+        "fairLevel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Computed FAIR compliance maturity score ('Fair level 1' through 'Fair level 5') of an Imaging Plaza software entry."
+        },
+        "featureList": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Imaging analysis capability or task tag (e.g. 'Segmentation', 'Denoising', '3d reconstruction', 'Optical flow')."
+        },
+        "hasAcknowledgements": {
+          "type": "string",
+          "description": "Acknowledgement statement crediting people, institutions, or facilities."
+        },
+        "hasDocumentation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "URL pointing to user or API documentation for the imaging software."
+        },
+        "hasExecutableInstructions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Instructions or URL explaining how to install and execute the software component (required for FAIR level 5)."
+        },
+        "hasExecutableNotebook": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExecutableNotebook"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ExecutableNotebook"
+              }
+            }
+          ],
+          "description": "Links a SoftwareSourceCode entry to an ExecutableNotebook (e.g. Jupyter notebook)."
+        },
+        "hasFunding": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FundingInformation"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FundingInformation"
+              }
+            }
+          ],
+          "description": "Links a SoftwareSourceCode entry to its FundingInformation node."
+        },
+        "hasInput": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DatasetSpecification"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DatasetSpecification"
+              }
+            }
+          ],
+          "description": "Links a software/model configuration to an expected input DatasetSpecification."
+        },
+        "hasOutput": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DatasetSpecification"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DatasetSpecification"
+              }
+            }
+          ],
+          "description": "Links a software/model configuration to a produced output DatasetSpecification."
+        },
+        "hasParameter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FormalParameter"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FormalParameter"
+              }
+            }
+          ],
+          "description": "Links a SoftwareSourceCode entry to a configurable FormalParameter."
+        },
+        "hasSoftwareImage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SoftwareImage"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SoftwareImage"
+              }
+            }
+          ],
+          "description": "Links a SoftwareSourceCode entry to a virtualized container SoftwareImage."
+        },
+        "identifier": {
+          "type": "string",
+          "description": "Unique identifier string (UUID, DOI, or handle) of the software, grant, or item."
+        },
+        "image": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImageObject"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ImageObject"
+              }
+            }
+          ],
+          "description": "Links a SoftwareSourceCode entry to an illustrative ImageObject (logo, screenshot, before/after image)."
+        },
+        "imagingModality": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Imaging modality for which the software or dataset was designed (e.g. 'MRI', 'CAT', 'X-ray', 'Any')."
+        },
+        "isAccessibleForFree": {
+          "type": "boolean",
+          "description": "Boolean flag indicating whether the software or data is accessible free of charge."
+        },
+        "isBasedOn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Upstream software or resource URL from which this work is derived."
+        },
+        "isPluginModuleOf": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Host imaging platform for which this software is a plugin or extension ('Fiji', 'icy', 'napari', 'OMERO', 'pyxu', 'qupath', 'None')."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Tag classifying an ImageObject ('logo', 'illustrative image', 'before image', 'after image') or software keywords."
+        },
+        "license": {
+          "type": "string",
+          "description": "SPDX license URL governing the imaging software."
+        },
+        "memoryRequirements": {
+          "type": "string",
+          "description": "Minimum RAM requirement in GB (or 'None') needed to run the software."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the software, person, notebook, runnable example, container image, parameter, or data feed."
+        },
+        "operatingSystem": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Supported operating system ('Linux', 'Windows', 'MacOS', 'Other')."
+        },
+        "processorRequirements": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Required CPU architecture ('AMD64', 'ARM64', 'None')."
+        },
+        "programmingLanguage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Programming language used by the software (e.g. 'Python', 'C++', 'MATLAB', 'Julia', 'Rust')."
+        },
+        "readme": {
+          "type": "string",
+          "description": "URL to the repository README file of the imaging software component."
+        },
+        "relatedToOrganization": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Affiliated university, institution, or research lab acronym/name (e.g. 'EPFL', 'ETHZ', 'UNIL', 'UZH')."
+        },
+        "requiresGPU": {
+          "type": "boolean",
+          "description": "Whether the software requires a GPU accelerator (e.g. NVIDIA CUDA or AMD GPU) to execute."
+        },
+        "runnableExample": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunnableExample"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/RunnableExample"
+              }
+            }
+          ],
+          "description": "Links a SoftwareSourceCode entry to an interactive RunnableExample."
+        },
+        "softwareRequirements": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Third-party framework/accelerator dependencies (e.g. 'CUDA 12.1', 'PyTorch 2.2', 'Tensorflow 2.15', 'None')."
+        },
+        "softwareVersion": {
+          "type": "string",
+          "description": "Semantic version string (e.g. '1.2.0') of a SoftwareImage or software release."
+        },
+        "supportingData": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DataFeed"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DataFeed"
+              }
+            }
+          ],
+          "description": "Links a SoftwareSourceCode entry to a supporting sample DataFeed."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web URL of the software homepage, notebook, runnable example, or image file."
+        }
+      },
+      "description": "Scientific imaging software application, library, plugin, or algorithm registered on Imaging Plaza."
+    }
+  }
+}

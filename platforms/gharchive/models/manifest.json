@@ -1,0 +1,88 @@
+{
+  "platform": "gharchive",
+  "prefix": "ghArchive",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/gharchive#",
+  "primary_schema_strategy": "json_schema_rdf",
+  "generated_ttl_files": [
+    {
+      "file": "../gharchive-definitions.ttl",
+      "role": "definitions",
+      "bytes": 33686,
+      "sha256": "3ea0021cb80998df8135a64192bf90a3535838d90f251e0a13710329a217ca5d"
+    },
+    {
+      "file": "../gharchive-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 7713,
+      "sha256": "ed77f011e51c145c4a8bbbd9d5ff96d67988b8efa8c22a69ccd3c419f416df58"
+    },
+    {
+      "file": "../gharchive-shapes.ttl",
+      "role": "shapes",
+      "bytes": 27463,
+      "sha256": "4755886d410f8b14d659b636dfb36610d534792dcc2829bf70026f495fa4c595"
+    },
+    {
+      "file": "../gharchive-combined.ttl",
+      "role": "combined",
+      "bytes": 68224,
+      "sha256": "e67d92fef7957865371772562ad82b1f33868da5c681f9615b6927400c4cc242"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "gharchive-combined.ttl",
+      "bytes": 35786,
+      "sha256": "0238ab19148c4bd71e4b02b6e94fc67a27bea2caaa8290faa2731167131c46eb",
+      "sliced": false
+    },
+    {
+      "file": "01_schema.js",
+      "kind": "bigquery-schema",
+      "format": "bigquery-table-schema-json",
+      "source_url": "https://raw.githubusercontent.com/igrigorik/gharchive.org/master/bigquery/schema.js",
+      "bytes": 2556,
+      "sha256": "10f074e245c3efd347b549c6c6ea47718bed9fa0576160eb132d789dfa72c662",
+      "sliced": false
+    },
+    {
+      "file": "02_schema.json",
+      "kind": "json-schema",
+      "format": "json-schema-draft-07",
+      "source_url": "https://unpkg.com/@octokit/webhooks-schemas/schema.json",
+      "bytes": 629797,
+      "sha256": "ff15ae017ba3b877a44f636806155f986f7b707b31aa7eebde6da1d3366f2840",
+      "sliced": false
+    },
+    {
+      "file": "03_opened.schema.json",
+      "kind": "json-schema",
+      "format": "json-schema-draft-07",
+      "source_url": "https://raw.githubusercontent.com/octokit/webhooks/main/payload-schemas/api.github.com/pull_request/opened.schema.json",
+      "bytes": 1325,
+      "sha256": "a4ed538759ec2f08f5da61688f6b588a886aa936adebf458f8f7e0307d2f8813",
+      "sliced": false
+    },
+    {
+      "file": "04_gharchive-ontology.nt",
+      "kind": "rdf-ontology",
+      "format": "n-triples",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/github-archive/rdf/gharchive-ontology.nt",
+      "bytes": 12097,
+      "sha256": "5716b97d574a9fd5dbfe7732bc8b0b9ad30a66c4b18be04f9dc87c3b779426fd",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": [
+    {
+      "url": "https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json",
+      "kind": "openapi",
+      "format": "openapi-3.0.3-json",
+      "reported_bytes": 14599531,
+      "reason": "companion_large_spec_referenced_by_url"
+    }
+  ]
+}

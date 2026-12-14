@@ -1,0 +1,186 @@
+@prefix ossGithubBenchmark: <https://openpulse.science/ontology/platforms/oss-github-benchmark#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Digital Sustainability OSS GitHub Benchmark
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating raw
+# OSS GitHub Benchmark JSON payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/oss-github-benchmark#"}}
+
+ossGithubBenchmark:InstitutionShape
+    a sh:NodeShape ;
+    sh:targetClass ossGithubBenchmark:Institution ;
+    sh:closed false ;
+    rdfs:label "OSS GitHub Benchmark Institution Shape"@en ;
+    rdfs:comment "Open SHACL shape validating benchmarked Swiss Institution records."@en ;
+    sh:property [ sh:path ossGithubBenchmark:shortName ; sh:name "shortName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:shortname ; sh:name "shortname" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:name_de ; sh:name "name_de" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ossGithubBenchmark:sector ;
+        sh:name "sector" ;
+        sh:or (
+            [
+                sh:datatype xsd:string ;
+                sh:in ( "IT" "Communities" "Insurances" "Banking" "Media" "Others" "Gov_Companies" "Gov_Federal" "Gov_Cantons" "Gov_Cities" "ResearchAndEducation" "NGOs" "Pharma" "FoodBeverage" )
+            ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node ossGithubBenchmark:SectorShape ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ossGithubBenchmark:avatar ; sh:name "avatar" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:numOrgs ; sh:name "numOrgs" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:num_orgs ; sh:name "num_orgs" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:numRepos ; sh:name "numRepos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:num_repos ; sh:name "num_repos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:totalStars ; sh:name "totalStars" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:total_num_stars ; sh:name "total_num_stars" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:totalForks ; sh:name "totalForks" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:total_num_forks ; sh:name "total_num_forks" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:totalCommits ; sh:name "totalCommits" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:total_num_commits ; sh:name "total_num_commits" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:totalContributors ; sh:name "totalContributors" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:total_num_contributors ; sh:name "total_num_contributors" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:totalIssues ; sh:name "totalIssues" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:total_issues_all ; sh:name "total_issues_all" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:totalIssuesClosed ; sh:name "totalIssuesClosed" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:total_issues_closed ; sh:name "total_issues_closed" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:totalPullRequests ; sh:name "totalPullRequests" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:totalWatchers ; sh:name "totalWatchers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:orgs ; sh:name "orgs" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ossGithubBenchmark:OrganizationShape ] ;
+    sh:property [ sh:path ossGithubBenchmark:timestamp ; sh:name "timestamp" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+ossGithubBenchmark:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass ossGithubBenchmark:Organization ;
+    sh:closed false ;
+    rdfs:label "OSS GitHub Benchmark Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating benchmarked GitHub Organization records."@en ;
+    sh:property [ sh:path ossGithubBenchmark:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:login ; sh:name "login" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:blog ; sh:name "blog" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:location ; sh:name "location" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:twitter_username ; sh:name "twitter_username" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:avatar ; sh:name "avatar" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:followers ; sh:name "followers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:public_repos ; sh:name "public_repos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:public_gists ; sh:name "public_gists" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:numRepos ; sh:name "numRepos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:num_repos ; sh:name "num_repos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:institution ; sh:name "institution" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ossGithubBenchmark:sector ; sh:name "sector" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:unitOf ; sh:name "unitOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ossGithubBenchmark:InstitutionShape ] .
+
+ossGithubBenchmark:RepositoryShape
+    a sh:NodeShape ;
+    sh:targetClass ossGithubBenchmark:Repository ;
+    sh:closed false ;
+    rdfs:label "OSS GitHub Benchmark Repository Shape"@en ;
+    rdfs:comment "Open SHACL shape validating benchmarked GitHub Repository records."@en ;
+    sh:property [ sh:path ossGithubBenchmark:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:full_name ; sh:name "full_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:organization ; sh:name "organization" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:ownedBy ; sh:name "ownedBy" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ossGithubBenchmark:OrganizationShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:institution ; sh:name "institution" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ossGithubBenchmark:attributedToInstitution ; sh:name "attributedToInstitution" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ossGithubBenchmark:InstitutionShape ] ;
+    sh:property [ sh:path ossGithubBenchmark:unlistedInstitutionKey ; sh:name "unlistedInstitutionKey" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ossGithubBenchmark:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ossGithubBenchmark:fork ;
+        sh:name "fork" ;
+        sh:or (
+            [ sh:datatype xsd:boolean ]
+            [ sh:datatype xsd:string ; sh:in ( "true" "false" ) ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ossGithubBenchmark:isFork ; sh:name "isFork" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:has_own_commits ; sh:name "has_own_commits" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:archived ; sh:name "archived" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:updated_at ; sh:name "updated_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:pushed_at ; sh:name "pushed_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:timestamp ; sh:name "timestamp" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:stars ; sh:name "stars" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:forks ; sh:name "forks" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:watchers ; sh:name "watchers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:subscribers_count ; sh:name "subscribers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:commits ; sh:name "commits" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:numCommits ; sh:name "numCommits" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:contributors ; sh:name "contributors" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:numContributors ; sh:name "numContributors" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:open_issues ; sh:name "open_issues" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:issues_all ; sh:name "issues_all" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:issuesAll ; sh:name "issuesAll" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:issues_closed ; sh:name "issues_closed" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:issuesClosed ; sh:name "issuesClosed" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:pull_requests_all ; sh:name "pull_requests_all" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:pullRequestsAll ; sh:name "pullRequestsAll" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:pull_requests_closed ; sh:name "pull_requests_closed" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:pullRequestsClosed ; sh:name "pullRequestsClosed" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:comments_count ; sh:name "comments_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:topics ; sh:name "topics" ; sh:datatype xsd:string ] .
+
+ossGithubBenchmark:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass ossGithubBenchmark:Person ;
+    sh:closed false ;
+    rdfs:label "OSS GitHub Benchmark Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating benchmarked GitHub contributor Person records."@en ;
+    sh:property [ sh:path ossGithubBenchmark:login ; sh:name "login" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:githubUsername ; sh:name "githubUsername" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:company ; sh:name "company" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:blog ; sh:name "blog" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:location ; sh:name "location" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:bio ; sh:name "bio" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:twitter_username ; sh:name "twitter_username" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:avatar ; sh:name "avatar" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:updated_at ; sh:name "updated_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:followers ; sh:name "followers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:followers_count ; sh:name "followers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:following ; sh:name "following" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:public_repos ; sh:name "public_repos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:public_gists ; sh:name "public_gists" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:publicGists ; sh:name "publicGists" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:contributions ; sh:name "contributions" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:commits ; sh:name "commits" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+ossGithubBenchmark:SectorShape
+    a sh:NodeShape ;
+    sh:targetClass ossGithubBenchmark:Sector ;
+    sh:closed false ;
+    rdfs:label "OSS GitHub Benchmark Sector Shape"@en ;
+    rdfs:comment "Open SHACL shape validating benchmark Sector taxonomy concepts."@en ;
+    sh:property [
+        sh:path ossGithubBenchmark:notation ;
+        sh:name "notation" ;
+        sh:datatype xsd:string ;
+        sh:in ( "IT" "Communities" "Insurances" "Banking" "Media" "Others" "Gov_Companies" "Gov_Federal" "Gov_Cantons" "Gov_Cities" "ResearchAndEducation" "NGOs" "Pharma" "FoodBeverage" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ossGithubBenchmark:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

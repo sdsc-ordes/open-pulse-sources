@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta name="version" content="6.2.0" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="mp-public-path" content="" />
+        <meta name="mp-otel-enabled" content="false" />
+        <meta name="mp-disable-request-cancellation" content="false" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <!-- the following header makes IE select latest document mode -->
+        <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1" />
+        
+        <link rel="shortcut icon" href="/favicon.ico">
+        <title>metaphactory</title>
+<link href="/assets/no_auth/basic-styles.4f2a4d1514312dff8224.css" rel="stylesheet" type="text/css">
+
+        <script defer type='text/javascript' src='/assets/no_auth/dll.vendor-73b1e1ad7d427936a7a0.js'></script>
+        <script defer type='text/javascript' src='/assets/app-3fa8394af7b5fa55d701-bundle.js'></script>
+        <link href="/assets/jost.css" rel="stylesheet" type="text/css">
+<link href="/assets/style.css" rel="stylesheet" type="text/css">
+
+
+    </head>
+    <body>
+      <div id="application"></div>
+      
+    </body>
+</html>

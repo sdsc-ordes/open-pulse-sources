@@ -1,0 +1,1563 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/openaire/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - OpenAIRE Graph",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/openaire#.",
+  "x-platform": "openaire",
+  "x-ontology-prefix": "openAire",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/openaire#",
+  "$defs": {
+    "AccessRightCodeEnumeration": {
+      "type": "string",
+      "title": "OpenAIRE COAR Access Right Code Enumeration",
+      "description": "COAR Access Rights vocabulary codes used in openAire:bestAccessRight.code and openAire:accessRight.code.",
+      "enum": [
+        "c_14cb",
+        "c_16ec",
+        "c_abf2",
+        "c_f1cf"
+      ]
+    },
+    "ImpactClassEnumeration": {
+      "type": "string",
+      "title": "OpenAIRE BIP! Impact Class Enumeration",
+      "description": "Five-tier percentile impact classes on citationClass, influenceClass, popularityClass, and impulseClass.",
+      "enum": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ]
+    },
+    "OpenAccessColorEnumeration": {
+      "type": "string",
+      "title": "OpenAIRE Open-Access Colour Enumeration",
+      "description": "Wire values of openAire:openAccessColor and openAire:openAccessRoute.",
+      "enum": [
+        "bronze",
+        "diamond",
+        "gold",
+        "green",
+        "hybrid"
+      ]
+    },
+    "PidSchemeEnumeration": {
+      "type": "string",
+      "title": "OpenAIRE PID Scheme Enumeration",
+      "description": "Lowercase persistent-identifier scheme tokens in openAire:pids[].scheme.",
+      "enum": [
+        "arxiv",
+        "doi",
+        "fundref",
+        "grid",
+        "handle",
+        "isbn",
+        "isni",
+        "issn",
+        "orcid",
+        "pmc",
+        "pmid",
+        "ror",
+        "swhid"
+      ]
+    },
+    "ProductTypeEnumeration": {
+      "type": "string",
+      "title": "OpenAIRE Research Product Type Enumeration",
+      "description": "Four top-level OpenAIRE ResearchProduct type discriminators.",
+      "enum": [
+        "dataset",
+        "other",
+        "publication",
+        "software"
+      ]
+    },
+    "Author": {
+      "type": "object",
+      "title": "OpenAIRE Authorship Slot",
+      "additionalProperties": true,
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "description": "Full display name of an Author on a ResearchProduct."
+        },
+        "name": {
+          "type": "string",
+          "description": "Given name on Author, container name on Container, community name on Community, funder name on Funding, or relation name on RelType."
+        },
+        "pid": {
+          "$ref": "#/$defs/Pid",
+          "description": "Author-level persistent identifier object (e.g. ORCID) inside an Author slot."
+        },
+        "rank": {
+          "type": "integer",
+          "description": "1-based author ordering rank on an Author slot."
+        },
+        "surname": {
+          "type": "string",
+          "description": "Family/surname string on an Author slot."
+        }
+      },
+      "description": "Ordered authorship entry in researchProduct.authors[] carrying fullName, name, surname, 1-based rank, and optional author pid."
+    },
+    "BestAccessRight": {
+      "type": "object",
+      "title": "OpenAIRE Access Right Descriptor",
+      "additionalProperties": true,
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Grant agreement code on Project, COAR access-right code (e.g. 'c_abf2') on BestAccessRight, ISO code on ControlledField, or programme code on H2020Programme."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label on BestAccessRight (e.g. 'OPEN', 'CLOSED', 'EMBARGO', 'RESTRICTED') or ControlledField."
+        },
+        "openAccessRoute": {
+          "type": "string",
+          "enum": [
+            "gold",
+            "green",
+            "hybrid",
+            "bronze",
+            "diamond"
+          ],
+          "description": "Instance open-access route ('gold', 'green', 'hybrid', 'bronze') on BestAccessRight."
+        },
+        "scheme": {
+          "type": "string",
+          "description": "Identifier or classification scheme token on Pid ('doi', 'orcid', 'ror', ...), Subject, BestAccessRight, or ControlledField."
+        }
+      },
+      "description": "COAR-aligned access-right object ({code, label, scheme, openAccessRoute}) used on researchProduct.bestAccessRight and instance.accessRight."
+    },
+    "Community": {
+      "type": "object",
+      "title": "OpenAIRE Research Community / Infrastructure",
+      "additionalProperties": true,
+      "properties": {
+        "acronym": {
+          "type": "string",
+          "description": "Short project acronym on Project or community acronym on Community."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description text on Community, FundingStream, or H2020Programme."
+        },
+        "id": {
+          "type": "string",
+          "description": "Deduplicated OpenAIRE Graph entity identifier (e.g. 'doi_dedup___::...', 'openorgs____::...', 'corda__h2020::...') or FundingStream id."
+        },
+        "name": {
+          "type": "string",
+          "description": "Given name on Author, container name on Container, community name on Community, funder name on Funding, or relation name on RelType."
+        },
+        "subjects": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Subject"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Subject"
+              }
+            }
+          ],
+          "description": "Subject classification entries ({subject: {scheme, value}, provenance}) on a ResearchProduct, DataSource, Project, or Community."
+        },
+        "type": {
+          "type": "string",
+          "description": "Product category ('publication', 'dataset', 'software', 'other') on ResearchProduct, COAR/OpenAIRE resource subtype on Instance, community category on Community, or relationship category on RelType."
+        },
+        "zenodoCommunity": {
+          "type": "string",
+          "description": "Linked Zenodo community slug or URL on an OpenAIRE Community."
+        }
+      },
+      "description": "OpenAIRE Connect research community or research infrastructure gateway profile."
+    },
+    "Container": {
+      "type": "object",
+      "title": "OpenAIRE Journal / Conference Container",
+      "additionalProperties": true,
+      "properties": {
+        "conferenceDate": {
+          "type": "string",
+          "description": "Date or date range string of a conference Container."
+        },
+        "conferencePlace": {
+          "type": "string",
+          "description": "City/venue place of a conference Container."
+        },
+        "edition": {
+          "type": "string",
+          "description": "Edition designation on an OpenAIRE Container."
+        },
+        "ep": {
+          "type": "string",
+          "description": "End page string on an OpenAIRE Container."
+        },
+        "iss": {
+          "type": "string",
+          "description": "Issue string on an OpenAIRE Container."
+        },
+        "issnLinking": {
+          "type": "string",
+          "description": "Linking ISSN (ISSN-L) of a Container."
+        },
+        "issnOnline": {
+          "type": "string",
+          "description": "Online/electronic ISSN of a Container."
+        },
+        "issnPrinted": {
+          "type": "string",
+          "description": "Print ISSN of a Container."
+        },
+        "name": {
+          "type": "string",
+          "description": "Given name on Author, container name on Container, community name on Community, funder name on Funding, or relation name on RelType."
+        },
+        "sp": {
+          "type": "string",
+          "description": "Start page string on an OpenAIRE Container."
+        },
+        "vol": {
+          "type": "string",
+          "description": "Volume string on an OpenAIRE Container."
+        }
+      },
+      "description": "Nested publication.container or dataSource.journal descriptor carrying container name, issnPrinted, issnOnline, issnLinking, vol, iss, sp, ep, edition, conferencePlace, and conferenceDate."
+    },
+    "ControlledField": {
+      "type": "object",
+      "title": "OpenAIRE Controlled Vocabulary Value",
+      "additionalProperties": true,
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Grant agreement code on Project, COAR access-right code (e.g. 'c_abf2') on BestAccessRight, ISO code on ControlledField, or programme code on H2020Programme."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label on BestAccessRight (e.g. 'OPEN', 'CLOSED', 'EMBARGO', 'RESTRICTED') or ControlledField."
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance",
+          "description": "Provenance object ({provenance, trust}) or provenance method string ('harvested', 'inferred', 'sysimport:crosswalk')."
+        },
+        "scheme": {
+          "type": "string",
+          "description": "Identifier or classification scheme token on Pid ('doi', 'orcid', 'ror', ...), Subject, BestAccessRight, or ControlledField."
+        },
+        "value": {
+          "type": "string",
+          "description": "Identifier literal on Pid, subject term on ControlledField/Subject, or target entity name on KeyValue."
+        }
+      },
+      "description": "Controlled {code, label, scheme} or {scheme, value} wrapper used on language, country, countries[], and subject descriptors."
+    },
+    "DataSource": {
+      "type": "object",
+      "title": "OpenAIRE Data Source",
+      "additionalProperties": true,
+      "properties": {
+        "contentTypes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Content types hosted by a DataSource."
+        },
+        "dataSourceTypeName": {
+          "type": "string",
+          "description": "Controlled DataSource category label (e.g. 'Institutional Repository', 'Data Archive', 'Journal')."
+        },
+        "englishName": {
+          "type": "string",
+          "description": "English display name of a DataSource."
+        },
+        "id": {
+          "type": "string",
+          "description": "Deduplicated OpenAIRE Graph entity identifier (e.g. 'doi_dedup___::...', 'openorgs____::...', 'corda__h2020::...') or FundingStream id."
+        },
+        "journal": {
+          "$ref": "#/$defs/Container",
+          "description": "Embedded Container descriptor on a journal-type DataSource."
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "Logo URL of a DataSource."
+        },
+        "odLanguages": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Languages of content hosted by a DataSource."
+        },
+        "officialName": {
+          "type": "string",
+          "description": "Official registered name of a DataSource."
+        },
+        "openaireCompatibility": {
+          "type": "string",
+          "description": "OpenAIRE Guidelines compliance level of a DataSource (e.g. 'OpenAIRE 4.0', 'driver')."
+        },
+        "originalIds": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Upstream source-local record identifiers merged into this deduplicated OpenAIRE entity."
+        },
+        "pidSystems": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Persistent identifier schemes minted or supported by a DataSource."
+        },
+        "pids": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Pid"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Pid"
+              }
+            }
+          ],
+          "description": "Persistent identifier objects ({scheme, value}) attached to a ResearchProduct, Instance, Organization, DataSource, Project, or Person."
+        },
+        "relOrganizationId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Linked OpenAIRE Organization ID operating a DataSource or participating in a Project."
+        },
+        "subjects": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Subject"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Subject"
+              }
+            }
+          ],
+          "description": "Subject classification entries ({subject: {scheme, value}, provenance}) on a ResearchProduct, DataSource, Project, or Community."
+        },
+        "versioning": {
+          "type": "boolean",
+          "description": "Whether a DataSource supports record versioning."
+        },
+        "websiteUrl": {
+          "type": "string",
+          "description": "Official homepage URL of an Organization, Project, or DataSource."
+        }
+      },
+      "description": "Institutional repository, thematic archive, OA journal, CRIS, or aggregator (/dataSources) from which OpenAIRE harvests or links metadata."
+    },
+    "Dataset": {
+      "type": "object",
+      "title": "OpenAIRE Research Dataset",
+      "additionalProperties": true,
+      "properties": {
+        "geolocation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GeoLocation"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/GeoLocation"
+              }
+            }
+          ],
+          "description": "GeoLocation entries ({point, box, place}) on a Dataset."
+        },
+        "size": {
+          "type": "string",
+          "description": "Dataset size descriptor string."
+        },
+        "version": {
+          "type": "string",
+          "description": "Dataset or software version label."
+        }
+      },
+      "description": "OpenAIRE ResearchProduct with type='dataset' representing structured research data deposits."
+    },
+    "Funding": {
+      "type": "object",
+      "title": "OpenAIRE Project Funding",
+      "additionalProperties": true,
+      "properties": {
+        "fundingStream": {
+          "$ref": "#/$defs/FundingStream",
+          "description": "FundingStream object ({id, description}) on a Funding entry."
+        },
+        "jurisdiction": {
+          "type": "string",
+          "description": "Funder jurisdiction code (e.g. 'EU', 'CH', 'US') on Funding."
+        },
+        "name": {
+          "type": "string",
+          "description": "Given name on Author, container name on Container, community name on Community, funder name on Funding, or relation name on RelType."
+        },
+        "shortName": {
+          "type": "string",
+          "description": "Short funder acronym (e.g. 'EC', 'SNSF', 'NSF') on Funding."
+        }
+      },
+      "description": "Funder and funding-stream descriptor in project.fundings[] ({name, shortName, jurisdiction, fundingStream})."
+    },
+    "FundingStream": {
+      "type": "object",
+      "title": "OpenAIRE Funding Stream",
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Description text on Community, FundingStream, or H2020Programme."
+        },
+        "id": {
+          "type": "string",
+          "description": "Deduplicated OpenAIRE Graph entity identifier (e.g. 'doi_dedup___::...', 'openorgs____::...', 'corda__h2020::...') or FundingStream id."
+        }
+      },
+      "description": "Specific funding programme stream ({id, description}) under an OpenAIRE Funding agency (e.g. 'H2020', 'HE', 'ERC')."
+    },
+    "GeoLocation": {
+      "type": "object",
+      "title": "OpenAIRE Dataset GeoLocation",
+      "additionalProperties": true,
+      "properties": {
+        "box": {
+          "type": "string",
+          "description": "Bounding-box coordinate string on GeoLocation."
+        },
+        "place": {
+          "type": "string",
+          "description": "Place name string on GeoLocation."
+        },
+        "point": {
+          "type": "string",
+          "description": "Longitude/latitude point coordinate string on GeoLocation."
+        }
+      },
+      "description": "Geospatial coverage descriptor ({point, box, place}) on an OpenAIRE Dataset."
+    },
+    "Granted": {
+      "type": "object",
+      "title": "OpenAIRE Project Grant Amount",
+      "additionalProperties": true,
+      "properties": {
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 currency code (e.g. 'EUR', 'CHF') on Granted."
+        },
+        "fundedAmount": {
+          "type": "number",
+          "description": "Awarded grant funding amount on Granted."
+        },
+        "totalCost": {
+          "type": "number",
+          "description": "Total project budget cost on Granted."
+        }
+      },
+      "description": "Financial award summary in project.granted ({currency, fundedAmount, totalCost})."
+    },
+    "H2020Programme": {
+      "type": "object",
+      "title": "OpenAIRE H2020 Programme",
+      "additionalProperties": true,
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Grant agreement code on Project, COAR access-right code (e.g. 'c_abf2') on BestAccessRight, ISO code on ControlledField, or programme code on H2020Programme."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description text on Community, FundingStream, or H2020Programme."
+        }
+      },
+      "description": "Horizon 2020 programme classification ({code, description}) in project.h2020Programmes[]."
+    },
+    "Indicators": {
+      "type": "object",
+      "title": "OpenAIRE Product Indicators",
+      "additionalProperties": true,
+      "properties": {
+        "citationImpact": {
+          "$ref": "#/$defs/Measure",
+          "description": "BIP! Finder citation impact scores (citationCount, influence, popularity, impulse and C1-C5 percentile classes)."
+        },
+        "usageCounts": {
+          "$ref": "#/$defs/Measure",
+          "description": "Aggregated OpenAIRE usage counts ({downloads, views})."
+        }
+      },
+      "description": "Nested researchProduct.indicators container grouping BIP! citationImpact scores and Counter usageCounts."
+    },
+    "Instance": {
+      "type": "object",
+      "title": "OpenAIRE Product Instance",
+      "additionalProperties": true,
+      "properties": {
+        "accessRight": {
+          "$ref": "#/$defs/BestAccessRight",
+          "description": "Instance-level access-right object ({code, label, scheme, openAccessRoute})."
+        },
+        "alternateIdentifiers": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Pid"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Pid"
+              }
+            }
+          ],
+          "description": "Non-PID alternate identifiers ({scheme, value}) on an Instance."
+        },
+        "collectedFrom": {
+          "$ref": "#/$defs/KeyValue",
+          "description": "KeyValue reference ({key, value}) to the DataSource from which OpenAIRE collected an Instance."
+        },
+        "hostedBy": {
+          "$ref": "#/$defs/KeyValue",
+          "description": "KeyValue reference ({key, value}) to the DataSource hosting an Instance."
+        },
+        "license": {
+          "type": "string",
+          "description": "License URL or SPDX identifier recorded on an Instance."
+        },
+        "pids": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Pid"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Pid"
+              }
+            }
+          ],
+          "description": "Persistent identifier objects ({scheme, value}) attached to a ResearchProduct, Instance, Organization, DataSource, Project, or Person."
+        },
+        "publicationDate": {
+          "type": "string",
+          "description": "ISO publication date ('YYYY-MM-DD' or 'YYYY') on a ResearchProduct or Instance."
+        },
+        "refereed": {
+          "type": "string",
+          "description": "Peer-review status string ('peerReviewed', 'nonPeerReviewed', 'UNKNOWN') on an Instance."
+        },
+        "type": {
+          "type": "string",
+          "description": "Product category ('publication', 'dataset', 'software', 'other') on ResearchProduct, COAR/OpenAIRE resource subtype on Instance, community category on Community, or relationship category on RelType."
+        },
+        "url": {
+          "type": "string",
+          "description": "Single access URL on an Instance."
+        },
+        "urls": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Landing-page or full-text access URLs on an Instance."
+        }
+      },
+      "description": "Source-level manifestation entry in researchProduct.instances[] recording landing-page urls[], instance type, publicationDate, refereed status, license, accessRight, hostedBy, and collectedFrom."
+    },
+    "KeyValue": {
+      "type": "object",
+      "title": "OpenAIRE Entity Reference Key-Value",
+      "additionalProperties": true,
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "Target OpenAIRE entity ID inside a KeyValue reference."
+        },
+        "value": {
+          "type": "string",
+          "description": "Identifier literal on Pid, subject term on ControlledField/Subject, or target entity name on KeyValue."
+        }
+      },
+      "description": "Lightweight {key, value} reference pointing to a hosting DataSource, collecting DataSource, or linked Organization."
+    },
+    "Measure": {
+      "type": "object",
+      "title": "OpenAIRE Bibliometric / Usage Measure",
+      "additionalProperties": true,
+      "properties": {
+        "citationClass": {
+          "type": "string",
+          "enum": [
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5"
+          ],
+          "description": "Five-tier citation impact bin ('C1' top 0.01% through 'C5') inside citationImpact."
+        },
+        "citationCount": {
+          "type": "number",
+          "description": "Citation count reported inside citationImpact."
+        },
+        "downloads": {
+          "type": "integer",
+          "description": "Total Counter downloads reported inside usageCounts."
+        },
+        "impulse": {
+          "type": "number",
+          "description": "Three-year early citation velocity impulse score inside citationImpact."
+        },
+        "impulseClass": {
+          "type": "string",
+          "enum": [
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5"
+          ],
+          "description": "Five-tier impulse bin ('C1'..'C5') inside citationImpact."
+        },
+        "influence": {
+          "type": "number",
+          "description": "PageRank-based long-term citation influence score inside citationImpact."
+        },
+        "influenceClass": {
+          "type": "string",
+          "enum": [
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5"
+          ],
+          "description": "Five-tier influence bin ('C1'..'C5') inside citationImpact."
+        },
+        "popularity": {
+          "type": "number",
+          "description": "Attentional recent-citation popularity score (RAM) inside citationImpact."
+        },
+        "popularityClass": {
+          "type": "string",
+          "enum": [
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5"
+          ],
+          "description": "Five-tier popularity bin ('C1'..'C5') inside citationImpact."
+        },
+        "views": {
+          "type": "integer",
+          "description": "Total landing-page views reported inside usageCounts."
+        }
+      },
+      "description": "Nested metric block inside indicators.citationImpact (citationCount, influence, popularity, impulse and C1..C5 impact classes) or indicators.usageCounts (downloads, views)."
+    },
+    "Organization": {
+      "type": "object",
+      "title": "OpenAIRE Organization",
+      "additionalProperties": true,
+      "properties": {
+        "alternativeNames": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Alternate names or translations of an Organization or Person."
+        },
+        "country": {
+          "$ref": "#/$defs/ControlledField",
+          "description": "Controlled {code, label} country object on an Organization."
+        },
+        "id": {
+          "type": "string",
+          "description": "Deduplicated OpenAIRE Graph entity identifier (e.g. 'doi_dedup___::...', 'openorgs____::...', 'corda__h2020::...') or FundingStream id."
+        },
+        "legalName": {
+          "type": "string",
+          "description": "Official registered legal name of an OpenAIRE Organization."
+        },
+        "legalShortName": {
+          "type": "string",
+          "description": "Short name or acronym of an OpenAIRE Organization."
+        },
+        "originalIds": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Upstream source-local record identifiers merged into this deduplicated OpenAIRE entity."
+        },
+        "pids": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Pid"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Pid"
+              }
+            }
+          ],
+          "description": "Persistent identifier objects ({scheme, value}) attached to a ResearchProduct, Instance, Organization, DataSource, Project, or Person."
+        },
+        "websiteUrl": {
+          "type": "string",
+          "description": "Official homepage URL of an Organization, Project, or DataSource."
+        }
+      },
+      "description": "Deduplicated OpenAIRE Graph research organization, university, company, or funding agency (/organizations), cross-walked to ROR, GRID, ISNI, and PIC."
+    },
+    "OtherResearchProduct": {
+      "type": "object",
+      "title": "OpenAIRE Other Research Product",
+      "additionalProperties": true,
+      "properties": {
+        "contactGroup": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Contact group strings on an OtherResearchProduct."
+        },
+        "contactPerson": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Contact person strings on an OtherResearchProduct."
+        },
+        "tool": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Execution or authoring tool recorded on an OtherResearchProduct."
+        }
+      },
+      "description": "OpenAIRE ResearchProduct with type='other' (workflows, protocols, patents, methods, clinical trials, physical objects)."
+    },
+    "Person": {
+      "type": "object",
+      "title": "OpenAIRE Person",
+      "additionalProperties": true,
+      "properties": {
+        "alternativeNames": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Alternate names or translations of an Organization or Person."
+        },
+        "biography": {
+          "type": "string",
+          "description": "Researcher biography on an OpenAIRE Person."
+        },
+        "consent": {
+          "type": "boolean",
+          "description": "Profile visibility consent flag on an OpenAIRE Person."
+        },
+        "familyName": {
+          "type": "string",
+          "description": "Family name of a disambiguated OpenAIRE Person."
+        },
+        "givenName": {
+          "type": "string",
+          "description": "Given name of a disambiguated OpenAIRE Person."
+        },
+        "id": {
+          "type": "string",
+          "description": "Deduplicated OpenAIRE Graph entity identifier (e.g. 'doi_dedup___::...', 'openorgs____::...', 'corda__h2020::...') or FundingStream id."
+        },
+        "pids": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Pid"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Pid"
+              }
+            }
+          ],
+          "description": "Persistent identifier objects ({scheme, value}) attached to a ResearchProduct, Instance, Organization, DataSource, Project, or Person."
+        }
+      },
+      "description": "Disambiguated researcher entity in the OpenAIRE Graph carrying givenName, familyName, ORCID/PIDs, biography, and affiliations."
+    },
+    "Pid": {
+      "type": "object",
+      "title": "OpenAIRE Persistent Identifier",
+      "additionalProperties": true,
+      "properties": {
+        "scheme": {
+          "type": "string",
+          "description": "Identifier or classification scheme token on Pid ('doi', 'orcid', 'ror', ...), Subject, BestAccessRight, or ControlledField."
+        },
+        "value": {
+          "type": "string",
+          "description": "Identifier literal on Pid, subject term on ControlledField/Subject, or target entity name on KeyValue."
+        }
+      },
+      "description": "Structured {scheme, value} persistent identifier object in pids[] (or nested author.pid.id) covering doi, orcid, ror, handle, pmid, pmc, arxiv, swhid, isni, grid, and fundref."
+    },
+    "Project": {
+      "type": "object",
+      "title": "OpenAIRE Funded Project",
+      "additionalProperties": true,
+      "properties": {
+        "acronym": {
+          "type": "string",
+          "description": "Short project acronym on Project or community acronym on Community."
+        },
+        "callIdentifier": {
+          "type": "string",
+          "description": "Funder call-for-proposals identifier on a Project."
+        },
+        "code": {
+          "type": "string",
+          "description": "Grant agreement code on Project, COAR access-right code (e.g. 'c_abf2') on BestAccessRight, ISO code on ControlledField, or programme code on H2020Programme."
+        },
+        "endDate": {
+          "type": "string",
+          "description": "ISO end date ('YYYY-MM-DD') of a Project."
+        },
+        "fundings": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Funding"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Funding"
+              }
+            }
+          ],
+          "description": "Funding agency and fundingStream descriptors on a Project."
+        },
+        "granted": {
+          "$ref": "#/$defs/Granted",
+          "description": "Financial grant summary ({currency, fundedAmount, totalCost}) on a Project."
+        },
+        "h2020Programmes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/H2020Programme"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/H2020Programme"
+              }
+            }
+          ],
+          "description": "Horizon 2020 programme classifications on a Project."
+        },
+        "id": {
+          "type": "string",
+          "description": "Deduplicated OpenAIRE Graph entity identifier (e.g. 'doi_dedup___::...', 'openorgs____::...', 'corda__h2020::...') or FundingStream id."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Project subject keywords string or array."
+        },
+        "openAccessMandateForDataset": {
+          "type": "boolean",
+          "description": "Whether the Project grant carries an open-data mandate for datasets."
+        },
+        "openAccessMandateForPublications": {
+          "type": "boolean",
+          "description": "Whether the Project grant carries an open-access mandate for publications."
+        },
+        "originalIds": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Upstream source-local record identifiers merged into this deduplicated OpenAIRE entity."
+        },
+        "pids": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Pid"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Pid"
+              }
+            }
+          ],
+          "description": "Persistent identifier objects ({scheme, value}) attached to a ResearchProduct, Instance, Organization, DataSource, Project, or Person."
+        },
+        "relOrganizationId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Linked OpenAIRE Organization ID operating a DataSource or participating in a Project."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "ISO start date ('YYYY-MM-DD') of a Project."
+        },
+        "subjects": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Subject"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Subject"
+              }
+            }
+          ],
+          "description": "Subject classification entries ({subject: {scheme, value}, provenance}) on a ResearchProduct, DataSource, Project, or Community."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Executive abstract/summary of a Project."
+        },
+        "title": {
+          "type": "string",
+          "description": "Full grant project title on an OpenAIRE Project."
+        },
+        "websiteUrl": {
+          "type": "string",
+          "description": "Official homepage URL of an Organization, Project, or DataSource."
+        }
+      },
+      "description": "OpenAIRE Graph research project grant (/projects) funded by European, national, or international funding streams (CORDIS, Horizon Europe, H2020, SNSF, NIH, etc.)."
+    },
+    "Provenance": {
+      "type": "object",
+      "title": "OpenAIRE Assertion Provenance",
+      "additionalProperties": true,
+      "properties": {
+        "provenance": {
+          "type": "string",
+          "description": "Provenance object ({provenance, trust}) or provenance method string ('harvested', 'inferred', 'sysimport:crosswalk')."
+        },
+        "trust": {
+          "type": "string",
+          "description": "OpenAIRE confidence weight string ('0.0'..'1.0') inside Provenance."
+        }
+      },
+      "description": "OpenAIRE inference/harvesting provenance block ({provenance, trust}) attached to inferred subjects, countries, PIDs, and inter-entity relationships."
+    },
+    "Publication": {
+      "type": "object",
+      "title": "OpenAIRE Publication",
+      "additionalProperties": true,
+      "properties": {
+        "container": {
+          "$ref": "#/$defs/Container",
+          "description": "Journal, book, or conference proceedings Container of a Publication."
+        }
+      },
+      "description": "OpenAIRE ResearchProduct with type='publication' (journal articles, conference papers, preprints, books, chapters, theses, reports)."
+    },
+    "RelType": {
+      "type": "object",
+      "title": "OpenAIRE Relationship Type",
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Given name on Author, container name on Container, community name on Community, funder name on Funding, or relation name on RelType."
+        },
+        "type": {
+          "type": "string",
+          "description": "Product category ('publication', 'dataset', 'software', 'other') on ResearchProduct, COAR/OpenAIRE resource subtype on Instance, community category on Community, or relationship category on RelType."
+        }
+      },
+      "description": "Nested {name, type} classifier on an OpenAIRE Relationship (e.g. name='Cites', type='citation'; name='IsSupplementTo', type='supplement')."
+    },
+    "Relationship": {
+      "type": "object",
+      "title": "OpenAIRE Inter-Entity Relationship",
+      "additionalProperties": true,
+      "properties": {
+        "provenance": {
+          "$ref": "#/$defs/Provenance",
+          "description": "Provenance object ({provenance, trust}) or provenance method string ('harvested', 'inferred', 'sysimport:crosswalk')."
+        },
+        "relType": {
+          "$ref": "#/$defs/RelType",
+          "description": "Nested RelType ({name, type}) on a Relationship edge."
+        },
+        "source": {
+          "type": "string",
+          "description": "Source OpenAIRE entity ID on a Relationship edge."
+        },
+        "target": {
+          "type": "string",
+          "description": "Target OpenAIRE entity ID on a Relationship edge."
+        },
+        "validated": {
+          "type": "boolean",
+          "description": "Whether a Relationship edge has been validated."
+        }
+      },
+      "description": "Directed inter-entity relationship record in the OpenAIRE Graph dump linking source and target OpenAIRE IDs with relType ({name, type}), provenance, and validated flag."
+    },
+    "ResearchProduct": {
+      "type": "object",
+      "title": "OpenAIRE Research Product",
+      "additionalProperties": true,
+      "properties": {
+        "authors": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Author"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Author"
+              }
+            }
+          ],
+          "description": "Ordered Author slots ({fullName, name, surname, rank, pid}) on a ResearchProduct."
+        },
+        "bestAccessRight": {
+          "$ref": "#/$defs/BestAccessRight",
+          "description": "Most permissive COAR access-right object ({code, label, scheme}) across all Instances of a ResearchProduct."
+        },
+        "codeRepositoryUrl": {
+          "type": "string",
+          "description": "Source-code repository URL (e.g. GitHub/GitLab repository) of an OpenAIRE Software product."
+        },
+        "contactGroup": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Contact group strings on an OtherResearchProduct."
+        },
+        "contactPerson": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Contact person strings on an OtherResearchProduct."
+        },
+        "container": {
+          "$ref": "#/$defs/Container",
+          "description": "Journal, book, or conference proceedings Container of a Publication."
+        },
+        "contributors": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Secondary contributor name strings on a ResearchProduct."
+        },
+        "countries": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ControlledField"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ControlledField"
+              }
+            }
+          ],
+          "description": "Inferred or affiliated {code, label, provenance} country descriptors on a ResearchProduct."
+        },
+        "coverages": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Temporal or spatial coverage strings on a ResearchProduct."
+        },
+        "datasources": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DataSource"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DataSource"
+              }
+            }
+          ],
+          "description": "Linked DataSource summaries providing a ResearchProduct."
+        },
+        "dateOfCollection": {
+          "type": "string",
+          "description": "ISO-8601 date/timestamp when OpenAIRE harvested the record."
+        },
+        "descriptions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Abstracts and textual descriptions merged onto a ResearchProduct."
+        },
+        "documentationUrl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Documentation webpage URL(s) of an OpenAIRE Software product."
+        },
+        "embargoEndDate": {
+          "type": "string",
+          "description": "ISO date ('YYYY-MM-DD') when an embargoed ResearchProduct becomes openly accessible."
+        },
+        "formats": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Media types or file formats of a ResearchProduct."
+        },
+        "geolocation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GeoLocation"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/GeoLocation"
+              }
+            }
+          ],
+          "description": "GeoLocation entries ({point, box, place}) on a Dataset."
+        },
+        "id": {
+          "type": "string",
+          "description": "Deduplicated OpenAIRE Graph entity identifier (e.g. 'doi_dedup___::...', 'openorgs____::...', 'corda__h2020::...') or FundingStream id."
+        },
+        "indicators": {
+          "$ref": "#/$defs/Indicators",
+          "description": "Nested Indicators object combining BIP! citationImpact and Counter usageCounts."
+        },
+        "instances": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Instance"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Instance"
+              }
+            }
+          ],
+          "description": "Source-specific hosting manifestations of the ResearchProduct."
+        },
+        "isGreen": {
+          "type": "boolean",
+          "description": "Whether the ResearchProduct is available through a green OA repository."
+        },
+        "isInDiamondJournal": {
+          "type": "boolean",
+          "description": "Whether the ResearchProduct is published in a zero-APC diamond open-access journal."
+        },
+        "language": {
+          "$ref": "#/$defs/ControlledField",
+          "description": "Controlled {code, label} natural-language object (ISO 639-2/3) of a ResearchProduct."
+        },
+        "lastUpdateTimestamp": {
+          "type": "integer",
+          "description": "Epoch millisecond integer timestamp of the last OpenAIRE Graph update to the entity."
+        },
+        "mainTitle": {
+          "type": "string",
+          "description": "Primary title of an OpenAIRE ResearchProduct."
+        },
+        "openAccessColor": {
+          "type": "string",
+          "enum": [
+            "gold",
+            "green",
+            "hybrid",
+            "bronze",
+            "diamond"
+          ],
+          "description": "Publisher open-access colour ('gold', 'hybrid', 'bronze') of the ResearchProduct."
+        },
+        "organizations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Organization"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Organization"
+              }
+            }
+          ],
+          "description": "Linked Organization summaries or IDs affiliated with a ResearchProduct, Project, or DataSource."
+        },
+        "originalIds": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Upstream source-local record identifiers merged into this deduplicated OpenAIRE entity."
+        },
+        "pids": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Pid"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Pid"
+              }
+            }
+          ],
+          "description": "Persistent identifier objects ({scheme, value}) attached to a ResearchProduct, Instance, Organization, DataSource, Project, or Person."
+        },
+        "programmingLanguage": {
+          "type": "string",
+          "description": "Programming language of an OpenAIRE Software product."
+        },
+        "projects": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Project"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Project"
+              }
+            }
+          ],
+          "description": "Linked Project summaries or IDs producing a ResearchProduct (OpenAIRE Graph API)."
+        },
+        "publicationDate": {
+          "type": "string",
+          "description": "ISO publication date ('YYYY-MM-DD' or 'YYYY') on a ResearchProduct or Instance."
+        },
+        "publiclyFunded": {
+          "type": "boolean",
+          "description": "Whether the ResearchProduct is linked to public research funding (boolean or 'true'/'false' string across dump versions)."
+        },
+        "publisher": {
+          "type": "string",
+          "description": "Publisher name on a ResearchProduct."
+        },
+        "size": {
+          "type": "string",
+          "description": "Dataset size descriptor string."
+        },
+        "sources": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "dc:source bibliographic provenance strings on a ResearchProduct."
+        },
+        "subTitle": {
+          "type": "string",
+          "description": "Subtitle of an OpenAIRE ResearchProduct."
+        },
+        "subjects": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Subject"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Subject"
+              }
+            }
+          ],
+          "description": "Subject classification entries ({subject: {scheme, value}, provenance}) on a ResearchProduct, DataSource, Project, or Community."
+        },
+        "tool": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Execution or authoring tool recorded on an OtherResearchProduct."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "publication",
+            "dataset",
+            "software",
+            "other"
+          ],
+          "description": "Product category ('publication', 'dataset', 'software', 'other') on ResearchProduct, COAR/OpenAIRE resource subtype on Instance, community category on Community, or relationship category on RelType."
+        },
+        "version": {
+          "type": "string",
+          "description": "Dataset or software version label."
+        }
+      },
+      "description": "Deduplicated OpenAIRE Graph research outcome entity (superclass of Publication, Dataset, Software, and OtherResearchProduct) returned by the OpenAIRE Graph API (/researchProducts) and JSONL dump."
+    },
+    "Software": {
+      "type": "object",
+      "title": "OpenAIRE Research Software",
+      "additionalProperties": true,
+      "properties": {
+        "codeRepositoryUrl": {
+          "type": "string",
+          "description": "Source-code repository URL (e.g. GitHub/GitLab repository) of an OpenAIRE Software product."
+        },
+        "documentationUrl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Documentation webpage URL(s) of an OpenAIRE Software product."
+        },
+        "programmingLanguage": {
+          "type": "string",
+          "description": "Programming language of an OpenAIRE Software product."
+        }
+      },
+      "description": "OpenAIRE ResearchProduct with type='software' carrying codeRepositoryUrl, programmingLanguage, and documentationUrl."
+    },
+    "Subject": {
+      "type": "object",
+      "title": "OpenAIRE Subject Classification",
+      "additionalProperties": true,
+      "properties": {
+        "provenance": {
+          "$ref": "#/$defs/Provenance",
+          "description": "Provenance object ({provenance, trust}) or provenance method string ('harvested', 'inferred', 'sysimport:crosswalk')."
+        },
+        "scheme": {
+          "type": "string",
+          "description": "Identifier or classification scheme token on Pid ('doi', 'orcid', 'ror', ...), Subject, BestAccessRight, or ControlledField."
+        },
+        "subject": {
+          "$ref": "#/$defs/ControlledField",
+          "description": "Inner {scheme, value}ControlledField inside an OpenAIRE Subject wrapper."
+        },
+        "value": {
+          "type": "string",
+          "description": "Identifier literal on Pid, subject term on ControlledField/Subject, or target entity name on KeyValue."
+        }
+      },
+      "description": "Typed subject classification entry in subjects[] pairing a {scheme, value} descriptor with OpenAIRE {provenance, trust}."
+    }
+  }
+}

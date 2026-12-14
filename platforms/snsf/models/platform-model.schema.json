@@ -1,0 +1,812 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/snsf/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - SNSF Data Portal",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/snsf#.",
+  "x-platform": "snsf",
+  "x-ontology-prefix": "snsf",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/snsf#",
+  "$defs": {
+    "FundingInstrumentLevel1Enumeration": {
+      "type": "string",
+      "title": "SNSF Funding Instrument Level 1 Enumeration",
+      "description": "Top-level funding portfolio categories of snsf:FundingInstrumentLevel1.",
+      "enum": [
+        "Careers",
+        "Infrastructure",
+        "Programmes",
+        "Projects",
+        "Science communication"
+      ]
+    },
+    "GrantStateEnumeration": {
+      "type": "string",
+      "title": "SNSF Grant State Enumeration",
+      "description": "Controlled lifecycle values of snsf:State in grants_with_abstracts.csv.",
+      "enum": [
+        "Approved",
+        "Completed",
+        "Ongoing",
+        "Terminated"
+      ]
+    },
+    "PersonGrantRoleEnumeration": {
+      "type": "string",
+      "title": "SNSF Person Grant Role Enumeration",
+      "description": "Participation roles linking an SNSF Person to GrantNumber columns in persons.csv.",
+      "enum": [
+        "applicant_abroad",
+        "co_applicant",
+        "contact_person",
+        "employee",
+        "practice_partner",
+        "project_partner",
+        "responsible_applicant"
+      ]
+    },
+    "PublicationOpenAccessStatusEnumeration": {
+      "type": "string",
+      "title": "SNSF Publication Open Access Status Enumeration",
+      "description": "Wire values of snsf:ScientificPublication_OpenAccessStatus in output_data_scientific_publications.csv.",
+      "enum": [
+        "closed",
+        "gold",
+        "green",
+        "hybrid",
+        "other"
+      ]
+    },
+    "ResearchInstitutionTypeEnumeration": {
+      "type": "string",
+      "title": "SNSF Research Institution Type Enumeration",
+      "description": "Wire values of snsf:ResearchInstitutionType on Grant, Person, and Institute.",
+      "enum": [
+        "Cantonal university",
+        "ETH Domain",
+        "Other research institution",
+        "University of applied sciences",
+        "University of teacher education"
+      ]
+    },
+    "Discipline": {
+      "type": "object",
+      "title": "SNSF Research Discipline Mapping",
+      "additionalProperties": true,
+      "properties": {
+        "FieldOfResearch": {
+          "type": "string",
+          "description": "ARC/ANZSRC Field of Research label (CSV header 'Field of research')."
+        },
+        "FieldOfResearchNumber": {
+          "type": "integer",
+          "description": "Numeric ARC/ANZSRC Field of Research code (CSV header 'Field of research #')."
+        },
+        "MappingDirection": {
+          "type": "string",
+          "description": "Direction of correspondence between SNSF disciplines and ARC Fields of Research (CSV header 'Mapping direction')."
+        },
+        "SnfDiscipline": {
+          "type": "string",
+          "description": "SNSF discipline label (CSV header 'mySNF discipline')."
+        },
+        "SnfDisciplineNumber": {
+          "type": "integer",
+          "description": "Numeric four-digit mySNF discipline code (CSV header 'mySNF discipline #')."
+        }
+      },
+      "description": "SNSF discipline to Australian Research Council (ARC) Field of Research correspondence entry in SNF_field_of_research_disciplines.csv."
+    },
+    "Grant": {
+      "type": "object",
+      "title": "SNSF Grant",
+      "additionalProperties": true,
+      "properties": {
+        "Abstract": {
+          "type": "string",
+          "description": "Scientific project abstract text of the SNSF Grant."
+        },
+        "AllDisciplines": {
+          "type": "string",
+          "description": "Semicolon-delimited list of all primary and secondary SNSF disciplines attached to the Grant."
+        },
+        "AllFieldOfResearchs": {
+          "type": "string",
+          "description": "Semicolon-delimited list of all Field of Research classifications on the Grant (verbatim SNSF Portal spelling 'AllFieldOfResearchs')."
+        },
+        "AmountGrantedAllSets": {
+          "type": "integer",
+          "description": "Total approved grant amount in Swiss francs (CHF) including follow-up/supplementary sets."
+        },
+        "CallDecisionYear": {
+          "type": "integer",
+          "description": "Four-digit calendar year of the SNSF funding decision."
+        },
+        "CallEndDate": {
+          "description": "Submission deadline date of the funding call."
+        },
+        "CallFullTitle": {
+          "type": "string",
+          "description": "Full title of the SNSF funding call under which the Grant was awarded."
+        },
+        "EffectiveGrantEndDate": {
+          "description": "Effective end date of the SNSF Grant or OutputCollaboration."
+        },
+        "EffectiveGrantStartDate": {
+          "description": "Effective start date of the SNSF Grant or OutputCollaboration."
+        },
+        "FundingInstrumentLevel1": {
+          "type": "string",
+          "description": "Top-level SNSF funding category ('Projects', 'Careers', 'Programmes', 'Infrastructure', 'Science communication')."
+        },
+        "FundingInstrumentPublished": {
+          "type": "string",
+          "description": "Published SNSF funding scheme name (e.g. 'Project funding', 'Ambizione', 'Sinergia', 'SNSF Starting Grants')."
+        },
+        "FundingInstrumentReporting": {
+          "type": "string",
+          "description": "Mid-level reporting group of the SNSF funding instrument."
+        },
+        "GrantNumber": {
+          "description": "Numeric SNSF grant identifier (e.g. 200021 or 188501) uniquely identifying a Grant and linking all output_data_*.csv rows to their funding grant."
+        },
+        "GrantNumberString": {
+          "type": "string",
+          "description": "Formatted full SNSF grant code string including instrument prefix (e.g. '200021_188501' or 'CRSII5_193716')."
+        },
+        "Institute": {
+          "type": "string",
+          "description": "Host research institution or organizational institute affiliated with an SNSF Grant or Person."
+        },
+        "InstituteCity": {
+          "type": "string",
+          "description": "City of the host institute on Grant or Institute."
+        },
+        "InstituteCountry": {
+          "type": "string",
+          "description": "Country name of the host institute on Grant, Person, or Institute (e.g. 'Switzerland')."
+        },
+        "Keywords": {
+          "type": "string",
+          "description": "Semicolon-delimited subject keywords supplied by the grant applicant."
+        },
+        "LaySummaryLead_De": {
+          "type": "string",
+          "description": "Single-sentence German plain-language summary headline on Grant."
+        },
+        "LaySummaryLead_En": {
+          "type": "string",
+          "description": "Single-sentence English plain-language summary headline on Grant."
+        },
+        "LaySummaryLead_Fr": {
+          "type": "string",
+          "description": "Single-sentence French plain-language summary headline on Grant."
+        },
+        "LaySummaryLead_It": {
+          "type": "string",
+          "description": "Single-sentence Italian plain-language summary headline on Grant."
+        },
+        "LaySummary_De": {
+          "type": "string",
+          "description": "German plain-language lay summary body on Grant."
+        },
+        "LaySummary_En": {
+          "type": "string",
+          "description": "English plain-language lay summary body on Grant."
+        },
+        "LaySummary_Fr": {
+          "type": "string",
+          "description": "French plain-language lay summary body on Grant."
+        },
+        "LaySummary_It": {
+          "type": "string",
+          "description": "Italian plain-language lay summary body on Grant."
+        },
+        "MainDiscipline": {
+          "type": "string",
+          "description": "Leaf SNSF discipline label assigned to the Grant."
+        },
+        "MainDisciplineNumber": {
+          "type": "string",
+          "description": "Four-digit SNSF discipline code corresponding to MainDiscipline."
+        },
+        "MainDiscipline_Level1": {
+          "type": "string",
+          "description": "Top-level SNSF research domain ('Humanities and Social Sciences', 'Mathematics, Natural- and Engineering Sciences', 'Biology and Medicine')."
+        },
+        "MainDiscipline_Level2": {
+          "type": "string",
+          "description": "Second-level SNSF discipline group name."
+        },
+        "MainFieldOfResearch": {
+          "type": "string",
+          "description": "Primary ARC/ANZSRC Field of Research label assigned to newer SNSF grants."
+        },
+        "MainFieldOfResearch_LevelA": {
+          "type": "string",
+          "description": "Top-level Field of Research division label."
+        },
+        "MainFieldOfResearch_LevelB": {
+          "type": "string",
+          "description": "Second-level Field of Research group label."
+        },
+        "ResearchInstitution": {
+          "type": "string",
+          "description": "Normalized parent research institution name (e.g. 'EPF Lausanne - EPFL', 'ETH Zurich - ETHZ') on Grant, Person, or Institute."
+        },
+        "ResearchInstitutionType": {
+          "type": "string",
+          "description": "Institutional sector classification (e.g. 'ETH Domain', 'Cantonal university', 'University of applied sciences')."
+        },
+        "ResponsibleApplicantName": {
+          "type": "string",
+          "description": "Display name of the lead responsible applicant (principal investigator) on the SNSF Grant."
+        },
+        "State": {
+          "type": "string",
+          "description": "Lifecycle status of the SNSF Grant (e.g. 'Ongoing', 'Completed')."
+        },
+        "Title": {
+          "type": "string",
+          "description": "Original submitted title of the SNSF Grant (in English, German, French, or Italian)."
+        },
+        "TitleEnglish": {
+          "type": "string",
+          "description": "English translation of the SNSF Grant title when available."
+        }
+      },
+      "description": "Funded research grant / project record published by the SNSF Data Portal (grants_with_abstracts.csv and https://data.snf.ch/grants/grant/{GrantNumber})."
+    },
+    "Institute": {
+      "type": "object",
+      "title": "SNSF Institute",
+      "additionalProperties": true,
+      "properties": {
+        "Institute": {
+          "type": "string",
+          "description": "Host research institution or organizational institute affiliated with an SNSF Grant or Person."
+        },
+        "InstituteCity": {
+          "type": "string",
+          "description": "City of the host institute on Grant or Institute."
+        },
+        "InstituteCountry": {
+          "type": "string",
+          "description": "Country name of the host institute on Grant, Person, or Institute (e.g. 'Switzerland')."
+        },
+        "InstitutePlace": {
+          "type": "string",
+          "description": "City/locality of the researcher's institute in persons.csv."
+        },
+        "RORId": {
+          "type": "string",
+          "description": "Research Organization Registry (ROR) identifier associated with an SNSF Institute when resolved."
+        },
+        "ResearchInstitution": {
+          "type": "string",
+          "description": "Normalized parent research institution name (e.g. 'EPF Lausanne - EPFL', 'ETH Zurich - ETHZ') on Grant, Person, or Institute."
+        },
+        "ResearchInstitutionType": {
+          "type": "string",
+          "description": "Institutional sector classification (e.g. 'ETH Domain', 'Cantonal university', 'University of applied sciences')."
+        }
+      },
+      "description": "Host research institution or organizational institute affiliated with an SNSF Grant or Person."
+    },
+    "OutputAcademicEvent": {
+      "type": "object",
+      "title": "SNSF Output Academic Event",
+      "additionalProperties": true,
+      "properties": {
+        "AcademicEventId": {
+          "type": "string",
+          "description": "UUID primary key of an academic event output row."
+        },
+        "AcademicEvent_ContributionTitle": {
+          "type": "string",
+          "description": "Title of the talk, poster, or session delivered at the academic event."
+        },
+        "AcademicEvent_Date": {
+          "description": "Date of the academic event."
+        },
+        "AcademicEvent_Event": {
+          "type": "string",
+          "description": "Name of the conference, workshop, or symposium."
+        },
+        "AcademicEvent_InvolvedPerson": {
+          "type": "string",
+          "description": "Names of grant team members involved in the academic event."
+        },
+        "AcademicEvent_Place": {
+          "type": "string",
+          "description": "Location (city/country) of the academic event."
+        },
+        "AcademicEvent_Type": {
+          "type": "string",
+          "description": "Kind of academic event contribution (e.g. 'Talk', 'Poster', 'Conference organization')."
+        },
+        "AcademicEvent_Url": {
+          "type": "string",
+          "description": "Website URL of the academic event."
+        },
+        "GrantNumber": {
+          "description": "Numeric SNSF grant identifier (e.g. 200021 or 188501) uniquely identifying a Grant and linking all output_data_*.csv rows to their funding grant."
+        }
+      },
+      "description": "Conference talk, poster, workshop, or academic event contribution reported in output_data_academicevents.csv."
+    },
+    "OutputCollaboration": {
+      "type": "object",
+      "title": "SNSF Output Collaboration",
+      "additionalProperties": true,
+      "properties": {
+        "CollaborationId": {
+          "type": "string",
+          "description": "UUID primary key of a collaboration output row."
+        },
+        "Collaboration_Country": {
+          "type": "string",
+          "description": "Country of the collaborating partner research group."
+        },
+        "Collaboration_ResearchGroup": {
+          "type": "string",
+          "description": "Partner research group or institution name in output_data_collaborations.csv."
+        },
+        "Collaboration_Type": {
+          "type": "string",
+          "description": "Category of collaboration (e.g. 'Joint research', 'Exchange of personnel', 'Shared infrastructure')."
+        },
+        "EffectiveGrantEndDate": {
+          "description": "Effective end date of the SNSF Grant or OutputCollaboration."
+        },
+        "EffectiveGrantStartDate": {
+          "description": "Effective start date of the SNSF Grant or OutputCollaboration."
+        },
+        "GrantNumber": {
+          "description": "Numeric SNSF grant identifier (e.g. 200021 or 188501) uniquely identifying a Grant and linking all output_data_*.csv rows to their funding grant."
+        }
+      },
+      "description": "National or international research group collaboration reported as a grant output in output_data_collaborations.csv."
+    },
+    "OutputDataset": {
+      "type": "object",
+      "title": "SNSF Output Dataset",
+      "additionalProperties": true,
+      "properties": {
+        "DataSetId": {
+          "type": "string",
+          "description": "UUID primary key of a dataset output row in output_data_datasets.csv."
+        },
+        "DataSet_Abstract": {
+          "type": "string",
+          "description": "Description/abstract of the research dataset."
+        },
+        "DataSet_Author": {
+          "type": "string",
+          "description": "Creator/author names string on the reported research dataset."
+        },
+        "DataSet_PersistentIdentifier_PID": {
+          "type": "string",
+          "description": "Persistent identifier (DOI, Handle, Accession Number, or ARK) of the deposited dataset."
+        },
+        "DataSet_PublicationDate": {
+          "description": "Publication date of the research dataset."
+        },
+        "DataSet_RepositoryLink": {
+          "type": "string",
+          "description": "URL pointing to the dataset landing page in its archive."
+        },
+        "DataSet_RepositoryName": {
+          "type": "string",
+          "description": "Name of the archive hosting the dataset (e.g. 'Zenodo', 'SWISSUbase', 'ETH Research Collection')."
+        },
+        "DataSet_Title": {
+          "type": "string",
+          "description": "Title of the reported research dataset."
+        },
+        "GrantNumber": {
+          "description": "Numeric SNSF grant identifier (e.g. 200021 or 188501) uniquely identifying a Grant and linking all output_data_*.csv rows to their funding grant."
+        }
+      },
+      "description": "Research dataset reported as an output of an SNSF Grant in output_data_datasets.csv."
+    },
+    "OutputKnowledgeTransfer": {
+      "type": "object",
+      "title": "SNSF Output Knowledge Transfer Event",
+      "additionalProperties": true,
+      "properties": {
+        "GrantNumber": {
+          "description": "Numeric SNSF grant identifier (e.g. 200021 or 188501) uniquely identifying a Grant and linking all output_data_*.csv rows to their funding grant."
+        },
+        "KnowledgeTransferEventId": {
+          "type": "string",
+          "description": "UUID primary key of a knowledge transfer event output row."
+        },
+        "KnowledgeTransferEvent_Date": {
+          "description": "Date of the knowledge transfer event."
+        },
+        "KnowledgeTransferEvent_Event": {
+          "type": "string",
+          "description": "Title or name of the knowledge transfer event."
+        },
+        "KnowledgeTransferEvent_InvolvedPerson": {
+          "type": "string",
+          "description": "Grant researchers involved in the knowledge transfer activity."
+        },
+        "KnowledgeTransferEvent_Place": {
+          "type": "string",
+          "description": "Place where the knowledge transfer event occurred."
+        },
+        "KnowledgeTransferEvent_TargetGroup": {
+          "type": "string",
+          "description": "Intended practitioner, industry, policy, or educational target audience."
+        },
+        "KnowledgeTransferEvent_Type": {
+          "type": "string",
+          "description": "Category of knowledge transfer event."
+        },
+        "KnowledgeTransferEvent_Url": {
+          "type": "string",
+          "description": "External URL describing the knowledge transfer event."
+        }
+      },
+      "description": "Technology or knowledge transfer event reported as an output of an SNSF Grant in output_data_knowledgetransfer.csv."
+    },
+    "OutputPublicCommunication": {
+      "type": "object",
+      "title": "SNSF Output Public Communication",
+      "additionalProperties": true,
+      "properties": {
+        "GrantNumber": {
+          "description": "Numeric SNSF grant identifier (e.g. 200021 or 188501) uniquely identifying a Grant and linking all output_data_*.csv rows to their funding grant."
+        },
+        "PublicCommunicationId": {
+          "type": "string",
+          "description": "UUID primary key of a public communication output row."
+        },
+        "PublicCommunication_Description": {
+          "type": "string",
+          "description": "Summary description of the public communication output."
+        },
+        "PublicCommunication_Region": {
+          "type": "string",
+          "description": "Geographic reach of the communication (e.g. 'Regional', 'National', 'International')."
+        },
+        "PublicCommunication_Title": {
+          "type": "string",
+          "description": "Title of the public communication piece or outreach activity."
+        },
+        "PublicCommunication_Type": {
+          "type": "string",
+          "description": "Medium/type of public science communication (e.g. 'Press article', 'Radio/TV', 'Exhibition', 'Social media')."
+        },
+        "PublicCommunication_Url": {
+          "type": "string",
+          "description": "URL of the media article, broadcast, or outreach webpage."
+        },
+        "PublicCommunication_Year": {
+          "type": "integer",
+          "description": "Calendar year of the public communication activity."
+        }
+      },
+      "description": "Media appearance, lay outreach, or public science communication output reported in output_data_publiccommunications.csv."
+    },
+    "OutputPublication": {
+      "type": "object",
+      "title": "SNSF Output Scientific Publication",
+      "additionalProperties": true,
+      "properties": {
+        "GrantNumber": {
+          "description": "Numeric SNSF grant identifier (e.g. 200021 or 188501) uniquely identifying a Grant and linking all output_data_*.csv rows to their funding grant."
+        },
+        "ScientificPublicationId": {
+          "type": "string",
+          "description": "UUID primary key of a scientific publication output row."
+        },
+        "ScientificPublication_Abstract": {
+          "type": "string",
+          "description": "Abstract text of the scientific publication output."
+        },
+        "ScientificPublication_Author": {
+          "type": "string",
+          "description": "Formatted author list string reported on the scientific publication."
+        },
+        "ScientificPublication_DOI": {
+          "type": "string",
+          "description": "Digital Object Identifier of the scientific publication output."
+        },
+        "ScientificPublication_Editor": {
+          "type": "string",
+          "description": "Editor names for edited books or proceedings volumes."
+        },
+        "ScientificPublication_FirstPageNumber": {
+          "type": "string",
+          "description": "Starting page number or article number."
+        },
+        "ScientificPublication_ISBN": {
+          "type": "string",
+          "description": "ISBN of a book or edited volume output."
+        },
+        "ScientificPublication_ImportSource": {
+          "type": "string",
+          "description": "Bibliographic import source in mySNF (e.g. 'Crossref', 'ORCID', 'Manual')."
+        },
+        "ScientificPublication_IssueNumber": {
+          "type": "string",
+          "description": "Journal issue number string."
+        },
+        "ScientificPublication_LastPageNumber": {
+          "type": "string",
+          "description": "Ending page number."
+        },
+        "ScientificPublication_OpenAccessStatus": {
+          "type": "string",
+          "description": "Open Access route classification string (e.g. 'gold', 'green', 'hybrid', 'closed', 'other')."
+        },
+        "ScientificPublication_OpenAccessStatusYesNo": {
+          "type": "integer",
+          "description": "Binary Open Access indicator (1 = Open Access, 0 = Closed/Unknown) in output_data_scientific_publications.csv."
+        },
+        "ScientificPublication_PeerReviewStatus": {
+          "type": "string",
+          "description": "Peer-review status reported for the publication (e.g. 'Peer-reviewed', 'Not peer-reviewed')."
+        },
+        "ScientificPublication_ProceedingLocation": {
+          "type": "string",
+          "description": "Conference venue location for proceedings papers."
+        },
+        "ScientificPublication_PublicationTitle": {
+          "type": "string",
+          "description": "Container journal, book, or proceedings title in which the work appeared."
+        },
+        "ScientificPublication_Publisher": {
+          "type": "string",
+          "description": "Publisher name of the scientific publication."
+        },
+        "ScientificPublication_State": {
+          "type": "string",
+          "description": "Publication stage (e.g. 'Published', 'Accepted / In press')."
+        },
+        "ScientificPublication_Title": {
+          "type": "string",
+          "description": "Title of the scientific publication output."
+        },
+        "ScientificPublication_Type": {
+          "type": "string",
+          "description": "Publication genre reported to SNSF (e.g. 'Peer-reviewed journal article', 'Book chapter', 'Conference proceedings')."
+        },
+        "ScientificPublication_Url": {
+          "type": "string",
+          "description": "Landing or repository full-text URL of the scientific publication."
+        },
+        "ScientificPublication_Volume": {
+          "type": "string",
+          "description": "Journal or series volume string."
+        },
+        "ScientificPublication_Year": {
+          "type": "integer",
+          "description": "Four-digit publication year of the scientific publication."
+        }
+      },
+      "description": "Scientific publication reported as an output of an SNSF Grant in output_data_scientific_publications.csv."
+    },
+    "OutputUseInspired": {
+      "type": "object",
+      "title": "SNSF Output Use-Inspired Result",
+      "additionalProperties": true,
+      "properties": {
+        "GrantNumber": {
+          "description": "Numeric SNSF grant identifier (e.g. 200021 or 188501) uniquely identifying a Grant and linking all output_data_*.csv rows to their funding grant."
+        },
+        "UseInspiredId": {
+          "type": "string",
+          "description": "UUID primary key of a use-inspired output row in output_data_useinspired.csv."
+        },
+        "UseInspired_Comment": {
+          "type": "string",
+          "description": "Free-text remark on the use-inspired output."
+        },
+        "UseInspired_Inventor": {
+          "type": "string",
+          "description": "Named inventors on a reported patent output."
+        },
+        "UseInspired_LicenseType": {
+          "type": "string",
+          "description": "Commercial or open-source license category for licensed outputs."
+        },
+        "UseInspired_Owner": {
+          "type": "string",
+          "description": "Assignee or legal owner of the patent, license, or IP."
+        },
+        "UseInspired_PatentDecisionDate": {
+          "description": "Date of the patent grant or decision."
+        },
+        "UseInspired_PatentNumber": {
+          "type": "string",
+          "description": "Official patent application or publication number."
+        },
+        "UseInspired_PatentOwnerDescription": {
+          "type": "string",
+          "description": "Additional description of the patent owner/assignee."
+        },
+        "UseInspired_PatentStatus": {
+          "type": "string",
+          "description": "Patent examination/grant status (e.g. 'Filed', 'Granted')."
+        },
+        "UseInspired_PriorityDate": {
+          "description": "Patent filing priority date."
+        },
+        "UseInspired_ReviewerActivityType": {
+          "type": "string",
+          "description": "Expert panel or advisory/review activity type."
+        },
+        "UseInspired_Title": {
+          "type": "string",
+          "description": "Title of the patent, spin-off, license, or use-inspired result."
+        },
+        "UseInspired_Type": {
+          "type": "string",
+          "description": "Kind of use-inspired output (e.g. 'Patent', 'Start-up / Spin-off', 'License', 'Software / Prototype')."
+        },
+        "UseInspired_Url": {
+          "type": "string",
+          "description": "URL referencing the patent record, startup website, or product."
+        },
+        "UseInspired_Year": {
+          "type": "integer",
+          "description": "Calendar year of the use-inspired output."
+        }
+      },
+      "description": "Patent, license, spin-off/startup, or clinical/policy application output reported in output_data_useinspired.csv."
+    },
+    "Person": {
+      "type": "object",
+      "title": "SNSF Person",
+      "additionalProperties": true,
+      "properties": {
+        "ApplicantAbroadGrantNumber": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Semicolon-separated GrantNumber list where the Person is an Applicant Abroad."
+        },
+        "CoApplicantGrantNumber": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Semicolon-separated GrantNumber list where the Person is a Co-Applicant."
+        },
+        "ContactPersonGrantNumber": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Semicolon-separated GrantNumber list where the Person serves as Contact Person."
+        },
+        "EmployeeGrantNumber": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Semicolon-separated GrantNumber list where the Person is employed on the grant."
+        },
+        "FirstName": {
+          "type": "string",
+          "description": "Given name of the researcher in persons.csv."
+        },
+        "Institute": {
+          "type": "string",
+          "description": "Host research institution or organizational institute affiliated with an SNSF Grant or Person."
+        },
+        "InstituteCountry": {
+          "type": "string",
+          "description": "Country name of the host institute on Grant, Person, or Institute (e.g. 'Switzerland')."
+        },
+        "InstitutePlace": {
+          "type": "string",
+          "description": "City/locality of the researcher's institute in persons.csv."
+        },
+        "LastName": {
+          "type": "string",
+          "description": "Family name of the researcher in persons.csv."
+        },
+        "ORCID": {
+          "type": "string",
+          "description": "16-character ORCID iD recorded for the researcher in persons.csv."
+        },
+        "PersonNumber": {
+          "type": "integer",
+          "description": "Unique numeric SNSF person identifier in persons.csv."
+        },
+        "Person_Grant_Discipline": {
+          "type": "string",
+          "description": "Aggregated research disciplines across grants held by the Person."
+        },
+        "Person_Grant_Keywords": {
+          "type": "string",
+          "description": "Aggregated subject keywords across grants held by the Person."
+        },
+        "PracticePartnerGrantNumber": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Semicolon-separated GrantNumber list where the Person is a Practice Partner."
+        },
+        "ProjectPartnerGrantNumber": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Semicolon-separated GrantNumber list where the Person is a Project Partner."
+        },
+        "ResearchInstitution": {
+          "type": "string",
+          "description": "Normalized parent research institution name (e.g. 'EPF Lausanne - EPFL', 'ETH Zurich - ETHZ') on Grant, Person, or Institute."
+        },
+        "ResearchInstitutionType": {
+          "type": "string",
+          "description": "Institutional sector classification (e.g. 'ETH Domain', 'Cantonal university', 'University of applied sciences')."
+        },
+        "ResponsibleApplicantGrantNumber": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Semicolon-separated GrantNumber list where the Person is the Responsible Applicant."
+        }
+      },
+      "description": "Researcher, applicant, project partner, or grant employee record published in SNSF Data Portal persons.csv."
+    }
+  }
+}

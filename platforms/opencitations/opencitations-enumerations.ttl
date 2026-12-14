@@ -1,0 +1,351 @@
+@prefix openCitations: <https://openpulse.science/ontology/platforms/opencitations#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix pro: <http://purl.org/spar/pro/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix reteOc: <https://w3id.org/rete/opencitations#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — OpenCitations Index API v2, Meta API v1 & OCDM Wire Schema
+# ---------------------------------------------------------
+# Each member carries skos:notation with the exact wire string emitted by the
+# upstream platform and skos:exactMatch / skos:closeMatch to Open Pulse and
+# community vocabularies where applicable.
+
+openCitations:ResourceTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenCitations Meta Resource Type Enumeration"@en ;
+    skos:definition "Space-separated lowercase wire values of openCitations:type in OpenCitations Meta API and CSV dumps."@en ;
+    skos:exactMatch pulse:PublicationTypeEnumeration .
+
+openCitations:type_journal_article a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal article"@en ;
+    skos:notation "journal article" ;
+    skos:definition "Peer-reviewed or serial journal article."@en ;
+    skos:exactMatch pulse:JournalArticle, reteOc:JournalArticle ;
+    skos:closeMatch fabio:JournalArticle .
+
+openCitations:type_book_chapter a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book chapter"@en ;
+    skos:notation "book chapter" ;
+    skos:definition "Chapter published within a book."@en ;
+    skos:exactMatch pulse:BookChapter, reteOc:BookChapter ;
+    skos:closeMatch fabio:BookChapter .
+
+openCitations:type_proceedings_article a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "proceedings article"@en ;
+    skos:notation "proceedings article" ;
+    skos:definition "Paper published in conference or workshop proceedings."@en ;
+    skos:exactMatch pulse:ConferencePaper, reteOc:ProceedingsArticle ;
+    skos:closeMatch fabio:ProceedingsPaper .
+
+openCitations:type_dataset a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dataset"@en ;
+    skos:notation "dataset" ;
+    skos:definition "Research dataset or data deposit."@en ;
+    skos:exactMatch pulse:DatasetPublication, reteOc:Dataset ;
+    skos:closeMatch fabio:Dataset .
+
+openCitations:type_data_file a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "data file"@en ;
+    skos:notation "data file" ;
+    skos:definition "Data file resource."@en ;
+    skos:closeMatch pulse:DatasetPublication .
+
+openCitations:type_preprint a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "preprint"@en ;
+    skos:notation "preprint" ;
+    skos:definition "Preprint manuscript."@en ;
+    skos:exactMatch pulse:Preprint, reteOc:Preprint ;
+    skos:closeMatch fabio:Preprint .
+
+openCitations:type_posted_content a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "posted content"@en ;
+    skos:notation "posted content" ;
+    skos:definition "Posted web or preprint manuscript."@en ;
+    skos:closeMatch pulse:Preprint .
+
+openCitations:type_dissertation a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dissertation"@en ;
+    skos:notation "dissertation" ;
+    skos:definition "Academic dissertation or thesis."@en ;
+    skos:exactMatch pulse:Dissertation, reteOc:Dissertation ;
+    skos:closeMatch fabio:Thesis .
+
+openCitations:type_report a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "report"@en ;
+    skos:notation "report" ;
+    skos:definition "Technical or institutional report."@en ;
+    skos:exactMatch pulse:Report, reteOc:Report ;
+    skos:closeMatch fabio:ReportDocument .
+
+openCitations:type_report_series a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "report series"@en ;
+    skos:notation "report series" ;
+    skos:definition "Technical report series."@en .
+
+openCitations:type_book a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book"@en ;
+    skos:notation "book" ;
+    skos:definition "Complete book resource."@en ;
+    skos:exactMatch reteOc:Book ;
+    skos:closeMatch fabio:Book .
+
+openCitations:type_edited_book a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "edited book"@en ;
+    skos:notation "edited book" ;
+    skos:definition "Edited multi-author book."@en ;
+    skos:closeMatch fabio:Book .
+
+openCitations:type_monograph a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "monograph"@en ;
+    skos:notation "monograph" ;
+    skos:definition "Scholarly monograph."@en ;
+    skos:closeMatch fabio:Book .
+
+openCitations:type_reference_book a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "reference book"@en ;
+    skos:notation "reference book" ;
+    skos:definition "Reference handbook, dictionary, or encyclopedia."@en ;
+    skos:exactMatch reteOc:ReferenceBook ;
+    skos:closeMatch fabio:ReferenceBook .
+
+openCitations:type_reference_entry a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "reference entry"@en ;
+    skos:notation "reference entry" ;
+    skos:definition "Entry within a reference book."@en ;
+    skos:exactMatch reteOc:ReferenceEntry ;
+    skos:closeMatch fabio:ReferenceEntry .
+
+openCitations:type_book_series a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book series"@en ;
+    skos:notation "book series" ;
+    skos:definition "Book series container."@en ;
+    skos:exactMatch reteOc:BookSeries ;
+    skos:closeMatch fabio:BookSeries .
+
+openCitations:type_book_set a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book set"@en ;
+    skos:notation "book set" ;
+    skos:definition "Multi-volume book set."@en .
+
+openCitations:type_book_part a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book part"@en ;
+    skos:notation "book part" ;
+    skos:definition "Part division of a book."@en .
+
+openCitations:type_book_section a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book section"@en ;
+    skos:notation "book section" ;
+    skos:definition "Section division of a book."@en .
+
+openCitations:type_book_track a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book track"@en ;
+    skos:notation "book track" ;
+    skos:definition "Track component of a book."@en .
+
+openCitations:type_journal a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal"@en ;
+    skos:notation "journal" ;
+    skos:definition "Serial journal container."@en ;
+    skos:exactMatch reteOc:Journal ;
+    skos:closeMatch fabio:Journal .
+
+openCitations:type_journal_volume a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal volume"@en ;
+    skos:notation "journal volume" ;
+    skos:definition "Volume of a serial journal."@en ;
+    skos:closeMatch fabio:JournalVolume .
+
+openCitations:type_journal_issue a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal issue"@en ;
+    skos:notation "journal issue" ;
+    skos:definition "Issue of a serial journal."@en ;
+    skos:closeMatch fabio:JournalIssue .
+
+openCitations:type_proceedings a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "proceedings"@en ;
+    skos:notation "proceedings" ;
+    skos:definition "Conference proceedings container."@en ;
+    skos:exactMatch reteOc:Proceedings ;
+    skos:closeMatch fabio:AcademicProceedings .
+
+openCitations:type_proceedings_series a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "proceedings series"@en ;
+    skos:notation "proceedings series" ;
+    skos:definition "Conference proceedings series."@en .
+
+openCitations:type_peer_review a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "peer review"@en ;
+    skos:notation "peer review" ;
+    skos:definition "Peer-review report."@en ;
+    skos:closeMatch fabio:Review .
+
+openCitations:type_standard a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "standard"@en ;
+    skos:notation "standard" ;
+    skos:definition "Technical standard document."@en ;
+    skos:closeMatch fabio:TechnicalStandard .
+
+openCitations:type_standard_series a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "standard series"@en ;
+    skos:notation "standard series" ;
+    skos:definition "Technical standard series."@en .
+
+openCitations:type_component a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "component"@en ;
+    skos:notation "component" ;
+    skos:definition "Supplementary figure, table, or component."@en .
+
+openCitations:type_web_content a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "web content"@en ;
+    skos:notation "web content" ;
+    skos:definition "Web document or online resource."@en ;
+    skos:exactMatch reteOc:WebContent ;
+    skos:closeMatch fabio:WebContent .
+
+openCitations:type_other a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:definition "Bibliographic resource outside standard OCDM subtypes."@en ;
+    skos:exactMatch pulse:OtherPublicationType .
+
+openCitations:SelfCitationFlagEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenCitations Self-Citation Flag Enumeration"@en ;
+    skos:definition "Wire values ('yes' / 'no') of openCitations:journal_sc and openCitations:author_sc in OpenCitations Index."@en .
+
+openCitations:sc_yes a openCitations:SelfCitationFlagEnumeration, skos:Concept ;
+    skos:prefLabel "yes"@en ;
+    skos:notation "yes" ;
+    skos:definition "Citing and cited works share a journal venue (journal_sc) or at least one author (author_sc)."@en .
+
+openCitations:sc_no a openCitations:SelfCitationFlagEnumeration, skos:Concept ;
+    skos:prefLabel "no"@en ;
+    skos:notation "no" ;
+    skos:definition "No shared journal venue (journal_sc) or shared author (author_sc) detected."@en .
+
+openCitations:RoleEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenCitations Agent Role Enumeration"@en ;
+    skos:definition "OCDM/PRO contributor roles represented by AgentRole nodes."@en ;
+    skos:exactMatch reteOc:ResourceRole .
+
+openCitations:role_author a openCitations:RoleEnumeration, skos:Concept ;
+    skos:prefLabel "author"@en ;
+    skos:notation "author" ;
+    skos:definition "Author of the bibliographic resource."@en ;
+    skos:exactMatch reteOc:role-author ;
+    skos:closeMatch pro:author .
+
+openCitations:role_editor a openCitations:RoleEnumeration, skos:Concept ;
+    skos:prefLabel "editor"@en ;
+    skos:notation "editor" ;
+    skos:definition "Editor of the bibliographic resource."@en ;
+    skos:exactMatch reteOc:role-editor ;
+    skos:closeMatch pro:editor .
+
+openCitations:role_publisher a openCitations:RoleEnumeration, skos:Concept ;
+    skos:prefLabel "publisher"@en ;
+    skos:notation "publisher" ;
+    skos:definition "Publisher of the bibliographic resource."@en ;
+    skos:exactMatch reteOc:role-publisher ;
+    skos:closeMatch pro:publisher .
+
+openCitations:IdentifierSchemeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenCitations Identifier Scheme Enumeration"@en ;
+    skos:definition "Persistent identifier prefix tokens used in OpenCitations id strings and Identifier nodes."@en ;
+    skos:exactMatch reteOc:IdentifierScheme ;
+    skos:closeMatch pulse:IdentifierSchemeEnumeration .
+
+openCitations:scheme_omid a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "omid"@en ;
+    skos:notation "omid" ;
+    skos:definition "OpenCitations Meta Identifier."@en ;
+    skos:exactMatch reteOc:scheme-omid .
+
+openCitations:scheme_doi a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "doi"@en ;
+    skos:notation "doi" ;
+    skos:definition "Digital Object Identifier."@en ;
+    skos:exactMatch reteOc:scheme-doi ;
+    skos:closeMatch datacite:doi .
+
+openCitations:scheme_pmid a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "pmid"@en ;
+    skos:notation "pmid" ;
+    skos:definition "PubMed identifier."@en ;
+    skos:exactMatch reteOc:scheme-pmid, pulse:PMID ;
+    skos:closeMatch datacite:pmid .
+
+openCitations:scheme_pmcid a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "pmcid"@en ;
+    skos:notation "pmcid" ;
+    skos:definition "PubMed Central identifier."@en ;
+    skos:closeMatch datacite:pmcid .
+
+openCitations:scheme_openalex a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "openalex"@en ;
+    skos:notation "openalex" ;
+    skos:definition "OpenAlex identifier."@en ;
+    skos:exactMatch reteOc:scheme-openalex .
+
+openCitations:scheme_orcid a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "orcid"@en ;
+    skos:notation "orcid" ;
+    skos:definition "ORCID researcher identifier."@en ;
+    skos:closeMatch datacite:orcid .
+
+openCitations:scheme_issn a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "issn"@en ;
+    skos:notation "issn" ;
+    skos:definition "International Standard Serial Number."@en ;
+    skos:exactMatch reteOc:scheme-issn, pulse:ISSN ;
+    skos:closeMatch datacite:issn .
+
+openCitations:scheme_isbn a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "isbn"@en ;
+    skos:notation "isbn" ;
+    skos:definition "International Standard Book Number."@en ;
+    skos:exactMatch reteOc:scheme-isbn, pulse:ISBN ;
+    skos:closeMatch datacite:isbn .
+
+openCitations:scheme_arxiv a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "arxiv"@en ;
+    skos:notation "arxiv" ;
+    skos:definition "arXiv preprint identifier."@en ;
+    skos:exactMatch pulse:arXiv ;
+    skos:closeMatch datacite:arxiv .
+
+openCitations:scheme_wikidata a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "wikidata"@en ;
+    skos:notation "wikidata" ;
+    skos:definition "Wikidata entity Q-identifier."@en ;
+    skos:closeMatch datacite:wikidata .
+
+openCitations:scheme_ror a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "ror"@en ;
+    skos:notation "ror" ;
+    skos:definition "Research Organization Registry identifier."@en .
+
+openCitations:scheme_crossref a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "crossref"@en ;
+    skos:notation "crossref" ;
+    skos:definition "Crossref member identifier."@en .
+
+openCitations:scheme_jid a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "jid"@en ;
+    skos:notation "jid" ;
+    skos:definition "Japanese Science and Technology Agency (J-STAGE) journal identifier."@en .
+
+openCitations:scheme_viaf a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "viaf"@en ;
+    skos:notation "viaf" ;
+    skos:definition "Virtual International Authority File identifier."@en ;
+    skos:closeMatch datacite:viaf .

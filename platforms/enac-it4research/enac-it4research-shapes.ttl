@@ -1,0 +1,256 @@
+@prefix enacIt4research: <https://openpulse.science/ontology/platforms/enac-it4research#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Open Pulse Platform Ontology - EPFL ENAC-IT4Research
+# ---------------------------------------------------------
+# Open shapes (sh:closed false, zero sh:minCount) validating verbatim
+# upstream payloads wrapped with @vocab = <https://openpulse.science/ontology/platforms/enac-it4research#>.
+
+enacIt4research:ProjectShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:Project ;
+    sh:closed false ;
+    rdfs:label "ENAC Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim epfl-enac-it4research/schema.json projects rows and RDF Project nodes."@en ;
+    sh:property [ sh:path enacIt4research:slug ; sh:name "slug" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:date ; sh:name "date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:categories ; sh:name "categories" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:source_lists ; sh:name "source_lists" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:excerpt ; sh:name "excerpt" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:image ; sh:name "image" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:quote ; sh:name "quote" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:quote_author ; sh:name "quote_author" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:lab ; sh:name "lab" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:institute ; sh:name "institute" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:labs_mentioned ; sh:name "labs_mentioned" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:technologies ; sh:name "technologies" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:contact ; sh:name "contact" ; sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node enacIt4research:PersonShape ] ) ] ;
+    sh:property [ sh:path enacIt4research:enacit4r_contribution ; sh:name "enacit4r_contribution" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:it4rContribution ; sh:name "it4rContribution" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:fields ; sh:name "fields" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:sections ; sh:name "sections" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:body ; sh:name "body" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:links ; sh:name "links" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:sourcePage ; sh:name "sourcePage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:developedBy ; sh:name "developedBy" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node enacIt4research:UnitShape ] ;
+    sh:property [ sh:path enacIt4research:inferredLab ; sh:name "inferredLab" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node enacIt4research:UnitShape ] ;
+    sh:property [ sh:path enacIt4research:hasRepository ; sh:name "hasRepository" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node enacIt4research:RepositoryShape ] ;
+    sh:property [ sh:path enacIt4research:releasesDataset ; sh:name "releasesDataset" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node enacIt4research:DatasetShape ] ;
+    sh:property [ sh:path enacIt4research:usesTechnology ; sh:name "usesTechnology" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path enacIt4research:category ; sh:name "category" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path enacIt4research:mentions ; sh:name "mentions" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+enacIt4research:IT4ResearchProjectShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:IT4ResearchProject ;
+    sh:closed false ;
+    rdfs:label "ENAC IT4ResearchProject Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ENAC IT4ResearchProject records."@en ;
+    sh:node enacIt4research:ProjectShape .
+
+enacIt4research:OpenSoftwareProjectShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:OpenSoftwareProject ;
+    sh:closed false ;
+    rdfs:label "ENAC OpenSoftwareProject Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ENAC OpenSoftwareProject records."@en ;
+    sh:node enacIt4research:ProjectShape .
+
+enacIt4research:OpenDataProjectShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:OpenDataProject ;
+    sh:closed false ;
+    rdfs:label "ENAC OpenDataProject Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ENAC OpenDataProject records."@en ;
+    sh:node enacIt4research:ProjectShape .
+
+enacIt4research:ResearchSoftwareShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:ResearchSoftware ;
+    sh:closed false ;
+    rdfs:label "ENAC ResearchSoftware Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim epfl-enac-it4research/schema.json software rows."@en ;
+    sh:property [ sh:path enacIt4research:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:lab ; sh:name "lab" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:institute ; sh:name "institute" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:canonical ; sh:name "canonical" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:kind ; sh:name "kind" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:platform ; sh:name "platform" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:developedBy ; sh:name "developedBy" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node enacIt4research:UnitShape ] ;
+    sh:property [ sh:path enacIt4research:hasRepository ; sh:name "hasRepository" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node enacIt4research:RepositoryShape ] ;
+    sh:property [ sh:path enacIt4research:codePlatform ; sh:name "codePlatform" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+enacIt4research:StudentProjectShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:StudentProject ;
+    sh:closed false ;
+    rdfs:label "ENAC StudentProject Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim epfl-enac-it4research/schema.json student_projects rows."@en ;
+    sh:property [ sh:path enacIt4research:slug ; sh:name "slug" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:theme ; sh:name "theme" ; sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:BlankNodeOrIRI ] ) ] ;
+    sh:property [ sh:path enacIt4research:lab ; sh:name "lab" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:links ; sh:name "links" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:contacts ; sh:name "contacts" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:developedBy ; sh:name "developedBy" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node enacIt4research:UnitShape ] .
+
+enacIt4research:UnitShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:Unit ;
+    sh:closed false ;
+    rdfs:label "ENAC Unit / Lab Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim epfl-enac-it4research/schema.json labs rows and ENAC Unit nodes."@en ;
+    sh:property [ sh:path enacIt4research:code ; sh:name "code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:unitCode ; sh:name "unitCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:institute ; sh:name "institute" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:unit_type ; sh:name "unit_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:code_repositories ; sh:name "code_repositories" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:head ; sh:name "head" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:headOfLab ; sh:name "headOfLab" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:campus ; sh:name "campus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:in_directory ; sh:name "in_directory" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:develops ; sh:name "develops" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path enacIt4research:hasRepository ; sh:name "hasRepository" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node enacIt4research:RepositoryShape ] ;
+    sh:property [ sh:path enacIt4research:hasCodeOrganization ; sh:name "hasCodeOrganization" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node enacIt4research:CodeOrganizationShape ] .
+
+enacIt4research:SchoolShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:School ;
+    sh:closed false ;
+    rdfs:label "ENAC School Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ENAC School organizational unit records."@en ;
+    sh:node enacIt4research:UnitShape .
+
+enacIt4research:InstituteShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:Institute ;
+    sh:closed false ;
+    rdfs:label "ENAC Institute Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ENAC Institute organizational unit records."@en ;
+    sh:node enacIt4research:UnitShape .
+
+enacIt4research:SectionShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:Section ;
+    sh:closed false ;
+    rdfs:label "ENAC Section Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ENAC Section organizational unit records."@en ;
+    sh:node enacIt4research:UnitShape .
+
+enacIt4research:LaboratoryShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:Laboratory ;
+    sh:closed false ;
+    rdfs:label "ENAC Laboratory Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ENAC Laboratory organizational unit records."@en ;
+    sh:node enacIt4research:UnitShape .
+
+enacIt4research:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:Person ;
+    sh:closed false ;
+    rdfs:label "ENAC Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim epfl-enac-it4research/schema.json people rows."@en ;
+    sh:property [ sh:path enacIt4research:iri ; sh:name "iri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:epfl_id ; sh:name "epfl_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:lab ; sh:name "lab" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:institute ; sh:name "institute" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:projects ; sh:name "projects" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+enacIt4research:RepositoryShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:Repository ;
+    sh:closed false ;
+    rdfs:label "ENAC Repository Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim epfl-enac-it4research/schema.json repositories rows."@en ;
+    sh:property [ sh:path enacIt4research:iri ; sh:name "iri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:platform ; sh:name "platform" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:owner ; sh:name "owner" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:labels ; sh:name "labels" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:referenced_by ; sh:name "referenced_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:inOpenPulse ; sh:name "inOpenPulse" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:codePlatform ; sh:name "codePlatform" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+enacIt4research:CodeOrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:CodeOrganization ;
+    sh:closed false ;
+    rdfs:label "ENAC CodeOrganization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim epfl-enac-it4research/schema.json code_orgs rows."@en ;
+    sh:property [ sh:path enacIt4research:iri ; sh:name "iri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:platform ; sh:name "platform" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:owner ; sh:name "owner" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:labels ; sh:name "labels" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:referenced_by ; sh:name "referenced_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:inOpenPulse ; sh:name "inOpenPulse" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+enacIt4research:DatasetShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:Dataset ;
+    sh:closed false ;
+    rdfs:label "ENAC Dataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim epfl-enac-it4research/schema.json datasets rows."@en ;
+    sh:property [ sh:path enacIt4research:iri ; sh:name "iri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:platform ; sh:name "platform" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:kind ; sh:name "kind" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:labels ; sh:name "labels" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:referenced_by ; sh:name "referenced_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+enacIt4research:PublicationShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:Publication ;
+    sh:closed false ;
+    rdfs:label "ENAC Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim epfl-enac-it4research/schema.json publications rows."@en ;
+    sh:property [ sh:path enacIt4research:iri ; sh:name "iri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:platform ; sh:name "platform" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:labels ; sh:name "labels" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:referenced_by ; sh:name "referenced_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:openAccessPdf ; sh:name "openAccessPdf" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:peerReviewed ; sh:name "peerReviewed" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+enacIt4research:ResourceLinkShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:ResourceLink ;
+    sh:closed false ;
+    rdfs:label "ENAC ResourceLink Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim epfl-enac-it4research/schema.json links rows."@en ;
+    sh:property [ sh:path enacIt4research:source_type ; sh:name "source_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:source_id ; sh:name "source_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:kind ; sh:name "kind" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:platform ; sh:name "platform" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:canonical ; sh:name "canonical" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:owner ; sh:name "owner" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+enacIt4research:LabInferenceShape
+    a sh:NodeShape ;
+    sh:targetClass enacIt4research:LabInference ;
+    sh:closed false ;
+    rdfs:label "ENAC LabInference Shape"@en ;
+    rdfs:comment "Open SHACL shape validating LabInference provenance nodes."@en ;
+    sh:property [ sh:path enacIt4research:aboutProject ; sh:name "aboutProject" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node enacIt4research:ProjectShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:inferredUnit ; sh:name "inferredUnit" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node enacIt4research:UnitShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:inferenceMethod ; sh:name "inferenceMethod" ; sh:datatype xsd:string ; sh:in ( "lab-site-link" "code-org" "head-professor" "full-name" "acronym" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:inferenceConfidence ; sh:name "inferenceConfidence" ; sh:datatype xsd:string ; sh:in ( "high" "medium" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path enacIt4research:evidence ; sh:name "evidence" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

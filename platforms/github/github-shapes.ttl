@@ -1,0 +1,431 @@
+@prefix gitHub: <https://openpulse.science/ontology/platforms/github#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — GitHub REST v3 & GraphQL v4
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, devoid of sh:minCount) so raw
+# upstream GitHub REST JSON payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/github#"}}
+# validate directly with zero key renaming.
+
+gitHub:RepositoryShape
+    a sh:NodeShape ;
+    sh:targetClass gitHub:Repository ;
+    sh:closed false ;
+    rdfs:label "GitHub Repository Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /repos/{owner}/{repo} payloads."@en ;
+    sh:property [ sh:path gitHub:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:node_id ; sh:name "node_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:full_name ; sh:name "full_name" ; sh:datatype xsd:string ; sh:pattern "^[^/\\s]+/[^/\\s]+$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:default_branch ; sh:name "default_branch" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:topics ; sh:name "topics" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path gitHub:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "private" "internal" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:private ; sh:name "private" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:fork ; sh:name "fork" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:archived ; sh:name "archived" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:disabled ; sh:name "disabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:is_template ; sh:name "is_template" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:allow_forking ; sh:name "allow_forking" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:web_commit_signoff_required ; sh:name "web_commit_signoff_required" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:pull_request_creation_policy ; sh:name "pull_request_creation_policy" ; sh:datatype xsd:string ; sh:in ( "all" "collaborators_only" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:stargazers_count ; sh:name "stargazers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:watchers_count ; sh:name "watchers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:watchers ; sh:name "watchers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:subscribers_count ; sh:name "subscribers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:forks_count ; sh:name "forks_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:forks ; sh:name "forks" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:network_count ; sh:name "network_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:open_issues_count ; sh:name "open_issues_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:open_issues ; sh:name "open_issues" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:has_issues ; sh:name "has_issues" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:has_projects ; sh:name "has_projects" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:has_wiki ; sh:name "has_wiki" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:has_pages ; sh:name "has_pages" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:has_discussions ; sh:name "has_discussions" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:has_downloads ; sh:name "has_downloads" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:has_pull_requests ; sh:name "has_pull_requests" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:mirror_url ; sh:name "mirror_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:clone_url ; sh:name "clone_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:git_url ; sh:name "git_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:ssh_url ; sh:name "ssh_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:svn_url ; sh:name "svn_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path gitHub:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:updated_at ;
+        sh:name "updated_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:pushed_at ;
+        sh:name "pushed_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:archived_at ;
+        sh:name "archived_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:owner ;
+        sh:name "owner" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitHub:SimpleUserShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:organization ;
+        sh:name "organization" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitHub:SimpleUserShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:license ;
+        sh:name "license" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitHub:LicenseShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:parent ;
+        sh:name "parent" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitHub:RepositoryShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:source ;
+        sh:name "source" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitHub:RepositoryShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:permissions ;
+        sh:name "permissions" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitHub:PermissionsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path gitHub:custom_properties ; sh:name "custom_properties" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+gitHub:SimpleUserShape
+    a sh:NodeShape ;
+    sh:targetClass gitHub:SimpleUser ;
+    sh:closed false ;
+    rdfs:label "GitHub SimpleUser Shape"@en ;
+    rdfs:comment "Open SHACL shape validating embedded owner/organization/member account summaries."@en ;
+    sh:property [ sh:path gitHub:login ; sh:name "login" ; sh:datatype xsd:string ; sh:pattern "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:node_id ; sh:name "node_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:gravatar_id ; sh:name "gravatar_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:type ; sh:name "type" ; sh:datatype xsd:string ; sh:in ( "User" "Organization" "Bot" "Mannequin" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:user_view_type ; sh:name "user_view_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:site_admin ; sh:name "site_admin" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+gitHub:UserShape
+    a sh:NodeShape ;
+    sh:targetClass gitHub:User ;
+    sh:closed false ;
+    rdfs:label "GitHub User Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /users/{username} payloads."@en ;
+    sh:property [ sh:path gitHub:login ; sh:name "login" ; sh:datatype xsd:string ; sh:pattern "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:node_id ; sh:name "node_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:type ; sh:name "type" ; sh:datatype xsd:string ; sh:in ( "User" "Organization" "Bot" "Mannequin" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:site_admin ; sh:name "site_admin" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:company ; sh:name "company" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:blog ; sh:name "blog" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:location ; sh:name "location" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:hireable ; sh:name "hireable" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:bio ; sh:name "bio" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:twitter_username ; sh:name "twitter_username" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:public_repos ; sh:name "public_repos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:public_gists ; sh:name "public_gists" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:followers ; sh:name "followers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:following ; sh:name "following" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path gitHub:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:updated_at ;
+        sh:name "updated_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:socialAccounts ;
+        sh:name "socialAccounts" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitHub:SocialAccountShape
+    ] .
+
+gitHub:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass gitHub:Organization ;
+    sh:closed false ;
+    rdfs:label "GitHub Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /orgs/{org} payloads."@en ;
+    sh:property [ sh:path gitHub:login ; sh:name "login" ; sh:datatype xsd:string ; sh:pattern "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:node_id ; sh:name "node_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:type ; sh:name "type" ; sh:datatype xsd:string ; sh:in ( "Organization" "User" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:company ; sh:name "company" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:blog ; sh:name "blog" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:location ; sh:name "location" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:twitter_username ; sh:name "twitter_username" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:is_verified ; sh:name "is_verified" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:has_organization_projects ; sh:name "has_organization_projects" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:has_repository_projects ; sh:name "has_repository_projects" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:public_repos ; sh:name "public_repos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:public_gists ; sh:name "public_gists" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:followers ; sh:name "followers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:following ; sh:name "following" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path gitHub:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:updated_at ;
+        sh:name "updated_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:archived_at ;
+        sh:name "archived_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:socialAccounts ;
+        sh:name "socialAccounts" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitHub:SocialAccountShape
+    ] .
+
+gitHub:ContributorShape
+    a sh:NodeShape ;
+    sh:targetClass gitHub:Contributor ;
+    sh:closed false ;
+    rdfs:label "GitHub Contributor Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /repos/{owner}/{repo}/contributors items."@en ;
+    sh:node gitHub:SimpleUserShape ;
+    sh:property [ sh:path gitHub:contributions ; sh:name "contributions" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+gitHub:LicenseShape
+    a sh:NodeShape ;
+    sh:targetClass gitHub:License ;
+    sh:closed false ;
+    rdfs:label "GitHub License Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested repository.license objects."@en ;
+    sh:property [ sh:path gitHub:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:spdx_id ; sh:name "spdx_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:node_id ; sh:name "node_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+gitHub:PermissionsShape
+    a sh:NodeShape ;
+    sh:targetClass gitHub:Permissions ;
+    sh:closed false ;
+    rdfs:label "GitHub Permissions Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested repository.permissions flags."@en ;
+    sh:property [ sh:path gitHub:admin ; sh:name "admin" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:maintain ; sh:name "maintain" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:push ; sh:name "push" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:triage ; sh:name "triage" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:pull ; sh:name "pull" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+gitHub:ReleaseShape
+    a sh:NodeShape ;
+    sh:targetClass gitHub:Release ;
+    sh:closed false ;
+    rdfs:label "GitHub Release Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /repos/{owner}/{repo}/releases items."@en ;
+    sh:property [ sh:path gitHub:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:node_id ; sh:name "node_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:tag_name ; sh:name "tag_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:body ; sh:name "body" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:draft ; sh:name "draft" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:prerelease ; sh:name "prerelease" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:tarball_url ; sh:name "tarball_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:zipball_url ; sh:name "zipball_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path gitHub:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:published_at ;
+        sh:name "published_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:assets ;
+        sh:name "assets" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitHub:ReleaseAssetShape
+    ] .
+
+gitHub:ReleaseAssetShape
+    a sh:NodeShape ;
+    sh:targetClass gitHub:ReleaseAsset ;
+    sh:closed false ;
+    rdfs:label "GitHub ReleaseAsset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating release.assets[] items."@en ;
+    sh:property [ sh:path gitHub:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:content_type ; sh:name "content_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:download_count ; sh:name "download_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:browser_download_url ; sh:name "browser_download_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+gitHub:GitTagShape
+    a sh:NodeShape ;
+    sh:targetClass gitHub:GitTag ;
+    sh:closed false ;
+    rdfs:label "GitHub GitTag Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /repos/{owner}/{repo}/tags items."@en ;
+    sh:property [ sh:path gitHub:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:node_id ; sh:name "node_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:tarball_url ; sh:name "tarball_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:zipball_url ; sh:name "zipball_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+gitHub:CommunityProfileShape
+    a sh:NodeShape ;
+    sh:targetClass gitHub:CommunityProfile ;
+    sh:closed false ;
+    rdfs:label "GitHub CommunityProfile Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /repos/{owner}/{repo}/community/profile responses."@en ;
+    sh:property [ sh:path gitHub:health_percentage ; sh:name "health_percentage" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:documentation ; sh:name "documentation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:content_reports_enabled ; sh:name "content_reports_enabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path gitHub:updated_at ;
+        sh:name "updated_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gitHub:files ;
+        sh:name "files" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node gitHub:CommunityFilesShape ;
+        sh:maxCount 1
+    ] .
+
+gitHub:CommunityFilesShape
+    a sh:NodeShape ;
+    sh:targetClass gitHub:CommunityFiles ;
+    sh:closed false ;
+    rdfs:label "GitHub CommunityFiles Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested CommunityProfile.files."@en ;
+    sh:property [ sh:path gitHub:code_of_conduct ; sh:name "code_of_conduct" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node gitHub:CommunityFileLinkShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:code_of_conduct_file ; sh:name "code_of_conduct_file" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node gitHub:CommunityFileLinkShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:contributing ; sh:name "contributing" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node gitHub:CommunityFileLinkShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:issue_template ; sh:name "issue_template" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node gitHub:CommunityFileLinkShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:pull_request_template ; sh:name "pull_request_template" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node gitHub:CommunityFileLinkShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:license ; sh:name "license" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node gitHub:CommunityFileLinkShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:readme ; sh:name "readme" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node gitHub:CommunityFileLinkShape ; sh:maxCount 1 ] .
+
+gitHub:CommunityFileLinkShape
+    a sh:NodeShape ;
+    sh:targetClass gitHub:CommunityFileLink ;
+    sh:closed false ;
+    rdfs:label "GitHub CommunityFileLink Shape"@en ;
+    rdfs:comment "Open SHACL shape validating detected community governance file entries."@en ;
+    sh:property [ sh:path gitHub:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:spdx_id ; sh:name "spdx_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+gitHub:SocialAccountShape
+    a sh:NodeShape ;
+    sh:targetClass gitHub:SocialAccount ;
+    sh:closed false ;
+    rdfs:label "GitHub SocialAccount Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GraphQL v4 user/org socialAccounts nodes."@en ;
+    sh:property [ sh:path gitHub:provider ; sh:name "provider" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gitHub:displayName ; sh:name "displayName" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

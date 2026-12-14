@@ -1,0 +1,1134 @@
+@prefix openAlex: <https://openpulse.science/ontology/platforms/openalex#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix cito: <http://purl.org/spar/cito/> .
+@prefix frapo: <http://purl.org/cerif/frapo/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix prism: <http://prismstandard.org/namespaces/basic/2.1/> .
+@prefix soa: <https://semopenalex.org/ontology/> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — OpenAlex REST API v1 & Snapshot Wire Schema
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/openalex#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - OpenAlex API" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim snake_case JSON wire payloads of the OpenAlex REST API and official OpenAlex Parquet/JSONL snapshots across Works, Authors, Sources, Institutions, Topics, Concepts, Publishers, and Funders, aligned to SemOpenAlex, SPAR (FaBiO, CiTO, PRISM, FRAPO, DataCite), and the Open Pulse raw and canonical ontologies." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://docs.openalex.org/>, <https://api.openalex.org/>, <https://semopenalex.org/ontology/>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (Source-faithful API / dump entities)
+# ---------------------------------------------------------
+
+openAlex:Work a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Work"@en ;
+    skos:definition "Scholarly output resource (W...) returned by GET /works/{id} and OpenAlex snapshot JSONL/Parquet dumps: articles, preprints, datasets, books, chapters, dissertations, reports, peer reviews, and grants."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle, fabio:Work ;
+    skos:exactMatch soa:Work .
+
+openAlex:Author a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Author"@en ;
+    skos:definition "Disambiguated researcher profile (A...) returned by GET /authors/{id} and embedded as a summary object on authorship entries."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile ;
+    skos:exactMatch soa:Author .
+
+openAlex:Source a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Source"@en ;
+    skos:definition "Hosting venue resource (S...) returned by GET /sources/{id} and embedded in Location.source: journals, institutional/subject repositories, conferences, ebook platforms, and book series."@en ;
+    rdfs:subClassOf schema:Periodical ;
+    skos:exactMatch soa:Source .
+
+openAlex:Institution a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Institution"@en ;
+    skos:definition "Research organization resource (I...) returned by GET /institutions/{id} and embedded on authorships and author affiliations, anchored to ROR where available."@en ;
+    rdfs:subClassOf org:Organization, pulse:OrganizationProfile ;
+    skos:exactMatch soa:Institution .
+
+openAlex:Topic a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Topic"@en ;
+    skos:definition "Fine-grained 4-level subject classification node (T...) returned by GET /topics/{id} and attached to works via primary_topic and topics[] (domain -> field -> subfield -> topic)."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch soa:Topic .
+
+openAlex:TopicHierarchyNode a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Topic Hierarchy Node"@en ;
+    skos:definition "Embedded {id, display_name} descriptor representing a domain, field, or subfield parent tier on an OpenAlex Topic."@en ;
+    rdfs:subClassOf skos:Concept .
+
+openAlex:Concept a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Concept"@en ;
+    skos:definition "Legacy Wikidata-aligned hierarchical subject concept (C..., levels 0-5) returned by GET /concepts/{id} and attached via work.concepts[]."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch soa:Concept .
+
+openAlex:Publisher a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Publisher"@en ;
+    skos:definition "Publishing organization resource (P...) returned by GET /publishers/{id}, with parent/child publisher lineage and linked ROR/Wikidata identifiers."@en ;
+    rdfs:subClassOf org:Organization ;
+    skos:exactMatch soa:Publisher .
+
+openAlex:Funder a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Funder"@en ;
+    skos:definition "Research funding organization resource (F...) returned by GET /funders/{id}, cross-linked to ROR, Crossref Funder Registry, and Wikidata."@en ;
+    rdfs:subClassOf org:Organization, frapo:FundingAgency ;
+    skos:exactMatch soa:Funder .
+
+openAlex:Authorship a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Authorship"@en ;
+    skos:definition "Nested authorship entry in work.authorships[] pairing an author summary with author_position ('first', 'middle', 'last'), affiliated institutions, countries, raw author/affiliation strings, and corresponding-author flag."@en ;
+    skos:exactMatch soa:Authorship .
+
+openAlex:Affiliation a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Affiliation"@en ;
+    skos:definition "Structured affiliation entry in authorship.affiliations[] ({raw_affiliation_string, institution_ids}) or historical affiliation entry in author.affiliations[] ({institution, years})."@en .
+
+openAlex:Location a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Location"@en ;
+    skos:definition "Hosting manifestation object appearing in work.primary_location, work.best_oa_location, and work.locations[], recording landing page URL, direct PDF URL, hosting Source, license, version stage, and OA status."@en ;
+    rdfs:subClassOf pulse:Deposit ;
+    skos:exactMatch soa:Location .
+
+openAlex:OpenAccess a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex OpenAccess Summary"@en ;
+    skos:definition "Nested work.open_access block summarizing work-level open-access availability (is_oa, oa_status, oa_url, any_repository_has_fulltext)."@en ;
+    skos:exactMatch soa:OpenAccess .
+
+openAlex:Biblio a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Bibliographic Pagination"@en ;
+    skos:definition "Nested work.biblio object carrying volume, issue, first_page, and last_page strings."@en .
+
+openAlex:Grant a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Grant"@en ;
+    skos:definition "Nested funding award entry in work.grants[] recording funder IRI, funder_display_name, and award_id."@en ;
+    rdfs:subClassOf pulse:Funding, frapo:Grant .
+
+openAlex:APC a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Article Processing Charge"@en ;
+    skos:definition "Nested price descriptor on work.apc_list and work.apc_paid carrying value, currency, provenance, and USD-normalized value_usd."@en .
+
+openAlex:CountsByYear a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Counts By Year"@en ;
+    skos:definition "Annual publication and citation time-series bucket in counts_by_year[] across Works, Authors, Sources, Institutions, Topics, Concepts, Publishers, and Funders."@en ;
+    skos:exactMatch soa:CountsByYear .
+
+openAlex:SummaryStats a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Summary Stats"@en ;
+    skos:definition "Nested summary_stats impact metrics object (2yr_mean_citedness, h_index, i10_index, oa_percent) returned on Author, Source, Institution, Publisher, and Funder resources."@en .
+
+openAlex:Ids a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex External IDs Dictionary"@en ;
+    skos:definition "Nested ids dictionary cross-walking an OpenAlex entity to external persistent identifiers (openalex, doi, mag, pmid, pmcid, orcid, scopus, ror, grid, wikidata, issn_l, issn, wikipedia, fatcat)."@en .
+
+openAlex:CitationNormalizedPercentile a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Citation Normalized Percentile"@en ;
+    skos:definition "Nested work.citation_normalized_percentile object reporting field- and year-normalized citation percentile value and top-1% / top-10% flags."@en .
+
+openAlex:Keyword a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Keyword"@en ;
+    skos:definition "Keyword descriptor returned by GET /keywords/{id} and embedded with relevance score in work.keywords[]."@en ;
+    rdfs:subClassOf skos:Concept .
+
+openAlex:MeshTag a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex MeSH Tag"@en ;
+    skos:definition "PubMed Medical Subject Headings (MeSH) descriptor/qualifier entry in work.mesh[]."@en .
+
+openAlex:SustainableDevelopmentGoal a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Sustainable Development Goal"@en ;
+    skos:definition "UN Sustainable Development Goal classification entry in work.sustainable_development_goals[] with confidence score."@en ;
+    rdfs:subClassOf skos:Concept .
+
+openAlex:Geo a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Institution Geo"@en ;
+    skos:definition "Nested institution.geo geographic coordinates and city/region/country metadata."@en .
+
+openAlex:AssociatedInstitution a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Associated Institution"@en ;
+    skos:definition "Related institution summary in institution.associated_institutions[] carrying relationship ('parent', 'child', 'related', 'successor', 'predecessor')."@en .
+
+openAlex:Role a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAlex Organization Role"@en ;
+    skos:definition "Cross-entity role entry in roles[] linking an Institution, Publisher, or Funder to its counterpart role ('institution', 'publisher', 'funder') and works_count."@en .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Upstream Wire Field Names
+# ---------------------------------------------------------
+
+# --- Shared Identity, Labels & External Identifiers ---
+
+openAlex:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Canonical OpenAlex HTTPS entity URI (e.g. 'https://openalex.org/W2741809807', 'https://openalex.org/A5023888391', 'https://openalex.org/I5124864')."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId ;
+    skos:editorialNote "OpenAlex wire payloads emit full https://openalex.org/<ID> URIs; open-pulse-sources persists this verbatim in the openalex_id primary key column."@en .
+
+openAlex:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Canonical DOI URL of a Work ('https://doi.org/10.xxxx/...') when registered, else null."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:doi, datacite:doi ;
+    skos:editorialNote "TRAP: OpenAlex returns doi with the 'https://doi.org/' prefix rather than a bare '10.xxxx/...' string; strip 'https://doi.org/' when projecting to pulse:doi."@en .
+
+openAlex:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcid"@en ;
+    skos:definition "Canonical ORCID URL ('https://orcid.org/0000-0000-0000-000X') on an Author or Ids object."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:orcidIdentifier, datacite:orcid ;
+    skos:editorialNote "TRAP: OpenAlex formats orcid as a full 'https://orcid.org/...' URL; strip the URL prefix when projecting to bare 19-char pulse:orcidIdentifier."@en .
+
+openAlex:ror a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ror"@en ;
+    skos:definition "Canonical Research Organization Registry URL ('https://ror.org/02s376052') on an Institution, AssociatedInstitution, or Ids object."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:ror .
+
+openAlex:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Primary title of an OpenAlex Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name, schema:headline .
+
+openAlex:display_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "display_name"@en ;
+    skos:definition "Human-readable display name of a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, Keyword, or SDG."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+openAlex:display_name_alternatives a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "display_name_alternatives"@en ;
+    skos:definition "Alternate name spellings or aliases recorded for an Author, Institution, Source, Publisher, or Funder."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:altLabel .
+
+openAlex:display_name_acronyms a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "display_name_acronyms"@en ;
+    skos:definition "Acronym strings recorded for an Institution or Source (e.g. 'EPFL')."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:altLabel .
+
+openAlex:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Short summary description on a Topic, Concept, or Funder."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description, dct:description .
+
+openAlex:ids a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "ids"@en ;
+    skos:definition "Nested Ids dictionary containing external persistent identifiers for the entity."@en ;
+    rdfs:range openAlex:Ids .
+
+openAlex:openalex a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openalex"@en ;
+    skos:definition "Self OpenAlex URI inside ids.openalex."@en ;
+    rdfs:domain openAlex:Ids ;
+    rdfs:range xsd:string .
+
+openAlex:mag a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mag"@en ;
+    skos:definition "Legacy Microsoft Academic Graph integer/string ID inside ids.mag."@en ;
+    rdfs:domain openAlex:Ids ;
+    rdfs:range xsd:string ;
+    skos:exactMatch soa:magId .
+
+openAlex:pmid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pmid"@en ;
+    skos:definition "PubMed URL ('https://pubmed.ncbi.nlm.nih.gov/...') inside ids.pmid."@en ;
+    rdfs:domain openAlex:Ids ;
+    rdfs:range xsd:string .
+
+openAlex:pmcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pmcid"@en ;
+    skos:definition "PubMed Central URL ('https://www.ncbi.nlm.nih.gov/pmc/articles/PMC...') inside ids.pmcid."@en ;
+    rdfs:domain openAlex:Ids ;
+    rdfs:range xsd:string .
+
+openAlex:scopus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "scopus"@en ;
+    skos:definition "Scopus Author ID URL inside Author ids.scopus."@en ;
+    rdfs:domain openAlex:Ids ;
+    rdfs:range xsd:string .
+
+openAlex:wikipedia a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wikipedia"@en ;
+    skos:definition "English Wikipedia article URL inside ids.wikipedia."@en ;
+    rdfs:domain openAlex:Ids ;
+    rdfs:range xsd:string .
+
+openAlex:twitter a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "twitter"@en ;
+    skos:definition "Twitter/X profile URL or handle inside ids.twitter."@en ;
+    rdfs:domain openAlex:Ids ;
+    rdfs:range xsd:string .
+
+openAlex:grid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "grid"@en ;
+    skos:definition "Legacy GRID identifier ('grid.5333.6') inside Institution ids.grid."@en ;
+    rdfs:domain openAlex:Ids ;
+    rdfs:range xsd:string .
+
+openAlex:fatcat a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fatcat"@en ;
+    skos:definition "Internet Archive Fatcat identifier URL inside Source ids.fatcat."@en ;
+    rdfs:domain openAlex:Ids ;
+    rdfs:range xsd:string .
+
+openAlex:wikidata a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wikidata"@en ;
+    skos:definition "Wikidata entity URL ('https://www.wikidata.org/wiki/Q...') on Concept, Institution, Publisher, Funder, or Ids."@en ;
+    rdfs:range xsd:string .
+
+# --- Work Publication, Classification & Open Access Properties ---
+
+openAlex:publication_year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication_year"@en ;
+    skos:definition "Four-digit calendar year in which the Work was published."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:integer ;
+    skos:closeMatch fabio:hasPublicationYear .
+
+openAlex:publication_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication_date"@en ;
+    skos:definition "ISO-8601 publication date ('YYYY-MM-DD') of the Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:datePublished, prism:publicationDate .
+
+openAlex:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "ISO 639-1 two-letter language code detected for the Work (e.g. 'en', 'fr')."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:language ;
+    skos:closeMatch pulse:language .
+
+openAlex:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Entity type token: OpenAlex simplified work type on Work (e.g. 'article', 'book-chapter', 'dataset', 'preprint', 'dissertation'), venue type on Source ('journal', 'repository', 'conference'), or ROR-aligned category on Institution ('education', 'company', 'government', 'facility')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:publicationType, pulse:organizationType, soa:workType .
+
+openAlex:type_crossref a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type_crossref"@en ;
+    skos:definition "Legacy Crossref work-type string preserved on an OpenAlex Work (e.g. 'journal-article', 'proceedings-article', 'posted-content')."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:string ;
+    skos:exactMatch soa:crossrefType .
+
+openAlex:indexed_in a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "indexed_in"@en ;
+    skos:definition "Upstream registries from which the Work was indexed ('arxiv', 'crossref', 'datacite', 'doaj', 'pubmed')."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:string .
+
+openAlex:primary_location a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "primary_location"@en ;
+    skos:definition "Canonical primary hosting Location object of the Work (typically publisher version of record)."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range openAlex:Location ;
+    skos:exactMatch soa:hasPrimaryLocation .
+
+openAlex:best_oa_location a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "best_oa_location"@en ;
+    skos:definition "Highest-ranked open-access Location object available for the Work (preferring published version over accepted/submitted)."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range openAlex:Location .
+
+openAlex:locations a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "locations"@en ;
+    skos:definition "All known hosting Location manifestations (publisher landing pages, preprints, institutional repositories) of the Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range openAlex:Location ;
+    skos:exactMatch soa:hasLocation ;
+    skos:closeMatch pulse:hasDeposit .
+
+openAlex:locations_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "locations_count"@en ;
+    skos:definition "Total number of hosting Location entries on the Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:integer .
+
+openAlex:open_access a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "open_access"@en ;
+    skos:definition "Nested OpenAccess summary object on the Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range openAlex:OpenAccess ;
+    skos:exactMatch soa:hasOpenAccess .
+
+openAlex:is_oa a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_oa"@en ;
+    skos:definition "Whether full text is freely readable without subscription/paywall (on OpenAccess, Location, or Source)."@en ;
+    rdfs:range xsd:boolean .
+
+openAlex:oa_status a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "oa_status"@en ;
+    skos:definition "Work open-access colour tier ('diamond', 'gold', 'green', 'hybrid', 'bronze', 'closed') on OpenAccess."@en ;
+    rdfs:domain openAlex:OpenAccess ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:accessRight .
+
+openAlex:oa_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "oa_url"@en ;
+    skos:definition "Best open-access full-text or landing-page URL for the Work on OpenAccess."@en ;
+    rdfs:domain openAlex:OpenAccess ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+openAlex:any_repository_has_fulltext a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "any_repository_has_fulltext"@en ;
+    skos:definition "Whether at least one green-OA repository Location hosts full text for the Work."@en ;
+    rdfs:domain openAlex:OpenAccess ;
+    rdfs:range xsd:boolean .
+
+openAlex:landing_page_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "landing_page_url"@en ;
+    skos:definition "HTML landing-page URL of a Location manifestation."@en ;
+    rdfs:domain openAlex:Location ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+openAlex:pdf_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pdf_url"@en ;
+    skos:definition "Direct PDF download URL of a Location manifestation when available."@en ;
+    rdfs:domain openAlex:Location ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+openAlex:source a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "Embedded hosting Source summary object inside a Location."@en ;
+    rdfs:domain openAlex:Location ;
+    rdfs:range openAlex:Source .
+
+openAlex:license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "Short license slug on a Location (e.g. 'cc-by', 'cc0', 'mit', or null)."@en ;
+    rdfs:domain openAlex:Location ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:license .
+
+openAlex:license_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license_id"@en ;
+    skos:definition "OpenAlex license entity URI ('https://openalex.org/licenses/cc-by') on a Location."@en ;
+    rdfs:domain openAlex:Location ;
+    rdfs:range xsd:string .
+
+openAlex:version a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version"@en ;
+    skos:definition "Publication stage on a Location ('publishedVersion', 'acceptedVersion', 'submittedVersion')."@en ;
+    rdfs:domain openAlex:Location ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:version .
+
+openAlex:is_accepted a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_accepted"@en ;
+    skos:definition "Whether a Location represents a peer-reviewed accepted manuscript or later stage."@en ;
+    rdfs:domain openAlex:Location ;
+    rdfs:range xsd:boolean .
+
+openAlex:is_published a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_published"@en ;
+    skos:definition "Whether a Location represents the final published version of record."@en ;
+    rdfs:domain openAlex:Location ;
+    rdfs:range xsd:boolean .
+
+# --- Authorship, Affiliation & Corresponding Author Properties ---
+
+openAlex:authorships a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "authorships"@en ;
+    skos:definition "Ordered list of Authorship entries linking the Work to its authors and their institutional affiliations."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range openAlex:Authorship ;
+    skos:exactMatch soa:hasAuthorship .
+
+openAlex:author_position a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "author_position"@en ;
+    skos:definition "Categorical position of the author on the Work ('first', 'middle', 'last')."@en ;
+    rdfs:domain openAlex:Authorship ;
+    rdfs:range xsd:string .
+
+openAlex:author a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "author"@en ;
+    skos:definition "Embedded Author summary ({id, display_name, orcid}) inside an Authorship."@en ;
+    rdfs:domain openAlex:Authorship ;
+    rdfs:range openAlex:Author ;
+    skos:closeMatch schema:author .
+
+openAlex:institutions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "institutions"@en ;
+    skos:definition "Embedded Institution summaries ({id, display_name, ror, country_code, type, lineage}) affiliated with an Authorship."@en ;
+    rdfs:domain openAlex:Authorship ;
+    rdfs:range openAlex:Institution ;
+    skos:closeMatch schema:sourceOrganization .
+
+openAlex:countries a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "countries"@en ;
+    skos:definition "ISO 3166-1 alpha-2 country codes deduced for an Authorship's institutions."@en ;
+    rdfs:domain openAlex:Authorship ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:country .
+
+openAlex:is_corresponding a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_corresponding"@en ;
+    skos:definition "Whether this Authorship is marked as a corresponding author on the Work."@en ;
+    rdfs:domain openAlex:Authorship ;
+    rdfs:range xsd:boolean .
+
+openAlex:raw_author_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "raw_author_name"@en ;
+    skos:definition "Verbatim author name string as printed on the Work prior to disambiguation."@en ;
+    rdfs:domain openAlex:Authorship ;
+    rdfs:range xsd:string .
+
+openAlex:raw_affiliation_strings a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "raw_affiliation_strings"@en ;
+    skos:definition "Verbatim affiliation strings attached to this Authorship on the source document."@en ;
+    rdfs:domain openAlex:Authorship ;
+    rdfs:range xsd:string .
+
+openAlex:raw_affiliation_string a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "raw_affiliation_string"@en ;
+    skos:definition "Single verbatim affiliation string inside an Authorship.affiliations[] object."@en ;
+    rdfs:domain openAlex:Affiliation ;
+    rdfs:range xsd:string .
+
+openAlex:institution_ids a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institution_ids"@en ;
+    skos:definition "Resolved OpenAlex Institution URIs matched to a raw_affiliation_string."@en ;
+    rdfs:domain openAlex:Affiliation ;
+    rdfs:range xsd:string .
+
+openAlex:affiliations a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "affiliations"@en ;
+    skos:definition "Structured Affiliation objects on an Authorship or historical institution-year affiliations on an Author."@en ;
+    rdfs:range openAlex:Affiliation .
+
+openAlex:institution a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "institution"@en ;
+    skos:definition "Embedded Institution summary inside an Author's historical affiliations[] entry."@en ;
+    rdfs:domain openAlex:Affiliation ;
+    rdfs:range openAlex:Institution .
+
+openAlex:years a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "years"@en ;
+    skos:definition "Calendar years in which an Author published while affiliated with an Institution."@en ;
+    rdfs:domain openAlex:Affiliation ;
+    rdfs:range xsd:integer .
+
+openAlex:last_known_institutions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "last_known_institutions"@en ;
+    skos:definition "Most recent affiliated Institution summary objects recorded on an Author profile."@en ;
+    rdfs:domain openAlex:Author ;
+    rdfs:range openAlex:Institution .
+
+openAlex:corresponding_author_ids a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "corresponding_author_ids"@en ;
+    skos:definition "OpenAlex Author URIs designated as corresponding authors of the Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:string .
+
+openAlex:corresponding_institution_ids a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "corresponding_institution_ids"@en ;
+    skos:definition "OpenAlex Institution URIs affiliated with the corresponding authors of the Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:string .
+
+openAlex:countries_distinct_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "countries_distinct_count"@en ;
+    skos:definition "Count of distinct author-affiliation countries on the Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:integer .
+
+openAlex:institutions_distinct_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institutions_distinct_count"@en ;
+    skos:definition "Count of distinct author-affiliation institutions on the Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:integer .
+
+# --- Bibliometrics, Citations, Topics, Funding & Abstract Properties ---
+
+openAlex:apc_list a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "apc_list"@en ;
+    skos:definition "Publisher list-price Article Processing Charge (APC) object on a Work or list prices on a Source."@en ;
+    rdfs:range openAlex:APC .
+
+openAlex:apc_paid a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "apc_paid"@en ;
+    skos:definition "Actual paid or estimated Article Processing Charge (APC) object for an open-access Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range openAlex:APC .
+
+openAlex:apc_usd a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "apc_usd"@en ;
+    skos:definition "USD-converted list APC integer reported on an OpenAlex Source."@en ;
+    rdfs:domain openAlex:Source ;
+    rdfs:range xsd:integer .
+
+openAlex:value a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "value"@en ;
+    skos:definition "Numeric value on an APC object (integer amount in local currency) or normalized percentile value (0.0-1.0) on CitationNormalizedPercentile."@en ;
+    rdfs:range xsd:double .
+
+openAlex:currency a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "currency"@en ;
+    skos:definition "ISO 4217 3-letter currency code on an APC object (e.g. 'USD', 'EUR', 'CHF')."@en ;
+    rdfs:domain openAlex:APC ;
+    rdfs:range xsd:string .
+
+openAlex:provenance a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "provenance"@en ;
+    skos:definition "Data source provenance tag on an APC object (e.g. 'doaj', 'openapc')."@en ;
+    rdfs:domain openAlex:APC ;
+    rdfs:range xsd:string .
+
+openAlex:value_usd a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "value_usd"@en ;
+    skos:definition "APC amount converted to US dollars."@en ;
+    rdfs:domain openAlex:APC ;
+    rdfs:range xsd:integer .
+
+openAlex:fwci a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fwci"@en ;
+    skos:definition "Field-Weighted Citation Impact of the Work (ratio of received citations to expected citations for same year, type, and subfield)."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:double .
+
+openAlex:has_fulltext a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "has_fulltext"@en ;
+    skos:definition "Whether OpenAlex indexes searchable full text for this Work (searchable via fulltext.search)."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:boolean .
+
+openAlex:fulltext_origin a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fulltext_origin"@en ;
+    skos:definition "Source pipeline from which OpenAlex obtained full text ('pdf' or 'ngrams')."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:string .
+
+openAlex:cited_by_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cited_by_count"@en ;
+    skos:definition "Total inbound citation count received by a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, or CountsByYear entry."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch soa:citedByCount .
+
+openAlex:works_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "works_count"@en ;
+    skos:definition "Total authored/hosted/affiliated/classified Works count on an Author, Source, Institution, Topic, Concept, Publisher, Funder, Role, or CountsByYear entry."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch soa:worksCount .
+
+openAlex:oa_works_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "oa_works_count"@en ;
+    skos:definition "Count of open-access Works in a CountsByYear bucket."@en ;
+    rdfs:domain openAlex:CountsByYear ;
+    rdfs:range xsd:integer .
+
+openAlex:citation_normalized_percentile a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "citation_normalized_percentile"@en ;
+    skos:definition "Nested CitationNormalizedPercentile object on a Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range openAlex:CitationNormalizedPercentile .
+
+openAlex:is_in_top_1_percent a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_in_top_1_percent"@en ;
+    skos:definition "Whether the Work ranks in the top 1% by normalized citation percentile."@en ;
+    rdfs:domain openAlex:CitationNormalizedPercentile ;
+    rdfs:range xsd:boolean .
+
+openAlex:is_in_top_10_percent a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_in_top_10_percent"@en ;
+    skos:definition "Whether the Work ranks in the top 10% by normalized citation percentile."@en ;
+    rdfs:domain openAlex:CitationNormalizedPercentile ;
+    rdfs:range xsd:boolean .
+
+openAlex:biblio a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "biblio"@en ;
+    skos:definition "Nested Biblio pagination object (volume, issue, first_page, last_page) on a Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range openAlex:Biblio .
+
+openAlex:volume a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "volume"@en ;
+    skos:definition "Volume string inside work.biblio."@en ;
+    rdfs:domain openAlex:Biblio ;
+    rdfs:range xsd:string ;
+    skos:exactMatch prism:volume .
+
+openAlex:issue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issue"@en ;
+    skos:definition "Issue identifier inside work.biblio."@en ;
+    rdfs:domain openAlex:Biblio ;
+    rdfs:range xsd:string ;
+    skos:exactMatch prism:issueIdentifier .
+
+openAlex:first_page a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "first_page"@en ;
+    skos:definition "Starting page string inside work.biblio."@en ;
+    rdfs:domain openAlex:Biblio ;
+    rdfs:range xsd:string ;
+    skos:exactMatch prism:startingPage .
+
+openAlex:last_page a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last_page"@en ;
+    skos:definition "Ending page string inside work.biblio."@en ;
+    rdfs:domain openAlex:Biblio ;
+    rdfs:range xsd:string ;
+    skos:exactMatch prism:endingPage .
+
+openAlex:is_retracted a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_retracted"@en ;
+    skos:definition "Whether the Work has been formally retracted."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch soa:isRetracted .
+
+openAlex:is_paratext a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_paratext"@en ;
+    skos:definition "Whether the Work represents journal front/back matter, table of contents, or issue cover rather than a scholarly article."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch soa:isParatext .
+
+openAlex:primary_topic a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "primary_topic"@en ;
+    skos:definition "Top-ranked OpenAlex Topic classification object assigned to the Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range openAlex:Topic ;
+    skos:exactMatch soa:hasPrimaryTopic .
+
+openAlex:topics a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "topics"@en ;
+    skos:definition "Ranked OpenAlex Topic classifications assigned to a Work, Author, Source, or Institution."@en ;
+    rdfs:range openAlex:Topic ;
+    skos:exactMatch soa:hasTopic .
+
+openAlex:keywords a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "keywords"@en ;
+    skos:definition "Extracted Keyword descriptors ({id, display_name, score}) on a Work or keyword strings on a Topic."@en ;
+    rdfs:range openAlex:Keyword ;
+    skos:exactMatch soa:hasKeyword ;
+    skos:closeMatch pulse:keyword .
+
+openAlex:concepts a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "concepts"@en ;
+    skos:definition "Legacy Wikidata-backed Concept tags ({id, wikidata, display_name, level, score}) attached to a Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range openAlex:Concept ;
+    skos:exactMatch soa:hasConcept ;
+    skos:closeMatch pulse:discipline .
+
+openAlex:x_concepts a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "x_concepts"@en ;
+    skos:definition "Deprecated legacy concept profile array on Author, Source, and Institution entities."@en ;
+    rdfs:range openAlex:Concept .
+
+openAlex:mesh a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "mesh"@en ;
+    skos:definition "PubMed MeSH heading descriptors attached to biomedical Works."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range openAlex:MeshTag .
+
+openAlex:descriptor_ui a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "descriptor_ui"@en ;
+    skos:definition "NLM MeSH descriptor UI code (e.g. 'D001943')."@en ;
+    rdfs:domain openAlex:MeshTag ;
+    rdfs:range xsd:string .
+
+openAlex:descriptor_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "descriptor_name"@en ;
+    skos:definition "NLM MeSH descriptor preferred term."@en ;
+    rdfs:domain openAlex:MeshTag ;
+    rdfs:range xsd:string .
+
+openAlex:qualifier_ui a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "qualifier_ui"@en ;
+    skos:definition "NLM MeSH subheading qualifier UI code (nullable)."@en ;
+    rdfs:domain openAlex:MeshTag ;
+    rdfs:range xsd:string .
+
+openAlex:qualifier_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "qualifier_name"@en ;
+    skos:definition "NLM MeSH subheading qualifier name (nullable)."@en ;
+    rdfs:domain openAlex:MeshTag ;
+    rdfs:range xsd:string .
+
+openAlex:is_major_topic a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_major_topic"@en ;
+    skos:definition "Whether this MeSH descriptor is a major focus of the Work."@en ;
+    rdfs:domain openAlex:MeshTag ;
+    rdfs:range xsd:boolean .
+
+openAlex:sustainable_development_goals a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "sustainable_development_goals"@en ;
+    skos:definition "UN Sustainable Development Goal tags ({id, display_name, score}) classified on the Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range openAlex:SustainableDevelopmentGoal ;
+    skos:exactMatch soa:hasSustainableDevelopmentGoal .
+
+openAlex:score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "score"@en ;
+    skos:definition "Classifier confidence or relevance score (0.0-1.0) on embedded Topic, Concept, Keyword, or SustainableDevelopmentGoal objects."@en ;
+    rdfs:range xsd:double .
+
+openAlex:level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "level"@en ;
+    skos:definition "Hierarchy depth (0 = root discipline, up to 5 = specific sub-concept) on an OpenAlex Concept."@en ;
+    rdfs:domain openAlex:Concept ;
+    rdfs:range xsd:integer .
+
+openAlex:domain a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "domain"@en ;
+    skos:definition "Top-level domain node (1 of 4 domains) of a Topic."@en ;
+    rdfs:domain openAlex:Topic ;
+    rdfs:range openAlex:TopicHierarchyNode .
+
+openAlex:field a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "field"@en ;
+    skos:definition "Academic field node (1 of 26 fields) of a Topic."@en ;
+    rdfs:domain openAlex:Topic ;
+    rdfs:range openAlex:TopicHierarchyNode .
+
+openAlex:subfield a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "subfield"@en ;
+    skos:definition "Academic subfield node (1 of 252 subfields) of a Topic."@en ;
+    rdfs:domain openAlex:Topic ;
+    rdfs:range openAlex:TopicHierarchyNode .
+
+openAlex:siblings a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "siblings"@en ;
+    skos:definition "Sibling Topic summaries sharing the same subfield."@en ;
+    rdfs:domain openAlex:Topic ;
+    rdfs:range openAlex:TopicHierarchyNode .
+
+openAlex:ancestors a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "ancestors"@en ;
+    skos:definition "Broader ancestor Concept summaries on a Concept."@en ;
+    rdfs:domain openAlex:Concept ;
+    rdfs:range openAlex:Concept .
+
+openAlex:related_concepts a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "related_concepts"@en ;
+    skos:definition "Co-occurring Concept summaries on a Concept."@en ;
+    rdfs:domain openAlex:Concept ;
+    rdfs:range openAlex:Concept .
+
+openAlex:grants a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "grants"@en ;
+    skos:definition "Funding Grant entries ({funder, funder_display_name, award_id}) acknowledged by the Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range openAlex:Grant .
+
+openAlex:funder a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funder"@en ;
+    skos:definition "OpenAlex Funder URI ('https://openalex.org/F...') inside work.grants[]."@en ;
+    rdfs:domain openAlex:Grant ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:funder .
+
+openAlex:funder_display_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funder_display_name"@en ;
+    skos:definition "Display name of the funding agency inside work.grants[]."@en ;
+    rdfs:domain openAlex:Grant ;
+    rdfs:range xsd:string .
+
+openAlex:award_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "award_id"@en ;
+    skos:definition "Grant or award number string inside work.grants[] (nullable)."@en ;
+    rdfs:domain openAlex:Grant ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf frapo:hasGrantNumber .
+
+openAlex:datasets a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "datasets"@en ;
+    skos:definition "OpenAlex Work URIs of datasets linked to or deposited alongside the Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:string .
+
+openAlex:versions a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "versions"@en ;
+    skos:definition "OpenAlex Work URIs representing related versions (preprints, published versions) of the Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:string .
+
+openAlex:referenced_works a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "referenced_works"@en ;
+    skos:definition "Outgoing citation list of OpenAlex Work URIs ('https://openalex.org/W...') cited in this Work's bibliography."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:references, cito:cites .
+
+openAlex:referenced_works_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "referenced_works_count"@en ;
+    skos:definition "Count of outgoing cited OpenAlex Works in referenced_works."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:integer .
+
+openAlex:related_works a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "related_works"@en ;
+    skos:definition "Conceptually related OpenAlex Work URIs computed from shared concept/topic profiles."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:string ;
+    skos:exactMatch soa:hasRelatedWork .
+
+openAlex:abstract_inverted_index a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "abstract_inverted_index"@en ;
+    skos:definition "Inverted-index JSON map {token: [word_positions...]} encoding the Work's abstract due to publisher redistribution terms."@en ;
+    rdfs:domain openAlex:Work ;
+    skos:closeMatch dct:abstract, schema:description ;
+    skos:editorialNote "OpenAlex transmits abstracts as an inverted index rather than plain text; reconstruct plain text by sorting (position, token) pairs and joining with spaces (see open_pulse_sources.index.openalex.ingest.works.reconstruct_abstract)."@en .
+
+# --- Source, Institution, Publisher, Funder & Summary Metric Properties ---
+
+openAlex:counts_by_year a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "counts_by_year"@en ;
+    skos:definition "Annual publication and citation count breakdown over the last decade."@en ;
+    rdfs:range openAlex:CountsByYear ;
+    skos:exactMatch soa:countsByYear .
+
+openAlex:year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "year"@en ;
+    skos:definition "Four-digit year on a CountsByYear bucket."@en ;
+    rdfs:domain openAlex:CountsByYear ;
+    rdfs:range xsd:integer .
+
+openAlex:summary_stats a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "summary_stats"@en ;
+    skos:definition "Nested SummaryStats bibliometric indicators (2yr_mean_citedness, h_index, i10_index)."@en ;
+    rdfs:range openAlex:SummaryStats .
+
+openAlex:2yr_mean_citedness a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "2yr_mean_citedness"@en ;
+    skos:definition "Two-year mean citedness (journal impact factor analogue) on SummaryStats."@en ;
+    rdfs:domain openAlex:SummaryStats ;
+    rdfs:range xsd:double .
+
+openAlex:h_index a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "h_index"@en ;
+    skos:definition "Hirsch h-index reported on SummaryStats."@en ;
+    rdfs:domain openAlex:SummaryStats ;
+    rdfs:range xsd:integer .
+
+openAlex:i10_index a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "i10_index"@en ;
+    skos:definition "Count of works with at least 10 citations on SummaryStats."@en ;
+    rdfs:domain openAlex:SummaryStats ;
+    rdfs:range xsd:integer .
+
+openAlex:oa_percent a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "oa_percent"@en ;
+    skos:definition "Percentage (0-100) of open-access works on SummaryStats."@en ;
+    rdfs:domain openAlex:SummaryStats ;
+    rdfs:range xsd:double .
+
+openAlex:country_code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country_code"@en ;
+    skos:definition "ISO 3166-1 alpha-2 country code of an Institution, Source, Funder, or Geo block (e.g. 'CH', 'US')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:country .
+
+openAlex:country_codes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country_codes"@en ;
+    skos:definition "ISO 3166-1 alpha-2 country codes array on a Publisher."@en ;
+    rdfs:domain openAlex:Publisher ;
+    rdfs:range xsd:string .
+
+openAlex:issn_l a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issn_l"@en ;
+    skos:definition "Linking ISSN (ISSN-L, 'XXXX-XXXX') grouping print and electronic editions of a Source."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch prism:issn, datacite:issn .
+
+openAlex:issn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issn"@en ;
+    skos:definition "All ISSNs ('XXXX-XXXX') registered for a Source or inside Source.ids."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf prism:issn .
+
+openAlex:is_in_doaj a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_in_doaj"@en ;
+    skos:definition "Whether the Source is indexed in the Directory of Open Access Journals (DOAJ)."@en ;
+    rdfs:domain openAlex:Source ;
+    rdfs:range xsd:boolean .
+
+openAlex:is_core a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_core"@en ;
+    skos:definition "Whether the Source meets CWTS Leiden Ranking core-journal criteria."@en ;
+    rdfs:domain openAlex:Source ;
+    rdfs:range xsd:boolean .
+
+openAlex:host_organization a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "host_organization"@en ;
+    skos:definition "OpenAlex Publisher or Institution URI ('https://openalex.org/P...' or 'I...') operating a Source."@en ;
+    rdfs:domain openAlex:Source ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:publisher .
+
+openAlex:host_organization_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "host_organization_name"@en ;
+    skos:definition "Display name of the Publisher or Institution operating a Source."@en ;
+    rdfs:domain openAlex:Source ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:publisher .
+
+openAlex:host_organization_lineage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "host_organization_lineage"@en ;
+    skos:definition "Ancestor Publisher/Institution OpenAlex URIs for a Source's host organization."@en ;
+    rdfs:domain openAlex:Source ;
+    rdfs:range xsd:string .
+
+openAlex:lineage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lineage"@en ;
+    skos:definition "OpenAlex Institution or Publisher hierarchy URIs from self up to root parent organization."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch org:unitOf .
+
+openAlex:parent_publisher a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "parent_publisher"@en ;
+    skos:definition "Parent Publisher summary object when a Publisher is a subsidiary imprint."@en ;
+    rdfs:domain openAlex:Publisher ;
+    rdfs:range openAlex:Publisher .
+
+openAlex:hierarchy_level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "hierarchy_level"@en ;
+    skos:definition "Depth in corporate publisher hierarchy (0 = root parent)."@en ;
+    rdfs:domain openAlex:Publisher ;
+    rdfs:range xsd:integer .
+
+openAlex:homepage_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "homepage_url"@en ;
+    skos:definition "Official homepage URL of a Source, Institution, Publisher, or Funder."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+openAlex:image_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "image_url"@en ;
+    skos:definition "Logo or emblem image URL of an Institution, Concept, Publisher, or Funder."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image .
+
+openAlex:image_thumbnail_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "image_thumbnail_url"@en ;
+    skos:definition "Thumbnail image URL of an Institution, Concept, Publisher, or Funder."@en ;
+    rdfs:range xsd:string .
+
+openAlex:geo a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "geo"@en ;
+    skos:definition "Nested Geo coordinates and city/region/country block on an Institution."@en ;
+    rdfs:domain openAlex:Institution ;
+    rdfs:range openAlex:Geo .
+
+openAlex:city a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "city"@en ;
+    skos:definition "City name inside institution.geo."@en ;
+    rdfs:domain openAlex:Geo ;
+    rdfs:range xsd:string .
+
+openAlex:geonames_city_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "geonames_city_id"@en ;
+    skos:definition "GeoNames city identifier inside institution.geo."@en ;
+    rdfs:domain openAlex:Geo ;
+    rdfs:range xsd:string .
+
+openAlex:region a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "region"@en ;
+    skos:definition "Administrative state/region/canton name inside institution.geo."@en ;
+    rdfs:domain openAlex:Geo ;
+    rdfs:range xsd:string .
+
+openAlex:country a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country"@en ;
+    skos:definition "Full English country name inside institution.geo."@en ;
+    rdfs:domain openAlex:Geo ;
+    rdfs:range xsd:string .
+
+openAlex:latitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "latitude"@en ;
+    skos:definition "WGS84 latitude coordinate inside institution.geo."@en ;
+    rdfs:domain openAlex:Geo ;
+    rdfs:range xsd:double .
+
+openAlex:longitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "longitude"@en ;
+    skos:definition "WGS84 longitude coordinate inside institution.geo."@en ;
+    rdfs:domain openAlex:Geo ;
+    rdfs:range xsd:double .
+
+openAlex:associated_institutions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "associated_institutions"@en ;
+    skos:definition "Related institutions (parents, child units, hospitals, predecessors) on an Institution."@en ;
+    rdfs:domain openAlex:Institution ;
+    rdfs:range openAlex:AssociatedInstitution .
+
+openAlex:relationship a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relationship"@en ;
+    skos:definition "Organizational relationship kind ('parent', 'child', 'related', 'successor', 'predecessor') on AssociatedInstitution."@en ;
+    rdfs:domain openAlex:AssociatedInstitution ;
+    rdfs:range xsd:string .
+
+openAlex:repositories a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "repositories"@en ;
+    skos:definition "Repository Source summaries hosted by an Institution."@en ;
+    rdfs:domain openAlex:Institution ;
+    rdfs:range openAlex:Source .
+
+openAlex:roles a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "roles"@en ;
+    skos:definition "Cross-entity Role entries ({role, id, works_count}) linking an organization across Institution, Publisher, and Funder roles."@en ;
+    rdfs:range openAlex:Role .
+
+openAlex:role a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "role"@en ;
+    skos:definition "Role token ('institution', 'publisher', 'funder') inside roles[]."@en ;
+    rdfs:domain openAlex:Role ;
+    rdfs:range xsd:string .
+
+openAlex:grants_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "grants_count"@en ;
+    skos:definition "Total number of funded grants indexed for a Funder."@en ;
+    rdfs:domain openAlex:Funder ;
+    rdfs:range xsd:integer .
+
+openAlex:international a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "international"@en ;
+    skos:definition "Multilingual display_name and description map keyed by language code."@en ;
+    rdfs:range owl:Thing .
+
+openAlex:cited_by_api_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cited_by_api_url"@en ;
+    skos:definition "OpenAlex REST API URL listing Works citing this Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:string .
+
+openAlex:works_api_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "works_api_url"@en ;
+    skos:definition "OpenAlex REST API URL listing Works matching this Author, Source, Institution, Concept, or Publisher."@en ;
+    rdfs:range xsd:string .
+
+openAlex:ngrams_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ngrams_url"@en ;
+    skos:definition "OpenAlex REST API URL returning full-text n-grams for a Work."@en ;
+    rdfs:domain openAlex:Work ;
+    rdfs:range xsd:string .
+
+openAlex:updated_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated_date"@en ;
+    skos:definition "ISO-8601 timestamp when OpenAlex most recently updated this entity record."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+openAlex:created_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created_date"@en ;
+    skos:definition "ISO-8601 date ('YYYY-MM-DD') when OpenAlex first minted this entity record."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:dateCreated .

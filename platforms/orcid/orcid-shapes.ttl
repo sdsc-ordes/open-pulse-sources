@@ -1,0 +1,713 @@
+@prefix orcid: <https://openpulse.science/ontology/platforms/orcid#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — ORCID Public API v3.0
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating raw
+# ORCID Public API v3.0 JSON payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/orcid#"}}
+
+orcid:RecordShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Record ;
+    sh:closed false ;
+    rdfs:label "ORCID Record Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /v3.0/{orcid}/record payloads."@en ;
+    sh:property [ sh:path orcid:orcid-identifier ; sh:name "orcid-identifier" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:OrcidIdentifierShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:preferences ; sh:name "preferences" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:PreferencesShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:history ; sh:name "history" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:HistoryShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:person ; sh:name "person" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:PersonShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:activities-summary ; sh:name "activities-summary" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ActivitiesSummaryShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:OrcidIdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:OrcidIdentifier ;
+    sh:closed false ;
+    rdfs:label "ORCID Identifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested orcid-identifier / source-orcid / source-client-id blocks."@en ;
+    sh:property [ sh:path orcid:uri ; sh:name "uri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:host ; sh:name "host" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:PreferencesShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Preferences ;
+    sh:closed false ;
+    rdfs:label "ORCID Preferences Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested record.preferences."@en ;
+    sh:property [ sh:path orcid:locale ; sh:name "locale" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:HistoryShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:History ;
+    sh:closed false ;
+    rdfs:label "ORCID History Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested record.history."@en ;
+    sh:property [ sh:path orcid:creation-method ; sh:name "creation-method" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:completion-date ; sh:name "completion-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:submission-date ; sh:name "submission-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:deactivation-date ; sh:name "deactivation-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:claimed ; sh:name "claimed" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:source ; sh:name "source" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:SourceShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:verified-email ; sh:name "verified-email" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:verified-primary-email ; sh:name "verified-primary-email" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+orcid:StringValueShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:StringValue ;
+    sh:closed false ;
+    rdfs:label "ORCID StringValue Shape"@en ;
+    rdfs:comment "Open SHACL shape validating {'value': '<string>'} wrappers across ORCID v3.0 JSON payloads."@en ;
+    sh:property [ sh:path orcid:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:transient ; sh:name "transient" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+orcid:TranslatedTitleShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:TranslatedTitle ;
+    sh:closed false ;
+    rdfs:label "ORCID TranslatedTitle Shape"@en ;
+    rdfs:comment "Open SHACL shape validating translated-title objects."@en ;
+    sh:property [ sh:path orcid:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:language-code ; sh:name "language-code" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:EpochTimestampShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:EpochTimestamp ;
+    sh:closed false ;
+    rdfs:label "ORCID EpochTimestamp Shape"@en ;
+    rdfs:comment "Open SHACL shape validating {'value': <epoch_ms_int>} timestamp wrappers."@en ;
+    sh:property [ sh:path orcid:value ; sh:name "value" ; sh:datatype xsd:integer ; sh:maxCount 1 ] .
+
+orcid:FuzzyDateShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:FuzzyDate ;
+    sh:closed false ;
+    rdfs:label "ORCID FuzzyDate Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested year/month/day date structures on start-date, end-date, and publication-date."@en ;
+    sh:property [ sh:path orcid:year ; sh:name "year" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:month ; sh:name "month" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:day ; sh:name "day" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:media-type ; sh:name "media-type" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:SourceShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Source ;
+    sh:closed false ;
+    rdfs:label "ORCID Source Shape"@en ;
+    rdfs:comment "Open SHACL shape validating assertion provenance blocks."@en ;
+    sh:property [ sh:path orcid:source-orcid ; sh:name "source-orcid" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:OrcidIdentifierShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:source-client-id ; sh:name "source-client-id" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:OrcidIdentifierShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:source-name ; sh:name "source-name" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:assertion-origin-orcid ; sh:name "assertion-origin-orcid" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:OrcidIdentifierShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:assertion-origin-client-id ; sh:name "assertion-origin-client-id" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:OrcidIdentifierShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:assertion-origin-name ; sh:name "assertion-origin-name" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] .
+
+orcid:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Person ;
+    sh:closed false ;
+    rdfs:label "ORCID Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /v3.0/{orcid}/person payloads."@en ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:name ; sh:name "name" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:PersonNameShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:other-names ; sh:name "other-names" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:OtherNamesShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:biography ; sh:name "biography" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:BiographyShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:researcher-urls ; sh:name "researcher-urls" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ResearcherUrlsShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:emails ; sh:name "emails" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EmailsShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:addresses ; sh:name "addresses" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:AddressesShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:keywords ; sh:name "keywords" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:KeywordsShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:external-identifiers ; sh:name "external-identifiers" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ExternalIdentifiersShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:PersonNameShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:PersonName ;
+    sh:closed false ;
+    rdfs:label "ORCID PersonName Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested person.name."@en ;
+    sh:property [ sh:path orcid:created-date ; sh:name "created-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:given-names ; sh:name "given-names" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:family-name ; sh:name "family-name" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:credit-name ; sh:name "credit-name" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:source ; sh:name "source" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:SourceShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "limited" "private" "registered-only" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:BiographyShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Biography ;
+    sh:closed false ;
+    rdfs:label "ORCID Biography Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested person.biography."@en ;
+    sh:property [ sh:path orcid:created-date ; sh:name "created-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:content ; sh:name "content" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "limited" "private" "registered-only" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:OtherNamesShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:OtherNames ;
+    sh:closed false ;
+    rdfs:label "ORCID OtherNames Shape"@en ;
+    rdfs:comment "Open SHACL shape validating person.other-names."@en ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:other-name ; sh:name "other-name" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:OtherNameShape ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:OtherNameShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:OtherName ;
+    sh:closed false ;
+    rdfs:label "ORCID OtherName Shape"@en ;
+    rdfs:comment "Open SHACL shape validating other-names.other-name[] items."@en ;
+    sh:property [ sh:path orcid:created-date ; sh:name "created-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:source ; sh:name "source" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:SourceShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:content ; sh:name "content" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "limited" "private" "registered-only" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:put-code ; sh:name "put-code" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:display-index ; sh:name "display-index" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+orcid:ResearcherUrlsShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:ResearcherUrls ;
+    sh:closed false ;
+    rdfs:label "ORCID ResearcherUrls Shape"@en ;
+    rdfs:comment "Open SHACL shape validating person.researcher-urls."@en ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:researcher-url ; sh:name "researcher-url" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ResearcherUrlShape ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:ResearcherUrlShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:ResearcherUrl ;
+    sh:closed false ;
+    rdfs:label "ORCID ResearcherUrl Shape"@en ;
+    rdfs:comment "Open SHACL shape validating researcher-urls.researcher-url[] items."@en ;
+    sh:property [ sh:path orcid:created-date ; sh:name "created-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:source ; sh:name "source" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:SourceShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:url-name ; sh:name "url-name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:url ; sh:name "url" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "limited" "private" "registered-only" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:put-code ; sh:name "put-code" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:display-index ; sh:name "display-index" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+orcid:EmailsShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Emails ;
+    sh:closed false ;
+    rdfs:label "ORCID Emails Shape"@en ;
+    rdfs:comment "Open SHACL shape validating person.emails."@en ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:email ; sh:name "email" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EmailShape ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:EmailShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Email ;
+    sh:closed false ;
+    rdfs:label "ORCID Email Shape"@en ;
+    rdfs:comment "Open SHACL shape validating emails.email[] items."@en ;
+    sh:property [ sh:path orcid:created-date ; sh:name "created-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:source ; sh:name "source" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:SourceShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:verified ; sh:name "verified" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:primary ; sh:name "primary" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "limited" "private" "registered-only" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:put-code ; sh:name "put-code" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+orcid:AddressesShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Addresses ;
+    sh:closed false ;
+    rdfs:label "ORCID Addresses Shape"@en ;
+    rdfs:comment "Open SHACL shape validating person.addresses."@en ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:address ; sh:name "address" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:AddressShape ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:AddressShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Address ;
+    sh:closed false ;
+    rdfs:label "ORCID Address Shape"@en ;
+    rdfs:comment "Open SHACL shape validating person.addresses.address[] items."@en ;
+    sh:property [ sh:path orcid:created-date ; sh:name "created-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:source ; sh:name "source" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:SourceShape ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path orcid:country ;
+        sh:name "country" ;
+        sh:or (
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path orcid:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "limited" "private" "registered-only" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:put-code ; sh:name "put-code" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:display-index ; sh:name "display-index" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+orcid:KeywordsShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Keywords ;
+    sh:closed false ;
+    rdfs:label "ORCID Keywords Shape"@en ;
+    rdfs:comment "Open SHACL shape validating person.keywords."@en ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:keyword ; sh:name "keyword" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:KeywordShape ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:KeywordShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Keyword ;
+    sh:closed false ;
+    rdfs:label "ORCID Keyword Shape"@en ;
+    rdfs:comment "Open SHACL shape validating person.keywords.keyword[] items."@en ;
+    sh:property [ sh:path orcid:created-date ; sh:name "created-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:source ; sh:name "source" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:SourceShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:content ; sh:name "content" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "limited" "private" "registered-only" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:put-code ; sh:name "put-code" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:display-index ; sh:name "display-index" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+orcid:ExternalIdentifiersShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:ExternalIdentifiers ;
+    sh:closed false ;
+    rdfs:label "ORCID ExternalIdentifiers Shape"@en ;
+    rdfs:comment "Open SHACL shape validating person.external-identifiers and activity external-ids containers."@en ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:external-identifier ; sh:name "external-identifier" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ExternalIdentifierShape ] ;
+    sh:property [ sh:path orcid:external-id ; sh:name "external-id" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ExternalIdentifierShape ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:ExternalIdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:ExternalIdentifier ;
+    sh:closed false ;
+    rdfs:label "ORCID ExternalIdentifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating individual external-identifier and external-id items."@en ;
+    sh:property [ sh:path orcid:created-date ; sh:name "created-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:source ; sh:name "source" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:SourceShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:external-id-type ; sh:name "external-id-type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:external-id-value ; sh:name "external-id-value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:external-id-normalized ; sh:name "external-id-normalized" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:external-id-normalized-error ; sh:name "external-id-normalized-error" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:external-id-url ; sh:name "external-id-url" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:external-id-relationship ; sh:name "external-id-relationship" ; sh:datatype xsd:string ; sh:in ( "self" "part-of" "version-of" "funded-by" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "limited" "private" "registered-only" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:put-code ; sh:name "put-code" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:display-index ; sh:name "display-index" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+orcid:ActivitiesSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:ActivitiesSummary ;
+    sh:closed false ;
+    rdfs:label "ORCID ActivitiesSummary Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /v3.0/{orcid}/activities and record.activities-summary."@en ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:employments ; sh:name "employments" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:AffiliationsSectionShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:educations ; sh:name "educations" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:AffiliationsSectionShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:qualifications ; sh:name "qualifications" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:AffiliationsSectionShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:invited-positions ; sh:name "invited-positions" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:AffiliationsSectionShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:distinctions ; sh:name "distinctions" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:AffiliationsSectionShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:memberships ; sh:name "memberships" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:AffiliationsSectionShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:services ; sh:name "services" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:AffiliationsSectionShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:fundings ; sh:name "fundings" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:FundingsSectionShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:works ; sh:name "works" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:WorksSectionShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:peer-reviews ; sh:name "peer-reviews" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:PeerReviewsSectionShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:research-resources ; sh:name "research-resources" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ResearchResourcesSectionShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:AffiliationsSectionShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:AffiliationsSection ;
+    sh:closed false ;
+    rdfs:label "ORCID AffiliationsSection Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /v3.0/{orcid}/{employments|educations|qualifications|invited-positions|distinctions|memberships|services} payloads."@en ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:affiliation-group ; sh:name "affiliation-group" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:AffiliationGroupShape ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:AffiliationGroupShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:AffiliationGroup ;
+    sh:closed false ;
+    rdfs:label "ORCID AffiliationGroup Shape"@en ;
+    rdfs:comment "Open SHACL shape validating affiliation-group[] items."@en ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:external-ids ; sh:name "external-ids" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ExternalIdentifiersShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:summaries ; sh:name "summaries" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:AffiliationSummaryWrapperShape ] .
+
+orcid:AffiliationSummaryWrapperShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:AffiliationSummaryWrapper ;
+    sh:closed false ;
+    rdfs:label "ORCID AffiliationSummaryWrapper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating affiliation-group[].summaries[] wrapper items."@en ;
+    sh:property [ sh:path orcid:employment-summary ; sh:name "employment-summary" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EmploymentSummaryShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:education-summary ; sh:name "education-summary" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EducationSummaryShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:qualification-summary ; sh:name "qualification-summary" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:QualificationSummaryShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:invited-position-summary ; sh:name "invited-position-summary" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:InvitedPositionSummaryShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:distinction-summary ; sh:name "distinction-summary" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:DistinctionSummaryShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:membership-summary ; sh:name "membership-summary" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:MembershipSummaryShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:service-summary ; sh:name "service-summary" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ServiceSummaryShape ; sh:maxCount 1 ] .
+
+orcid:AffiliationSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:AffiliationSummary ;
+    sh:closed false ;
+    rdfs:label "ORCID AffiliationSummary Shape"@en ;
+    rdfs:comment "Open SHACL shape validating shared fields across all seven ORCID affiliation summary kinds."@en ;
+    sh:property [ sh:path orcid:created-date ; sh:name "created-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:source ; sh:name "source" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:SourceShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:put-code ; sh:name "put-code" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:department-name ; sh:name "department-name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:role-title ; sh:name "role-title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:start-date ; sh:name "start-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:FuzzyDateShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:end-date ; sh:name "end-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:FuzzyDateShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:organization ; sh:name "organization" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:OrganizationShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:url ; sh:name "url" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:external-ids ; sh:name "external-ids" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ExternalIdentifiersShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:display-index ; sh:name "display-index" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "limited" "private" "registered-only" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:EmploymentSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:EmploymentSummary ;
+    sh:closed false ;
+    rdfs:label "ORCID EmploymentSummary Shape"@en ;
+    rdfs:comment "Open SHACL shape validating employment-summary payloads."@en ;
+    sh:node orcid:AffiliationSummaryShape .
+
+orcid:EducationSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:EducationSummary ;
+    sh:closed false ;
+    rdfs:label "ORCID EducationSummary Shape"@en ;
+    rdfs:comment "Open SHACL shape validating education-summary payloads."@en ;
+    sh:node orcid:AffiliationSummaryShape .
+
+orcid:QualificationSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:QualificationSummary ;
+    sh:closed false ;
+    rdfs:label "ORCID QualificationSummary Shape"@en ;
+    rdfs:comment "Open SHACL shape validating qualification-summary payloads."@en ;
+    sh:node orcid:AffiliationSummaryShape .
+
+orcid:InvitedPositionSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:InvitedPositionSummary ;
+    sh:closed false ;
+    rdfs:label "ORCID InvitedPositionSummary Shape"@en ;
+    rdfs:comment "Open SHACL shape validating invited-position-summary payloads."@en ;
+    sh:node orcid:AffiliationSummaryShape .
+
+orcid:DistinctionSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:DistinctionSummary ;
+    sh:closed false ;
+    rdfs:label "ORCID DistinctionSummary Shape"@en ;
+    rdfs:comment "Open SHACL shape validating distinction-summary payloads."@en ;
+    sh:node orcid:AffiliationSummaryShape .
+
+orcid:MembershipSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:MembershipSummary ;
+    sh:closed false ;
+    rdfs:label "ORCID MembershipSummary Shape"@en ;
+    rdfs:comment "Open SHACL shape validating membership-summary payloads."@en ;
+    sh:node orcid:AffiliationSummaryShape .
+
+orcid:ServiceSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:ServiceSummary ;
+    sh:closed false ;
+    rdfs:label "ORCID ServiceSummary Shape"@en ;
+    rdfs:comment "Open SHACL shape validating service-summary payloads."@en ;
+    sh:node orcid:AffiliationSummaryShape .
+
+orcid:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Organization ;
+    sh:closed false ;
+    rdfs:label "ORCID Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested organization blocks on affiliations, fundings, and peer reviews."@en ;
+    sh:property [ sh:path orcid:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:address ; sh:name "address" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:OrganizationAddressShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:disambiguated-organization ; sh:name "disambiguated-organization" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:DisambiguatedOrganizationShape ; sh:maxCount 1 ] .
+
+orcid:OrganizationAddressShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:OrganizationAddress ;
+    sh:closed false ;
+    rdfs:label "ORCID OrganizationAddress Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested organization.address blocks."@en ;
+    sh:property [ sh:path orcid:city ; sh:name "city" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:region ; sh:name "region" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:country ; sh:name "country" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:DisambiguatedOrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:DisambiguatedOrganization ;
+    sh:closed false ;
+    rdfs:label "ORCID DisambiguatedOrganization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested organization.disambiguated-organization blocks."@en ;
+    sh:property [ sh:path orcid:disambiguated-organization-identifier ; sh:name "disambiguated-organization-identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:disambiguation-source ; sh:name "disambiguation-source" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:FundingsSectionShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:FundingsSection ;
+    sh:closed false ;
+    rdfs:label "ORCID FundingsSection Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /v3.0/{orcid}/fundings payloads."@en ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:group ; sh:name "group" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:FundingGroupShape ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:FundingGroupShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:FundingGroup ;
+    sh:closed false ;
+    rdfs:label "ORCID FundingGroup Shape"@en ;
+    rdfs:comment "Open SHACL shape validating fundings.group[] items."@en ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:external-ids ; sh:name "external-ids" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ExternalIdentifiersShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:funding-summary ; sh:name "funding-summary" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:FundingSummaryShape ] .
+
+orcid:FundingSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:FundingSummary ;
+    sh:closed false ;
+    rdfs:label "ORCID FundingSummary Shape"@en ;
+    rdfs:comment "Open SHACL shape validating funding-summary[] items and GET /v3.0/{orcid}/funding/{put-code}."@en ;
+    sh:property [ sh:path orcid:created-date ; sh:name "created-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:source ; sh:name "source" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:SourceShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:put-code ; sh:name "put-code" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:title ; sh:name "title" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:FundingTitleShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:external-ids ; sh:name "external-ids" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ExternalIdentifiersShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:type ; sh:name "type" ; sh:datatype xsd:string ; sh:in ( "grant" "contract" "award" "salary-award" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:organization-defined-type ; sh:name "organization-defined-type" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:short-description ; sh:name "short-description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:amount ; sh:name "amount" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:AmountShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:url ; sh:name "url" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:start-date ; sh:name "start-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:FuzzyDateShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:end-date ; sh:name "end-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:FuzzyDateShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:organization ; sh:name "organization" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:OrganizationShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "limited" "private" "registered-only" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:display-index ; sh:name "display-index" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+orcid:FundingTitleShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:FundingTitle ;
+    sh:closed false ;
+    rdfs:label "ORCID FundingTitle Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested funding.title blocks."@en ;
+    sh:property [ sh:path orcid:title ; sh:name "title" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:translated-title ; sh:name "translated-title" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:TranslatedTitleShape ; sh:maxCount 1 ] .
+
+orcid:AmountShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Amount ;
+    sh:closed false ;
+    rdfs:label "ORCID Amount Shape"@en ;
+    rdfs:comment "Open SHACL shape validating funding amount blocks."@en ;
+    sh:property [ sh:path orcid:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:currency-code ; sh:name "currency-code" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:WorksSectionShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:WorksSection ;
+    sh:closed false ;
+    rdfs:label "ORCID WorksSection Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /v3.0/{orcid}/works payloads."@en ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:group ; sh:name "group" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:WorkGroupShape ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:WorkGroupShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:WorkGroup ;
+    sh:closed false ;
+    rdfs:label "ORCID WorkGroup Shape"@en ;
+    rdfs:comment "Open SHACL shape validating works.group[] items."@en ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:external-ids ; sh:name "external-ids" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ExternalIdentifiersShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:work-summary ; sh:name "work-summary" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:WorkSummaryShape ] .
+
+orcid:WorkSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:WorkSummary ;
+    sh:closed false ;
+    rdfs:label "ORCID WorkSummary Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work-summary[] items and GET /v3.0/{orcid}/work/{put-code}."@en ;
+    sh:property [ sh:path orcid:put-code ; sh:name "put-code" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:created-date ; sh:name "created-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:source ; sh:name "source" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:SourceShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:title ; sh:name "title" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:WorkTitleShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:external-ids ; sh:name "external-ids" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ExternalIdentifiersShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:url ; sh:name "url" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:work-type ; sh:name "work-type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:publication-date ; sh:name "publication-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:FuzzyDateShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:journal-title ; sh:name "journal-title" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:short-description ; sh:name "short-description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:citation ; sh:name "citation" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:WorkCitationShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:contributors ; sh:name "contributors" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:WorkContributorsShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:language-code ; sh:name "language-code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:country ; sh:name "country" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "limited" "private" "registered-only" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:display-index ; sh:name "display-index" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+orcid:WorkTitleShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:WorkTitle ;
+    sh:closed false ;
+    rdfs:label "ORCID WorkTitle Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested work.title blocks."@en ;
+    sh:property [ sh:path orcid:title ; sh:name "title" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:subtitle ; sh:name "subtitle" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:translated-title ; sh:name "translated-title" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:TranslatedTitleShape ; sh:maxCount 1 ] .
+
+orcid:WorkCitationShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:WorkCitation ;
+    sh:closed false ;
+    rdfs:label "ORCID WorkCitation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.citation blocks."@en ;
+    sh:property [ sh:path orcid:citation-type ; sh:name "citation-type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:citation-value ; sh:name "citation-value" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:WorkContributorsShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:WorkContributors ;
+    sh:closed false ;
+    rdfs:label "ORCID WorkContributors Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.contributors containers."@en ;
+    sh:property [ sh:path orcid:contributor ; sh:name "contributor" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:WorkContributorShape ] .
+
+orcid:WorkContributorShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:WorkContributor ;
+    sh:closed false ;
+    rdfs:label "ORCID WorkContributor Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.contributors.contributor[] items."@en ;
+    sh:property [ sh:path orcid:contributor-orcid ; sh:name "contributor-orcid" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:OrcidIdentifierShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:credit-name ; sh:name "credit-name" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:contributor-email ; sh:name "contributor-email" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:contributor-attributes ; sh:name "contributor-attributes" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ContributorAttributesShape ; sh:maxCount 1 ] .
+
+orcid:ContributorAttributesShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:ContributorAttributes ;
+    sh:closed false ;
+    rdfs:label "ORCID ContributorAttributes Shape"@en ;
+    rdfs:comment "Open SHACL shape validating contributor-attributes blocks."@en ;
+    sh:property [ sh:path orcid:contributor-sequence ; sh:name "contributor-sequence" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:contributor-role ; sh:name "contributor-role" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:PeerReviewsSectionShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:PeerReviewsSection ;
+    sh:closed false ;
+    rdfs:label "ORCID PeerReviewsSection Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /v3.0/{orcid}/peer-reviews containers."@en ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:group ; sh:name "group" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:PeerReviewSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:PeerReviewSummary ;
+    sh:closed false ;
+    rdfs:label "ORCID PeerReviewSummary Shape"@en ;
+    rdfs:comment "Open SHACL shape validating peer-review-summary payloads."@en ;
+    sh:property [ sh:path orcid:put-code ; sh:name "put-code" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:created-date ; sh:name "created-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:source ; sh:name "source" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:SourceShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:reviewer-role ; sh:name "reviewer-role" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:review-identifiers ; sh:name "review-identifiers" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ExternalIdentifiersShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:review-url ; sh:name "review-url" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:StringValueShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:review-type ; sh:name "review-type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:review-completion-date ; sh:name "review-completion-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:FuzzyDateShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:review-group-id ; sh:name "review-group-id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:convening-organization ; sh:name "convening-organization" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:OrganizationShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "limited" "private" "registered-only" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:display-index ; sh:name "display-index" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+orcid:ResearchResourcesSectionShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:ResearchResourcesSection ;
+    sh:closed false ;
+    rdfs:label "ORCID ResearchResourcesSection Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /v3.0/{orcid}/research-resources containers."@en ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:group ; sh:name "group" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orcid:ResearchResourceSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:ResearchResourceSummary ;
+    sh:closed false ;
+    rdfs:label "ORCID ResearchResourceSummary Shape"@en ;
+    rdfs:comment "Open SHACL shape validating research-resource-summary payloads."@en ;
+    sh:property [ sh:path orcid:put-code ; sh:name "put-code" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:created-date ; sh:name "created-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:last-modified-date ; sh:name "last-modified-date" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:EpochTimestampShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:source ; sh:name "source" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:SourceShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:proposal ; sh:name "proposal" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:in ( "public" "limited" "private" "registered-only" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:display-index ; sh:name "display-index" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+orcid:ExpandedSearchResponseShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:ExpandedSearchResponse ;
+    sh:closed false ;
+    rdfs:label "ORCID ExpandedSearchResponse Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /v3.0/expanded-search/ responses."@en ;
+    sh:property [ sh:path orcid:num-found ; sh:name "num-found" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:expanded-result ; sh:name "expanded-result" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orcid:ExpandedSearchHitShape ] .
+
+orcid:ExpandedSearchHitShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:ExpandedSearchHit ;
+    sh:closed false ;
+    rdfs:label "ORCID ExpandedSearchHit Shape"@en ;
+    rdfs:comment "Open SHACL shape validating expanded-search expanded-result[] items."@en ;
+    sh:property [ sh:path orcid:orcid-id ; sh:name "orcid-id" ; sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{4}-\\d{4}-\\d{3}[0-9X]$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:given-names ; sh:name "given-names" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:family-names ; sh:name "family-names" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:credit-name ; sh:name "credit-name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orcid:other-name ; sh:name "other-name" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orcid:email ; sh:name "email" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orcid:institution-name ; sh:name "institution-name" ; sh:datatype xsd:string ] .

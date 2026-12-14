@@ -1,0 +1,501 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/renkulab/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - RenkuLab Data Services API",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/renkulab#.",
+  "x-platform": "renkulab",
+  "x-ontology-prefix": "renkuLab",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/renkulab#",
+  "$defs": {
+    "MemberRoleEnumeration": {
+      "type": "string",
+      "title": "RenkuLab Member Role Enumeration",
+      "description": "Wire values of renkuLab:role on project and group Member entries.",
+      "enum": [
+        "editor",
+        "owner",
+        "viewer"
+      ]
+    },
+    "NamespaceKindEnumeration": {
+      "type": "string",
+      "title": "RenkuLab Namespace Kind Enumeration",
+      "description": "Wire values of renkuLab:namespace_kind on Namespace payloads.",
+      "enum": [
+        "group",
+        "user"
+      ]
+    },
+    "SearchEntityTypeEnumeration": {
+      "type": "string",
+      "title": "RenkuLab Search Entity Type Enumeration",
+      "description": "Wire values of renkuLab:type on /api/data/search/query results.",
+      "enum": [
+        "DataConnector",
+        "Group",
+        "Project",
+        "User"
+      ]
+    },
+    "VisibilityEnumeration": {
+      "type": "string",
+      "title": "RenkuLab Visibility Enumeration",
+      "description": "Wire values of renkuLab:visibility on Project and DataConnector payloads.",
+      "enum": [
+        "internal",
+        "private",
+        "public"
+      ]
+    },
+    "DataConnector": {
+      "type": "object",
+      "title": "RenkuLab Data Connector",
+      "additionalProperties": true,
+      "properties": {
+        "createdBy": {
+          "type": "string",
+          "description": "Creator user UUID string on /api/data/search/query items (camelCase counterpart of created_by)."
+        },
+        "created_by": {
+          "type": "string",
+          "description": "Creator user UUID string (or embedded User summary) on GET /api/data/{projects,groups,data_connectors}."
+        },
+        "creationDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC creation timestamp on /api/data/search/query items (camelCase counterpart of creation_date)."
+        },
+        "creation_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Project, Group, Namespace, or DataConnector was created (resource endpoints)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short summary description of a Project, Group, or DataConnector."
+        },
+        "etag": {
+          "type": "string",
+          "description": "Entity tag version token for optimistic concurrency control on RenkuLab v2 resources."
+        },
+        "id": {
+          "type": "string",
+          "description": "Immutable ULID string (on Project, Group, Namespace, DataConnector) or Keycloak UUID string (on User and Member)."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Array of free-text topical keywords attached to a Project or DataConnector."
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable display title of a Project, Group, Namespace, or DataConnector."
+        },
+        "namespace": {
+          "description": "Owning user or group namespace slug string (or embedded Namespace object) on a Project, DataConnector, or Member."
+        },
+        "path": {
+          "type": "string",
+          "description": "Full '<namespace>/<slug>' path on search/resource payloads (or bare slug on User/Group search items)."
+        },
+        "readonly": {
+          "type": "boolean",
+          "description": "Whether the DataConnector mounts its remote storage in read-only mode."
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL-safe single-segment slug of a Project, Group, User, Namespace, or DataConnector."
+        },
+        "storage": {
+          "$ref": "#/$defs/StorageConfiguration",
+          "description": "Nested StorageConfiguration object describing the rclone backend of a DataConnector."
+        },
+        "storageType": {
+          "type": "string",
+          "description": "CamelCase counterpart of storage_type on /api/data/search/query DataConnector items."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "private",
+            "internal"
+          ],
+          "description": "Access visibility level of a Project or DataConnector ('public', 'private', or 'internal')."
+        }
+      },
+      "description": "External cloud or repository storage mount resource returned by GET /api/data/data_connectors."
+    },
+    "Group": {
+      "type": "object",
+      "title": "RenkuLab Group",
+      "additionalProperties": true,
+      "properties": {
+        "createdBy": {
+          "description": "Creator user UUID string on /api/data/search/query items (camelCase counterpart of created_by)."
+        },
+        "created_by": {
+          "description": "Creator user UUID string (or embedded User summary) on GET /api/data/{projects,groups,data_connectors}."
+        },
+        "creationDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC creation timestamp on /api/data/search/query items (camelCase counterpart of creation_date)."
+        },
+        "creation_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Project, Group, Namespace, or DataConnector was created (resource endpoints)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short summary description of a Project, Group, or DataConnector."
+        },
+        "etag": {
+          "type": "string",
+          "description": "Entity tag version token for optimistic concurrency control on RenkuLab v2 resources."
+        },
+        "id": {
+          "type": "string",
+          "description": "Immutable ULID string (on Project, Group, Namespace, DataConnector) or Keycloak UUID string (on User and Member)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable display title of a Project, Group, Namespace, or DataConnector."
+        },
+        "path": {
+          "type": "string",
+          "description": "Full '<namespace>/<slug>' path on search/resource payloads (or bare slug on User/Group search items)."
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL-safe single-segment slug of a Project, Group, User, Namespace, or DataConnector."
+        },
+        "type": {
+          "type": "string",
+          "description": "Entity type discriminator returned on /api/data/search/query items ('Project', 'User', 'Group', 'DataConnector')."
+        }
+      },
+      "description": "Collaborative research group resource returned by GET /api/data/groups, GET /api/data/groups/{slug}, and /api/data/search/query?q=type:Group."
+    },
+    "Member": {
+      "type": "object",
+      "title": "RenkuLab Member",
+      "additionalProperties": true,
+      "properties": {
+        "firstName": {
+          "type": "string",
+          "description": "Given name of a User on /api/data/search/query (camelCase counterpart of first_name)."
+        },
+        "first_name": {
+          "type": "string",
+          "description": "Given name of a User or Member (snake_case resource endpoints)."
+        },
+        "id": {
+          "type": "string",
+          "description": "Immutable ULID string (on Project, Group, Namespace, DataConnector) or Keycloak UUID string (on User and Member)."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Family name of a User on /api/data/search/query (camelCase counterpart of last_name)."
+        },
+        "last_name": {
+          "type": "string",
+          "description": "Family name of a User or Member (snake_case resource endpoints)."
+        },
+        "namespace": {
+          "type": "string",
+          "description": "Owning user or group namespace slug string (or embedded Namespace object) on a Project, DataConnector, or Member."
+        },
+        "path": {
+          "type": "string",
+          "description": "Full '<namespace>/<slug>' path on search/resource payloads (or bare slug on User/Group search items)."
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "owner",
+            "editor",
+            "viewer"
+          ],
+          "description": "Membership access role on a Project or Group Member entry ('owner', 'editor', or 'viewer')."
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL-safe single-segment slug of a Project, Group, User, Namespace, or DataConnector."
+        }
+      },
+      "description": "Role-annotated user membership entry returned by GET /api/data/projects/{id}/members and GET /api/data/groups/{slug}/members."
+    },
+    "Namespace": {
+      "type": "object",
+      "title": "RenkuLab Namespace",
+      "additionalProperties": true,
+      "properties": {
+        "created_by": {
+          "type": "string",
+          "description": "Creator user UUID string (or embedded User summary) on GET /api/data/{projects,groups,data_connectors}."
+        },
+        "creation_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Project, Group, Namespace, or DataConnector was created (resource endpoints)."
+        },
+        "id": {
+          "type": "string",
+          "description": "Immutable ULID string (on Project, Group, Namespace, DataConnector) or Keycloak UUID string (on User and Member)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable display title of a Project, Group, Namespace, or DataConnector."
+        },
+        "namespace_kind": {
+          "type": "string",
+          "enum": [
+            "user",
+            "group"
+          ],
+          "description": "Discriminator on GET /api/data/namespaces/{slug} ('user' or 'group')."
+        },
+        "path": {
+          "type": "string",
+          "description": "Full '<namespace>/<slug>' path on search/resource payloads (or bare slug on User/Group search items)."
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL-safe single-segment slug of a Project, Group, User, Namespace, or DataConnector."
+        }
+      },
+      "description": "User or Group namespace descriptor returned by GET /api/data/namespaces/{slug} or embedded under project.namespace."
+    },
+    "Project": {
+      "type": "object",
+      "title": "RenkuLab Project",
+      "additionalProperties": true,
+      "properties": {
+        "createdBy": {
+          "description": "Creator user UUID string on /api/data/search/query items (camelCase counterpart of created_by)."
+        },
+        "created_by": {
+          "description": "Creator user UUID string (or embedded User summary) on GET /api/data/{projects,groups,data_connectors}."
+        },
+        "creationDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC creation timestamp on /api/data/search/query items (camelCase counterpart of creation_date)."
+        },
+        "creation_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Project, Group, Namespace, or DataConnector was created (resource endpoints)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short summary description of a Project, Group, or DataConnector."
+        },
+        "documentation": {
+          "type": "string",
+          "description": "Long-form Markdown project documentation / overview content returned on GET /api/data/projects/{id}."
+        },
+        "etag": {
+          "type": "string",
+          "description": "Entity tag version token for optimistic concurrency control on RenkuLab v2 resources."
+        },
+        "id": {
+          "type": "string",
+          "description": "Immutable ULID string (on Project, Group, Namespace, DataConnector) or Keycloak UUID string (on User and Member)."
+        },
+        "is_template": {
+          "type": "boolean",
+          "description": "Whether the RenkuLab Project is published as a reusable starter template."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Array of free-text topical keywords attached to a Project or DataConnector."
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable display title of a Project, Group, Namespace, or DataConnector."
+        },
+        "namespace": {
+          "description": "Owning user or group namespace slug string (or embedded Namespace object) on a Project, DataConnector, or Member."
+        },
+        "path": {
+          "type": "string",
+          "description": "Full '<namespace>/<slug>' path on search/resource payloads (or bare slug on User/Group search items)."
+        },
+        "repositories": {
+          "description": "External Git repository HTTPS URLs (or Repository descriptors) mounted into a RenkuLab v2 Project."
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL-safe single-segment slug of a Project, Group, User, Namespace, or DataConnector."
+        },
+        "template_id": {
+          "type": "string",
+          "description": "ULID of the source RenkuLab template project from which this Project was instantiated (nullable)."
+        },
+        "type": {
+          "type": "string",
+          "description": "Entity type discriminator returned on /api/data/search/query items ('Project', 'User', 'Group', 'DataConnector')."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC modification timestamp on /api/data/search/query items (camelCase counterpart of updated_at)."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Project was most recently modified (resource endpoints)."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "private",
+            "internal"
+          ],
+          "description": "Access visibility level of a Project or DataConnector ('public', 'private', or 'internal')."
+        }
+      },
+      "description": "Reproducible research project resource returned by GET /api/data/projects, GET /api/data/projects/{id}, and /api/data/search/query?q=type:Project."
+    },
+    "Repository": {
+      "type": "object",
+      "title": "RenkuLab Linked Git Repository",
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Immutable ULID string (on Project, Group, Namespace, DataConnector) or Keycloak UUID string (on User and Member)."
+        },
+        "provider": {
+          "type": "string",
+          "description": "Hosting provider identifier on a Repository or StorageConfiguration (e.g. 'github', 'gitlab', 'switchDrive', 'envidat_v1')."
+        },
+        "url": {
+          "type": "string",
+          "description": "Git repository URL on a Repository descriptor."
+        }
+      },
+      "description": "External Git code repository reference linked under repositories[] on a RenkuLab v2 Project."
+    },
+    "StorageConfiguration": {
+      "type": "object",
+      "title": "RenkuLab Storage Configuration",
+      "additionalProperties": true,
+      "properties": {
+        "configuration": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Backend-specific rclone connection parameters object inside StorageConfiguration."
+        },
+        "readonly": {
+          "type": "boolean",
+          "description": "Whether the DataConnector mounts its remote storage in read-only mode."
+        },
+        "sourcePath": {
+          "type": "string",
+          "description": "CamelCase counterpart of source_path."
+        },
+        "source_path": {
+          "type": "string",
+          "description": "Remote bucket/container path mounted by a DataConnector."
+        },
+        "storageType": {
+          "type": "string",
+          "description": "CamelCase counterpart of storage_type on /api/data/search/query DataConnector items."
+        },
+        "storage_type": {
+          "type": "string",
+          "description": "Rclone storage backend type identifier (e.g. 's3', 'switchDrive', 'polybox', 'webdav', 'doi', 'sftp')."
+        },
+        "targetPath": {
+          "type": "string",
+          "description": "CamelCase counterpart of target_path."
+        },
+        "target_path": {
+          "type": "string",
+          "description": "Default local filesystem mount directory inside a RenkuLab session."
+        }
+      },
+      "description": "Nested rclone storage backend configuration block returned under data_connector.storage."
+    },
+    "User": {
+      "type": "object",
+      "title": "RenkuLab User",
+      "additionalProperties": true,
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Email address on authenticated RenkuLab User or Knowledge Graph records (omitted on anonymous public /search/query User items)."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "Given name of a User on /api/data/search/query (camelCase counterpart of first_name)."
+        },
+        "first_name": {
+          "type": "string",
+          "description": "Given name of a User or Member (snake_case resource endpoints)."
+        },
+        "id": {
+          "type": "string",
+          "description": "Immutable ULID string (on Project, Group, Namespace, DataConnector) or Keycloak UUID string (on User and Member)."
+        },
+        "is_admin": {
+          "type": "boolean",
+          "description": "Whether the RenkuLab User has platform administrator privileges."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Family name of a User on /api/data/search/query (camelCase counterpart of last_name)."
+        },
+        "last_name": {
+          "type": "string",
+          "description": "Family name of a User or Member (snake_case resource endpoints)."
+        },
+        "namespace": {
+          "type": "string",
+          "description": "Owning user or group namespace slug string (or embedded Namespace object) on a Project, DataConnector, or Member."
+        },
+        "path": {
+          "type": "string",
+          "description": "Full '<namespace>/<slug>' path on search/resource payloads (or bare slug on User/Group search items)."
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL-safe single-segment slug of a Project, Group, User, Namespace, or DataConnector."
+        },
+        "type": {
+          "type": "string",
+          "description": "Entity type discriminator returned on /api/data/search/query items ('Project', 'User', 'Group', 'DataConnector')."
+        },
+        "username": {
+          "type": "string",
+          "description": "Account login username on RenkuLab User endpoints."
+        }
+      },
+      "description": "User account resource returned by GET /api/data/users, GET /api/data/user, and /api/data/search/query?q=type:User."
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "platform": "renkulab",
+  "prefix": "renkuLab",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/renkulab#",
+  "primary_schema_strategy": "openapi",
+  "generated_ttl_files": [
+    {
+      "file": "../renkulab-definitions.ttl",
+      "role": "definitions",
+      "bytes": 16418,
+      "sha256": "2fb7c0d0dd132f2bf3ae79711b8678de90fab968c6df1efc97025c3848289a9c"
+    },
+    {
+      "file": "../renkulab-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 4252,
+      "sha256": "2d0efa630b1a7272f6646e054f78957ff4a9a59c865a772badaf2d91fc38a690"
+    },
+    {
+      "file": "../renkulab-shapes.ttl",
+      "role": "shapes",
+      "bytes": 14901,
+      "sha256": "7b9c4c436f810c0d350f3525e2a8afbdfede817974ee663b0467513eb0869bc8"
+    },
+    {
+      "file": "../renkulab-combined.ttl",
+      "role": "combined",
+      "bytes": 34934,
+      "sha256": "688f246222e341a7c1ae3040a89e2d47eee127efd47b7c8369bce44984644f57"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "renkulab-combined.ttl",
+      "bytes": 20300,
+      "sha256": "c1d81396163cd120c9835d2b7d66ab1f3ec082a5f068da448298f0b00b93be70",
+      "sliced": false
+    },
+    {
+      "file": "01_spec.json",
+      "kind": "openapi",
+      "format": "openapi-3.0.2-json",
+      "source_url": "https://renkulab.io/api/data/spec.json",
+      "bytes": 280970,
+      "sha256": "99810c6c9fe6da64ca69eee31eee09852f5e2ecf7f4cb4457a5ef757b720a424",
+      "sliced": false
+    },
+    {
+      "file": "02_api.spec.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.2-yaml",
+      "source_url": "https://raw.githubusercontent.com/SwissDataScienceCenter/renku-data-services/main/components/renku_data_services/project/api.spec.yaml",
+      "bytes": 37141,
+      "sha256": "ed18c9182c463907f6f2374ec0499124f549e7ab143e6ae60d17c366eee5cb3a",
+      "sliced": false
+    },
+    {
+      "file": "03_api.spec.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.2-yaml",
+      "source_url": "https://raw.githubusercontent.com/SwissDataScienceCenter/renku-data-services/main/components/renku_data_services/namespace/api.spec.yaml",
+      "bytes": 20189,
+      "sha256": "01448bca0e43977992a648c2bf896ce6534f19d19f5dc186da6eb69f76bd455f",
+      "sliced": false
+    },
+    {
+      "file": "04_api.spec.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.2-yaml",
+      "source_url": "https://raw.githubusercontent.com/SwissDataScienceCenter/renku-data-services/main/components/renku_data_services/users/api.spec.yaml",
+      "bytes": 21419,
+      "sha256": "74f08c8468ebb85dc49a09e42e797ac760917c66ef0df4ec6f5a7310358d9b6f",
+      "sliced": false
+    },
+    {
+      "file": "05_api.spec.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.2-yaml",
+      "source_url": "https://raw.githubusercontent.com/SwissDataScienceCenter/renku-data-services/main/components/renku_data_services/data_connectors/api.spec.yaml",
+      "bytes": 40263,
+      "sha256": "faf03a782d3a2f3984c4312c325e7254990230b35fd950434eab7028415705fe",
+      "sliced": false
+    },
+    {
+      "file": "06_api.spec.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.2-yaml",
+      "source_url": "https://raw.githubusercontent.com/SwissDataScienceCenter/renku-data-services/main/components/renku_data_services/search/api.spec.yaml",
+      "bytes": 15897,
+      "sha256": "29a20e2c7ee9b2a6f967713b209c9e1fa633c2d87c33e0cb7f50c9748483e1b5",
+      "sliced": false
+    },
+    {
+      "file": "07_api.spec.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.2-yaml",
+      "source_url": "https://raw.githubusercontent.com/SwissDataScienceCenter/renku-data-services/main/components/renku_data_services/repositories/api.spec.yaml",
+      "bytes": 6535,
+      "sha256": "ea7cdd2d434cc7e48f849fb734bc67acbfbcb47968024be67ead74d6b83eb6d8",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

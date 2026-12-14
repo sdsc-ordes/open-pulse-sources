@@ -31,6 +31,7 @@ if str(REPO_ROOT) not in sys.path:
 from open_pulse_sources.common.platform_ontologies import PLATFORM_ONTOLOGIES
 
 REGISTRY_PATH = THIS_DIR / "schemas_registry.json"
+DEFAULT_PLATFORMS_DIR = REPO_ROOT / "platforms"
 PREFIX_RE = re.compile(
     r"^@prefix\s+([\w-]+):\s*<(https://openpulse\.science/ontology/platforms/[^>]+#)>\s*\.\s*$",
     re.MULTILINE,
@@ -44,7 +45,7 @@ def load_registry(path: Path = REGISTRY_PATH) -> dict[str, Any]:
 def check_registry(
     path: Path = REGISTRY_PATH,
     *,
-    ontology_root: Path | None = None,
+    platforms_dir: Path | None = DEFAULT_PLATFORMS_DIR,
 ) -> tuple[bool, list[str]]:
     errors: list[str] = []
     if not path.is_file():
@@ -79,11 +80,14 @@ def check_registry(
             errors.append(f"{slug}: duplicate prefix {expected.prefix!r}")
         seen_prefixes.add(expected.prefix)
 
-        if ontology_root is not None:
-            defs_ttl = ontology_root / "src" / "platforms" / slug / f"{slug}-definitions.ttl"
-            if not defs_ttl.is_file():
-                errors.append(f"{slug}: missing TTL file {defs_ttl}")
-            else:
+        if platforms_dir is not None and platforms_dir.is_dir():
+            pdir = platforms_dir / slug
+            for suffix in ("definitions", "enumerations", "shapes", "combined"):
+                ttl_file = pdir / f"{slug}-{suffix}.ttl"
+                if not ttl_file.is_file():
+                    errors.append(f"{slug}: missing TTL file {ttl_file}")
+            defs_ttl = pdir / f"{slug}-definitions.ttl"
+            if defs_ttl.is_file():
                 match = PREFIX_RE.search(defs_ttl.read_text(encoding="utf-8"))
                 if not match:
                     errors.append(f"{slug}: failed to parse platform @prefix in {defs_ttl.name}")
@@ -92,6 +96,10 @@ def check_registry(
                         f"{slug}: TTL @prefix {(match.group(1), match.group(2))!r} != "
                         f"{(expected.prefix, expected.ontology_iri)!r}",
                     )
+            models_dir = pdir / "models"
+            for req_model in ("manifest.json", "platform-model.schema.json"):
+                if not (models_dir / req_model).is_file():
+                    errors.append(f"{slug}: missing model file {models_dir / req_model}")
 
         schemas = entry.get("verified_schemas", [])
         probes = entry.get("verified_probe_endpoints", [])
@@ -198,10 +206,10 @@ def main(argv: list[str] | None = None) -> int:
         help="Validate schemas_registry.json against all 33 registered Open Pulse platform ontologies",
     )
     parser.add_argument(
-        "--ontology-root",
+        "--platforms-dir",
         type=Path,
-        default=None,
-        help="Optional path to an open-pulse-ontology checkout to cross-check src/platforms/*.ttl",
+        default=DEFAULT_PLATFORMS_DIR,
+        help="Path to platforms/ directory containing <name>/models/ and <name>-*.ttl",
     )
     parser.add_argument(
         "--summary",
@@ -227,7 +235,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    ok, errors = check_registry(ontology_root=args.ontology_root)
+    ok, errors = check_registry(platforms_dir=args.platforms_dir)
     if args.check:
         if not ok:
             for err in errors:

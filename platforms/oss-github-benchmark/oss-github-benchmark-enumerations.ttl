@@ -1,0 +1,103 @@
+@prefix ossGithubBenchmark: <https://openpulse.science/ontology/platforms/oss-github-benchmark#> .
+@prefix reteOssb: <https://w3id.org/rete/oss-benchmark#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — OSS GitHub Benchmark 14 Economic Sectors
+# ---------------------------------------------------------
+
+ossGithubBenchmark:SectorEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OSS GitHub Benchmark Sector Enumeration"@en ;
+    skos:definition "Closed 14-value taxonomy of Swiss economic and public-administration sectors in the Digital Sustainability OSS GitHub Benchmark."@en ;
+    skos:closeMatch pulse:OrganizationTypeEnumeration, reteOssb:Sector .
+
+ossGithubBenchmark:sector_ResearchAndEducation a ossGithubBenchmark:SectorEnumeration, skos:Concept ;
+    skos:prefLabel "Research and Education"@en ;
+    skos:notation "ResearchAndEducation" ;
+    skos:definition "Swiss universities, ETH Domain institutions, universities of applied sciences, and research institutes."@en ;
+    skos:exactMatch pulse:University ;
+    skos:closeMatch pulse:ResearchInstitution .
+
+ossGithubBenchmark:sector_Gov_Federal a ossGithubBenchmark:SectorEnumeration, skos:Concept ;
+    skos:prefLabel "Federal Government"@en ;
+    skos:notation "Gov_Federal" ;
+    skos:definition "Swiss federal departments, federal offices, and national public agencies."@en ;
+    skos:exactMatch pulse:GovernmentAgency .
+
+ossGithubBenchmark:sector_Gov_Cantons a ossGithubBenchmark:SectorEnumeration, skos:Concept ;
+    skos:prefLabel "Cantonal Government"@en ;
+    skos:notation "Gov_Cantons" ;
+    skos:definition "Swiss cantonal administrations and cantonal IT offices."@en ;
+    skos:exactMatch pulse:GovernmentAgency .
+
+ossGithubBenchmark:sector_Gov_Cities a ossGithubBenchmark:SectorEnumeration, skos:Concept ;
+    skos:prefLabel "Municipal & City Government"@en ;
+    skos:notation "Gov_Cities" ;
+    skos:definition "Swiss municipal and city administrations."@en ;
+    skos:exactMatch pulse:GovernmentAgency .
+
+ossGithubBenchmark:sector_Gov_Companies a ossGithubBenchmark:SectorEnumeration, skos:Concept ;
+    skos:prefLabel "State-Owned & Parastatal Enterprises"@en ;
+    skos:notation "Gov_Companies" ;
+    skos:definition "Publicly owned enterprises and infrastructure operators (e.g. SBB, Swiss Post, Swisscom, SRG SSR)."@en ;
+    skos:closeMatch pulse:GovernmentAgency, pulse:PrivateCompany .
+
+ossGithubBenchmark:sector_IT a ossGithubBenchmark:SectorEnumeration, skos:Concept ;
+    skos:prefLabel "Information Technology"@en ;
+    skos:notation "IT" ;
+    skos:definition "Software engineering, cloud, hosting, and IT consulting companies."@en ;
+    skos:exactMatch pulse:PrivateCompany .
+
+ossGithubBenchmark:sector_Banking a ossGithubBenchmark:SectorEnumeration, skos:Concept ;
+    skos:prefLabel "Banking & Finance"@en ;
+    skos:notation "Banking" ;
+    skos:definition "Banks, cantonal banks, payment processors, and financial-services companies."@en ;
+    skos:exactMatch pulse:PrivateCompany .
+
+ossGithubBenchmark:sector_Insurances a ossGithubBenchmark:SectorEnumeration, skos:Concept ;
+    skos:prefLabel "Insurances"@en ;
+    skos:notation "Insurances" ;
+    skos:definition "Health, life, property, and reinsurance companies."@en ;
+    skos:exactMatch pulse:PrivateCompany .
+
+ossGithubBenchmark:sector_Pharma a ossGithubBenchmark:SectorEnumeration, skos:Concept ;
+    skos:prefLabel "Pharmaceuticals & Life Sciences"@en ;
+    skos:notation "Pharma" ;
+    skos:definition "Pharmaceutical, biotechnology, and medical-technology companies."@en ;
+    skos:exactMatch pulse:PrivateCompany .
+
+ossGithubBenchmark:sector_FoodBeverage a ossGithubBenchmark:SectorEnumeration, skos:Concept ;
+    skos:prefLabel "Food & Beverage"@en ;
+    skos:notation "FoodBeverage" ;
+    skos:definition "Food, nutrition, retail, and beverage enterprises."@en ;
+    skos:exactMatch pulse:PrivateCompany .
+
+ossGithubBenchmark:sector_Media a ossGithubBenchmark:SectorEnumeration, skos:Concept ;
+    skos:prefLabel "Media & Publishing"@en ;
+    skos:notation "Media" ;
+    skos:definition "Newsrooms, digital media houses, and publishers."@en ;
+    skos:closeMatch pulse:PrivateCompany, pulse:Publisher .
+
+ossGithubBenchmark:sector_Communities a ossGithubBenchmark:SectorEnumeration, skos:Concept ;
+    skos:prefLabel "Open-Source Communities"@en ;
+    skos:notation "Communities" ;
+    skos:definition "Open-source foundations, civic-tech collectives, and developer communities."@en ;
+    skos:exactMatch pulse:CommunitySpace .
+
+ossGithubBenchmark:sector_NGOs a ossGithubBenchmark:SectorEnumeration, skos:Concept ;
+    skos:prefLabel "Non-Governmental Organizations"@en ;
+    skos:notation "NGOs" ;
+    skos:definition "Non-profit foundations, humanitarian organizations, and civil-society associations."@en ;
+    skos:exactMatch pulse:NonProfitOrganization .
+
+ossGithubBenchmark:sector_Others a ossGithubBenchmark:SectorEnumeration, skos:Concept ;
+    skos:prefLabel "Other Sectors"@en ;
+    skos:notation "Others" ;
+    skos:definition "Swiss institutions outside the 13 specialized sector categories."@en ;
+    skos:exactMatch pulse:OtherOrganizationType .

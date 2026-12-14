@@ -1,0 +1,98 @@
+{
+  "platform": "cordis",
+  "prefix": "cordis",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/cordis#",
+  "primary_schema_strategy": "json_schema_rdf",
+  "generated_ttl_files": [
+    {
+      "file": "../cordis-definitions.ttl",
+      "role": "definitions",
+      "bytes": 42755,
+      "sha256": "ffad80406eedc1b1192bc2fd64831f23670b360d64ce3ae8cd96ca955e1292f8"
+    },
+    {
+      "file": "../cordis-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 4727,
+      "sha256": "5fad6dcf647e62420b33ac639cb37aeed3185d6c4bc958030c554667b96f13ed"
+    },
+    {
+      "file": "../cordis-shapes.ttl",
+      "role": "shapes",
+      "bytes": 29406,
+      "sha256": "b1e9f0c4072efb8d95f9fbd73c1ef2d6080014e7c9d779d7d29de8a94d9e4685"
+    },
+    {
+      "file": "../cordis-combined.ttl",
+      "role": "combined",
+      "bytes": 76259,
+      "sha256": "97f7d1876423ba34321b82520c89c67bf2ff71c8a8a37b6479053dbe441be13c"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "cordis-combined.ttl",
+      "bytes": 52909,
+      "sha256": "2fc88dacaa830d03e2b6a618be355ee0c5aa78fb8343e1720a0fddfb8c8ba009",
+      "sliced": false
+    },
+    {
+      "file": "01_s66.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle (OWL 2)",
+      "source_url": "http://data.europa.eu/s66",
+      "bytes": 100887,
+      "sha256": "6146c591a97f5f9555804bf34aee5dc1166cab39e9f02380c589dc2fa621c2a4",
+      "sliced": false
+    },
+    {
+      "file": "02_euvoc-download-handler_cellarURI_http_3A_2F_2Fpublications.europa.eu_2Fr",
+      "kind": "rdf-ontology",
+      "format": "text/turtle (OWL 2)",
+      "source_url": "https://op.europa.eu/o/opportal-service/euvoc-download-handler?cellarURI=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcellar%2F8cf3f40e-6d90-11ee-9220-01aa75ed71a1.0001.02%2FDOC_1&fileName=EURIO.ttl",
+      "bytes": 100887,
+      "sha256": "6146c591a97f5f9555804bf34aee5dc1166cab39e9f02380c589dc2fa621c2a4",
+      "sliced": false
+    },
+    {
+      "file": "03_EURIO.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle (OWL 2)",
+      "source_url": "http://publications.europa.eu/resource/distribution/eurio/ttl/owl/EURIO.ttl",
+      "bytes": 104353,
+      "sha256": "3b931a43d7ffb9b301aef6d1a6babb0cb8e51d5a5400ed6c958389d947b3c743",
+      "sliced": false
+    },
+    {
+      "file": "04_EURIO.rdf",
+      "kind": "rdf-ontology",
+      "format": "application/rdf+xml (OWL 2)",
+      "source_url": "http://publications.europa.eu/resource/distribution/eurio/rdf/owl/EURIO.rdf",
+      "bytes": 117583,
+      "sha256": "8be3f91a7f7150ad6cb9acf595644acbdedc6becdafd342a371f4007c95fc5b9",
+      "sliced": false
+    },
+    {
+      "file": "05_cordis.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle (OWL 2 QL)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/cordis/cordis.ttl",
+      "bytes": 21207,
+      "sha256": "05d8804ca5269491fd35d6d2439a95866889523237826d49cd8d7985bdf69c67",
+      "sliced": false
+    },
+    {
+      "file": "06_schema.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/cordis/schema.json",
+      "bytes": 62335,
+      "sha256": "ec1729fc97808507b417cafc1fd965d727d9334076ceae06424543bd828856fc",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

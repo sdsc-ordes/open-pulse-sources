@@ -1,0 +1,98 @@
+{
+  "platform": "infoscience",
+  "prefix": "infoScience",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/infoscience#",
+  "primary_schema_strategy": "json_schema_xsd",
+  "generated_ttl_files": [
+    {
+      "file": "../infoscience-definitions.ttl",
+      "role": "definitions",
+      "bytes": 50792,
+      "sha256": "25365b36fc88883ef274262b6bb426c00f38b24453873ccb16b2cfb2b84ca5da"
+    },
+    {
+      "file": "../infoscience-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 7813,
+      "sha256": "1e2ad13c65a85d3074dae2707505f84783e89fba72494e811a4e7f640025547b"
+    },
+    {
+      "file": "../infoscience-shapes.ttl",
+      "role": "shapes",
+      "bytes": 27516,
+      "sha256": "83bfeb47e47166de49abf6e39039cd6bea734902445a76d66114afc2f62e8bc9"
+    },
+    {
+      "file": "../infoscience-combined.ttl",
+      "role": "combined",
+      "bytes": 85427,
+      "sha256": "745feefdb4fa407a491efab96c98a31852a04555b819d70627dca920061d346c"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "infoscience-combined.ttl",
+      "bytes": 45343,
+      "sha256": "048e3f6e525b72e6a8c4a9dcedc4ba4de4ef2d7bbd04304055c417b92bc68d7c",
+      "sliced": false
+    },
+    {
+      "file": "01_items.md",
+      "kind": "rest-contract",
+      "format": "text/markdown (4Science DSpace-CRIS 7 REST Contract)",
+      "source_url": "https://raw.githubusercontent.com/4Science/Rest7Contract/main-cris/items.md",
+      "bytes": 25375,
+      "sha256": "3545255ef28137771d243ad5e190c448b757f18c0c0c41a2b08bf4f43bb22856",
+      "sliced": false
+    },
+    {
+      "file": "02_entitytypes.md",
+      "kind": "rest-contract",
+      "format": "text/markdown (4Science DSpace-CRIS 7 REST Contract)",
+      "source_url": "https://raw.githubusercontent.com/4Science/Rest7Contract/main-cris/entitytypes.md",
+      "bytes": 3688,
+      "sha256": "6794e25d1d9df36a01ee11b508c5b530aad8da68e9f508eff98bb567667e1187",
+      "sliced": false
+    },
+    {
+      "file": "03_search-endpoint.md",
+      "kind": "rest-contract",
+      "format": "text/markdown (4Science DSpace-CRIS 7 REST Contract)",
+      "source_url": "https://raw.githubusercontent.com/4Science/Rest7Contract/main-cris/search-endpoint.md",
+      "bytes": 49392,
+      "sha256": "d524b83571c9798f0c3741b478ce4f7ebeca45f5b57176a4149911b97a6dc071",
+      "sliced": false
+    },
+    {
+      "file": "04_openaire.xsd",
+      "kind": "xsd",
+      "format": "application/xml (OpenAIRE Literature Guidelines v4.0 XSD)",
+      "source_url": "https://www.openaire.eu/schema/repo-lit/4.0/openaire.xsd",
+      "bytes": 11851,
+      "sha256": "289abbc697bbcc25b31494d2e43561da495621ab94aa97c7a6bc5072851e433b",
+      "sliced": false
+    },
+    {
+      "file": "05_schema.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/epfl-infoscience/schema.json",
+      "bytes": 3586,
+      "sha256": "26c4e63e5a36087cd33b8b74cce20772fdf126c5b485cfecafd084dd686ffc90",
+      "sliced": false
+    },
+    {
+      "file": "06_epfl-infoscience.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/epfl-infoscience/epfl-infoscience.ttl",
+      "bytes": 19265,
+      "sha256": "8c003faf65f57a8972f0656c28911b3d4e582b1848bf388965328e025d0514b9",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

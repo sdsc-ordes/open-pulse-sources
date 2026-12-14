@@ -1,0 +1,181 @@
+@prefix enacIt4research: <https://openpulse.science/ontology/platforms/enac-it4research#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Open Pulse Platform Ontology - EPFL ENAC-IT4Research
+# ---------------------------------------------------------
+
+enacIt4research:CategoryEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ENAC Website Category Enumeration"@en ;
+    skos:definition "Categories under which EPFL ENAC files open-science showcase projects."@en .
+
+enacIt4research:cat_ENAC_IT4Research a enacIt4research:CategoryEnumeration, skos:Concept ;
+    skos:prefLabel "ENAC-IT4Research"@en ;
+    skos:notation "ENAC-IT4Research" ;
+    skos:definition "Project engineered or supported by ENAC-IT4Research."@en .
+
+enacIt4research:cat_Open_Software a enacIt4research:CategoryEnumeration, skos:Concept ;
+    skos:prefLabel "Open Software"@en ;
+    skos:notation "Open Software" ;
+    skos:definition "Open research software showcase entry."@en ;
+    skos:closeMatch pulse:Software .
+
+enacIt4research:cat_Open_Data a enacIt4research:CategoryEnumeration, skos:Concept ;
+    skos:prefLabel "Open Data"@en ;
+    skos:notation "Open Data" ;
+    skos:definition "Open research data showcase entry."@en ;
+    skos:closeMatch pulse:Data .
+
+enacIt4research:cat_Open_Science a enacIt4research:CategoryEnumeration, skos:Concept ;
+    skos:prefLabel "Open Science"@en ;
+    skos:notation "Open Science" ;
+    skos:definition "General open-science initiative entry."@en .
+
+enacIt4research:CampusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "EPFL ENAC Campus Enumeration"@en ;
+    skos:definition "EPFL campuses hosting ENAC laboratories."@en .
+
+enacIt4research:campus_Lausanne a enacIt4research:CampusEnumeration, skos:Concept ;
+    skos:prefLabel "Lausanne"@en ;
+    skos:notation "Lausanne" ;
+    skos:definition "EPFL main campus in Ecublens/Lausanne."@en .
+
+enacIt4research:campus_Sion a enacIt4research:CampusEnumeration, skos:Concept ;
+    skos:prefLabel "Sion"@en ;
+    skos:notation "Sion" ;
+    skos:definition "EPFL Valais Wallis campus in Sion."@en .
+
+enacIt4research:campus_Fribourg a enacIt4research:CampusEnumeration, skos:Concept ;
+    skos:prefLabel "Fribourg"@en ;
+    skos:notation "Fribourg" ;
+    skos:definition "Smart Living Lab campus in Fribourg."@en .
+
+enacIt4research:campus_Geneva a enacIt4research:CampusEnumeration, skos:Concept ;
+    skos:prefLabel "Geneva"@en ;
+    skos:notation "Geneva" ;
+    skos:definition "EPFL Campus Biotech in Geneva."@en .
+
+enacIt4research:UnitTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ENAC Organizational Unit Type Enumeration"@en ;
+    skos:definition "Organizational unit tiers in $defs.labs.unit_type."@en .
+
+enacIt4research:utype_school a enacIt4research:UnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "school"@en ;
+    skos:notation "school" ;
+    skos:definition "EPFL school (ENAC)."@en ;
+    skos:closeMatch pulse:University .
+
+enacIt4research:utype_institute a enacIt4research:UnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "institute"@en ;
+    skos:notation "institute" ;
+    skos:definition "ENAC institute (IA, IIC, IIE)."@en ;
+    skos:closeMatch pulse:ResearchInstitution .
+
+enacIt4research:utype_section a enacIt4research:UnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "section"@en ;
+    skos:notation "section" ;
+    skos:definition "ENAC teaching section."@en .
+
+enacIt4research:utype_laboratory a enacIt4research:UnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "laboratory"@en ;
+    skos:notation "laboratory" ;
+    skos:definition "ENAC research laboratory or chair."@en ;
+    skos:closeMatch pulse:ResearchInstitution .
+
+enacIt4research:CodePlatformEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ENAC Code Hosting Platform Enumeration"@en ;
+    skos:definition "Platform identifiers in $defs.repositories.platform, software.platform, and links.platform."@en ;
+    skos:closeMatch pulse:PlatformEnumeration .
+
+enacIt4research:plat_github a enacIt4research:CodePlatformEnumeration, skos:Concept ;
+    skos:prefLabel "github"@en ;
+    skos:notation "github" ;
+    skos:definition "GitHub (github.com)."@en ;
+    skos:exactMatch pulse:GitHub .
+
+enacIt4research:plat_gitlab_com a enacIt4research:CodePlatformEnumeration, skos:Concept ;
+    skos:prefLabel "gitlab.com"@en ;
+    skos:notation "gitlab.com" ;
+    skos:definition "Public GitLab (gitlab.com)."@en ;
+    skos:exactMatch pulse:GitLab .
+
+enacIt4research:plat_gitlab_epfl a enacIt4research:CodePlatformEnumeration, skos:Concept ;
+    skos:prefLabel "gitlab.epfl.ch"@en ;
+    skos:notation "gitlab.epfl.ch" ;
+    skos:definition "EPFL self-hosted GitLab instance."@en ;
+    skos:closeMatch pulse:GitLab .
+
+enacIt4research:plat_zenodo a enacIt4research:CodePlatformEnumeration, skos:Concept ;
+    skos:prefLabel "zenodo"@en ;
+    skos:notation "zenodo" ;
+    skos:definition "Zenodo open-science archive."@en ;
+    skos:exactMatch pulse:Zenodo .
+
+enacIt4research:plat_c4science a enacIt4research:CodePlatformEnumeration, skos:Concept ;
+    skos:prefLabel "c4science"@en ;
+    skos:notation "c4science" ;
+    skos:definition "Legacy EPFL/ETH Phabricator c4science forge."@en .
+
+enacIt4research:plat_cran a enacIt4research:CodePlatformEnumeration, skos:Concept ;
+    skos:prefLabel "cran"@en ;
+    skos:notation "cran" ;
+    skos:definition "Comprehensive R Archive Network (CRAN)."@en .
+
+enacIt4research:plat_food4rhino a enacIt4research:CodePlatformEnumeration, skos:Concept ;
+    skos:prefLabel "food4rhino"@en ;
+    skos:notation "food4rhino" ;
+    skos:definition "Food4Rhino Rhino/Grasshopper plugin registry."@en .
+
+enacIt4research:InferenceMethodEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ENAC Lab Inference Method Enumeration"@en ;
+    skos:definition "Evidence heuristics recorded on enacIt4research:LabInference."@en .
+
+enacIt4research:method_lab_site_link a enacIt4research:InferenceMethodEnumeration, skos:Concept ;
+    skos:prefLabel "lab-site-link"@en ;
+    skos:notation "lab-site-link" ;
+    skos:definition "Direct link to the laboratory's epfl.ch web page."@en .
+
+enacIt4research:method_code_org a enacIt4research:InferenceMethodEnumeration, skos:Concept ;
+    skos:prefLabel "code-org"@en ;
+    skos:notation "code-org" ;
+    skos:definition "Repository owned by the laboratory's known GitHub/GitLab org."@en .
+
+enacIt4research:method_head_professor a enacIt4research:InferenceMethodEnumeration, skos:Concept ;
+    skos:prefLabel "head-professor"@en ;
+    skos:notation "head-professor" ;
+    skos:definition "Mention of the professor who heads the laboratory."@en .
+
+enacIt4research:method_full_name a enacIt4research:InferenceMethodEnumeration, skos:Concept ;
+    skos:prefLabel "full-name"@en ;
+    skos:notation "full-name" ;
+    skos:definition "Full laboratory name mentioned in page prose."@en .
+
+enacIt4research:method_acronym a enacIt4research:InferenceMethodEnumeration, skos:Concept ;
+    skos:prefLabel "acronym"@en ;
+    skos:notation "acronym" ;
+    skos:definition "Bare laboratory acronym match in page prose."@en .
+
+enacIt4research:InferenceConfidenceEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ENAC Lab Inference Confidence Enumeration"@en ;
+    skos:definition "Confidence levels recorded on enacIt4research:LabInference."@en .
+
+enacIt4research:conf_high a enacIt4research:InferenceConfidenceEnumeration, skos:Concept ;
+    skos:prefLabel "high"@en ;
+    skos:notation "high" ;
+    skos:definition "High-confidence structural, link, org, or full-name match."@en .
+
+enacIt4research:conf_medium a enacIt4research:InferenceConfidenceEnumeration, skos:Concept ;
+    skos:prefLabel "medium"@en ;
+    skos:notation "medium" ;
+    skos:definition "Medium-confidence bare acronym match."@en .

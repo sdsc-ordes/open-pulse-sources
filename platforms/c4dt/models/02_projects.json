@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "projects": {
+      "type": "object",
+      "patternProperties": {
+        "^.*$": {
+          "$ref": "utils/schemas/project.json"
+        }
+      }
+    }
+  },
+  "required": ["projects"]
+}

@@ -1,0 +1,613 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/rete/zenodo/schema.json",
+  "title": "Zenodo exporter dumps — Parquet row schemas",
+  "description": "Row schemas for the Zenodo full-repository exporter dumps (https://zenodo.org/api/exporter) converted to Parquet. 'metadata' = one DataCite record per Zenodo recid; 'biosyslit' = the Biodiversity Literature Repository community as Zenodo-native JSON; 'deleted'/'biosyslit_deleted' = deletion ledgers. Metadata is CC-BY 4.0.",
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "title": "Zenodo metadata record",
+      "description": "One row per Zenodo record (DataCite kernel-4.5 metadata), UNION-compatible with the DataCite Parquet and joinable on doi.",
+      "properties": {
+        "doi": {
+          "type": "string",
+          "description": "DOI of the record. Primary cross-dataset join key (DataCite / OpenCitations / OpenAIRE / ORCID / DBLP); lowercase on join."
+        },
+        "record_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Zenodo record id (recid). Every version of a deposit has its own recid; the landing page is https://zenodo.org/records/<record_id>."
+        },
+        "prefix": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "DOI prefix (registrant namespace); 10.5281 for Zenodo-minted DOIs."
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Publisher name (Zenodo, or the original publisher for imported DOIs)."
+        },
+        "publication_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Publication year."
+        },
+        "published": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Issued date (DataCite date[@dateType=Issued])."
+        },
+        "updated": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Last-updated date (DataCite date[@dateType=Updated])."
+        },
+        "resource_type_general": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "DataCite general resource type (Text, Dataset, Software, Image, Preprint, JournalArticle, …)."
+        },
+        "resource_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Free-text resource type as supplied."
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "First title (convenience; full list in titles_json)."
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Primary language of the resource."
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Version label of the resource."
+        },
+        "schema_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "DataCite metadata schema version of the export (4.5)."
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Landing-page URL (https://zenodo.org/records/<record_id>)."
+        },
+        "types_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON object of the DataCite types block (resourceTypeGeneral, resourceType).",
+          "contentMediaType": "application/json"
+        },
+        "creators_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of creators: name, givenName, familyName, nameIdentifiers (ORCID), affiliation.",
+          "contentMediaType": "application/json"
+        },
+        "titles_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all titles.",
+          "contentMediaType": "application/json"
+        },
+        "subjects_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of subjects/keywords.",
+          "contentMediaType": "application/json"
+        },
+        "contributors_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of contributors with contributorType.",
+          "contentMediaType": "application/json"
+        },
+        "dates_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of typed dates.",
+          "contentMediaType": "application/json"
+        },
+        "related_identifiers_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of related identifiers: relationType, relatedIdentifier, relatedIdentifierType. The citation/version network.",
+          "contentMediaType": "application/json"
+        },
+        "descriptions_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of descriptions/abstracts.",
+          "contentMediaType": "application/json"
+        },
+        "geo_locations_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of geo locations.",
+          "contentMediaType": "application/json"
+        },
+        "funding_references_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of funding references (funder, award number).",
+          "contentMediaType": "application/json"
+        },
+        "rights_list_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of rights/licenses (rights, rightsUri, rightsIdentifier, SPDX scheme).",
+          "contentMediaType": "application/json"
+        },
+        "alternate_identifiers_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of alternate identifiers (URL, OAI id).",
+          "contentMediaType": "application/json"
+        },
+        "sizes_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of sizes.",
+          "contentMediaType": "application/json"
+        },
+        "formats_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of formats.",
+          "contentMediaType": "application/json"
+        },
+        "extra_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON catch-all of fields not promoted to a column (e.g. datacentreSymbol).",
+          "contentMediaType": "application/json"
+        }
+      },
+      "required": [
+        "doi"
+      ],
+      "additionalProperties": false
+    },
+    "biosyslit": {
+      "type": "object",
+      "title": "Zenodo biosyslit record",
+      "description": "Biodiversity Literature Repository community records (Zenodo-native JSON) with file/IIIF links, usage stats and Darwin Core taxonomy.",
+      "properties": {
+        "doi": {
+          "type": "string",
+          "description": "DOI of the record. Primary cross-dataset join key (DataCite / OpenCitations / OpenAIRE / ORCID / DBLP); lowercase on join."
+        },
+        "record_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Zenodo record id (recid). Every version of a deposit has its own recid; the landing page is https://zenodo.org/records/<record_id>."
+        },
+        "parent_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Zenodo concept (parent) record id shared across versions."
+        },
+        "parent_doi": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Concept DOI shared across all versions of the deposit."
+        },
+        "created": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Record creation timestamp (ISO 8601)."
+        },
+        "updated": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Last-updated date (DataCite date[@dateType=Updated])."
+        },
+        "publication_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Publication date string as supplied."
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Publisher name (Zenodo, or the original publisher for imported DOIs)."
+        },
+        "resource_type_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Zenodo resource type id (e.g. publication-taxonomictreatment, publication-article)."
+        },
+        "resource_type_title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "English label of the Zenodo resource type."
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "First title (convenience; full list in titles_json)."
+        },
+        "is_published": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the record is published."
+        },
+        "access_status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Access status (open, embargoed, restricted, closed)."
+        },
+        "communities": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of Zenodo community slugs the record belongs to (always includes biosyslit).",
+          "contentMediaType": "application/json"
+        },
+        "views": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Total views across all versions."
+        },
+        "unique_views": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Unique views across all versions."
+        },
+        "downloads": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Total downloads across all versions."
+        },
+        "unique_downloads": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Unique downloads across all versions."
+        },
+        "file_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Number of files attached to the record."
+        },
+        "total_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Total size of the record's files in bytes."
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Primary description/abstract (HTML as supplied)."
+        },
+        "creators_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of creators: name, givenName, familyName, nameIdentifiers (ORCID), affiliation.",
+          "contentMediaType": "application/json"
+        },
+        "subjects_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of subjects/keywords.",
+          "contentMediaType": "application/json"
+        },
+        "identifiers_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of the record's own alternate identifiers (e.g. Plazi treatment URL).",
+          "contentMediaType": "application/json"
+        },
+        "related_identifiers_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of related identifiers: relationType, relatedIdentifier, relatedIdentifierType. The citation/version network.",
+          "contentMediaType": "application/json"
+        },
+        "rights_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of rights/licenses (Zenodo REST shape).",
+          "contentMediaType": "application/json"
+        },
+        "additional_descriptions_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of additional descriptions with types.",
+          "contentMediaType": "application/json"
+        },
+        "references_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of cited references.",
+          "contentMediaType": "application/json"
+        },
+        "custom_fields_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON object of custom fields — Darwin Core taxonomy (dwc:kingdom/phylum/class/order/family/genus, dwc:taxonRank, dwc:scientificNameAuthorship) and journal:journal.",
+          "contentMediaType": "application/json"
+        },
+        "files_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON object of file entries (key, checksum, size, mimetype).",
+          "contentMediaType": "application/json"
+        },
+        "pids_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON object of persistent identifiers (doi provider/client, oai id).",
+          "contentMediaType": "application/json"
+        },
+        "iiif_manifest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IIIF Presentation manifest URL for the record's images."
+        },
+        "extra_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON catch-all of fields not promoted to a column (e.g. datacentreSymbol).",
+          "contentMediaType": "application/json"
+        }
+      },
+      "required": [
+        "doi"
+      ],
+      "additionalProperties": false
+    },
+    "deleted": {
+      "type": "object",
+      "title": "Zenodo deleted record",
+      "description": "Site-wide deletion ledger: records removed from Zenodo, with reason and date.",
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "description": "Zenodo record id (recid). Every version of a deposit has its own recid; the landing page is https://zenodo.org/records/<record_id>."
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "DOI of the record. Primary cross-dataset join key (DataCite / OpenCitations / OpenAIRE / ORCID / DBLP); lowercase on join."
+        },
+        "parent_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Zenodo concept (parent) record id shared across versions."
+        },
+        "parent_doi": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Concept DOI shared across all versions of the deposit."
+        },
+        "removal_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Free-text note about the removal."
+        },
+        "removal_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Reason code for removal (spam, take-down, duplicate, …)."
+        },
+        "removal_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date the record was removed (YYYY-MM-DD)."
+        },
+        "citation_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Tombstone citation text, when preserved."
+        }
+      },
+      "required": [
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "biosyslit_deleted": {
+      "type": "object",
+      "title": "Zenodo biosyslit_deleted record",
+      "description": "Deletion ledger for the Biodiversity Literature Repository community.",
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "description": "Zenodo record id (recid). Every version of a deposit has its own recid; the landing page is https://zenodo.org/records/<record_id>."
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "DOI of the record. Primary cross-dataset join key (DataCite / OpenCitations / OpenAIRE / ORCID / DBLP); lowercase on join."
+        },
+        "parent_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Zenodo concept (parent) record id shared across versions."
+        },
+        "parent_doi": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Concept DOI shared across all versions of the deposit."
+        },
+        "removal_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Free-text note about the removal."
+        },
+        "removal_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Reason code for removal (spam, take-down, duplicate, …)."
+        },
+        "removal_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date the record was removed (YYYY-MM-DD)."
+        },
+        "citation_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Tombstone citation text, when preserved."
+        }
+      },
+      "required": [
+        "record_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "platform": "ror",
+  "prefix": "ror",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/ror#",
+  "primary_schema_strategy": "json_schema",
+  "generated_ttl_files": [
+    {
+      "file": "../ror-definitions.ttl",
+      "role": "definitions",
+      "bytes": 17866,
+      "sha256": "eed9be32da4fa49b668df724fff0915a2dda167bffd6c48b039f76c351ddb8ed"
+    },
+    {
+      "file": "../ror-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 9880,
+      "sha256": "4ea55b92380851f63a6df7add2230a332b58a9ea2a8e673373fc354b422fcc4b"
+    },
+    {
+      "file": "../ror-shapes.ttl",
+      "role": "shapes",
+      "bytes": 10528,
+      "sha256": "7bfb4d2376b8223ec116bedcbd5053ffda80de51cdd41057bca8e3dcbc3ddcb6"
+    },
+    {
+      "file": "../ror-combined.ttl",
+      "role": "combined",
+      "bytes": 37566,
+      "sha256": "130ff26ef87412a01874fb7567bff5599d3bbb66365d69de52dc190e374c05ef"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "ror-combined.ttl",
+      "bytes": 19495,
+      "sha256": "d97b104a08aea9ec05851f0909ffb2a197cca23f3a3bd533b32cbfc5a9d86257",
+      "sliced": false
+    },
+    {
+      "file": "01_ror_schema_v2_1.json",
+      "kind": "json_schema",
+      "format": "json-schema-draft-07",
+      "source_url": "https://raw.githubusercontent.com/ror-community/ror-schema/master/ror_schema_v2_1.json",
+      "bytes": 12146,
+      "sha256": "5df548a5f7a927fc9e94f196d2c3e78c96c25343909999dfda5110b535e2ddf7",
+      "sliced": false
+    },
+    {
+      "file": "02_ror_schema_v2_0.json",
+      "kind": "json_schema",
+      "format": "json-schema-draft-07",
+      "source_url": "https://raw.githubusercontent.com/ror-community/ror-schema/master/ror_schema_v2_0.json",
+      "bytes": 10045,
+      "sha256": "fc7719b1d961cd1d0eb0b3db3e3c369bc50316708fee8279f29361db2500c6b6",
+      "sliced": false
+    },
+    {
+      "file": "03_ror_schema.json",
+      "kind": "json_schema",
+      "format": "json-schema-draft-04",
+      "source_url": "https://raw.githubusercontent.com/ror-community/ror-schema/master/ror_schema.json",
+      "bytes": 12676,
+      "sha256": "1871e2aadb46654789b6dd070d8ea4e05b764a41f6d220d06aa362461589670e",
+      "sliced": false
+    },
+    {
+      "file": "04_index_template_es7.json",
+      "kind": "elasticsearch_mapping",
+      "format": "json",
+      "source_url": "https://raw.githubusercontent.com/ror-community/ror-api/master/rorapi/v2/index_template_es7.json",
+      "bytes": 9379,
+      "sha256": "0fe55f87b8b3406740093580cb32c03443c8a7b6927d6ac3110d288c8657ac79",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

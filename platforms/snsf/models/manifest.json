@@ -1,0 +1,152 @@
+{
+  "platform": "snsf",
+  "prefix": "snsf",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/snsf#",
+  "primary_schema_strategy": "csv_headers",
+  "generated_ttl_files": [
+    {
+      "file": "../snsf-definitions.ttl",
+      "role": "definitions",
+      "bytes": 51273,
+      "sha256": "beb07c2524878ac459809d245d4d6a05ec66aeeb2f3ca806f1a8a008d3530a49"
+    },
+    {
+      "file": "../snsf-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 8406,
+      "sha256": "9c72d81ad3e8e42a219c632629b7054f11ad8a4d45ef2f22382e34e1ade7f5ad"
+    },
+    {
+      "file": "../snsf-shapes.ttl",
+      "role": "shapes",
+      "bytes": 25353,
+      "sha256": "42732cd8ff9049669c80f620effa01b3bbff2f078ad5a6e4f8ae347d50270b66"
+    },
+    {
+      "file": "../snsf-combined.ttl",
+      "role": "combined",
+      "bytes": 84411,
+      "sha256": "d4e38b804fa01eba3324a261d0e5f7793037c0aae9b9634d11fac84be6223b52"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "snsf-combined.ttl",
+      "bytes": 32552,
+      "sha256": "d5a1913330d56cb2f5e196e421ec51c8a217564d25fdb14a091e7554873faf61",
+      "sliced": false
+    },
+    {
+      "file": "01_SNF_field_of_research_disciplines.header.csv",
+      "kind": "csv-header-schema",
+      "format": "text/csv (header row)",
+      "source_url": "https://data.snf.ch/datasets/SNF_field_of_research_disciplines.csv",
+      "bytes": 92,
+      "sha256": "335a2d6966f8205ab1d126a69385bcaa8db201c4426fd022be57b50af9b86eb7",
+      "sliced": true
+    },
+    {
+      "file": "02_grants_with_abstracts.header.csv",
+      "kind": "csv-header-schema",
+      "format": "text/csv (header row)",
+      "source_url": "https://data.snf.ch/datasets/grants_with_abstracts.csv",
+      "bytes": 714,
+      "sha256": "e4200c042f574bc0c5b4eb1dbbdbc7f0895da46f5162c5ed0a4e7a49a62801a6",
+      "sliced": true
+    },
+    {
+      "file": "03_grants.header.csv",
+      "kind": "csv-header-schema",
+      "format": "text/csv (header row)",
+      "source_url": "https://data.snf.ch/datasets/grants.csv",
+      "bytes": 577,
+      "sha256": "d706441a1ec29d9d05e756c0961e13c2ef4b0500350e1b7f50cafbd422312ced",
+      "sliced": true
+    },
+    {
+      "file": "04_persons.header.csv",
+      "kind": "csv-header-schema",
+      "format": "text/csv (header row)",
+      "source_url": "https://data.snf.ch/datasets/persons.csv",
+      "bytes": 350,
+      "sha256": "04fea4ccaac1c50ded9aa46662a976fad7a4028b6a7fec24fad5391949ab9c9f",
+      "sliced": true
+    },
+    {
+      "file": "05_output_data_scientific_publications.header.csv",
+      "kind": "csv-header-schema",
+      "format": "text/csv (header row)",
+      "source_url": "https://data.snf.ch/datasets/output_data_scientific_publications.csv",
+      "bytes": 721,
+      "sha256": "2f49fc18561f42b47d9e247bb83f8e8ed7fc808601c056a091ab1d3c7d0ca664",
+      "sliced": true
+    },
+    {
+      "file": "06_output_data_datasets.header.csv",
+      "kind": "csv-header-schema",
+      "format": "text/csv (header row)",
+      "source_url": "https://data.snf.ch/datasets/output_data_datasets.csv",
+      "bytes": 171,
+      "sha256": "f6af63936ce5d2d8fe990eb9d22cfcae3cc48c933dbe052daf784049341cef9a",
+      "sliced": true
+    },
+    {
+      "file": "07_output_data_collaborations.header.csv",
+      "kind": "csv-header-schema",
+      "format": "text/csv (header row)",
+      "source_url": "https://data.snf.ch/datasets/output_data_collaborations.csv",
+      "bytes": 143,
+      "sha256": "7ffb8c5f8095ab4b3c880989a03711b077cde5242d3cf06e72a17547a7e0adab",
+      "sliced": true
+    },
+    {
+      "file": "08_output_data_academicevents.header.csv",
+      "kind": "csv-header-schema",
+      "format": "text/csv (header row)",
+      "source_url": "https://data.snf.ch/datasets/output_data_academicevents.csv",
+      "bytes": 185,
+      "sha256": "e4a34e320aa8b8d816758eead7cc143ed035728c6fee57ee06057032c07cac38",
+      "sliced": true
+    },
+    {
+      "file": "09_output_data_awards.header.csv",
+      "kind": "csv-header-schema",
+      "format": "text/csv (header row)",
+      "source_url": "https://data.snf.ch/datasets/output_data_awards.csv",
+      "bytes": 64,
+      "sha256": "c5f94a5d026e87e1fbdeb19006edb71e16597ce034186ab8874b019581e289f9",
+      "sliced": true
+    },
+    {
+      "file": "10_output_data_knowledgetransfer.header.csv",
+      "kind": "csv-header-schema",
+      "format": "text/csv (header row)",
+      "source_url": "https://data.snf.ch/datasets/output_data_knowledgetransfer.csv",
+      "bytes": 251,
+      "sha256": "257341c045ca9cbf14e4f1f339d98f3fe05f18a4be57ea185fb6e6e86eb55231",
+      "sliced": true
+    },
+    {
+      "file": "11_output_data_publiccommunications.header.csv",
+      "kind": "csv-header-schema",
+      "format": "text/csv (header row)",
+      "source_url": "https://data.snf.ch/datasets/output_data_publiccommunications.csv",
+      "bytes": 193,
+      "sha256": "cd2e04c652f7c454393327717f49ba3ea88e8547fa05ee26d47661ab012ae667",
+      "sliced": true
+    },
+    {
+      "file": "12_output_data_useinspired.header.csv",
+      "kind": "csv-header-schema",
+      "format": "text/csv (header row)",
+      "source_url": "https://data.snf.ch/datasets/output_data_useinspired.csv",
+      "bytes": 351,
+      "sha256": "b5bee36995812821dfb2f011032112fb2df781209a18fccbc7708b13653b06bb",
+      "sliced": true
+    }
+  ],
+  "external_large_schemas": []
+}

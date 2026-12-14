@@ -1,0 +1,135 @@
+@prefix dockerHub: <https://openpulse.science/ontology/platforms/dockerhub#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Docker Hub REST API v2 Vocabularies
+# ---------------------------------------------------------
+
+dockerHub:RepositoryTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Docker Hub Repository Type Enumeration"@en ;
+    skos:definition "Wire values of dockerHub:repository_type and dockerHub:content_types on Repository payloads."@en .
+
+dockerHub:repo_type_image a dockerHub:RepositoryTypeEnumeration, skos:Concept ;
+    skos:prefLabel "image"@en ;
+    skos:notation "image" ;
+    skos:definition "OCI / Docker container image repository."@en .
+
+dockerHub:repo_type_helm a dockerHub:RepositoryTypeEnumeration, skos:Concept ;
+    skos:prefLabel "helm"@en ;
+    skos:notation "helm" ;
+    skos:definition "OCI-packaged Helm chart repository."@en .
+
+dockerHub:repo_type_wasm a dockerHub:RepositoryTypeEnumeration, skos:Concept ;
+    skos:prefLabel "wasm"@en ;
+    skos:notation "wasm" ;
+    skos:definition "WebAssembly OCI artifact repository."@en .
+
+dockerHub:TagStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Docker Hub Tag Status Enumeration"@en ;
+    skos:definition "Wire values of dockerHub:tag_status on Tag and dockerHub:status on TagImage."@en .
+
+dockerHub:tag_status_active a dockerHub:TagStatusEnumeration, skos:Concept ;
+    skos:prefLabel "active"@en ;
+    skos:notation "active" ;
+    skos:definition "Tag is active and pullable."@en .
+
+dockerHub:tag_status_inactive a dockerHub:TagStatusEnumeration, skos:Concept ;
+    skos:prefLabel "inactive"@en ;
+    skos:notation "inactive" ;
+    skos:definition "Tag has not been pulled or pushed within Docker Hub's retention threshold."@en .
+
+dockerHub:tag_status_stale a dockerHub:TagStatusEnumeration, skos:Concept ;
+    skos:prefLabel "stale"@en ;
+    skos:notation "stale" ;
+    skos:definition "Tag is marked stale."@en .
+
+dockerHub:AffiliationEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Docker Hub Publisher Affiliation Enumeration"@en ;
+    skos:definition "Wire values of dockerHub:affiliation on Repository objects."@en .
+
+dockerHub:affiliation_official a dockerHub:AffiliationEnumeration, skos:Concept ;
+    skos:prefLabel "official"@en ;
+    skos:notation "official" ;
+    skos:definition "Docker Official Image curated under the library namespace."@en .
+
+dockerHub:affiliation_verified_publisher a dockerHub:AffiliationEnumeration, skos:Concept ;
+    skos:prefLabel "verified_publisher"@en ;
+    skos:notation "verified_publisher" ;
+    skos:definition "Docker Verified Publisher commercial or organizational account."@en .
+
+dockerHub:affiliation_sponsored_oss a dockerHub:AffiliationEnumeration, skos:Concept ;
+    skos:prefLabel "sponsored_oss"@en ;
+    skos:notation "sponsored_oss" ;
+    skos:definition "Docker-Sponsored Open Source Program repository."@en .
+
+dockerHub:ImageOsEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Docker Hub OCI Image OS Enumeration"@en ;
+    skos:definition "Standard GOOS wire values of dockerHub:os on TagImage manifests."@en .
+
+dockerHub:os_linux a dockerHub:ImageOsEnumeration, skos:Concept ;
+    skos:prefLabel "linux"@en ;
+    skos:notation "linux" ;
+    skos:definition "Linux container image."@en .
+
+dockerHub:os_windows a dockerHub:ImageOsEnumeration, skos:Concept ;
+    skos:prefLabel "windows"@en ;
+    skos:notation "windows" ;
+    skos:definition "Windows container image."@en .
+
+dockerHub:os_unknown a dockerHub:ImageOsEnumeration, skos:Concept ;
+    skos:prefLabel "unknown"@en ;
+    skos:notation "unknown" ;
+    skos:definition "Non-OS or attestation manifest entry (e.g. BuildKit provenance/SBOM)."@en .
+
+dockerHub:ImageArchitectureEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Docker Hub OCI Image Architecture Enumeration"@en ;
+    skos:definition "Standard GOARCH wire values of dockerHub:architecture on TagImage manifests."@en .
+
+dockerHub:arch_amd64 a dockerHub:ImageArchitectureEnumeration, skos:Concept ;
+    skos:prefLabel "amd64"@en ;
+    skos:notation "amd64" ;
+    skos:definition "64-bit x86 (x86_64) architecture."@en .
+
+dockerHub:arch_arm64 a dockerHub:ImageArchitectureEnumeration, skos:Concept ;
+    skos:prefLabel "arm64"@en ;
+    skos:notation "arm64" ;
+    skos:definition "64-bit ARM (AArch64) architecture."@en .
+
+dockerHub:arch_arm a dockerHub:ImageArchitectureEnumeration, skos:Concept ;
+    skos:prefLabel "arm"@en ;
+    skos:notation "arm" ;
+    skos:definition "32-bit ARM architecture."@en .
+
+dockerHub:arch_386 a dockerHub:ImageArchitectureEnumeration, skos:Concept ;
+    skos:prefLabel "386"@en ;
+    skos:notation "386" ;
+    skos:definition "32-bit x86 architecture."@en .
+
+dockerHub:arch_ppc64le a dockerHub:ImageArchitectureEnumeration, skos:Concept ;
+    skos:prefLabel "ppc64le"@en ;
+    skos:notation "ppc64le" ;
+    skos:definition "64-bit little-endian PowerPC architecture."@en .
+
+dockerHub:arch_s390x a dockerHub:ImageArchitectureEnumeration, skos:Concept ;
+    skos:prefLabel "s390x"@en ;
+    skos:notation "s390x" ;
+    skos:definition "64-bit IBM Z architecture."@en .
+
+dockerHub:arch_riscv64 a dockerHub:ImageArchitectureEnumeration, skos:Concept ;
+    skos:prefLabel "riscv64"@en ;
+    skos:notation "riscv64" ;
+    skos:definition "64-bit RISC-V architecture."@en .
+
+dockerHub:arch_unknown a dockerHub:ImageArchitectureEnumeration, skos:Concept ;
+    skos:prefLabel "unknown"@en ;
+    skos:notation "unknown" ;
+    skos:definition "Architecture-independent attestation or provenance manifest."@en .

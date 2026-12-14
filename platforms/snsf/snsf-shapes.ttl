@@ -1,0 +1,299 @@
+@prefix snsf: <https://openpulse.science/ontology/platforms/snsf#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — SNSF Data Portal (data.snf.ch)
+# ---------------------------------------------------------
+# Open shapes (sh:closed false, zero sh:minCount) validating verbatim
+# SNSF Data Portal CSV/JSON records wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/snsf#"}}
+
+snsf:GrantShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:Grant ;
+    sh:closed false ;
+    rdfs:label "SNSF Grant Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim grants_with_abstracts.csv rows and SNSF Portal Grant payloads."@en ;
+    sh:property [
+        sh:path snsf:GrantNumber ;
+        sh:name "GrantNumber" ;
+        sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path snsf:GrantNumberString ; sh:name "GrantNumberString" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:Title ; sh:name "Title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:TitleEnglish ; sh:name "TitleEnglish" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ResponsibleApplicantName ; sh:name "ResponsibleApplicantName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:FundingInstrumentPublished ; sh:name "FundingInstrumentPublished" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:FundingInstrumentReporting ; sh:name "FundingInstrumentReporting" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:FundingInstrumentLevel1 ; sh:name "FundingInstrumentLevel1" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:Institute ; sh:name "Institute" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:InstituteCity ; sh:name "InstituteCity" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:InstituteCountry ; sh:name "InstituteCountry" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ResearchInstitution ; sh:name "ResearchInstitution" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ResearchInstitutionType ; sh:name "ResearchInstitutionType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:MainDiscipline ; sh:name "MainDiscipline" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:MainDisciplineNumber ; sh:name "MainDisciplineNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:MainDiscipline_Level1 ; sh:name "MainDiscipline_Level1" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:MainDiscipline_Level2 ; sh:name "MainDiscipline_Level2" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:AllDisciplines ; sh:name "AllDisciplines" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:MainFieldOfResearch ; sh:name "MainFieldOfResearch" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:MainFieldOfResearch_LevelA ; sh:name "MainFieldOfResearch_LevelA" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:MainFieldOfResearch_LevelB ; sh:name "MainFieldOfResearch_LevelB" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:AllFieldOfResearchs ; sh:name "AllFieldOfResearchs" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path snsf:EffectiveGrantStartDate ;
+        sh:name "EffectiveGrantStartDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:EffectiveGrantEndDate ;
+        sh:name "EffectiveGrantEndDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:AmountGrantedAllSets ;
+        sh:name "AmountGrantedAllSets" ;
+        sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path snsf:Keywords ; sh:name "Keywords" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:Abstract ; sh:name "Abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LaySummaryLead_En ; sh:name "LaySummaryLead_En" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LaySummary_En ; sh:name "LaySummary_En" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LaySummaryLead_De ; sh:name "LaySummaryLead_De" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LaySummary_De ; sh:name "LaySummary_De" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LaySummaryLead_Fr ; sh:name "LaySummaryLead_Fr" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LaySummary_Fr ; sh:name "LaySummary_Fr" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LaySummaryLead_It ; sh:name "LaySummaryLead_It" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LaySummary_It ; sh:name "LaySummary_It" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:State ; sh:name "State" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:CallFullTitle ; sh:name "CallFullTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path snsf:CallEndDate ;
+        sh:name "CallEndDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path snsf:CallDecisionYear ; sh:name "CallDecisionYear" ; sh:datatype xsd:integer ; sh:maxCount 1 ] .
+
+snsf:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:Person ;
+    sh:closed false ;
+    rdfs:label "SNSF Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim persons.csv rows."@en ;
+    sh:property [ sh:path snsf:PersonNumber ; sh:name "PersonNumber" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:FirstName ; sh:name "FirstName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LastName ; sh:name "LastName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:Institute ; sh:name "Institute" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:InstitutePlace ; sh:name "InstitutePlace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:InstituteCountry ; sh:name "InstituteCountry" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ResearchInstitution ; sh:name "ResearchInstitution" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ResearchInstitutionType ; sh:name "ResearchInstitutionType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ORCID ; sh:name "ORCID" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ResponsibleApplicantGrantNumber ; sh:name "ResponsibleApplicantGrantNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ] ;
+    sh:property [ sh:path snsf:CoApplicantGrantNumber ; sh:name "CoApplicantGrantNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ] ;
+    sh:property [ sh:path snsf:ProjectPartnerGrantNumber ; sh:name "ProjectPartnerGrantNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ] ;
+    sh:property [ sh:path snsf:PracticePartnerGrantNumber ; sh:name "PracticePartnerGrantNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ] ;
+    sh:property [ sh:path snsf:EmployeeGrantNumber ; sh:name "EmployeeGrantNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ] ;
+    sh:property [ sh:path snsf:ContactPersonGrantNumber ; sh:name "ContactPersonGrantNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ] ;
+    sh:property [ sh:path snsf:ApplicantAbroadGrantNumber ; sh:name "ApplicantAbroadGrantNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ] ;
+    sh:property [ sh:path snsf:Person_Grant_Discipline ; sh:name "Person_Grant_Discipline" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:Person_Grant_Keywords ; sh:name "Person_Grant_Keywords" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+snsf:InstituteShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:Institute ;
+    sh:closed false ;
+    rdfs:label "SNSF Institute Shape"@en ;
+    rdfs:comment "Open SHACL shape validating SNSF host institute and research institution entities."@en ;
+    sh:property [ sh:path snsf:Institute ; sh:name "Institute" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:InstituteCity ; sh:name "InstituteCity" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:InstitutePlace ; sh:name "InstitutePlace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:InstituteCountry ; sh:name "InstituteCountry" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ResearchInstitution ; sh:name "ResearchInstitution" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ResearchInstitutionType ; sh:name "ResearchInstitutionType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:RORId ; sh:name "RORId" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+snsf:DisciplineShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:Discipline ;
+    sh:closed false ;
+    rdfs:label "SNSF Discipline Shape"@en ;
+    rdfs:comment "Open SHACL shape validating SNF_field_of_research_disciplines.csv entries."@en ;
+    sh:property [ sh:path snsf:MappingDirection ; sh:name "MappingDirection" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:FieldOfResearchNumber ; sh:name "FieldOfResearchNumber" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:FieldOfResearch ; sh:name "FieldOfResearch" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:SnfDisciplineNumber ; sh:name "SnfDisciplineNumber" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:SnfDiscipline ; sh:name "SnfDiscipline" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+snsf:OutputPublicationShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputPublication ;
+    sh:closed false ;
+    rdfs:label "SNSF OutputPublication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim output_data_scientific_publications.csv rows."@en ;
+    sh:property [ sh:path snsf:ScientificPublicationId ; sh:name "ScientificPublicationId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:GrantNumber ; sh:name "GrantNumber" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_PeerReviewStatus ; sh:name "ScientificPublication_PeerReviewStatus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Type ; sh:name "ScientificPublication_Type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Title ; sh:name "ScientificPublication_Title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Author ; sh:name "ScientificPublication_Author" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_State ; sh:name "ScientificPublication_State" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Year ; sh:name "ScientificPublication_Year" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_ISBN ; sh:name "ScientificPublication_ISBN" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_DOI ; sh:name "ScientificPublication_DOI" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_ImportSource ; sh:name "ScientificPublication_ImportSource" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_OpenAccessStatusYesNo ; sh:name "ScientificPublication_OpenAccessStatusYesNo" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:boolean ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_OpenAccessStatus ; sh:name "ScientificPublication_OpenAccessStatus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Url ; sh:name "ScientificPublication_Url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_PublicationTitle ; sh:name "ScientificPublication_PublicationTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Publisher ; sh:name "ScientificPublication_Publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Editor ; sh:name "ScientificPublication_Editor" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Volume ; sh:name "ScientificPublication_Volume" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_IssueNumber ; sh:name "ScientificPublication_IssueNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_FirstPageNumber ; sh:name "ScientificPublication_FirstPageNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_LastPageNumber ; sh:name "ScientificPublication_LastPageNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_ProceedingLocation ; sh:name "ScientificPublication_ProceedingLocation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Abstract ; sh:name "ScientificPublication_Abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+snsf:OutputDatasetShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputDataset ;
+    sh:closed false ;
+    rdfs:label "SNSF OutputDataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim output_data_datasets.csv rows."@en ;
+    sh:property [ sh:path snsf:DataSetId ; sh:name "DataSetId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:GrantNumber ; sh:name "GrantNumber" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:DataSet_Title ; sh:name "DataSet_Title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:DataSet_Author ; sh:name "DataSet_Author" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:DataSet_PersistentIdentifier_PID ; sh:name "DataSet_PersistentIdentifier_PID" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:DataSet_RepositoryName ; sh:name "DataSet_RepositoryName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:DataSet_RepositoryLink ; sh:name "DataSet_RepositoryLink" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path snsf:DataSet_PublicationDate ;
+        sh:name "DataSet_PublicationDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path snsf:DataSet_Abstract ; sh:name "DataSet_Abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+snsf:OutputAcademicEventShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputAcademicEvent ;
+    sh:closed false ;
+    rdfs:label "SNSF OutputAcademicEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim output_data_academicevents.csv rows."@en ;
+    sh:property [ sh:path snsf:AcademicEventId ; sh:name "AcademicEventId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:GrantNumber ; sh:name "GrantNumber" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:AcademicEvent_Type ; sh:name "AcademicEvent_Type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:AcademicEvent_Event ; sh:name "AcademicEvent_Event" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:AcademicEvent_ContributionTitle ; sh:name "AcademicEvent_ContributionTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path snsf:AcademicEvent_Date ;
+        sh:name "AcademicEvent_Date" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path snsf:AcademicEvent_InvolvedPerson ; sh:name "AcademicEvent_InvolvedPerson" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:AcademicEvent_Url ; sh:name "AcademicEvent_Url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:AcademicEvent_Place ; sh:name "AcademicEvent_Place" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+snsf:OutputCollaborationShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputCollaboration ;
+    sh:closed false ;
+    rdfs:label "SNSF OutputCollaboration Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim output_data_collaborations.csv rows."@en ;
+    sh:property [ sh:path snsf:CollaborationId ; sh:name "CollaborationId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:GrantNumber ; sh:name "GrantNumber" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:Collaboration_ResearchGroup ; sh:name "Collaboration_ResearchGroup" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:Collaboration_Type ; sh:name "Collaboration_Type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:Collaboration_Country ; sh:name "Collaboration_Country" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path snsf:EffectiveGrantStartDate ;
+        sh:name "EffectiveGrantStartDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:EffectiveGrantEndDate ;
+        sh:name "EffectiveGrantEndDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] .
+
+snsf:OutputKnowledgeTransferShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputKnowledgeTransfer ;
+    sh:closed false ;
+    rdfs:label "SNSF OutputKnowledgeTransfer Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim output_data_knowledgetransfer.csv rows."@en ;
+    sh:property [ sh:path snsf:KnowledgeTransferEventId ; sh:name "KnowledgeTransferEventId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:GrantNumber ; sh:name "GrantNumber" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:KnowledgeTransferEvent_Type ; sh:name "KnowledgeTransferEvent_Type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:KnowledgeTransferEvent_Event ; sh:name "KnowledgeTransferEvent_Event" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path snsf:KnowledgeTransferEvent_Date ;
+        sh:name "KnowledgeTransferEvent_Date" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path snsf:KnowledgeTransferEvent_InvolvedPerson ; sh:name "KnowledgeTransferEvent_InvolvedPerson" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:KnowledgeTransferEvent_Url ; sh:name "KnowledgeTransferEvent_Url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:KnowledgeTransferEvent_Place ; sh:name "KnowledgeTransferEvent_Place" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:KnowledgeTransferEvent_TargetGroup ; sh:name "KnowledgeTransferEvent_TargetGroup" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+snsf:OutputPublicCommunicationShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputPublicCommunication ;
+    sh:closed false ;
+    rdfs:label "SNSF OutputPublicCommunication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim output_data_publiccommunications.csv rows."@en ;
+    sh:property [ sh:path snsf:PublicCommunicationId ; sh:name "PublicCommunicationId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:GrantNumber ; sh:name "GrantNumber" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:PublicCommunication_Type ; sh:name "PublicCommunication_Type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:PublicCommunication_Title ; sh:name "PublicCommunication_Title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:PublicCommunication_Description ; sh:name "PublicCommunication_Description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:PublicCommunication_Year ; sh:name "PublicCommunication_Year" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:PublicCommunication_Url ; sh:name "PublicCommunication_Url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:PublicCommunication_Region ; sh:name "PublicCommunication_Region" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+snsf:OutputUseInspiredShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputUseInspired ;
+    sh:closed false ;
+    rdfs:label "SNSF OutputUseInspired Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim output_data_useinspired.csv rows."@en ;
+    sh:property [ sh:path snsf:UseInspiredId ; sh:name "UseInspiredId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:GrantNumber ; sh:name "GrantNumber" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_Type ; sh:name "UseInspired_Type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_Title ; sh:name "UseInspired_Title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_Url ; sh:name "UseInspired_Url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_Year ; sh:name "UseInspired_Year" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path snsf:UseInspired_PriorityDate ;
+        sh:name "UseInspired_PriorityDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path snsf:UseInspired_PatentNumber ; sh:name "UseInspired_PatentNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_PatentStatus ; sh:name "UseInspired_PatentStatus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path snsf:UseInspired_PatentDecisionDate ;
+        sh:name "UseInspired_PatentDecisionDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path snsf:UseInspired_Inventor ; sh:name "UseInspired_Inventor" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_Owner ; sh:name "UseInspired_Owner" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_PatentOwnerDescription ; sh:name "UseInspired_PatentOwnerDescription" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_Comment ; sh:name "UseInspired_Comment" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_ReviewerActivityType ; sh:name "UseInspired_ReviewerActivityType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_LicenseType ; sh:name "UseInspired_LicenseType" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

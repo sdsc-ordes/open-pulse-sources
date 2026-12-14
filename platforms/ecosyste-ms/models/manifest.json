@@ -1,0 +1,170 @@
+{
+  "platform": "ecosyste-ms",
+  "prefix": "ecosysteMs",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/ecosyste-ms#",
+  "primary_schema_strategy": "openapi",
+  "generated_ttl_files": [
+    {
+      "file": "../ecosyste-ms-definitions.ttl",
+      "role": "definitions",
+      "bytes": 39829,
+      "sha256": "ab1c661842bb93351f69837e4447a0a38cf00b62ddeab5e26406d3eec81b2143"
+    },
+    {
+      "file": "../ecosyste-ms-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 8593,
+      "sha256": "57bc29df6849b2dcf37c92517a683dee0ca7963203341d06cdb11497cce51bba"
+    },
+    {
+      "file": "../ecosyste-ms-shapes.ttl",
+      "role": "shapes",
+      "bytes": 31878,
+      "sha256": "3da8f8f1812b39b51842c9d20c85742fafd149870f709ad8e8f0d2f389f117db"
+    },
+    {
+      "file": "../ecosyste-ms-combined.ttl",
+      "role": "combined",
+      "bytes": 79598,
+      "sha256": "ea0da6ffdc9dc07b962c7540591467485f273acd517f50d95771022aeedf7d47"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "ecosyste-ms-combined.ttl",
+      "bytes": 46510,
+      "sha256": "5a697377b0cc12216e4648dea83411ed779b5e36b8141b7c351612e51ddd05ec",
+      "sliced": false
+    },
+    {
+      "file": "01_openapi.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.1-yaml",
+      "source_url": "https://repos.ecosyste.ms/docs/api/v1/openapi.yaml",
+      "bytes": 38747,
+      "sha256": "cd61bc42d226a106d05ffaab696abf3587c14433ca7fee17e5355cb2721e409d",
+      "sliced": false
+    },
+    {
+      "file": "02_openapi.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.1-yaml",
+      "source_url": "https://packages.ecosyste.ms/docs/api/v1/openapi.yaml",
+      "bytes": 75339,
+      "sha256": "151109a3fed52727d81cf04fe3486acb99c75b6a068c606feb4aebbb8f74ef1b",
+      "sliced": false
+    },
+    {
+      "file": "03_openapi.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.1-yaml",
+      "source_url": "https://papers.ecosyste.ms/docs/api/v1/openapi.yaml",
+      "bytes": 8532,
+      "sha256": "5e440cc2eeb4badc9ba945d2454bb1d1f5dfb7c90b2324b5705986c45116c376",
+      "sliced": false
+    },
+    {
+      "file": "04_openapi.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.1-yaml",
+      "source_url": "https://science.ecosyste.ms/docs/api/v1/openapi.yaml",
+      "bytes": 108436,
+      "sha256": "cd2c7511f565de066d2663b29b691cf827786578b24499c5b462dbf0f8cbba6a",
+      "sliced": false
+    },
+    {
+      "file": "05_openapi.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.1-yaml",
+      "source_url": "https://advisories.ecosyste.ms/docs/api/v1/openapi.yaml",
+      "bytes": 21053,
+      "sha256": "0539131171f69f4347859cb50f1e471678473b463697e2b1a86ae6232dbfac57",
+      "sliced": false
+    },
+    {
+      "file": "06_openapi.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.1-yaml",
+      "source_url": "https://sponsors.ecosyste.ms/docs/api/v1/openapi.yaml",
+      "bytes": 7931,
+      "sha256": "2aea746bd690470651cd3983ffca0b49324f15fb82ef5993332469bb827afed5",
+      "sliced": false
+    },
+    {
+      "file": "07_openapi.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.1-yaml",
+      "source_url": "https://opencollective.ecosyste.ms/docs/api/v1/openapi.yaml",
+      "bytes": 5771,
+      "sha256": "470123fe61d09e878f4d247d70be9f98dbfe0ba90bde9da8989606302db399fc",
+      "sliced": false
+    },
+    {
+      "file": "08_openapi.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.1-yaml",
+      "source_url": "https://funds.ecosyste.ms/docs/api/v1/openapi.yaml",
+      "bytes": 29301,
+      "sha256": "b547482c34944bcf485f8ee7c59b74b03313c2b08f659b2307a66410a365c868",
+      "sliced": false
+    },
+    {
+      "file": "09_openapi.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.1-yaml",
+      "source_url": "https://awesome.ecosyste.ms/docs/api/v1/openapi.yaml",
+      "bytes": 20173,
+      "sha256": "46d188f4f1739e8410fe7a3bc78e8583fa6ffaa98c24f66755e41ddcfc9a25d1",
+      "sliced": false
+    },
+    {
+      "file": "10_openapi.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.1-yaml",
+      "source_url": "https://ost.ecosyste.ms/docs/api/v1/openapi.yaml",
+      "bytes": 9425,
+      "sha256": "ac0b81fce461e374fef1ee53430ebd381a12c15aa6c20192f38dbda728492d26",
+      "sliced": false
+    },
+    {
+      "file": "11_openapi.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.1-yaml",
+      "source_url": "https://issues.ecosyste.ms/docs/api/v1/openapi.yaml",
+      "bytes": 21404,
+      "sha256": "e9323d718bb9923d08fc64a81cebb853c1411989347737dddd78bc4a470256fb",
+      "sliced": false
+    },
+    {
+      "file": "12_openapi.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.1.1-yaml",
+      "source_url": "https://commits.ecosyste.ms/docs/api/v1/openapi.yaml",
+      "bytes": 9806,
+      "sha256": "341093c5e07535fafed497f1a8336edde12d2fd564fb57e33dc3064f0310683c",
+      "sliced": false
+    },
+    {
+      "file": "13_openapi.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.1-yaml",
+      "source_url": "https://docker.ecosyste.ms/docs/api/v1/openapi.yaml",
+      "bytes": 26780,
+      "sha256": "77bef6cedf301dffb2c7dc544b0376eb769273636d7ff7089674c0a209d0d196",
+      "sliced": false
+    },
+    {
+      "file": "14_ecosystems.ttl",
+      "kind": "rdf-ontology",
+      "format": "turtle",
+      "source_url": "https://data.graphplaza.com/ecosyste-ms-science/ecosystems.ttl",
+      "bytes": 15159,
+      "sha256": "0287780db71983443e5d0ee7d1f6b14652584db6645d2368bc4ebfc9ef4c5942",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

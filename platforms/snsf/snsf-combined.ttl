@@ -1,0 +1,1463 @@
+@prefix snsf: <https://openpulse.science/ontology/platforms/snsf#> .
+@prefix reteSnsf: <https://w3id.org/rete/snsf#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — SNSF Data Portal (data.snf.ch)
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/snsf#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - SNSF Data Portal" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim Swiss National Science Foundation (SNSF) Data Portal CSV/JSON schema entities and field names across grants (grants_with_abstracts.csv), researchers (persons.csv), host institutes, discipline mappings (SNF_field_of_research_disciplines.csv), and all seven grant output datasets (scientific publications, datasets, academic events, collaborations, knowledge transfer events, public communications, and use-inspired outputs), aligned with Rete SNSF and the Open Pulse raw and canonical ontologies." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://data.snf.ch/>, <https://data.snf.ch/datasets>, <https://w3id.org/rete/snsf#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (PascalCase per SNSF Portal dataset entity; zero DB tables)
+# ---------------------------------------------------------
+
+snsf:Grant a rdfs:Class, owl:Class ;
+    skos:prefLabel "SNSF Grant"@en ;
+    skos:definition "Funded research grant / project record published by the SNSF Data Portal (grants_with_abstracts.csv and https://data.snf.ch/grants/grant/{GrantNumber})."@en ;
+    rdfs:subClassOf schema:Project, pulse:Funding ;
+    skos:exactMatch reteSnsf:Grant .
+
+snsf:Person a rdfs:Class, owl:Class ;
+    skos:prefLabel "SNSF Person"@en ;
+    skos:definition "Researcher, applicant, project partner, or grant employee record published in SNSF Data Portal persons.csv."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile ;
+    skos:exactMatch reteSnsf:Person .
+
+snsf:Institute a rdfs:Class, owl:Class ;
+    skos:prefLabel "SNSF Institute"@en ;
+    skos:definition "Host research institution or organizational institute affiliated with an SNSF Grant or Person."@en ;
+    rdfs:subClassOf org:Organization ;
+    skos:exactMatch reteSnsf:Institute .
+
+snsf:OutputPublication a rdfs:Class, owl:Class ;
+    skos:prefLabel "SNSF Output Scientific Publication"@en ;
+    skos:definition "Scientific publication reported as an output of an SNSF Grant in output_data_scientific_publications.csv."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle, pulse:Deposit ;
+    skos:exactMatch reteSnsf:OutputPublication .
+
+snsf:OutputDataset a rdfs:Class, owl:Class ;
+    skos:prefLabel "SNSF Output Dataset"@en ;
+    skos:definition "Research dataset reported as an output of an SNSF Grant in output_data_datasets.csv."@en ;
+    rdfs:subClassOf schema:Dataset, schema:CreativeWork ;
+    skos:exactMatch reteSnsf:OutputDataset .
+
+snsf:OutputAcademicEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "SNSF Output Academic Event"@en ;
+    skos:definition "Conference talk, poster, workshop, or academic event contribution reported in output_data_academicevents.csv."@en ;
+    rdfs:subClassOf schema:Event ;
+    skos:exactMatch reteSnsf:OutputAcademicEvent .
+
+snsf:OutputCollaboration a rdfs:Class, owl:Class ;
+    skos:prefLabel "SNSF Output Collaboration"@en ;
+    skos:definition "National or international research group collaboration reported as a grant output in output_data_collaborations.csv."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch reteSnsf:OutputCollaboration .
+
+snsf:OutputKnowledgeTransfer a rdfs:Class, owl:Class ;
+    skos:prefLabel "SNSF Output Knowledge Transfer Event"@en ;
+    skos:definition "Technology or knowledge transfer event reported as an output of an SNSF Grant in output_data_knowledgetransfer.csv."@en ;
+    rdfs:subClassOf schema:Event ;
+    skos:exactMatch reteSnsf:OutputKnowledgeTransfer .
+
+snsf:OutputPublicCommunication a rdfs:Class, owl:Class ;
+    skos:prefLabel "SNSF Output Public Communication"@en ;
+    skos:definition "Media appearance, lay outreach, or public science communication output reported in output_data_publiccommunications.csv."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch reteSnsf:OutputPublicCommunication .
+
+snsf:OutputUseInspired a rdfs:Class, owl:Class ;
+    skos:prefLabel "SNSF Output Use-Inspired Result"@en ;
+    skos:definition "Patent, license, spin-off/startup, or clinical/policy application output reported in output_data_useinspired.csv."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch reteSnsf:OutputUseInspired .
+
+snsf:Discipline a rdfs:Class, owl:Class ;
+    skos:prefLabel "SNSF Research Discipline Mapping"@en ;
+    skos:definition "SNSF discipline to Australian Research Council (ARC) Field of Research correspondence entry in SNF_field_of_research_disciplines.csv."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch reteSnsf:Discipline .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim SNSF Data Portal Field & Column Names
+# ---------------------------------------------------------
+
+# --- Grant Core & Shared Foreign-Key Properties (grants_with_abstracts.csv) ---
+
+snsf:GrantNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "GrantNumber"@en ;
+    skos:definition "Numeric SNSF grant identifier (e.g. 200021 or 188501) uniquely identifying a Grant and linking all output_data_*.csv rows to their funding grant."@en ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteSnsf:GrantNumber ;
+    skos:closeMatch pulse:platformInternalId ;
+    skos:editorialNote "Canonical SNSF grant landing URI is https://data.snf.ch/grants/grant/{GrantNumber}."@en .
+
+snsf:GrantNumberString a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "GrantNumberString"@en ;
+    skos:definition "Formatted full SNSF grant code string including instrument prefix (e.g. '200021_188501' or 'CRSII5_193716')."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier, schema:identifier ;
+    skos:exactMatch reteSnsf:GrantNumberString .
+
+snsf:Title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Title"@en ;
+    skos:definition "Original submitted title of the SNSF Grant (in English, German, French, or Italian)."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch reteSnsf:Title .
+
+snsf:TitleEnglish a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "TitleEnglish"@en ;
+    skos:definition "English translation of the SNSF Grant title when available."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch reteSnsf:TitleEnglish .
+
+snsf:ResponsibleApplicantName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ResponsibleApplicantName"@en ;
+    skos:definition "Display name of the lead responsible applicant (principal investigator) on the SNSF Grant."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ResponsibleApplicantName ;
+    skos:closeMatch schema:member .
+
+snsf:FundingInstrumentPublished a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "FundingInstrumentPublished"@en ;
+    skos:definition "Published SNSF funding scheme name (e.g. 'Project funding', 'Ambizione', 'Sinergia', 'SNSF Starting Grants')."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:FundingInstrumentPublished .
+
+snsf:FundingInstrumentReporting a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "FundingInstrumentReporting"@en ;
+    skos:definition "Mid-level reporting group of the SNSF funding instrument."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:FundingInstrumentReporting .
+
+snsf:FundingInstrumentLevel1 a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "FundingInstrumentLevel1"@en ;
+    skos:definition "Top-level SNSF funding category ('Projects', 'Careers', 'Programmes', 'Infrastructure', 'Science communication')."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:FundingInstrumentLevel1 .
+
+snsf:Institute a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Institute"@en ;
+    skos:definition "Specific department, laboratory, or host institute name on Grant, Person, or Institute."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:Institute ;
+    skos:closeMatch pulse:department .
+
+snsf:InstituteCity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "InstituteCity"@en ;
+    skos:definition "City of the host institute on Grant or Institute."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:InstituteCity ;
+    skos:closeMatch pulse:location .
+
+snsf:InstituteCountry a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "InstituteCountry"@en ;
+    skos:definition "Country name of the host institute on Grant, Person, or Institute (e.g. 'Switzerland')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:InstituteCountry ;
+    skos:closeMatch pulse:country .
+
+snsf:ResearchInstitution a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ResearchInstitution"@en ;
+    skos:definition "Normalized parent research institution name (e.g. 'EPF Lausanne - EPFL', 'ETH Zurich - ETHZ') on Grant, Person, or Institute."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ResearchInstitution ;
+    skos:closeMatch schema:sourceOrganization .
+
+snsf:ResearchInstitutionType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ResearchInstitutionType"@en ;
+    skos:definition "Institutional sector classification (e.g. 'ETH Domain', 'Cantonal university', 'University of applied sciences')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ResearchInstitutionType ;
+    skos:closeMatch pulse:organizationType .
+
+snsf:RORId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "RORId"@en ;
+    skos:definition "Research Organization Registry (ROR) identifier associated with an SNSF Institute when resolved."@en ;
+    rdfs:domain snsf:Institute ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:ror, reteSnsf:RORId .
+
+snsf:MainDiscipline a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "MainDiscipline"@en ;
+    skos:definition "Leaf SNSF discipline label assigned to the Grant."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:MainDiscipline ;
+    skos:closeMatch pulse:discipline .
+
+snsf:MainDisciplineNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "MainDisciplineNumber"@en ;
+    skos:definition "Four-digit SNSF discipline code corresponding to MainDiscipline."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:MainDisciplineNumber .
+
+snsf:MainDiscipline_Level1 a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "MainDiscipline_Level1"@en ;
+    skos:definition "Top-level SNSF research domain ('Humanities and Social Sciences', 'Mathematics, Natural- and Engineering Sciences', 'Biology and Medicine')."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:MainDiscipline_Level1 .
+
+snsf:MainDiscipline_Level2 a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "MainDiscipline_Level2"@en ;
+    skos:definition "Second-level SNSF discipline group name."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:MainDiscipline_Level2 .
+
+snsf:AllDisciplines a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "AllDisciplines"@en ;
+    skos:definition "Semicolon-delimited list of all primary and secondary SNSF disciplines attached to the Grant."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:AllDisciplines .
+
+snsf:MainFieldOfResearch a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "MainFieldOfResearch"@en ;
+    skos:definition "Primary ARC/ANZSRC Field of Research label assigned to newer SNSF grants."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:MainFieldOfResearch ;
+    skos:closeMatch pulse:discipline .
+
+snsf:MainFieldOfResearch_LevelA a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "MainFieldOfResearch_LevelA"@en ;
+    skos:definition "Top-level Field of Research division label."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:MainFieldOfResearch_LevelA .
+
+snsf:MainFieldOfResearch_LevelB a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "MainFieldOfResearch_LevelB"@en ;
+    skos:definition "Second-level Field of Research group label."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:MainFieldOfResearch_LevelB .
+
+snsf:AllFieldOfResearchs a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "AllFieldOfResearchs"@en ;
+    skos:definition "Semicolon-delimited list of all Field of Research classifications on the Grant (verbatim SNSF Portal spelling 'AllFieldOfResearchs')."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:AllFieldOfResearchs .
+
+snsf:EffectiveGrantStartDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "EffectiveGrantStartDate"@en ;
+    skos:definition "Effective start date of the SNSF Grant or OutputCollaboration."@en ;
+    rdfs:subPropertyOf time:hasBeginning ;
+    skos:exactMatch reteSnsf:EffectiveGrantStartDate .
+
+snsf:EffectiveGrantEndDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "EffectiveGrantEndDate"@en ;
+    skos:definition "Effective end date of the SNSF Grant or OutputCollaboration."@en ;
+    rdfs:subPropertyOf time:hasEnd ;
+    skos:exactMatch reteSnsf:EffectiveGrantEndDate .
+
+snsf:AmountGrantedAllSets a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "AmountGrantedAllSets"@en ;
+    skos:definition "Total approved grant amount in Swiss francs (CHF) including follow-up/supplementary sets."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteSnsf:AmountGrantedAllSets .
+
+snsf:Keywords a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Keywords"@en ;
+    skos:definition "Semicolon-delimited subject keywords supplied by the grant applicant."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:Keywords ;
+    skos:closeMatch pulse:keyword .
+
+snsf:Abstract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Abstract"@en ;
+    skos:definition "Scientific project abstract text of the SNSF Grant."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:exactMatch reteSnsf:Abstract .
+
+snsf:LaySummaryLead_En a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "LaySummaryLead_En"@en ;
+    skos:definition "Single-sentence English plain-language summary headline on Grant."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:LaySummaryLead_En .
+
+snsf:LaySummary_En a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "LaySummary_En"@en ;
+    skos:definition "English plain-language lay summary body on Grant."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:LaySummary_En .
+
+snsf:LaySummaryLead_De a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "LaySummaryLead_De"@en ;
+    skos:definition "Single-sentence German plain-language summary headline on Grant."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:LaySummaryLead_De .
+
+snsf:LaySummary_De a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "LaySummary_De"@en ;
+    skos:definition "German plain-language lay summary body on Grant."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:LaySummary_De .
+
+snsf:LaySummaryLead_Fr a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "LaySummaryLead_Fr"@en ;
+    skos:definition "Single-sentence French plain-language summary headline on Grant."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:LaySummaryLead_Fr .
+
+snsf:LaySummary_Fr a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "LaySummary_Fr"@en ;
+    skos:definition "French plain-language lay summary body on Grant."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:LaySummary_Fr .
+
+snsf:LaySummaryLead_It a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "LaySummaryLead_It"@en ;
+    skos:definition "Single-sentence Italian plain-language summary headline on Grant."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:LaySummaryLead_It .
+
+snsf:LaySummary_It a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "LaySummary_It"@en ;
+    skos:definition "Italian plain-language lay summary body on Grant."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:LaySummary_It .
+
+snsf:State a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "State"@en ;
+    skos:definition "Lifecycle status of the SNSF Grant (e.g. 'Ongoing', 'Completed')."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:State .
+
+snsf:CallFullTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "CallFullTitle"@en ;
+    skos:definition "Full title of the SNSF funding call under which the Grant was awarded."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:CallFullTitle .
+
+snsf:CallEndDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "CallEndDate"@en ;
+    skos:definition "Submission deadline date of the funding call."@en ;
+    rdfs:domain snsf:Grant ;
+    skos:exactMatch reteSnsf:CallEndDate .
+
+snsf:CallDecisionYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "CallDecisionYear"@en ;
+    skos:definition "Four-digit calendar year of the SNSF funding decision."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteSnsf:CallDecisionYear .
+
+# --- Person Properties (persons.csv) ---
+
+snsf:PersonNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "PersonNumber"@en ;
+    skos:definition "Unique numeric SNSF person identifier in persons.csv."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteSnsf:PersonNumber ;
+    skos:closeMatch pulse:platformInternalId .
+
+snsf:FirstName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "FirstName"@en ;
+    skos:definition "Given name of the researcher in persons.csv."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:FirstName .
+
+snsf:LastName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "LastName"@en ;
+    skos:definition "Family name of the researcher in persons.csv."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:LastName .
+
+snsf:InstitutePlace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "InstitutePlace"@en ;
+    skos:definition "City/locality of the researcher's institute in persons.csv."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:InstitutePlace ;
+    skos:closeMatch pulse:location .
+
+snsf:ORCID a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ORCID"@en ;
+    skos:definition "16-character ORCID iD recorded for the researcher in persons.csv."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:orcidIdentifier, reteSnsf:ORCID .
+
+snsf:ResponsibleApplicantGrantNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ResponsibleApplicantGrantNumber"@en ;
+    skos:definition "Semicolon-separated GrantNumber list where the Person is the Responsible Applicant."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ResponsibleApplicantGrantNumber .
+
+snsf:CoApplicantGrantNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "CoApplicantGrantNumber"@en ;
+    skos:definition "Semicolon-separated GrantNumber list where the Person is a Co-Applicant."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:CoApplicantGrantNumber .
+
+snsf:ProjectPartnerGrantNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ProjectPartnerGrantNumber"@en ;
+    skos:definition "Semicolon-separated GrantNumber list where the Person is a Project Partner."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ProjectPartnerGrantNumber .
+
+snsf:PracticePartnerGrantNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "PracticePartnerGrantNumber"@en ;
+    skos:definition "Semicolon-separated GrantNumber list where the Person is a Practice Partner."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:PracticePartnerGrantNumber .
+
+snsf:EmployeeGrantNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "EmployeeGrantNumber"@en ;
+    skos:definition "Semicolon-separated GrantNumber list where the Person is employed on the grant."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:EmployeeGrantNumber .
+
+snsf:ContactPersonGrantNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ContactPersonGrantNumber"@en ;
+    skos:definition "Semicolon-separated GrantNumber list where the Person serves as Contact Person."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ContactPersonGrantNumber .
+
+snsf:ApplicantAbroadGrantNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ApplicantAbroadGrantNumber"@en ;
+    skos:definition "Semicolon-separated GrantNumber list where the Person is an Applicant Abroad."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ApplicantAbroadGrantNumber .
+
+snsf:Person_Grant_Discipline a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Person_Grant_Discipline"@en ;
+    skos:definition "Aggregated research disciplines across grants held by the Person."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:Person_Grant_Discipline ;
+    skos:closeMatch pulse:discipline .
+
+snsf:Person_Grant_Keywords a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Person_Grant_Keywords"@en ;
+    skos:definition "Aggregated subject keywords across grants held by the Person."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:Person_Grant_Keywords ;
+    skos:closeMatch pulse:keyword .
+
+# --- Discipline Taxonomy Properties (SNF_field_of_research_disciplines.csv) ---
+
+snsf:MappingDirection a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Mapping direction"@en ;
+    skos:definition "Direction of correspondence between SNSF disciplines and ARC Fields of Research (CSV header 'Mapping direction')."@en ;
+    rdfs:domain snsf:Discipline ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:MappingDirection .
+
+snsf:FieldOfResearchNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Field of research #"@en ;
+    skos:definition "Numeric ARC/ANZSRC Field of Research code (CSV header 'Field of research #')."@en ;
+    rdfs:domain snsf:Discipline ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteSnsf:FieldOfResearchNumber .
+
+snsf:FieldOfResearch a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Field of research"@en ;
+    skos:definition "ARC/ANZSRC Field of Research label (CSV header 'Field of research')."@en ;
+    rdfs:domain snsf:Discipline ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:FieldOfResearch .
+
+snsf:SnfDisciplineNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mySNF discipline #"@en ;
+    skos:definition "Numeric four-digit mySNF discipline code (CSV header 'mySNF discipline #')."@en ;
+    rdfs:domain snsf:Discipline ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteSnsf:SnfDisciplineNumber .
+
+snsf:SnfDiscipline a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mySNF discipline"@en ;
+    skos:definition "SNSF discipline label (CSV header 'mySNF discipline')."@en ;
+    rdfs:domain snsf:Discipline ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:SnfDiscipline ;
+    skos:closeMatch pulse:discipline .
+
+# --- OutputPublication Properties (output_data_scientific_publications.csv) ---
+
+snsf:ScientificPublicationId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublicationId"@en ;
+    skos:definition "UUID primary key of a scientific publication output row."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteSnsf:ScientificPublicationId ;
+    skos:closeMatch pulse:platformInternalId .
+
+snsf:ScientificPublication_PeerReviewStatus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_PeerReviewStatus"@en ;
+    skos:definition "Peer-review status reported for the publication (e.g. 'Peer-reviewed', 'Not peer-reviewed')."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ScientificPublication_PeerReviewStatus .
+
+snsf:ScientificPublication_Type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_Type"@en ;
+    skos:definition "Publication genre reported to SNSF (e.g. 'Peer-reviewed journal article', 'Book chapter', 'Conference proceedings')."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ScientificPublication_Type ;
+    skos:closeMatch pulse:publicationType .
+
+snsf:ScientificPublication_Title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_Title"@en ;
+    skos:definition "Title of the scientific publication output."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:headline, schema:name ;
+    skos:exactMatch reteSnsf:ScientificPublication_Title .
+
+snsf:ScientificPublication_Author a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_Author"@en ;
+    skos:definition "Formatted author list string reported on the scientific publication."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ScientificPublication_Author ;
+    skos:closeMatch schema:author .
+
+snsf:ScientificPublication_State a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_State"@en ;
+    skos:definition "Publication stage (e.g. 'Published', 'Accepted / In press')."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ScientificPublication_State .
+
+snsf:ScientificPublication_Year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_Year"@en ;
+    skos:definition "Four-digit publication year of the scientific publication."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteSnsf:ScientificPublication_Year .
+
+snsf:ScientificPublication_ISBN a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_ISBN"@en ;
+    skos:definition "ISBN of a book or edited volume output."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ScientificPublication_ISBN .
+
+snsf:ScientificPublication_DOI a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_DOI"@en ;
+    skos:definition "Digital Object Identifier of the scientific publication output."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:doi, reteSnsf:ScientificPublication_DOI .
+
+snsf:ScientificPublication_ImportSource a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_ImportSource"@en ;
+    skos:definition "Bibliographic import source in mySNF (e.g. 'Crossref', 'ORCID', 'Manual')."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ScientificPublication_ImportSource .
+
+snsf:ScientificPublication_OpenAccessStatusYesNo a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_OpenAccessStatusYesNo"@en ;
+    skos:definition "Binary Open Access indicator (1 = Open Access, 0 = Closed/Unknown) in output_data_scientific_publications.csv."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteSnsf:ScientificPublication_OpenAccessStatusYesNo .
+
+snsf:ScientificPublication_OpenAccessStatus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_OpenAccessStatus"@en ;
+    skos:definition "Open Access route classification string (e.g. 'gold', 'green', 'hybrid', 'closed', 'other')."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ScientificPublication_OpenAccessStatus ;
+    skos:closeMatch pulse:accessRight .
+
+snsf:ScientificPublication_Url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_Url"@en ;
+    skos:definition "Landing or repository full-text URL of the scientific publication."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteSnsf:ScientificPublication_Url .
+
+snsf:ScientificPublication_PublicationTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_PublicationTitle"@en ;
+    skos:definition "Container journal, book, or proceedings title in which the work appeared."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ScientificPublication_PublicationTitle .
+
+snsf:ScientificPublication_Publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_Publisher"@en ;
+    skos:definition "Publisher name of the scientific publication."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:publisher ;
+    skos:exactMatch reteSnsf:ScientificPublication_Publisher .
+
+snsf:ScientificPublication_Editor a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_Editor"@en ;
+    skos:definition "Editor names for edited books or proceedings volumes."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ScientificPublication_Editor .
+
+snsf:ScientificPublication_Volume a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_Volume"@en ;
+    skos:definition "Journal or series volume string."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ScientificPublication_Volume .
+
+snsf:ScientificPublication_IssueNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_IssueNumber"@en ;
+    skos:definition "Journal issue number string."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ScientificPublication_IssueNumber .
+
+snsf:ScientificPublication_FirstPageNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_FirstPageNumber"@en ;
+    skos:definition "Starting page number or article number."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ScientificPublication_FirstPageNumber .
+
+snsf:ScientificPublication_LastPageNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_LastPageNumber"@en ;
+    skos:definition "Ending page number."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ScientificPublication_LastPageNumber .
+
+snsf:ScientificPublication_ProceedingLocation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_ProceedingLocation"@en ;
+    skos:definition "Conference venue location for proceedings papers."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:ScientificPublication_ProceedingLocation .
+
+snsf:ScientificPublication_Abstract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ScientificPublication_Abstract"@en ;
+    skos:definition "Abstract text of the scientific publication output."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:exactMatch reteSnsf:ScientificPublication_Abstract .
+
+# --- OutputDataset Properties (output_data_datasets.csv) ---
+
+snsf:DataSetId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DataSetId"@en ;
+    skos:definition "UUID primary key of a dataset output row in output_data_datasets.csv."@en ;
+    rdfs:domain snsf:OutputDataset ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteSnsf:DataSetId .
+
+snsf:DataSet_Title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DataSet_Title"@en ;
+    skos:definition "Title of the reported research dataset."@en ;
+    rdfs:domain snsf:OutputDataset ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch reteSnsf:DataSet_Title .
+
+snsf:DataSet_Author a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DataSet_Author"@en ;
+    skos:definition "Creator/author names string on the reported research dataset."@en ;
+    rdfs:domain snsf:OutputDataset ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:DataSet_Author .
+
+snsf:DataSet_PersistentIdentifier_PID a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DataSet_PersistentIdentifier_PID"@en ;
+    skos:definition "Persistent identifier (DOI, Handle, Accession Number, or ARK) of the deposited dataset."@en ;
+    rdfs:domain snsf:OutputDataset ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier ;
+    skos:exactMatch reteSnsf:DataSet_PersistentIdentifier_PID ;
+    skos:closeMatch pulse:doi .
+
+snsf:DataSet_RepositoryName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DataSet_RepositoryName"@en ;
+    skos:definition "Name of the archive hosting the dataset (e.g. 'Zenodo', 'SWISSUbase', 'ETH Research Collection')."@en ;
+    rdfs:domain snsf:OutputDataset ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:DataSet_RepositoryName .
+
+snsf:DataSet_RepositoryLink a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DataSet_RepositoryLink"@en ;
+    skos:definition "URL pointing to the dataset landing page in its archive."@en ;
+    rdfs:domain snsf:OutputDataset ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteSnsf:DataSet_RepositoryLink .
+
+snsf:DataSet_PublicationDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DataSet_PublicationDate"@en ;
+    skos:definition "Publication date of the research dataset."@en ;
+    rdfs:domain snsf:OutputDataset ;
+    rdfs:subPropertyOf schema:datePublished ;
+    skos:exactMatch reteSnsf:DataSet_PublicationDate .
+
+snsf:DataSet_Abstract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DataSet_Abstract"@en ;
+    skos:definition "Description/abstract of the research dataset."@en ;
+    rdfs:domain snsf:OutputDataset ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:exactMatch reteSnsf:DataSet_Abstract .
+
+# --- OutputAcademicEvent Properties (output_data_academicevents.csv) ---
+
+snsf:AcademicEventId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "AcademicEventId"@en ;
+    skos:definition "UUID primary key of an academic event output row."@en ;
+    rdfs:domain snsf:OutputAcademicEvent ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteSnsf:AcademicEventId .
+
+snsf:AcademicEvent_Type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "AcademicEvent_Type"@en ;
+    skos:definition "Kind of academic event contribution (e.g. 'Talk', 'Poster', 'Conference organization')."@en ;
+    rdfs:domain snsf:OutputAcademicEvent ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:AcademicEvent_Type .
+
+snsf:AcademicEvent_Event a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "AcademicEvent_Event"@en ;
+    skos:definition "Name of the conference, workshop, or symposium."@en ;
+    rdfs:domain snsf:OutputAcademicEvent ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch reteSnsf:AcademicEvent_Event .
+
+snsf:AcademicEvent_ContributionTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "AcademicEvent_ContributionTitle"@en ;
+    skos:definition "Title of the talk, poster, or session delivered at the academic event."@en ;
+    rdfs:domain snsf:OutputAcademicEvent ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:AcademicEvent_ContributionTitle .
+
+snsf:AcademicEvent_Date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "AcademicEvent_Date"@en ;
+    skos:definition "Date of the academic event."@en ;
+    rdfs:domain snsf:OutputAcademicEvent ;
+    skos:exactMatch reteSnsf:AcademicEvent_Date .
+
+snsf:AcademicEvent_InvolvedPerson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "AcademicEvent_InvolvedPerson"@en ;
+    skos:definition "Names of grant team members involved in the academic event."@en ;
+    rdfs:domain snsf:OutputAcademicEvent ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:AcademicEvent_InvolvedPerson .
+
+snsf:AcademicEvent_Url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "AcademicEvent_Url"@en ;
+    skos:definition "Website URL of the academic event."@en ;
+    rdfs:domain snsf:OutputAcademicEvent ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteSnsf:AcademicEvent_Url .
+
+snsf:AcademicEvent_Place a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "AcademicEvent_Place"@en ;
+    skos:definition "Location (city/country) of the academic event."@en ;
+    rdfs:domain snsf:OutputAcademicEvent ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:AcademicEvent_Place .
+
+# --- OutputCollaboration Properties (output_data_collaborations.csv) ---
+
+snsf:CollaborationId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "CollaborationId"@en ;
+    skos:definition "UUID primary key of a collaboration output row."@en ;
+    rdfs:domain snsf:OutputCollaboration ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteSnsf:CollaborationId .
+
+snsf:Collaboration_ResearchGroup a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Collaboration_ResearchGroup"@en ;
+    skos:definition "Partner research group or institution name in output_data_collaborations.csv."@en ;
+    rdfs:domain snsf:OutputCollaboration ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:Collaboration_ResearchGroup .
+
+snsf:Collaboration_Type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Collaboration_Type"@en ;
+    skos:definition "Category of collaboration (e.g. 'Joint research', 'Exchange of personnel', 'Shared infrastructure')."@en ;
+    rdfs:domain snsf:OutputCollaboration ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:Collaboration_Type .
+
+snsf:Collaboration_Country a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Collaboration_Country"@en ;
+    skos:definition "Country of the collaborating partner research group."@en ;
+    rdfs:domain snsf:OutputCollaboration ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:Collaboration_Country ;
+    skos:closeMatch pulse:country .
+
+# --- OutputKnowledgeTransfer Properties (output_data_knowledgetransfer.csv) ---
+
+snsf:KnowledgeTransferEventId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "KnowledgeTransferEventId"@en ;
+    skos:definition "UUID primary key of a knowledge transfer event output row."@en ;
+    rdfs:domain snsf:OutputKnowledgeTransfer ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteSnsf:KnowledgeTransferEventId .
+
+snsf:KnowledgeTransferEvent_Type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "KnowledgeTransferEvent_Type"@en ;
+    skos:definition "Category of knowledge transfer event."@en ;
+    rdfs:domain snsf:OutputKnowledgeTransfer ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:KnowledgeTransferEvent_Type .
+
+snsf:KnowledgeTransferEvent_Event a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "KnowledgeTransferEvent_Event"@en ;
+    skos:definition "Title or name of the knowledge transfer event."@en ;
+    rdfs:domain snsf:OutputKnowledgeTransfer ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch reteSnsf:KnowledgeTransferEvent_Event .
+
+snsf:KnowledgeTransferEvent_Date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "KnowledgeTransferEvent_Date"@en ;
+    skos:definition "Date of the knowledge transfer event."@en ;
+    rdfs:domain snsf:OutputKnowledgeTransfer ;
+    skos:exactMatch reteSnsf:KnowledgeTransferEvent_Date .
+
+snsf:KnowledgeTransferEvent_InvolvedPerson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "KnowledgeTransferEvent_InvolvedPerson"@en ;
+    skos:definition "Grant researchers involved in the knowledge transfer activity."@en ;
+    rdfs:domain snsf:OutputKnowledgeTransfer ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:KnowledgeTransferEvent_InvolvedPerson .
+
+snsf:KnowledgeTransferEvent_Url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "KnowledgeTransferEvent_Url"@en ;
+    skos:definition "External URL describing the knowledge transfer event."@en ;
+    rdfs:domain snsf:OutputKnowledgeTransfer ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteSnsf:KnowledgeTransferEvent_Url .
+
+snsf:KnowledgeTransferEvent_Place a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "KnowledgeTransferEvent_Place"@en ;
+    skos:definition "Place where the knowledge transfer event occurred."@en ;
+    rdfs:domain snsf:OutputKnowledgeTransfer ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:KnowledgeTransferEvent_Place .
+
+snsf:KnowledgeTransferEvent_TargetGroup a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "KnowledgeTransferEvent_TargetGroup"@en ;
+    skos:definition "Intended practitioner, industry, policy, or educational target audience."@en ;
+    rdfs:domain snsf:OutputKnowledgeTransfer ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:KnowledgeTransferEvent_TargetGroup .
+
+# --- OutputPublicCommunication Properties (output_data_publiccommunications.csv) ---
+
+snsf:PublicCommunicationId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "PublicCommunicationId"@en ;
+    skos:definition "UUID primary key of a public communication output row."@en ;
+    rdfs:domain snsf:OutputPublicCommunication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteSnsf:PublicCommunicationId .
+
+snsf:PublicCommunication_Type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "PublicCommunication_Type"@en ;
+    skos:definition "Medium/type of public science communication (e.g. 'Press article', 'Radio/TV', 'Exhibition', 'Social media')."@en ;
+    rdfs:domain snsf:OutputPublicCommunication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:PublicCommunication_Type .
+
+snsf:PublicCommunication_Title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "PublicCommunication_Title"@en ;
+    skos:definition "Title of the public communication piece or outreach activity."@en ;
+    rdfs:domain snsf:OutputPublicCommunication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch reteSnsf:PublicCommunication_Title .
+
+snsf:PublicCommunication_Description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "PublicCommunication_Description"@en ;
+    skos:definition "Summary description of the public communication output."@en ;
+    rdfs:domain snsf:OutputPublicCommunication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:exactMatch reteSnsf:PublicCommunication_Description .
+
+snsf:PublicCommunication_Year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "PublicCommunication_Year"@en ;
+    skos:definition "Calendar year of the public communication activity."@en ;
+    rdfs:domain snsf:OutputPublicCommunication ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteSnsf:PublicCommunication_Year .
+
+snsf:PublicCommunication_Url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "PublicCommunication_Url"@en ;
+    skos:definition "URL of the media article, broadcast, or outreach webpage."@en ;
+    rdfs:domain snsf:OutputPublicCommunication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteSnsf:PublicCommunication_Url .
+
+snsf:PublicCommunication_Region a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "PublicCommunication_Region"@en ;
+    skos:definition "Geographic reach of the communication (e.g. 'Regional', 'National', 'International')."@en ;
+    rdfs:domain snsf:OutputPublicCommunication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:PublicCommunication_Region .
+
+# --- OutputUseInspired Properties (output_data_useinspired.csv) ---
+
+snsf:UseInspiredId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "UseInspiredId"@en ;
+    skos:definition "UUID primary key of a use-inspired output row in output_data_useinspired.csv."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteSnsf:UseInspiredId .
+
+snsf:UseInspired_Type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "UseInspired_Type"@en ;
+    skos:definition "Kind of use-inspired output (e.g. 'Patent', 'Start-up / Spin-off', 'License', 'Software / Prototype')."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:UseInspired_Type .
+
+snsf:UseInspired_Title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "UseInspired_Title"@en ;
+    skos:definition "Title of the patent, spin-off, license, or use-inspired result."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch reteSnsf:UseInspired_Title .
+
+snsf:UseInspired_Url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "UseInspired_Url"@en ;
+    skos:definition "URL referencing the patent record, startup website, or product."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteSnsf:UseInspired_Url .
+
+snsf:UseInspired_Year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "UseInspired_Year"@en ;
+    skos:definition "Calendar year of the use-inspired output."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteSnsf:UseInspired_Year .
+
+snsf:UseInspired_PriorityDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "UseInspired_PriorityDate"@en ;
+    skos:definition "Patent filing priority date."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    skos:exactMatch reteSnsf:UseInspired_PriorityDate .
+
+snsf:UseInspired_PatentNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "UseInspired_PatentNumber"@en ;
+    skos:definition "Official patent application or publication number."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:UseInspired_PatentNumber .
+
+snsf:UseInspired_PatentStatus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "UseInspired_PatentStatus"@en ;
+    skos:definition "Patent examination/grant status (e.g. 'Filed', 'Granted')."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:UseInspired_PatentStatus .
+
+snsf:UseInspired_PatentDecisionDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "UseInspired_PatentDecisionDate"@en ;
+    skos:definition "Date of the patent grant or decision."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    skos:exactMatch reteSnsf:UseInspired_PatentDecisionDate .
+
+snsf:UseInspired_Inventor a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "UseInspired_Inventor"@en ;
+    skos:definition "Named inventors on a reported patent output."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:UseInspired_Inventor .
+
+snsf:UseInspired_Owner a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "UseInspired_Owner"@en ;
+    skos:definition "Assignee or legal owner of the patent, license, or IP."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:UseInspired_Owner .
+
+snsf:UseInspired_PatentOwnerDescription a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "UseInspired_PatentOwnerDescription"@en ;
+    skos:definition "Additional description of the patent owner/assignee."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:UseInspired_PatentOwnerDescription .
+
+snsf:UseInspired_Comment a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "UseInspired_Comment"@en ;
+    skos:definition "Free-text remark on the use-inspired output."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:UseInspired_Comment .
+
+snsf:UseInspired_ReviewerActivityType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "UseInspired_ReviewerActivityType"@en ;
+    skos:definition "Expert panel or advisory/review activity type."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:UseInspired_ReviewerActivityType .
+
+snsf:UseInspired_LicenseType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "UseInspired_LicenseType"@en ;
+    skos:definition "Commercial or open-source license category for licensed outputs."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSnsf:UseInspired_LicenseType .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — SNSF Data Portal Controlled Values
+# ---------------------------------------------------------
+
+snsf:GrantStateEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SNSF Grant State Enumeration"@en ;
+    skos:definition "Controlled lifecycle values of snsf:State in grants_with_abstracts.csv."@en .
+
+snsf:state_Ongoing a snsf:GrantStateEnumeration, skos:Concept ;
+    skos:prefLabel "Ongoing"@en ; skos:notation "Ongoing" ; skos:definition "Active grant currently within its funding period."@en .
+snsf:state_Completed a snsf:GrantStateEnumeration, skos:Concept ;
+    skos:prefLabel "Completed"@en ; skos:notation "Completed" ; skos:definition "Concluded grant whose funding period has ended."@en .
+snsf:state_Approved a snsf:GrantStateEnumeration, skos:Concept ;
+    skos:prefLabel "Approved"@en ; skos:notation "Approved" ; skos:definition "Approved grant scheduled to start."@en .
+snsf:state_Terminated a snsf:GrantStateEnumeration, skos:Concept ;
+    skos:prefLabel "Terminated"@en ; skos:notation "Terminated" ; skos:definition "Grant terminated prior to its scheduled completion."@en .
+
+snsf:FundingInstrumentLevel1Enumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SNSF Funding Instrument Level 1 Enumeration"@en ;
+    skos:definition "Top-level funding portfolio categories of snsf:FundingInstrumentLevel1."@en .
+
+snsf:instrument_Projects a snsf:FundingInstrumentLevel1Enumeration, skos:Concept ;
+    skos:prefLabel "Projects"@en ; skos:notation "Projects" ; skos:definition "Investigator-initiated project funding."@en .
+snsf:instrument_Careers a snsf:FundingInstrumentLevel1Enumeration, skos:Concept ;
+    skos:prefLabel "Careers"@en ; skos:notation "Careers" ; skos:definition "Fellowships and career grants (Ambizione, Postdoc.Mobility, Eccellenza, Starting Grants)."@en .
+snsf:instrument_Programmes a snsf:FundingInstrumentLevel1Enumeration, skos:Concept ;
+    skos:prefLabel "Programmes"@en ; skos:notation "Programmes" ; skos:definition "Thematic programmes, NCCRs, NRPs, and Sinergia consortia."@en .
+snsf:instrument_Infrastructure a snsf:FundingInstrumentLevel1Enumeration, skos:Concept ;
+    skos:prefLabel "Infrastructure"@en ; skos:notation "Infrastructure" ; skos:definition "Research infrastructure and equipment grants."@en .
+snsf:instrument_ScienceCommunication a snsf:FundingInstrumentLevel1Enumeration, skos:Concept ;
+    skos:prefLabel "Science communication"@en ; skos:notation "Science communication" ; skos:definition "Agora and public science communication grants."@en .
+
+snsf:PersonGrantRoleEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SNSF Person Grant Role Enumeration"@en ;
+    skos:definition "Participation roles linking an SNSF Person to GrantNumber columns in persons.csv."@en .
+
+snsf:role_responsible_applicant a snsf:PersonGrantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "Responsible Applicant"@en ; skos:notation "responsible_applicant" ; skos:definition "Lead principal investigator (ResponsibleApplicantGrantNumber)."@en .
+snsf:role_co_applicant a snsf:PersonGrantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "Co-Applicant"@en ; skos:notation "co_applicant" ; skos:definition "Co-principal investigator (CoApplicantGrantNumber)."@en .
+snsf:role_project_partner a snsf:PersonGrantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "Project Partner"@en ; skos:notation "project_partner" ; skos:definition "Collaborating project partner contributing specific services/expertise (ProjectPartnerGrantNumber)."@en .
+snsf:role_practice_partner a snsf:PersonGrantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "Practice Partner"@en ; skos:notation "practice_partner" ; skos:definition "Non-academic practice/application partner (PracticePartnerGrantNumber)."@en .
+snsf:role_employee a snsf:PersonGrantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "Employee"@en ; skos:notation "employee" ; skos:definition "Doctoral student, postdoc, or staff researcher funded by the grant (EmployeeGrantNumber)."@en .
+snsf:role_contact_person a snsf:PersonGrantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "Contact Person"@en ; skos:notation "contact_person" ; skos:definition "Administrative or scientific contact person (ContactPersonGrantNumber)."@en .
+snsf:role_applicant_abroad a snsf:PersonGrantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "Applicant Abroad"@en ; skos:notation "applicant_abroad" ; skos:definition "International co-applicant based outside Switzerland (ApplicantAbroadGrantNumber)."@en .
+
+snsf:ResearchInstitutionTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SNSF Research Institution Type Enumeration"@en ;
+    skos:definition "Wire values of snsf:ResearchInstitutionType on Grant, Person, and Institute."@en ;
+    skos:closeMatch pulse:OrganizationTypeEnumeration .
+
+snsf:inst_ETHDomain a snsf:ResearchInstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ETH Domain"@en ; skos:notation "ETH Domain" ; skos:definition "ETH Zurich, EPFL, PSI, WSL, Empa, and Eawag."@en ;
+    skos:closeMatch pulse:University, pulse:ResearchInstitution .
+snsf:inst_CantonalUniversity a snsf:ResearchInstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Cantonal university"@en ; skos:notation "Cantonal university" ; skos:definition "Swiss cantonal university."@en ;
+    skos:exactMatch pulse:University .
+snsf:inst_UAS a snsf:ResearchInstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "University of applied sciences"@en ; skos:notation "University of applied sciences" ; skos:definition "Swiss university of applied sciences (Fachhochschule / HES)."@en ;
+    skos:closeMatch pulse:University .
+snsf:inst_UTE a snsf:ResearchInstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "University of teacher education"@en ; skos:notation "University of teacher education" ; skos:definition "Swiss university of teacher education (PH / HEP)."@en ;
+    skos:closeMatch pulse:University .
+snsf:inst_OtherResearch a snsf:ResearchInstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Other research institution"@en ; skos:notation "Other research institution" ; skos:definition "Independent research institute or national research center."@en ;
+    skos:exactMatch pulse:ResearchInstitution .
+
+snsf:PublicationOpenAccessStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SNSF Publication Open Access Status Enumeration"@en ;
+    skos:definition "Wire values of snsf:ScientificPublication_OpenAccessStatus in output_data_scientific_publications.csv."@en ;
+    skos:closeMatch pulse:AccessRightEnumeration .
+
+snsf:oa_gold a snsf:PublicationOpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "gold"@en ; skos:notation "gold" ; skos:definition "Published in a pure Open Access venue."@en ;
+    skos:closeMatch pulse:OpenAccess .
+snsf:oa_green a snsf:PublicationOpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "green"@en ; skos:notation "green" ; skos:definition "Self-archived Open Access manuscript in an institutional or disciplinary repository."@en ;
+    skos:closeMatch pulse:OpenAccess .
+snsf:oa_hybrid a snsf:PublicationOpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "hybrid"@en ; skos:notation "hybrid" ; skos:definition "Open Access article in a subscription journal."@en ;
+    skos:closeMatch pulse:OpenAccess .
+snsf:oa_closed a snsf:PublicationOpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "closed"@en ; skos:notation "closed" ; skos:definition "Not openly accessible."@en ;
+    skos:exactMatch pulse:ClosedAccess .
+snsf:oa_other a snsf:PublicationOpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ; skos:notation "other" ; skos:definition "Other or unclassified Open Access status."@en .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — SNSF Data Portal (data.snf.ch)
+# ---------------------------------------------------------
+# Open shapes (sh:closed false, zero sh:minCount) validating verbatim
+# SNSF Data Portal CSV/JSON records wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/snsf#"}}
+
+snsf:GrantShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:Grant ;
+    sh:closed false ;
+    rdfs:label "SNSF Grant Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim grants_with_abstracts.csv rows and SNSF Portal Grant payloads."@en ;
+    sh:property [
+        sh:path snsf:GrantNumber ;
+        sh:name "GrantNumber" ;
+        sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path snsf:GrantNumberString ; sh:name "GrantNumberString" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:Title ; sh:name "Title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:TitleEnglish ; sh:name "TitleEnglish" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ResponsibleApplicantName ; sh:name "ResponsibleApplicantName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:FundingInstrumentPublished ; sh:name "FundingInstrumentPublished" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:FundingInstrumentReporting ; sh:name "FundingInstrumentReporting" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:FundingInstrumentLevel1 ; sh:name "FundingInstrumentLevel1" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:Institute ; sh:name "Institute" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:InstituteCity ; sh:name "InstituteCity" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:InstituteCountry ; sh:name "InstituteCountry" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ResearchInstitution ; sh:name "ResearchInstitution" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ResearchInstitutionType ; sh:name "ResearchInstitutionType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:MainDiscipline ; sh:name "MainDiscipline" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:MainDisciplineNumber ; sh:name "MainDisciplineNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:MainDiscipline_Level1 ; sh:name "MainDiscipline_Level1" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:MainDiscipline_Level2 ; sh:name "MainDiscipline_Level2" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:AllDisciplines ; sh:name "AllDisciplines" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:MainFieldOfResearch ; sh:name "MainFieldOfResearch" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:MainFieldOfResearch_LevelA ; sh:name "MainFieldOfResearch_LevelA" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:MainFieldOfResearch_LevelB ; sh:name "MainFieldOfResearch_LevelB" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:AllFieldOfResearchs ; sh:name "AllFieldOfResearchs" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path snsf:EffectiveGrantStartDate ;
+        sh:name "EffectiveGrantStartDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:EffectiveGrantEndDate ;
+        sh:name "EffectiveGrantEndDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:AmountGrantedAllSets ;
+        sh:name "AmountGrantedAllSets" ;
+        sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path snsf:Keywords ; sh:name "Keywords" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:Abstract ; sh:name "Abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LaySummaryLead_En ; sh:name "LaySummaryLead_En" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LaySummary_En ; sh:name "LaySummary_En" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LaySummaryLead_De ; sh:name "LaySummaryLead_De" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LaySummary_De ; sh:name "LaySummary_De" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LaySummaryLead_Fr ; sh:name "LaySummaryLead_Fr" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LaySummary_Fr ; sh:name "LaySummary_Fr" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LaySummaryLead_It ; sh:name "LaySummaryLead_It" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LaySummary_It ; sh:name "LaySummary_It" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:State ; sh:name "State" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:CallFullTitle ; sh:name "CallFullTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path snsf:CallEndDate ;
+        sh:name "CallEndDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path snsf:CallDecisionYear ; sh:name "CallDecisionYear" ; sh:datatype xsd:integer ; sh:maxCount 1 ] .
+
+snsf:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:Person ;
+    sh:closed false ;
+    rdfs:label "SNSF Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim persons.csv rows."@en ;
+    sh:property [ sh:path snsf:PersonNumber ; sh:name "PersonNumber" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:FirstName ; sh:name "FirstName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:LastName ; sh:name "LastName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:Institute ; sh:name "Institute" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:InstitutePlace ; sh:name "InstitutePlace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:InstituteCountry ; sh:name "InstituteCountry" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ResearchInstitution ; sh:name "ResearchInstitution" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ResearchInstitutionType ; sh:name "ResearchInstitutionType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ORCID ; sh:name "ORCID" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ResponsibleApplicantGrantNumber ; sh:name "ResponsibleApplicantGrantNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ] ;
+    sh:property [ sh:path snsf:CoApplicantGrantNumber ; sh:name "CoApplicantGrantNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ] ;
+    sh:property [ sh:path snsf:ProjectPartnerGrantNumber ; sh:name "ProjectPartnerGrantNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ] ;
+    sh:property [ sh:path snsf:PracticePartnerGrantNumber ; sh:name "PracticePartnerGrantNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ] ;
+    sh:property [ sh:path snsf:EmployeeGrantNumber ; sh:name "EmployeeGrantNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ] ;
+    sh:property [ sh:path snsf:ContactPersonGrantNumber ; sh:name "ContactPersonGrantNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ] ;
+    sh:property [ sh:path snsf:ApplicantAbroadGrantNumber ; sh:name "ApplicantAbroadGrantNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ] ;
+    sh:property [ sh:path snsf:Person_Grant_Discipline ; sh:name "Person_Grant_Discipline" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:Person_Grant_Keywords ; sh:name "Person_Grant_Keywords" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+snsf:InstituteShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:Institute ;
+    sh:closed false ;
+    rdfs:label "SNSF Institute Shape"@en ;
+    rdfs:comment "Open SHACL shape validating SNSF host institute and research institution entities."@en ;
+    sh:property [ sh:path snsf:Institute ; sh:name "Institute" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:InstituteCity ; sh:name "InstituteCity" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:InstitutePlace ; sh:name "InstitutePlace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:InstituteCountry ; sh:name "InstituteCountry" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ResearchInstitution ; sh:name "ResearchInstitution" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ResearchInstitutionType ; sh:name "ResearchInstitutionType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:RORId ; sh:name "RORId" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+snsf:DisciplineShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:Discipline ;
+    sh:closed false ;
+    rdfs:label "SNSF Discipline Shape"@en ;
+    rdfs:comment "Open SHACL shape validating SNF_field_of_research_disciplines.csv entries."@en ;
+    sh:property [ sh:path snsf:MappingDirection ; sh:name "MappingDirection" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:FieldOfResearchNumber ; sh:name "FieldOfResearchNumber" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:FieldOfResearch ; sh:name "FieldOfResearch" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:SnfDisciplineNumber ; sh:name "SnfDisciplineNumber" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:SnfDiscipline ; sh:name "SnfDiscipline" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+snsf:OutputPublicationShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputPublication ;
+    sh:closed false ;
+    rdfs:label "SNSF OutputPublication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim output_data_scientific_publications.csv rows."@en ;
+    sh:property [ sh:path snsf:ScientificPublicationId ; sh:name "ScientificPublicationId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:GrantNumber ; sh:name "GrantNumber" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_PeerReviewStatus ; sh:name "ScientificPublication_PeerReviewStatus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Type ; sh:name "ScientificPublication_Type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Title ; sh:name "ScientificPublication_Title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Author ; sh:name "ScientificPublication_Author" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_State ; sh:name "ScientificPublication_State" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Year ; sh:name "ScientificPublication_Year" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_ISBN ; sh:name "ScientificPublication_ISBN" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_DOI ; sh:name "ScientificPublication_DOI" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_ImportSource ; sh:name "ScientificPublication_ImportSource" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_OpenAccessStatusYesNo ; sh:name "ScientificPublication_OpenAccessStatusYesNo" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:boolean ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_OpenAccessStatus ; sh:name "ScientificPublication_OpenAccessStatus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Url ; sh:name "ScientificPublication_Url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_PublicationTitle ; sh:name "ScientificPublication_PublicationTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Publisher ; sh:name "ScientificPublication_Publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Editor ; sh:name "ScientificPublication_Editor" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Volume ; sh:name "ScientificPublication_Volume" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_IssueNumber ; sh:name "ScientificPublication_IssueNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_FirstPageNumber ; sh:name "ScientificPublication_FirstPageNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_LastPageNumber ; sh:name "ScientificPublication_LastPageNumber" ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_ProceedingLocation ; sh:name "ScientificPublication_ProceedingLocation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:ScientificPublication_Abstract ; sh:name "ScientificPublication_Abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+snsf:OutputDatasetShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputDataset ;
+    sh:closed false ;
+    rdfs:label "SNSF OutputDataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim output_data_datasets.csv rows."@en ;
+    sh:property [ sh:path snsf:DataSetId ; sh:name "DataSetId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:GrantNumber ; sh:name "GrantNumber" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:DataSet_Title ; sh:name "DataSet_Title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:DataSet_Author ; sh:name "DataSet_Author" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:DataSet_PersistentIdentifier_PID ; sh:name "DataSet_PersistentIdentifier_PID" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:DataSet_RepositoryName ; sh:name "DataSet_RepositoryName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:DataSet_RepositoryLink ; sh:name "DataSet_RepositoryLink" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path snsf:DataSet_PublicationDate ;
+        sh:name "DataSet_PublicationDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path snsf:DataSet_Abstract ; sh:name "DataSet_Abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+snsf:OutputAcademicEventShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputAcademicEvent ;
+    sh:closed false ;
+    rdfs:label "SNSF OutputAcademicEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim output_data_academicevents.csv rows."@en ;
+    sh:property [ sh:path snsf:AcademicEventId ; sh:name "AcademicEventId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:GrantNumber ; sh:name "GrantNumber" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:AcademicEvent_Type ; sh:name "AcademicEvent_Type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:AcademicEvent_Event ; sh:name "AcademicEvent_Event" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:AcademicEvent_ContributionTitle ; sh:name "AcademicEvent_ContributionTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path snsf:AcademicEvent_Date ;
+        sh:name "AcademicEvent_Date" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path snsf:AcademicEvent_InvolvedPerson ; sh:name "AcademicEvent_InvolvedPerson" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:AcademicEvent_Url ; sh:name "AcademicEvent_Url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:AcademicEvent_Place ; sh:name "AcademicEvent_Place" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+snsf:OutputCollaborationShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputCollaboration ;
+    sh:closed false ;
+    rdfs:label "SNSF OutputCollaboration Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim output_data_collaborations.csv rows."@en ;
+    sh:property [ sh:path snsf:CollaborationId ; sh:name "CollaborationId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:GrantNumber ; sh:name "GrantNumber" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:Collaboration_ResearchGroup ; sh:name "Collaboration_ResearchGroup" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:Collaboration_Type ; sh:name "Collaboration_Type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:Collaboration_Country ; sh:name "Collaboration_Country" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path snsf:EffectiveGrantStartDate ;
+        sh:name "EffectiveGrantStartDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:EffectiveGrantEndDate ;
+        sh:name "EffectiveGrantEndDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] .
+
+snsf:OutputKnowledgeTransferShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputKnowledgeTransfer ;
+    sh:closed false ;
+    rdfs:label "SNSF OutputKnowledgeTransfer Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim output_data_knowledgetransfer.csv rows."@en ;
+    sh:property [ sh:path snsf:KnowledgeTransferEventId ; sh:name "KnowledgeTransferEventId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:GrantNumber ; sh:name "GrantNumber" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:KnowledgeTransferEvent_Type ; sh:name "KnowledgeTransferEvent_Type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:KnowledgeTransferEvent_Event ; sh:name "KnowledgeTransferEvent_Event" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path snsf:KnowledgeTransferEvent_Date ;
+        sh:name "KnowledgeTransferEvent_Date" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path snsf:KnowledgeTransferEvent_InvolvedPerson ; sh:name "KnowledgeTransferEvent_InvolvedPerson" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:KnowledgeTransferEvent_Url ; sh:name "KnowledgeTransferEvent_Url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:KnowledgeTransferEvent_Place ; sh:name "KnowledgeTransferEvent_Place" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:KnowledgeTransferEvent_TargetGroup ; sh:name "KnowledgeTransferEvent_TargetGroup" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+snsf:OutputPublicCommunicationShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputPublicCommunication ;
+    sh:closed false ;
+    rdfs:label "SNSF OutputPublicCommunication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim output_data_publiccommunications.csv rows."@en ;
+    sh:property [ sh:path snsf:PublicCommunicationId ; sh:name "PublicCommunicationId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:GrantNumber ; sh:name "GrantNumber" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:PublicCommunication_Type ; sh:name "PublicCommunication_Type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:PublicCommunication_Title ; sh:name "PublicCommunication_Title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:PublicCommunication_Description ; sh:name "PublicCommunication_Description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:PublicCommunication_Year ; sh:name "PublicCommunication_Year" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:PublicCommunication_Url ; sh:name "PublicCommunication_Url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:PublicCommunication_Region ; sh:name "PublicCommunication_Region" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+snsf:OutputUseInspiredShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputUseInspired ;
+    sh:closed false ;
+    rdfs:label "SNSF OutputUseInspired Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim output_data_useinspired.csv rows."@en ;
+    sh:property [ sh:path snsf:UseInspiredId ; sh:name "UseInspiredId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:GrantNumber ; sh:name "GrantNumber" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_Type ; sh:name "UseInspired_Type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_Title ; sh:name "UseInspired_Title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_Url ; sh:name "UseInspired_Url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_Year ; sh:name "UseInspired_Year" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path snsf:UseInspired_PriorityDate ;
+        sh:name "UseInspired_PriorityDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path snsf:UseInspired_PatentNumber ; sh:name "UseInspired_PatentNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_PatentStatus ; sh:name "UseInspired_PatentStatus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path snsf:UseInspired_PatentDecisionDate ;
+        sh:name "UseInspired_PatentDecisionDate" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path snsf:UseInspired_Inventor ; sh:name "UseInspired_Inventor" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_Owner ; sh:name "UseInspired_Owner" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_PatentOwnerDescription ; sh:name "UseInspired_PatentOwnerDescription" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_Comment ; sh:name "UseInspired_Comment" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_ReviewerActivityType ; sh:name "UseInspired_ReviewerActivityType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path snsf:UseInspired_LicenseType ; sh:name "UseInspired_LicenseType" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

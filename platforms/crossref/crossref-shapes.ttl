@@ -1,0 +1,541 @@
+@prefix crossRef: <https://openpulse.science/ontology/platforms/crossref#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Crossref REST API v1 & Public Data File Wire Schema
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, devoid of sh:minCount) so raw
+# upstream payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/crossref#"}}
+# validate directly with zero key renaming.
+
+crossRef:WorkShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Work ;
+    sh:closed false ;
+    rdfs:label "Crossref Work Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim Crossref REST GET /works/{doi} message payloads and Public Data File work objects."@en ;
+    sh:property [ sh:path crossRef:DOI ; sh:name "DOI" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:URL ; sh:name "URL" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:subtype ; sh:name "subtype" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:prefix ; sh:name "prefix" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:member ; sh:name "member" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:score ;
+        sh:name "score" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path crossRef:title ; sh:name "title" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:subtitle ; sh:name "subtitle" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:short-title ; sh:name "short-title" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:original-title ; sh:name "original-title" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:group-title ; sh:name "group-title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:container-title ; sh:name "container-title" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:short-container-title ; sh:name "short-container-title" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:publisher-location ; sh:name "publisher-location" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:volume ; sh:name "volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:issue ; sh:name "issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:page ; sh:name "page" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:article-number ; sh:name "article-number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:edition-number ; sh:name "edition-number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:part-number ; sh:name "part-number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:published ;
+        sh:name "published" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:published-print ;
+        sh:name "published-print" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:published-online ;
+        sh:name "published-online" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:published-other ;
+        sh:name "published-other" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:issued ;
+        sh:name "issued" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:accepted ;
+        sh:name "accepted" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:approved ;
+        sh:name "approved" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:posted ;
+        sh:name "posted" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:deposited ;
+        sh:name "deposited" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:indexed ;
+        sh:name "indexed" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:created ;
+        sh:name "created" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:content-created ;
+        sh:name "content-created" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:content-updated ;
+        sh:name "content-updated" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:author ;
+        sh:name "author" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:ContributorShape
+    ] ;
+    sh:property [
+        sh:path crossRef:editor ;
+        sh:name "editor" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:ContributorShape
+    ] ;
+    sh:property [
+        sh:path crossRef:chair ;
+        sh:name "chair" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:ContributorShape
+    ] ;
+    sh:property [
+        sh:path crossRef:translator ;
+        sh:name "translator" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:ContributorShape
+    ] ;
+    sh:property [
+        sh:path crossRef:institution ;
+        sh:name "institution" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:AffiliationShape
+    ] ;
+    sh:property [
+        sh:path crossRef:funder ;
+        sh:name "funder" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:FunderShape
+    ] ;
+    sh:property [ sh:path crossRef:ISSN ; sh:name "ISSN" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path crossRef:issn-type ;
+        sh:name "issn-type" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:TypedIdentifierShape
+    ] ;
+    sh:property [ sh:path crossRef:ISBN ; sh:name "ISBN" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path crossRef:isbn-type ;
+        sh:name "isbn-type" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:TypedIdentifierShape
+    ] ;
+    sh:property [ sh:path crossRef:subject ; sh:name "subject" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:abstract ; sh:name "abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:license ;
+        sh:name "license" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:LicenseShape
+    ] ;
+    sh:property [
+        sh:path crossRef:reference ;
+        sh:name "reference" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:ReferenceShape
+    ] ;
+    sh:property [ sh:path crossRef:reference-count ; sh:name "reference-count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:references-count ; sh:name "references-count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:is-referenced-by-count ; sh:name "is-referenced-by-count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:relation ; sh:name "relation" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:link ;
+        sh:name "link" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:LinkShape
+    ] ;
+    sh:property [
+        sh:path crossRef:resource ;
+        sh:name "resource" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:ResourceLinksShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path crossRef:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:archive ; sh:name "archive" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:alternative-id ; sh:name "alternative-id" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:aliases ; sh:name "aliases" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:update-policy ; sh:name "update-policy" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:update-to ;
+        sh:name "update-to" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:UpdateShape
+    ] ;
+    sh:property [
+        sh:path crossRef:updated-by ;
+        sh:name "updated-by" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:UpdateShape
+    ] ;
+    sh:property [
+        sh:path crossRef:assertion ;
+        sh:name "assertion" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:AssertionShape
+    ] ;
+    sh:property [
+        sh:path crossRef:content-domain ;
+        sh:name "content-domain" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:ContentDomainShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:clinical-trial-number ;
+        sh:name "clinical-trial-number" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:ClinicalTrialNumberShape
+    ] ;
+    sh:property [
+        sh:path crossRef:event ;
+        sh:name "event" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:EventShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:journal-issue ;
+        sh:name "journal-issue" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:JournalIssueShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path crossRef:standards-body ; sh:name "standards-body" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:free-to-read ; sh:name "free-to-read" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+crossRef:ContributorShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Contributor ;
+    sh:closed false ;
+    rdfs:label "Crossref Contributor Shape"@en ;
+    rdfs:comment "Open SHACL shape validating author[], editor[], chair[], and translator[] items."@en ;
+    sh:property [ sh:path crossRef:given ; sh:name "given" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:family ; sh:name "family" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:suffix ; sh:name "suffix" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:ORCID ; sh:name "ORCID" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:authenticated-orcid ; sh:name "authenticated-orcid" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:sequence ; sh:name "sequence" ; sh:datatype xsd:string ; sh:in ( "first" "additional" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:affiliation ;
+        sh:name "affiliation" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:AffiliationShape
+    ] .
+
+crossRef:AffiliationShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Affiliation ;
+    sh:closed false ;
+    rdfs:label "Crossref Affiliation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating contributor.affiliation[] and work.institution[] items."@en ;
+    sh:property [ sh:path crossRef:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:place ; sh:name "place" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:department ; sh:name "department" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:acronym ; sh:name "acronym" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path crossRef:id ;
+        sh:name "id" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:AffiliationIdentifierShape
+    ] .
+
+crossRef:AffiliationIdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:AffiliationIdentifier ;
+    sh:closed false ;
+    rdfs:label "Crossref AffiliationIdentifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested affiliation.id[] and funder.id[] items."@en ;
+    sh:property [ sh:path crossRef:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:id-type ; sh:name "id-type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:asserted-by ; sh:name "asserted-by" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+crossRef:FunderShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Funder ;
+    sh:closed false ;
+    rdfs:label "Crossref Funder Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.funder[] entries."@en ;
+    sh:property [ sh:path crossRef:DOI ; sh:name "DOI" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:doi-asserted-by ; sh:name "doi-asserted-by" ; sh:datatype xsd:string ; sh:in ( "crossref" "publisher" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:award ; sh:name "award" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path crossRef:id ;
+        sh:name "id" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:AffiliationIdentifierShape
+    ] .
+
+crossRef:AssertionShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Assertion ;
+    sh:closed false ;
+    rdfs:label "Crossref Assertion Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Crossmark work.assertion[] entries."@en ;
+    sh:property [ sh:path crossRef:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:URL ; sh:name "URL" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:order ; sh:name "order" ; sh:datatype xsd:integer ; sh:maxCount 1 ] .
+
+crossRef:LicenseShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:License ;
+    sh:closed false ;
+    rdfs:label "Crossref License Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.license[] items."@en ;
+    sh:property [ sh:path crossRef:URL ; sh:name "URL" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:start ;
+        sh:name "start" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path crossRef:delay-in-days ; sh:name "delay-in-days" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:content-version ; sh:name "content-version" ; sh:datatype xsd:string ; sh:in ( "vor" "am" "tdm" "unspecified" ) ; sh:maxCount 1 ] .
+
+crossRef:ReferenceShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Reference ;
+    sh:closed false ;
+    rdfs:label "Crossref Reference Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.reference[] outbound citation items."@en ;
+    sh:property [ sh:path crossRef:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:DOI ; sh:name "DOI" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:doi-asserted-by ; sh:name "doi-asserted-by" ; sh:datatype xsd:string ; sh:in ( "crossref" "publisher" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:ISSN ; sh:name "ISSN" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:issn-type ; sh:name "issn-type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:ISBN ; sh:name "ISBN" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:isbn-type ; sh:name "isbn-type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:issue ; sh:name "issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:first-page ; sh:name "first-page" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:volume ; sh:name "volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:edition ; sh:name "edition" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:component ; sh:name "component" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:standard-designator ; sh:name "standard-designator" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:standards-body ; sh:name "standards-body" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:author ; sh:name "author" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:year ; sh:name "year" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:unstructured ; sh:name "unstructured" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:journal-title ; sh:name "journal-title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:article-title ; sh:name "article-title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:series-title ; sh:name "series-title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:volume-title ; sh:name "volume-title" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+crossRef:LinkShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Link ;
+    sh:closed false ;
+    rdfs:label "Crossref Link Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.link[] full-text / TDM links."@en ;
+    sh:property [ sh:path crossRef:URL ; sh:name "URL" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:content-type ; sh:name "content-type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:content-version ; sh:name "content-version" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:intended-application ; sh:name "intended-application" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+crossRef:DatePartsShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:DateParts ;
+    sh:closed false ;
+    rdfs:label "Crossref DateParts Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Crossref partial-date objects."@en ;
+    sh:property [ sh:path crossRef:date-parts ; sh:name "date-parts" ; sh:datatype xsd:integer ] ;
+    sh:property [
+        sh:path crossRef:date-time ;
+        sh:name "date-time" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path crossRef:timestamp ; sh:name "timestamp" ; sh:datatype xsd:integer ; sh:maxCount 1 ] .
+
+crossRef:ClinicalTrialNumberShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:ClinicalTrialNumber ;
+    sh:closed false ;
+    rdfs:label "Crossref ClinicalTrialNumber Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.clinical-trial-number[] entries."@en ;
+    sh:property [ sh:path crossRef:clinical-trial-number ; sh:name "clinical-trial-number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:registry ; sh:name "registry" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+crossRef:TypedIdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:TypedIdentifier ;
+    sh:closed false ;
+    rdfs:label "Crossref TypedIdentifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating issn-type[] and isbn-type[] items."@en ;
+    sh:property [ sh:path crossRef:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:type ; sh:name "type" ; sh:datatype xsd:string ; sh:in ( "print" "electronic" "linking" ) ; sh:maxCount 1 ] .
+
+crossRef:UpdateShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Update ;
+    sh:closed false ;
+    rdfs:label "Crossref Update Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Crossmark update-to[] and updated-by[] items."@en ;
+    sh:property [ sh:path crossRef:DOI ; sh:name "DOI" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:updated ;
+        sh:name "updated" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] .
+
+crossRef:ContentDomainShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:ContentDomain ;
+    sh:closed false ;
+    rdfs:label "Crossref ContentDomain Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Crossmark content-domain objects."@en ;
+    sh:property [ sh:path crossRef:domain ; sh:name "domain" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path crossRef:crossmark-restriction ; sh:name "crossmark-restriction" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+crossRef:EventShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:Event ;
+    sh:closed false ;
+    rdfs:label "Crossref Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating conference work.event descriptors."@en ;
+    sh:property [ sh:path crossRef:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:location ; sh:name "location" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:acronym ; sh:name "acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crossRef:number ; sh:name "number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:start ;
+        sh:name "start" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:end ;
+        sh:name "end" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] .
+
+crossRef:JournalIssueShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:JournalIssue ;
+    sh:closed false ;
+    rdfs:label "Crossref JournalIssue Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested work.journal-issue objects."@en ;
+    sh:property [ sh:path crossRef:issue ; sh:name "issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path crossRef:published-print ;
+        sh:name "published-print" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path crossRef:published-online ;
+        sh:name "published-online" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:DatePartsShape ;
+        sh:maxCount 1
+    ] .
+
+crossRef:ResourceLinksShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:ResourceLinks ;
+    sh:closed false ;
+    rdfs:label "Crossref ResourceLinks Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.resource landing page container."@en ;
+    sh:property [
+        sh:path crossRef:primary ;
+        sh:name "primary" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node crossRef:PrimaryResourceShape ;
+        sh:maxCount 1
+    ] .
+
+crossRef:PrimaryResourceShape
+    a sh:NodeShape ;
+    sh:targetClass crossRef:PrimaryResource ;
+    sh:closed false ;
+    rdfs:label "Crossref PrimaryResource Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.resource.primary."@en ;
+    sh:property [ sh:path crossRef:URL ; sh:name "URL" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

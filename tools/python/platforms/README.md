@@ -10,7 +10,8 @@ comparison tools for the 33 source-faithful platform ontologies registered in
 | Path | Role |
 |---|---|
 | `schemas_registry.json` | HTTP-verified catalog (`212` upstream schema URLs + `173` `GET` probe endpoints across all `33` platforms): OpenAPI/Swagger specs, JSON Schemas, XSD/DTDs, GraphQL SDL, OWL/SHACL ontologies, Protobuf specs, and CSV header schemas |
-| `fetch_schemas.py` | Offline CI validator (`--check` against `PLATFORM_ONTOLOGIES` and optional `--ontology-root`), inventory table (`--summary`), and SHA-256 deterministic downloader (`--fetch`) for upstream schemas |
+| `fetch_schemas.py` | Offline CI validator (`--check` against `PLATFORM_ONTOLOGIES` and `platforms/<name>/`), inventory table (`--summary`), and SHA-256 deterministic downloader (`--fetch`) for upstream schemas |
+| `sync_models.py` | Deterministically populates `platforms/<name>/models/` across all 33 platforms (`manifest.json`, uniform Draft 2020-12 `platform-model.schema.json` compiled from `<name>-combined.ttl`, and upstream/sliced/inferred schema artifacts) |
 | `turtle_emitter.py` | Self-contained Intermediate Representation (`PlatformIR`), declarative alignment overlay merger (`apply_overlay`), and 4-file Turtle bundle emitter (`definitions`, `enumerations`, `shapes`, `combined`) |
 | `from_openapi_schema.py` | **Method 1 (Published Schema Compiler):** deterministically compiles OpenAPI 3.0/3.1 endpoints, JSON Schemas (`$defs`/`definitions`), and upstream OWL/RDFS schemas into 4-file `.ttl` packages |
 | `from_api_probes.py` | **Method 2 (Wire API Probe Compiler):** executes reproducible HTTP `GET` probe calls (or reads captured wire snapshots) and deterministically infers classes, nested `sh:node` shapes, verbatim properties, and `xsd:*` types |

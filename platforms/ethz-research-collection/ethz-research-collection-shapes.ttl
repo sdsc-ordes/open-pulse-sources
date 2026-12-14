@@ -1,0 +1,310 @@
+@prefix ethzResearchCollection: <https://openpulse.science/ontology/platforms/ethz-research-collection#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Open Pulse Platform Ontology - ETH Research Collection
+# ---------------------------------------------------------
+# Open shapes (sh:closed false, zero sh:minCount) validating verbatim
+# upstream payloads wrapped with @vocab = <https://openpulse.science/ontology/platforms/ethz-research-collection#>.
+
+ethzResearchCollection:ItemShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:Item ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection Item Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim ETH Research Collection works (schema.json) and DSpace 7.6 / OAI-PMH items."@en ;
+    sh:property [ sh:path ethzResearchCollection:work ; sh:name "work" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:handle ; sh:name "handle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:handle_uri ; sh:name "handle_uri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:research_collection_url ; sh:name "research_collection_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:abstract ; sh:name "abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:authors ; sh:name "authors" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ethzResearchCollection:orcid ; sh:name "orcid" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ethzResearchCollection:ethz_leitzahl ; sh:name "ethz_leitzahl" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ethzResearchCollection:org_unit ; sh:name "org_unit" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ethzResearchCollection:lab ; sh:name "lab" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:publication_year ; sh:name "publication_year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:year ; sh:name "year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:date_issued ; sh:name "date_issued" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:issued ; sh:name "issued" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:publication_date ; sh:name "publication_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:resource_type ; sh:name "resource_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:publication_type ; sh:name "publication_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:publicationType ; sh:name "publicationType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:rights ; sh:name "rights" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:availability ; sh:name "availability" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:license_uri ; sh:name "license_uri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:subjects ; sh:name "subjects" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ethzResearchCollection:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ethzResearchCollection:ddc ; sh:name "ddc" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ethzResearchCollection:jel ; sh:name "jel" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ethzResearchCollection:journal ; sh:name "journal" ; sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:JournalShape ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:journal_abbreviated ; sh:name "journal_abbreviated" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:journal_volume ; sh:name "journal_volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:journal_issue ; sh:name "journal_issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:pages_start ; sh:name "pages_start" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ethzResearchCollection:isbn ; sh:name "isbn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ethzResearchCollection:arxiv ; sh:name "arxiv" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:pmid ; sh:name "pmid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:wos ; sh:name "wos" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:wos_id ; sh:name "wos_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:scopus ; sh:name "scopus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:scopus_id ; sh:name "scopus_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:nebis ; sh:name "nebis" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:funding_grant_id ; sh:name "funding_grant_id" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ethzResearchCollection:funder ; sh:name "funder" ; sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:BlankNodeOrIRI ] ) ] ;
+    sh:property [ sh:path ethzResearchCollection:inArchive ; sh:name "inArchive" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:discoverable ; sh:name "discoverable" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:withdrawn ; sh:name "withdrawn" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:lastModified ; sh:name "lastModified" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:date ] [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:entityType ; sh:name "entityType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:metadata ; sh:name "metadata" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:files ; sh:name "files" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:FileShape ] ;
+    sh:property [ sh:path ethzResearchCollection:hasFile ; sh:name "hasFile" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:FileShape ] ;
+    sh:property [ sh:path ethzResearchCollection:relations ; sh:name "relations" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:EntityShape ] ;
+    sh:property [ sh:path ethzResearchCollection:creator ; sh:name "creator" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:PersonShape ] ;
+    sh:property [ sh:path ethzResearchCollection:editor ; sh:name "editor" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:PersonShape ] ;
+    sh:property [ sh:path ethzResearchCollection:supervisor ; sh:name "supervisor" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:PersonShape ] ;
+    sh:property [ sh:path ethzResearchCollection:affiliation ; sh:name "affiliation" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:OrgUnitShape ] ;
+    sh:property [ sh:path ethzResearchCollection:funding ; sh:name "funding" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:GrantShape ] ;
+    sh:property [ sh:path ethzResearchCollection:relatedEntity ; sh:name "relatedEntity" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:EntityShape ] ;
+    sh:property [ sh:path ethzResearchCollection:isNewVersionOf ; sh:name "isNewVersionOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:EntityShape ] ;
+    sh:property [ sh:path ethzResearchCollection:isPreviousVersionOf ; sh:name "isPreviousVersionOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:EntityShape ] ;
+    sh:property [ sh:path ethzResearchCollection:cites ; sh:name "cites" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:EntityShape ] ;
+    sh:property [ sh:path ethzResearchCollection:isCitedBy ; sh:name "isCitedBy" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:EntityShape ] ;
+    sh:property [ sh:path ethzResearchCollection:references ; sh:name "references" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:EntityShape ] ;
+    sh:property [ sh:path ethzResearchCollection:isReferencedBy ; sh:name "isReferencedBy" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:EntityShape ] ;
+    sh:property [ sh:path ethzResearchCollection:hasPart ; sh:name "hasPart" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:EntityShape ] ;
+    sh:property [ sh:path ethzResearchCollection:isPartOf ; sh:name "isPartOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:EntityShape ] ;
+    sh:property [ sh:path ethzResearchCollection:isSupplementTo ; sh:name "isSupplementTo" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:EntityShape ] ;
+    sh:property [ sh:path ethzResearchCollection:isSupplementedBy ; sh:name "isSupplementedBy" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ethzResearchCollection:EntityShape ] .
+
+ethzResearchCollection:PublicationShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:Publication ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection scholarly publications."@en ;
+    sh:node ethzResearchCollection:ItemShape .
+
+ethzResearchCollection:ResearchDataShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:ResearchData ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection ResearchData Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection research-data and software deposits."@en ;
+    sh:node ethzResearchCollection:ItemShape .
+
+ethzResearchCollection:JournalArticleShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:JournalArticle ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection JournalArticle Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection JournalArticle items."@en ;
+    sh:node ethzResearchCollection:PublicationShape .
+
+ethzResearchCollection:ConferencePaperShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:ConferencePaper ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection ConferencePaper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection ConferencePaper items."@en ;
+    sh:node ethzResearchCollection:PublicationShape .
+
+ethzResearchCollection:DoctoralThesisShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:DoctoralThesis ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection DoctoralThesis Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection DoctoralThesis items."@en ;
+    sh:node ethzResearchCollection:PublicationShape .
+
+ethzResearchCollection:MasterThesisShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:MasterThesis ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection MasterThesis Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection MasterThesis items."@en ;
+    sh:node ethzResearchCollection:PublicationShape .
+
+ethzResearchCollection:BookChapterShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:BookChapter ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection BookChapter Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection BookChapter items."@en ;
+    sh:node ethzResearchCollection:PublicationShape .
+
+ethzResearchCollection:ReportShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:Report ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection Report Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection Report items."@en ;
+    sh:node ethzResearchCollection:PublicationShape .
+
+ethzResearchCollection:WorkingPaperShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:WorkingPaper ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection WorkingPaper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection WorkingPaper items."@en ;
+    sh:node ethzResearchCollection:PublicationShape .
+
+ethzResearchCollection:ReviewArticleShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:ReviewArticle ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection ReviewArticle Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection ReviewArticle items."@en ;
+    sh:node ethzResearchCollection:PublicationShape .
+
+ethzResearchCollection:PresentationShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:Presentation ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection Presentation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection Presentation items."@en ;
+    sh:node ethzResearchCollection:PublicationShape .
+
+ethzResearchCollection:MonographShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:Monograph ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection Monograph Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection Monograph items."@en ;
+    sh:node ethzResearchCollection:PublicationShape .
+
+ethzResearchCollection:DatasetShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:Dataset ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection Dataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection Dataset items."@en ;
+    sh:node ethzResearchCollection:ResearchDataShape .
+
+ethzResearchCollection:OtherPublicationShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:OtherPublication ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection OtherPublication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection OtherPublication items."@en ;
+    sh:node ethzResearchCollection:PublicationShape .
+
+ethzResearchCollection:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:Person ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection person rows and DSpace 7.6 person entities."@en ;
+    sh:property [ sh:path ethzResearchCollection:entity ; sh:name "entity" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:given_name ; sh:name "given_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:family_name ; sh:name "family_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:scopus_id ; sh:name "scopus_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:primary_affiliation ; sh:name "primary_affiliation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:position ; sh:name "position" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:biography ; sh:name "biography" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:research_interests ; sh:name "research_interests" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ethzResearchCollection:profile_url ; sh:name "profile_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:metadata ; sh:name "metadata" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+ethzResearchCollection:OrgUnitShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:OrgUnit ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection OrgUnit Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Leitzahl organizational unit rows and DSpace 7.6 orgunit entities."@en ;
+    sh:property [ sh:path ethzResearchCollection:entity ; sh:name "entity" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:ethz_leitzahl ; sh:name "ethz_leitzahl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:leitzahl_code ; sh:name "leitzahl_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:leitzahlCode ; sh:name "leitzahlCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:acronym ; sh:name "acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:aliases ; sh:name "aliases" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ethzResearchCollection:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:ror_id ; sh:name "ror_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:unit_manager_name ; sh:name "unit_manager_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:research_collection_url ; sh:name "research_collection_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:metadata ; sh:name "metadata" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+ethzResearchCollection:JournalShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:Journal ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection Journal Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection journal/serial rows."@en ;
+    sh:property [ sh:path ethzResearchCollection:entity ; sh:name "entity" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:issn ; sh:name "issn" ; sh:datatype xsd:string ] .
+
+ethzResearchCollection:GrantShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:Grant ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection Grant Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection grant/funding rows."@en ;
+    sh:property [ sh:path ethzResearchCollection:entity ; sh:name "entity" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:funding_grant_id ; sh:name "funding_grant_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:program ; sh:name "program" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:funder ; sh:name "funder" ; sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:BlankNodeOrIRI ] ) ] .
+
+ethzResearchCollection:FileShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:File ;
+    sh:closed false ;
+    rdfs:label "ETH Research Collection File Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH Research Collection bitstream manifest rows."@en ;
+    sh:property [ sh:path ethzResearchCollection:entity ; sh:name "entity" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:mime ; sh:name "mime" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:mime_type ; sh:name "mime_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:size_bytes ; sh:name "size_bytes" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:sizeBytes ; sh:name "sizeBytes" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:checksum ; sh:name "checksum" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:checksum_algorithm ; sh:name "checksum_algorithm" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:checksumAlgorithm ; sh:name "checksumAlgorithm" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:download_url ; sh:name "download_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:downloadURL ; sh:name "downloadURL" ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:bundle ; sh:name "bundle" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ethzResearchCollection:EntityShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:Entity ;
+    sh:closed false ;
+    rdfs:label "ETH DSpace Related Entity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DSpace relationship target nodes."@en ;
+    sh:property [ sh:path ethzResearchCollection:entity ; sh:name "entity" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ethzResearchCollection:MetadataValueShape
+    a sh:NodeShape ;
+    sh:targetClass ethzResearchCollection:MetadataValue ;
+    sh:closed false ;
+    rdfs:label "ETH DSpace MetadataValue Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DSpace 7.6 metadata.<field>[] entries."@en ;
+    sh:property [ sh:path ethzResearchCollection:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:authority ; sh:name "authority" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:confidence ; sh:name "confidence" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ethzResearchCollection:place ; sh:name "place" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .

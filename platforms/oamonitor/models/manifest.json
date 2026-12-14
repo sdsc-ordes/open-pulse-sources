@@ -1,0 +1,53 @@
+{
+  "platform": "oamonitor",
+  "prefix": "oaMonitor",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/oamonitor#",
+  "primary_schema_strategy": "api_probes",
+  "generated_ttl_files": [
+    {
+      "file": "../oamonitor-definitions.ttl",
+      "role": "definitions",
+      "bytes": 18463,
+      "sha256": "021c0f6540ae40d27024740b20d9648544faba228d522ac58b6132a0c8fcbcb2"
+    },
+    {
+      "file": "../oamonitor-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 7342,
+      "sha256": "63afb83e566c284eb37c3c27f4574cbdf2fd15ef1444d74830b3364ecbde2f73"
+    },
+    {
+      "file": "../oamonitor-shapes.ttl",
+      "role": "shapes",
+      "bytes": 14323,
+      "sha256": "68197b2e58c08362826d858bfafd1b48b5d440b7a65d9131f6ef3d501822fdb4"
+    },
+    {
+      "file": "../oamonitor-combined.ttl",
+      "role": "combined",
+      "bytes": 39427,
+      "sha256": "e53d8686b2414259631850a6ad659b55886a7e2d08fcfac8401e49c91749424d"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "oamonitor-combined.ttl",
+      "bytes": 22933,
+      "sha256": "eb458fdfd0b36a9cc06f2699c11922272c7ad5e18c55c8174333372c57061f6d",
+      "sliced": false
+    },
+    {
+      "file": "01_oamonitor_wire.inferred.schema.json",
+      "kind": "probe-inferred-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source_url": "https://oam.oamonitor.ch/api/data/public?query=%7B%22find%22%3A%22Organisations%22%2C%22limit%22%3A1%7D",
+      "bytes": 26035,
+      "sha256": "a26881de8c796d42936eb6bf2732a81ad61bf4d09e0302149aecb9cae7a197bc",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

@@ -1,0 +1,266 @@
+@prefix ror: <https://openpulse.science/ontology/platforms/ror#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — ROR REST API v2 & Schema v2
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating raw
+# ROR REST API v2 JSON payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/ror#"}}
+
+ror:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Organization ;
+    sh:closed false ;
+    rdfs:label "ROR Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /v2/organizations/{id} and search item payloads."@en ;
+    sh:property [
+        sh:path ror:id ;
+        sh:name "id" ;
+        sh:datatype xsd:string ;
+        sh:pattern "^https://ror\\.org/0[a-hj-km-np-tv-z0-9]{6}[0-9]{2}$" ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:names ;
+        sh:name "names" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:NameEntryShape
+    ] ;
+    sh:property [
+        sh:path ror:types ;
+        sh:name "types" ;
+        sh:datatype xsd:string ;
+        sh:in ( "education" "funder" "healthcare" "company" "archive" "nonprofit" "government" "facility" "other" )
+    ] ;
+    sh:property [
+        sh:path ror:status ;
+        sh:name "status" ;
+        sh:datatype xsd:string ;
+        sh:in ( "active" "inactive" "withdrawn" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:established ;
+        sh:name "established" ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:domains ;
+        sh:name "domains" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ror:locations ;
+        sh:name "locations" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:LocationShape
+    ] ;
+    sh:property [
+        sh:path ror:links ;
+        sh:name "links" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:LinkShape
+    ] ;
+    sh:property [
+        sh:path ror:external_ids ;
+        sh:name "external_ids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:ExternalIdShape
+    ] ;
+    sh:property [
+        sh:path ror:relationships ;
+        sh:name "relationships" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:RelationshipShape
+    ] ;
+    sh:property [
+        sh:path ror:admin ;
+        sh:name "admin" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:AdminMetadataShape ;
+        sh:maxCount 1
+    ] .
+
+ror:NameEntryShape
+    a sh:NodeShape ;
+    sh:targetClass ror:NameEntry ;
+    sh:closed false ;
+    rdfs:label "ROR NameEntry Shape"@en ;
+    rdfs:comment "Open SHACL shape validating organization.names[] entries."@en ;
+    sh:property [ sh:path ror:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ror:types ;
+        sh:name "types" ;
+        sh:datatype xsd:string ;
+        sh:in ( "ror_display" "label" "alias" "acronym" )
+    ] ;
+    sh:property [ sh:path ror:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ror:LocationShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Location ;
+    sh:closed false ;
+    rdfs:label "ROR Location Shape"@en ;
+    rdfs:comment "Open SHACL shape validating organization.locations[] entries."@en ;
+    sh:property [ sh:path ror:geonames_id ; sh:name "geonames_id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ror:geonames_details ;
+        sh:name "geonames_details" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:GeonamesDetailsShape ;
+        sh:maxCount 1
+    ] .
+
+ror:GeonamesDetailsShape
+    a sh:NodeShape ;
+    sh:targetClass ror:GeonamesDetails ;
+    sh:closed false ;
+    rdfs:label "ROR GeonamesDetails Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested location.geonames_details objects."@en ;
+    sh:property [ sh:path ror:continent_code ; sh:name "continent_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:continent_name ; sh:name "continent_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:country_code ; sh:name "country_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:country_name ; sh:name "country_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:country_subdivision_code ; sh:name "country_subdivision_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:country_subdivision_name ; sh:name "country_subdivision_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ror:lat ;
+        sh:name "lat" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lng ;
+        sh:name "lng" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ror:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ror:LinkShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Link ;
+    sh:closed false ;
+    rdfs:label "ROR Link Shape"@en ;
+    rdfs:comment "Open SHACL shape validating organization.links[] entries."@en ;
+    sh:property [
+        sh:path ror:type ;
+        sh:name "type" ;
+        sh:datatype xsd:string ;
+        sh:in ( "website" "wikipedia" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ror:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ror:ExternalIdShape
+    a sh:NodeShape ;
+    sh:targetClass ror:ExternalId ;
+    sh:closed false ;
+    rdfs:label "ROR ExternalId Shape"@en ;
+    rdfs:comment "Open SHACL shape validating organization.external_ids[] entries."@en ;
+    sh:property [
+        sh:path ror:type ;
+        sh:name "type" ;
+        sh:datatype xsd:string ;
+        sh:in ( "fundref" "grid" "isni" "wikidata" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ror:all ; sh:name "all" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ror:preferred ; sh:name "preferred" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ror:RelationshipShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Relationship ;
+    sh:closed false ;
+    rdfs:label "ROR Relationship Shape"@en ;
+    rdfs:comment "Open SHACL shape validating organization.relationships[] entries."@en ;
+    sh:property [
+        sh:path ror:type ;
+        sh:name "type" ;
+        sh:datatype xsd:string ;
+        sh:in ( "parent" "child" "related" "predecessor" "successor" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:id ;
+        sh:name "id" ;
+        sh:datatype xsd:string ;
+        sh:pattern "^https://ror\\.org/0[a-hj-km-np-tv-z0-9]{6}[0-9]{2}$" ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ror:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ror:AdminMetadataShape
+    a sh:NodeShape ;
+    sh:targetClass ror:AdminMetadata ;
+    sh:closed false ;
+    rdfs:label "ROR AdminMetadata Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested organization.admin objects."@en ;
+    sh:property [
+        sh:path ror:created ;
+        sh:name "created" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:AdminEventShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:last_modified ;
+        sh:name "last_modified" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:AdminEventShape ;
+        sh:maxCount 1
+    ] .
+
+ror:AdminEventShape
+    a sh:NodeShape ;
+    sh:targetClass ror:AdminEvent ;
+    sh:closed false ;
+    rdfs:label "ROR AdminEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape validating admin.created and admin.last_modified objects."@en ;
+    sh:property [
+        sh:path ror:date ;
+        sh:name "date" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}$" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ror:schema_version ; sh:name "schema_version" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ror:SearchResponseShape
+    a sh:NodeShape ;
+    sh:targetClass ror:SearchResponse ;
+    sh:closed false ;
+    rdfs:label "ROR SearchResponse Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /v2/organizations?query=... envelopes."@en ;
+    sh:property [ sh:path ror:number_of_results ; sh:name "number_of_results" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:time_taken ; sh:name "time_taken" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:items ; sh:name "items" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ror:OrganizationShape ] ;
+    sh:property [ sh:path ror:meta ; sh:name "meta" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ror:SearchMetaShape ; sh:maxCount 1 ] .
+
+ror:SearchMetaShape
+    a sh:NodeShape ;
+    sh:targetClass ror:SearchMeta ;
+    sh:closed false ;
+    rdfs:label "ROR SearchMeta Shape"@en ;
+    rdfs:comment "Open SHACL shape validating search response facet metadata."@en ;
+    sh:property [ sh:path ror:types ; sh:name "types" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ror:FacetBucketShape ] ;
+    sh:property [ sh:path ror:countries ; sh:name "countries" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ror:FacetBucketShape ] ;
+    sh:property [ sh:path ror:continents ; sh:name "continents" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ror:FacetBucketShape ] ;
+    sh:property [ sh:path ror:statuses ; sh:name "statuses" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ror:FacetBucketShape ] .
+
+ror:FacetBucketShape
+    a sh:NodeShape ;
+    sh:targetClass ror:FacetBucket ;
+    sh:closed false ;
+    rdfs:label "ROR FacetBucket Shape"@en ;
+    rdfs:comment "Open SHACL shape validating search facet count buckets."@en ;
+    sh:property [ sh:path ror:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:count ; sh:name "count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .

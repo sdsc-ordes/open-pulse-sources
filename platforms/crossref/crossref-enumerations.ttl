@@ -1,0 +1,282 @@
+@prefix crossRef: <https://openpulse.science/ontology/platforms/crossref#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix frapo: <http://purl.org/cerif/frapo/> .
+@prefix reteCx: <https://w3id.org/rete/crossref#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Crossref REST API v1 & Public Data File Wire Schema
+# ---------------------------------------------------------
+# Each member carries skos:notation with the exact wire string emitted by the
+# upstream platform and skos:exactMatch / skos:closeMatch to Open Pulse and
+# community vocabularies where applicable.
+
+crossRef:WorkTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Crossref Work Type Enumeration"@en ;
+    skos:definition "Verbatim kebab-case wire values of crossRef:type on Crossref Work payloads."@en ;
+    skos:exactMatch pulse:PublicationTypeEnumeration .
+
+crossRef:type_journal_article a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal-article"@en ;
+    skos:notation "journal-article" ;
+    skos:definition "Peer-reviewed or serial journal article."@en ;
+    skos:exactMatch pulse:JournalArticle, reteCx:type-journal-article ;
+    skos:closeMatch fabio:JournalArticle .
+
+crossRef:type_proceedings_article a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "proceedings-article"@en ;
+    skos:notation "proceedings-article" ;
+    skos:definition "Paper published in conference or workshop proceedings."@en ;
+    skos:exactMatch pulse:ConferencePaper, reteCx:type-proceedings-article ;
+    skos:closeMatch fabio:ConferencePaper .
+
+crossRef:type_book_chapter a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book-chapter"@en ;
+    skos:notation "book-chapter" ;
+    skos:definition "Chapter within an authored or edited book."@en ;
+    skos:exactMatch pulse:BookChapter, reteCx:type-book-chapter ;
+    skos:closeMatch fabio:BookChapter .
+
+crossRef:type_posted_content a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "posted-content"@en ;
+    skos:notation "posted-content" ;
+    skos:definition "Preprint, working paper, or unrefereed posted manuscript."@en ;
+    skos:exactMatch pulse:Preprint, reteCx:type-posted-content ;
+    skos:closeMatch fabio:Preprint .
+
+crossRef:type_dataset a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dataset"@en ;
+    skos:notation "dataset" ;
+    skos:definition "Registered dataset or database component."@en ;
+    skos:exactMatch pulse:DatasetPublication, reteCx:type-dataset ;
+    skos:closeMatch schema:Dataset .
+
+crossRef:type_report a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "report"@en ;
+    skos:notation "report" ;
+    skos:definition "Technical, institutional, or policy report."@en ;
+    skos:exactMatch pulse:Report ;
+    skos:closeMatch fabio:ReportDocument .
+
+crossRef:type_report_component a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "report-component"@en ;
+    skos:notation "report-component" ;
+    skos:definition "Table, section, or annex of a report."@en ;
+    skos:closeMatch pulse:Report .
+
+crossRef:type_dissertation a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dissertation"@en ;
+    skos:notation "dissertation" ;
+    skos:definition "Academic thesis or doctoral dissertation."@en ;
+    skos:exactMatch pulse:Dissertation ;
+    skos:closeMatch fabio:Thesis .
+
+crossRef:type_book a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book"@en ;
+    skos:notation "book" ;
+    skos:definition "Complete book publication."@en ;
+    skos:closeMatch fabio:Book .
+
+crossRef:type_monograph a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "monograph"@en ;
+    skos:notation "monograph" ;
+    skos:definition "Single-subject scholarly monograph."@en ;
+    skos:closeMatch fabio:Book .
+
+crossRef:type_edited_book a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "edited-book"@en ;
+    skos:notation "edited-book" ;
+    skos:definition "Multi-author edited volume."@en ;
+    skos:closeMatch fabio:Book .
+
+crossRef:type_reference_book a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "reference-book"@en ;
+    skos:notation "reference-book" ;
+    skos:definition "Encyclopedia, dictionary, or handbook."@en ;
+    skos:closeMatch fabio:ReferenceBook .
+
+crossRef:type_reference_entry a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "reference-entry"@en ;
+    skos:notation "reference-entry" ;
+    skos:definition "Individual entry in a reference book."@en ;
+    skos:closeMatch fabio:ReferenceEntry .
+
+crossRef:type_peer_review a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "peer-review"@en ;
+    skos:notation "peer-review" ;
+    skos:definition "Published peer-review report."@en ;
+    skos:exactMatch reteCx:type-peer-review ;
+    skos:closeMatch fabio:Review .
+
+crossRef:type_standard a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "standard"@en ;
+    skos:notation "standard" ;
+    skos:definition "Published technical specification or standard."@en ;
+    skos:closeMatch fabio:TechnicalStandard .
+
+crossRef:type_component a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "component"@en ;
+    skos:notation "component" ;
+    skos:definition "Standalone DOI-registered figure, table, or supplementary file."@en ;
+    skos:exactMatch reteCx:type-component .
+
+crossRef:type_grant a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "grant"@en ;
+    skos:notation "grant" ;
+    skos:definition "Registered research grant award."@en ;
+    skos:closeMatch frapo:Grant .
+
+crossRef:type_journal a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal"@en ;
+    skos:notation "journal" ;
+    skos:definition "Serial journal title record."@en ;
+    skos:closeMatch fabio:Journal .
+
+crossRef:type_journal_issue a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal-issue"@en ;
+    skos:notation "journal-issue" ;
+    skos:definition "Single issue of a serial journal."@en ;
+    skos:closeMatch fabio:JournalIssue .
+
+crossRef:type_journal_volume a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal-volume"@en ;
+    skos:notation "journal-volume" ;
+    skos:definition "Single volume of a serial journal."@en ;
+    skos:closeMatch fabio:JournalVolume .
+
+crossRef:type_proceedings a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "proceedings"@en ;
+    skos:notation "proceedings" ;
+    skos:definition "Complete conference proceedings volume."@en ;
+    skos:closeMatch fabio:AcademicProceedings .
+
+crossRef:type_proceedings_series a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "proceedings-series"@en ;
+    skos:notation "proceedings-series" ;
+    skos:definition "Recurring conference proceedings series."@en .
+
+crossRef:type_book_series a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book-series"@en ;
+    skos:notation "book-series" ;
+    skos:definition "Numbered book series."@en ;
+    skos:closeMatch fabio:BookSeries .
+
+crossRef:type_book_set a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book-set"@en ;
+    skos:notation "book-set" ;
+    skos:definition "Multi-volume book set."@en .
+
+crossRef:type_book_section a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book-section"@en ;
+    skos:notation "book-section" ;
+    skos:definition "Section division within a book."@en .
+
+crossRef:type_book_part a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book-part"@en ;
+    skos:notation "book-part" ;
+    skos:definition "Part division within a book."@en .
+
+crossRef:type_book_track a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book-track"@en ;
+    skos:notation "book-track" ;
+    skos:definition "Audio or digital track within a book."@en .
+
+crossRef:type_report_series a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "report-series"@en ;
+    skos:notation "report-series" ;
+    skos:definition "Recurring technical report series."@en .
+
+crossRef:type_database a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "database"@en ;
+    skos:notation "database" ;
+    skos:definition "Continuously updated database collection."@en .
+
+crossRef:type_other a crossRef:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:definition "Work not fitting standard Crossref deposit types."@en ;
+    skos:exactMatch pulse:OtherPublicationType .
+
+crossRef:SequenceEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Crossref Contributor Sequence Enumeration"@en ;
+    skos:definition "Wire values of crossRef:sequence on Contributor entries."@en .
+
+crossRef:seq_first a crossRef:SequenceEnumeration, skos:Concept ;
+    skos:prefLabel "first"@en ;
+    skos:notation "first" ;
+    skos:definition "Primary / lead listed contributor."@en .
+
+crossRef:seq_additional a crossRef:SequenceEnumeration, skos:Concept ;
+    skos:prefLabel "additional"@en ;
+    skos:notation "additional" ;
+    skos:definition "Subsequent listed contributor after the first."@en .
+
+crossRef:DoiAssertedByEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Crossref DOI Asserted-By Enumeration"@en ;
+    skos:definition "Wire values of crossRef:doi-asserted-by on Reference and Funder objects."@en ;
+    skos:exactMatch reteCx:AssertionSource .
+
+crossRef:asserted_crossref a crossRef:DoiAssertedByEnumeration, skos:Concept ;
+    skos:prefLabel "crossref"@en ;
+    skos:notation "crossref" ;
+    skos:definition "Cited or funder DOI matched automatically by Crossref."@en ;
+    skos:exactMatch reteCx:asserted-crossref .
+
+crossRef:asserted_publisher a crossRef:DoiAssertedByEnumeration, skos:Concept ;
+    skos:prefLabel "publisher"@en ;
+    skos:notation "publisher" ;
+    skos:definition "Cited or funder DOI explicitly deposited by the publisher."@en ;
+    skos:exactMatch reteCx:asserted-publisher .
+
+crossRef:ContentVersionEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Crossref Content Version Enumeration"@en ;
+    skos:definition "Wire values of crossRef:content-version on License and Link entries."@en .
+
+crossRef:version_vor a crossRef:ContentVersionEnumeration, skos:Concept ;
+    skos:prefLabel "vor"@en ;
+    skos:notation "vor" ;
+    skos:definition "Version of Record (final published version)."@en .
+
+crossRef:version_am a crossRef:ContentVersionEnumeration, skos:Concept ;
+    skos:prefLabel "am"@en ;
+    skos:notation "am" ;
+    skos:definition "Accepted Manuscript (post-peer-review author manuscript)."@en .
+
+crossRef:version_tdm a crossRef:ContentVersionEnumeration, skos:Concept ;
+    skos:prefLabel "tdm"@en ;
+    skos:notation "tdm" ;
+    skos:definition "Text and Data Mining specific license/resource."@en .
+
+crossRef:version_unspecified a crossRef:ContentVersionEnumeration, skos:Concept ;
+    skos:prefLabel "unspecified"@en ;
+    skos:notation "unspecified" ;
+    skos:definition "Applicable across unspecified content versions."@en .
+
+crossRef:IdentifierMediaTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Crossref ISSN/ISBN Media Type Enumeration"@en ;
+    skos:definition "Wire values of crossRef:type inside issn-type[] and isbn-type[] objects."@en .
+
+crossRef:media_print a crossRef:IdentifierMediaTypeEnumeration, skos:Concept ;
+    skos:prefLabel "print"@en ;
+    skos:notation "print" ;
+    skos:definition "Print edition ISSN or ISBN."@en .
+
+crossRef:media_electronic a crossRef:IdentifierMediaTypeEnumeration, skos:Concept ;
+    skos:prefLabel "electronic"@en ;
+    skos:notation "electronic" ;
+    skos:definition "Electronic / online edition ISSN or ISBN."@en .
+
+crossRef:media_linking a crossRef:IdentifierMediaTypeEnumeration, skos:Concept ;
+    skos:prefLabel "linking"@en ;
+    skos:notation "linking" ;
+    skos:definition "Linking ISSN (ISSN-L)."@en .

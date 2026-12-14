@@ -1,0 +1,1222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/crossref/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - Crossref API",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/crossref#.",
+  "x-platform": "crossref",
+  "x-ontology-prefix": "crossRef",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/crossref#",
+  "$defs": {
+    "ContentVersionEnumeration": {
+      "type": "string",
+      "title": "Crossref Content Version Enumeration",
+      "description": "Wire values of crossRef:content-version on License and Link entries.",
+      "enum": [
+        "am",
+        "tdm",
+        "unspecified",
+        "vor"
+      ]
+    },
+    "DoiAssertedByEnumeration": {
+      "type": "string",
+      "title": "Crossref DOI Asserted-By Enumeration",
+      "description": "Wire values of crossRef:doi-asserted-by on Reference and Funder objects.",
+      "enum": [
+        "crossref",
+        "publisher"
+      ]
+    },
+    "IdentifierMediaTypeEnumeration": {
+      "type": "string",
+      "title": "Crossref ISSN/ISBN Media Type Enumeration",
+      "description": "Wire values of crossRef:type inside issn-type[] and isbn-type[] objects.",
+      "enum": [
+        "electronic",
+        "linking",
+        "print"
+      ]
+    },
+    "SequenceEnumeration": {
+      "type": "string",
+      "title": "Crossref Contributor Sequence Enumeration",
+      "description": "Wire values of crossRef:sequence on Contributor entries.",
+      "enum": [
+        "additional",
+        "first"
+      ]
+    },
+    "WorkTypeEnumeration": {
+      "type": "string",
+      "title": "Crossref Work Type Enumeration",
+      "description": "Verbatim kebab-case wire values of crossRef:type on Crossref Work payloads.",
+      "enum": [
+        "book",
+        "book-chapter",
+        "book-part",
+        "book-section",
+        "book-series",
+        "book-set",
+        "book-track",
+        "component",
+        "database",
+        "dataset",
+        "dissertation",
+        "edited-book",
+        "grant",
+        "journal",
+        "journal-article",
+        "journal-issue",
+        "journal-volume",
+        "monograph",
+        "other",
+        "peer-review",
+        "posted-content",
+        "proceedings",
+        "proceedings-article",
+        "proceedings-series",
+        "reference-book",
+        "reference-entry",
+        "report",
+        "report-component",
+        "report-series",
+        "standard"
+      ]
+    },
+    "Affiliation": {
+      "type": "object",
+      "title": "Crossref Affiliation",
+      "additionalProperties": true,
+      "properties": {
+        "acronym": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Acronym strings on an Affiliation or conference Event."
+        },
+        "department": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Sub-organizational department names on a work-level institution Affiliation."
+        },
+        "id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AffiliationIdentifier"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AffiliationIdentifier"
+              }
+            }
+          ],
+          "description": "Disambiguated identifier entries ({id, id-type, asserted-by}) on Affiliation or Funder, or target identifier string inside Relation."
+        },
+        "name": {
+          "type": "string",
+          "description": "Organizational contributor name on Contributor, institution name on Affiliation, funder name on Funder, event name on Event, or assertion identifier key on Assertion."
+        },
+        "place": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Geographic city/country array on a work-level institution Affiliation."
+        }
+      },
+      "description": "Affiliation entry inside contributor.affiliation[] or work.institution[] carrying organization name and optional disambiguated ROR/ISNI/Wikidata identifiers in id[]."
+    },
+    "AffiliationIdentifier": {
+      "type": "object",
+      "title": "Crossref Affiliation Identifier",
+      "additionalProperties": true,
+      "properties": {
+        "asserted-by": {
+          "type": "string",
+          "description": "Party that asserted an affiliation or relation identifier ('publisher' or 'crossref')."
+        },
+        "id": {
+          "type": "string",
+          "description": "Disambiguated identifier entries ({id, id-type, asserted-by}) on Affiliation or Funder, or target identifier string inside Relation."
+        },
+        "id-type": {
+          "type": "string",
+          "description": "Identifier scheme token ('ROR', 'DOI', 'ISNI', 'Wikidata', 'ISSN', 'PMID') on AffiliationIdentifier or Relation."
+        }
+      },
+      "description": "Structured organization identifier ({id, id-type, asserted-by}) inside affiliation.id[] or funder.id[] (e.g. id-type 'ROR' or 'DOI')."
+    },
+    "Assertion": {
+      "type": "object",
+      "title": "Crossref Crossmark Assertion",
+      "additionalProperties": true,
+      "properties": {
+        "URL": {
+          "type": "string",
+          "description": "Canonical https://doi.org/... URL on Work, license document URL on License, full-text endpoint URL on Link, assertion link on Assertion, or primary resolution landing page on PrimaryResource."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable display label on an Assertion or Update."
+        },
+        "name": {
+          "type": "string",
+          "description": "Organizational contributor name on Contributor, institution name on Affiliation, funder name on Funder, event name on Event, or assertion identifier key on Assertion."
+        },
+        "order": {
+          "type": "integer",
+          "description": "Display ordering integer on a Crossmark Assertion."
+        },
+        "value": {
+          "type": "string",
+          "description": "Assertion text value on Assertion or ISSN/ISBN string inside TypedIdentifier."
+        }
+      },
+      "description": "Publisher-deposited Crossmark metadata assertion entry in work.assertion[] (e.g. peer-review history, conflict-of-interest, funding, data availability)."
+    },
+    "ClinicalTrialNumber": {
+      "type": "object",
+      "title": "Crossref Clinical Trial Number",
+      "additionalProperties": true,
+      "properties": {
+        "clinical-trial-number": {
+          "type": "string",
+          "description": "ClinicalTrialNumber entries on Work (or the trial identifier string inside ClinicalTrialNumber)."
+        },
+        "registry": {
+          "type": "string",
+          "description": "Clinical trial registry DOI inside ClinicalTrialNumber."
+        },
+        "type": {
+          "type": "string",
+          "description": "Crossref kebab-case work type on Work (e.g. 'journal-article', 'proceedings-article', 'book-chapter', 'posted-content', 'dataset'), media type ('print'/'electronic') on TypedIdentifier, or update/trial type on Update and ClinicalTrialNumber."
+        }
+      },
+      "description": "Clinical trial linkage entry in work.clinical-trial-number[] carrying trial identifier, trial registry DOI, and trial relation stage ('preResults', 'results', 'postResults')."
+    },
+    "ContentDomain": {
+      "type": "object",
+      "title": "Crossref Content Domain",
+      "additionalProperties": true,
+      "properties": {
+        "crossmark-restriction": {
+          "type": "boolean",
+          "description": "Whether Crossmark validity is restricted to the listed domains."
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Authorized web domain strings inside ContentDomain."
+        }
+      },
+      "description": "Crossmark content-domain object ({domain: [...], crossmark-restriction: bool}) governing domain restriction on publisher landing pages."
+    },
+    "Contributor": {
+      "type": "object",
+      "title": "Crossref Contributor",
+      "additionalProperties": true,
+      "properties": {
+        "ORCID": {
+          "type": "string",
+          "description": "ORCID iD URL ('http://orcid.org/0000-...' or 'https://orcid.org/0000-...') deposited for a Contributor. | TRAP: Crossref emits http://orcid.org/... or https://orcid.org/... URLs; normalize to 19-char bare '0000-0000-0000-000X' when mapping to pulse:orcidIdentifier."
+        },
+        "affiliation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Affiliation"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Affiliation"
+              }
+            }
+          ],
+          "description": "Institutional Affiliation objects ({name, id}) attached to a Contributor."
+        },
+        "authenticated-orcid": {
+          "type": "boolean",
+          "description": "Whether the publisher authenticated the Contributor's ORCID via OAuth."
+        },
+        "family": {
+          "type": "string",
+          "description": "Family (surname) of a Contributor."
+        },
+        "given": {
+          "type": "string",
+          "description": "Given (first/middle) name of a Contributor."
+        },
+        "name": {
+          "type": "string",
+          "description": "Organizational contributor name on Contributor, institution name on Affiliation, funder name on Funder, event name on Event, or assertion identifier key on Assertion."
+        },
+        "sequence": {
+          "type": "string",
+          "enum": [
+            "first",
+            "additional"
+          ],
+          "description": "Contributor ordering role ('first' or 'additional')."
+        },
+        "suffix": {
+          "type": "string",
+          "description": "Generational or academic name suffix of a Contributor (e.g. 'Jr.', 'III')."
+        }
+      },
+      "description": "Contributor entry inside work.author[], work.editor[], work.chair[], or work.translator[] carrying given/family/name strings, ORCID URL, authenticated-orcid flag, sequence ('first'/'additional'), and affiliation[] list."
+    },
+    "DateParts": {
+      "type": "object",
+      "title": "Crossref DateParts Object",
+      "additionalProperties": true,
+      "properties": {
+        "date-parts": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          ],
+          "description": "Nested [[YYYY, MM?, DD?]] integer date components inside DateParts."
+        },
+        "date-time": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp string inside DateParts."
+        },
+        "timestamp": {
+          "type": "integer",
+          "description": "Unix epoch timestamp in milliseconds inside DateParts."
+        }
+      },
+      "description": "Crossref partial-date structure ({date-parts: [[YYYY, MM?, DD?]], date-time, timestamp}) used across issued, published, published-print, published-online, accepted, created, deposited, and indexed."
+    },
+    "Event": {
+      "type": "object",
+      "title": "Crossref Conference Event",
+      "additionalProperties": true,
+      "properties": {
+        "acronym": {
+          "type": "string",
+          "description": "Acronym strings on an Affiliation or conference Event."
+        },
+        "end": {
+          "$ref": "#/$defs/DateParts",
+          "description": "End DateParts on an Event or free-to-read window."
+        },
+        "location": {
+          "type": "string",
+          "description": "City/venue location string of a conference Event."
+        },
+        "name": {
+          "type": "string",
+          "description": "Organizational contributor name on Contributor, institution name on Affiliation, funder name on Funder, event name on Event, or assertion identifier key on Assertion."
+        },
+        "number": {
+          "type": "string",
+          "description": "Edition/iteration number of a conference Event."
+        },
+        "start": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Start DateParts on a License, Event, or free-to-read window."
+        }
+      },
+      "description": "Event descriptor in work.event for conference proceedings and papers (name, acronym, location, number, start, end, sponsor, theme)."
+    },
+    "Funder": {
+      "type": "object",
+      "title": "Crossref Funder",
+      "additionalProperties": true,
+      "properties": {
+        "DOI": {
+          "type": "string",
+          "description": "Bare Digital Object Identifier of a Work (e.g. '10.1038/nphys1170'), Crossref Funder Registry DOI (prefix '10.13039/...') on Funder, cited DOI on Reference, or target DOI on Update."
+        },
+        "award": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Grant/award number strings under a Funder entry."
+        },
+        "doi-asserted-by": {
+          "type": "string",
+          "enum": [
+            "crossref",
+            "publisher"
+          ],
+          "description": "Party that matched/asserted the DOI on a Reference or Funder ('crossref' or 'publisher')."
+        },
+        "id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AffiliationIdentifier"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AffiliationIdentifier"
+              }
+            }
+          ],
+          "description": "Disambiguated identifier entries ({id, id-type, asserted-by}) on Affiliation or Funder, or target identifier string inside Relation."
+        },
+        "name": {
+          "type": "string",
+          "description": "Organizational contributor name on Contributor, institution name on Affiliation, funder name on Funder, event name on Event, or assertion identifier key on Assertion."
+        }
+      },
+      "description": "Funding agency entry in work.funder[] carrying Crossref Funder Registry DOI (prefix 10.13039), funder name, doi-asserted-by, and award[] grant numbers."
+    },
+    "JournalIssue": {
+      "type": "object",
+      "title": "Crossref Embedded Journal Issue",
+      "additionalProperties": true,
+      "properties": {
+        "issue": {
+          "type": "string",
+          "description": "Issue identifier on a Work, JournalIssue, or Reference."
+        },
+        "published-online": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Online publication DateParts on Work or JournalIssue."
+        },
+        "published-print": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Print publication DateParts on Work or JournalIssue."
+        }
+      },
+      "description": "Nested work.journal-issue descriptor carrying issue number and issue-level published-print / published-online dates."
+    },
+    "License": {
+      "type": "object",
+      "title": "Crossref License",
+      "additionalProperties": true,
+      "properties": {
+        "URL": {
+          "type": "string",
+          "description": "Canonical https://doi.org/... URL on Work, license document URL on License, full-text endpoint URL on Link, assertion link on Assertion, or primary resolution landing page on PrimaryResource."
+        },
+        "content-version": {
+          "type": "string",
+          "enum": [
+            "vor",
+            "am",
+            "tdm",
+            "unspecified"
+          ],
+          "description": "Target manuscript version ('vor', 'am', 'tdm', 'unspecified') on a License or Link."
+        },
+        "delay-in-days": {
+          "type": "integer",
+          "description": "Embargo delay in days between Work publication and License activation."
+        },
+        "start": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Start DateParts on a License, Event, or free-to-read window."
+        }
+      },
+      "description": "Time-bounded license entry in work.license[] carrying license URL, start DateParts, delay-in-days from publication, and content-version ('vor', 'am', 'tdm', 'unspecified')."
+    },
+    "Link": {
+      "type": "object",
+      "title": "Crossref Full-Text Link",
+      "additionalProperties": true,
+      "properties": {
+        "URL": {
+          "type": "string",
+          "description": "Canonical https://doi.org/... URL on Work, license document URL on License, full-text endpoint URL on Link, assertion link on Assertion, or primary resolution landing page on PrimaryResource."
+        },
+        "content-type": {
+          "type": "string",
+          "description": "MIME media type (e.g. 'application/pdf', 'application/xml', 'unspecified') on a Link."
+        },
+        "content-version": {
+          "type": "string",
+          "description": "Target manuscript version ('vor', 'am', 'tdm', 'unspecified') on a License or Link."
+        },
+        "intended-application": {
+          "type": "string",
+          "description": "Target automated processing use case ('text-mining', 'similarity-checking', 'syndication') on a Link."
+        }
+      },
+      "description": "Full-text or text-and-data-mining resource link in work.link[] carrying URL, MIME content-type, content-version, and intended-application ('text-mining', 'similarity-checking', 'syndication')."
+    },
+    "PrimaryResource": {
+      "type": "object",
+      "title": "Crossref Primary Resource Link",
+      "additionalProperties": true,
+      "properties": {
+        "URL": {
+          "type": "string",
+          "description": "Canonical https://doi.org/... URL on Work, license document URL on License, full-text endpoint URL on Link, assertion link on Assertion, or primary resolution landing page on PrimaryResource."
+        }
+      },
+      "description": "Nested work.resource.primary object holding URL."
+    },
+    "Reference": {
+      "type": "object",
+      "title": "Crossref Bibliographic Reference",
+      "additionalProperties": true,
+      "properties": {
+        "DOI": {
+          "type": "string",
+          "description": "Bare Digital Object Identifier of a Work (e.g. '10.1038/nphys1170'), Crossref Funder Registry DOI (prefix '10.13039/...') on Funder, cited DOI on Reference, or target DOI on Update."
+        },
+        "ISBN": {
+          "type": "string",
+          "description": "ISBN strings of a book, chapter container, proceedings, or cited Reference."
+        },
+        "ISSN": {
+          "type": "string",
+          "description": "ISSN strings ('XXXX-XXXX') of the containing serial on Work or cited serial on Reference."
+        },
+        "article-title": {
+          "type": "string",
+          "description": "Cited article or chapter title on a Reference."
+        },
+        "author": {
+          "type": "string",
+          "description": "Ordered Contributor objects representing authors of a Work (or first-author name string on a Reference)."
+        },
+        "component": {
+          "type": "string",
+          "description": "Cited component designator (figure, table, supplement) on a Reference."
+        },
+        "doi-asserted-by": {
+          "type": "string",
+          "enum": [
+            "crossref",
+            "publisher"
+          ],
+          "description": "Party that matched/asserted the DOI on a Reference or Funder ('crossref' or 'publisher')."
+        },
+        "edition": {
+          "type": "string",
+          "description": "Cited edition designation on a Reference."
+        },
+        "first-page": {
+          "type": "string",
+          "description": "Starting page string of the cited work on a Reference."
+        },
+        "isbn-type": {
+          "type": "string",
+          "description": "Media-typed ISBN objects ({value, type}) on Work, or ISBN type string on Reference."
+        },
+        "issn-type": {
+          "type": "string",
+          "description": "Media-typed ISSN objects ({value, type}) on Work, or ISSN media type string on Reference."
+        },
+        "issue": {
+          "type": "string",
+          "description": "Issue identifier on a Work, JournalIssue, or Reference."
+        },
+        "journal-title": {
+          "type": "string",
+          "description": "Cited journal title on a Reference."
+        },
+        "key": {
+          "type": "string",
+          "description": "Publisher-supplied per-reference identifier key within a Work's reference[] list."
+        },
+        "series-title": {
+          "type": "string",
+          "description": "Cited book/proceedings series title on a Reference."
+        },
+        "standard-designator": {
+          "type": "string",
+          "description": "Technical standard code cited on a Reference."
+        },
+        "standards-body": {
+          "type": "string",
+          "description": "Standards organization object on a standard Work or string designator on a Reference."
+        },
+        "unstructured": {
+          "type": "string",
+          "description": "Raw unstructured citation text string on a Reference."
+        },
+        "volume": {
+          "type": "string",
+          "description": "Volume designation on a Work or Reference."
+        },
+        "volume-title": {
+          "type": "string",
+          "description": "Cited book or proceedings volume title on a Reference."
+        },
+        "year": {
+          "type": "string",
+          "description": "Cited publication year string on a Reference."
+        }
+      },
+      "description": "Outbound citation entry in work.reference[] carrying per-reference key, matched or publisher-deposited cited DOI, doi-asserted-by, unstructured raw citation string, and structured journal/volume/page/year fields."
+    },
+    "ResourceLinks": {
+      "type": "object",
+      "title": "Crossref Resource Links",
+      "additionalProperties": true,
+      "properties": {
+        "primary": {
+          "$ref": "#/$defs/PrimaryResource",
+          "description": "Primary landing-page object inside work.resource."
+        }
+      },
+      "description": "Nested work.resource container holding primary.URL (the canonical resolution URL registered in the DOI handle system)."
+    },
+    "TypedIdentifier": {
+      "type": "object",
+      "title": "Crossref Typed ISSN/ISBN",
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "print",
+            "electronic",
+            "linking"
+          ],
+          "description": "Crossref kebab-case work type on Work (e.g. 'journal-article', 'proceedings-article', 'book-chapter', 'posted-content', 'dataset'), media type ('print'/'electronic') on TypedIdentifier, or update/trial type on Update and ClinicalTrialNumber."
+        },
+        "value": {
+          "type": "string",
+          "description": "Assertion text value on Assertion or ISSN/ISBN string inside TypedIdentifier."
+        }
+      },
+      "description": "Media-typed serial or book identifier entry ({value, type}) inside work.issn-type[] or work.isbn-type[] ('print', 'electronic', 'linking')."
+    },
+    "Update": {
+      "type": "object",
+      "title": "Crossref Crossmark Update",
+      "additionalProperties": true,
+      "properties": {
+        "DOI": {
+          "type": "string",
+          "description": "Bare Digital Object Identifier of a Work (e.g. '10.1038/nphys1170'), Crossref Funder Registry DOI (prefix '10.13039/...') on Funder, cited DOI on Reference, or target DOI on Update."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable display label on an Assertion or Update."
+        },
+        "source": {
+          "type": "string",
+          "description": "Metadata registration source ('Crossref') on Work or update assertion source ('publisher') on Update."
+        },
+        "type": {
+          "type": "string",
+          "description": "Crossref kebab-case work type on Work (e.g. 'journal-article', 'proceedings-article', 'book-chapter', 'posted-content', 'dataset'), media type ('print'/'electronic') on TypedIdentifier, or update/trial type on Update and ClinicalTrialNumber."
+        },
+        "updated": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Effective DateParts of a Crossmark Update."
+        }
+      },
+      "description": "Correction, erratum, retraction, or withdrawal linkage in work.update-to[] or work.updated-by[] ({DOI, type, label, source, updated})."
+    },
+    "Work": {
+      "type": "object",
+      "title": "Crossref Work",
+      "additionalProperties": true,
+      "properties": {
+        "DOI": {
+          "type": "string",
+          "description": "Bare Digital Object Identifier of a Work (e.g. '10.1038/nphys1170'), Crossref Funder Registry DOI (prefix '10.13039/...') on Funder, cited DOI on Reference, or target DOI on Update."
+        },
+        "ISBN": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "ISBN strings of a book, chapter container, proceedings, or cited Reference."
+        },
+        "ISSN": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "ISSN strings ('XXXX-XXXX') of the containing serial on Work or cited serial on Reference."
+        },
+        "URL": {
+          "type": "string",
+          "description": "Canonical https://doi.org/... URL on Work, license document URL on License, full-text endpoint URL on Link, assertion link on Assertion, or primary resolution landing page on PrimaryResource."
+        },
+        "abstract": {
+          "type": "string",
+          "description": "Abstract text deposited by the publisher (frequently JATS XML `<jats:p>...</jats:p>`)."
+        },
+        "accepted": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Manuscript peer-review acceptance DateParts."
+        },
+        "aliases": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Alias DOIs redirected to this primary DOI in Crossref."
+        },
+        "alternative-id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Publisher-assigned internal article or manuscript identifiers."
+        },
+        "approved": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Dissertation/standard approval DateParts."
+        },
+        "archive": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Digital preservation archives holding the Work (e.g. 'Portico', 'CLOCKSS', 'LOCKSS')."
+        },
+        "article-number": {
+          "type": "string",
+          "description": "Electronic article number for journals without continuous page ranges."
+        },
+        "assertion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Assertion"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Assertion"
+              }
+            }
+          ],
+          "description": "Crossmark publisher Assertion entries ({name, label, value, URL, order}) on the Work."
+        },
+        "author": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Contributor"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Contributor"
+              }
+            }
+          ],
+          "description": "Ordered Contributor objects representing authors of a Work (or first-author name string on a Reference)."
+        },
+        "chair": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Contributor"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Contributor"
+              }
+            }
+          ],
+          "description": "Ordered Contributor objects representing conference/committee chairs of the Work."
+        },
+        "clinical-trial-number": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClinicalTrialNumber"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ClinicalTrialNumber"
+              }
+            }
+          ],
+          "description": "ClinicalTrialNumber entries on Work (or the trial identifier string inside ClinicalTrialNumber)."
+        },
+        "container-title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Title(s) of the containing serial journal, conference proceedings, or edited book."
+        },
+        "content-created": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Dataset or component content creation DateParts."
+        },
+        "content-domain": {
+          "$ref": "#/$defs/ContentDomain",
+          "description": "Crossmark ContentDomain restriction descriptor."
+        },
+        "content-updated": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Dataset or component content update DateParts."
+        },
+        "created": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Initial Crossref DOI registration DateParts."
+        },
+        "deposited": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Most recent Crossref metadata deposit DateParts."
+        },
+        "edition-number": {
+          "type": "string",
+          "description": "Edition number of a book or monograph."
+        },
+        "editor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Contributor"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Contributor"
+              }
+            }
+          ],
+          "description": "Ordered Contributor objects representing editors of the Work."
+        },
+        "event": {
+          "$ref": "#/$defs/Event",
+          "description": "Conference or workshop Event metadata on a proceedings Work."
+        },
+        "free-to-read": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Time window ({start-date, end-date}) during which a Work is free to read on the publisher site."
+        },
+        "funder": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Funder"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Funder"
+              }
+            }
+          ],
+          "description": "Funding agency entries ({DOI, name, doi-asserted-by, award}) supporting the Work."
+        },
+        "group-title": {
+          "type": "string",
+          "description": "Preprint/posted-content subject group or track heading."
+        },
+        "indexed": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Most recent Crossref search-index refresh DateParts."
+        },
+        "institution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Affiliation"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Affiliation"
+              }
+            }
+          ],
+          "description": "Institutional affiliation objects attached at Work level (common on preprints, reports, dissertations)."
+        },
+        "is-referenced-by-count": {
+          "type": "integer",
+          "description": "Inbound citation count: number of Crossref DOIs whose deposited references cite this Work."
+        },
+        "isbn-type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TypedIdentifier"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TypedIdentifier"
+              }
+            }
+          ],
+          "description": "Media-typed ISBN objects ({value, type}) on Work, or ISBN type string on Reference."
+        },
+        "issn-type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TypedIdentifier"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TypedIdentifier"
+              }
+            }
+          ],
+          "description": "Media-typed ISSN objects ({value, type}) on Work, or ISSN media type string on Reference."
+        },
+        "issue": {
+          "type": "string",
+          "description": "Issue identifier on a Work, JournalIssue, or Reference."
+        },
+        "issued": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Earliest known publication DateParts (print or online)."
+        },
+        "journal-issue": {
+          "$ref": "#/$defs/JournalIssue",
+          "description": "Embedded JournalIssue metadata on a journal article Work."
+        },
+        "language": {
+          "type": "string",
+          "description": "ISO 639 language code of the Work."
+        },
+        "license": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/License"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/License"
+              }
+            }
+          ],
+          "description": "Deposited License entries ({URL, start, delay-in-days, content-version}) on the Work."
+        },
+        "link": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Link"
+              }
+            }
+          ],
+          "description": "Full-text / TDM Link entries ({URL, content-type, content-version, intended-application}) on the Work."
+        },
+        "member": {
+          "type": "string",
+          "description": "Crossref member identifier of the depositing organization/publisher."
+        },
+        "original-title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Original-language untranslated title array of the Work."
+        },
+        "page": {
+          "type": "string",
+          "description": "Pagination range string (e.g. '145-162') on a Work."
+        },
+        "part-number": {
+          "type": "string",
+          "description": "Volume/book part number."
+        },
+        "posted": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Preprint/posted-content posting DateParts."
+        },
+        "prefix": {
+          "type": "string",
+          "description": "DOI registrant prefix namespace (e.g. '10.1038', '10.1145')."
+        },
+        "published": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Earliest publication DateParts across print and online editions."
+        },
+        "published-online": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Online publication DateParts on Work or JournalIssue."
+        },
+        "published-other": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Other edition publication DateParts on Work."
+        },
+        "published-print": {
+          "$ref": "#/$defs/DateParts",
+          "description": "Print publication DateParts on Work or JournalIssue."
+        },
+        "publisher": {
+          "type": "string",
+          "description": "Depositing publisher name string on the Work."
+        },
+        "publisher-location": {
+          "type": "string",
+          "description": "Geographic city/country of the publisher."
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reference"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Reference"
+              }
+            }
+          ],
+          "description": "Deposited outbound bibliographic Reference entries of the Work."
+        },
+        "reference-count": {
+          "type": "integer",
+          "description": "Outbound reference count field alias returned by Crossref REST API (equal to references-count)."
+        },
+        "references-count": {
+          "type": "integer",
+          "description": "Number of outbound bibliographic references deposited by the Work."
+        },
+        "relation": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Typed inter-work relation map keyed by Crossref relation predicate (e.g. 'is-preprint-of', 'has-preprint', 'is-version-of', 'has-review', 'is-supplemented-by')."
+        },
+        "resource": {
+          "$ref": "#/$defs/ResourceLinks",
+          "description": "Nested ResourceLinks container holding primary resolution landing page URL."
+        },
+        "score": {
+          "type": "number",
+          "description": "Search relevance score returned by Crossref REST /works?query=... queries."
+        },
+        "short-container-title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Abbreviated title(s) of the containing journal or venue (e.g. ISO-4 abbreviation)."
+        },
+        "short-title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Abbreviated title array of the Work."
+        },
+        "source": {
+          "type": "string",
+          "description": "Metadata registration source ('Crossref') on Work or update assertion source ('publisher') on Update."
+        },
+        "standards-body": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Standards organization object on a standard Work or string designator on a Reference."
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "ASJC / publisher subject category labels deposited on the Work."
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Subtitle array of the Work."
+        },
+        "subtype": {
+          "type": "string",
+          "description": "Posted-content subtype on preprints/working papers (e.g. 'preprint', 'working-paper', 'letter', 'report')."
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Title array of the Work (JSON array of strings in Crossref REST)."
+        },
+        "translator": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Contributor"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Contributor"
+              }
+            }
+          ],
+          "description": "Ordered Contributor objects representing translators of the Work."
+        },
+        "type": {
+          "type": "string",
+          "description": "Crossref kebab-case work type on Work (e.g. 'journal-article', 'proceedings-article', 'book-chapter', 'posted-content', 'dataset'), media type ('print'/'electronic') on TypedIdentifier, or update/trial type on Update and ClinicalTrialNumber."
+        },
+        "update-policy": {
+          "type": "string",
+          "description": "DOI URL of the publisher's Crossmark update/corrections policy."
+        },
+        "update-to": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Update"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Update"
+              }
+            }
+          ],
+          "description": "Crossmark Update entries specifying earlier DOIs that this Work corrects, retracts, or updates."
+        },
+        "updated-by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Update"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Update"
+              }
+            }
+          ],
+          "description": "Crossmark Update entries specifying later DOIs that update or retract this Work."
+        },
+        "volume": {
+          "type": "string",
+          "description": "Volume designation on a Work or Reference."
+        }
+      },
+      "description": "DOI-registered scholarly record returned under message by GET /works/{doi} and in the Crossref Public Data File (journal articles, proceedings papers, book chapters, preprints, datasets, grants, peer reviews, standards)."
+    }
+  }
+}

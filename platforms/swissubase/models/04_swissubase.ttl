@@ -1,0 +1,367 @@
+@prefix su:      <https://w3id.org/rete/swissubase#> .
+@prefix scholar: <https://w3id.org/rete/scholar#> .
+@prefix dcite:   <https://w3id.org/rete/datacite#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix org:     <http://www.w3.org/ns/org#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+@prefix schema:  <https://schema.org/> .
+@prefix fabio:   <http://purl.org/spar/fabio/> .
+
+#################################################################
+#  Ontology
+#################################################################
+
+su: a owl:Ontology ;
+    dcterms:title "SWISSUbase Ontology (rete)"@en ;
+    dcterms:description """A domain ontology for the SWISSUbase research-data
+        catalogue (https://www.swissubase.ch) — the Swiss national repository for
+        the social sciences and humanities, operated by FORS with DaSCH, UNINE and
+        UZH/LaRS. It models the catalogue as it is served publicly: research
+        STUDIES (su:Study), the citable DATASETS they produced (su:Dataset), each
+        published dataset VERSION (su:DatasetVersion), the FILES inside a version
+        (su:File), the DDI-style domain metadata block on each version
+        (su:DomainMetadata), the data service units (su:DataServiceUnit), and the
+        catalogue's controlled vocabularies as SKOS concept schemes (disciplines,
+        geographic coverage, funding sources, licences, schemas)."""@en ;
+    rdfs:comment """SWISSUbase issues DataCite DOIs. The *canonical* DOI (prefix
+        10.48573) is a CONCEPT DOI shared by every version of a dataset — like
+        Zenodo's concept DOI — so su:Dataset is the version-independent, citable
+        work (a dcite:Resource + scholar:Work) minted at that DOI, and each
+        su:DatasetVersion `dcterms:isVersionOf` it. This keeps every version's own
+        files, dates, licence and metadata distinct (nothing collapses). A
+        su:Study is a scholar:Project: the research study/activity that grouped and
+        produced the dataset outputs.
+
+        CANONICAL INSTANCE-IRI POLICY (apply in every .rete build so the graph links
+        to the rest of the scholarly hub for free — see data/scholar/scholar.ttl):
+          • Dataset (concept) → https://doi.org/{canonicalDoi}  (bare, lowercased)
+          • DatasetVersion    → https://w3id.org/rete/swissubase/dataset/{datasetVersionId}
+          • Study             → https://w3id.org/rete/swissubase/study/{studyVersionId}
+          • File              → …/swissubase/file/{datasetVersionId}/{path}
+          • DomainMetadata    → …/swissubase/dsm/{datasetVersionId}/{blockId}
+          • DataServiceUnit   → …/swissubase/dsu/{code}
+          • SKOS concept      → …/swissubase/concept/{facet}/{filterId}
+
+        SCOPE NOTE: this reflects the PUBLIC, metadata-only harvest. Study-level
+        detail behind SWISSUbase's authenticated project API (principal
+        investigators, funding grants, geographic/temporal coverage, keywords) is
+        not public; the properties that would carry it (su:discipline, su:country,
+        su:financedBy, su:dataServiceUnit) are defined here but NOT populated by the
+        current snapshot. Contributor names survive inside the version's
+        dcterms:bibliographicCitation literal.
+
+        OWL 2 QL-safe (subClassOf/subPropertyOf, domain/range, inverseOf only — no
+        disjointness, so a lazy query-rewriting reasoner stays consistent)."""@en ;
+    dcterms:license <https://www.swissubase.ch/en/terms-of-use> ;
+    rdfs:seeAlso scholar: , dcite: , <https://www.swissubase.ch/en/> ,
+                 <https://www.re3data.org/repository/r3d100013746> ;
+    owl:versionInfo "1.1.0 (2026-07-23)" .
+
+#################################################################
+#  Core classes
+#################################################################
+
+su:Study a owl:Class ;
+    rdfs:label "Study"@en ;
+    rdfs:comment "A SWISSUbase research study: the study/activity described in the catalogue, identified by a reference number and a study version, that grouped and produced one or more datasets. Mapped to scholar:Project so it unifies with CORDIS and OpenAIRE projects."@en ;
+    rdfs:subClassOf scholar:Project .
+
+su:Dataset a owl:Class ;
+    rdfs:label "Dataset"@en ;
+    rdfs:comment "A citable SWISSUbase dataset, version-independent, identified by its canonical DataCite concept DOI (prefix 10.48573) and minted at https://doi.org/{doi}. DataCite-based (dcite:Resource) and a scholarly work (scholar:Work); catalogued as a dcat:Dataset. Its concrete versions are su:DatasetVersion, each dcterms:isVersionOf this."@en ;
+    rdfs:subClassOf dcite:Resource , scholar:Work , dcat:Dataset .
+
+su:DatasetVersion a owl:Class ;
+    rdfs:label "Dataset version"@en ;
+    rdfs:comment "One published version of a su:Dataset (its own version number, publication/embargo dates, files, DDI metadata and usage licence). `dcterms:isVersionOf` the citable dataset. The legacy FORS DOI (prefix 10.23662, version-specific) hangs here."@en ;
+    rdfs:subClassOf dcat:Dataset , prov:Entity .
+
+su:File a owl:Class ;
+    rdfs:label "File"@en ;
+    rdfs:comment "A file inside a dataset version (name/path only in the public metadata; the bytes are governed by the version's usage licence and usually require a download contract)."@en ;
+    rdfs:subClassOf schema:MediaObject , dcat:Distribution .
+
+su:DomainMetadata a owl:Class ;
+    rdfs:label "Domain metadata block"@en ;
+    rdfs:comment "A DDI-style domain-specific metadata block on a dataset version (data collection, variables/values, curation). Carries coded values (data type, time method, data collector, consent) whose code→label vocabulary is member-gated, so codes are kept as integers."@en ;
+    rdfs:subClassOf prov:Entity .
+
+su:DataServiceUnit a owl:Class ;
+    rdfs:label "Data Service Unit"@en ;
+    rdfs:comment "A SWISSUbase Data Service Unit that curates and distributes data: FORS, DaSCH, UNINE data service, or LaRS (Language Repository of Switzerland, UZH)."@en ;
+    rdfs:subClassOf scholar:Organization .
+
+su:Concept a owl:Class ;
+    rdfs:label "SWISSUbase concept"@en ;
+    rdfs:comment "A term from a SWISSUbase controlled vocabulary (facet)."@en ;
+    rdfs:subClassOf skos:Concept .
+
+su:Discipline     a owl:Class ; rdfs:subClassOf su:Concept ; rdfs:label "Research discipline"@en .
+su:Country        a owl:Class ; rdfs:subClassOf su:Concept ; rdfs:label "Country / geographic area"@en .
+su:FundingSource  a owl:Class ; rdfs:subClassOf su:Concept ; rdfs:label "Funding source"@en .
+su:LicenseType    a owl:Class ; rdfs:subClassOf su:Concept ; rdfs:label "Licence type"@en .
+su:MetadataSchema a owl:Class ; rdfs:subClassOf su:Concept ; rdfs:label "Metadata schema"@en .
+
+#################################################################
+#  SKOS concept schemes (one per catalogue facet)
+#################################################################
+
+su:disciplineScheme  a skos:ConceptScheme ; dcterms:title "SWISSUbase disciplines (SNSF classification)"@en .
+su:countryScheme     a skos:ConceptScheme ; dcterms:title "SWISSUbase geographic coverage"@en .
+su:financedByScheme  a skos:ConceptScheme ; dcterms:title "SWISSUbase funding sources"@en .
+su:nccrScheme        a skos:ConceptScheme ; dcterms:title "SNSF NCCR programmes"@en .
+su:nrpScheme         a skos:ConceptScheme ; dcterms:title "SNSF National Research Programmes"@en .
+su:licenseTypeScheme a skos:ConceptScheme ; dcterms:title "SWISSUbase licence types"@en .
+su:schemaScheme      a skos:ConceptScheme ; dcterms:title "SWISSUbase metadata schemas"@en .
+su:dsuScheme         a skos:ConceptScheme ; dcterms:title "SWISSUbase data service units"@en .
+su:metadataLanguageScheme a skos:ConceptScheme ; dcterms:title "SWISSUbase metadata languages"@en .
+
+#################################################################
+#  Object properties
+#################################################################
+
+su:hasDataset a owl:ObjectProperty ;
+    rdfs:label "has dataset"@en ;
+    rdfs:comment "Links a study to a (citable) dataset it produced, from the catalogue hierarchy."@en ;
+    rdfs:domain su:Study ; rdfs:range su:Dataset ;
+    owl:inverseOf su:datasetOf ; rdfs:subPropertyOf dcterms:hasPart .
+
+su:datasetOf a owl:ObjectProperty ;
+    rdfs:label "dataset of"@en ;
+    rdfs:domain su:Dataset ; rdfs:range su:Study ;
+    rdfs:subPropertyOf dcterms:isPartOf .
+
+su:hasVersion a owl:ObjectProperty ;
+    rdfs:label "has version"@en ;
+    rdfs:comment "Links a citable dataset to one of its published versions."@en ;
+    rdfs:domain su:Dataset ; rdfs:range su:DatasetVersion ;
+    rdfs:subPropertyOf dcterms:hasVersion .
+
+su:hasFile a owl:ObjectProperty ;
+    rdfs:label "has file"@en ;
+    rdfs:comment "A file contained in the dataset version."@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range su:File ;
+    rdfs:subPropertyOf dcat:distribution .
+
+su:hasDomainMetadata a owl:ObjectProperty ;
+    rdfs:label "has domain metadata"@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range su:DomainMetadata .
+
+su:metadataSchema a owl:ObjectProperty ;
+    rdfs:label "metadata schema"@en ;
+    rdfs:comment "The SWISSUbase metadata schema the dataset was described with (social-sciences, linguistics, humanities, other)."@en ;
+    rdfs:domain su:Dataset ; rdfs:range su:MetadataSchema ;
+    rdfs:subPropertyOf dcterms:conformsTo .
+
+su:licenseType a owl:ObjectProperty ;
+    rdfs:label "licence type"@en ;
+    rdfs:comment "Coarse licence type of a study's data (open / restricted / mixed)."@en ;
+    rdfs:domain su:Study ; rdfs:range su:LicenseType .
+
+# --- defined for completeness; NOT populated by the metadata-only snapshot ---
+su:discipline a owl:ObjectProperty ;
+    rdfs:label "discipline"@en ;
+    rdfs:comment "Research discipline of a study. Not populated in the public metadata-only snapshot."@en ;
+    rdfs:domain su:Study ; rdfs:range su:Discipline ; rdfs:subPropertyOf dcterms:subject .
+
+su:country a owl:ObjectProperty ;
+    rdfs:label "country / geographic coverage"@en ;
+    rdfs:comment "Geographic coverage of a study. Not populated in the public metadata-only snapshot."@en ;
+    rdfs:domain su:Study ; rdfs:range su:Country ; rdfs:subPropertyOf dcterms:spatial .
+
+su:financedBy a owl:ObjectProperty ;
+    rdfs:label "financed by"@en ;
+    rdfs:comment "Funding source of a study. Not populated in the public metadata-only snapshot."@en ;
+    rdfs:domain su:Study ; rdfs:range su:FundingSource ; rdfs:subPropertyOf dcterms:subject .
+
+su:dataServiceUnit a owl:ObjectProperty ;
+    rdfs:label "data service unit"@en ;
+    rdfs:comment "The DSU responsible for a study. Not populated in the public metadata-only snapshot."@en ;
+    rdfs:domain su:Study ; rdfs:range su:DataServiceUnit ; rdfs:subPropertyOf dcterms:publisher .
+
+#################################################################
+#  Datatype properties — study
+#################################################################
+
+su:studyVersionId a owl:DatatypeProperty ;
+    rdfs:label "study version id"@en ;
+    rdfs:domain su:Study ; rdfs:range xsd:integer ; rdfs:subPropertyOf dcterms:identifier .
+
+su:referenceNumber a owl:DatatypeProperty ;
+    rdfs:label "reference number"@en ;
+    rdfs:comment "Stable study reference number (the 'Ref.' shown in the catalogue)."@en ;
+    rdfs:range xsd:integer ; rdfs:subPropertyOf dcterms:identifier .
+
+su:datasetsCount a owl:DatatypeProperty ;
+    rdfs:label "datasets count"@en ;
+    rdfs:domain su:Study ; rdfs:range xsd:integer .
+
+#################################################################
+#  Datatype properties — dataset (concept, citable)
+#################################################################
+
+su:canonicalDoi a owl:DatatypeProperty ;
+    rdfs:label "DOI"@en ;
+    rdfs:comment "The SWISSUbase canonical DataCite concept DOI (prefix 10.48573), bare & lowercased. The dataset's instance IRI is https://doi.org/{value}."@en ;
+    rdfs:domain su:Dataset ; rdfs:range xsd:string ; rdfs:subPropertyOf scholar:doi .
+
+su:datasetReferenceNumber a owl:DatatypeProperty ;
+    rdfs:label "dataset reference number"@en ;
+    rdfs:domain su:Dataset ; rdfs:range xsd:integer ; rdfs:subPropertyOf dcterms:identifier .
+
+#################################################################
+#  Datatype properties — dataset VERSION
+#################################################################
+
+su:forsDoi a owl:DatatypeProperty ;
+    rdfs:label "FORS DOI"@en ;
+    rdfs:comment "The legacy, version-specific FORS DataCite DOI (prefix 10.23662, e.g. FORS-DS-101-1), bare & lowercased."@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:string ; rdfs:subPropertyOf scholar:doi .
+
+su:datasetVersionId a owl:DatatypeProperty ;
+    rdfs:label "dataset version id"@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:integer ; rdfs:subPropertyOf dcterms:identifier .
+
+su:datasetVersionUUID a owl:DatatypeProperty ;
+    rdfs:label "dataset version UUID"@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:identifier .
+
+su:versionLabel a owl:DatatypeProperty ;
+    rdfs:label "version"@en ;
+    rdfs:comment "Human version label, e.g. '1.0'."@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:string ; rdfs:subPropertyOf schema:version .
+
+su:publicationDate a owl:DatatypeProperty ;
+    rdfs:label "publication date"@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:date ; rdfs:subPropertyOf dcterms:issued .
+
+su:embargoEndDate a owl:DatatypeProperty ;
+    rdfs:label "embargo end date"@en ;
+    rdfs:comment "Date the version becomes / became available after embargo."@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:date ; rdfs:subPropertyOf dcterms:available .
+
+su:withdrawalDate a owl:DatatypeProperty ;
+    rdfs:label "withdrawal date"@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:date .
+
+su:withdrawalReasonCode a owl:DatatypeProperty ;
+    rdfs:label "withdrawal reason"@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:string .
+
+su:latestPublishedDoi a owl:DatatypeProperty ;
+    rdfs:label "latest published DOI"@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:string ; rdfs:subPropertyOf scholar:doi .
+
+su:md5 a owl:DatatypeProperty ;
+    rdfs:label "MD5 checksum"@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:string .
+
+su:statusCode a owl:DatatypeProperty ;
+    rdfs:label "status"@en ;
+    rdfs:comment "Publication status of the version (e.g. 'published')."@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:string .
+
+su:isLatestOverall a owl:DatatypeProperty ;
+    rdfs:label "is latest overall"@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:boolean .
+
+su:isLatestInOwnStatus a owl:DatatypeProperty ;
+    rdfs:label "is latest in own status"@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:boolean .
+
+su:depositPolicyCode a owl:DatatypeProperty ;
+    rdfs:label "deposit policy"@en ;
+    rdfs:comment "Deposit policy code, e.g. 'data-metadata' or 'metadata'."@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:string .
+
+su:languageCode a owl:DatatypeProperty ;
+    rdfs:label "metadata language"@en ;
+    rdfs:comment "Primary language of the version's descriptive metadata (ISO 639-1)."@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:language .
+
+su:documentationRemarks a owl:DatatypeProperty ;
+    rdfs:label "documentation remarks"@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:description .
+
+su:versionNotes a owl:DatatypeProperty ;
+    rdfs:label "version notes"@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:description .
+
+su:errata a owl:DatatypeProperty ;
+    rdfs:label "errata"@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:description .
+
+su:dataAvailability a owl:DatatypeProperty ;
+    rdfs:label "data availability statement"@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:accessRights .
+
+su:accessLevel a owl:DatatypeProperty ;
+    rdfs:label "access level"@en ;
+    rdfs:comment "Usage-licence access level of the version: 'restricted' or 'open'."@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:accessRights .
+
+su:licenseIconCode a owl:DatatypeProperty ;
+    rdfs:label "licence type"@en ;
+    rdfs:comment "Licence type code: 'restricted', a Creative Commons variant (by, by-sa, by-nc, by-nc-sa, by-nc-nd, by-nd), 'public' or 'public-domain'. For CC versions dcterms:license also carries the canonical CC licence URI."@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:accessRights .
+
+su:permissionCode a owl:DatatypeProperty ;
+    rdfs:label "permission"@en ;
+    rdfs:comment "Download permission: 'none' (open download) or 'with-agreement-author' (a bilateral download contract is required)."@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:string .
+
+su:dataUrl a owl:DatatypeProperty ;
+    rdfs:label "external data URL"@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:anyURI ; rdfs:subPropertyOf foaf:page .
+
+su:dataVisualization a owl:DatatypeProperty ;
+    rdfs:label "data visualization URL"@en ;
+    rdfs:domain su:DatasetVersion ; rdfs:range xsd:anyURI ; rdfs:subPropertyOf foaf:page .
+
+#################################################################
+#  Datatype properties — file
+#################################################################
+
+su:filePath a owl:DatatypeProperty ;
+    rdfs:label "file path"@en ;
+    rdfs:domain su:File ; rdfs:range xsd:string .
+su:fileName a owl:DatatypeProperty ;
+    rdfs:label "file name"@en ;
+    rdfs:domain su:File ; rdfs:range xsd:string ; rdfs:subPropertyOf schema:name .
+
+#################################################################
+#  Datatype properties — DDI domain-metadata block (coded values)
+#################################################################
+
+su:configBlockId a owl:DatatypeProperty ;
+    rdfs:label "config block id"@en ;
+    rdfs:domain su:DomainMetadata ; rdfs:range xsd:integer .
+su:dataTypeCode a owl:DatatypeProperty ;
+    rdfs:label "data type code"@en ;
+    rdfs:domain su:DomainMetadata ; rdfs:range xsd:integer .
+su:timeMethodCode a owl:DatatypeProperty ;
+    rdfs:label "time method code"@en ;
+    rdfs:domain su:DomainMetadata ; rdfs:range xsd:integer .
+su:dataCollectorCode a owl:DatatypeProperty ;
+    rdfs:label "data collector code"@en ;
+    rdfs:domain su:DomainMetadata ; rdfs:range xsd:integer .
+su:consentOfRespondents a owl:DatatypeProperty ;
+    rdfs:label "consent of respondents"@en ;
+    rdfs:domain su:DomainMetadata ; rdfs:range xsd:boolean .
+su:mediaCode a owl:DatatypeProperty ;
+    rdfs:label "media code"@en ;
+    rdfs:comment "Coded medium of the data (references the member-gated media vocabulary)."@en ;
+    rdfs:domain su:DomainMetadata ; rdfs:range xsd:integer .
+su:resourceTypeCode a owl:DatatypeProperty ;
+    rdfs:label "resource type code"@en ;
+    rdfs:domain su:DomainMetadata ; rdfs:range xsd:integer .
+su:otherDataCollectorText a owl:DatatypeProperty ;
+    rdfs:label "other data collector (free text)"@en ;
+    rdfs:domain su:DomainMetadata ; rdfs:range xsd:string .

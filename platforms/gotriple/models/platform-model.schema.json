@@ -1,0 +1,1063 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/gotriple/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - GoTRIPLE SSH Discovery Platform",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/gotriple#.",
+  "x-platform": "gotriple",
+  "x-ontology-prefix": "goTriple",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/gotriple#",
+  "$defs": {
+    "AccessConditionEnumeration": {
+      "type": "string",
+      "title": "GoTRIPLE Access Condition Enumeration",
+      "description": "Controlled acr_* wire values of goTriple:conditions_of_access.",
+      "enum": [
+        "acr_closed-access",
+        "acr_embargoed-access",
+        "acr_open-access",
+        "acr_restricted-access",
+        "acr_unknown"
+      ]
+    },
+    "DocumentTypeEnumeration": {
+      "type": "string",
+      "title": "GoTRIPLE Document Type Enumeration",
+      "description": "Controlled typ_* wire values of goTriple:document_type and goTriple:additional_type.",
+      "enum": [
+        "typ_article",
+        "typ_book",
+        "typ_book-part",
+        "typ_conference-object",
+        "typ_dataset",
+        "typ_doctoral-thesis",
+        "typ_master-thesis",
+        "typ_other",
+        "typ_preprint",
+        "typ_report",
+        "typ_review"
+      ]
+    },
+    "SshDisciplineEnumeration": {
+      "type": "string",
+      "title": "GoTRIPLE MORESS SSH Discipline Enumeration",
+      "description": "Complete 27-member Social Sciences & Humanities (MORESS) discipline vocabulary used in GoTRIPLE topic, primary_topic, and discipline wire fields.",
+      "enum": [
+        "anthro-bio",
+        "anthro-se",
+        "archeo",
+        "archi",
+        "art",
+        "class",
+        "demo",
+        "droit",
+        "eco",
+        "edu",
+        "envir",
+        "genre",
+        "geo",
+        "hisphilso",
+        "hist",
+        "info",
+        "lang",
+        "litt",
+        "manag",
+        "museo",
+        "musiq",
+        "phil",
+        "psy",
+        "relig",
+        "scipo",
+        "socio",
+        "stat"
+      ]
+    },
+    "AbstractText": {
+      "type": "object",
+      "title": "GoTRIPLE Abstract Text",
+      "additionalProperties": true,
+      "properties": {
+        "is_original": {
+          "type": "boolean",
+          "description": "True when the text was harvested directly from the upstream source rather than machine-translated by GoTRIPLE."
+        },
+        "lang": {
+          "type": "string",
+          "description": "ISO-639 / BCP-47 language code of a Headline, AbstractText, or Keyword entry (e.g. 'en', 'fr', 'de', 'es', 'it')."
+        },
+        "source": {
+          "type": "string",
+          "description": "Origin tag of a CommonTranslatedLabel entry ('original' vs translation engine)."
+        },
+        "text": {
+          "type": "string",
+          "description": "Localized text literal on Headline, AbstractText, Keyword, or SubjectAuthority label."
+        }
+      },
+      "description": "Multilingual abstract entry (CommonTranslatedLabel: text, lang, is_original, source) in document.abstract[], retaining detected original language and machine translations."
+    },
+    "AuthorProfile": {
+      "type": "object",
+      "title": "GoTRIPLE Author Profile",
+      "additionalProperties": true,
+      "properties": {
+        "affiliations": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Institutional affiliation name(s) listed on a GoTRIPLE AuthorProfile."
+        },
+        "agg": {
+          "type": "string",
+          "description": "Normalized aggregation key for author disambiguation/facet counts in document.author[].agg."
+        },
+        "biography": {
+          "type": "string",
+          "description": "Self-authored researcher biography on a GoTRIPLE AuthorProfile."
+        },
+        "date_created": {
+          "type": "string",
+          "description": "Creation or ingestion timestamp of the Document, AuthorProfile, or Project in GoTRIPLE."
+        },
+        "date_modified": {
+          "type": "string",
+          "description": "Last modification timestamp of the Document, AuthorProfile, or Project in GoTRIPLE."
+        },
+        "fullname": {
+          "type": "string",
+          "description": "Display full name of an AuthorProfile in GoTRIPLE."
+        },
+        "id": {
+          "type": "string",
+          "description": "Native GoTRIPLE identifier on Document (e.g. 'oai:doaj.org/article:...'), AuthorProfile, Project, or MORESS discipline slug on Discipline/topic."
+        },
+        "knows_about": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SubjectAuthority"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SubjectAuthority"
+              }
+            }
+          ],
+          "description": "Linked SSH-LCSH SubjectAuthority concepts (semantics.gr URIs + multilingual labels) describing a Document or AuthorProfile."
+        },
+        "name": {
+          "type": "string",
+          "description": "Title/name of a GoTRIPLE Project (or AuthorProfile)."
+        },
+        "orcid": {
+          "type": "string",
+          "description": "ORCID identifier linked to a GoTRIPLE AuthorProfile."
+        },
+        "pids": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PidEntry"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PidEntry"
+              }
+            }
+          ],
+          "description": "Persistent identifier entries (DOI, Handle, URN, OAI, ORCID) attached to a Document, AuthorProfile, or Project."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Full-text or landing-page URL(s) of the Document, AuthorProfile, or Project."
+        }
+      },
+      "description": "Researcher profile returned by GoTRIPLE API GET /profiles/{id} and nested author/contributor entries on Document."
+    },
+    "Discipline": {
+      "type": "object",
+      "title": "GoTRIPLE Discipline",
+      "additionalProperties": true,
+      "properties": {
+        "confidence": {
+          "type": "number",
+          "description": "Classifier probability score in [0.0, 1.0] on a GoTRIPLE topic/Discipline entry."
+        },
+        "id": {
+          "type": "string",
+          "enum": [
+            "anthro-bio",
+            "anthro-se",
+            "archeo",
+            "archi",
+            "art",
+            "class",
+            "demo",
+            "droit",
+            "eco",
+            "edu",
+            "envir",
+            "genre",
+            "geo",
+            "hisphilso",
+            "hist",
+            "info",
+            "lang",
+            "litt",
+            "manag",
+            "museo",
+            "musiq",
+            "phil",
+            "psy",
+            "relig",
+            "scipo",
+            "socio",
+            "stat"
+          ],
+          "description": "Native GoTRIPLE identifier on Document (e.g. 'oai:doaj.org/article:...'), AuthorProfile, Project, or MORESS discipline slug on Discipline/topic."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable discipline or authority label string."
+        }
+      },
+      "description": "GoTRIPLE MORESS SSH discipline classification object or confidence-scored topic item (id, confidence, label) on Document, AuthorProfile, or Project."
+    },
+    "Document": {
+      "type": "object",
+      "title": "GoTRIPLE Document",
+      "additionalProperties": true,
+      "properties": {
+        "abstract": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AbstractText"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AbstractText"
+              }
+            }
+          ],
+          "description": "Array of multilingual AbstractText objects (lang, text, is_original) on Document."
+        },
+        "abstract_json": {
+          "type": "string",
+          "description": "Serialized JSON array of CommonTranslatedLabel abstracts in the GoTRIPLE Parquet row schema."
+        },
+        "additional_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Additional GoTRIPLE document type code(s) from schema.org/additionalType (e.g. 'typ_article')."
+        },
+        "additional_type_json": {
+          "type": "string",
+          "description": "Serialized JSON array of GoTRIPLE typ_* codes in the GoTRIPLE Parquet row schema."
+        },
+        "aggregator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Scholarly metadata aggregator supplying the record to GoTRIPLE (e.g. 'isidore', 'openaire', 'base', 'europeana')."
+        },
+        "author": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AuthorProfile"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AuthorProfile"
+              }
+            }
+          ],
+          "description": "Ordered array of AuthorProfile items ({id, fullname, agg, orcid}) authoring a Document."
+        },
+        "author_json": {
+          "type": "string",
+          "description": "Serialized JSON array of author objects {agg, fullname, id} in the GoTRIPLE Parquet row schema."
+        },
+        "cluster_children_count": {
+          "type": "integer",
+          "description": "Count of member documents grouped under a cluster representative."
+        },
+        "cluster_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Deduplication cluster identifier(s) linking duplicate copies of an SSH work."
+        },
+        "cluster_id_json": {
+          "type": "string",
+          "description": "Serialized JSON array of deduplication cluster IDs in the GoTRIPLE Parquet row schema."
+        },
+        "conditions_of_access": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "GoTRIPLE normalized access condition code (e.g. 'acr_open-access', 'acr_closed-access', 'acr_embargoed-access', 'acr_restricted-access')."
+        },
+        "conditions_of_access_json": {
+          "type": "string",
+          "description": "Serialized JSON array of access conditions in the GoTRIPLE Parquet row schema."
+        },
+        "contributor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AuthorProfile"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AuthorProfile"
+              }
+            }
+          ],
+          "description": "Array of secondary contributor AuthorProfile items on a Document."
+        },
+        "contributor_json": {
+          "type": "string",
+          "description": "Serialized JSON array of contributors in the GoTRIPLE Parquet row schema."
+        },
+        "date_created": {
+          "type": "string",
+          "description": "Creation or ingestion timestamp of the Document, AuthorProfile, or Project in GoTRIPLE."
+        },
+        "date_modified": {
+          "type": "string",
+          "description": "Last modification timestamp of the Document, AuthorProfile, or Project in GoTRIPLE."
+        },
+        "date_published": {
+          "type": "string",
+          "description": "Publication date string (YYYY-MM-DD or YYYY) of the Document."
+        },
+        "datestamp": {
+          "type": "string",
+          "description": "Upstream OAI-PMH header datestamp of the harvested record."
+        },
+        "discarded_authors_json": {
+          "type": "string",
+          "description": "Serialized JSON array of filtered-out author strings in the GoTRIPLE Parquet row schema."
+        },
+        "discarded_keywords_json": {
+          "type": "string",
+          "description": "Serialized JSON array of filtered-out keywords in the GoTRIPLE Parquet row schema."
+        },
+        "discipline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Discipline"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Discipline"
+              }
+            }
+          ],
+          "description": "Assigned GoTRIPLE MORESS SSH discipline slug or Discipline object (one of the 27 SshDisciplineEnumeration values: 'hist', 'socio', 'droit', 'psy', ...)."
+        },
+        "document_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "GoTRIPLE controlled document type code (e.g. 'typ_article', 'typ_book', 'typ_book-part', 'typ_doctoral-thesis')."
+        },
+        "doi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Digital Object Identifier string(s) on a GoTRIPLE Document (~69% of corpus records carry a DOI; lowercase on join)."
+        },
+        "doi_json": {
+          "type": "string",
+          "description": "Serialized JSON array of all DOIs in the GoTRIPLE Parquet row schema."
+        },
+        "extra_json": {
+          "type": "string",
+          "description": "Serialized JSON catch-all map in the GoTRIPLE Parquet row schema."
+        },
+        "funding": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Project"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Project"
+              }
+            }
+          ],
+          "description": "Funded Project or grant reference(s) acknowledged by the Document."
+        },
+        "headline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Headline"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Headline"
+              }
+            }
+          ],
+          "description": "Array of multilingual Headline objects (lang, text, is_original) on Document."
+        },
+        "headline_json": {
+          "type": "string",
+          "description": "Serialized JSON array of CommonTranslatedLabel headlines in the GoTRIPLE Parquet row schema."
+        },
+        "id": {
+          "type": "string",
+          "description": "Native GoTRIPLE identifier on Document (e.g. 'oai:doaj.org/article:...'), AuthorProfile, Project, or MORESS discipline slug on Discipline/topic."
+        },
+        "identifier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PidEntry"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PidEntry"
+              }
+            }
+          ],
+          "description": "Source identifier entries (ISSN, ISBN, DOI, repository ID) attached to a Document."
+        },
+        "identifier_json": {
+          "type": "string",
+          "description": "Serialized JSON array of source identifiers in the GoTRIPLE Parquet row schema."
+        },
+        "in_language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Normalized ISO-639 language code(s) of the Document."
+        },
+        "in_language_json": {
+          "type": "string",
+          "description": "Serialized JSON array of language codes in the GoTRIPLE Parquet row schema."
+        },
+        "is_cluster": {
+          "type": "boolean",
+          "description": "Whether the Document is a deduplicated cluster representative record."
+        },
+        "is_duplicate": {
+          "type": "boolean",
+          "description": "Whether GoTRIPLE marked the Document as a duplicate member of a cluster."
+        },
+        "is_free_to_read": {
+          "type": "boolean",
+          "description": "Boolean flag indicating whether the Document's full text is freely readable online."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Keyword"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Keyword"
+              }
+            }
+          ],
+          "description": "Array of multilingual Keyword objects (lang, text, is_original) on Document or Project."
+        },
+        "keywords_json": {
+          "type": "string",
+          "description": "Serialized JSON array of CommonTranslatedLabel keywords in the GoTRIPLE Parquet row schema."
+        },
+        "knows_about": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SubjectAuthority"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SubjectAuthority"
+              }
+            }
+          ],
+          "description": "Linked SSH-LCSH SubjectAuthority concepts (semantics.gr URIs + multilingual labels) describing a Document or AuthorProfile."
+        },
+        "knows_about_json": {
+          "type": "string",
+          "description": "Serialized JSON array of SSH-LCSH subject authorities {uri, labels} in the GoTRIPLE Parquet row schema."
+        },
+        "language": {
+          "type": "string",
+          "description": "Primary normalized ISO-639 language code convenience field on Document."
+        },
+        "license": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "GoTRIPLE normalized license code (e.g. 'lic_cc-by', 'lic_cc0') or license URL."
+        },
+        "license_json": {
+          "type": "string",
+          "description": "Serialized JSON array of license codes in the GoTRIPLE Parquet row schema."
+        },
+        "main_entity_of_page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Upstream repository record page URL(s) from schema:mainEntityOfPage."
+        },
+        "main_entity_of_page_json": {
+          "type": "string",
+          "description": "Serialized JSON array of mainEntityOfPage URLs in the GoTRIPLE Parquet row schema."
+        },
+        "mentions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Named entities, historical figures, places, or works mentioned in the Document."
+        },
+        "mentions_json": {
+          "type": "string",
+          "description": "Serialized JSON array of mentioned entities in the GoTRIPLE Parquet row schema."
+        },
+        "n_authors": {
+          "type": "integer",
+          "description": "Number of authors listed on the Document."
+        },
+        "original_conditions_of_access": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Unnormalized access rights string(s) supplied by the upstream OAI provider."
+        },
+        "original_conditions_of_access_json": {
+          "type": "string",
+          "description": "Serialized JSON array of original access condition values in the GoTRIPLE Parquet row schema."
+        },
+        "original_document_types": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Unnormalized document type string(s) supplied by the upstream OAI provider."
+        },
+        "original_document_types_json": {
+          "type": "string",
+          "description": "Serialized JSON array of original document type values in the GoTRIPLE Parquet row schema."
+        },
+        "original_languages": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Unnormalized language string(s) supplied by the upstream OAI provider."
+        },
+        "original_languages_json": {
+          "type": "string",
+          "description": "Serialized JSON array of original language values in the GoTRIPLE Parquet row schema."
+        },
+        "original_license": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Unnormalized license string(s) supplied by the upstream OAI provider."
+        },
+        "original_license_json": {
+          "type": "string",
+          "description": "Serialized JSON array of original license values in the GoTRIPLE Parquet row schema."
+        },
+        "pids": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PidEntry"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PidEntry"
+              }
+            }
+          ],
+          "description": "Persistent identifier entries (DOI, Handle, URN, OAI, ORCID) attached to a Document, AuthorProfile, or Project."
+        },
+        "primary_topic": {
+          "type": "string",
+          "enum": [
+            "anthro-bio",
+            "anthro-se",
+            "archeo",
+            "archi",
+            "art",
+            "class",
+            "demo",
+            "droit",
+            "eco",
+            "edu",
+            "envir",
+            "genre",
+            "geo",
+            "hisphilso",
+            "hist",
+            "info",
+            "lang",
+            "litt",
+            "manag",
+            "museo",
+            "musiq",
+            "phil",
+            "psy",
+            "relig",
+            "scipo",
+            "socio",
+            "stat"
+          ],
+          "description": "Highest-confidence MORESS SSH discipline slug on Document."
+        },
+        "producer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Research institution or laboratory that produced the Document."
+        },
+        "producer_json": {
+          "type": "string",
+          "description": "Serialized JSON array of producers in the GoTRIPLE Parquet row schema."
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Upstream repository or publishing platform from which the record was harvested (e.g. 'doaj', 'DNB', 'serval.unil.ch')."
+        },
+        "provider_json": {
+          "type": "string",
+          "description": "Serialized JSON array of providers in the GoTRIPLE Parquet row schema."
+        },
+        "publisher": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Publisher name(s) of the Document."
+        },
+        "publisher_json": {
+          "type": "string",
+          "description": "Serialized JSON array of publishers in the GoTRIPLE Parquet row schema."
+        },
+        "spatial_coverage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Geographic coverage ISO code or place name covered by the SSH Document."
+        },
+        "spatial_coverage_json": {
+          "type": "string",
+          "description": "Serialized JSON array of spatial coverage values in the GoTRIPLE Parquet row schema."
+        },
+        "temporal_coverage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Historical era, century, or date span covered by the SSH Document."
+        },
+        "temporal_coverage_json": {
+          "type": "string",
+          "description": "Serialized JSON array of temporal coverage values in the GoTRIPLE Parquet row schema."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary headline string convenience field on Document."
+        },
+        "topic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Discipline"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Discipline"
+              }
+            }
+          ],
+          "description": "Confidence-scored GoTRIPLE MORESS SSH discipline classification(s) ({id, confidence}) on Document, AuthorProfile, or Project."
+        },
+        "topic_json": {
+          "type": "string",
+          "description": "Serialized JSON array of confidence-scored MORESS topics {id, confidence} in the GoTRIPLE Parquet row schema."
+        },
+        "type": {
+          "type": "string",
+          "description": "GoTRIPLE entity type discriminator ('Document', 'Person', 'Grant', or PID type code on PidEntry)."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Full-text or landing-page URL(s) of the Document, AuthorProfile, or Project."
+        },
+        "url_json": {
+          "type": "string",
+          "description": "Serialized JSON array of full-text/landing URLs in the GoTRIPLE Parquet row schema."
+        }
+      },
+      "description": "Social Sciences & Humanities publication document returned by GoTRIPLE API GET /documents/{id} (and Zenodo 18185971 JSON/Parquet corpus)."
+    },
+    "Headline": {
+      "type": "object",
+      "title": "GoTRIPLE Headline",
+      "additionalProperties": true,
+      "properties": {
+        "is_original": {
+          "type": "boolean",
+          "description": "True when the text was harvested directly from the upstream source rather than machine-translated by GoTRIPLE."
+        },
+        "lang": {
+          "type": "string",
+          "description": "ISO-639 / BCP-47 language code of a Headline, AbstractText, or Keyword entry (e.g. 'en', 'fr', 'de', 'es', 'it')."
+        },
+        "source": {
+          "type": "string",
+          "description": "Origin tag of a CommonTranslatedLabel entry ('original' vs translation engine)."
+        },
+        "text": {
+          "type": "string",
+          "description": "Localized text literal on Headline, AbstractText, Keyword, or SubjectAuthority label."
+        }
+      },
+      "description": "Multilingual title entry (CommonTranslatedLabel: text, lang, is_original, source) in document.headline[]."
+    },
+    "Keyword": {
+      "type": "object",
+      "title": "GoTRIPLE Keyword",
+      "additionalProperties": true,
+      "properties": {
+        "is_original": {
+          "type": "boolean",
+          "description": "True when the text was harvested directly from the upstream source rather than machine-translated by GoTRIPLE."
+        },
+        "lang": {
+          "type": "string",
+          "description": "ISO-639 / BCP-47 language code of a Headline, AbstractText, or Keyword entry (e.g. 'en', 'fr', 'de', 'es', 'it')."
+        },
+        "source": {
+          "type": "string",
+          "description": "Origin tag of a CommonTranslatedLabel entry ('original' vs translation engine)."
+        },
+        "text": {
+          "type": "string",
+          "description": "Localized text literal on Headline, AbstractText, Keyword, or SubjectAuthority label."
+        }
+      },
+      "description": "Multilingual keyword entry (CommonTranslatedLabel: text, lang, is_original, source) in document.keywords[]."
+    },
+    "PidEntry": {
+      "type": "object",
+      "title": "GoTRIPLE PID Entry",
+      "additionalProperties": true,
+      "properties": {
+        "scheme": {
+          "type": "string",
+          "description": "Persistent identifier registry scheme name on PidEntry (e.g. 'doi', 'handle', 'issn', 'isbn', 'orcid')."
+        },
+        "type": {
+          "type": "string",
+          "description": "GoTRIPLE entity type discriminator ('Document', 'Person', 'Grant', or PID type code on PidEntry)."
+        },
+        "value": {
+          "type": "string",
+          "description": "Persistent identifier value string on PidEntry."
+        }
+      },
+      "description": "Structured persistent identifier entry (type/scheme, value) returned under pids[] or identifier[]."
+    },
+    "Project": {
+      "type": "object",
+      "title": "GoTRIPLE Project",
+      "additionalProperties": true,
+      "properties": {
+        "acronym": {
+          "type": "string",
+          "description": "Short project acronym on a GoTRIPLE Project (e.g. 'TRIPLE')."
+        },
+        "description": {
+          "type": "string",
+          "description": "Summary/objective text of a GoTRIPLE Project."
+        },
+        "discipline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Discipline"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Discipline"
+              }
+            }
+          ],
+          "description": "Assigned GoTRIPLE MORESS SSH discipline slug or Discipline object (one of the 27 SshDisciplineEnumeration values: 'hist', 'socio', 'droit', 'psy', ...)."
+        },
+        "end_date": {
+          "type": "string",
+          "description": "End date (YYYY-MM-DD) of a funded GoTRIPLE Project."
+        },
+        "funder": {
+          "type": "string",
+          "description": "Funding agency or programme name (e.g. 'European Commission', 'ANR', 'SNSF') on a GoTRIPLE Project."
+        },
+        "grant_number": {
+          "type": "string",
+          "description": "Grant agreement identifier on a GoTRIPLE Project."
+        },
+        "id": {
+          "type": "string",
+          "description": "Native GoTRIPLE identifier on Document (e.g. 'oai:doaj.org/article:...'), AuthorProfile, Project, or MORESS discipline slug on Discipline/topic."
+        },
+        "name": {
+          "type": "string",
+          "description": "Title/name of a GoTRIPLE Project (or AuthorProfile)."
+        },
+        "start_date": {
+          "type": "string",
+          "description": "Start date (YYYY-MM-DD) of a funded GoTRIPLE Project."
+        },
+        "topic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Discipline"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Discipline"
+              }
+            }
+          ],
+          "description": "Confidence-scored GoTRIPLE MORESS SSH discipline classification(s) ({id, confidence}) on Document, AuthorProfile, or Project."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Full-text or landing-page URL(s) of the Document, AuthorProfile, or Project."
+        }
+      },
+      "description": "Funded Social Sciences & Humanities research project returned by GoTRIPLE API GET /projects/{id} and referenced under document.funding."
+    },
+    "SubjectAuthority": {
+      "type": "object",
+      "title": "GoTRIPLE Subject Authority",
+      "additionalProperties": true,
+      "properties": {
+        "labels": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Keyword"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Keyword"
+              }
+            }
+          ],
+          "description": "Multilingual label objects ({lang, text}) on SubjectAuthority."
+        },
+        "uri": {
+          "type": "string",
+          "description": "SSH-LCSH authority concept URI (http://lod.nal.usda.gov/... or http://www.semantics.gr/authorities/...) on SubjectAuthority."
+        }
+      },
+      "description": "Linked SSH-LCSH subject authority concept in knows_about[] carrying a semantics.gr URI and multilingual labels."
+    }
+  }
+}

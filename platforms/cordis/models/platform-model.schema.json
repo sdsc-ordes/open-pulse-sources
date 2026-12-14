@@ -1,0 +1,1683 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/cordis/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - EU CORDIS (EURIO Knowledge Graph)",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/cordis#.",
+  "x-platform": "cordis",
+  "x-ontology-prefix": "cordis",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/cordis#",
+  "$defs": {
+    "FrameworkProgrammeEnumeration": {
+      "type": "string",
+      "title": "CORDIS EU Framework Programme Enumeration",
+      "description": "Top-level EU Research and Innovation Framework Programme codes on CORDIS FundingSchemes.",
+      "enum": [
+        "EURATOM",
+        "FP5",
+        "FP6",
+        "FP7",
+        "H2020",
+        "HORIZON"
+      ]
+    },
+    "ParticipantRoleEnumeration": {
+      "type": "string",
+      "title": "CORDIS Participant Role Enumeration",
+      "description": "Wire values of cordis:roleLabel (s66:roleLabel) on OrganisationRole.",
+      "enum": [
+        "associatedPartner",
+        "coordinator",
+        "internationalPartner",
+        "participant",
+        "thirdParty"
+      ]
+    },
+    "ProjectStatusEnumeration": {
+      "type": "string",
+      "title": "CORDIS Project Status Enumeration",
+      "description": "Wire values of cordis:projectStatus (s66:projectStatus) on CORDIS Projects.",
+      "enum": [
+        "CLOSED",
+        "ONGOING",
+        "SIGNED",
+        "TERMINATED"
+      ]
+    },
+    "Acronym": {
+      "type": "object",
+      "title": "CORDIS Acronym",
+      "additionalProperties": true,
+      "properties": {
+        "definition": {
+          "type": "string",
+          "description": "Expanded full phrase corresponding to shortForm on an Acronym node."
+        },
+        "isAcronymOf": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Links an Acronym node back to the Project or Organisation it abbreviates."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable display label (mirroring rdfs:label in flattened CORDIS exports)."
+        },
+        "shortForm": {
+          "type": "string",
+          "description": "Abbreviated short string on an Acronym node (e.g. 'EPFL', 'BIORECER')."
+        }
+      },
+      "description": "Reified acronym node carrying shortForm and definition for a CORDIS Project or Organisation."
+    },
+    "AdministrativeArea": {
+      "type": "object",
+      "title": "CORDIS Administrative Area",
+      "additionalProperties": true,
+      "properties": {
+        "hasEUCountryCode": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Links a Country or AdministrativeArea to its EU Publications Office country code concept."
+        },
+        "hasISOCountryCode": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Links a Country or AdministrativeArea to its ISO 3166 country code concept."
+        },
+        "hasNUTS-2code": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Verbatim upstream EURIO typo variant of hasNUTS2code occurring in the CORDIS Knowledge Graph export."
+        },
+        "hasNUTS0code": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Links an AdministrativeArea or Country to its Eurostat NUTS level-0 national territory code."
+        },
+        "hasNUTS1code": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Links an AdministrativeArea to its Eurostat NUTS level-1 major socio-economic region code."
+        },
+        "hasNUTS2code": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Links an AdministrativeArea to its Eurostat NUTS level-2 basic region code."
+        },
+        "hasNUTS3code": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Links an AdministrativeArea to its Eurostat NUTS level-3 small region code."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable display label (mirroring rdfs:label in flattened CORDIS exports)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Place or campus name of a Site, AdministrativeArea, or Country."
+        }
+      },
+      "description": "NUTS statistical region or sub-national administrative territory associated with a CORDIS Site."
+    },
+    "Book": {
+      "type": "object",
+      "title": "CORDIS Book",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Monograph or edited book produced by a CORDIS Project."
+    },
+    "BookChapter": {
+      "type": "object",
+      "title": "CORDIS Book Chapter",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Chapter or section in an edited book produced by a CORDIS Project."
+    },
+    "Concept": {
+      "type": "object",
+      "title": "CORDIS Classification Concept",
+      "additionalProperties": true,
+      "properties": {
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable display label (mirroring rdfs:label in flattened CORDIS exports)."
+        },
+        "prefLabel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Preferred lexical label of a EuroSciVoc or classification Concept."
+        }
+      },
+      "description": "EuroSciVoc scientific taxonomy term, deliverable type concept, or funding scheme category in the CORDIS Knowledge Graph."
+    },
+    "Coordinates": {
+      "type": "object",
+      "title": "CORDIS Geographic Coordinates",
+      "additionalProperties": true,
+      "properties": {
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable display label (mirroring rdfs:label in flattened CORDIS exports)."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "WGS84 decimal latitude on Coordinates."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "WGS84 decimal longitude on Coordinates."
+        }
+      },
+      "description": "WGS84 latitude and longitude coordinates of a CORDIS Site."
+    },
+    "Country": {
+      "type": "object",
+      "title": "CORDIS Country",
+      "additionalProperties": true,
+      "properties": {
+        "hasEUCountryCode": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Links a Country or AdministrativeArea to its EU Publications Office country code concept."
+        },
+        "hasISOCountryCode": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Links a Country or AdministrativeArea to its ISO 3166 country code concept."
+        },
+        "hasNUTS0code": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Links an AdministrativeArea or Country to its Eurostat NUTS level-0 national territory code."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable display label (mirroring rdfs:label in flattened CORDIS exports)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Place or campus name of a Site, AdministrativeArea, or Country."
+        }
+      },
+      "description": "Sovereign country entity in the CORDIS EURIO geographic reference hierarchy."
+    },
+    "Deliverable": {
+      "type": "object",
+      "title": "CORDIS Deliverable",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "CORDIS deliverable entity (convenience alias of EURIO s66:ProjectDeliverable)."
+    },
+    "ForProfitOrganisation": {
+      "type": "object",
+      "title": "CORDIS For-Profit Organisation",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Private commercial enterprise participating in a CORDIS project."
+    },
+    "FundingAgency": {
+      "type": "object",
+      "title": "CORDIS Funding Agency",
+      "additionalProperties": true,
+      "properties": {
+        "disburses": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Grant"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Grant"
+              }
+            }
+          ],
+          "description": "Links a FundingAgency to a Grant it disburses."
+        },
+        "implements": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FundingScheme"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FundingScheme"
+              }
+            }
+          ],
+          "description": "Links a FundingAgency to a FundingScheme it administers."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable display label (mirroring rdfs:label in flattened CORDIS exports)."
+        },
+        "legalName": {
+          "type": "string",
+          "description": "Official registered legal name of an Organisation or FundingAgency."
+        }
+      },
+      "description": "Executive agency or European Commission body implementing a FundingScheme and disbursing Grants."
+    },
+    "FundingScheme": {
+      "type": "object",
+      "title": "CORDIS Funding Scheme",
+      "additionalProperties": true,
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Official programme, topic, or action code string on a FundingScheme or ProgrammeDivision (e.g. 'HORIZON-CL4-2022', 'RIA', 'ERC-STG')."
+        },
+        "description": {
+          "type": "string",
+          "description": "Textual description of a Deliverable, FundingScheme, or ProjectReportSummary."
+        },
+        "duration": {
+          "type": "integer",
+          "description": "Duration of a Project, Grant, or FundingScheme (in months)."
+        },
+        "endDate": {
+          "description": "End date of a CORDIS Project, Grant, FundingScheme, or OrganisationRole."
+        },
+        "hasFundingAmount": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MonetaryAmount"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/MonetaryAmount"
+              }
+            }
+          ],
+          "description": "Links a Grant or FundingScheme to its maximum EU financial contribution MonetaryAmount."
+        },
+        "hasFundingSchemeCategory": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Concept"
+              }
+            }
+          ],
+          "description": "Links a FundingScheme to its taxonomy category Concept (programme, call, topic, action type)."
+        },
+        "hasGrant": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Grant"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Grant"
+              }
+            }
+          ],
+          "description": "Links a FundingScheme or ProgrammeDivision to Grants awarded under it."
+        },
+        "hasRelatedScheme": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FundingScheme"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FundingScheme"
+              }
+            }
+          ],
+          "description": "Links a FundingScheme to a horizontally related FundingScheme."
+        },
+        "hasSubScheme": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FundingScheme"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FundingScheme"
+              }
+            }
+          ],
+          "description": "Links a parent FundingScheme to a child sub-programme or division."
+        },
+        "identifier": {
+          "type": "string",
+          "description": "Primary CORDIS/EC business identifier (e.g. Grant Agreement number '101060684', PIC, deliverable number, or call ID)."
+        },
+        "isImplementedBy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FundingAgency"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FundingAgency"
+              }
+            }
+          ],
+          "description": "Links a FundingScheme to the FundingAgency administering it."
+        },
+        "isSubSchemeOf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FundingScheme"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FundingScheme"
+              }
+            }
+          ],
+          "description": "Links a child FundingScheme or ProgrammeDivision to its parent FundingScheme."
+        },
+        "keyword": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Free-text subject keyword attached to a CORDIS Project or FundingScheme."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable display label (mirroring rdfs:label in flattened CORDIS exports)."
+        },
+        "rcn": {
+          "type": "integer",
+          "description": "CORDIS Record Control Number (non-negative integer catalog key across Projects, Organisations, Results, and FundingSchemes)."
+        },
+        "startDate": {
+          "description": "Start date of a CORDIS Project, Grant, FundingScheme, or OrganisationRole."
+        },
+        "title": {
+          "type": "string",
+          "description": "Official title of a CORDIS Project, Result, Deliverable, Publication, or FundingScheme."
+        }
+      },
+      "description": "EU Framework Programme, specific programme, call for proposals, action type, or topic node in the CORDIS funding hierarchy."
+    },
+    "Grant": {
+      "type": "object",
+      "title": "CORDIS Grant",
+      "additionalProperties": true,
+      "properties": {
+        "duration": {
+          "type": "integer",
+          "description": "Duration of a Project, Grant, or FundingScheme (in months)."
+        },
+        "endDate": {
+          "description": "End date of a CORDIS Project, Grant, FundingScheme, or OrganisationRole."
+        },
+        "funds": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Project"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Project"
+              }
+            }
+          ],
+          "description": "Links a CORDIS Grant to the Project it finances."
+        },
+        "hasBeneficiary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrganisationRole"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/OrganisationRole"
+              }
+            }
+          ],
+          "description": "Links a Grant to a beneficiary OrganisationRole."
+        },
+        "hasFundingAmount": {
+          "$ref": "#/$defs/MonetaryAmount",
+          "description": "Links a Grant or FundingScheme to its maximum EU financial contribution MonetaryAmount."
+        },
+        "hasFundingSchemeCall": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FundingScheme"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FundingScheme"
+              }
+            }
+          ],
+          "description": "Links a Grant to the call-for-proposals FundingScheme node."
+        },
+        "hasFundingSchemeProgramme": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FundingScheme"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FundingScheme"
+              }
+            }
+          ],
+          "description": "Links a Grant to its parent EU Framework Programme / sub-programme FundingScheme."
+        },
+        "hasFundingSchemeTopic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FundingScheme"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FundingScheme"
+              }
+            }
+          ],
+          "description": "Links a Grant to its work-programme topic FundingScheme."
+        },
+        "hasFundingSchemeType": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FundingScheme"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FundingScheme"
+              }
+            }
+          ],
+          "description": "Links a Grant to its action-type FundingScheme (e.g. RIA, IA, CSA, ERC-STG, MSCA-PF)."
+        },
+        "hasPayment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GrantPayment"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/GrantPayment"
+              }
+            }
+          ],
+          "description": "Links a Grant to an individual beneficiary GrantPayment."
+        },
+        "identifier": {
+          "type": "string",
+          "description": "Primary CORDIS/EC business identifier (e.g. Grant Agreement number '101060684', PIC, deliverable number, or call ID)."
+        },
+        "isDisbursedBy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FundingAgency"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FundingAgency"
+              }
+            }
+          ],
+          "description": "Links a Grant to the executive FundingAgency disbursing the award."
+        },
+        "rcn": {
+          "type": "integer",
+          "description": "CORDIS Record Control Number (non-negative integer catalog key across Projects, Organisations, Results, and FundingSchemes)."
+        },
+        "startDate": {
+          "description": "Start date of a CORDIS Project, Grant, FundingScheme, or OrganisationRole."
+        }
+      },
+      "description": "Financial grant agreement funding a CORDIS Project under an EU Framework Programme."
+    },
+    "GrantPayment": {
+      "type": "object",
+      "title": "CORDIS Grant Payment",
+      "additionalProperties": true,
+      "properties": {
+        "hasPaymentAmount": {
+          "$ref": "#/$defs/MonetaryAmount",
+          "description": "Links a GrantPayment to its MonetaryAmount."
+        },
+        "hasRecipient": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrganisationRole"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/OrganisationRole"
+              }
+            }
+          ],
+          "description": "Links a GrantPayment to the recipient OrganisationRole."
+        },
+        "isPaymentOf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Grant"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Grant"
+              }
+            }
+          ],
+          "description": "Links a GrantPayment back to its parent Grant."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable display label (mirroring rdfs:label in flattened CORDIS exports)."
+        }
+      },
+      "description": "Individual EU financial contribution allocation or disbursement under a CORDIS Grant to a beneficiary OrganisationRole."
+    },
+    "HigherOrSecondaryEducation": {
+      "type": "object",
+      "title": "CORDIS Higher or Secondary Education Establishment",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "University, polytechnic, or secondary/higher education institution participating in a CORDIS project."
+    },
+    "JournalPaper": {
+      "type": "object",
+      "title": "CORDIS Journal Paper",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Peer-reviewed journal article produced by a CORDIS Project."
+    },
+    "MonetaryAmount": {
+      "type": "object",
+      "title": "CORDIS Monetary Amount",
+      "additionalProperties": true,
+      "properties": {
+        "currency": {
+          "type": "string",
+          "description": "Currency code or EU currency URI (typically 'EUR') on a MonetaryAmount."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable display label (mirroring rdfs:label in flattened CORDIS exports)."
+        },
+        "value": {
+          "type": "number",
+          "description": "Numeric decimal amount on a MonetaryAmount."
+        }
+      },
+      "description": "Currency-qualified monetary amount (value + currency) used for project total cost, grant EC contribution, and payment tranches."
+    },
+    "Organisation": {
+      "type": "object",
+      "title": "CORDIS Organisation",
+      "additionalProperties": true,
+      "properties": {
+        "hasAcronym": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Acronym"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Acronym"
+              }
+            }
+          ],
+          "description": "Links a Project or Organisation to its reified Acronym node."
+        },
+        "hasRole": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrganisationRole"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/OrganisationRole"
+              }
+            }
+          ],
+          "description": "Links an Organisation or Person to an OrganisationRole or PersonRole they hold."
+        },
+        "hasSite": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Site"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Site"
+              }
+            }
+          ],
+          "description": "Links an Organisation to a physical Site."
+        },
+        "identifier": {
+          "type": "string",
+          "description": "Primary CORDIS/EC business identifier (e.g. Grant Agreement number '101060684', PIC, deliverable number, or call ID)."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable display label (mirroring rdfs:label in flattened CORDIS exports)."
+        },
+        "legalName": {
+          "type": "string",
+          "description": "Official registered legal name of an Organisation or FundingAgency."
+        },
+        "rcn": {
+          "type": "integer",
+          "description": "CORDIS Record Control Number (non-negative integer catalog key across Projects, Organisations, Results, and FundingSchemes)."
+        },
+        "url": {
+          "description": "External website URL of a CORDIS Project, Organisation, or Deliverable."
+        },
+        "vatNumber": {
+          "type": "string",
+          "description": "Value-Added Tax (VAT) registration identifier of an Organisation."
+        }
+      },
+      "description": "Legal entity participating in EU-funded research projects (beneficiary, coordinator, partner, or third party)."
+    },
+    "OrganisationRole": {
+      "type": "object",
+      "title": "CORDIS Organisation Role",
+      "additionalProperties": true,
+      "properties": {
+        "endDate": {
+          "description": "End date of a CORDIS Project, Grant, FundingScheme, or OrganisationRole."
+        },
+        "isBeneficiaryOf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Grant"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Grant"
+              }
+            }
+          ],
+          "description": "Links an OrganisationRole to the Grant under which it is a beneficiary."
+        },
+        "isInvolvedIn": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Project"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Project"
+              }
+            }
+          ],
+          "description": "Links an OrganisationRole or PersonRole to the Project in which it participates."
+        },
+        "isRecipientOf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GrantPayment"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/GrantPayment"
+              }
+            }
+          ],
+          "description": "Links an OrganisationRole to a GrantPayment it receives."
+        },
+        "isRoleOf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Organisation"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Organisation"
+              }
+            }
+          ],
+          "description": "Links an OrganisationRole or PersonRole back to the Organisation or Person holding it."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable display label (mirroring rdfs:label in flattened CORDIS exports)."
+        },
+        "order": {
+          "type": "integer",
+          "description": "One-based consortium participant ordering index on OrganisationRole."
+        },
+        "roleLabel": {
+          "type": "string",
+          "description": "Consortium or project role label on OrganisationRole or PersonRole (e.g. 'coordinator', 'participant', 'thirdParty', 'associatedPartner')."
+        },
+        "startDate": {
+          "description": "Start date of a CORDIS Project, Grant, FundingScheme, or OrganisationRole."
+        }
+      },
+      "description": "Reified consortium participation role linking an Organisation to a Project, Grant, and GrantPayment (e.g. coordinator, participant, thirdParty)."
+    },
+    "Person": {
+      "type": "object",
+      "title": "CORDIS Person",
+      "additionalProperties": true,
+      "properties": {
+        "email": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Contact email address of a CORDIS Person or Site in EURIO."
+        },
+        "familyName": {
+          "type": "string",
+          "description": "Family/last name of a CORDIS Person in EURIO."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Formatted full display name of a CORDIS Person in EURIO."
+        },
+        "givenName": {
+          "type": "string",
+          "description": "Given/first name of a CORDIS Person in EURIO."
+        },
+        "hasRole": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PersonRole"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PersonRole"
+              }
+            }
+          ],
+          "description": "Links an Organisation or Person to an OrganisationRole or PersonRole they hold."
+        },
+        "identifier": {
+          "type": "string",
+          "description": "Primary CORDIS/EC business identifier (e.g. Grant Agreement number '101060684', PIC, deliverable number, or call ID)."
+        },
+        "orcidId": {
+          "type": "string",
+          "description": "ORCID researcher identifier of a CORDIS Person when available."
+        },
+        "telephone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Contact telephone number of a CORDIS Person or Site in EURIO."
+        }
+      },
+      "description": "Individual researcher, principal investigator, Marie Sklodowska-Curie fellow, or project contact modeled in EURIO."
+    },
+    "PersonRole": {
+      "type": "object",
+      "title": "CORDIS Person Role",
+      "additionalProperties": true,
+      "properties": {
+        "endDate": {
+          "description": "End date of a CORDIS Project, Grant, FundingScheme, or OrganisationRole."
+        },
+        "isInvolvedIn": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Project"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Project"
+              }
+            }
+          ],
+          "description": "Links an OrganisationRole or PersonRole to the Project in which it participates."
+        },
+        "isRoleOf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Person"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Person"
+              }
+            }
+          ],
+          "description": "Links an OrganisationRole or PersonRole back to the Organisation or Person holding it."
+        },
+        "roleLabel": {
+          "type": "string",
+          "description": "Consortium or project role label on OrganisationRole or PersonRole (e.g. 'coordinator', 'participant', 'thirdParty', 'associatedPartner')."
+        },
+        "startDate": {
+          "description": "Start date of a CORDIS Project, Grant, FundingScheme, or OrganisationRole."
+        }
+      },
+      "description": "Reified role played by a Person in a CORDIS Project or Organisation."
+    },
+    "PostalAddress": {
+      "type": "object",
+      "title": "CORDIS Postal Address",
+      "additionalProperties": true,
+      "properties": {
+        "addressCountry": {
+          "type": "string",
+          "description": "Country name or EU Publications Office authority URI on PostalAddress."
+        },
+        "addressLocality": {
+          "type": "string",
+          "description": "City or municipality name on PostalAddress."
+        },
+        "fullAddress": {
+          "type": "string",
+          "description": "Single-line formatted postal address on PostalAddress."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable display label (mirroring rdfs:label in flattened CORDIS exports)."
+        },
+        "postOfficeBoxNumber": {
+          "type": "string",
+          "description": "Post office box number on PostalAddress."
+        },
+        "postalCode": {
+          "type": "string",
+          "description": "Postal/ZIP code string on PostalAddress."
+        },
+        "streetAddress": {
+          "type": "string",
+          "description": "Street name and building number on PostalAddress."
+        }
+      },
+      "description": "Structured postal address of a CORDIS Site."
+    },
+    "ProceedingsPaper": {
+      "type": "object",
+      "title": "CORDIS Proceedings Paper",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Conference proceedings paper produced by a CORDIS Project."
+    },
+    "ProgrammeDivision": {
+      "type": "object",
+      "title": "CORDIS Programme Division",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Sub-programme pillar, work programme thematic division, or project division within a CORDIS FundingScheme."
+    },
+    "Project": {
+      "type": "object",
+      "title": "CORDIS Project",
+      "additionalProperties": true,
+      "properties": {
+        "abstract": {
+          "type": "string",
+          "description": "Objective summary / abstract of a CORDIS Project or ProjectReportSummary."
+        },
+        "doi": {
+          "description": "Digital Object Identifier URI or string of a CORDIS ProjectPublication or Project."
+        },
+        "duration": {
+          "type": "integer",
+          "description": "Duration of a Project, Grant, or FundingScheme (in months)."
+        },
+        "endDate": {
+          "description": "End date of a CORDIS Project, Grant, FundingScheme, or OrganisationRole."
+        },
+        "hasAcronym": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Acronym"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Acronym"
+              }
+            }
+          ],
+          "description": "Links a Project or Organisation to its reified Acronym node."
+        },
+        "hasEuroSciVocClassification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Concept"
+              }
+            }
+          ],
+          "description": "Links a CORDIS Project to a EuroSciVoc scientific field Concept."
+        },
+        "hasInvolvedParty": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Links a Project to a participating OrganisationRole or PersonRole."
+        },
+        "hasResult": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Result"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Result"
+              }
+            }
+          ],
+          "description": "Links a CORDIS Project to a Result (ProjectPublication, ProjectDeliverable, or ProjectReportSummary) it produced."
+        },
+        "hasTotalCost": {
+          "$ref": "#/$defs/MonetaryAmount",
+          "description": "Links a CORDIS Project to its overall consortium budget MonetaryAmount."
+        },
+        "identifier": {
+          "type": "string",
+          "description": "Primary CORDIS/EC business identifier (e.g. Grant Agreement number '101060684', PIC, deliverable number, or call ID)."
+        },
+        "isFundedBy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Grant"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Grant"
+              }
+            }
+          ],
+          "description": "Links a CORDIS Project to the Grant agreement that funds it."
+        },
+        "keyword": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Free-text subject keyword attached to a CORDIS Project or FundingScheme."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable display label (mirroring rdfs:label in flattened CORDIS exports)."
+        },
+        "projectStatus": {
+          "type": "string",
+          "description": "Lifecycle status code of a CORDIS Project ('SIGNED', 'CLOSED', 'TERMINATED', 'ONGOING')."
+        },
+        "rcn": {
+          "type": "integer",
+          "description": "CORDIS Record Control Number (non-negative integer catalog key across Projects, Organisations, Results, and FundingSchemes)."
+        },
+        "signatureDate": {
+          "description": "Date on which the EC Grant Agreement for the Project was signed."
+        },
+        "startDate": {
+          "description": "Start date of a CORDIS Project, Grant, FundingScheme, or OrganisationRole."
+        },
+        "terminationDate": {
+          "description": "Timestamp of early termination of a CORDIS Project when applicable."
+        },
+        "title": {
+          "type": "string",
+          "description": "Official title of a CORDIS Project, Result, Deliverable, Publication, or FundingScheme."
+        },
+        "url": {
+          "description": "External website URL of a CORDIS Project, Organisation, or Deliverable."
+        }
+      },
+      "description": "EU-funded research and innovation project recorded in the CORDIS EURIO Knowledge Graph."
+    },
+    "ProjectDeliverable": {
+      "type": "object",
+      "title": "CORDIS Project Deliverable",
+      "additionalProperties": true,
+      "properties": {
+        "hasResultType": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Concept"
+              }
+            }
+          ],
+          "description": "Links a ProjectDeliverable or Result to its deliverable category Concept (e.g. Report, Demonstrator, Data, Websites)."
+        }
+      },
+      "description": "Contractual project deliverable (report, dataset, software demonstrator, website, or prototype) produced by a CORDIS Project."
+    },
+    "ProjectPublication": {
+      "type": "object",
+      "title": "CORDIS Project Publication",
+      "additionalProperties": true,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Semicolon- or comma-delimited author names literal on a CORDIS ProjectPublication."
+        },
+        "doi": {
+          "description": "Digital Object Identifier URI or string of a CORDIS ProjectPublication or Project."
+        },
+        "isbn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Book or proceedings ISBN string on a CORDIS ProjectPublication."
+        },
+        "issn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Serial ISSN string on a CORDIS ProjectPublication."
+        },
+        "journalNumber": {
+          "type": "string",
+          "description": "Journal volume/issue designation string on a CORDIS ProjectPublication."
+        },
+        "journalTitle": {
+          "type": "string",
+          "description": "Container journal or proceedings title on a CORDIS ProjectPublication."
+        },
+        "publishedPages": {
+          "type": "string",
+          "description": "Page range string on a CORDIS ProjectPublication."
+        },
+        "publishedYear": {
+          "type": "integer",
+          "description": "Four-digit publication year on a CORDIS ProjectPublication."
+        },
+        "publisher": {
+          "type": "string",
+          "description": "Publisher name literal on a CORDIS ProjectPublication."
+        }
+      },
+      "description": "Scholarly publication reported as a research output of a CORDIS Project."
+    },
+    "ProjectReportSummary": {
+      "type": "object",
+      "title": "CORDIS Project Report Summary",
+      "additionalProperties": true,
+      "properties": {
+        "abstract": {
+          "type": "string",
+          "description": "Objective summary / abstract of a CORDIS Project or ProjectReportSummary."
+        },
+        "finalResults": {
+          "type": "string",
+          "description": "Narrative summary of main results achieved and expected impact on ProjectReportSummary."
+        },
+        "periodFrom": {
+          "description": "Start date of the reporting period covered by a ProjectReportSummary."
+        },
+        "periodNumber": {
+          "type": "integer",
+          "description": "Reporting period sequence number on a ProjectReportSummary."
+        },
+        "periodTo": {
+          "description": "End date of the reporting period covered by a ProjectReportSummary."
+        },
+        "workPerformed": {
+          "type": "string",
+          "description": "Narrative description of technical work performed during the reporting period on ProjectReportSummary."
+        }
+      },
+      "description": "Publishable periodic or final technical report summary submitted by a CORDIS Project consortium."
+    },
+    "PublicBody": {
+      "type": "object",
+      "title": "CORDIS Public Body",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Public administration, ministry, municipality, or statutory government body (excluding research centers and universities) participating in a CORDIS project."
+    },
+    "Publication": {
+      "type": "object",
+      "title": "CORDIS Publication",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "CORDIS scholarly publication entity (convenience alias of EURIO s66:ProjectPublication)."
+    },
+    "ResearchOrganisation": {
+      "type": "object",
+      "title": "CORDIS Research Organisation",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Public or private research institute participating in a CORDIS project."
+    },
+    "Result": {
+      "type": "object",
+      "title": "CORDIS Project Result",
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Textual description of a Deliverable, FundingScheme, or ProjectReportSummary."
+        },
+        "identifier": {
+          "type": "string",
+          "description": "Primary CORDIS/EC business identifier (e.g. Grant Agreement number '101060684', PIC, deliverable number, or call ID)."
+        },
+        "isResultOf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Project"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Project"
+              }
+            }
+          ],
+          "description": "Links a Result back to the CORDIS Project that produced it."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable display label (mirroring rdfs:label in flattened CORDIS exports)."
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Language code of a Result, ProjectPublication, Deliverable, or ReportSummary."
+        },
+        "rcn": {
+          "type": "integer",
+          "description": "CORDIS Record Control Number (non-negative integer catalog key across Projects, Organisations, Results, and FundingSchemes)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Official title of a CORDIS Project, Result, Deliverable, Publication, or FundingScheme."
+        },
+        "url": {
+          "description": "External website URL of a CORDIS Project, Organisation, or Deliverable."
+        }
+      },
+      "description": "Research output produced by a CORDIS Project (superclass of publications, deliverables, and periodic report summaries)."
+    },
+    "SME": {
+      "type": "object",
+      "title": "CORDIS Small or Medium-Sized Enterprise",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "EU-classified Small or Medium-Sized Enterprise (SME) participating in a CORDIS project."
+    },
+    "Site": {
+      "type": "object",
+      "title": "CORDIS Site",
+      "additionalProperties": true,
+      "properties": {
+        "email": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Contact email address of a CORDIS Person or Site in EURIO."
+        },
+        "hasAddress": {
+          "$ref": "#/$defs/PostalAddress",
+          "description": "Links a Site to its structured PostalAddress."
+        },
+        "hasCoordinates": {
+          "$ref": "#/$defs/Coordinates",
+          "description": "Links a Site to its WGS84 Coordinates node."
+        },
+        "hasGeographicalLocation": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Links a Site to a Country or NUTS AdministrativeArea node."
+        },
+        "isSiteOf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Organisation"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Organisation"
+              }
+            }
+          ],
+          "description": "Links a physical Site back to its owning Organisation."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Human-readable display label (mirroring rdfs:label in flattened CORDIS exports)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Place or campus name of a Site, AdministrativeArea, or Country."
+        },
+        "telephone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Contact telephone number of a CORDIS Person or Site in EURIO."
+        }
+      },
+      "description": "Physical campus, headquarters, or project execution site of a CORDIS Organisation."
+    },
+    "ThesisDissertation": {
+      "type": "object",
+      "title": "CORDIS Thesis or Dissertation",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Doctoral or master's dissertation produced within a CORDIS Project."
+    }
+  }
+}

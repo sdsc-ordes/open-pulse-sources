@@ -1,0 +1,2325 @@
+@prefix dataCite: <https://openpulse.science/ontology/platforms/datacite#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix cito: <http://purl.org/spar/cito/> .
+@prefix frapo: <http://purl.org/cerif/frapo/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix prism: <http://prismstandard.org/namespaces/basic/2.1/> .
+@prefix reteDcite: <https://w3id.org/rete/datacite#> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — DataCite REST API v2, Kernel 4.5/4.6 & PID Graph Wire Schema
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/datacite#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - DataCite API & PID Graph" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim DataCite REST API v2 (/dois/{id} and /events) and DataCite Public Data File (metadata and pid_link) wire payloads under the dataCite: prefix (kept distinct from SPAR datacite:), covering the full DataCite 4.5/4.6 resourceTypeGeneral, relationType, contributorType, and dateType vocabularies and aligned to Rete DataCite, SPAR, and Open Pulse." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://schema.datacite.org/>, <https://support.datacite.org/docs/api>, <https://w3id.org/rete/datacite#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (Source-faithful API / dump entities)
+# ---------------------------------------------------------
+
+dataCite:Resource a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Resource"@en ;
+    skos:definition "DOI-registered research output returned under data.attributes by DataCite REST API v2 (GET /dois/{id}) and in the DataCite Public Data File: datasets, software, preprints, articles, workflows, models, instruments, and physical objects."@en ;
+    rdfs:subClassOf schema:CreativeWork, fabio:Work ;
+    skos:exactMatch reteDcite:Resource .
+
+dataCite:Creator a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Creator"@en ;
+    skos:definition "Primary researcher or organization entry in resource.creators[] carrying name, nameType, givenName, familyName, nameIdentifiers[] (ORCID/ROR), and affiliation[]."@en ;
+    rdfs:subClassOf foaf:Agent ;
+    skos:closeMatch reteDcite:Agent, reteDcite:AgentRole, schema:Person .
+
+dataCite:Contributor a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Contributor"@en ;
+    skos:definition "Secondary contributor entry in resource.contributors[] extending Creator structure with DataCite contributorType ('DataCurator', 'Editor', 'HostingInstitution', 'Researcher', 'Sponsor', etc.)."@en ;
+    rdfs:subClassOf foaf:Agent ;
+    skos:closeMatch reteDcite:Agent, reteDcite:AgentRole .
+
+dataCite:NameIdentifier a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Name Identifier"@en ;
+    skos:definition "Disambiguated person or organization PID entry ({nameIdentifier, nameIdentifierScheme, schemeUri}) inside creator.nameIdentifiers[] or contributor.nameIdentifiers[]."@en ;
+    rdfs:subClassOf datacite:Identifier .
+
+dataCite:Affiliation a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Affiliation"@en ;
+    skos:definition "Institutional affiliation entry ({name, affiliationIdentifier, affiliationIdentifierScheme, schemeUri}) inside creator.affiliation[] or contributor.affiliation[]."@en ;
+    skos:closeMatch org:Organization .
+
+dataCite:Title a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Title"@en ;
+    skos:definition "Structured title entry ({title, titleType, lang}) in resource.titles[] or relatedItem.titles[]."@en .
+
+dataCite:Description a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Description"@en ;
+    skos:definition "Structured text description entry ({description, descriptionType, lang}) in resource.descriptions[] ('Abstract', 'Methods', 'SeriesInformation', 'TableOfContents', 'TechnicalInfo', 'Other')."@en .
+
+dataCite:Subject a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Subject"@en ;
+    skos:definition "Subject keyword or controlled classification entry ({subject, subjectScheme, schemeUri, valueUri, classificationCode, lang}) in resource.subjects[]."@en ;
+    rdfs:subClassOf skos:Concept .
+
+dataCite:DateEntry a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Date Entry"@en ;
+    skos:definition "Typed lifecycle date or date-range entry ({date, dateType, dateInformation}) in resource.dates[]."@en .
+
+dataCite:IdentifierEntry a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Alternate Identifier Entry"@en ;
+    skos:definition "Secondary or local identifier entry in resource.identifiers[] ({identifier, identifierType}) or resource.alternateIdentifiers[] ({alternateIdentifier, alternateIdentifierType})."@en ;
+    rdfs:subClassOf datacite:Identifier, pulse:ExternalIdentifier ;
+    skos:exactMatch reteDcite:Identifier .
+
+dataCite:Types a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Types Dictionary"@en ;
+    skos:definition "Nested resource.types crosswalk dictionary mapping a DataCite record across resourceTypeGeneral, free-text resourceType, schemaOrg, citeproc, bibtex, and ris."@en .
+
+dataCite:RelatedIdentifier a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Related Identifier"@en ;
+    skos:definition "Typed PID-to-PID relationship entry in resource.relatedIdentifiers[] carrying relatedIdentifier, relatedIdentifierType, DataCite relationType, and optional target resourceTypeGeneral."@en .
+
+dataCite:RelatedItem a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Related Item"@en ;
+    skos:definition "Structured bibliographic citation or container descriptor in resource.relatedItems[] (DataCite 4.4+) for related works with or without persistent identifiers."@en .
+
+dataCite:RelatedItemIdentifier a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Related Item Identifier"@en ;
+    skos:definition "Identifier object ({relatedItemIdentifier, relatedItemIdentifierType, relatedMetadataScheme, schemeUri, schemeType}) inside relatedItem.relatedItemIdentifier."@en .
+
+dataCite:FundingReference a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Funding Reference"@en ;
+    skos:definition "Grant or sponsor acknowledgement entry in resource.fundingReferences[] carrying funderName, funderIdentifier (ROR or Crossref Funder ID), funderIdentifierType, awardNumber, awardUri, and awardTitle."@en ;
+    rdfs:subClassOf pulse:Funding, frapo:Funding ;
+    skos:exactMatch reteDcite:FundingReference .
+
+dataCite:Rights a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Rights"@en ;
+    skos:definition "License or access-rights statement entry in resource.rightsList[] carrying rights label, rightsUri, SPDX rightsIdentifier, and rightsIdentifierScheme."@en .
+
+dataCite:GeoLocation a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite GeoLocation"@en ;
+    skos:definition "Spatial coverage entry in resource.geoLocations[] combining place name, point coordinates, bounding box, or polygon."@en .
+
+dataCite:GeoPoint a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite GeoPoint"@en ;
+    skos:definition "Point coordinate object ({pointLongitude, pointLatitude}) on GeoLocation."@en .
+
+dataCite:GeoBox a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite GeoBox"@en ;
+    skos:definition "Geographic bounding box ({westBoundLongitude, eastBoundLongitude, southBoundLatitude, northBoundLatitude}) on GeoLocation."@en .
+
+dataCite:Container a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Container"@en ;
+    skos:definition "Hosting serial, book, or repository container summary object in resource.container."@en .
+
+dataCite:PublisherObject a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Structured Publisher"@en ;
+    skos:definition "DataCite Schema 4.5 structured publisher object ({name, publisherIdentifier, publisherIdentifierScheme, schemeUri, lang}) returned when ?publisher=true."@en ;
+    skos:closeMatch org:Organization .
+
+dataCite:OverTimeBucket a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Usage/Citation Over-Time Bucket"@en ;
+    skos:definition "Monthly or annual counter bucket ({yearMonth, year, total}) in viewsOverTime[], downloadsOverTime[], and citationsOverTime[]."@en .
+
+dataCite:PidLink a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite PID Graph Relationship Event"@en ;
+    skos:definition "Provenance-bearing PID-to-PID relationship event from DataCite Event Data (/events) and the DataCite Public Data File pid_link tables, linking subj_id and obj_id with relation_type_id/relation_type, source_id, and occurred_at."@en ;
+    rdfs:subClassOf prov:Activity ;
+    skos:exactMatch reteDcite:PidRelation .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Upstream Wire Field Names
+# ---------------------------------------------------------
+
+# --- Core DOI Identity, Registration & Lifecycle Properties ---
+
+dataCite:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Bare Digital Object Identifier of the DataCite Resource (e.g. '10.5281/zenodo.20965426')."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteDcite:doi, datacite:doi, pulse:doi .
+
+dataCite:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "JSON:API resource identifier (lowercased DOI on /dois/{id} or event UUID on /events)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+dataCite:prefix a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prefix"@en ;
+    skos:definition "DOI registrant prefix ('10.xxxx')."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDcite:prefix .
+
+dataCite:suffix a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "suffix"@en ;
+    skos:definition "DOI suffix following the slash after prefix."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string .
+
+dataCite:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Target landing-page URL registered in the Handle system for the DOI."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteDcite:landingPage .
+
+dataCite:contentUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contentUrl"@en ;
+    skos:definition "Direct download or content stream URL(s) of the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string .
+
+dataCite:state a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "state"@en ;
+    skos:definition "DataCite DOI registration lifecycle state ('findable', 'registered', 'draft')."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDcite:state .
+
+dataCite:isActive a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isActive"@en ;
+    skos:definition "Whether the DOI currently resolves actively in the Handle system."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:boolean .
+
+dataCite:reason a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "reason"@en ;
+    skos:definition "Deactivation or non-findable reason string (normally null on findable DOIs)."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string .
+
+dataCite:source a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "DataCite submission channel that wrote the metadata ('mds', 'fabrica', 'fabricaForm', 'api', 'ez')."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string .
+
+dataCite:agency a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "agency"@en ;
+    skos:definition "DOI Registration Agency code ('datacite')."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string .
+
+dataCite:clientId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "clientId"@en ;
+    skos:definition "DataCite repository/client account slug (e.g. 'cern.zenodo', 'ethz.ethz')."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDcite:clientId .
+
+dataCite:metadataVersion a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "metadataVersion"@en ;
+    skos:definition "Monotonically increasing DataCite metadata revision integer."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer .
+
+dataCite:schemaVersion a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "schemaVersion"@en ;
+    skos:definition "DataCite Metadata Schema namespace URI (e.g. 'http://datacite.org/schema/kernel-4')."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDcite:schemaVersion .
+
+dataCite:created a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the DataCite record was first created."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateCreated, dct:created ;
+    skos:exactMatch reteDcite:created .
+
+dataCite:registered a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "registered"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the DOI handle was registered."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dct:dateSubmitted ;
+    skos:exactMatch reteDcite:registered .
+
+dataCite:published a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "published"@en ;
+    skos:definition "Publication date or year string surfaced at top level by DataCite REST API."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:datePublished .
+
+dataCite:updated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated"@en ;
+    skos:definition "ISO-8601 UTC timestamp of the most recent DataCite metadata update."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified, dct:modified ;
+    skos:exactMatch reteDcite:updated .
+
+dataCite:identifiers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "identifiers"@en ;
+    skos:definition "Structured IdentifierEntry objects ({identifier, identifierType}) on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:IdentifierEntry ;
+    skos:closeMatch reteDcite:hasIdentifier, pulse:hasExternalIdentifier .
+
+dataCite:identifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "identifier"@en ;
+    skos:definition "Identifier value string on IdentifierEntry or Container."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDcite:identifierValue .
+
+dataCite:identifierType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "identifierType"@en ;
+    skos:definition "Identifier scheme token ('DOI', 'URL', 'ISSN', 'ISBN', 'ARK', 'arXiv', 'Handle', etc.) on IdentifierEntry or Container."@en ;
+    rdfs:range xsd:string .
+
+dataCite:alternateIdentifiers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "alternateIdentifiers"@en ;
+    skos:definition "DataCite Kernel 4 alternateIdentifiers[] array ({alternateIdentifier, alternateIdentifierType})."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:IdentifierEntry ;
+    skos:closeMatch pulse:hasExternalIdentifier .
+
+dataCite:alternateIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "alternateIdentifier"@en ;
+    skos:definition "Alternate identifier value string inside alternateIdentifiers[]."@en ;
+    rdfs:domain dataCite:IdentifierEntry ;
+    rdfs:range xsd:string .
+
+dataCite:alternateIdentifierType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "alternateIdentifierType"@en ;
+    skos:definition "Scheme/type label of an alternateIdentifier."@en ;
+    rdfs:domain dataCite:IdentifierEntry ;
+    rdfs:range xsd:string .
+
+# --- Creators, Contributors & Institutional Affiliations ---
+
+dataCite:creators a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "creators"@en ;
+    skos:definition "Ordered Creator entries responsible for producing the Resource (on Resource or RelatedItem)."@en ;
+    rdfs:range dataCite:Creator ;
+    skos:closeMatch reteDcite:creator, schema:author .
+
+dataCite:contributors a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contributors"@en ;
+    skos:definition "Contributor entries with typed roles on a Resource or RelatedItem."@en ;
+    rdfs:range dataCite:Contributor ;
+    skos:closeMatch reteDcite:hasContributor, pulse:contributor .
+
+dataCite:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Formatted name string ('Family, Given' or organization name) on Creator, Contributor, Affiliation, or PublisherObject."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:closeMatch reteDcite:creatorName, reteDcite:affiliationName .
+
+dataCite:nameType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "nameType"@en ;
+    skos:definition "Agent nature discriminator ('Personal' or 'Organizational') on Creator or Contributor."@en ;
+    rdfs:range xsd:string .
+
+dataCite:givenName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "givenName"@en ;
+    skos:definition "Given (first) name of a Personal Creator or Contributor."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:givenName .
+
+dataCite:familyName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "familyName"@en ;
+    skos:definition "Family (last) name of a Personal Creator or Contributor."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:familyName .
+
+dataCite:contributorType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contributorType"@en ;
+    skos:definition "DataCite controlled contributor role (e.g. 'DataCurator', 'Editor', 'Researcher', 'HostingInstitution', 'Supervisor')."@en ;
+    rdfs:domain dataCite:Contributor ;
+    rdfs:range xsd:string .
+
+dataCite:nameIdentifiers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "nameIdentifiers"@en ;
+    skos:definition "Persistent NameIdentifier entries (ORCID, ROR, ISNI) for a Creator or Contributor."@en ;
+    rdfs:range dataCite:NameIdentifier .
+
+dataCite:nameIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "nameIdentifier"@en ;
+    skos:definition "Identifier value or URI on a NameIdentifier (e.g. 'https://orcid.org/0000-...')."@en ;
+    rdfs:domain dataCite:NameIdentifier ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:orcid, pulse:orcidIdentifier .
+
+dataCite:nameIdentifierScheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "nameIdentifierScheme"@en ;
+    skos:definition "Identifier scheme name ('ORCID', 'ROR', 'ISNI', 'GRID') on NameIdentifier."@en ;
+    rdfs:domain dataCite:NameIdentifier ;
+    rdfs:range xsd:string .
+
+dataCite:schemeUri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "schemeUri"@en ;
+    skos:definition "Canonical namespace URI of an identifier, subject, or rights scheme."@en ;
+    rdfs:range xsd:string .
+
+dataCite:affiliation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "affiliation"@en ;
+    skos:definition "Institutional Affiliation objects (or plain strings in legacy records) attached to a Creator or Contributor."@en ;
+    rdfs:range dataCite:Affiliation .
+
+dataCite:affiliationIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliationIdentifier"@en ;
+    skos:definition "Organization persistent identifier (typically 'https://ror.org/02...') on an Affiliation."@en ;
+    rdfs:domain dataCite:Affiliation ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:rorId, pulse:ror .
+
+dataCite:affiliationIdentifierScheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliationIdentifierScheme"@en ;
+    skos:definition "Organization identifier scheme ('ROR', 'ISNI', 'GRID', 'Crossref Funder ID') on an Affiliation."@en ;
+    rdfs:domain dataCite:Affiliation ;
+    rdfs:range xsd:string .
+
+# --- Bibliographic Metadata, Types, Subjects, Descriptions & Rights ---
+
+dataCite:titles a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "titles"@en ;
+    skos:definition "Structured Title entries ({title, titleType, lang}) on a Resource or RelatedItem."@en ;
+    rdfs:range dataCite:Title .
+
+dataCite:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Title text string inside Title or Container."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name ;
+    skos:exactMatch reteDcite:title .
+
+dataCite:titleType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "titleType"@en ;
+    skos:definition "Optional DataCite title qualifier ('AlternativeTitle', 'Subtitle', 'TranslatedTitle', 'Other')."@en ;
+    rdfs:domain dataCite:Title ;
+    rdfs:range xsd:string .
+
+dataCite:lang a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lang"@en ;
+    skos:definition "BCP-47 / ISO-639 language tag on Title, Description, Subject, Rights, Creator, Contributor, or PublisherObject."@en ;
+    rdfs:range xsd:string .
+
+dataCite:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Publisher name string (DataCite 4.4 default) or nested PublisherObject (DataCite 4.5 with ?publisher=true) on Resource or RelatedItem."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:publisherName, schema:publisher ;
+    skos:editorialNote "DataCite REST v2 returns publisher as a plain string by default, or as a structured PublisherObject ({name, publisherIdentifier, ...}) when ?publisher=true is requested."@en .
+
+dataCite:publisherIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisherIdentifier"@en ;
+    skos:definition "Persistent identifier URI (e.g. ROR or Crossref Funder ID) on a DataCite 4.5 PublisherObject."@en ;
+    rdfs:domain dataCite:PublisherObject ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:ror .
+
+dataCite:publisherIdentifierScheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisherIdentifierScheme"@en ;
+    skos:definition "Identifier scheme ('ROR', 'ISNI', 'Crossref Funder ID') on PublisherObject."@en ;
+    rdfs:domain dataCite:PublisherObject ;
+    rdfs:range xsd:string .
+
+dataCite:publicationYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publicationYear"@en ;
+    skos:definition "Four-digit year when the Resource or RelatedItem was or will be made publicly available."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteDcite:publicationYear ;
+    skos:closeMatch fabio:hasPublicationYear .
+
+dataCite:container a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "container"@en ;
+    skos:definition "Nested hosting Container summary ({type, identifier, identifierType, title, volume, issue, firstPage, lastPage})."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:Container .
+
+dataCite:subjects a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "subjects"@en ;
+    skos:definition "Subject keyword and classification entries on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:Subject .
+
+dataCite:subject a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subject"@en ;
+    skos:definition "Subject term, keyword, or classification label on a Subject object."@en ;
+    rdfs:domain dataCite:Subject ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:keyword .
+
+dataCite:subjectScheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subjectScheme"@en ;
+    skos:definition "Name of the controlled subject vocabulary or classification scheme (e.g. 'Fields of Science and Technology (FOS)', 'DDC', 'MeSH')."@en ;
+    rdfs:domain dataCite:Subject ;
+    rdfs:range xsd:string .
+
+dataCite:valueUri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "valueUri"@en ;
+    skos:definition "URI of the controlled subject term inside Subject."@en ;
+    rdfs:domain dataCite:Subject ;
+    rdfs:range xsd:string .
+
+dataCite:classificationCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "classificationCode"@en ;
+    skos:definition "Classification notation code inside Subject (e.g. ANZSRC/FOS code)."@en ;
+    rdfs:domain dataCite:Subject ;
+    rdfs:range xsd:string .
+
+dataCite:dates a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "dates"@en ;
+    skos:definition "Typed lifecycle DateEntry objects ({date, dateType, dateInformation}) on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:DateEntry .
+
+dataCite:date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date"@en ;
+    skos:definition "ISO-8601 date, datetime, year, or RKMS-ISO8601 date interval string inside DateEntry."@en ;
+    rdfs:domain dataCite:DateEntry ;
+    rdfs:range xsd:string .
+
+dataCite:dateType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dateType"@en ;
+    skos:definition "DataCite controlled dateType ('Issued', 'Created', 'Accepted', 'Available', 'Submitted', 'Updated', 'Collected', 'Valid', 'Withdrawn', etc.)."@en ;
+    rdfs:domain dataCite:DateEntry ;
+    rdfs:range xsd:string .
+
+dataCite:dateInformation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dateInformation"@en ;
+    skos:definition "Clarifying free-text note accompanying a DateEntry."@en ;
+    rdfs:domain dataCite:DateEntry ;
+    rdfs:range xsd:string .
+
+dataCite:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "Primary IETF BCP-47 / ISO 639-1 language tag of the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:language ;
+    skos:exactMatch reteDcite:language ;
+    skos:closeMatch pulse:language .
+
+dataCite:types a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "types"@en ;
+    skos:definition "Nested Types crosswalk object on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:Types .
+
+dataCite:resourceTypeGeneral a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resourceTypeGeneral"@en ;
+    skos:definition "DataCite 4.5/4.6 32-value controlled general resource type ('Dataset', 'Software', 'Preprint', 'JournalArticle', 'Text', 'Workflow', 'Model', etc.) on Types or RelatedIdentifier."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:publicationType, pulse:repositoryType .
+
+dataCite:resourceType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resourceType"@en ;
+    skos:definition "Free-text resource subtype descriptor inside Types."@en ;
+    rdfs:domain dataCite:Types ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDcite:resourceType .
+
+dataCite:ris a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ris"@en ;
+    skos:definition "Mapped RIS reference type inside Types (e.g. 'DATA', 'COMP', 'JOUR')."@en ;
+    rdfs:domain dataCite:Types ;
+    rdfs:range xsd:string .
+
+dataCite:bibtex a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "bibtex"@en ;
+    skos:definition "Mapped BibTeX entry type inside Types (e.g. 'misc', 'article', 'software')."@en ;
+    rdfs:domain dataCite:Types ;
+    rdfs:range xsd:string .
+
+dataCite:citeproc a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citeproc"@en ;
+    skos:definition "Mapped CSL CiteProc type inside Types (e.g. 'dataset', 'article-journal')."@en ;
+    rdfs:domain dataCite:Types ;
+    rdfs:range xsd:string .
+
+dataCite:schemaOrg a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "schemaOrg"@en ;
+    skos:definition "Mapped Schema.org class name inside Types (e.g. 'Dataset', 'SoftwareSourceCode', 'ScholarlyArticle')."@en ;
+    rdfs:domain dataCite:Types ;
+    rdfs:range xsd:string .
+
+dataCite:sizes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sizes"@en ;
+    skos:definition "Free-text size strings (byte size, duration, page count) on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string .
+
+dataCite:formats a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "formats"@en ;
+    skos:definition "Technical file formats or MIME media types (e.g. 'application/parquet', 'text/csv') on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:format .
+
+dataCite:version a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version"@en ;
+    skos:definition "Version string of the Resource (e.g. '1.2.0', 'v3')."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDcite:version, pulse:version .
+
+dataCite:rightsList a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "rightsList"@en ;
+    skos:definition "License and usage rights entries on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:Rights .
+
+dataCite:rights a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rights"@en ;
+    skos:definition "Human-readable license or rights statement inside Rights."@en ;
+    rdfs:domain dataCite:Rights ;
+    rdfs:range xsd:string .
+
+dataCite:rightsUri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rightsUri"@en ;
+    skos:definition "Canonical license URL inside Rights."@en ;
+    rdfs:domain dataCite:Rights ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:license .
+
+dataCite:rightsIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rightsIdentifier"@en ;
+    skos:definition "Short standardized license code (typically SPDX ID such as 'CC-BY-4.0' or 'MIT') inside Rights."@en ;
+    rdfs:domain dataCite:Rights ;
+    rdfs:range xsd:string .
+
+dataCite:rightsIdentifierScheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rightsIdentifierScheme"@en ;
+    skos:definition "License identifier scheme ('SPDX') inside Rights."@en ;
+    rdfs:domain dataCite:Rights ;
+    rdfs:range xsd:string .
+
+dataCite:descriptions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "descriptions"@en ;
+    skos:definition "Structured Description entries (abstracts, methods, technical notes) on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:Description .
+
+dataCite:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Description text inside a Description object."@en ;
+    rdfs:domain dataCite:Description ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description, dct:description .
+
+dataCite:descriptionType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "descriptionType"@en ;
+    skos:definition "DataCite controlled descriptionType ('Abstract', 'Methods', 'SeriesInformation', 'TableOfContents', 'TechnicalInfo', 'Other')."@en ;
+    rdfs:domain dataCite:Description ;
+    rdfs:range xsd:string .
+
+# --- Relations, Funding, Geospatial, Usage Metrics & PID Graph Properties ---
+
+dataCite:relatedIdentifiers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relatedIdentifiers"@en ;
+    skos:definition "Typed PID links to cited, supplemented, versioned, or derived resources (including GitHub release URLs via IsSupplementTo)."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:RelatedIdentifier ;
+    skos:closeMatch pulse:references, pulse:relatedRepository, cito:cites .
+
+dataCite:relatedIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relatedIdentifier"@en ;
+    skos:definition "Target identifier value or URL inside RelatedIdentifier."@en ;
+    rdfs:domain dataCite:RelatedIdentifier ;
+    rdfs:range xsd:string .
+
+dataCite:relatedIdentifierType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relatedIdentifierType"@en ;
+    skos:definition "DataCite controlled scheme of relatedIdentifier ('DOI', 'URL', 'arXiv', 'PMID', 'ISBN', 'ISSN', 'IGSN', 'Handle', 'PURL', 'URN', 'w3id')."@en ;
+    rdfs:domain dataCite:RelatedIdentifier ;
+    rdfs:range xsd:string .
+
+dataCite:relationType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relationType"@en ;
+    skos:definition "DataCite 38-term PascalCase relation predicate ('Cites', 'IsCitedBy', 'References', 'IsSupplementTo', 'IsVersionOf', 'IsDerivedFrom', 'IsPartOf', etc.) on RelatedIdentifier or RelatedItem."@en ;
+    rdfs:range xsd:string .
+
+dataCite:relatedMetadataScheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relatedMetadataScheme"@en ;
+    skos:definition "Metadata standard scheme name for HasMetadata/IsMetadataFor links."@en ;
+    rdfs:range xsd:string .
+
+dataCite:schemeType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "schemeType"@en ;
+    skos:definition "Schema format type (e.g. 'XSD', 'JSON', 'Turtle') for HasMetadata/IsMetadataFor links."@en ;
+    rdfs:range xsd:string .
+
+dataCite:relatedItems a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relatedItems"@en ;
+    skos:definition "Structured bibliographic citation items on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:RelatedItem .
+
+dataCite:relatedItemType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relatedItemType"@en ;
+    skos:definition "DataCite resourceTypeGeneral of a RelatedItem."@en ;
+    rdfs:domain dataCite:RelatedItem ;
+    rdfs:range xsd:string .
+
+dataCite:relatedItemIdentifier a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relatedItemIdentifier"@en ;
+    skos:definition "Optional RelatedItemIdentifier object (or identifier value string inside it)."@en ;
+    rdfs:range dataCite:RelatedItemIdentifier .
+
+dataCite:relatedItemIdentifierType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relatedItemIdentifierType"@en ;
+    skos:definition "Scheme type of a RelatedItemIdentifier."@en ;
+    rdfs:domain dataCite:RelatedItemIdentifier ;
+    rdfs:range xsd:string .
+
+dataCite:volume a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "volume"@en ;
+    skos:definition "Volume designation on Container or RelatedItem."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch prism:volume .
+
+dataCite:issue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issue"@en ;
+    skos:definition "Issue designation on Container or RelatedItem."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch prism:issueIdentifier .
+
+dataCite:number a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "number"@en ;
+    skos:definition "Report, chapter, or article number on RelatedItem."@en ;
+    rdfs:domain dataCite:RelatedItem ;
+    rdfs:range xsd:string .
+
+dataCite:numberType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "numberType"@en ;
+    skos:definition "Qualifier of RelatedItem.number ('Article', 'Chapter', 'Report', 'Other')."@en ;
+    rdfs:domain dataCite:RelatedItem ;
+    rdfs:range xsd:string .
+
+dataCite:firstPage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "firstPage"@en ;
+    skos:definition "Starting page on Container or RelatedItem."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch prism:startingPage .
+
+dataCite:lastPage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lastPage"@en ;
+    skos:definition "Ending page on Container or RelatedItem."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch prism:endingPage .
+
+dataCite:edition a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "edition"@en ;
+    skos:definition "Edition string on RelatedItem."@en ;
+    rdfs:domain dataCite:RelatedItem ;
+    rdfs:range xsd:string .
+
+dataCite:geoLocations a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "geoLocations"@en ;
+    skos:definition "Geospatial coverage entries on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:GeoLocation .
+
+dataCite:geoLocationPlace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "geoLocationPlace"@en ;
+    skos:definition "Free-text geographic place description on GeoLocation."@en ;
+    rdfs:domain dataCite:GeoLocation ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:location .
+
+dataCite:geoLocationPoint a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "geoLocationPoint"@en ;
+    skos:definition "Point coordinate on GeoLocation."@en ;
+    rdfs:domain dataCite:GeoLocation ;
+    rdfs:range dataCite:GeoPoint .
+
+dataCite:geoLocationBox a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "geoLocationBox"@en ;
+    skos:definition "Bounding box on GeoLocation."@en ;
+    rdfs:domain dataCite:GeoLocation ;
+    rdfs:range dataCite:GeoBox .
+
+dataCite:geoLocationPolygon a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "geoLocationPolygon"@en ;
+    skos:definition "Polygon ring object(s) on GeoLocation."@en ;
+    rdfs:domain dataCite:GeoLocation .
+
+dataCite:pointLongitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pointLongitude"@en ;
+    skos:definition "WGS84 longitude (-180 to 180) on GeoPoint."@en ;
+    rdfs:domain dataCite:GeoPoint ;
+    rdfs:range xsd:double .
+
+dataCite:pointLatitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pointLatitude"@en ;
+    skos:definition "WGS84 latitude (-90 to 90) on GeoPoint."@en ;
+    rdfs:domain dataCite:GeoPoint ;
+    rdfs:range xsd:double .
+
+dataCite:westBoundLongitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "westBoundLongitude"@en ;
+    skos:definition "Western longitude bound on GeoBox."@en ;
+    rdfs:domain dataCite:GeoBox ;
+    rdfs:range xsd:double .
+
+dataCite:eastBoundLongitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "eastBoundLongitude"@en ;
+    skos:definition "Eastern longitude bound on GeoBox."@en ;
+    rdfs:domain dataCite:GeoBox ;
+    rdfs:range xsd:double .
+
+dataCite:southBoundLatitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "southBoundLatitude"@en ;
+    skos:definition "Southern latitude bound on GeoBox."@en ;
+    rdfs:domain dataCite:GeoBox ;
+    rdfs:range xsd:double .
+
+dataCite:northBoundLatitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "northBoundLatitude"@en ;
+    skos:definition "Northern latitude bound on GeoBox."@en ;
+    rdfs:domain dataCite:GeoBox ;
+    rdfs:range xsd:double .
+
+dataCite:fundingReferences a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "fundingReferences"@en ;
+    skos:definition "Funding agency and grant entries supporting the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:FundingReference ;
+    skos:exactMatch reteDcite:hasFundingReference .
+
+dataCite:funderName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funderName"@en ;
+    skos:definition "Name of the funding provider on FundingReference."@en ;
+    rdfs:domain dataCite:FundingReference ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDcite:funderName .
+
+dataCite:funderIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funderIdentifier"@en ;
+    skos:definition "Persistent identifier (ROR or Crossref Funder ID URI) of the funding agency."@en ;
+    rdfs:domain dataCite:FundingReference ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:funder, schema:funder .
+
+dataCite:funderIdentifierType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funderIdentifierType"@en ;
+    skos:definition "Scheme of funderIdentifier ('ROR', 'Crossref Funder ID', 'ISNI', 'GRID', 'Other')."@en ;
+    rdfs:domain dataCite:FundingReference ;
+    rdfs:range xsd:string .
+
+dataCite:awardNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "awardNumber"@en ;
+    skos:definition "Grant code or award number assigned by the funder."@en ;
+    rdfs:domain dataCite:FundingReference ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf frapo:hasGrantNumber .
+
+dataCite:awardUri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "awardUri"@en ;
+    skos:definition "Landing-page URI or grant DOI for the funding award."@en ;
+    rdfs:domain dataCite:FundingReference ;
+    rdfs:range xsd:string .
+
+dataCite:awardTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "awardTitle"@en ;
+    skos:definition "Title of the funded project or grant award."@en ;
+    rdfs:domain dataCite:FundingReference ;
+    rdfs:range xsd:string .
+
+dataCite:viewCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "viewCount"@en ;
+    skos:definition "Counter-compliant landing-page view count aggregated by DataCite."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteDcite:viewCount .
+
+dataCite:downloadCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "downloadCount"@en ;
+    skos:definition "Counter-compliant dataset/software download count aggregated by DataCite."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteDcite:downloadCount, pulse:downloadCount .
+
+dataCite:referenceCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "referenceCount"@en ;
+    skos:definition "Outbound reference count in DataCite PID Graph."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteDcite:referenceCount .
+
+dataCite:citationCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citationCount"@en ;
+    skos:definition "Inbound citation count in DataCite PID Graph."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteDcite:citationCount .
+
+dataCite:partCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "partCount"@en ;
+    skos:definition "Count of child part DOIs linked via HasPart."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer .
+
+dataCite:partOfCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "partOfCount"@en ;
+    skos:definition "Count of parent container DOIs linked via IsPartOf."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer .
+
+dataCite:versionCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "versionCount"@en ;
+    skos:definition "Count of version DOIs linked via HasVersion."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer .
+
+dataCite:versionOfCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "versionOfCount"@en ;
+    skos:definition "Count of concept/parent DOIs linked via IsVersionOf."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer .
+
+dataCite:viewsOverTime a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "viewsOverTime"@en ;
+    skos:definition "Time-series buckets of view counts."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:OverTimeBucket .
+
+dataCite:downloadsOverTime a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "downloadsOverTime"@en ;
+    skos:definition "Time-series buckets of download counts."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:OverTimeBucket .
+
+dataCite:citationsOverTime a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "citationsOverTime"@en ;
+    skos:definition "Time-series buckets of citation counts."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:OverTimeBucket .
+
+dataCite:yearMonth a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "yearMonth"@en ;
+    skos:definition "'YYYY-MM' bucket key in viewsOverTime[] and downloadsOverTime[]."@en ;
+    rdfs:domain dataCite:OverTimeBucket ;
+    rdfs:range xsd:string .
+
+dataCite:year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "year"@en ;
+    skos:definition "'YYYY' bucket key in citationsOverTime[]."@en ;
+    rdfs:domain dataCite:OverTimeBucket ;
+    rdfs:range xsd:string .
+
+dataCite:total a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "total"@en ;
+    skos:definition "Event count on an OverTimeBucket or occurrence total on a PidLink event."@en ;
+    rdfs:range xsd:integer .
+
+dataCite:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "JSON:API resource type ('dois' or 'events') or Container type ('Series', 'DataRepository', 'Journal')."@en ;
+    rdfs:range xsd:string .
+
+dataCite:subj_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subj_id"@en ;
+    skos:definition "Subject PID (DOI or full HTTPS URL) in a DataCite PID Graph / Event Data pid_link record."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:relationSubject .
+
+dataCite:obj_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "obj_id"@en ;
+    skos:definition "Object PID (DOI or full HTTPS URL) in a DataCite PID Graph / Event Data pid_link record."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:relationObject .
+
+dataCite:relation_type_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relation_type_id"@en ;
+    skos:definition "Kebab-case relation type slug in DataCite Event Data /events API (e.g. 'cites', 'references', 'is-supplement-to', 'is-version-of', 'is-authored-by')."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:relationType .
+
+dataCite:relation_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relation_type"@en ;
+    skos:definition "Relation type slug in DataCite Public Data File pid_link rows (synonym of relation_type_id)."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:relationType .
+
+dataCite:source_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source_id"@en ;
+    skos:definition "Asserting Event Data agent slug ('datacite-related', 'crossref', 'datacite-crossref', 'datacite-orcid-auto-update', 'datacite-ror-auto-update')."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:assertedBy .
+
+dataCite:citation_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citation_type"@en ;
+    skos:definition "Hyphenated Schema.org endpoint type pair on pid_link (e.g. 'ScholarlyArticle-Dataset', 'Dataset-SoftwareSourceCode')."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string .
+
+dataCite:subj_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subj_type"@en ;
+    skos:definition "Schema.org @type of the subject endpoint on pid_link."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string .
+
+dataCite:obj_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "obj_type"@en ;
+    skos:definition "Schema.org @type of the object endpoint on pid_link."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string .
+
+dataCite:subj_published a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subj_published"@en ;
+    skos:definition "Publication date string of the subject endpoint on pid_link."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string .
+
+dataCite:obj_published a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "obj_published"@en ;
+    skos:definition "Publication date string of the object endpoint on pid_link."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string .
+
+dataCite:subj_year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subj_year"@en ;
+    skos:definition "Publication year of the subject endpoint on pid_link."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:integer .
+
+dataCite:obj_year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "obj_year"@en ;
+    skos:definition "Publication year of the object endpoint on pid_link."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:integer .
+
+dataCite:occurred_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "occurred_at"@en ;
+    skos:definition "ISO-8601 timestamp when the PID relationship event occurred."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf prov:atTime ;
+    skos:exactMatch reteDcite:occurredAt .
+
+dataCite:created_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created_at"@en ;
+    skos:definition "ISO-8601 timestamp when the PID Link event was recorded."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:dateTime .
+
+dataCite:updated_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated_at"@en ;
+    skos:definition "ISO-8601 timestamp when the PID Link event was last updated."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:dateTime .
+
+dataCite:uuid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "uuid"@en ;
+    skos:definition "Unique event UUID of a DataCite PID Link record."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string .
+
+dataCite:message_action a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "message_action"@en ;
+    skos:definition "Event lifecycle action ('create' or 'delete') in DataCite Event Data."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string .
+
+dataCite:license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "Event Data record license URL (normally CC0-1.0)."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — DataCite REST API v2, Kernel 4.5/4.6 & PID Graph Wire Schema
+# ---------------------------------------------------------
+# Each member carries skos:notation with the exact wire string emitted by the
+# upstream platform and skos:exactMatch / skos:closeMatch to Open Pulse and
+# community vocabularies where applicable.
+
+dataCite:ResourceTypeGeneralEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DataCite ResourceTypeGeneral Enumeration"@en ;
+    skos:definition "Controlled 32-value DataCite Metadata Schema 4.5/4.6 resourceTypeGeneral vocabulary."@en ;
+    skos:exactMatch pulse:PublicationTypeEnumeration .
+
+dataCite:rtg_Audiovisual a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Audiovisual"@en ;
+    skos:notation "Audiovisual" ;
+    skos:definition "A series of visual representations imparting an impression of motion when shown in succession."@en ;
+    skos:exactMatch pulse:Video, reteDcite:Audiovisual .
+
+dataCite:rtg_Award a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Award"@en ;
+    skos:notation "Award" ;
+    skos:definition "Funded grant or research award record."@en ;
+    skos:exactMatch reteDcite:Award .
+
+dataCite:rtg_Book a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Book"@en ;
+    skos:notation "Book" ;
+    skos:definition "A non-serial publication complete in one volume or a designated finite number of volumes."@en ;
+    skos:exactMatch reteDcite:Book ;
+    skos:closeMatch fabio:Book .
+
+dataCite:rtg_BookChapter a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "BookChapter"@en ;
+    skos:notation "BookChapter" ;
+    skos:definition "A chapter or section published within a book."@en ;
+    skos:exactMatch pulse:BookChapter, reteDcite:BookChapter ;
+    skos:closeMatch fabio:BookChapter .
+
+dataCite:rtg_Collection a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Collection"@en ;
+    skos:notation "Collection" ;
+    skos:definition "An aggregation of resources of various types."@en ;
+    skos:exactMatch reteDcite:Collection ;
+    skos:closeMatch pulse:Collection .
+
+dataCite:rtg_ComputationalNotebook a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "ComputationalNotebook"@en ;
+    skos:notation "ComputationalNotebook" ;
+    skos:definition "A virtual notebook environment combining code, execution results, and narrative text (e.g. Jupyter, R Markdown)."@en ;
+    skos:exactMatch reteDcite:ComputationalNotebook ;
+    skos:closeMatch pulse:SoftwarePublication .
+
+dataCite:rtg_ConferencePaper a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "ConferencePaper"@en ;
+    skos:notation "ConferencePaper" ;
+    skos:definition "Article written with the goal of being accepted to and published in a conference."@en ;
+    skos:exactMatch pulse:ConferencePaper, reteDcite:ConferencePaper ;
+    skos:closeMatch fabio:ConferencePaper .
+
+dataCite:rtg_ConferenceProceeding a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "ConferenceProceeding"@en ;
+    skos:notation "ConferenceProceeding" ;
+    skos:definition "Collection of academic papers published in the context of an academic conference."@en ;
+    skos:exactMatch reteDcite:ConferenceProceeding ;
+    skos:closeMatch fabio:ConferenceProceedings .
+
+dataCite:rtg_DataPaper a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "DataPaper"@en ;
+    skos:notation "DataPaper" ;
+    skos:definition "A factual and searchable scholarly publication whose primary purpose is to describe datasets."@en ;
+    skos:exactMatch reteDcite:DataPaper ;
+    skos:closeMatch pulse:JournalArticle .
+
+dataCite:rtg_Dataset a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Dataset"@en ;
+    skos:notation "Dataset" ;
+    skos:definition "Data encoded in a defined structure."@en ;
+    skos:exactMatch pulse:DatasetPublication, reteDcite:Dataset ;
+    skos:closeMatch schema:Dataset .
+
+dataCite:rtg_Dissertation a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Dissertation"@en ;
+    skos:notation "Dissertation" ;
+    skos:definition "Thesis or dissertation written to fulfill academic degree requirements."@en ;
+    skos:exactMatch pulse:Dissertation, reteDcite:Dissertation ;
+    skos:closeMatch fabio:Thesis .
+
+dataCite:rtg_Event a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Event"@en ;
+    skos:notation "Event" ;
+    skos:definition "A non-persistent, time-based occurrence."@en ;
+    skos:exactMatch reteDcite:Event .
+
+dataCite:rtg_Image a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Image"@en ;
+    skos:notation "Image" ;
+    skos:definition "A visual representation other than text, including photographs, figures, and plots."@en ;
+    skos:exactMatch pulse:Image, reteDcite:Image .
+
+dataCite:rtg_Instrument a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Instrument"@en ;
+    skos:notation "Instrument" ;
+    skos:definition "A device, sensor, or experimental apparatus used to measure or manipulate physical phenomena (added in DataCite 4.5)."@en ;
+    skos:exactMatch reteDcite:Instrument .
+
+dataCite:rtg_InteractiveResource a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "InteractiveResource"@en ;
+    skos:notation "InteractiveResource" ;
+    skos:definition "A resource requiring interaction from the user to be understood, executed, or experienced."@en ;
+    skos:exactMatch reteDcite:InteractiveResource .
+
+dataCite:rtg_Journal a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Journal"@en ;
+    skos:notation "Journal" ;
+    skos:definition "A serial publication issued in successive parts."@en ;
+    skos:exactMatch reteDcite:Journal ;
+    skos:closeMatch fabio:Journal .
+
+dataCite:rtg_JournalArticle a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "JournalArticle"@en ;
+    skos:notation "JournalArticle" ;
+    skos:definition "An article published within a peer-reviewed or serial journal."@en ;
+    skos:exactMatch pulse:JournalArticle, reteDcite:JournalArticle ;
+    skos:closeMatch fabio:JournalArticle .
+
+dataCite:rtg_Model a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Model"@en ;
+    skos:notation "Model" ;
+    skos:definition "An abstract, conceptual, graphical, mathematical, or machine-learning model."@en ;
+    skos:exactMatch reteDcite:Model ;
+    skos:closeMatch pulse:Model .
+
+dataCite:rtg_OutputManagementPlan a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "OutputManagementPlan"@en ;
+    skos:notation "OutputManagementPlan" ;
+    skos:definition "A formal document outlining how research data and outputs will be handled during and after a project."@en ;
+    skos:exactMatch reteDcite:OutputManagementPlan .
+
+dataCite:rtg_PeerReview a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "PeerReview"@en ;
+    skos:notation "PeerReview" ;
+    skos:definition "An evaluation of scientific, academic, or professional work by others working in the same field."@en ;
+    skos:exactMatch reteDcite:PeerReview ;
+    skos:closeMatch fabio:Review .
+
+dataCite:rtg_PhysicalObject a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "PhysicalObject"@en ;
+    skos:notation "PhysicalObject" ;
+    skos:definition "A physical specimen, sample, artifact, or 3D hardware object."@en ;
+    skos:exactMatch pulse:PhysicalObject, reteDcite:PhysicalObject .
+
+dataCite:rtg_Preprint a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Preprint"@en ;
+    skos:notation "Preprint" ;
+    skos:definition "A version of a research manuscript shared publicly prior to formal peer review."@en ;
+    skos:exactMatch pulse:Preprint, reteDcite:Preprint ;
+    skos:closeMatch fabio:Preprint .
+
+dataCite:rtg_Project a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Project"@en ;
+    skos:notation "Project" ;
+    skos:definition "A planned endeavor, typically funded and time-bounded, to achieve a research aim (added in DataCite 4.6)."@en ;
+    skos:exactMatch reteDcite:Project ;
+    skos:closeMatch schema:Project .
+
+dataCite:rtg_Report a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Report"@en ;
+    skos:notation "Report" ;
+    skos:definition "A separately published record of research results, technical investigations, or policy deliberations."@en ;
+    skos:exactMatch pulse:Report, reteDcite:Report ;
+    skos:closeMatch fabio:ReportDocument .
+
+dataCite:rtg_Service a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Service"@en ;
+    skos:notation "Service" ;
+    skos:definition "An organized system of apparatus, appliances, staff, or API endpoints supplying user needs."@en ;
+    skos:exactMatch reteDcite:Service .
+
+dataCite:rtg_Software a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Software"@en ;
+    skos:notation "Software" ;
+    skos:definition "A computer program in source code or compiled form."@en ;
+    skos:exactMatch pulse:SoftwarePublication, reteDcite:Software ;
+    skos:closeMatch schema:SoftwareSourceCode .
+
+dataCite:rtg_Sound a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Sound"@en ;
+    skos:notation "Sound" ;
+    skos:definition "A resource primarily intended to be heard."@en ;
+    skos:exactMatch reteDcite:Sound .
+
+dataCite:rtg_Standard a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Standard"@en ;
+    skos:notation "Standard" ;
+    skos:definition "Document established by consensus providing rules or specifications."@en ;
+    skos:exactMatch reteDcite:Standard .
+
+dataCite:rtg_StudyRegistration a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "StudyRegistration"@en ;
+    skos:notation "StudyRegistration" ;
+    skos:definition "A time-stamped preregistration of a research study design and analysis plan (added in DataCite 4.5)."@en ;
+    skos:exactMatch reteDcite:StudyRegistration .
+
+dataCite:rtg_Text a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Text"@en ;
+    skos:notation "Text" ;
+    skos:definition "A resource consisting primarily of words for reading not covered by a specific textual subtype."@en ;
+    skos:exactMatch reteDcite:Text .
+
+dataCite:rtg_Workflow a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Workflow"@en ;
+    skos:notation "Workflow" ;
+    skos:definition "A structured series of automated computational or data-processing steps."@en ;
+    skos:exactMatch pulse:Workflow, reteDcite:Workflow .
+
+dataCite:rtg_Other a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ;
+    skos:notation "Other" ;
+    skos:definition "A resource that does not fit any other DataCite resourceTypeGeneral value."@en ;
+    skos:exactMatch pulse:OtherPublicationType, reteDcite:OtherResource .
+
+dataCite:RelationTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DataCite RelationType Enumeration"@en ;
+    skos:definition "Controlled 38-value DataCite Metadata Schema 4.5/4.6 relationType vocabulary used on RelatedIdentifier and RelatedItem."@en ;
+    skos:exactMatch reteDcite:RelationType .
+
+dataCite:rel_IsCitedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsCitedBy"@en ;
+    skos:notation "IsCitedBy" ;
+    skos:definition "Indicates that B includes A in a citation."@en ;
+    skos:exactMatch reteDcite:rel-isCitedBy ;
+    skos:closeMatch cito:isCitedBy .
+
+dataCite:rel_Cites a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Cites"@en ;
+    skos:notation "Cites" ;
+    skos:definition "Indicates that A includes B in a citation."@en ;
+    skos:exactMatch reteDcite:rel-cites ;
+    skos:closeMatch cito:cites, pulse:references .
+
+dataCite:rel_IsSupplementTo a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsSupplementTo"@en ;
+    skos:notation "IsSupplementTo" ;
+    skos:definition "Indicates that A is a supplement to B (commonly used by Zenodo to link software/data to a paper or GitHub release)."@en ;
+    skos:exactMatch reteDcite:rel-isSupplementTo ;
+    skos:closeMatch pulse:relatedRepository .
+
+dataCite:rel_IsSupplementedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsSupplementedBy"@en ;
+    skos:notation "IsSupplementedBy" ;
+    skos:definition "Indicates that B is a supplement to A."@en ;
+    skos:exactMatch reteDcite:rel-isSupplementedBy ;
+    skos:closeMatch pulse:relatedRepository .
+
+dataCite:rel_IsContinuedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsContinuedBy"@en ;
+    skos:notation "IsContinuedBy" ;
+    skos:definition "Indicates A is continued by the work B."@en ;
+    skos:exactMatch reteDcite:rel-isContinuedBy .
+
+dataCite:rel_Continues a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Continues"@en ;
+    skos:notation "Continues" ;
+    skos:definition "Indicates A is a continuation of the work B."@en ;
+    skos:exactMatch reteDcite:rel-continues .
+
+dataCite:rel_IsDescribedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsDescribedBy"@en ;
+    skos:notation "IsDescribedBy" ;
+    skos:definition "Indicates A is described by B."@en ;
+    skos:exactMatch reteDcite:rel-isDescribedBy .
+
+dataCite:rel_Describes a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Describes"@en ;
+    skos:notation "Describes" ;
+    skos:definition "Indicates A describes B."@en ;
+    skos:exactMatch reteDcite:rel-describes .
+
+dataCite:rel_HasMetadata a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "HasMetadata"@en ;
+    skos:notation "HasMetadata" ;
+    skos:definition "Indicates resource A has additional metadata B."@en ;
+    skos:exactMatch reteDcite:rel-hasMetadata .
+
+dataCite:rel_IsMetadataFor a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsMetadataFor"@en ;
+    skos:notation "IsMetadataFor" ;
+    skos:definition "Indicates additional metadata A for a resource B."@en ;
+    skos:exactMatch reteDcite:rel-isMetadataFor .
+
+dataCite:rel_HasVersion a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "HasVersion"@en ;
+    skos:notation "HasVersion" ;
+    skos:definition "Indicates A has a versioned instance B (e.g. Zenodo concept DOI -> version DOI)."@en ;
+    skos:exactMatch reteDcite:rel-hasVersion ;
+    skos:closeMatch dct:hasVersion .
+
+dataCite:rel_IsVersionOf a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsVersionOf"@en ;
+    skos:notation "IsVersionOf" ;
+    skos:definition "Indicates A is a version of B (e.g. Zenodo version DOI -> concept DOI)."@en ;
+    skos:exactMatch reteDcite:rel-isVersionOf ;
+    skos:closeMatch dct:isVersionOf, pulse:conceptDoi .
+
+dataCite:rel_IsNewVersionOf a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsNewVersionOf"@en ;
+    skos:notation "IsNewVersionOf" ;
+    skos:definition "Indicates A is a new edition/version superseding B."@en ;
+    skos:exactMatch reteDcite:rel-isNewVersionOf ;
+    skos:closeMatch pav:previousVersion .
+
+dataCite:rel_IsPreviousVersionOf a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsPreviousVersionOf"@en ;
+    skos:notation "IsPreviousVersionOf" ;
+    skos:definition "Indicates A is a previous edition/version superseded by B."@en ;
+    skos:exactMatch reteDcite:rel-isPreviousVersionOf .
+
+dataCite:rel_IsPartOf a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsPartOf"@en ;
+    skos:notation "IsPartOf" ;
+    skos:definition "Indicates A is a portion of B."@en ;
+    skos:exactMatch reteDcite:rel-isPartOf ;
+    skos:closeMatch dct:isPartOf .
+
+dataCite:rel_HasPart a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "HasPart"@en ;
+    skos:notation "HasPart" ;
+    skos:definition "Indicates A includes the part B."@en ;
+    skos:exactMatch reteDcite:rel-hasPart ;
+    skos:closeMatch dct:hasPart .
+
+dataCite:rel_IsPublishedIn a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsPublishedIn"@en ;
+    skos:notation "IsPublishedIn" ;
+    skos:definition "Indicates A is published inside independent venue/book B."@en ;
+    skos:exactMatch reteDcite:rel-isPublishedIn .
+
+dataCite:rel_IsReferencedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsReferencedBy"@en ;
+    skos:notation "IsReferencedBy" ;
+    skos:definition "Indicates A is used as a source of information by B."@en ;
+    skos:exactMatch reteDcite:rel-isReferencedBy ;
+    skos:closeMatch cito:isCitedBy .
+
+dataCite:rel_References a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "References"@en ;
+    skos:notation "References" ;
+    skos:definition "Indicates B is used as a source of information for A."@en ;
+    skos:exactMatch reteDcite:rel-references ;
+    skos:closeMatch cito:cites, pulse:references .
+
+dataCite:rel_IsDocumentedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsDocumentedBy"@en ;
+    skos:notation "IsDocumentedBy" ;
+    skos:definition "Indicates B is documentation about/explaining A."@en ;
+    skos:exactMatch reteDcite:rel-isDocumentedBy .
+
+dataCite:rel_Documents a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Documents"@en ;
+    skos:notation "Documents" ;
+    skos:definition "Indicates A is documentation about/explaining B."@en ;
+    skos:exactMatch reteDcite:rel-documents .
+
+dataCite:rel_IsCompiledBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsCompiledBy"@en ;
+    skos:notation "IsCompiledBy" ;
+    skos:definition "Indicates B is used to compile or create A."@en ;
+    skos:exactMatch reteDcite:rel-isCompiledBy .
+
+dataCite:rel_Compiles a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Compiles"@en ;
+    skos:notation "Compiles" ;
+    skos:definition "Indicates B is the result of a compile or creation event using A."@en ;
+    skos:exactMatch reteDcite:rel-compiles .
+
+dataCite:rel_IsVariantFormOf a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsVariantFormOf"@en ;
+    skos:notation "IsVariantFormOf" ;
+    skos:definition "Indicates A is a variant or different form of B."@en ;
+    skos:exactMatch reteDcite:rel-isVariantFormOf .
+
+dataCite:rel_IsOriginalFormOf a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsOriginalFormOf"@en ;
+    skos:notation "IsOriginalFormOf" ;
+    skos:definition "Indicates A is the original form of which B is a variant."@en ;
+    skos:exactMatch reteDcite:rel-isOriginalFormOf .
+
+dataCite:rel_IsIdenticalTo a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsIdenticalTo"@en ;
+    skos:notation "IsIdenticalTo" ;
+    skos:definition "Indicates that A is identical to B, for use when two separate instances of the same resource are registered."@en ;
+    skos:exactMatch reteDcite:rel-isIdenticalTo .
+
+dataCite:rel_IsReviewedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsReviewedBy"@en ;
+    skos:notation "IsReviewedBy" ;
+    skos:definition "Indicates that A is reviewed by B."@en ;
+    skos:exactMatch reteDcite:rel-isReviewedBy ;
+    skos:closeMatch cito:isReviewedBy .
+
+dataCite:rel_Reviews a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Reviews"@en ;
+    skos:notation "Reviews" ;
+    skos:definition "Indicates that A is a review of B."@en ;
+    skos:exactMatch reteDcite:rel-reviews ;
+    skos:closeMatch cito:reviews .
+
+dataCite:rel_IsDerivedFrom a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsDerivedFrom"@en ;
+    skos:notation "IsDerivedFrom" ;
+    skos:definition "Indicates B is a source upon which A is based."@en ;
+    skos:exactMatch reteDcite:rel-isDerivedFrom ;
+    skos:closeMatch prov:wasDerivedFrom .
+
+dataCite:rel_IsSourceOf a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsSourceOf"@en ;
+    skos:notation "IsSourceOf" ;
+    skos:definition "Indicates A is a source upon which B is based."@en ;
+    skos:exactMatch reteDcite:rel-isSourceOf .
+
+dataCite:rel_IsRequiredBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsRequiredBy"@en ;
+    skos:notation "IsRequiredBy" ;
+    skos:definition "Indicates A is required by B."@en ;
+    skos:exactMatch reteDcite:rel-isRequiredBy ;
+    skos:closeMatch dct:isRequiredBy .
+
+dataCite:rel_Requires a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Requires"@en ;
+    skos:notation "Requires" ;
+    skos:definition "Indicates A requires B."@en ;
+    skos:exactMatch reteDcite:rel-requires ;
+    skos:closeMatch dct:requires .
+
+dataCite:rel_IsObsoletedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsObsoletedBy"@en ;
+    skos:notation "IsObsoletedBy" ;
+    skos:definition "Indicates A is replaced by B."@en ;
+    skos:exactMatch reteDcite:rel-isObsoletedBy ;
+    skos:closeMatch dct:isReplacedBy .
+
+dataCite:rel_Obsoletes a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Obsoletes"@en ;
+    skos:notation "Obsoletes" ;
+    skos:definition "Indicates A replaces B."@en ;
+    skos:exactMatch reteDcite:rel-obsoletes ;
+    skos:closeMatch dct:replaces .
+
+dataCite:rel_IsCollectedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsCollectedBy"@en ;
+    skos:notation "IsCollectedBy" ;
+    skos:definition "Indicates A is collected by instrument/platform B (DataCite 4.5)."@en ;
+    skos:exactMatch reteDcite:rel-isCollectedBy .
+
+dataCite:rel_Collects a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Collects"@en ;
+    skos:notation "Collects" ;
+    skos:definition "Indicates instrument/platform A collects B (DataCite 4.5)."@en ;
+    skos:exactMatch reteDcite:rel-collects .
+
+dataCite:rel_IsTranslationOf a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsTranslationOf"@en ;
+    skos:notation "IsTranslationOf" ;
+    skos:definition "Indicates A is a translation of B (DataCite 4.6)."@en ;
+    skos:exactMatch reteDcite:rel-isTranslationOf .
+
+dataCite:rel_HasTranslation a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "HasTranslation"@en ;
+    skos:notation "HasTranslation" ;
+    skos:definition "Indicates B is a translation of A (DataCite 4.6)."@en ;
+    skos:exactMatch reteDcite:rel-hasTranslation .
+
+dataCite:ContributorTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DataCite ContributorType Enumeration"@en ;
+    skos:definition "Controlled DataCite Metadata Schema 4.5/4.6 contributorType vocabulary."@en .
+
+dataCite:contrib_ContactPerson a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ContactPerson"@en ;
+    skos:notation "ContactPerson" ;
+    skos:definition "Person with knowledge of how to access, troubleshoot, or address issues concerning the resource."@en .
+
+dataCite:contrib_DataCollector a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "DataCollector"@en ;
+    skos:notation "DataCollector" ;
+    skos:definition "Person/institution responsible for finding or gathering data under the guidelines of the author(s) or Principal Investigator."@en .
+
+dataCite:contrib_DataCurator a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "DataCurator"@en ;
+    skos:notation "DataCurator" ;
+    skos:definition "Person tasked with reviewing, enhancing, cleaning, or standardizing metadata and associated data."@en .
+
+dataCite:contrib_DataManager a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "DataManager"@en ;
+    skos:notation "DataManager" ;
+    skos:definition "Person or organization responsible for maintaining the finished resource."@en .
+
+dataCite:contrib_Distributor a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Distributor"@en ;
+    skos:notation "Distributor" ;
+    skos:definition "Institution tasked with generating/disseminating copies of the resource in print or electronic form."@en .
+
+dataCite:contrib_Editor a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Editor"@en ;
+    skos:notation "Editor" ;
+    skos:definition "A person who oversees the details related to the publication format of the resource."@en .
+
+dataCite:contrib_HostingInstitution a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "HostingInstitution"@en ;
+    skos:notation "HostingInstitution" ;
+    skos:definition "Organization allowing the resource to be available on the internet through hardware/software/operating support."@en .
+
+dataCite:contrib_Producer a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Producer"@en ;
+    skos:notation "Producer" ;
+    skos:definition "Typically a person or organization responsible for the artistry and form of a media product."@en .
+
+dataCite:contrib_ProjectLeader a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ProjectLeader"@en ;
+    skos:notation "ProjectLeader" ;
+    skos:definition "Person officially designated as head of project team or sub-project team instrumental in the work."@en .
+
+dataCite:contrib_ProjectManager a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ProjectManager"@en ;
+    skos:notation "ProjectManager" ;
+    skos:definition "Person officially designated as manager of a project, handling administrative and coordination responsibilities."@en .
+
+dataCite:contrib_ProjectMember a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ProjectMember"@en ;
+    skos:notation "ProjectMember" ;
+    skos:definition "Person on the membership list of a designated project/project team."@en .
+
+dataCite:contrib_RegistrationAgency a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "RegistrationAgency"@en ;
+    skos:notation "RegistrationAgency" ;
+    skos:definition "Institution/organization officially appointed by a Registration Authority to handle specific tasks within a defined area of responsibility."@en .
+
+dataCite:contrib_RegistrationAuthority a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "RegistrationAuthority"@en ;
+    skos:notation "RegistrationAuthority" ;
+    skos:definition "A standards-setting body from which Registration Agencies obtain official recognition and guidance."@en .
+
+dataCite:contrib_RelatedPerson a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "RelatedPerson"@en ;
+    skos:notation "RelatedPerson" ;
+    skos:definition "A person without a specifically defined role in the development of the resource, but who is someone the author wishes to recognize."@en .
+
+dataCite:contrib_Researcher a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Researcher"@en ;
+    skos:notation "Researcher" ;
+    skos:definition "A person involved in analyzing data, consulting, or conducting experiments for the resource."@en .
+
+dataCite:contrib_ResearchGroup a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ResearchGroup"@en ;
+    skos:notation "ResearchGroup" ;
+    skos:definition "Refers to a group of individuals with a lab, department, or division having a defined, common research purpose."@en .
+
+dataCite:contrib_RightsHolder a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "RightsHolder"@en ;
+    skos:notation "RightsHolder" ;
+    skos:definition "Person or institution owning or managing property rights, including intellectual property rights over the resource."@en .
+
+dataCite:contrib_Sponsor a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Sponsor"@en ;
+    skos:notation "Sponsor" ;
+    skos:definition "Person or organization that issued a contract or under the auspices of which a work has been written, printed, published, or developed."@en .
+
+dataCite:contrib_Supervisor a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Supervisor"@en ;
+    skos:notation "Supervisor" ;
+    skos:definition "Designated administrator over one or more groups/teams working to produce a resource, or academic thesis advisor."@en .
+
+dataCite:contrib_Translator a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Translator"@en ;
+    skos:notation "Translator" ;
+    skos:definition "A person or organization that renders a resource from one language into another (DataCite 4.6)."@en .
+
+dataCite:contrib_WorkPackageLeader a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "WorkPackageLeader"@en ;
+    skos:notation "WorkPackageLeader" ;
+    skos:definition "A Work Package Leader responsible for a comprehensive sub-project component."@en .
+
+dataCite:contrib_Other a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ;
+    skos:notation "Other" ;
+    skos:definition "Any person or institution making a significant contribution whose role does not fit other DataCite contributorType terms."@en .
+
+dataCite:DateTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DataCite DateType Enumeration"@en ;
+    skos:definition "Controlled DataCite Metadata Schema 4.5/4.6 dateType vocabulary."@en .
+
+dataCite:date_Accepted a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Accepted"@en ;
+    skos:notation "Accepted" ;
+    skos:definition "The date that the publisher accepted the resource into their system."@en .
+
+dataCite:date_Available a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Available"@en ;
+    skos:notation "Available" ;
+    skos:definition "The date the resource is made publicly available (may be an embargo release date)."@en .
+
+dataCite:date_Copyrighted a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Copyrighted"@en ;
+    skos:notation "Copyrighted" ;
+    skos:definition "The specific, documented date at which the resource receives a copyrighted status."@en .
+
+dataCite:date_Collected a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Collected"@en ;
+    skos:notation "Collected" ;
+    skos:definition "The date or date range in which data or samples were collected."@en .
+
+dataCite:date_Coverage a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Coverage"@en ;
+    skos:notation "Coverage" ;
+    skos:definition "The temporal span or historical period that the resource content covers (DataCite 4.6)."@en .
+
+dataCite:date_Created a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Created"@en ;
+    skos:notation "Created" ;
+    skos:definition "The date the resource itself was put together or created."@en .
+
+dataCite:date_Issued a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Issued"@en ;
+    skos:notation "Issued" ;
+    skos:definition "The date that the resource is published or distributed e.g. to a data center."@en .
+
+dataCite:date_Submitted a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Submitted"@en ;
+    skos:notation "Submitted" ;
+    skos:definition "The date the creator submits the resource to the publisher."@en .
+
+dataCite:date_Updated a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Updated"@en ;
+    skos:notation "Updated" ;
+    skos:definition "The date of the last update to the resource, when the resource is being added to."@en .
+
+dataCite:date_Valid a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Valid"@en ;
+    skos:notation "Valid" ;
+    skos:definition "The date or date range during which the dataset or resource is accurate/valid."@en .
+
+dataCite:date_Withdrawn a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Withdrawn"@en ;
+    skos:notation "Withdrawn" ;
+    skos:definition "The date the resource is removed or withdrawn."@en .
+
+dataCite:date_Other a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ;
+    skos:notation "Other" ;
+    skos:definition "Other lifecycle date described via dateInformation."@en .
+
+dataCite:StateEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DataCite DOI State Enumeration"@en ;
+    skos:definition "Wire values of dataCite:state on DataCite DOI records."@en .
+
+dataCite:state_draft a dataCite:StateEnumeration, skos:Concept ;
+    skos:prefLabel "draft"@en ;
+    skos:notation "draft" ;
+    skos:definition "Unregistered draft record existing only in DataCite Fabrica/API."@en .
+
+dataCite:state_registered a dataCite:StateEnumeration, skos:Concept ;
+    skos:prefLabel "registered"@en ;
+    skos:notation "registered" ;
+    skos:definition "Registered in the Handle system but hidden from DataCite Commons public search."@en .
+
+dataCite:state_findable a dataCite:StateEnumeration, skos:Concept ;
+    skos:prefLabel "findable"@en ;
+    skos:notation "findable" ;
+    skos:definition "Registered in the Handle system and publicly indexed in DataCite Commons and Public Data Files."@en .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — DataCite REST API v2, Kernel 4.5/4.6 & PID Graph Wire Schema
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, devoid of sh:minCount) so raw
+# upstream payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/datacite#"}}
+# validate directly with zero key renaming.
+
+dataCite:ResourceShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Resource ;
+    sh:closed false ;
+    rdfs:label "DataCite Resource Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DataCite REST API v2 /dois/{id} data.attributes and Public Data File metadata payloads."@en ;
+    sh:property [ sh:path dataCite:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:prefix ; sh:name "prefix" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:suffix ; sh:name "suffix" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:identifiers ;
+        sh:name "identifiers" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:IdentifierEntryShape
+    ] ;
+    sh:property [
+        sh:path dataCite:alternateIdentifiers ;
+        sh:name "alternateIdentifiers" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:IdentifierEntryShape
+    ] ;
+    sh:property [
+        sh:path dataCite:creators ;
+        sh:name "creators" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:CreatorShape
+    ] ;
+    sh:property [
+        sh:path dataCite:titles ;
+        sh:name "titles" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:TitleShape
+    ] ;
+    sh:property [
+        sh:path dataCite:publisher ;
+        sh:name "publisher" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node dataCite:PublisherObjectShape ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:container ;
+        sh:name "container" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:ContainerShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path dataCite:publicationYear ; sh:name "publicationYear" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:subjects ;
+        sh:name "subjects" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:SubjectShape
+    ] ;
+    sh:property [
+        sh:path dataCite:contributors ;
+        sh:name "contributors" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:ContributorShape
+    ] ;
+    sh:property [
+        sh:path dataCite:dates ;
+        sh:name "dates" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:DateEntryShape
+    ] ;
+    sh:property [ sh:path dataCite:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:types ;
+        sh:name "types" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:TypesShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:relatedIdentifiers ;
+        sh:name "relatedIdentifiers" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:RelatedIdentifierShape
+    ] ;
+    sh:property [
+        sh:path dataCite:relatedItems ;
+        sh:name "relatedItems" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:RelatedItemShape
+    ] ;
+    sh:property [ sh:path dataCite:sizes ; sh:name "sizes" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dataCite:formats ; sh:name "formats" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dataCite:version ; sh:name "version" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:rightsList ;
+        sh:name "rightsList" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:RightsShape
+    ] ;
+    sh:property [
+        sh:path dataCite:descriptions ;
+        sh:name "descriptions" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:DescriptionShape
+    ] ;
+    sh:property [
+        sh:path dataCite:geoLocations ;
+        sh:name "geoLocations" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:GeoLocationShape
+    ] ;
+    sh:property [
+        sh:path dataCite:fundingReferences ;
+        sh:name "fundingReferences" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:FundingReferenceShape
+    ] ;
+    sh:property [ sh:path dataCite:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:contentUrl ; sh:name "contentUrl" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dataCite:metadataVersion ; sh:name "metadataVersion" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemaVersion ; sh:name "schemaVersion" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:isActive ; sh:name "isActive" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:state ; sh:name "state" ; sh:datatype xsd:string ; sh:in ( "draft" "registered" "findable" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:reason ; sh:name "reason" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:agency ; sh:name "agency" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:clientId ; sh:name "clientId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:viewCount ; sh:name "viewCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:downloadCount ; sh:name "downloadCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:referenceCount ; sh:name "referenceCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:citationCount ; sh:name "citationCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:partCount ; sh:name "partCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:partOfCount ; sh:name "partOfCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:versionCount ; sh:name "versionCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:versionOfCount ; sh:name "versionOfCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:viewsOverTime ;
+        sh:name "viewsOverTime" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:OverTimeBucketShape
+    ] ;
+    sh:property [
+        sh:path dataCite:downloadsOverTime ;
+        sh:name "downloadsOverTime" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:OverTimeBucketShape
+    ] ;
+    sh:property [
+        sh:path dataCite:citationsOverTime ;
+        sh:name "citationsOverTime" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:OverTimeBucketShape
+    ] ;
+    sh:property [
+        sh:path dataCite:created ;
+        sh:name "created" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:registered ;
+        sh:name "registered" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path dataCite:published ; sh:name "published" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:updated ;
+        sh:name "updated" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+dataCite:CreatorShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Creator ;
+    sh:closed false ;
+    rdfs:label "DataCite Creator Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.creators[] items."@en ;
+    sh:property [ sh:path dataCite:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:nameType ; sh:name "nameType" ; sh:datatype xsd:string ; sh:in ( "Personal" "Organizational" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:givenName ; sh:name "givenName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:familyName ; sh:name "familyName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:nameIdentifiers ;
+        sh:name "nameIdentifiers" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:NameIdentifierShape
+    ] ;
+    sh:property [
+        sh:path dataCite:affiliation ;
+        sh:name "affiliation" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node dataCite:AffiliationShape ]
+        )
+    ] .
+
+dataCite:ContributorShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Contributor ;
+    sh:closed false ;
+    rdfs:label "DataCite Contributor Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.contributors[] items."@en ;
+    sh:node dataCite:CreatorShape ;
+    sh:property [ sh:path dataCite:contributorType ; sh:name "contributorType" ; sh:datatype xsd:string ; sh:in ( "ContactPerson" "DataCollector" "DataCurator" "DataManager" "Distributor" "Editor" "HostingInstitution" "Producer" "ProjectLeader" "ProjectManager" "ProjectMember" "RegistrationAgency" "RegistrationAuthority" "RelatedPerson" "Researcher" "ResearchGroup" "RightsHolder" "Sponsor" "Supervisor" "Translator" "WorkPackageLeader" "Other" ) ; sh:maxCount 1 ] .
+
+dataCite:NameIdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:NameIdentifier ;
+    sh:closed false ;
+    rdfs:label "DataCite NameIdentifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating creator/contributor nameIdentifiers[] items."@en ;
+    sh:property [ sh:path dataCite:nameIdentifier ; sh:name "nameIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:nameIdentifierScheme ; sh:name "nameIdentifierScheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeUri ; sh:name "schemeUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:AffiliationShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Affiliation ;
+    sh:closed false ;
+    rdfs:label "DataCite Affiliation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating structured affiliation[] items."@en ;
+    sh:property [ sh:path dataCite:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:affiliationIdentifier ; sh:name "affiliationIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:affiliationIdentifierScheme ; sh:name "affiliationIdentifierScheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeUri ; sh:name "schemeUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:TitleShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Title ;
+    sh:closed false ;
+    rdfs:label "DataCite Title Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.titles[] items."@en ;
+    sh:property [ sh:path dataCite:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:titleType ; sh:name "titleType" ; sh:datatype xsd:string ; sh:in ( "AlternativeTitle" "Subtitle" "TranslatedTitle" "Other" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:DescriptionShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Description ;
+    sh:closed false ;
+    rdfs:label "DataCite Description Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.descriptions[] items."@en ;
+    sh:property [ sh:path dataCite:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:descriptionType ; sh:name "descriptionType" ; sh:datatype xsd:string ; sh:in ( "Abstract" "Methods" "SeriesInformation" "TableOfContents" "TechnicalInfo" "Other" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:SubjectShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Subject ;
+    sh:closed false ;
+    rdfs:label "DataCite Subject Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.subjects[] items."@en ;
+    sh:property [ sh:path dataCite:subject ; sh:name "subject" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:subjectScheme ; sh:name "subjectScheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeUri ; sh:name "schemeUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:valueUri ; sh:name "valueUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:classificationCode ; sh:name "classificationCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:DateEntryShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:DateEntry ;
+    sh:closed false ;
+    rdfs:label "DataCite DateEntry Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.dates[] items."@en ;
+    sh:property [ sh:path dataCite:date ; sh:name "date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:dateType ; sh:name "dateType" ; sh:datatype xsd:string ; sh:in ( "Accepted" "Available" "Copyrighted" "Collected" "Coverage" "Created" "Issued" "Submitted" "Updated" "Valid" "Withdrawn" "Other" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:dateInformation ; sh:name "dateInformation" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:IdentifierEntryShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:IdentifierEntry ;
+    sh:closed false ;
+    rdfs:label "DataCite IdentifierEntry Shape"@en ;
+    rdfs:comment "Open SHACL shape validating identifiers[] and alternateIdentifiers[] items."@en ;
+    sh:property [ sh:path dataCite:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:identifierType ; sh:name "identifierType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:alternateIdentifier ; sh:name "alternateIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:alternateIdentifierType ; sh:name "alternateIdentifierType" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:TypesShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Types ;
+    sh:closed false ;
+    rdfs:label "DataCite Types Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested resource.types blocks."@en ;
+    sh:property [ sh:path dataCite:resourceTypeGeneral ; sh:name "resourceTypeGeneral" ; sh:datatype xsd:string ; sh:in ( "Audiovisual" "Award" "Book" "BookChapter" "Collection" "ComputationalNotebook" "ConferencePaper" "ConferenceProceeding" "DataPaper" "Dataset" "Dissertation" "Event" "Image" "Instrument" "InteractiveResource" "Journal" "JournalArticle" "Model" "OutputManagementPlan" "PeerReview" "PhysicalObject" "Preprint" "Project" "Report" "Service" "Software" "Sound" "Standard" "StudyRegistration" "Text" "Workflow" "Other" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:resourceType ; sh:name "resourceType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:ris ; sh:name "ris" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:bibtex ; sh:name "bibtex" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:citeproc ; sh:name "citeproc" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemaOrg ; sh:name "schemaOrg" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:RelatedIdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:RelatedIdentifier ;
+    sh:closed false ;
+    rdfs:label "DataCite RelatedIdentifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.relatedIdentifiers[] items."@en ;
+    sh:property [ sh:path dataCite:relatedIdentifier ; sh:name "relatedIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:relatedIdentifierType ; sh:name "relatedIdentifierType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:relationType ; sh:name "relationType" ; sh:datatype xsd:string ; sh:in ( "IsCitedBy" "Cites" "IsSupplementTo" "IsSupplementedBy" "IsContinuedBy" "Continues" "IsDescribedBy" "Describes" "HasMetadata" "IsMetadataFor" "HasVersion" "IsVersionOf" "IsNewVersionOf" "IsPreviousVersionOf" "IsPartOf" "HasPart" "IsPublishedIn" "IsReferencedBy" "References" "IsDocumentedBy" "Documents" "IsCompiledBy" "Compiles" "IsVariantFormOf" "IsOriginalFormOf" "IsIdenticalTo" "IsReviewedBy" "Reviews" "IsDerivedFrom" "IsSourceOf" "IsRequiredBy" "Requires" "IsObsoletedBy" "Obsoletes" "IsCollectedBy" "Collects" "IsTranslationOf" "HasTranslation" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:resourceTypeGeneral ; sh:name "resourceTypeGeneral" ; sh:datatype xsd:string ; sh:in ( "Audiovisual" "Award" "Book" "BookChapter" "Collection" "ComputationalNotebook" "ConferencePaper" "ConferenceProceeding" "DataPaper" "Dataset" "Dissertation" "Event" "Image" "Instrument" "InteractiveResource" "Journal" "JournalArticle" "Model" "OutputManagementPlan" "PeerReview" "PhysicalObject" "Preprint" "Project" "Report" "Service" "Software" "Sound" "Standard" "StudyRegistration" "Text" "Workflow" "Other" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:relatedMetadataScheme ; sh:name "relatedMetadataScheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeUri ; sh:name "schemeUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeType ; sh:name "schemeType" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:RelatedItemShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:RelatedItem ;
+    sh:closed false ;
+    rdfs:label "DataCite RelatedItem Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.relatedItems[] structured citations."@en ;
+    sh:property [ sh:path dataCite:relatedItemType ; sh:name "relatedItemType" ; sh:datatype xsd:string ; sh:in ( "Audiovisual" "Award" "Book" "BookChapter" "Collection" "ComputationalNotebook" "ConferencePaper" "ConferenceProceeding" "DataPaper" "Dataset" "Dissertation" "Event" "Image" "Instrument" "InteractiveResource" "Journal" "JournalArticle" "Model" "OutputManagementPlan" "PeerReview" "PhysicalObject" "Preprint" "Project" "Report" "Service" "Software" "Sound" "Standard" "StudyRegistration" "Text" "Workflow" "Other" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:relationType ; sh:name "relationType" ; sh:datatype xsd:string ; sh:in ( "IsCitedBy" "Cites" "IsSupplementTo" "IsSupplementedBy" "IsContinuedBy" "Continues" "IsDescribedBy" "Describes" "HasMetadata" "IsMetadataFor" "HasVersion" "IsVersionOf" "IsNewVersionOf" "IsPreviousVersionOf" "IsPartOf" "HasPart" "IsPublishedIn" "IsReferencedBy" "References" "IsDocumentedBy" "Documents" "IsCompiledBy" "Compiles" "IsVariantFormOf" "IsOriginalFormOf" "IsIdenticalTo" "IsReviewedBy" "Reviews" "IsDerivedFrom" "IsSourceOf" "IsRequiredBy" "Requires" "IsObsoletedBy" "Obsoletes" "IsCollectedBy" "Collects" "IsTranslationOf" "HasTranslation" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:relatedItemIdentifier ;
+        sh:name "relatedItemIdentifier" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:RelatedItemIdentifierShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:creators ;
+        sh:name "creators" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:CreatorShape
+    ] ;
+    sh:property [
+        sh:path dataCite:titles ;
+        sh:name "titles" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:TitleShape
+    ] ;
+    sh:property [
+        sh:path dataCite:publicationYear ;
+        sh:name "publicationYear" ;
+        sh:or (
+            [ sh:datatype xsd:integer ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path dataCite:volume ; sh:name "volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:issue ; sh:name "issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:number ; sh:name "number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:numberType ; sh:name "numberType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:firstPage ; sh:name "firstPage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:lastPage ; sh:name "lastPage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:edition ; sh:name "edition" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:contributors ;
+        sh:name "contributors" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:ContributorShape
+    ] .
+
+dataCite:RelatedItemIdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:RelatedItemIdentifier ;
+    sh:closed false ;
+    rdfs:label "DataCite RelatedItemIdentifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating relatedItem.relatedItemIdentifier."@en ;
+    sh:property [ sh:path dataCite:relatedItemIdentifier ; sh:name "relatedItemIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:relatedItemIdentifierType ; sh:name "relatedItemIdentifierType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:relatedMetadataScheme ; sh:name "relatedMetadataScheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeUri ; sh:name "schemeUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeType ; sh:name "schemeType" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:FundingReferenceShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:FundingReference ;
+    sh:closed false ;
+    rdfs:label "DataCite FundingReference Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.fundingReferences[] entries."@en ;
+    sh:property [ sh:path dataCite:funderName ; sh:name "funderName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:funderIdentifier ; sh:name "funderIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:funderIdentifierType ; sh:name "funderIdentifierType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeUri ; sh:name "schemeUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:awardNumber ; sh:name "awardNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:awardUri ; sh:name "awardUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:awardTitle ; sh:name "awardTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:RightsShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Rights ;
+    sh:closed false ;
+    rdfs:label "DataCite Rights Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.rightsList[] items."@en ;
+    sh:property [ sh:path dataCite:rights ; sh:name "rights" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:rightsUri ; sh:name "rightsUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:rightsIdentifier ; sh:name "rightsIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:rightsIdentifierScheme ; sh:name "rightsIdentifierScheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeUri ; sh:name "schemeUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:GeoLocationShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:GeoLocation ;
+    sh:closed false ;
+    rdfs:label "DataCite GeoLocation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.geoLocations[] items."@en ;
+    sh:property [ sh:path dataCite:geoLocationPlace ; sh:name "geoLocationPlace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:geoLocationPoint ;
+        sh:name "geoLocationPoint" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:GeoPointShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:geoLocationBox ;
+        sh:name "geoLocationBox" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:GeoBoxShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path dataCite:geoLocationPolygon ; sh:name "geoLocationPolygon" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+dataCite:GeoPointShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:GeoPoint ;
+    sh:closed false ;
+    rdfs:label "DataCite GeoPoint Shape"@en ;
+    rdfs:comment "Open SHACL shape validating geoLocationPoint coordinates."@en ;
+    sh:property [
+        sh:path dataCite:pointLongitude ;
+        sh:name "pointLongitude" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:pointLatitude ;
+        sh:name "pointLatitude" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+dataCite:GeoBoxShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:GeoBox ;
+    sh:closed false ;
+    rdfs:label "DataCite GeoBox Shape"@en ;
+    rdfs:comment "Open SHACL shape validating geoLocationBox bounds."@en ;
+    sh:property [
+        sh:path dataCite:westBoundLongitude ;
+        sh:name "westBoundLongitude" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:eastBoundLongitude ;
+        sh:name "eastBoundLongitude" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:southBoundLatitude ;
+        sh:name "southBoundLatitude" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:northBoundLatitude ;
+        sh:name "northBoundLatitude" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+dataCite:ContainerShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Container ;
+    sh:closed false ;
+    rdfs:label "DataCite Container Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested resource.container objects."@en ;
+    sh:property [ sh:path dataCite:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:identifierType ; sh:name "identifierType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:volume ; sh:name "volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:issue ; sh:name "issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:firstPage ; sh:name "firstPage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:lastPage ; sh:name "lastPage" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:PublisherObjectShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:PublisherObject ;
+    sh:closed false ;
+    rdfs:label "DataCite Structured PublisherObject Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DataCite 4.5 structured publisher objects."@en ;
+    sh:property [ sh:path dataCite:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:publisherIdentifier ; sh:name "publisherIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:publisherIdentifierScheme ; sh:name "publisherIdentifierScheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeUri ; sh:name "schemeUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:OverTimeBucketShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:OverTimeBucket ;
+    sh:closed false ;
+    rdfs:label "DataCite OverTimeBucket Shape"@en ;
+    rdfs:comment "Open SHACL shape validating viewsOverTime[], downloadsOverTime[], and citationsOverTime[] buckets."@en ;
+    sh:property [ sh:path dataCite:yearMonth ; sh:name "yearMonth" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:year ; sh:name "year" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:total ; sh:name "total" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+dataCite:PidLinkShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:PidLink ;
+    sh:closed false ;
+    rdfs:label "DataCite PidLink Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DataCite PID Graph / Event Data (/events) and Public Data File pid_link records."@en ;
+    sh:property [ sh:path dataCite:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:subj_id ; sh:name "subj_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:obj_id ; sh:name "obj_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:relation_type_id ; sh:name "relation_type_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:relation_type ; sh:name "relation_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:source_id ; sh:name "source_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:citation_type ; sh:name "citation_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:subj_type ; sh:name "subj_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:obj_type ; sh:name "obj_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:subj_published ; sh:name "subj_published" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:obj_published ; sh:name "obj_published" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:subj_year ; sh:name "subj_year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:obj_year ; sh:name "obj_year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:total ; sh:name "total" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:message_action ; sh:name "message_action" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:occurred_at ;
+        sh:name "occurred_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:updated_at ;
+        sh:name "updated_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .

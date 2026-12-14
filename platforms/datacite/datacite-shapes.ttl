@@ -1,0 +1,607 @@
+@prefix dataCite: <https://openpulse.science/ontology/platforms/datacite#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — DataCite REST API v2, Kernel 4.5/4.6 & PID Graph Wire Schema
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, devoid of sh:minCount) so raw
+# upstream payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/datacite#"}}
+# validate directly with zero key renaming.
+
+dataCite:ResourceShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Resource ;
+    sh:closed false ;
+    rdfs:label "DataCite Resource Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DataCite REST API v2 /dois/{id} data.attributes and Public Data File metadata payloads."@en ;
+    sh:property [ sh:path dataCite:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:prefix ; sh:name "prefix" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:suffix ; sh:name "suffix" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:identifiers ;
+        sh:name "identifiers" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:IdentifierEntryShape
+    ] ;
+    sh:property [
+        sh:path dataCite:alternateIdentifiers ;
+        sh:name "alternateIdentifiers" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:IdentifierEntryShape
+    ] ;
+    sh:property [
+        sh:path dataCite:creators ;
+        sh:name "creators" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:CreatorShape
+    ] ;
+    sh:property [
+        sh:path dataCite:titles ;
+        sh:name "titles" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:TitleShape
+    ] ;
+    sh:property [
+        sh:path dataCite:publisher ;
+        sh:name "publisher" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node dataCite:PublisherObjectShape ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:container ;
+        sh:name "container" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:ContainerShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path dataCite:publicationYear ; sh:name "publicationYear" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:subjects ;
+        sh:name "subjects" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:SubjectShape
+    ] ;
+    sh:property [
+        sh:path dataCite:contributors ;
+        sh:name "contributors" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:ContributorShape
+    ] ;
+    sh:property [
+        sh:path dataCite:dates ;
+        sh:name "dates" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:DateEntryShape
+    ] ;
+    sh:property [ sh:path dataCite:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:types ;
+        sh:name "types" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:TypesShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:relatedIdentifiers ;
+        sh:name "relatedIdentifiers" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:RelatedIdentifierShape
+    ] ;
+    sh:property [
+        sh:path dataCite:relatedItems ;
+        sh:name "relatedItems" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:RelatedItemShape
+    ] ;
+    sh:property [ sh:path dataCite:sizes ; sh:name "sizes" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dataCite:formats ; sh:name "formats" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dataCite:version ; sh:name "version" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:rightsList ;
+        sh:name "rightsList" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:RightsShape
+    ] ;
+    sh:property [
+        sh:path dataCite:descriptions ;
+        sh:name "descriptions" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:DescriptionShape
+    ] ;
+    sh:property [
+        sh:path dataCite:geoLocations ;
+        sh:name "geoLocations" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:GeoLocationShape
+    ] ;
+    sh:property [
+        sh:path dataCite:fundingReferences ;
+        sh:name "fundingReferences" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:FundingReferenceShape
+    ] ;
+    sh:property [ sh:path dataCite:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:contentUrl ; sh:name "contentUrl" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dataCite:metadataVersion ; sh:name "metadataVersion" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemaVersion ; sh:name "schemaVersion" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:isActive ; sh:name "isActive" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:state ; sh:name "state" ; sh:datatype xsd:string ; sh:in ( "draft" "registered" "findable" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:reason ; sh:name "reason" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:agency ; sh:name "agency" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:clientId ; sh:name "clientId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:viewCount ; sh:name "viewCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:downloadCount ; sh:name "downloadCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:referenceCount ; sh:name "referenceCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:citationCount ; sh:name "citationCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:partCount ; sh:name "partCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:partOfCount ; sh:name "partOfCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:versionCount ; sh:name "versionCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:versionOfCount ; sh:name "versionOfCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:viewsOverTime ;
+        sh:name "viewsOverTime" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:OverTimeBucketShape
+    ] ;
+    sh:property [
+        sh:path dataCite:downloadsOverTime ;
+        sh:name "downloadsOverTime" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:OverTimeBucketShape
+    ] ;
+    sh:property [
+        sh:path dataCite:citationsOverTime ;
+        sh:name "citationsOverTime" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:OverTimeBucketShape
+    ] ;
+    sh:property [
+        sh:path dataCite:created ;
+        sh:name "created" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:registered ;
+        sh:name "registered" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path dataCite:published ; sh:name "published" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:updated ;
+        sh:name "updated" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+dataCite:CreatorShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Creator ;
+    sh:closed false ;
+    rdfs:label "DataCite Creator Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.creators[] items."@en ;
+    sh:property [ sh:path dataCite:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:nameType ; sh:name "nameType" ; sh:datatype xsd:string ; sh:in ( "Personal" "Organizational" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:givenName ; sh:name "givenName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:familyName ; sh:name "familyName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:nameIdentifiers ;
+        sh:name "nameIdentifiers" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:NameIdentifierShape
+    ] ;
+    sh:property [
+        sh:path dataCite:affiliation ;
+        sh:name "affiliation" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node dataCite:AffiliationShape ]
+        )
+    ] .
+
+dataCite:ContributorShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Contributor ;
+    sh:closed false ;
+    rdfs:label "DataCite Contributor Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.contributors[] items."@en ;
+    sh:node dataCite:CreatorShape ;
+    sh:property [ sh:path dataCite:contributorType ; sh:name "contributorType" ; sh:datatype xsd:string ; sh:in ( "ContactPerson" "DataCollector" "DataCurator" "DataManager" "Distributor" "Editor" "HostingInstitution" "Producer" "ProjectLeader" "ProjectManager" "ProjectMember" "RegistrationAgency" "RegistrationAuthority" "RelatedPerson" "Researcher" "ResearchGroup" "RightsHolder" "Sponsor" "Supervisor" "Translator" "WorkPackageLeader" "Other" ) ; sh:maxCount 1 ] .
+
+dataCite:NameIdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:NameIdentifier ;
+    sh:closed false ;
+    rdfs:label "DataCite NameIdentifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating creator/contributor nameIdentifiers[] items."@en ;
+    sh:property [ sh:path dataCite:nameIdentifier ; sh:name "nameIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:nameIdentifierScheme ; sh:name "nameIdentifierScheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeUri ; sh:name "schemeUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:AffiliationShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Affiliation ;
+    sh:closed false ;
+    rdfs:label "DataCite Affiliation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating structured affiliation[] items."@en ;
+    sh:property [ sh:path dataCite:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:affiliationIdentifier ; sh:name "affiliationIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:affiliationIdentifierScheme ; sh:name "affiliationIdentifierScheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeUri ; sh:name "schemeUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:TitleShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Title ;
+    sh:closed false ;
+    rdfs:label "DataCite Title Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.titles[] items."@en ;
+    sh:property [ sh:path dataCite:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:titleType ; sh:name "titleType" ; sh:datatype xsd:string ; sh:in ( "AlternativeTitle" "Subtitle" "TranslatedTitle" "Other" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:DescriptionShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Description ;
+    sh:closed false ;
+    rdfs:label "DataCite Description Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.descriptions[] items."@en ;
+    sh:property [ sh:path dataCite:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:descriptionType ; sh:name "descriptionType" ; sh:datatype xsd:string ; sh:in ( "Abstract" "Methods" "SeriesInformation" "TableOfContents" "TechnicalInfo" "Other" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:SubjectShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Subject ;
+    sh:closed false ;
+    rdfs:label "DataCite Subject Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.subjects[] items."@en ;
+    sh:property [ sh:path dataCite:subject ; sh:name "subject" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:subjectScheme ; sh:name "subjectScheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeUri ; sh:name "schemeUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:valueUri ; sh:name "valueUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:classificationCode ; sh:name "classificationCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:DateEntryShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:DateEntry ;
+    sh:closed false ;
+    rdfs:label "DataCite DateEntry Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.dates[] items."@en ;
+    sh:property [ sh:path dataCite:date ; sh:name "date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:dateType ; sh:name "dateType" ; sh:datatype xsd:string ; sh:in ( "Accepted" "Available" "Copyrighted" "Collected" "Coverage" "Created" "Issued" "Submitted" "Updated" "Valid" "Withdrawn" "Other" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:dateInformation ; sh:name "dateInformation" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:IdentifierEntryShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:IdentifierEntry ;
+    sh:closed false ;
+    rdfs:label "DataCite IdentifierEntry Shape"@en ;
+    rdfs:comment "Open SHACL shape validating identifiers[] and alternateIdentifiers[] items."@en ;
+    sh:property [ sh:path dataCite:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:identifierType ; sh:name "identifierType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:alternateIdentifier ; sh:name "alternateIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:alternateIdentifierType ; sh:name "alternateIdentifierType" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:TypesShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Types ;
+    sh:closed false ;
+    rdfs:label "DataCite Types Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested resource.types blocks."@en ;
+    sh:property [ sh:path dataCite:resourceTypeGeneral ; sh:name "resourceTypeGeneral" ; sh:datatype xsd:string ; sh:in ( "Audiovisual" "Award" "Book" "BookChapter" "Collection" "ComputationalNotebook" "ConferencePaper" "ConferenceProceeding" "DataPaper" "Dataset" "Dissertation" "Event" "Image" "Instrument" "InteractiveResource" "Journal" "JournalArticle" "Model" "OutputManagementPlan" "PeerReview" "PhysicalObject" "Preprint" "Project" "Report" "Service" "Software" "Sound" "Standard" "StudyRegistration" "Text" "Workflow" "Other" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:resourceType ; sh:name "resourceType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:ris ; sh:name "ris" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:bibtex ; sh:name "bibtex" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:citeproc ; sh:name "citeproc" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemaOrg ; sh:name "schemaOrg" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:RelatedIdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:RelatedIdentifier ;
+    sh:closed false ;
+    rdfs:label "DataCite RelatedIdentifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.relatedIdentifiers[] items."@en ;
+    sh:property [ sh:path dataCite:relatedIdentifier ; sh:name "relatedIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:relatedIdentifierType ; sh:name "relatedIdentifierType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:relationType ; sh:name "relationType" ; sh:datatype xsd:string ; sh:in ( "IsCitedBy" "Cites" "IsSupplementTo" "IsSupplementedBy" "IsContinuedBy" "Continues" "IsDescribedBy" "Describes" "HasMetadata" "IsMetadataFor" "HasVersion" "IsVersionOf" "IsNewVersionOf" "IsPreviousVersionOf" "IsPartOf" "HasPart" "IsPublishedIn" "IsReferencedBy" "References" "IsDocumentedBy" "Documents" "IsCompiledBy" "Compiles" "IsVariantFormOf" "IsOriginalFormOf" "IsIdenticalTo" "IsReviewedBy" "Reviews" "IsDerivedFrom" "IsSourceOf" "IsRequiredBy" "Requires" "IsObsoletedBy" "Obsoletes" "IsCollectedBy" "Collects" "IsTranslationOf" "HasTranslation" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:resourceTypeGeneral ; sh:name "resourceTypeGeneral" ; sh:datatype xsd:string ; sh:in ( "Audiovisual" "Award" "Book" "BookChapter" "Collection" "ComputationalNotebook" "ConferencePaper" "ConferenceProceeding" "DataPaper" "Dataset" "Dissertation" "Event" "Image" "Instrument" "InteractiveResource" "Journal" "JournalArticle" "Model" "OutputManagementPlan" "PeerReview" "PhysicalObject" "Preprint" "Project" "Report" "Service" "Software" "Sound" "Standard" "StudyRegistration" "Text" "Workflow" "Other" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:relatedMetadataScheme ; sh:name "relatedMetadataScheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeUri ; sh:name "schemeUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeType ; sh:name "schemeType" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:RelatedItemShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:RelatedItem ;
+    sh:closed false ;
+    rdfs:label "DataCite RelatedItem Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.relatedItems[] structured citations."@en ;
+    sh:property [ sh:path dataCite:relatedItemType ; sh:name "relatedItemType" ; sh:datatype xsd:string ; sh:in ( "Audiovisual" "Award" "Book" "BookChapter" "Collection" "ComputationalNotebook" "ConferencePaper" "ConferenceProceeding" "DataPaper" "Dataset" "Dissertation" "Event" "Image" "Instrument" "InteractiveResource" "Journal" "JournalArticle" "Model" "OutputManagementPlan" "PeerReview" "PhysicalObject" "Preprint" "Project" "Report" "Service" "Software" "Sound" "Standard" "StudyRegistration" "Text" "Workflow" "Other" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:relationType ; sh:name "relationType" ; sh:datatype xsd:string ; sh:in ( "IsCitedBy" "Cites" "IsSupplementTo" "IsSupplementedBy" "IsContinuedBy" "Continues" "IsDescribedBy" "Describes" "HasMetadata" "IsMetadataFor" "HasVersion" "IsVersionOf" "IsNewVersionOf" "IsPreviousVersionOf" "IsPartOf" "HasPart" "IsPublishedIn" "IsReferencedBy" "References" "IsDocumentedBy" "Documents" "IsCompiledBy" "Compiles" "IsVariantFormOf" "IsOriginalFormOf" "IsIdenticalTo" "IsReviewedBy" "Reviews" "IsDerivedFrom" "IsSourceOf" "IsRequiredBy" "Requires" "IsObsoletedBy" "Obsoletes" "IsCollectedBy" "Collects" "IsTranslationOf" "HasTranslation" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:relatedItemIdentifier ;
+        sh:name "relatedItemIdentifier" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:RelatedItemIdentifierShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:creators ;
+        sh:name "creators" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:CreatorShape
+    ] ;
+    sh:property [
+        sh:path dataCite:titles ;
+        sh:name "titles" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:TitleShape
+    ] ;
+    sh:property [
+        sh:path dataCite:publicationYear ;
+        sh:name "publicationYear" ;
+        sh:or (
+            [ sh:datatype xsd:integer ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path dataCite:volume ; sh:name "volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:issue ; sh:name "issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:number ; sh:name "number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:numberType ; sh:name "numberType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:firstPage ; sh:name "firstPage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:lastPage ; sh:name "lastPage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:edition ; sh:name "edition" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:contributors ;
+        sh:name "contributors" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:ContributorShape
+    ] .
+
+dataCite:RelatedItemIdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:RelatedItemIdentifier ;
+    sh:closed false ;
+    rdfs:label "DataCite RelatedItemIdentifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating relatedItem.relatedItemIdentifier."@en ;
+    sh:property [ sh:path dataCite:relatedItemIdentifier ; sh:name "relatedItemIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:relatedItemIdentifierType ; sh:name "relatedItemIdentifierType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:relatedMetadataScheme ; sh:name "relatedMetadataScheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeUri ; sh:name "schemeUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeType ; sh:name "schemeType" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:FundingReferenceShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:FundingReference ;
+    sh:closed false ;
+    rdfs:label "DataCite FundingReference Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.fundingReferences[] entries."@en ;
+    sh:property [ sh:path dataCite:funderName ; sh:name "funderName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:funderIdentifier ; sh:name "funderIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:funderIdentifierType ; sh:name "funderIdentifierType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeUri ; sh:name "schemeUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:awardNumber ; sh:name "awardNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:awardUri ; sh:name "awardUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:awardTitle ; sh:name "awardTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:RightsShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Rights ;
+    sh:closed false ;
+    rdfs:label "DataCite Rights Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.rightsList[] items."@en ;
+    sh:property [ sh:path dataCite:rights ; sh:name "rights" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:rightsUri ; sh:name "rightsUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:rightsIdentifier ; sh:name "rightsIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:rightsIdentifierScheme ; sh:name "rightsIdentifierScheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeUri ; sh:name "schemeUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:GeoLocationShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:GeoLocation ;
+    sh:closed false ;
+    rdfs:label "DataCite GeoLocation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating resource.geoLocations[] items."@en ;
+    sh:property [ sh:path dataCite:geoLocationPlace ; sh:name "geoLocationPlace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:geoLocationPoint ;
+        sh:name "geoLocationPoint" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:GeoPointShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:geoLocationBox ;
+        sh:name "geoLocationBox" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dataCite:GeoBoxShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path dataCite:geoLocationPolygon ; sh:name "geoLocationPolygon" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+dataCite:GeoPointShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:GeoPoint ;
+    sh:closed false ;
+    rdfs:label "DataCite GeoPoint Shape"@en ;
+    rdfs:comment "Open SHACL shape validating geoLocationPoint coordinates."@en ;
+    sh:property [
+        sh:path dataCite:pointLongitude ;
+        sh:name "pointLongitude" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:pointLatitude ;
+        sh:name "pointLatitude" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+dataCite:GeoBoxShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:GeoBox ;
+    sh:closed false ;
+    rdfs:label "DataCite GeoBox Shape"@en ;
+    rdfs:comment "Open SHACL shape validating geoLocationBox bounds."@en ;
+    sh:property [
+        sh:path dataCite:westBoundLongitude ;
+        sh:name "westBoundLongitude" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:eastBoundLongitude ;
+        sh:name "eastBoundLongitude" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:southBoundLatitude ;
+        sh:name "southBoundLatitude" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:northBoundLatitude ;
+        sh:name "northBoundLatitude" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+dataCite:ContainerShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:Container ;
+    sh:closed false ;
+    rdfs:label "DataCite Container Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested resource.container objects."@en ;
+    sh:property [ sh:path dataCite:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:identifierType ; sh:name "identifierType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:volume ; sh:name "volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:issue ; sh:name "issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:firstPage ; sh:name "firstPage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:lastPage ; sh:name "lastPage" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:PublisherObjectShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:PublisherObject ;
+    sh:closed false ;
+    rdfs:label "DataCite Structured PublisherObject Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DataCite 4.5 structured publisher objects."@en ;
+    sh:property [ sh:path dataCite:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:publisherIdentifier ; sh:name "publisherIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:publisherIdentifierScheme ; sh:name "publisherIdentifierScheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:schemeUri ; sh:name "schemeUri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dataCite:OverTimeBucketShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:OverTimeBucket ;
+    sh:closed false ;
+    rdfs:label "DataCite OverTimeBucket Shape"@en ;
+    rdfs:comment "Open SHACL shape validating viewsOverTime[], downloadsOverTime[], and citationsOverTime[] buckets."@en ;
+    sh:property [ sh:path dataCite:yearMonth ; sh:name "yearMonth" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:year ; sh:name "year" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:total ; sh:name "total" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+dataCite:PidLinkShape
+    a sh:NodeShape ;
+    sh:targetClass dataCite:PidLink ;
+    sh:closed false ;
+    rdfs:label "DataCite PidLink Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DataCite PID Graph / Event Data (/events) and Public Data File pid_link records."@en ;
+    sh:property [ sh:path dataCite:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:subj_id ; sh:name "subj_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:obj_id ; sh:name "obj_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:relation_type_id ; sh:name "relation_type_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:relation_type ; sh:name "relation_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:source_id ; sh:name "source_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:citation_type ; sh:name "citation_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:subj_type ; sh:name "subj_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:obj_type ; sh:name "obj_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:subj_published ; sh:name "subj_published" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:obj_published ; sh:name "obj_published" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:subj_year ; sh:name "subj_year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:obj_year ; sh:name "obj_year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:total ; sh:name "total" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:message_action ; sh:name "message_action" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dataCite:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dataCite:occurred_at ;
+        sh:name "occurred_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dataCite:updated_at ;
+        sh:name "updated_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .

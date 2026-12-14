@@ -1,0 +1,544 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://w3id.org/rete/c4dt-showcase/schema.json",
+ "title": "c4dt-showcase — Parquet table schemas",
+ "description": "Row schemas for the c4dt-showcase Parquet tables.",
+ "$defs": {
+  "concepts": {
+   "type": "object",
+   "title": "concepts",
+   "description": "149 rows.",
+   "properties": {
+    "concept_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "scheme": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "notation": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "label": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "count": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "labs": {
+   "type": "object",
+   "title": "labs",
+   "description": "36 rows.",
+   "properties": {
+    "lab_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "description": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "notes": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "logo": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "prof_name_parts": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string"
+     }
+    },
+    "prof_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "prof_family_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "prof_given_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "prof_email": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "prof_picture": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "information_count": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "notes": {
+   "type": "object",
+   "title": "notes",
+   "description": "166 rows.",
+   "properties": {
+    "note_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "resource_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "project_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "label": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "text": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "products": {
+   "type": "object",
+   "title": "products",
+   "description": "19 rows.",
+   "properties": {
+    "product_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "project_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "type": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "title": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "code_url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "projects": {
+   "type": "object",
+   "title": "projects",
+   "description": "315 rows.",
+   "properties": {
+    "project_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "slug": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lab_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "title": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "description": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "layman_desc": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "tech_desc": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "notes": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "types": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string"
+     }
+    },
+    "categories": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string"
+     }
+    },
+    "applications": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string"
+     }
+    },
+    "tags": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string"
+     }
+    },
+    "languages": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string"
+     }
+    },
+    "license": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "license_iri": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "doc_url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "logo": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "code_url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "code_type_raw": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "code_platform": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "code_ownership": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "github_handle": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "date_last_commit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "date_added": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "date_updated": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lines_of_code": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "lines_of_code_raw": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "maturity": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "maturity_label": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "incubated": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "incubator_status": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "incubator_work": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "highlighted": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "resource_count": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "product_count": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "ratings": {
+   "type": "object",
+   "title": "ratings",
+   "description": "81 rows.",
+   "properties": {
+    "rating_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "project_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "rater": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "score": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "resources": {
+   "type": "object",
+   "title": "resources",
+   "description": "275 rows.",
+   "properties": {
+    "resource_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "owner_kind": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "owner_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "type": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "type_raw": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "title": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+}

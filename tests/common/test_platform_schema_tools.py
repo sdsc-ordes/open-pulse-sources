@@ -21,6 +21,49 @@ except ImportError:  # pragma: no cover - minimal local venv fallback
     rdflib = None  # type: ignore[assignment]
 
 PLATFORMS_TOOLS_DIR = REGISTRY_PATH.parent
+REPO_ROOT = PLATFORMS_TOOLS_DIR.parents[2]
+PLATFORMS_DIR = REPO_ROOT / "platforms"
+
+
+def test_all_33_platform_packages_have_models_and_4_generated_ttls() -> None:
+    assert PLATFORMS_DIR.is_dir()
+    disk_slugs = sorted(
+        p.name
+        for p in PLATFORMS_DIR.iterdir()
+        if p.is_dir() and not p.name.startswith(".")
+    )
+    assert disk_slugs == sorted(PLATFORM_ONTOLOGIES)
+
+    for slug, ont in PLATFORM_ONTOLOGIES.items():
+        pdir = PLATFORMS_DIR / slug
+        assert pdir == REPO_ROOT / ont.ontology_repo_path
+        for suffix in ("definitions", "enumerations", "shapes", "combined"):
+            ttl = pdir / f"{slug}-{suffix}.ttl"
+            assert ttl.is_file(), f"Missing {ttl}"
+            assert b"\r\n" not in ttl.read_bytes(), f"CRLF in {ttl}"
+
+        models_dir = REPO_ROOT / ont.models_repo_path
+        assert models_dir.is_dir(), f"Missing models dir for {slug}"
+        manifest = json.loads((models_dir / "manifest.json").read_text(encoding="utf-8"))
+        assert manifest["platform"] == slug
+        assert manifest["prefix"] == ont.prefix
+        assert manifest["ontology_iri"] == ont.ontology_iri
+        assert len(manifest["generated_ttl_files"]) == 4
+        assert len(manifest["model_files"]) >= 2
+
+        pmodel = json.loads(
+            (models_dir / "platform-model.schema.json").read_text(encoding="utf-8"),
+        )
+        assert pmodel["$schema"] == "https://json-schema.org/draft/2020-12/schema"
+        assert pmodel["x-platform"] == slug
+        assert pmodel["x-ontology-prefix"] == ont.prefix
+        assert isinstance(pmodel["$defs"], dict)
+        assert len(pmodel["$defs"]) >= 1
+
+        for mf in manifest["model_files"]:
+            mpath = models_dir / mf["file"]
+            assert mpath.is_file(), f"Missing declared model file {mpath}"
+            assert mpath.stat().st_size == mf["bytes"]
 
 
 def test_schemas_registry_matches_all_33_platform_ontologies() -> None:

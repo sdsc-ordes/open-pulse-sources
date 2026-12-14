@@ -1,0 +1,565 @@
+@prefix epflGraph: <https://openpulse.science/ontology/platforms/epfl-graph#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — EPFL GraphAI, GraphSearch & GraphOntology
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/epfl-graph#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - EPFL Graph" ;
+    dct:abstract "Source-faithful platform ontology modeling EPFL GraphAI / GraphOntology (v1.0.1) and EPFL GraphSearch verbatim payloads and tables: Wikipedia-backed concepts, academic disciplines (bridged via wikidata_id/wikidata_qid to wd:* and pulse:discipline), concept clusters, curated areas, concept detections, and EPFL units, persons (keyed by sciper), courses, publications, and software." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://graphsearch.epfl.ch/>, <https://www.epfl.ch/about/data/epfl-graph/>, <https://zenodo.org/records/20306788>, <https://w3id.org/rete/epflgraph#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES
+# ---------------------------------------------------------
+
+epflGraph:Concept a rdfs:Class, owl:Class ;
+    skos:prefLabel "EPFL Graph Concept"@en ;
+    skos:definition "Wikipedia-derived concept node (~6.2M nodes) in EPFL GraphOntology and GraphAI concept extraction endpoints."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#Concept> .
+
+epflGraph:Discipline a rdfs:Class, owl:Class ;
+    skos:prefLabel "EPFL Graph Academic Discipline"@en ;
+    skos:definition "Hierarchical academic discipline / category node (~2,226 categories across depths 1..5) in EPFL GraphAI (/ontology/tree/category/{category_id}) and GraphSearch, aligned via wikidata_id/wikidata_qid to wd:* instances of pulse:DisciplineEnumeration."@en ;
+    rdfs:subClassOf skos:Concept, pulse:DisciplineEnumeration ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#Category> .
+
+epflGraph:Category a rdfs:Class, owl:Class ;
+    skos:prefLabel "EPFL GraphOntology Category"@en ;
+    skos:definition "Category node in the published EPFL GraphOntology (.rete snapshot), equivalent to an academic discipline category in GraphSearch."@en ;
+    rdfs:subClassOf epflGraph:Discipline, skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#Category> .
+
+epflGraph:ConceptsCluster a rdfs:Class, owl:Class ;
+    skos:prefLabel "EPFL Graph Concepts Cluster"@en ;
+    skos:definition "Cluster collection grouping semantically related Concept nodes in EPFL GraphOntology."@en ;
+    rdfs:subClassOf skos:Collection ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#ConceptsCluster> .
+
+epflGraph:CuratedArea a rdfs:Class, owl:Class ;
+    skos:prefLabel "EPFL Graph Curated Area"@en ;
+    skos:definition "Human-curated thematic domain area in EPFL GraphOntology."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#CuratedArea> .
+
+epflGraph:ConceptDetection a rdfs:Class, owl:Class ;
+    skos:prefLabel "EPFL GraphAI Concept Detection"@en ;
+    skos:definition "Detected concept or nearest-discipline/topic match entry returned by GraphAI /text/extract_concepts, /ontology/nearest_neighbor/concept/category, and /ontology/openalex/category/{id}/nearest_topics."@en .
+
+epflGraph:CategoryInfoBlock a rdfs:Class, owl:Class ;
+    skos:prefLabel "EPFL GraphAI Category Info Block"@en ;
+    skos:definition "Nested info object returned inside GET /ontology/tree/category/{category_id} carrying id (Wikipedia page ID), name, and depth."@en .
+
+epflGraph:TreeEdge a rdfs:Class, owl:Class ;
+    skos:prefLabel "EPFL GraphAI Ontology Tree Edge"@en ;
+    skos:definition "Child-to-parent edge object ({child_id, parent_id}) returned inside GET /ontology/tree."@en .
+
+epflGraph:Unit a rdfs:Class, owl:Class ;
+    skos:prefLabel "EPFL Graph Organizational Unit"@en ;
+    skos:definition "EPFL school, institute, research laboratory, center, or section node in EPFL GraphSearch, keyed by acronym, cf_id, and hierarchical unit_path."@en ;
+    rdfs:subClassOf org:Organization, org:OrganizationalUnit, pulse:OrganizationProfile .
+
+epflGraph:Person a rdfs:Class, owl:Class ;
+    skos:prefLabel "EPFL Graph Person"@en ;
+    skos:definition "EPFL researcher, faculty member, or staff profile in EPFL GraphSearch keyed by 6-digit SCIPER identifier."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile .
+
+epflGraph:Course a rdfs:Class, owl:Class ;
+    skos:prefLabel "EPFL Graph Course"@en ;
+    skos:definition "EPFL academic course node in EPFL GraphSearch linked to instructors, organizational units, and detected concepts/disciplines."@en ;
+    rdfs:subClassOf schema:Course, schema:CreativeWork .
+
+epflGraph:Publication a rdfs:Class, owl:Class ;
+    skos:prefLabel "EPFL Graph Publication"@en ;
+    skos:definition "Scholarly article or Infoscience publication node indexed in EPFL GraphSearch with detected Wikipedia concepts and academic disciplines."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle .
+
+epflGraph:Software a rdfs:Class, owl:Class ;
+    skos:prefLabel "EPFL Graph Software"@en ;
+    skos:definition "Research software repository node tagged with EPFL Graph concepts, keywords, and academic disciplines."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Upstream Wire & Schema Field Names
+# ---------------------------------------------------------
+
+epflGraph:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Node identifier or Wikipedia curid/pageid inside GraphAI category info blocks."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+epflGraph:nodeId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "nodeId"@en ;
+    skos:definition "Graph-internal node identifier in EPFL GraphOntology."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#nodeId> .
+
+epflGraph:category_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "category_id"@en ;
+    skos:definition "URL-safe category/discipline slug (e.g. 'topics-in-natural-language-processing', 'computer-graphics')."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+epflGraph:concept_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "concept_id"@en ;
+    skos:definition "Wikipedia page ID or GraphAI concept identifier."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+epflGraph:wikidata_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wikidata_id"@en ;
+    skos:definition "Wikidata entity QID (e.g. 'Q2539' for Machine learning) bridged from the backing Wikipedia page via MediaWiki wikibase_item."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:discipline ;
+    skos:editorialNote "Mint IRI http://www.wikidata.org/entity/{wikidata_id} (wd:{wikidata_id}) when projecting EPFL Graph disciplines to pulse:discipline (pulse:DisciplineEnumeration)."@en .
+
+epflGraph:wikidata_qid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wikidata_qid"@en ;
+    skos:definition "Wikidata QID column in open-pulse-sources epfl_graph categories table (e.g. 'Q2539'), used to stamp granular wd:* IRIs onto pulse:discipline."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:discipline .
+
+epflGraph:wikipedia_title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wikipedia_title"@en ;
+    skos:definition "Canonical English Wikipedia article title backing a Concept or Discipline."@en ;
+    rdfs:range xsd:string .
+
+epflGraph:wikipedia_page_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wikipedia_page_id"@en ;
+    skos:definition "Numeric MediaWiki pageid / curid of the backing English Wikipedia page."@en ;
+    rdfs:range xsd:string .
+
+epflGraph:wikipedia_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wikipedia_url"@en ;
+    skos:definition "English Wikipedia URL (https://en.wikipedia.org/?curid={id} or /wiki/{title}) for a Concept or Discipline."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:closeMatch <https://w3id.org/rete/epflgraph#referencePageUrl> .
+
+epflGraph:wikipedia_extract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wikipedia_extract"@en ;
+    skos:definition "Plain-text lead extract from the backing English Wikipedia article."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+epflGraph:referencePageUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "referencePageUrl"@en ;
+    skos:definition "Reference Wikipedia page URL on a GraphOntology Category node."@en ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf foaf:page ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#referencePageUrl> .
+
+epflGraph:graphsearch_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "graphsearch_url"@en ;
+    skos:definition "Public EPFL GraphSearch landing page URL (https://graphsearch.epfl.ch/en/category/{category_id})."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+epflGraph:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Display name or preferred label of a Concept, Discipline, Unit, Person, Course, Publication, or Software node."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name, skos:prefLabel ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#name> .
+
+epflGraph:concept_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "concept_name"@en ;
+    skos:definition "Display label of an anchor Wikipedia concept associated with a Discipline."@en ;
+    rdfs:range xsd:string .
+
+epflGraph:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Text summary, abstract, or description of a Discipline, Unit, Course, Publication, or Software node."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+epflGraph:level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "level"@en ;
+    skos:definition "Hierarchy level integer in the EPFL Graph discipline or organizational unit tree."@en ;
+    rdfs:range xsd:integer .
+
+epflGraph:depth a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "depth"@en ;
+    skos:definition "Tree depth (1..5) of a Category/Discipline from the synthetic root in EPFL GraphOntology and GraphAI /ontology/tree/category/{id}."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#depth> .
+
+epflGraph:parent_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent_id"@en ;
+    skos:definition "Identifier/slug of the immediate parent Discipline or organizational Unit."@en ;
+    rdfs:range xsd:string .
+
+epflGraph:parent_category a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent_category"@en ;
+    skos:definition "Immediate parent category slug returned by GET /ontology/tree/category/{category_id}."@en ;
+    rdfs:range xsd:string .
+
+epflGraph:child_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "child_id"@en ;
+    skos:definition "Child category slug in GET /ontology/tree child_to_parent edge objects."@en ;
+    rdfs:range xsd:string .
+
+epflGraph:child_categories a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "child_categories"@en ;
+    skos:definition "Direct child category slugs returned by GET /ontology/tree/category/{category_id}."@en ;
+    rdfs:range xsd:string .
+
+epflGraph:ancestors a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ancestors"@en ;
+    skos:definition "Ordered ancestor category slugs walking upward from a Discipline to the root of the EPFL Graph tree."@en ;
+    rdfs:range xsd:string .
+
+epflGraph:n_concepts a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n_concepts"@en ;
+    skos:definition "Number of anchor Wikipedia concepts attached to a Discipline category."@en ;
+    rdfs:range xsd:integer .
+
+epflGraph:n_children a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n_children"@en ;
+    skos:definition "Number of direct child categories under a Discipline category."@en ;
+    rdfs:range xsd:integer .
+
+epflGraph:embedding_text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embedding_text"@en ;
+    skos:definition "Concatenated category label and anchor-concept text used for semantic discipline retrieval."@en ;
+    rdfs:range xsd:string .
+
+epflGraph:rank a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rank"@en ;
+    skos:definition "1-based rank of an anchor concept or nearest-neighbor discipline match."@en ;
+    rdfs:range xsd:integer .
+
+epflGraph:score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "score"@en ;
+    skos:definition "Similarity, edge weight, or concept-detection confidence score."@en ;
+    rdfs:range xsd:double ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#score> .
+
+epflGraph:normalised_score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "normalised_score"@en ;
+    skos:definition "Normalized similarity or detection score in [0, 1]."@en ;
+    rdfs:range xsd:double .
+
+epflGraph:vector_score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "vector_score"@en ;
+    skos:definition "Dense embedding cosine similarity score from semantic discipline search."@en ;
+    rdfs:range xsd:double .
+
+epflGraph:rerank_score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rerank_score"@en ;
+    skos:definition "Cross-encoder reranker relevance score for a candidate Discipline."@en ;
+    rdfs:range xsd:double .
+
+epflGraph:topic_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "topic_id"@en ;
+    skos:definition "Aligned OpenAlex topic identifier returned by GET /ontology/openalex/category/{id}/nearest_topics."@en ;
+    rdfs:range xsd:string .
+
+epflGraph:topic_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "topic_name"@en ;
+    skos:definition "Aligned OpenAlex topic display name."@en ;
+    rdfs:range xsd:string .
+
+epflGraph:embedding_score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embedding_score"@en ;
+    skos:definition "Embedding similarity component of an OpenAlex topic alignment."@en ;
+    rdfs:range xsd:double .
+
+epflGraph:wikipedia_score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wikipedia_score"@en ;
+    skos:definition "Wikipedia concept-overlap score of an OpenAlex topic alignment."@en ;
+    rdfs:range xsd:double .
+
+epflGraph:matched_text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "matched_text"@en ;
+    skos:definition "Surface text span in input prose that triggered a GraphAI ConceptDetection."@en ;
+    rdfs:range xsd:string .
+
+epflGraph:start_pos a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "start_pos"@en ;
+    skos:definition "Zero-based character start offset of a detected concept span in input text."@en ;
+    rdfs:range xsd:integer .
+
+epflGraph:end_pos a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "end_pos"@en ;
+    skos:definition "Zero-based character end offset of a detected concept span in input text."@en ;
+    rdfs:range xsd:integer .
+
+epflGraph:keywords a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keywords"@en ;
+    skos:definition "Keyphrases extracted by GraphAI /text/extract_keywords."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:keyword .
+
+epflGraph:fullContent a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fullContent"@en ;
+    skos:definition "Multilingual full Wikipedia page text of a Concept node."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#fullContent> .
+
+epflGraph:embedding a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embedding"@en ;
+    skos:definition "Serialized vector embedding of a Concept or Category node in EPFL GraphOntology."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#embedding> .
+
+epflGraph:isOntologyConcept a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isOntologyConcept"@en ;
+    skos:definition "Whether the Concept node belongs to the curated EPFL ontology subset."@en ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#isOntologyConcept> .
+
+epflGraph:isOntologyCategory a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isOntologyCategory"@en ;
+    skos:definition "Whether the Concept node directly backs an ontology Category."@en ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#isOntologyCategory> .
+
+epflGraph:isNoise a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isNoise"@en ;
+    skos:definition "Whether GraphAI flagged the Concept node as non-topical noise."@en ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#isNoise> .
+
+epflGraph:sciper a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sciper"@en ;
+    skos:definition "6-digit EPFL SCIPER unique person identifier keying EPFL Graph Person records."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId, pulse:platformUsername .
+
+epflGraph:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcid"@en ;
+    skos:definition "ORCID iD linked to an EPFL Graph Person record."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:orcidIdentifier .
+
+epflGraph:given_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "given_name"@en ;
+    skos:definition "Given name of an EPFL Person."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:givenName .
+
+epflGraph:family_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "family_name"@en ;
+    skos:definition "Family name of an EPFL Person."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:familyName .
+
+epflGraph:email a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "email"@en ;
+    skos:definition "EPFL institutional email address of a Person or Unit."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:email .
+
+epflGraph:position a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "position"@en ;
+    skos:definition "Academic title or position of an EPFL Person."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf org:role .
+
+epflGraph:acronym a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "acronym"@en ;
+    skos:definition "Short uppercase EPFL unit acronym (e.g. 'LTS2', 'MLO', 'SDSC', 'ENAC')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:organizationHandle .
+
+epflGraph:cf_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cf_id"@en ;
+    skos:definition "EPFL 'centre de frais' / numeric organizational unit identifier."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId .
+
+epflGraph:unit_path a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unit_path"@en ;
+    skos:definition "Full hierarchical EPFL unit lineage string (e.g. 'EPFL / IC / IINFCOM / MLO')."@en ;
+    rdfs:range xsd:string .
+
+epflGraph:unit_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unit_type"@en ;
+    skos:definition "EPFL organizational unit level classification ('School', 'Institute', 'Laboratory', 'Section', 'Center')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:organizationType .
+
+epflGraph:course_code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "course_code"@en ;
+    skos:definition "Official EPFL course code (e.g. 'CS-433', 'EE-558')."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+epflGraph:academic_year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "academic_year"@en ;
+    skos:definition "Academic year string on an EPFL Course (e.g. '2025-2026')."@en ;
+    rdfs:range xsd:string .
+
+epflGraph:credits a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "credits"@en ;
+    skos:definition "ECTS credit count of an EPFL Course."@en ;
+    rdfs:range xsd:integer .
+
+epflGraph:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "ISO language code of a Course, Publication, or Concept text."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:language .
+
+epflGraph:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Digital Object Identifier of a Publication in EPFL GraphSearch."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:doi .
+
+epflGraph:publication_year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication_year"@en ;
+    skos:definition "Four-digit publication year of a Publication."@en ;
+    rdfs:range xsd:integer .
+
+epflGraph:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Web URL of the Person, Unit, Course, Publication, or Software on epfl.ch / graphsearch.epfl.ch."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+epflGraph:code_repository a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code_repository"@en ;
+    skos:definition "Source-code repository URL (GitHub/GitLab) of an EPFL Graph Software entry."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:codeRepository .
+
+epflGraph:broader a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "broader"@en ;
+    skos:definition "Child-to-parent hierarchical relation between Discipline/Category or CuratedArea nodes."@en ;
+    rdfs:subPropertyOf skos:broader ;
+    owl:inverseOf epflGraph:narrower ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#broader> .
+
+epflGraph:narrower a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "narrower"@en ;
+    skos:definition "Parent-to-child hierarchical relation between Discipline/Category or ConceptsCluster nodes."@en ;
+    rdfs:subPropertyOf skos:narrower ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#narrower> .
+
+epflGraph:related a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "related"@en ;
+    skos:definition "Symmetric semantic association between two EPFL Graph Concept nodes."@en ;
+    rdfs:domain epflGraph:Concept ;
+    rdfs:range epflGraph:Concept ;
+    rdfs:subPropertyOf skos:related ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#related> .
+
+epflGraph:relatedDirected a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relatedDirected"@en ;
+    skos:definition "Directed semantic link from one Concept node to another."@en ;
+    rdfs:domain epflGraph:Concept ;
+    rdfs:range epflGraph:Concept ;
+    rdfs:subPropertyOf skos:semanticRelation ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#relatedDirected> .
+
+epflGraph:similarTo a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "similarTo"@en ;
+    skos:definition "Embedding-similarity edge between Concept nodes in the 192.6M-edge GraphOntology similarity graph."@en ;
+    rdfs:domain epflGraph:Concept ;
+    rdfs:range epflGraph:Concept ;
+    rdfs:subPropertyOf skos:related ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#similarTo> .
+
+epflGraph:anchorPage a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "anchorPage"@en ;
+    skos:definition "Representative Wikipedia Concept node anchoring a Category/Discipline."@en ;
+    rdfs:range epflGraph:Concept ;
+    rdfs:subPropertyOf skos:related ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#anchorPage> .
+
+epflGraph:memberOfCluster a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "memberOfCluster"@en ;
+    skos:definition "Links a Concept node to a ConceptsCluster it belongs to."@en ;
+    rdfs:domain epflGraph:Concept ;
+    rdfs:range epflGraph:ConceptsCluster ;
+    owl:inverseOf epflGraph:hasMember ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#memberOfCluster> .
+
+epflGraph:hasMember a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasMember"@en ;
+    skos:definition "Links a ConceptsCluster to a member Concept node."@en ;
+    rdfs:domain epflGraph:ConceptsCluster ;
+    rdfs:range epflGraph:Concept ;
+    rdfs:subPropertyOf skos:member ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#hasMember> .
+
+epflGraph:alignedTopic a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "alignedTopic"@en ;
+    skos:definition "Cross-scheme alignment from an EPFL Category/Discipline to an OpenAlex topic."@en ;
+    rdfs:subPropertyOf skos:relatedMatch ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#alignedTopic> .
+
+epflGraph:inScheme a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "inScheme"@en ;
+    skos:definition "Links an EPFL Graph Concept or Category to its skos:ConceptScheme."@en ;
+    rdfs:subPropertyOf skos:inScheme ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#inScheme> .
+
+epflGraph:info a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "info"@en ;
+    skos:definition "Nested CategoryInfoBlock returned by GET /ontology/tree/category/{category_id}."@en ;
+    rdfs:range epflGraph:CategoryInfoBlock .
+
+epflGraph:child_to_parent a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "child_to_parent"@en ;
+    skos:definition "Array of TreeEdge ({child_id, parent_id}) objects returned by GET /ontology/tree."@en ;
+    rdfs:range epflGraph:TreeEdge .
+
+epflGraph:concepts a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "concepts"@en ;
+    skos:definition "Anchor or detected Concept / ConceptDetection items attached to a Discipline, Course, Publication, or Software record."@en .
+
+epflGraph:detections a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "detections"@en ;
+    skos:definition "ConceptDetection results attached to a text, Publication, Course, or Software record."@en ;
+    rdfs:range epflGraph:ConceptDetection .
+
+epflGraph:disciplines a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "disciplines"@en ;
+    skos:definition "Academic Discipline nodes associated with a Person, Unit, Course, Publication, or Software record."@en ;
+    rdfs:range epflGraph:Discipline ;
+    skos:closeMatch pulse:discipline .
+
+epflGraph:unit a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "unit"@en ;
+    skos:definition "Affiliated EPFL Unit of a Person, Course, Publication, or Software record."@en ;
+    rdfs:range epflGraph:Unit ;
+    rdfs:subPropertyOf schema:sourceOrganization .
+
+epflGraph:parent_unit a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "parent_unit"@en ;
+    skos:definition "Parent organizational Unit in the EPFL unit hierarchy."@en ;
+    rdfs:domain epflGraph:Unit ;
+    rdfs:range epflGraph:Unit ;
+    rdfs:subPropertyOf org:unitOf .
+
+epflGraph:authors a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "authors"@en ;
+    skos:definition "EPFL Person authors linked to a Publication or Software record."@en ;
+    rdfs:range epflGraph:Person ;
+    rdfs:subPropertyOf schema:author .
+
+epflGraph:teachers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "teachers"@en ;
+    skos:definition "EPFL Person instructors teaching a Course."@en ;
+    rdfs:domain epflGraph:Course ;
+    rdfs:range epflGraph:Person .

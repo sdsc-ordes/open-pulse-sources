@@ -1,0 +1,178 @@
+@prefix wikidataOntology: <https://openpulse.science/ontology/platforms/wikidata-ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Wikidata Class Ontology & Taxonomy
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating the 4
+# verbatim Parquet/JSON Schema row objects (Classes, P279, Triplets, ClassCounts)
+# and the RDF taxonomy nodes (WikidataClass, WikidataProperty).
+
+wikidataOntology:ClassesShape
+    a sh:NodeShape ;
+    sh:targetClass wikidataOntology:Classes ;
+    sh:closed false ;
+    rdfs:label "Wikidata Ontology Classes Row Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim rows of classes.schema.json ({cls})."@en ;
+    sh:property [
+        sh:path wikidataOntology:cls ;
+        sh:name "cls" ;
+        sh:or (
+            [ sh:datatype xsd:string ; sh:pattern "^https?://www\\.wikidata\\.org/entity/Q[1-9][0-9]*$" ]
+            [ sh:datatype xsd:anyURI ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+wikidataOntology:P279Shape
+    a sh:NodeShape ;
+    sh:targetClass wikidataOntology:P279 ;
+    sh:closed false ;
+    rdfs:label "Wikidata Ontology P279 Subclass Edge Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim rows of p279.schema.json ({subject, object})."@en ;
+    sh:property [
+        sh:path wikidataOntology:subject ;
+        sh:name "subject" ;
+        sh:or (
+            [ sh:datatype xsd:string ; sh:pattern "^https?://www\\.wikidata\\.org/entity/Q[1-9][0-9]*$" ]
+            [ sh:datatype xsd:anyURI ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:object ;
+        sh:name "object" ;
+        sh:or (
+            [ sh:datatype xsd:string ; sh:pattern "^https?://www\\.wikidata\\.org/entity/Q[1-9][0-9]*$" ]
+            [ sh:datatype xsd:anyURI ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+wikidataOntology:TripletsShape
+    a sh:NodeShape ;
+    sh:targetClass wikidataOntology:Triplets ;
+    sh:closed false ;
+    rdfs:label "Wikidata Ontology Triplets Row Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim rows of triplets.schema.json ({subject, predicate, object, language})."@en ;
+    sh:property [
+        sh:path wikidataOntology:subject ;
+        sh:name "subject" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:anyURI ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:predicate ;
+        sh:name "predicate" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:anyURI ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:object ;
+        sh:name "object" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:language ;
+        sh:name "language" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+wikidataOntology:ClassCountsShape
+    a sh:NodeShape ;
+    sh:targetClass wikidataOntology:ClassCounts ;
+    sh:closed false ;
+    rdfs:label "Wikidata Ontology ClassCounts Row Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim rows of class_counts.schema.json ({cls, n})."@en ;
+    sh:property [
+        sh:path wikidataOntology:cls ;
+        sh:name "cls" ;
+        sh:or (
+            [ sh:datatype xsd:string ; sh:pattern "^https?://www\\.wikidata\\.org/entity/Q[1-9][0-9]*$" ]
+            [ sh:datatype xsd:anyURI ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:n ;
+        sh:name "n" ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:maxCount 1
+    ] .
+
+wikidataOntology:WikidataClassShape
+    a sh:NodeShape ;
+    sh:targetClass wikidataOntology:WikidataClass ;
+    sh:closed false ;
+    rdfs:label "Wikidata Taxonomy Class Shape"@en ;
+    rdfs:comment "Open SHACL shape validating WikidataClass nodes from <https://w3id.org/rete/wikidata-taxonomy>."@en ;
+    sh:property [
+        sh:path wikidataOntology:qid ;
+        sh:name "qid" ;
+        sh:datatype xsd:string ;
+        sh:pattern "^Q[1-9][0-9]*$" ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:label ;
+        sh:name "label" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] )
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:description ;
+        sh:name "description" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] )
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:altLabel ;
+        sh:name "altLabel" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] )
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:instanceCount ;
+        sh:name "instanceCount" ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:subClassOf ;
+        sh:name "subClassOf" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node wikidataOntology:WikidataClassShape
+    ] .
+
+wikidataOntology:WikidataPropertyShape
+    a sh:NodeShape ;
+    sh:targetClass wikidataOntology:WikidataProperty ;
+    sh:closed false ;
+    rdfs:label "Wikidata Taxonomy Property Shape"@en ;
+    rdfs:comment "Open SHACL shape validating WikidataProperty nodes (wd:P* / wdt:P*)."@en ;
+    sh:property [
+        sh:path wikidataOntology:pid ;
+        sh:name "pid" ;
+        sh:datatype xsd:string ;
+        sh:pattern "^P[1-9][0-9]*$" ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:label ;
+        sh:name "label" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] )
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:description ;
+        sh:name "description" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] )
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:altLabel ;
+        sh:name "altLabel" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] )
+    ] .

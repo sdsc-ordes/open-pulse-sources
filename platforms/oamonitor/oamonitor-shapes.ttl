@@ -1,0 +1,313 @@
+@prefix oaMonitor: <https://openpulse.science/ontology/platforms/oamonitor#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Swiss Open Access Monitor (OAM-CH) API
+# ---------------------------------------------------------
+# Open shapes (sh:closed false, zero sh:minCount) validating verbatim
+# OAM-CH JSON payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/oamonitor#"}}
+
+oaMonitor:PublicationShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:Publication ;
+    sh:closed false ;
+    rdfs:label "OAM-CH Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim OAM-CH Publications documents."@en ;
+    sh:property [ sh:path oaMonitor:_id ; sh:name "_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path oaMonitor:oa_color ;
+        sh:name "oa_color" ;
+        sh:or (
+            [ sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 7 ]
+            [ sh:datatype xsd:string ; sh:in ( "closed" "gold" "green" "hybrid" "bronze" "diamond" "subscribe-to-open" "transformative" ) ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:oa_status ;
+        sh:name "oa_status" ;
+        sh:datatype xsd:string ;
+        sh:in ( "closed" "gold" "green" "hybrid" "bronze" "diamond" "subscribe-to-open" "transformative" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path oaMonitor:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:year ; sh:name "year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path oaMonitor:published_date ;
+        sh:name "published_date" ;
+        sh:or (
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node oaMonitor:PublishedDateShape ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:publisher ;
+        sh:name "publisher" ;
+        sh:or (
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node oaMonitor:PublisherShape ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:source ;
+        sh:name "source" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node oaMonitor:JournalShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:journal ;
+        sh:name "journal" ;
+        sh:or (
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node oaMonitor:JournalShape ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path oaMonitor:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path oaMonitor:issns ; sh:name "issns" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path oaMonitor:organisations ;
+        sh:name "organisations" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node oaMonitor:OrganizationShape
+    ] ;
+    sh:property [ sh:path oaMonitor:ror_id ; sh:name "ror_id" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path oaMonitor:is_epfl ; sh:name "is_epfl" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path oaMonitor:contracts ;
+        sh:name "contracts" ;
+        sh:or (
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node oaMonitor:ContractShape ]
+            [ sh:datatype xsd:string ]
+        )
+    ] ;
+    sh:property [
+        sh:path oaMonitor:cost_data ;
+        sh:name "cost_data" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node oaMonitor:CostDataShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:updated ;
+        sh:name "updated" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] .
+
+oaMonitor:PublishedDateShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:PublishedDate ;
+    sh:closed false ;
+    rdfs:label "OAM-CH PublishedDate Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested publication.published_date objects."@en ;
+    sh:property [ sh:path oaMonitor:year ; sh:name "year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:month ; sh:name "month" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 12 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:day ; sh:name "day" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 31 ; sh:maxCount 1 ] .
+
+oaMonitor:JournalShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:Journal ;
+    sh:closed false ;
+    rdfs:label "OAM-CH Journal Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim OAM-CH Journals documents and embedded source objects."@en ;
+    sh:property [ sh:path oaMonitor:_id ; sh:name "_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path oaMonitor:oa_color ;
+        sh:name "oa_color" ;
+        sh:or (
+            [ sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 7 ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path oaMonitor:oa_status ; sh:name "oa_status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path oaMonitor:issns ; sh:name "issns" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path oaMonitor:doaj_id ; sh:name "doaj_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path oaMonitor:publisher ;
+        sh:name "publisher" ;
+        sh:or (
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node oaMonitor:PublisherShape ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:updated ;
+        sh:name "updated" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] .
+
+oaMonitor:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:Organization ;
+    sh:closed false ;
+    rdfs:label "OAM-CH Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim OAM-CH Organisations documents and embedded publication.organisations[] entries."@en ;
+    sh:property [ sh:path oaMonitor:_id ; sh:name "_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:ror_id ; sh:name "ror_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:grid_id ; sh:name "grid_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:country_code ; sh:name "country_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:acronyms ; sh:name "acronyms" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path oaMonitor:aliases ; sh:name "aliases" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path oaMonitor:is_epfl ; sh:name "is_epfl" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path oaMonitor:labels ;
+        sh:name "labels" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node oaMonitor:LocalizedLabelShape
+    ] ;
+    sh:property [
+        sh:path oaMonitor:address ;
+        sh:name "address" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node oaMonitor:AddressShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:updated ;
+        sh:name "updated" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] .
+
+oaMonitor:LocalizedLabelShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:LocalizedLabel ;
+    sh:closed false ;
+    rdfs:label "OAM-CH LocalizedLabel Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested organisation.labels[] entries."@en ;
+    sh:property [ sh:path oaMonitor:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:iso639 ; sh:name "iso639" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+oaMonitor:AddressShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:Address ;
+    sh:closed false ;
+    rdfs:label "OAM-CH Address Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested organisation.address objects."@en ;
+    sh:property [ sh:path oaMonitor:city ; sh:name "city" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:country ; sh:name "country" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:country_code ; sh:name "country_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+oaMonitor:PublisherShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:Publisher ;
+    sh:closed false ;
+    rdfs:label "OAM-CH Publisher Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim OAM-CH Publishers documents."@en ;
+    sh:property [ sh:path oaMonitor:_id ; sh:name "_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path oaMonitor:oa_color ;
+        sh:name "oa_color" ;
+        sh:or (
+            [ sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 7 ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path oaMonitor:oa_status ; sh:name "oa_status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:aliases ; sh:name "aliases" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path oaMonitor:prefixes ; sh:name "prefixes" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path oaMonitor:updated ;
+        sh:name "updated" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] .
+
+oaMonitor:ContractShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:Contract ;
+    sh:closed false ;
+    rdfs:label "OAM-CH Contract Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OAM-CH consortial or institutional Contract records."@en ;
+    sh:property [ sh:path oaMonitor:_id ; sh:name "_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:contract_type ; sh:name "contract_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:consortium ; sh:name "consortium" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path oaMonitor:start_date ;
+        sh:name "start_date" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:end_date ;
+        sh:name "end_date" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:publisher ;
+        sh:name "publisher" ;
+        sh:or (
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node oaMonitor:PublisherShape ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:organisations ;
+        sh:name "organisations" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node oaMonitor:OrganizationShape
+    ] ;
+    sh:property [
+        sh:path oaMonitor:journals ;
+        sh:name "journals" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node oaMonitor:JournalShape
+    ] ;
+    sh:property [
+        sh:path oaMonitor:cost_data ;
+        sh:name "cost_data" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node oaMonitor:CostDataShape
+    ] ;
+    sh:property [
+        sh:path oaMonitor:updated ;
+        sh:name "updated" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] .
+
+oaMonitor:CostDataShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:CostData ;
+    sh:closed false ;
+    rdfs:label "OAM-CH CostData Shape"@en ;
+    rdfs:comment "Open SHACL shape validating APC/BPC and transformative-agreement CostData objects."@en ;
+    sh:property [
+        sh:path oaMonitor:amount ;
+        sh:name "amount" ;
+        sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path oaMonitor:currency ; sh:name "currency" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:cost_type ; sh:name "cost_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:year ; sh:name "year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:invoice_year ; sh:name "invoice_year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:contract_id ; sh:name "contract_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:is_estimated ; sh:name "is_estimated" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .

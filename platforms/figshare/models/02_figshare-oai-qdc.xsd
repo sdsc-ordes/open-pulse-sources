@@ -1,0 +1,10 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:dc="http://purl.org/dc/elements/1.1/"
+           xmlns="figshare:oai:qdc" targetNamespace="figshare:oai:qdc"
+           elementFormDefault="qualified" attributeFormDefault="unqualified">
+  <xs:annotation>
+    <xs:documentation xml:lang="en">
+      Container element for a Qualified DC XML Schema.
+    </xs:documentation>
+  </xs:annotation>
+  <xs:include schemaLocation="http://dublincore.org/schemas/xmls/qdc/2008/02/11/qualifieddc.xsd" />
+</xs:schema>
