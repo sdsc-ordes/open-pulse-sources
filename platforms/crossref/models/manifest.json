@@ -1,0 +1,80 @@
+{
+  "platform": "crossref",
+  "prefix": "crossRef",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/crossref#",
+  "primary_schema_strategy": "openapi",
+  "generated_ttl_files": [
+    {
+      "file": "../crossref-definitions.ttl",
+      "role": "definitions",
+      "bytes": 41014,
+      "sha256": "0299015f1241223f8c054754088835b6880f94577a04a8b0c340fab057a50971"
+    },
+    {
+      "file": "../crossref-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 12491,
+      "sha256": "5bb8cfbac953fbf63b19671361a49b4a723ffda737c8e8a88a65118a210e9b7d"
+    },
+    {
+      "file": "../crossref-shapes.ttl",
+      "role": "shapes",
+      "bytes": 25574,
+      "sha256": "6decf03f7f1f21de406680692e34578a49ef2450737e6fbc38e0049923f60718"
+    },
+    {
+      "file": "../crossref-combined.ttl",
+      "role": "combined",
+      "bytes": 78295,
+      "sha256": "885d2090fd23aaff00c65e14352dac702674892d2e2569222309566b7b4a2257"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "crossref-combined.ttl",
+      "bytes": 43455,
+      "sha256": "bdb34d75fe190acc96f0704f76833f54ba6f5a12c301c1b484a6a3421300f2bb",
+      "sliced": false
+    },
+    {
+      "file": "01_swagger-docs.json",
+      "kind": "swagger",
+      "format": "swagger-2.0+json",
+      "source_url": "https://api.crossref.org/swagger-docs",
+      "bytes": 89367,
+      "sha256": "3ecdc71ad3a36765afc70dcfbe964499ec836115ad8abeb401139fbf15ceb675",
+      "sliced": false
+    },
+    {
+      "file": "02_unixref1.1.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://data.crossref.org/schemas/unixref1.1.xsd",
+      "bytes": 89071,
+      "sha256": "34d6f1337cd17c578e1e21e2dc47344de1f15719446481fc59e58463597de8b4",
+      "sliced": false
+    },
+    {
+      "file": "03_crossref5.4.0.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://data.crossref.org/schemas/crossref5.4.0.xsd",
+      "bytes": 83642,
+      "sha256": "1d3f810dd6a95fa0ded25aacc8c5e32d6742f5fc4a1f039682bcf21dfe84bf44",
+      "sliced": false
+    },
+    {
+      "file": "04_crossref5.3.1.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://data.crossref.org/schemas/crossref5.3.1.xsd",
+      "bytes": 79725,
+      "sha256": "0465eb615d97708f031854db62e276c947046bace4e4a0237924e1933d62f4fa",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

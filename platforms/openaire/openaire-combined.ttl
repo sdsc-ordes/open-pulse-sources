@@ -1,0 +1,2069 @@
+@prefix openAire: <https://openpulse.science/ontology/platforms/openaire#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix frapo: <http://purl.org/cerif/frapo/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix prism: <http://prismstandard.org/namespaces/basic/2.1/> .
+@prefix reteOaire: <https://w3id.org/rete/openaire#> .
+@prefix coar-access: <http://purl.org/coar/access_right/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — OpenAIRE Graph Data Model v11.x & Graph API Wire Schema
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/openaire#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - OpenAIRE Graph" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim camelCase JSON wire payloads of the OpenAIRE Graph dump (v11.x) and OpenAIRE Graph API across ResearchProducts (Publications, Datasets, Software, OtherResearchProducts), Organizations, Projects, DataSources, Communities, Persons, Instances, BIP! citation-impact Indicators, and typed inter-entity Relationships, aligned to Rete OpenAIRE, COAR, SPAR, and Open Pulse." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://graph.openaire.eu/docs/data-model>, <https://api.openaire.eu/>, <https://w3id.org/rete/openaire#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (Source-faithful API / dump entities)
+# ---------------------------------------------------------
+
+openAire:ResearchProduct a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Research Product"@en ;
+    skos:definition "Deduplicated OpenAIRE Graph research outcome entity (superclass of Publication, Dataset, Software, and OtherResearchProduct) returned by the OpenAIRE Graph API (/researchProducts) and JSONL dump."@en ;
+    rdfs:subClassOf schema:CreativeWork, fabio:Work ;
+    skos:exactMatch reteOaire:ResearchProduct .
+
+openAire:Publication a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Publication"@en ;
+    skos:definition "OpenAIRE ResearchProduct with type='publication' (journal articles, conference papers, preprints, books, chapters, theses, reports)."@en ;
+    rdfs:subClassOf openAire:ResearchProduct, schema:ScholarlyArticle ;
+    skos:exactMatch reteOaire:Publication .
+
+openAire:Dataset a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Research Dataset"@en ;
+    skos:definition "OpenAIRE ResearchProduct with type='dataset' representing structured research data deposits."@en ;
+    rdfs:subClassOf openAire:ResearchProduct, schema:Dataset ;
+    skos:exactMatch reteOaire:Dataset .
+
+openAire:Software a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Research Software"@en ;
+    skos:definition "OpenAIRE ResearchProduct with type='software' carrying codeRepositoryUrl, programmingLanguage, and documentationUrl."@en ;
+    rdfs:subClassOf openAire:ResearchProduct, schema:SoftwareSourceCode ;
+    skos:exactMatch reteOaire:Software .
+
+openAire:OtherResearchProduct a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Other Research Product"@en ;
+    skos:definition "OpenAIRE ResearchProduct with type='other' (workflows, protocols, patents, methods, clinical trials, physical objects)."@en ;
+    rdfs:subClassOf openAire:ResearchProduct ;
+    skos:exactMatch reteOaire:OtherResearchProduct .
+
+openAire:Organization a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Organization"@en ;
+    skos:definition "Deduplicated OpenAIRE Graph research organization, university, company, or funding agency (/organizations), cross-walked to ROR, GRID, ISNI, and PIC."@en ;
+    rdfs:subClassOf org:Organization, pulse:OrganizationProfile ;
+    skos:exactMatch reteOaire:Organization .
+
+openAire:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Funded Project"@en ;
+    skos:definition "OpenAIRE Graph research project grant (/projects) funded by European, national, or international funding streams (CORDIS, Horizon Europe, H2020, SNSF, NIH, etc.)."@en ;
+    rdfs:subClassOf schema:Project, frapo:Project ;
+    skos:exactMatch reteOaire:Project .
+
+openAire:DataSource a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Data Source"@en ;
+    skos:definition "Institutional repository, thematic archive, OA journal, CRIS, or aggregator (/dataSources) from which OpenAIRE harvests or links metadata."@en ;
+    skos:exactMatch reteOaire:DataSource .
+
+openAire:Community a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Research Community / Infrastructure"@en ;
+    skos:definition "OpenAIRE Connect research community or research infrastructure gateway profile."@en ;
+    rdfs:subClassOf pulse:Community ;
+    skos:exactMatch reteOaire:Community .
+
+openAire:Person a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Person"@en ;
+    skos:definition "Disambiguated researcher entity in the OpenAIRE Graph carrying givenName, familyName, ORCID/PIDs, biography, and affiliations."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile ;
+    skos:exactMatch reteOaire:Person .
+
+openAire:Author a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Authorship Slot"@en ;
+    skos:definition "Ordered authorship entry in researchProduct.authors[] carrying fullName, name, surname, 1-based rank, and optional author pid."@en ;
+    skos:exactMatch reteOaire:Author .
+
+openAire:Instance a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Product Instance"@en ;
+    skos:definition "Source-level manifestation entry in researchProduct.instances[] recording landing-page urls[], instance type, publicationDate, refereed status, license, accessRight, hostedBy, and collectedFrom."@en ;
+    rdfs:subClassOf pulse:Deposit ;
+    skos:exactMatch reteOaire:Instance .
+
+openAire:Pid a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Persistent Identifier"@en ;
+    skos:definition "Structured {scheme, value} persistent identifier object in pids[] (or nested author.pid.id) covering doi, orcid, ror, handle, pmid, pmc, arxiv, swhid, isni, grid, and fundref."@en ;
+    rdfs:subClassOf pulse:ExternalIdentifier, datacite:Identifier ;
+    skos:exactMatch reteOaire:Pid .
+
+openAire:Subject a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Subject Classification"@en ;
+    skos:definition "Typed subject classification entry in subjects[] pairing a {scheme, value} descriptor with OpenAIRE {provenance, trust}."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch reteOaire:Subject .
+
+openAire:BestAccessRight a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Access Right Descriptor"@en ;
+    skos:definition "COAR-aligned access-right object ({code, label, scheme, openAccessRoute}) used on researchProduct.bestAccessRight and instance.accessRight."@en ;
+    skos:exactMatch reteOaire:AccessRight .
+
+openAire:Indicators a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Product Indicators"@en ;
+    skos:definition "Nested researchProduct.indicators container grouping BIP! citationImpact scores and Counter usageCounts."@en ;
+    skos:exactMatch reteOaire:Indicator .
+
+openAire:Measure a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Bibliometric / Usage Measure"@en ;
+    skos:definition "Nested metric block inside indicators.citationImpact (citationCount, influence, popularity, impulse and C1..C5 impact classes) or indicators.usageCounts (downloads, views)."@en .
+
+openAire:Container a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Journal / Conference Container"@en ;
+    skos:definition "Nested publication.container or dataSource.journal descriptor carrying container name, issnPrinted, issnOnline, issnLinking, vol, iss, sp, ep, edition, conferencePlace, and conferenceDate."@en ;
+    skos:exactMatch reteOaire:Container .
+
+openAire:GeoLocation a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Dataset GeoLocation"@en ;
+    skos:definition "Geospatial coverage descriptor ({point, box, place}) on an OpenAIRE Dataset."@en ;
+    skos:exactMatch reteOaire:GeoLocation .
+
+openAire:Funding a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Project Funding"@en ;
+    skos:definition "Funder and funding-stream descriptor in project.fundings[] ({name, shortName, jurisdiction, fundingStream})."@en ;
+    rdfs:subClassOf pulse:Funding ;
+    skos:exactMatch reteOaire:Funding .
+
+openAire:FundingStream a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Funding Stream"@en ;
+    skos:definition "Specific funding programme stream ({id, description}) under an OpenAIRE Funding agency (e.g. 'H2020', 'HE', 'ERC')."@en ;
+    skos:exactMatch reteOaire:FundingStream .
+
+openAire:Granted a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Project Grant Amount"@en ;
+    skos:definition "Financial award summary in project.granted ({currency, fundedAmount, totalCost})."@en ;
+    skos:exactMatch reteOaire:Grant .
+
+openAire:H2020Programme a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE H2020 Programme"@en ;
+    skos:definition "Horizon 2020 programme classification ({code, description}) in project.h2020Programmes[]."@en ;
+    skos:exactMatch reteOaire:H2020Programme .
+
+openAire:ControlledField a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Controlled Vocabulary Value"@en ;
+    skos:definition "Controlled {code, label, scheme} or {scheme, value} wrapper used on language, country, countries[], and subject descriptors."@en .
+
+openAire:Provenance a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Assertion Provenance"@en ;
+    skos:definition "OpenAIRE inference/harvesting provenance block ({provenance, trust}) attached to inferred subjects, countries, PIDs, and inter-entity relationships."@en .
+
+openAire:KeyValue a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Entity Reference Key-Value"@en ;
+    skos:definition "Lightweight {key, value} reference pointing to a hosting DataSource, collecting DataSource, or linked Organization."@en .
+
+openAire:Relationship a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Inter-Entity Relationship"@en ;
+    skos:definition "Directed inter-entity relationship record in the OpenAIRE Graph dump linking source and target OpenAIRE IDs with relType ({name, type}), provenance, and validated flag."@en ;
+    skos:exactMatch reteOaire:Relationship .
+
+openAire:RelType a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Relationship Type"@en ;
+    skos:definition "Nested {name, type} classifier on an OpenAIRE Relationship (e.g. name='Cites', type='citation'; name='IsSupplementTo', type='supplement')."@en .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Upstream Wire Field Names
+# ---------------------------------------------------------
+
+# --- Shared OpenAIRE Entity Identity & Collection Properties ---
+
+openAire:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Deduplicated OpenAIRE Graph entity identifier (e.g. 'doi_dedup___::...', 'openorgs____::...', 'corda__h2020::...') or FundingStream id."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch pulse:platformInternalId .
+
+openAire:originalIds a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "originalIds"@en ;
+    skos:definition "Upstream source-local record identifiers merged into this deduplicated OpenAIRE entity."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:originalId .
+
+openAire:pids a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "pids"@en ;
+    skos:definition "Persistent identifier objects ({scheme, value}) attached to a ResearchProduct, Instance, Organization, DataSource, Project, or Person."@en ;
+    rdfs:range openAire:Pid ;
+    skos:exactMatch reteOaire:hasPid ;
+    skos:closeMatch pulse:hasExternalIdentifier .
+
+openAire:pid a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "pid"@en ;
+    skos:definition "Author-level persistent identifier object (e.g. ORCID) inside an Author slot."@en ;
+    rdfs:domain openAire:Author ;
+    rdfs:range openAire:Pid .
+
+openAire:dateOfCollection a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dateOfCollection"@en ;
+    skos:definition "ISO-8601 date/timestamp when OpenAIRE harvested the record."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:dateOfCollection .
+
+openAire:lastUpdateTimestamp a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lastUpdateTimestamp"@en ;
+    skos:definition "Epoch millisecond integer timestamp of the last OpenAIRE Graph update to the entity."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOaire:lastUpdateTimestamp .
+
+# --- Research Product Metadata, Open Access & Subtype Properties ---
+
+openAire:mainTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mainTitle"@en ;
+    skos:definition "Primary title of an OpenAIRE ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name, schema:headline ;
+    skos:exactMatch reteOaire:mainTitle .
+
+openAire:subTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subTitle"@en ;
+    skos:definition "Subtitle of an OpenAIRE ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:subTitle .
+
+openAire:descriptions a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "descriptions"@en ;
+    skos:definition "Abstracts and textual descriptions merged onto a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:description, schema:description ;
+    skos:exactMatch reteOaire:description .
+
+openAire:publicationDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publicationDate"@en ;
+    skos:definition "ISO publication date ('YYYY-MM-DD' or 'YYYY') on a ResearchProduct or Instance."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:issued ;
+    skos:exactMatch reteOaire:publicationDate ;
+    skos:closeMatch schema:datePublished .
+
+openAire:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Publisher name on a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:publisher, schema:publisher ;
+    skos:exactMatch reteOaire:publisher .
+
+openAire:embargoEndDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embargoEndDate"@en ;
+    skos:definition "ISO date ('YYYY-MM-DD') when an embargoed ResearchProduct becomes openly accessible."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:embargoEndDate .
+
+openAire:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Product category ('publication', 'dataset', 'software', 'other') on ResearchProduct, COAR/OpenAIRE resource subtype on Instance, community category on Community, or relationship category on RelType."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:publicationType, pulse:repositoryType .
+
+openAire:language a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "Controlled {code, label} natural-language object (ISO 639-2/3) of a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:ControlledField ;
+    skos:closeMatch reteOaire:language, pulse:language .
+
+openAire:country a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "country"@en ;
+    skos:definition "Controlled {code, label} country object on an Organization."@en ;
+    rdfs:domain openAire:Organization ;
+    rdfs:range openAire:ControlledField ;
+    skos:closeMatch reteOaire:country, pulse:country .
+
+openAire:countries a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "countries"@en ;
+    skos:definition "Inferred or affiliated {code, label, provenance} country descriptors on a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:ControlledField ;
+    skos:closeMatch reteOaire:country, pulse:country .
+
+openAire:subjects a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "subjects"@en ;
+    skos:definition "Subject classification entries ({subject: {scheme, value}, provenance}) on a ResearchProduct, DataSource, Project, or Community."@en ;
+    rdfs:range openAire:Subject ;
+    skos:exactMatch reteOaire:hasSubject .
+
+openAire:subject a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "subject"@en ;
+    skos:definition "Inner {scheme, value}ControlledField inside an OpenAIRE Subject wrapper."@en ;
+    rdfs:domain openAire:Subject ;
+    rdfs:range openAire:ControlledField .
+
+openAire:authors a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "authors"@en ;
+    skos:definition "Ordered Author slots ({fullName, name, surname, rank, pid}) on a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:Author ;
+    skos:exactMatch reteOaire:hasAuthor ;
+    skos:closeMatch schema:author .
+
+openAire:fullName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fullName"@en ;
+    skos:definition "Full display name of an Author on a ResearchProduct."@en ;
+    rdfs:domain openAire:Author ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:fullName .
+
+openAire:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Given name on Author, container name on Container, community name on Community, funder name on Funding, or relation name on RelType."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:closeMatch reteOaire:name, reteOaire:containerName, reteOaire:communityName, reteOaire:funderName, reteOaire:relName .
+
+openAire:surname a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "surname"@en ;
+    skos:definition "Family/surname string on an Author slot."@en ;
+    rdfs:domain openAire:Author ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:familyName ;
+    skos:exactMatch reteOaire:surname .
+
+openAire:rank a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rank"@en ;
+    skos:definition "1-based author ordering rank on an Author slot."@en ;
+    rdfs:domain openAire:Author ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOaire:rank .
+
+openAire:contributors a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contributors"@en ;
+    skos:definition "Secondary contributor name strings on a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:contributor ;
+    skos:closeMatch pulse:contributor .
+
+openAire:bestAccessRight a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "bestAccessRight"@en ;
+    skos:definition "Most permissive COAR access-right object ({code, label, scheme}) across all Instances of a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:BestAccessRight ;
+    skos:exactMatch reteOaire:bestAccessRight ;
+    skos:closeMatch pulse:accessRight .
+
+openAire:accessRight a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "accessRight"@en ;
+    skos:definition "Instance-level access-right object ({code, label, scheme, openAccessRoute})."@en ;
+    rdfs:domain openAire:Instance ;
+    rdfs:range openAire:BestAccessRight ;
+    skos:exactMatch reteOaire:hasAccessRight .
+
+openAire:code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code"@en ;
+    skos:definition "Grant agreement code on Project, COAR access-right code (e.g. 'c_abf2') on BestAccessRight, ISO code on ControlledField, or programme code on H2020Programme."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOaire:code, reteOaire:accessRightCode, reteOaire:h2020ProgrammeCode .
+
+openAire:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "label"@en ;
+    skos:definition "Human-readable label on BestAccessRight (e.g. 'OPEN', 'CLOSED', 'EMBARGO', 'RESTRICTED') or ControlledField."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:accessRightLabel .
+
+openAire:scheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "scheme"@en ;
+    skos:definition "Identifier or classification scheme token on Pid ('doi', 'orcid', 'ror', ...), Subject, BestAccessRight, or ControlledField."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOaire:pidScheme, reteOaire:subjectScheme, reteOaire:accessRightScheme, pulse:identifierScheme .
+
+openAire:value a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "value"@en ;
+    skos:definition "Identifier literal on Pid, subject term on ControlledField/Subject, or target entity name on KeyValue."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOaire:pidValue, reteOaire:subjectValue, schema:identifier .
+
+openAire:openAccessRoute a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openAccessRoute"@en ;
+    skos:definition "Instance open-access route ('gold', 'green', 'hybrid', 'bronze') on BestAccessRight."@en ;
+    rdfs:domain openAire:BestAccessRight ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:openAccessRoute .
+
+openAire:isGreen a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isGreen"@en ;
+    skos:definition "Whether the ResearchProduct is available through a green OA repository."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOaire:isGreen .
+
+openAire:isInDiamondJournal a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isInDiamondJournal"@en ;
+    skos:definition "Whether the ResearchProduct is published in a zero-APC diamond open-access journal."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOaire:isInDiamondJournal .
+
+openAire:openAccessColor a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openAccessColor"@en ;
+    skos:definition "Publisher open-access colour ('gold', 'hybrid', 'bronze') of the ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:openAccessColor .
+
+openAire:publiclyFunded a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publiclyFunded"@en ;
+    skos:definition "Whether the ResearchProduct is linked to public research funding (boolean or 'true'/'false' string across dump versions)."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOaire:publiclyFunded .
+
+# --- Indicators, Instances, Container & Software/Dataset Specific Properties ---
+
+openAire:indicators a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "indicators"@en ;
+    skos:definition "Nested Indicators object combining BIP! citationImpact and Counter usageCounts."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:Indicators ;
+    skos:exactMatch reteOaire:hasIndicator .
+
+openAire:citationImpact a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "citationImpact"@en ;
+    skos:definition "BIP! Finder citation impact scores (citationCount, influence, popularity, impulse and C1-C5 percentile classes)."@en ;
+    rdfs:domain openAire:Indicators ;
+    rdfs:range openAire:Measure .
+
+openAire:usageCounts a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "usageCounts"@en ;
+    skos:definition "Aggregated OpenAIRE usage counts ({downloads, views})."@en ;
+    rdfs:domain openAire:Indicators ;
+    rdfs:range openAire:Measure .
+
+openAire:citationCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citationCount"@en ;
+    skos:definition "Citation count reported inside citationImpact."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:double ;
+    skos:exactMatch reteOaire:citationCount .
+
+openAire:citationClass a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citationClass"@en ;
+    skos:definition "Five-tier citation impact bin ('C1' top 0.01% through 'C5') inside citationImpact."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:citationClass .
+
+openAire:influence a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "influence"@en ;
+    skos:definition "PageRank-based long-term citation influence score inside citationImpact."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:double ;
+    skos:exactMatch reteOaire:influence .
+
+openAire:influenceClass a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "influenceClass"@en ;
+    skos:definition "Five-tier influence bin ('C1'..'C5') inside citationImpact."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:influenceClass .
+
+openAire:popularity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "popularity"@en ;
+    skos:definition "Attentional recent-citation popularity score (RAM) inside citationImpact."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:double ;
+    skos:exactMatch reteOaire:popularity .
+
+openAire:popularityClass a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "popularityClass"@en ;
+    skos:definition "Five-tier popularity bin ('C1'..'C5') inside citationImpact."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:popularityClass .
+
+openAire:impulse a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "impulse"@en ;
+    skos:definition "Three-year early citation velocity impulse score inside citationImpact."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:double ;
+    skos:exactMatch reteOaire:impulse .
+
+openAire:impulseClass a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "impulseClass"@en ;
+    skos:definition "Five-tier impulse bin ('C1'..'C5') inside citationImpact."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:impulseClass .
+
+openAire:downloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "downloads"@en ;
+    skos:definition "Total Counter downloads reported inside usageCounts."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOaire:downloads, pulse:downloadCount .
+
+openAire:views a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "views"@en ;
+    skos:definition "Total landing-page views reported inside usageCounts."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOaire:views .
+
+openAire:instances a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "instances"@en ;
+    skos:definition "Source-specific hosting manifestations of the ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:Instance ;
+    skos:exactMatch reteOaire:hasInstance ;
+    skos:closeMatch pulse:hasDeposit .
+
+openAire:urls a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "urls"@en ;
+    skos:definition "Landing-page or full-text access URLs on an Instance."@en ;
+    rdfs:domain openAire:Instance ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteOaire:url .
+
+openAire:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Single access URL on an Instance."@en ;
+    rdfs:domain openAire:Instance ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteOaire:url .
+
+openAire:license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "License URL or SPDX identifier recorded on an Instance."@en ;
+    rdfs:domain openAire:Instance ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:license ;
+    skos:exactMatch reteOaire:license ;
+    skos:closeMatch schema:license .
+
+openAire:refereed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "refereed"@en ;
+    skos:definition "Peer-review status string ('peerReviewed', 'nonPeerReviewed', 'UNKNOWN') on an Instance."@en ;
+    rdfs:domain openAire:Instance ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:refereed .
+
+openAire:hostedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hostedBy"@en ;
+    skos:definition "KeyValue reference ({key, value}) to the DataSource hosting an Instance."@en ;
+    rdfs:domain openAire:Instance ;
+    rdfs:range openAire:KeyValue ;
+    skos:closeMatch reteOaire:hostedBy .
+
+openAire:collectedFrom a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "collectedFrom"@en ;
+    skos:definition "KeyValue reference ({key, value}) to the DataSource from which OpenAIRE collected an Instance."@en ;
+    rdfs:domain openAire:Instance ;
+    rdfs:range openAire:KeyValue ;
+    skos:closeMatch reteOaire:collectedFrom .
+
+openAire:alternateIdentifiers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "alternateIdentifiers"@en ;
+    skos:definition "Non-PID alternate identifiers ({scheme, value}) on an Instance."@en ;
+    rdfs:domain openAire:Instance ;
+    rdfs:range openAire:Pid .
+
+openAire:container a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "container"@en ;
+    skos:definition "Journal, book, or conference proceedings Container of a Publication."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:Container ;
+    skos:exactMatch reteOaire:hasContainer .
+
+openAire:issnPrinted a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issnPrinted"@en ;
+    skos:definition "Print ISSN of a Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf prism:issn ;
+    skos:exactMatch reteOaire:issnPrinted .
+
+openAire:issnOnline a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issnOnline"@en ;
+    skos:definition "Online/electronic ISSN of a Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf prism:issn ;
+    skos:exactMatch reteOaire:issnOnline .
+
+openAire:issnLinking a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issnLinking"@en ;
+    skos:definition "Linking ISSN (ISSN-L) of a Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf prism:issn ;
+    skos:exactMatch reteOaire:issnLinking .
+
+openAire:vol a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "vol"@en ;
+    skos:definition "Volume string on an OpenAIRE Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:volume, prism:volume .
+
+openAire:iss a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "iss"@en ;
+    skos:definition "Issue string on an OpenAIRE Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:issue, prism:issueIdentifier .
+
+openAire:sp a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sp"@en ;
+    skos:definition "Start page string on an OpenAIRE Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:startPage, prism:startingPage .
+
+openAire:ep a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ep"@en ;
+    skos:definition "End page string on an OpenAIRE Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:endPage, prism:endingPage .
+
+openAire:edition a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "edition"@en ;
+    skos:definition "Edition designation on an OpenAIRE Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:edition .
+
+openAire:conferencePlace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "conferencePlace"@en ;
+    skos:definition "City/venue place of a conference Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string .
+
+openAire:conferenceDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "conferenceDate"@en ;
+    skos:definition "Date or date range string of a conference Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string .
+
+openAire:projects a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "projects"@en ;
+    skos:definition "Linked Project summaries or IDs producing a ResearchProduct (OpenAIRE Graph API)."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:Project ;
+    skos:closeMatch reteOaire:isProducedBy .
+
+openAire:organizations a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "organizations"@en ;
+    skos:definition "Linked Organization summaries or IDs affiliated with a ResearchProduct, Project, or DataSource."@en ;
+    rdfs:range openAire:Organization ;
+    skos:closeMatch reteOaire:hasAuthorInstitution, schema:sourceOrganization .
+
+openAire:datasources a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "datasources"@en ;
+    skos:definition "Linked DataSource summaries providing a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:DataSource ;
+    skos:closeMatch reteOaire:isProvidedBy .
+
+openAire:relOrganizationId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relOrganizationId"@en ;
+    skos:definition "Linked OpenAIRE Organization ID operating a DataSource or participating in a Project."@en ;
+    rdfs:range xsd:string .
+
+openAire:size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "size"@en ;
+    skos:definition "Dataset size descriptor string."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:size .
+
+openAire:version a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version"@en ;
+    skos:definition "Dataset or software version label."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:version, pulse:version .
+
+openAire:formats a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "formats"@en ;
+    skos:definition "Media types or file formats of a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:format .
+
+openAire:coverages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "coverages"@en ;
+    skos:definition "Temporal or spatial coverage strings on a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:coverage .
+
+openAire:sources a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sources"@en ;
+    skos:definition "dc:source bibliographic provenance strings on a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:source .
+
+openAire:geolocation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "geolocation"@en ;
+    skos:definition "GeoLocation entries ({point, box, place}) on a Dataset."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:GeoLocation ;
+    skos:exactMatch reteOaire:hasGeoLocation .
+
+openAire:point a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "point"@en ;
+    skos:definition "Longitude/latitude point coordinate string on GeoLocation."@en ;
+    rdfs:domain openAire:GeoLocation ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:point .
+
+openAire:box a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "box"@en ;
+    skos:definition "Bounding-box coordinate string on GeoLocation."@en ;
+    rdfs:domain openAire:GeoLocation ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:box .
+
+openAire:place a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "place"@en ;
+    skos:definition "Place name string on GeoLocation."@en ;
+    rdfs:domain openAire:GeoLocation ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:place .
+
+openAire:codeRepositoryUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "codeRepositoryUrl"@en ;
+    skos:definition "Source-code repository URL (e.g. GitHub/GitLab repository) of an OpenAIRE Software product."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:codeRepository ;
+    skos:exactMatch reteOaire:codeRepositoryUrl .
+
+openAire:programmingLanguage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "programmingLanguage"@en ;
+    skos:definition "Programming language of an OpenAIRE Software product."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:programmingLanguage ;
+    skos:exactMatch reteOaire:programmingLanguage .
+
+openAire:documentationUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "documentationUrl"@en ;
+    skos:definition "Documentation webpage URL(s) of an OpenAIRE Software product."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:documentationUrl .
+
+openAire:tool a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tool"@en ;
+    skos:definition "Execution or authoring tool recorded on an OtherResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:tool .
+
+openAire:contactPerson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contactPerson"@en ;
+    skos:definition "Contact person strings on an OtherResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:contactPerson .
+
+openAire:contactGroup a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contactGroup"@en ;
+    skos:definition "Contact group strings on an OtherResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:contactGroup .
+
+# --- Organization, Project, DataSource, Community, Person & Relationship Properties ---
+
+openAire:legalName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "legalName"@en ;
+    skos:definition "Official registered legal name of an OpenAIRE Organization."@en ;
+    rdfs:domain openAire:Organization ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch reteOaire:legalName .
+
+openAire:legalShortName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "legalShortName"@en ;
+    skos:definition "Short name or acronym of an OpenAIRE Organization."@en ;
+    rdfs:domain openAire:Organization ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:legalShortName .
+
+openAire:alternativeNames a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "alternativeNames"@en ;
+    skos:definition "Alternate names or translations of an Organization or Person."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:altLabel ;
+    skos:exactMatch reteOaire:alternativeName .
+
+openAire:websiteUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "websiteUrl"@en ;
+    skos:definition "Official homepage URL of an Organization, Project, or DataSource."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteOaire:websiteUrl .
+
+openAire:acronym a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "acronym"@en ;
+    skos:definition "Short project acronym on Project or community acronym on Community."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:acronym .
+
+openAire:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Full grant project title on an OpenAIRE Project."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name ;
+    skos:exactMatch reteOaire:title .
+
+openAire:callIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "callIdentifier"@en ;
+    skos:definition "Funder call-for-proposals identifier on a Project."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:callIdentifier .
+
+openAire:keywords a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keywords"@en ;
+    skos:definition "Project subject keywords string or array."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:keyword ;
+    skos:closeMatch pulse:keyword .
+
+openAire:summary a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "summary"@en ;
+    skos:definition "Executive abstract/summary of a Project."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:abstract, schema:description ;
+    skos:exactMatch reteOaire:summary .
+
+openAire:startDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "startDate"@en ;
+    skos:definition "ISO start date ('YYYY-MM-DD') of a Project."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:startDate ;
+    skos:closeMatch time:hasBeginning .
+
+openAire:endDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "endDate"@en ;
+    skos:definition "ISO end date ('YYYY-MM-DD') of a Project."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:endDate ;
+    skos:closeMatch time:hasEnd .
+
+openAire:openAccessMandateForPublications a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openAccessMandateForPublications"@en ;
+    skos:definition "Whether the Project grant carries an open-access mandate for publications."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOaire:openAccessMandateForPublications .
+
+openAire:openAccessMandateForDataset a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openAccessMandateForDataset"@en ;
+    skos:definition "Whether the Project grant carries an open-data mandate for datasets."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOaire:openAccessMandateForDataset .
+
+openAire:fundings a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "fundings"@en ;
+    skos:definition "Funding agency and fundingStream descriptors on a Project."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range openAire:Funding ;
+    skos:exactMatch reteOaire:hasFunding .
+
+openAire:fundingStream a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "fundingStream"@en ;
+    skos:definition "FundingStream object ({id, description}) on a Funding entry."@en ;
+    rdfs:domain openAire:Funding ;
+    rdfs:range openAire:FundingStream ;
+    skos:exactMatch reteOaire:hasFundingStream .
+
+openAire:shortName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "shortName"@en ;
+    skos:definition "Short funder acronym (e.g. 'EC', 'SNSF', 'NSF') on Funding."@en ;
+    rdfs:domain openAire:Funding ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:funderShortName .
+
+openAire:jurisdiction a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "jurisdiction"@en ;
+    skos:definition "Funder jurisdiction code (e.g. 'EU', 'CH', 'US') on Funding."@en ;
+    rdfs:domain openAire:Funding ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:jurisdiction .
+
+openAire:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Description text on Community, FundingStream, or H2020Programme."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+openAire:granted a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "granted"@en ;
+    skos:definition "Financial grant summary ({currency, fundedAmount, totalCost}) on a Project."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range openAire:Granted ;
+    skos:exactMatch reteOaire:hasGrant .
+
+openAire:currency a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "currency"@en ;
+    skos:definition "ISO 4217 currency code (e.g. 'EUR', 'CHF') on Granted."@en ;
+    rdfs:domain openAire:Granted ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:currency .
+
+openAire:fundedAmount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fundedAmount"@en ;
+    skos:definition "Awarded grant funding amount on Granted."@en ;
+    rdfs:domain openAire:Granted ;
+    rdfs:range xsd:double ;
+    skos:exactMatch reteOaire:fundedAmount .
+
+openAire:totalCost a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "totalCost"@en ;
+    skos:definition "Total project budget cost on Granted."@en ;
+    rdfs:domain openAire:Granted ;
+    rdfs:range xsd:double ;
+    skos:exactMatch reteOaire:totalCost .
+
+openAire:h2020Programmes a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "h2020Programmes"@en ;
+    skos:definition "Horizon 2020 programme classifications on a Project."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range openAire:H2020Programme ;
+    skos:exactMatch reteOaire:hasH2020Programme .
+
+openAire:officialName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "officialName"@en ;
+    skos:definition "Official registered name of a DataSource."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch reteOaire:officialName .
+
+openAire:englishName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "englishName"@en ;
+    skos:definition "English display name of a DataSource."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:englishName .
+
+openAire:openaireCompatibility a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openaireCompatibility"@en ;
+    skos:definition "OpenAIRE Guidelines compliance level of a DataSource (e.g. 'OpenAIRE 4.0', 'driver')."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:openaireCompatibility .
+
+openAire:dataSourceTypeName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dataSourceTypeName"@en ;
+    skos:definition "Controlled DataSource category label (e.g. 'Institutional Repository', 'Data Archive', 'Journal')."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:dataSourceType .
+
+openAire:logoUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "logoUrl"@en ;
+    skos:definition "Logo URL of a DataSource."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image ;
+    skos:exactMatch reteOaire:logoUrl .
+
+openAire:contentTypes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contentTypes"@en ;
+    skos:definition "Content types hosted by a DataSource."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:contentType .
+
+openAire:versioning a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "versioning"@en ;
+    skos:definition "Whether a DataSource supports record versioning."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOaire:versioning .
+
+openAire:odLanguages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "odLanguages"@en ;
+    skos:definition "Languages of content hosted by a DataSource."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:string .
+
+openAire:pidSystems a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pidSystems"@en ;
+    skos:definition "Persistent identifier schemes minted or supported by a DataSource."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:pidSystem .
+
+openAire:journal a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "journal"@en ;
+    skos:definition "Embedded Container descriptor on a journal-type DataSource."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range openAire:Container ;
+    skos:exactMatch reteOaire:journal .
+
+openAire:zenodoCommunity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "zenodoCommunity"@en ;
+    skos:definition "Linked Zenodo community slug or URL on an OpenAIRE Community."@en ;
+    rdfs:domain openAire:Community ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:zenodoCommunity .
+
+openAire:givenName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "givenName"@en ;
+    skos:definition "Given name of a disambiguated OpenAIRE Person."@en ;
+    rdfs:domain openAire:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:givenName ;
+    skos:exactMatch reteOaire:givenName .
+
+openAire:familyName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "familyName"@en ;
+    skos:definition "Family name of a disambiguated OpenAIRE Person."@en ;
+    rdfs:domain openAire:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:familyName ;
+    skos:exactMatch reteOaire:familyName .
+
+openAire:biography a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "biography"@en ;
+    skos:definition "Researcher biography on an OpenAIRE Person."@en ;
+    rdfs:domain openAire:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:biography, pulse:biography .
+
+openAire:consent a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "consent"@en ;
+    skos:definition "Profile visibility consent flag on an OpenAIRE Person."@en ;
+    rdfs:domain openAire:Person ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOaire:consent .
+
+openAire:provenance a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "provenance"@en ;
+    skos:definition "Provenance object ({provenance, trust}) or provenance method string ('harvested', 'inferred', 'sysimport:crosswalk')."@en ;
+    rdfs:range openAire:Provenance ;
+    skos:closeMatch reteOaire:provenance .
+
+openAire:trust a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "trust"@en ;
+    skos:definition "OpenAIRE confidence weight string ('0.0'..'1.0') inside Provenance."@en ;
+    rdfs:domain openAire:Provenance ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:trust .
+
+openAire:key a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "key"@en ;
+    skos:definition "Target OpenAIRE entity ID inside a KeyValue reference."@en ;
+    rdfs:domain openAire:KeyValue ;
+    rdfs:range xsd:string .
+
+openAire:source a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "Source OpenAIRE entity ID on a Relationship edge."@en ;
+    rdfs:domain openAire:Relationship ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOaire:relSource .
+
+openAire:target a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "target"@en ;
+    skos:definition "Target OpenAIRE entity ID on a Relationship edge."@en ;
+    rdfs:domain openAire:Relationship ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOaire:relTarget .
+
+openAire:relType a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relType"@en ;
+    skos:definition "Nested RelType ({name, type}) on a Relationship edge."@en ;
+    rdfs:domain openAire:Relationship ;
+    rdfs:range openAire:RelType .
+
+openAire:validated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "validated"@en ;
+    skos:definition "Whether a Relationship edge has been validated."@en ;
+    rdfs:domain openAire:Relationship ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOaire:validated .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — OpenAIRE Graph Data Model v11.x & Graph API Wire Schema
+# ---------------------------------------------------------
+# Each member carries skos:notation with the exact wire string emitted by the
+# upstream platform and skos:exactMatch / skos:closeMatch to Open Pulse and
+# community vocabularies where applicable.
+
+openAire:ProductTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAIRE Research Product Type Enumeration"@en ;
+    skos:definition "Four top-level OpenAIRE ResearchProduct type discriminators."@en ;
+    skos:closeMatch pulse:PublicationTypeEnumeration .
+
+openAire:product_publication a openAire:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "publication"@en ;
+    skos:notation "publication" ;
+    skos:definition "Textual scholarly publication (article, conference paper, book, thesis, preprint, report)."@en ;
+    skos:closeMatch pulse:JournalArticle .
+
+openAire:product_dataset a openAire:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dataset"@en ;
+    skos:notation "dataset" ;
+    skos:definition "Research dataset deposit."@en ;
+    skos:exactMatch pulse:DatasetPublication .
+
+openAire:product_software a openAire:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "software"@en ;
+    skos:notation "software" ;
+    skos:definition "Research software deposit or source-code release."@en ;
+    skos:exactMatch pulse:SoftwarePublication .
+
+openAire:product_other a openAire:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:definition "Other research output (workflow, protocol, patent, method)."@en ;
+    skos:exactMatch pulse:OtherPublicationType .
+
+openAire:AccessRightCodeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAIRE COAR Access Right Code Enumeration"@en ;
+    skos:definition "COAR Access Rights vocabulary codes used in openAire:bestAccessRight.code and openAire:accessRight.code."@en ;
+    skos:exactMatch pulse:AccessRightEnumeration, reteOaire:AccessRightValue .
+
+openAire:access_c_abf2 a openAire:AccessRightCodeEnumeration, skos:Concept ;
+    skos:prefLabel "open access (c_abf2)"@en ;
+    skos:notation "c_abf2" ;
+    skos:definition "COAR Open Access (OPEN)."@en ;
+    skos:exactMatch pulse:OpenAccess, coar-access:c_abf2, reteOaire:access-open .
+
+openAire:access_c_f1cf a openAire:AccessRightCodeEnumeration, skos:Concept ;
+    skos:prefLabel "embargoed access (c_f1cf)"@en ;
+    skos:notation "c_f1cf" ;
+    skos:definition "COAR Embargoed Access (EMBARGO)."@en ;
+    skos:exactMatch pulse:EmbargoedAccess, coar-access:c_f1cf, reteOaire:access-embargoed .
+
+openAire:access_c_16ec a openAire:AccessRightCodeEnumeration, skos:Concept ;
+    skos:prefLabel "restricted access (c_16ec)"@en ;
+    skos:notation "c_16ec" ;
+    skos:definition "COAR Restricted Access (RESTRICTED)."@en ;
+    skos:exactMatch pulse:RestrictedAccess, coar-access:c_16ec, reteOaire:access-restricted .
+
+openAire:access_c_14cb a openAire:AccessRightCodeEnumeration, skos:Concept ;
+    skos:prefLabel "closed access (c_14cb)"@en ;
+    skos:notation "c_14cb" ;
+    skos:definition "COAR Metadata Only / Closed Access (CLOSED)."@en ;
+    skos:exactMatch pulse:ClosedAccess, reteOaire:access-closed ;
+    skos:closeMatch coar-access:c_14cb .
+
+openAire:OpenAccessColorEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAIRE Open-Access Colour Enumeration"@en ;
+    skos:definition "Wire values of openAire:openAccessColor and openAire:openAccessRoute."@en ;
+    skos:exactMatch reteOaire:OpenAccessColour .
+
+openAire:oa_color_gold a openAire:OpenAccessColorEnumeration, skos:Concept ;
+    skos:prefLabel "gold"@en ;
+    skos:notation "gold" ;
+    skos:definition "Published in a fully open-access journal."@en ;
+    skos:exactMatch reteOaire:oa-gold ;
+    skos:closeMatch pulse:OpenAccess .
+
+openAire:oa_color_green a openAire:OpenAccessColorEnumeration, skos:Concept ;
+    skos:prefLabel "green"@en ;
+    skos:notation "green" ;
+    skos:definition "Self-archived open-access copy in a repository."@en ;
+    skos:exactMatch reteOaire:oa-green ;
+    skos:closeMatch pulse:OpenAccess .
+
+openAire:oa_color_hybrid a openAire:OpenAccessColorEnumeration, skos:Concept ;
+    skos:prefLabel "hybrid"@en ;
+    skos:notation "hybrid" ;
+    skos:definition "Openly licensed article in a subscription journal."@en ;
+    skos:exactMatch reteOaire:oa-hybrid ;
+    skos:closeMatch pulse:OpenAccess .
+
+openAire:oa_color_bronze a openAire:OpenAccessColorEnumeration, skos:Concept ;
+    skos:prefLabel "bronze"@en ;
+    skos:notation "bronze" ;
+    skos:definition "Free to read at publisher without an explicit open license."@en ;
+    skos:exactMatch reteOaire:oa-bronze ;
+    skos:closeMatch pulse:OpenAccess .
+
+openAire:oa_color_diamond a openAire:OpenAccessColorEnumeration, skos:Concept ;
+    skos:prefLabel "diamond"@en ;
+    skos:notation "diamond" ;
+    skos:definition "Published in a zero-APC full open-access journal."@en ;
+    skos:exactMatch reteOaire:oa-diamond ;
+    skos:closeMatch pulse:OpenAccess .
+
+openAire:ImpactClassEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAIRE BIP! Impact Class Enumeration"@en ;
+    skos:definition "Five-tier percentile impact classes on citationClass, influenceClass, popularityClass, and impulseClass."@en .
+
+openAire:impact_C1 a openAire:ImpactClassEnumeration, skos:Concept ;
+    skos:prefLabel "C1"@en ;
+    skos:notation "C1" ;
+    skos:definition "Top 0.01% impact tier."@en .
+
+openAire:impact_C2 a openAire:ImpactClassEnumeration, skos:Concept ;
+    skos:prefLabel "C2"@en ;
+    skos:notation "C2" ;
+    skos:definition "Top 0.1% impact tier."@en .
+
+openAire:impact_C3 a openAire:ImpactClassEnumeration, skos:Concept ;
+    skos:prefLabel "C3"@en ;
+    skos:notation "C3" ;
+    skos:definition "Top 1% impact tier."@en .
+
+openAire:impact_C4 a openAire:ImpactClassEnumeration, skos:Concept ;
+    skos:prefLabel "C4"@en ;
+    skos:notation "C4" ;
+    skos:definition "Top 10% impact tier."@en .
+
+openAire:impact_C5 a openAire:ImpactClassEnumeration, skos:Concept ;
+    skos:prefLabel "C5"@en ;
+    skos:notation "C5" ;
+    skos:definition "Bottom 90% baseline impact tier."@en .
+
+openAire:PidSchemeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAIRE PID Scheme Enumeration"@en ;
+    skos:definition "Lowercase persistent-identifier scheme tokens in openAire:pids[].scheme."@en ;
+    skos:exactMatch reteOaire:PidScheme ;
+    skos:closeMatch pulse:IdentifierSchemeEnumeration .
+
+openAire:pid_doi a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "doi"@en ;
+    skos:notation "doi" ;
+    skos:definition "Digital Object Identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-doi .
+
+openAire:pid_orcid a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "orcid"@en ;
+    skos:notation "orcid" ;
+    skos:definition "ORCID researcher identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-orcid .
+
+openAire:pid_ror a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "ror"@en ;
+    skos:notation "ror" ;
+    skos:definition "Research Organization Registry identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-ror .
+
+openAire:pid_grid a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "grid"@en ;
+    skos:notation "grid" ;
+    skos:definition "Global Research Identifier Database code."@en ;
+    skos:exactMatch reteOaire:pidscheme-grid, pulse:GRID .
+
+openAire:pid_isni a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "isni"@en ;
+    skos:notation "isni" ;
+    skos:definition "International Standard Name Identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-isni, pulse:ISNI .
+
+openAire:pid_pmid a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "pmid"@en ;
+    skos:notation "pmid" ;
+    skos:definition "PubMed identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-pmid, pulse:PMID .
+
+openAire:pid_pmc a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "pmc"@en ;
+    skos:notation "pmc" ;
+    skos:definition "PubMed Central identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-pmc .
+
+openAire:pid_handle a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "handle"@en ;
+    skos:notation "handle" ;
+    skos:definition "Handle.Net identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-handle .
+
+openAire:pid_arxiv a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "arxiv"@en ;
+    skos:notation "arxiv" ;
+    skos:definition "arXiv preprint identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-arxiv, pulse:arXiv .
+
+openAire:pid_issn a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "issn"@en ;
+    skos:notation "issn" ;
+    skos:definition "International Standard Serial Number."@en ;
+    skos:exactMatch reteOaire:pidscheme-issn, pulse:ISSN .
+
+openAire:pid_isbn a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "isbn"@en ;
+    skos:notation "isbn" ;
+    skos:definition "International Standard Book Number."@en ;
+    skos:exactMatch pulse:ISBN .
+
+openAire:pid_fundref a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "fundref"@en ;
+    skos:notation "fundref" ;
+    skos:definition "Crossref Funder Registry identifier."@en ;
+    skos:exactMatch reteOaire:pidscheme-fundref .
+
+openAire:pid_swhid a openAire:PidSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "swhid"@en ;
+    skos:notation "swhid" ;
+    skos:definition "Software Heritage persistent identifier."@en ;
+    skos:exactMatch pulse:SWHID .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — OpenAIRE Graph Data Model v11.x & Graph API Wire Schema
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, devoid of sh:minCount) so raw
+# upstream payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/openaire#"}}
+# validate directly with zero key renaming.
+
+openAire:ResearchProductShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:ResearchProduct ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE ResearchProduct Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE Graph API /researchProducts and JSONL dump records across all 4 product kinds."@en ;
+    sh:property [ sh:path openAire:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:originalIds ; sh:name "originalIds" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAire:pids ;
+        sh:name "pids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:PidShape
+    ] ;
+    sh:property [ sh:path openAire:mainTitle ; sh:name "mainTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:subTitle ; sh:name "subTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:descriptions ; sh:name "descriptions" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAire:publicationDate ;
+        sh:name "publicationDate" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:embargoEndDate ;
+        sh:name "embargoEndDate" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:dateOfCollection ; sh:name "dateOfCollection" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:lastUpdateTimestamp ; sh:name "lastUpdateTimestamp" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:type ; sh:name "type" ; sh:datatype xsd:string ; sh:in ( "publication" "dataset" "software" "other" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:language ;
+        sh:name "language" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ControlledFieldShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:countries ;
+        sh:name "countries" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ControlledFieldShape
+    ] ;
+    sh:property [
+        sh:path openAire:subjects ;
+        sh:name "subjects" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:SubjectShape
+    ] ;
+    sh:property [
+        sh:path openAire:authors ;
+        sh:name "authors" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:AuthorShape
+    ] ;
+    sh:property [ sh:path openAire:contributors ; sh:name "contributors" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAire:bestAccessRight ;
+        sh:name "bestAccessRight" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:BestAccessRightShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:indicators ;
+        sh:name "indicators" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:IndicatorsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:instances ;
+        sh:name "instances" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:InstanceShape
+    ] ;
+    sh:property [ sh:path openAire:isGreen ; sh:name "isGreen" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:isInDiamondJournal ; sh:name "isInDiamondJournal" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:openAccessColor ; sh:name "openAccessColor" ; sh:datatype xsd:string ; sh:in ( "gold" "green" "hybrid" "bronze" "diamond" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:publiclyFunded ;
+        sh:name "publiclyFunded" ;
+        sh:or (
+            [ sh:datatype xsd:boolean ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:container ;
+        sh:name "container" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ContainerShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:projects ;
+        sh:name "projects" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ProjectShape
+    ] ;
+    sh:property [
+        sh:path openAire:organizations ;
+        sh:name "organizations" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:OrganizationShape
+    ] ;
+    sh:property [
+        sh:path openAire:datasources ;
+        sh:name "datasources" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:DataSourceShape
+    ] ;
+    sh:property [ sh:path openAire:formats ; sh:name "formats" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:coverages ; sh:name "coverages" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:sources ; sh:name "sources" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:size ; sh:name "size" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:version ; sh:name "version" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:geolocation ;
+        sh:name "geolocation" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:GeoLocationShape
+    ] ;
+    sh:property [ sh:path openAire:codeRepositoryUrl ; sh:name "codeRepositoryUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:programmingLanguage ; sh:name "programmingLanguage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:documentationUrl ; sh:name "documentationUrl" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:tool ; sh:name "tool" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:contactPerson ; sh:name "contactPerson" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:contactGroup ; sh:name "contactGroup" ; sh:datatype xsd:string ] .
+
+openAire:PublicationShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Publication ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE Publication records (type='publication')."@en ;
+    sh:node openAire:ResearchProductShape ;
+    sh:property [
+        sh:path openAire:container ;
+        sh:name "container" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ContainerShape ;
+        sh:maxCount 1
+    ] .
+
+openAire:DatasetShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Dataset ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Dataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE Dataset records (type='dataset')."@en ;
+    sh:node openAire:ResearchProductShape ;
+    sh:property [ sh:path openAire:size ; sh:name "size" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:version ; sh:name "version" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:geolocation ;
+        sh:name "geolocation" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:GeoLocationShape
+    ] .
+
+openAire:SoftwareShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Software ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Software Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE Software records (type='software')."@en ;
+    sh:node openAire:ResearchProductShape ;
+    sh:property [ sh:path openAire:codeRepositoryUrl ; sh:name "codeRepositoryUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:programmingLanguage ; sh:name "programmingLanguage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:documentationUrl ; sh:name "documentationUrl" ; sh:datatype xsd:string ] .
+
+openAire:OtherResearchProductShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:OtherResearchProduct ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE OtherResearchProduct Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE OtherResearchProduct records (type='other')."@en ;
+    sh:node openAire:ResearchProductShape ;
+    sh:property [ sh:path openAire:tool ; sh:name "tool" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:contactPerson ; sh:name "contactPerson" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:contactGroup ; sh:name "contactGroup" ; sh:datatype xsd:string ] .
+
+openAire:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Organization ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE /organizations records."@en ;
+    sh:property [ sh:path openAire:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:originalIds ; sh:name "originalIds" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAire:pids ;
+        sh:name "pids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:PidShape
+    ] ;
+    sh:property [ sh:path openAire:legalName ; sh:name "legalName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:legalShortName ; sh:name "legalShortName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:alternativeNames ; sh:name "alternativeNames" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:websiteUrl ; sh:name "websiteUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:country ;
+        sh:name "country" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ControlledFieldShape ;
+        sh:maxCount 1
+    ] .
+
+openAire:ProjectShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Project ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE /projects funded grant records."@en ;
+    sh:property [ sh:path openAire:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:originalIds ; sh:name "originalIds" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAire:pids ;
+        sh:name "pids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:PidShape
+    ] ;
+    sh:property [ sh:path openAire:code ; sh:name "code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:acronym ; sh:name "acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:callIdentifier ; sh:name "callIdentifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:summary ; sh:name "summary" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:startDate ;
+        sh:name "startDate" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:endDate ;
+        sh:name "endDate" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:websiteUrl ; sh:name "websiteUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:openAccessMandateForPublications ; sh:name "openAccessMandateForPublications" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:openAccessMandateForDataset ; sh:name "openAccessMandateForDataset" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:fundings ;
+        sh:name "fundings" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:FundingShape
+    ] ;
+    sh:property [
+        sh:path openAire:granted ;
+        sh:name "granted" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:GrantedShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:h2020Programmes ;
+        sh:name "h2020Programmes" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:H2020ProgrammeShape
+    ] ;
+    sh:property [
+        sh:path openAire:subjects ;
+        sh:name "subjects" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:SubjectShape
+    ] ;
+    sh:property [ sh:path openAire:relOrganizationId ; sh:name "relOrganizationId" ; sh:datatype xsd:string ] .
+
+openAire:DataSourceShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:DataSource ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE DataSource Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE /dataSources repository and journal records."@en ;
+    sh:property [ sh:path openAire:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:originalIds ; sh:name "originalIds" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAire:pids ;
+        sh:name "pids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:PidShape
+    ] ;
+    sh:property [ sh:path openAire:officialName ; sh:name "officialName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:englishName ; sh:name "englishName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:websiteUrl ; sh:name "websiteUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:logoUrl ; sh:name "logoUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:openaireCompatibility ; sh:name "openaireCompatibility" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:dataSourceTypeName ; sh:name "dataSourceTypeName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:versioning ; sh:name "versioning" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:contentTypes ; sh:name "contentTypes" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:odLanguages ; sh:name "odLanguages" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:pidSystems ; sh:name "pidSystems" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAire:subjects ;
+        sh:name "subjects" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:SubjectShape
+    ] ;
+    sh:property [
+        sh:path openAire:journal ;
+        sh:name "journal" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ContainerShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:relOrganizationId ; sh:name "relOrganizationId" ; sh:datatype xsd:string ] .
+
+openAire:CommunityShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Community ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Community Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE research community and infrastructure records."@en ;
+    sh:property [ sh:path openAire:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:acronym ; sh:name "acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:zenodoCommunity ; sh:name "zenodoCommunity" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:subjects ;
+        sh:name "subjects" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:SubjectShape
+    ] .
+
+openAire:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Person ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating disambiguated OpenAIRE Person records."@en ;
+    sh:property [ sh:path openAire:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:givenName ; sh:name "givenName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:familyName ; sh:name "familyName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:alternativeNames ; sh:name "alternativeNames" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:biography ; sh:name "biography" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:consent ; sh:name "consent" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:pids ;
+        sh:name "pids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:PidShape
+    ] .
+
+openAire:AuthorShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Author ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Author Slot Shape"@en ;
+    rdfs:comment "Open SHACL shape validating researchProduct.authors[] slots."@en ;
+    sh:property [ sh:path openAire:fullName ; sh:name "fullName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:surname ; sh:name "surname" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:rank ; sh:name "rank" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:pid ;
+        sh:name "pid" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:PidShape ;
+        sh:maxCount 1
+    ] .
+
+openAire:InstanceShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Instance ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Instance Shape"@en ;
+    rdfs:comment "Open SHACL shape validating researchProduct.instances[] hosting items."@en ;
+    sh:property [ sh:path openAire:urls ; sh:name "urls" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAire:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:publicationDate ;
+        sh:name "publicationDate" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:refereed ; sh:name "refereed" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:accessRight ;
+        sh:name "accessRight" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:BestAccessRightShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:pids ;
+        sh:name "pids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:PidShape
+    ] ;
+    sh:property [
+        sh:path openAire:alternateIdentifiers ;
+        sh:name "alternateIdentifiers" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:PidShape
+    ] ;
+    sh:property [
+        sh:path openAire:hostedBy ;
+        sh:name "hostedBy" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:KeyValueShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:collectedFrom ;
+        sh:name "collectedFrom" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:KeyValueShape ;
+        sh:maxCount 1
+    ] .
+
+openAire:PidShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Pid ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Pid Shape"@en ;
+    rdfs:comment "Open SHACL shape validating {scheme, value} persistent identifier objects."@en ;
+    sh:property [ sh:path openAire:scheme ; sh:name "scheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAire:SubjectShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Subject ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Subject Shape"@en ;
+    rdfs:comment "Open SHACL shape validating subjects[] items."@en ;
+    sh:property [
+        sh:path openAire:subject ;
+        sh:name "subject" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ControlledFieldShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:scheme ; sh:name "scheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:provenance ;
+        sh:name "provenance" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ProvenanceShape ;
+        sh:maxCount 1
+    ] .
+
+openAire:BestAccessRightShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:BestAccessRight ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE BestAccessRight Shape"@en ;
+    rdfs:comment "Open SHACL shape validating bestAccessRight and instance.accessRight objects."@en ;
+    sh:property [ sh:path openAire:code ; sh:name "code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:scheme ; sh:name "scheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:openAccessRoute ; sh:name "openAccessRoute" ; sh:datatype xsd:string ; sh:in ( "gold" "green" "hybrid" "bronze" "diamond" ) ; sh:maxCount 1 ] .
+
+openAire:IndicatorsShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Indicators ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Indicators Shape"@en ;
+    rdfs:comment "Open SHACL shape validating researchProduct.indicators."@en ;
+    sh:property [
+        sh:path openAire:citationImpact ;
+        sh:name "citationImpact" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:MeasureShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:usageCounts ;
+        sh:name "usageCounts" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:MeasureShape ;
+        sh:maxCount 1
+    ] .
+
+openAire:MeasureShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Measure ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Measure Shape"@en ;
+    rdfs:comment "Open SHACL shape validating BIP! citationImpact and usageCounts blocks."@en ;
+    sh:property [
+        sh:path openAire:citationCount ;
+        sh:name "citationCount" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:citationClass ; sh:name "citationClass" ; sh:datatype xsd:string ; sh:in ( "C1" "C2" "C3" "C4" "C5" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:influence ;
+        sh:name "influence" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:influenceClass ; sh:name "influenceClass" ; sh:datatype xsd:string ; sh:in ( "C1" "C2" "C3" "C4" "C5" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:popularity ;
+        sh:name "popularity" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:popularityClass ; sh:name "popularityClass" ; sh:datatype xsd:string ; sh:in ( "C1" "C2" "C3" "C4" "C5" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:impulse ;
+        sh:name "impulse" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:impulseClass ; sh:name "impulseClass" ; sh:datatype xsd:string ; sh:in ( "C1" "C2" "C3" "C4" "C5" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:downloads ; sh:name "downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:views ; sh:name "views" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+openAire:ContainerShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Container ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Container Shape"@en ;
+    rdfs:comment "Open SHACL shape validating publication.container and dataSource.journal objects."@en ;
+    sh:property [ sh:path openAire:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:issnPrinted ; sh:name "issnPrinted" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:issnOnline ; sh:name "issnOnline" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:issnLinking ; sh:name "issnLinking" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:vol ; sh:name "vol" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:iss ; sh:name "iss" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:sp ; sh:name "sp" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:ep ; sh:name "ep" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:edition ; sh:name "edition" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:conferencePlace ; sh:name "conferencePlace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:conferenceDate ; sh:name "conferenceDate" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAire:GeoLocationShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:GeoLocation ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE GeoLocation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating dataset.geolocation[] items."@en ;
+    sh:property [ sh:path openAire:point ; sh:name "point" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:box ; sh:name "box" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:place ; sh:name "place" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAire:FundingShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Funding ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Funding Shape"@en ;
+    rdfs:comment "Open SHACL shape validating project.fundings[] items."@en ;
+    sh:property [ sh:path openAire:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:shortName ; sh:name "shortName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:jurisdiction ; sh:name "jurisdiction" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:fundingStream ;
+        sh:name "fundingStream" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:FundingStreamShape ;
+        sh:maxCount 1
+    ] .
+
+openAire:FundingStreamShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:FundingStream ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE FundingStream Shape"@en ;
+    rdfs:comment "Open SHACL shape validating funding.fundingStream objects."@en ;
+    sh:property [ sh:path openAire:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAire:GrantedShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Granted ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Granted Amount Shape"@en ;
+    rdfs:comment "Open SHACL shape validating project.granted financial blocks."@en ;
+    sh:property [ sh:path openAire:currency ; sh:name "currency" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:fundedAmount ;
+        sh:name "fundedAmount" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:totalCost ;
+        sh:name "totalCost" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+openAire:H2020ProgrammeShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:H2020Programme ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE H2020Programme Shape"@en ;
+    rdfs:comment "Open SHACL shape validating project.h2020Programmes[] items."@en ;
+    sh:property [ sh:path openAire:code ; sh:name "code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAire:ControlledFieldShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:ControlledField ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE ControlledField Shape"@en ;
+    rdfs:comment "Open SHACL shape validating {code, label, scheme, value} controlled value objects."@en ;
+    sh:property [ sh:path openAire:code ; sh:name "code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:scheme ; sh:name "scheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:provenance ;
+        sh:name "provenance" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ProvenanceShape ;
+        sh:maxCount 1
+    ] .
+
+openAire:ProvenanceShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Provenance ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Provenance Shape"@en ;
+    rdfs:comment "Open SHACL shape validating {provenance, trust} blocks."@en ;
+    sh:property [ sh:path openAire:provenance ; sh:name "provenance" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:trust ; sh:name "trust" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAire:KeyValueShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:KeyValue ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE KeyValue Reference Shape"@en ;
+    rdfs:comment "Open SHACL shape validating {key, value} entity references (hostedBy, collectedFrom)."@en ;
+    sh:property [ sh:path openAire:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAire:RelationshipShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:Relationship ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE Relationship Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OpenAIRE Graph inter-entity relationship records."@en ;
+    sh:property [ sh:path openAire:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:target ; sh:name "target" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAire:relType ;
+        sh:name "relType" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:RelTypeShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAire:provenance ;
+        sh:name "provenance" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAire:ProvenanceShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAire:validated ; sh:name "validated" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+openAire:RelTypeShape
+    a sh:NodeShape ;
+    sh:targetClass openAire:RelType ;
+    sh:closed false ;
+    rdfs:label "OpenAIRE RelType Shape"@en ;
+    rdfs:comment "Open SHACL shape validating relationship.relType ({name, type})."@en ;
+    sh:property [ sh:path openAire:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAire:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

@@ -1,0 +1,1079 @@
+@prefix orkg: <https://openpulse.science/ontology/platforms/orkg#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix orkgOnt: <http://orkg.org/orkg/ontology#> .
+@prefix orkgClass: <http://orkg.org/orkg/class/> .
+@prefix orkgPred: <http://orkg.org/orkg/predicate/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Open Research Knowledge Graph (ORKG REST v2 & RDF)
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/orkg#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Open Research Knowledge Graph (ORKG)" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim Open Research Knowledge Graph (ORKG REST API v2 and RDF dump http://orkg.org/orkg/ontology#, http://orkg.org/orkg/class/, http://orkg.org/orkg/predicate/) entities and JSON wire keys for papers, structured contributions, comparisons, reviews, smart reviews, literature lists, visualizations, SHACL-like templates, research fields, problems, resources, predicates, literals, reified statements, observatories, and organizations." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://orkg.org/>, <https://orkg.org/api/>, <http://orkg.org/orkg/ontology#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES — Core ORKG Graph Primitives & Content Types
+# ---------------------------------------------------------
+
+orkg:Resource a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Resource"@en ;
+    skos:definition "Base graph node resource in ORKG returned by GET /api/resources/{id} (identified by an R-prefixed ID such as 'R12345' and dynamically typed via classes[])."@en ;
+    skos:exactMatch orkgOnt:Resource .
+
+orkg:Predicate a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Predicate"@en ;
+    skos:definition "Property/predicate resource in ORKG returned by GET /api/predicates/{id} (identified by a P-prefixed ID such as 'P32' under http://orkg.org/orkg/predicate/)."@en ;
+    skos:exactMatch orkgOnt:Predicate .
+
+orkg:Literal a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Literal"@en ;
+    skos:definition "Typed scalar literal value node in ORKG returned by GET /api/literals/{id} (identified by an L-prefixed ID such as 'L987' with lexical label and datatype)."@en ;
+    skos:exactMatch orkgOnt:Literal .
+
+orkg:OrkgClass a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Class"@en ;
+    skos:definition "Class descriptor resource in ORKG returned by GET /api/classes/{id} (under http://orkg.org/orkg/class/ or https://orkg.org/class/)."@en ;
+    skos:exactMatch orkgOnt:Class .
+
+orkg:Statement a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Statement"@en ;
+    skos:definition "Reified directed triple edge in ORKG returned by GET /api/statements/{id} (identified by an S-prefixed ID linking subject Resource, predicate Predicate, and object Resource or Literal)."@en ;
+    skos:exactMatch orkgOnt:Statement .
+
+orkg:Paper a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Paper"@en ;
+    skos:definition "Scholarly paper resource returned by ORKG REST API v2 GET /api/papers/{id} and typed Paper in ORKG RDF dumps."@en ;
+    rdfs:subClassOf orkg:Resource, schema:ScholarlyArticle, pulse:Deposit ;
+    skos:exactMatch orkgClass:Paper, <https://orkg.org/class/Paper> .
+
+orkg:Contribution a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Contribution"@en ;
+    skos:definition "Machine-actionable scientific research contribution of an ORKG Paper describing addressed problems, methods, datasets, models, and results."@en ;
+    rdfs:subClassOf orkg:Resource, schema:CreativeWork ;
+    skos:exactMatch orkgClass:Contribution, <https://orkg.org/class/Contribution> ;
+    skos:editorialNote "TRAP: orkg:Contribution is a scientific research contribution of a Paper, NEVER an Open Pulse git commit pulse:Contribution!"@en .
+
+orkg:Comparison a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Comparison"@en ;
+    skos:definition "Structured tabular comparison across multiple ORKG Contributions returned by GET /api/comparisons/{id} (optionally versioned with its own DOI)."@en ;
+    rdfs:subClassOf orkg:Resource, schema:CreativeWork ;
+    skos:exactMatch orkgClass:Comparison, <https://orkg.org/class/ComparisonPublished> .
+
+orkg:Review a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Review"@en ;
+    skos:definition "Published living review article resource in ORKG synthesizing structured graph entities."@en ;
+    rdfs:subClassOf orkg:Resource, schema:ScholarlyArticle ;
+    skos:closeMatch orkgClass:SmartReviewPublished .
+
+orkg:SmartReview a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Smart Review"@en ;
+    skos:definition "Dynamic ORKG Smart Review document returned by GET /api/smart-reviews/{id}, embedding live comparisons, visualizations, and ontology tables inside narrative sections."@en ;
+    rdfs:subClassOf orkg:Review ;
+    skos:exactMatch orkgClass:SmartReview .
+
+orkg:LiteratureList a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Literature List"@en ;
+    skos:definition "Curated, versionable bibliography and reading list returned by GET /api/literature-lists/{id}."@en ;
+    rdfs:subClassOf orkg:Resource, pulse:Collection ;
+    skos:exactMatch orkgClass:LiteratureList .
+
+orkg:Visualization a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Visualization"@en ;
+    skos:definition "Interactive chart or visual representation derived from an ORKG Comparison and returned by GET /api/visualizations/{id}."@en ;
+    rdfs:subClassOf orkg:Resource, schema:CreativeWork ;
+    skos:exactMatch orkgClass:Visualization .
+
+orkg:Template a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Template"@en ;
+    skos:definition "Reusable contribution shape template (NodeShape) returned by GET /api/templates/{id} defining target_class, formatted_label, and property constraints."@en ;
+    rdfs:subClassOf orkg:Resource ;
+    skos:exactMatch orkgClass:NodeShape .
+
+orkg:ResearchField a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Research Field"@en ;
+    skos:definition "Taxonomic discipline node in the ORKG Research Fields hierarchy (rooted at R11)."@en ;
+    rdfs:subClassOf orkg:Resource, skos:Concept ;
+    skos:exactMatch orkgClass:ResearchField, <https://orkg.org/class/ResearchField> ;
+    skos:closeMatch pulse:DisciplineEnumeration .
+
+orkg:Problem a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Research Problem"@en ;
+    skos:definition "Scientific or engineering research problem investigated by one or more ORKG Contributions."@en ;
+    rdfs:subClassOf orkg:Resource, skos:Concept ;
+    skos:exactMatch orkgClass:Problem, <https://orkg.org/class/Problem> .
+
+orkg:Observatory a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Observatory"@en ;
+    skos:definition "Domain-specific community curation observatory returned by GET /api/observatories/{id}."@en ;
+    rdfs:subClassOf pulse:Community ;
+    skos:exactMatch orkgOnt:Observatory .
+
+orkg:Organization a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Organization"@en ;
+    skos:definition "Partner institution, research center, conference, or journal organization in ORKG returned by GET /api/organizations/{id}."@en ;
+    rdfs:subClassOf org:Organization, pulse:OrganizationProfile ;
+    skos:exactMatch orkgOnt:Organization .
+
+# --- Nested REST Payload & Domain Contribution Classes (from orkg_uris.txt) ---
+
+orkg:Author a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Author"@en ;
+    skos:definition "Author descriptor returned in authors[] on Paper, Comparison, SmartReview, and LiteratureList."@en ;
+    rdfs:subClassOf schema:Person ;
+    skos:exactMatch orkgClass:Author, <https://orkg.org/class/Author> .
+
+orkg:PublicationInfo a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Publication Info"@en ;
+    skos:definition "Nested publication_info object (published_month, published_year, published_in, url) on Paper, Comparison, SmartReview, and LiteratureList."@en .
+
+orkg:IdentifierMap a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Identifier Map"@en ;
+    skos:definition "Nested dictionary of external persistent identifiers (doi, orcid, wikidata, arxiv, pubmed, isbn, issn) under identifiers."@en .
+
+orkg:SustainableDevelopmentGoal a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Sustainable Development Goal"@en ;
+    skos:definition "UN Sustainable Development Goal (SDG_1..SDG_17) resource reference returned in sdgs[]."@en ;
+    rdfs:subClassOf orkg:Resource, skos:Concept .
+
+orkg:Dataset a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Dataset"@en ;
+    skos:definition "Dataset artifact resource described or evaluated in an ORKG Contribution."@en ;
+    rdfs:subClassOf orkg:Resource, schema:Dataset ;
+    skos:exactMatch <https://orkg.org/class/Dataset> .
+
+orkg:BenchmarkDataset a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Benchmark Dataset"@en ;
+    skos:definition "Standardized benchmark dataset resource used in quantitative ORKG leaderboards and comparisons."@en ;
+    rdfs:subClassOf orkg:Dataset ;
+    skos:exactMatch <https://orkg.org/class/BENCHMARK_DATASET> .
+
+orkg:Method a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Method"@en ;
+    skos:definition "Algorithm, experimental protocol, or methodology resource applied in an ORKG Contribution."@en ;
+    rdfs:subClassOf orkg:Resource, schema:CreativeWork ;
+    skos:exactMatch <https://orkg.org/class/Method> .
+
+orkg:Model a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Model"@en ;
+    skos:definition "Machine-learning, statistical, or theoretical model resource evaluated in an ORKG Contribution."@en ;
+    rdfs:subClassOf orkg:Resource ;
+    skos:exactMatch <https://orkg.org/class/Model> .
+
+orkg:Metric a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Metric"@en ;
+    skos:definition "Quantitative evaluation metric resource (e.g. Accuracy, F1, BLEU, RMSE) in ORKG."@en ;
+    rdfs:subClassOf orkg:Resource, skos:Concept ;
+    skos:exactMatch <https://orkg.org/class/Metric> .
+
+orkg:Software a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Software"@en ;
+    skos:definition "Research software or code artifact resource referenced in an ORKG Contribution."@en ;
+    rdfs:subClassOf orkg:Resource, schema:SoftwareSourceCode ;
+    skos:exactMatch <https://orkg.org/class/Software> .
+
+orkg:Venue a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Venue"@en ;
+    skos:definition "Journal, conference series, or proceedings venue resource in ORKG."@en ;
+    rdfs:subClassOf orkg:Resource ;
+    skos:exactMatch orkgClass:Venue, <https://orkg.org/class/Venue> .
+
+orkg:Section a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORKG Section"@en ;
+    skos:definition "Structured narrative or rhetorical section resource in an ORKG Paper, SmartReview, or LiteratureList."@en ;
+    rdfs:subClassOf orkg:Resource, schema:CreativeWork ;
+    skos:exactMatch <https://orkg.org/class/Section> .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim ORKG REST API v2 & RDF Wire Field Names
+# ---------------------------------------------------------
+
+# --- Core Graph Node & Provenance Metadata ---
+
+orkg:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "ORKG identifier string ('R*' for Resource/Paper/Comparison, 'P*' for Predicate, 'L*' for Literal, 'S*' for Statement, class slug for OrkgClass, or UUID for Observatory/Organization)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId .
+
+orkg:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "label"@en ;
+    skos:definition "Human-readable label of an ORKG Resource, Predicate, Literal, OrkgClass, or SustainableDevelopmentGoal."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf rdfs:label, schema:name .
+
+orkg:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Primary title string on Paper, Comparison, Review, SmartReview, LiteratureList, or Visualization in ORKG REST v2."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name, schema:headline .
+
+orkg:titles a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "titles"@en ;
+    skos:definition "Title or alternative title strings on ORKG Paper payloads."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:headline .
+
+orkg:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Descriptive summary text on Predicate, OrkgClass, Comparison, SmartReview, LiteratureList, Visualization, Template, or Observatory."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+orkg:classes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "classes"@en ;
+    skos:definition "Array of ORKG class ID strings typing a Resource (e.g. ['Paper'], ['Contribution'], ['Comparison'], ['ResearchField'])."@en ;
+    rdfs:range xsd:string .
+
+orkg:shared a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "shared"@en ;
+    skos:definition "Incoming reference count indicating how many ORKG Statements point to this Resource as object."@en ;
+    rdfs:range xsd:integer .
+
+orkg:featured a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "featured"@en ;
+    skos:definition "Boolean flag indicating whether the Resource, Paper, or Comparison is featured on ORKG."@en ;
+    rdfs:range xsd:boolean .
+
+orkg:verified a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "verified"@en ;
+    skos:definition "Boolean flag indicating whether an ORKG curator has verified the Paper or Comparison."@en ;
+    rdfs:range xsd:boolean .
+
+orkg:visibility a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "visibility"@en ;
+    skos:definition "Content visibility state ('DEFAULT', 'FEATURED', 'UNLISTED', 'DELETED') matching VisibilityEnumeration."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:visibility .
+
+orkg:unlisted a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unlisted"@en ;
+    skos:definition "Boolean flag indicating whether the Resource has been unlisted from default public listings."@en ;
+    rdfs:range xsd:boolean .
+
+orkg:unlisted_by a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unlisted_by"@en ;
+    skos:definition "Contributor account UUID that marked the Resource unlisted (nullable)."@en ;
+    rdfs:range xsd:string .
+
+orkg:modifiable a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "modifiable"@en ;
+    skos:definition "Whether the Resource, Predicate, Literal, OrkgClass, or Statement is editable through the API."@en ;
+    rdfs:range xsd:boolean .
+
+orkg:created_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created_at"@en ;
+    skos:definition "ISO-8601 creation timestamp with timezone offset (e.g. '2024-03-15T10:22:01.123+01:00')."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateCreated .
+
+orkg:created_by a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created_by"@en ;
+    skos:definition "UUID of the ORKG user who created the entity ('00000000-0000-0000-0000-000000000000' when anonymous or system-created)."@en ;
+    rdfs:range xsd:string .
+
+orkg:observatory_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "observatory_id"@en ;
+    skos:definition "UUID of the curating ORKG Observatory ('00000000-0000-0000-0000-000000000000' when unassigned)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:memberOfCommunity .
+
+orkg:organization_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "organization_id"@en ;
+    skos:definition "UUID of the affiliated ORKG Organization ('00000000-0000-0000-0000-000000000000' when unassigned)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:sourceOrganization .
+
+orkg:organization_ids a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "organization_ids"@en ;
+    skos:definition "Array of partner Organization UUIDs associated with an Observatory."@en ;
+    rdfs:domain orkg:Observatory ;
+    rdfs:range xsd:string .
+
+orkg:extraction_method a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "extraction_method"@en ;
+    skos:definition "Provenance indicator of how the knowledge was acquired ('UNKNOWN', 'MANUAL', 'AUTOMATIC') matching ExtractionMethodEnumeration."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch orkgOnt:extractionMethod .
+
+orkg:datatype a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "datatype"@en ;
+    skos:definition "XSD or ORKG datatype identifier string on a Literal (e.g. 'xsd:string', 'xsd:integer', 'xsd:decimal', 'xsd:date', 'xsd:anyURI')."@en ;
+    rdfs:domain orkg:Literal ;
+    rdfs:range xsd:string .
+
+orkg:uri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "uri"@en ;
+    skos:definition "External ontology class URI mapped to an OrkgClass (nullable)."@en ;
+    rdfs:domain orkg:OrkgClass ;
+    rdfs:range xsd:string .
+
+# --- Authorship, Publication Info & External Identifiers ---
+
+orkg:authors a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "authors"@en ;
+    skos:definition "Ordered array of Author objects on a Paper, Comparison, Review, SmartReview, LiteratureList, or Visualization."@en ;
+    rdfs:range orkg:Author ;
+    rdfs:subPropertyOf schema:author ;
+    skos:closeMatch orkgPred:P27 .
+
+orkg:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Display name on Author, Observatory, or Organization."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+orkg:homepage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "homepage"@en ;
+    skos:definition "Website URL on Author or Organization."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+orkg:display_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "display_id"@en ;
+    skos:definition "URL-friendly slug handle of an ORKG Observatory or Organization."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:organizationHandle .
+
+orkg:logo_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "logo_id"@en ;
+    skos:definition "Logo image asset identifier on an ORKG Organization."@en ;
+    rdfs:domain orkg:Organization ;
+    rdfs:range xsd:string .
+
+orkg:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Organization category ('GENERAL', 'EVENT', 'CONFERENCE', 'JOURNAL') on Organization, or section type on Section."@en ;
+    rdfs:range xsd:string .
+
+orkg:publication_info a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "publication_info"@en ;
+    skos:definition "Nested PublicationInfo block containing published_month, published_year, published_in, and url."@en ;
+    rdfs:range orkg:PublicationInfo .
+
+orkg:published_month a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "published_month"@en ;
+    skos:definition "Numeric publication month (1..12) in publication_info or on Paper."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch orkgPred:P28 .
+
+orkg:published_year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "published_year"@en ;
+    skos:definition "Four-digit publication year in publication_info or on Paper."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch orkgPred:P29 .
+
+orkg:published_in a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "published_in"@en ;
+    skos:definition "Venue Resource object ({id, label}) or venue title indicating where the Paper was published."@en ;
+    rdfs:range orkg:Venue ;
+    skos:closeMatch orkgPred:HAS_VENUE, schema:publisher .
+
+orkg:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "External landing-page or full-text URL of the Paper or resource."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+orkg:identifiers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "identifiers"@en ;
+    skos:definition "Nested IdentifierMap dictionary of external persistent identifiers (doi, orcid, wikidata, arxiv, pubmed, isbn, issn) on Paper, Comparison, SmartReview, LiteratureList, or Author."@en ;
+    rdfs:range orkg:IdentifierMap ;
+    skos:closeMatch pulse:hasExternalIdentifier .
+
+orkg:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Digital Object Identifier string(s) on IdentifierMap, Paper, or published Comparison."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:doi ;
+    skos:exactMatch pulse:doi, datacite:doi, orkgPred:P26 .
+
+orkg:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcid"@en ;
+    skos:definition "ORCID identifier string(s) in Author.identifiers.orcid."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:orcidIdentifier, datacite:orcid .
+
+orkg:wikidata a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wikidata"@en ;
+    skos:definition "Wikidata entity QID or URI in identifiers.wikidata."@en ;
+    rdfs:range xsd:string .
+
+orkg:arxiv a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "arxiv"@en ;
+    skos:definition "arXiv preprint identifier in identifiers.arxiv."@en ;
+    rdfs:range xsd:string .
+
+orkg:pubmed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pubmed"@en ;
+    skos:definition "PubMed PMID string in identifiers.pubmed."@en ;
+    rdfs:range xsd:string .
+
+orkg:isbn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isbn"@en ;
+    skos:definition "ISBN string in identifiers.isbn."@en ;
+    rdfs:range xsd:string .
+
+orkg:issn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issn"@en ;
+    skos:definition "ISSN string in identifiers.issn."@en ;
+    rdfs:range xsd:string .
+
+# --- Graph Links: Research Fields, Contributions, Reified Statements & SDGs ---
+
+orkg:research_fields a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "research_fields"@en ;
+    skos:definition "Array of ResearchField resource references ({id, label}) classifying a Paper, Comparison, SmartReview, or LiteratureList."@en ;
+    rdfs:range orkg:ResearchField ;
+    skos:exactMatch orkgPred:P30 ;
+    skos:closeMatch pulse:discipline .
+
+orkg:research_field a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "research_field"@en ;
+    skos:definition "Primary ResearchField resource reference ({id, label}) associated with an Observatory."@en ;
+    rdfs:domain orkg:Observatory ;
+    rdfs:range orkg:ResearchField ;
+    skos:closeMatch pulse:discipline .
+
+orkg:contributions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contributions"@en ;
+    skos:definition "Array of Contribution resource references ({id, label}) belonging to a Paper or synthesized by a Comparison."@en ;
+    rdfs:range orkg:Contribution ;
+    skos:exactMatch orkgPred:P31 .
+
+orkg:statements a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "statements"@en ;
+    skos:definition "Reified ORKG Statement triples describing a Paper, Contribution, or subgraph bundle."@en ;
+    rdfs:range orkg:Statement .
+
+orkg:subject a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "subject"@en ;
+    skos:definition "Subject Resource node of an ORKG Statement."@en ;
+    rdfs:domain orkg:Statement ;
+    rdfs:range orkg:Resource ;
+    skos:exactMatch rdf:subject .
+
+orkg:predicate a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "predicate"@en ;
+    skos:definition "Predicate node of an ORKG Statement."@en ;
+    rdfs:domain orkg:Statement ;
+    rdfs:range orkg:Predicate ;
+    skos:exactMatch rdf:predicate .
+
+orkg:object a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "object"@en ;
+    skos:definition "Target Resource or Literal node of an ORKG Statement."@en ;
+    rdfs:domain orkg:Statement ;
+    skos:exactMatch rdf:object .
+
+orkg:index a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "index"@en ;
+    skos:definition "Zero-based list position on ordered ORKG list Statements (nullable)."@en ;
+    rdfs:domain orkg:Statement ;
+    rdfs:range xsd:integer .
+
+orkg:sdgs a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "sdgs"@en ;
+    skos:definition "Array of UN SustainableDevelopmentGoal references ({id, label}) tagged on a Paper, Comparison, SmartReview, LiteratureList, or Observatory."@en ;
+    rdfs:range orkg:SustainableDevelopmentGoal .
+
+# --- Comparison, SmartReview, LiteratureList & Template Specific Keys ---
+
+orkg:versions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "versions"@en ;
+    skos:definition "Version history block (head and published snapshots) on a Comparison, SmartReview, or LiteratureList."@en .
+
+orkg:is_anonymized a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_anonymized"@en ;
+    skos:definition "Whether a Comparison has author identities hidden for double-blind peer review."@en ;
+    rdfs:domain orkg:Comparison ;
+    rdfs:range xsd:boolean .
+
+orkg:visualizations a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "visualizations"@en ;
+    skos:definition "Linked Visualization references attached to a Comparison."@en ;
+    rdfs:domain orkg:Comparison ;
+    rdfs:range orkg:Visualization .
+
+orkg:references a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "references"@en ;
+    skos:definition "BibTeX or plain-text reference entries cited by a Comparison or SmartReview."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:references .
+
+orkg:sections a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "sections"@en ;
+    skos:definition "Ordered Section objects composing a SmartReview or LiteratureList."@en ;
+    rdfs:range orkg:Section .
+
+orkg:acknowledged a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "acknowledged"@en ;
+    skos:definition "Contributor attribution map crediting ORKG curators on a SmartReview or LiteratureList."@en .
+
+orkg:target_class a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "target_class"@en ;
+    skos:definition "Target OrkgClass ({id, label}) constrained by an ORKG Template."@en ;
+    rdfs:domain orkg:Template ;
+    rdfs:range orkg:OrkgClass .
+
+orkg:formatted_label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "formatted_label"@en ;
+    skos:definition "Dynamic label template pattern string (e.g. '{P32}') on an ORKG Template."@en ;
+    rdfs:domain orkg:Template ;
+    rdfs:range xsd:string .
+
+orkg:is_closed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_closed"@en ;
+    skos:definition "Whether an ORKG Template restricts instances exclusively to template-declared properties."@en ;
+    rdfs:domain orkg:Template ;
+    rdfs:range xsd:boolean .
+
+orkg:properties a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "properties"@en ;
+    skos:definition "Array of template property constraint objects on an ORKG Template."@en ;
+    rdfs:domain orkg:Template .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Open Research Knowledge Graph (ORKG)
+# ---------------------------------------------------------
+
+# --- Extraction Method Enumeration ---
+
+orkg:ExtractionMethodEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ORKG Extraction Method Enumeration"@en ;
+    skos:definition "Wire values of orkg:extraction_method on Resource, Predicate, Statement, Paper, and Comparison objects."@en .
+
+orkg:extraction_UNKNOWN a orkg:ExtractionMethodEnumeration, skos:Concept ;
+    skos:prefLabel "UNKNOWN"@en ;
+    skos:notation "UNKNOWN" ;
+    skos:definition "Extraction provenance was not specified when the ORKG entity or statement was created."@en .
+
+orkg:extraction_MANUAL a orkg:ExtractionMethodEnumeration, skos:Concept ;
+    skos:prefLabel "MANUAL"@en ;
+    skos:notation "MANUAL" ;
+    skos:definition "Entity or statement was manually curated by a human contributor or observatory editor."@en .
+
+orkg:extraction_AUTOMATIC a orkg:ExtractionMethodEnumeration, skos:Concept ;
+    skos:prefLabel "AUTOMATIC"@en ;
+    skos:notation "AUTOMATIC" ;
+    skos:definition "Entity or statement was automatically extracted by an NLP/LLM pipeline or automated harvester."@en .
+
+# --- Visibility Enumeration ---
+
+orkg:VisibilityEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ORKG Visibility Enumeration"@en ;
+    skos:definition "Wire values of orkg:visibility on Resource, Paper, Comparison, SmartReview, LiteratureList, Visualization, and Template objects."@en ;
+    skos:closeMatch pulse:VisibilityEnumeration .
+
+orkg:visibility_DEFAULT a orkg:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "DEFAULT"@en ;
+    skos:notation "DEFAULT" ;
+    skos:definition "Standard publicly visible ORKG resource included in search and browse listings."@en ;
+    skos:closeMatch pulse:PublicVisibility .
+
+orkg:visibility_FEATURED a orkg:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "FEATURED"@en ;
+    skos:notation "FEATURED" ;
+    skos:definition "Publicly visible ORKG resource highlighted by editorial curation."@en ;
+    skos:closeMatch pulse:PublicVisibility .
+
+orkg:visibility_UNLISTED a orkg:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "UNLISTED"@en ;
+    skos:notation "UNLISTED" ;
+    skos:definition "Accessible by direct link/ID but hidden from default public ORKG listings."@en .
+
+orkg:visibility_DELETED a orkg:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "DELETED"@en ;
+    skos:notation "DELETED" ;
+    skos:definition "Soft-deleted/tombstoned ORKG resource (e.g. PaperDeleted, ContributionDeleted)."@en ;
+    skos:closeMatch pulse:PrivateVisibility .
+
+# --- Organization Type Enumeration ---
+
+orkg:OrganizationTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ORKG Organization Type Enumeration"@en ;
+    skos:definition "Wire values of orkg:type on ORKG Organization endpoints."@en ;
+    skos:closeMatch pulse:OrganizationTypeEnumeration .
+
+orkg:org_type_GENERAL a orkg:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "GENERAL"@en ;
+    skos:notation "GENERAL" ;
+    skos:definition "University, research institute, or general partner organization."@en ;
+    skos:closeMatch pulse:ResearchInstitution .
+
+orkg:org_type_CONFERENCE a orkg:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "CONFERENCE"@en ;
+    skos:notation "CONFERENCE" ;
+    skos:definition "Academic conference series or conference edition partner."@en ;
+    skos:closeMatch pulse:CommunitySpace .
+
+orkg:org_type_EVENT a orkg:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "EVENT"@en ;
+    skos:notation "EVENT" ;
+    skos:definition "Academic workshop or curation event."@en ;
+    skos:closeMatch pulse:CommunitySpace .
+
+orkg:org_type_JOURNAL a orkg:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "JOURNAL"@en ;
+    skos:notation "JOURNAL" ;
+    skos:definition "Scholarly journal or publisher partner."@en ;
+    skos:exactMatch pulse:Publisher .
+
+# --- Rhetorical Section Class Enumeration ---
+
+orkg:RhetoricalSectionClassEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ORKG Rhetorical Section Class Enumeration"@en ;
+    skos:definition "Rhetorical section class identifiers from https://orkg.org/class/ annotating paper and review sections."@en .
+
+orkg:section_Background a orkg:RhetoricalSectionClassEnumeration, skos:Concept ;
+    skos:prefLabel "Background"@en ; skos:notation "Background" ; skos:definition "Background and motivation section."@en ; skos:exactMatch <https://orkg.org/class/Background> .
+orkg:section_ProblemStatement a orkg:RhetoricalSectionClassEnumeration, skos:Concept ;
+    skos:prefLabel "ProblemStatement"@en ; skos:notation "ProblemStatement" ; skos:definition "Research problem statement section."@en ; skos:exactMatch <https://orkg.org/class/ProblemStatement> .
+orkg:section_RelatedWork a orkg:RhetoricalSectionClassEnumeration, skos:Concept ;
+    skos:prefLabel "RelatedWork"@en ; skos:notation "RelatedWork" ; skos:definition "Related work literature review section."@en ; skos:exactMatch <https://orkg.org/class/RelatedWork> .
+orkg:section_Method a orkg:RhetoricalSectionClassEnumeration, skos:Concept ;
+    skos:prefLabel "Method"@en ; skos:notation "Method" ; skos:definition "Methodology description section."@en ; skos:exactMatch <https://orkg.org/class/Method> .
+orkg:section_Results a orkg:RhetoricalSectionClassEnumeration, skos:Concept ;
+    skos:prefLabel "Results"@en ; skos:notation "Results" ; skos:definition "Experimental results section."@en ; skos:exactMatch <https://orkg.org/class/Results> .
+orkg:section_Discussion a orkg:RhetoricalSectionClassEnumeration, skos:Concept ;
+    skos:prefLabel "Discussion"@en ; skos:notation "Discussion" ; skos:definition "Discussion and analysis section."@en ; skos:exactMatch <https://orkg.org/class/Discussion> .
+orkg:section_Conclusion a orkg:RhetoricalSectionClassEnumeration, skos:Concept ;
+    skos:prefLabel "Conclusion"@en ; skos:notation "Conclusion" ; skos:definition "Conclusion and future work section."@en ; skos:exactMatch <https://orkg.org/class/Conclusion> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Open Research Knowledge Graph (ORKG REST v2 & RDF)
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating
+# verbatim ORKG REST API v2 JSON payloads and RDF graph resources.
+
+orkg:ResourceShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Resource ;
+    sh:closed false ;
+    rdfs:label "ORKG Resource Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /api/resources/{id} payloads and embedded resource summaries."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:classes ; sh:name "classes" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:shared ; sh:name "shared" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:featured ; sh:name "featured" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:verified ; sh:name "verified" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path orkg:visibility ;
+        sh:name "visibility" ;
+        sh:datatype xsd:string ;
+        sh:in ( "DEFAULT" "FEATURED" "UNLISTED" "DELETED" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path orkg:unlisted ; sh:name "unlisted" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:unlisted_by ; sh:name "unlisted_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:modifiable ; sh:name "modifiable" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path orkg:created_at ;
+        sh:name "created_at" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path orkg:created_by ; sh:name "created_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:observatory_id ; sh:name "observatory_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:organization_id ; sh:name "organization_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path orkg:extraction_method ;
+        sh:name "extraction_method" ;
+        sh:datatype xsd:string ;
+        sh:in ( "UNKNOWN" "MANUAL" "AUTOMATIC" ) ;
+        sh:maxCount 1
+    ] .
+
+orkg:PredicateShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Predicate ;
+    sh:closed false ;
+    rdfs:label "ORKG Predicate Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/predicates/{id} payloads."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:modifiable ; sh:name "modifiable" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_by ; sh:name "created_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:extraction_method ; sh:name "extraction_method" ; sh:datatype xsd:string ; sh:in ( "UNKNOWN" "MANUAL" "AUTOMATIC" ) ; sh:maxCount 1 ] .
+
+orkg:LiteralShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Literal ;
+    sh:closed false ;
+    rdfs:label "ORKG Literal Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/literals/{id} payloads."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:datatype ; sh:name "datatype" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:modifiable ; sh:name "modifiable" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_by ; sh:name "created_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orkg:OrkgClassShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:OrkgClass ;
+    sh:closed false ;
+    rdfs:label "ORKG Class Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/classes/{id} payloads."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:uri ; sh:name "uri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:modifiable ; sh:name "modifiable" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_by ; sh:name "created_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:extraction_method ; sh:name "extraction_method" ; sh:datatype xsd:string ; sh:in ( "UNKNOWN" "MANUAL" "AUTOMATIC" ) ; sh:maxCount 1 ] .
+
+orkg:StatementShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Statement ;
+    sh:closed false ;
+    rdfs:label "ORKG Statement Shape"@en ;
+    rdfs:comment "Open SHACL shape validating reified GET /api/statements/{id} triple objects."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path orkg:subject ;
+        sh:name "subject" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node orkg:ResourceShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:predicate ;
+        sh:name "predicate" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node orkg:PredicateShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:object ;
+        sh:name "object" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:or (
+            [ sh:node orkg:ResourceShape ]
+            [ sh:node orkg:LiteralShape ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path orkg:index ; sh:name "index" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:modifiable ; sh:name "modifiable" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_by ; sh:name "created_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:extraction_method ; sh:name "extraction_method" ; sh:datatype xsd:string ; sh:in ( "UNKNOWN" "MANUAL" "AUTOMATIC" ) ; sh:maxCount 1 ] .
+
+orkg:PaperShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Paper ;
+    sh:closed false ;
+    rdfs:label "ORKG Paper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /api/papers/{id} payloads."@en ;
+    sh:node orkg:ResourceShape ;
+    sh:property [ sh:path orkg:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:titles ; sh:name "titles" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:doi ; sh:name "doi" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:published_month ; sh:name "published_month" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 12 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:published_year ; sh:name "published_year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path orkg:published_in ;
+        sh:name "published_in" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:VenueShape ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path orkg:authors ; sh:name "authors" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:AuthorShape ] ;
+    sh:property [ sh:path orkg:publication_info ; sh:name "publication_info" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:PublicationInfoShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:identifiers ; sh:name "identifiers" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:IdentifierMapShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:research_fields ; sh:name "research_fields" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:ResearchFieldShape ] ;
+    sh:property [ sh:path orkg:contributions ; sh:name "contributions" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:ContributionShape ] ;
+    sh:property [ sh:path orkg:statements ; sh:name "statements" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:StatementShape ] ;
+    sh:property [ sh:path orkg:sdgs ; sh:name "sdgs" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:SustainableDevelopmentGoalShape ] .
+
+orkg:ContributionShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Contribution ;
+    sh:closed false ;
+    rdfs:label "ORKG Contribution Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG Contribution resources and references."@en ;
+    sh:node orkg:ResourceShape ;
+    sh:property [ sh:path orkg:statements ; sh:name "statements" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:StatementShape ] .
+
+orkg:ComparisonShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Comparison ;
+    sh:closed false ;
+    rdfs:label "ORKG Comparison Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/comparisons/{id} payloads."@en ;
+    sh:node orkg:ResourceShape ;
+    sh:property [ sh:path orkg:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:doi ; sh:name "doi" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:is_anonymized ; sh:name "is_anonymized" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:references ; sh:name "references" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:authors ; sh:name "authors" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:AuthorShape ] ;
+    sh:property [ sh:path orkg:publication_info ; sh:name "publication_info" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:PublicationInfoShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:identifiers ; sh:name "identifiers" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:IdentifierMapShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:research_fields ; sh:name "research_fields" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:ResearchFieldShape ] ;
+    sh:property [ sh:path orkg:contributions ; sh:name "contributions" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:ContributionShape ] ;
+    sh:property [ sh:path orkg:visualizations ; sh:name "visualizations" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:VisualizationShape ] ;
+    sh:property [ sh:path orkg:sdgs ; sh:name "sdgs" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:SustainableDevelopmentGoalShape ] ;
+    sh:property [ sh:path orkg:versions ; sh:name "versions" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+orkg:ReviewShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Review ;
+    sh:closed false ;
+    rdfs:label "ORKG Review Shape"@en ;
+    rdfs:comment "Open SHACL shape validating published ORKG Review resources."@en ;
+    sh:node orkg:ResourceShape ;
+    sh:property [ sh:path orkg:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:references ; sh:name "references" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:authors ; sh:name "authors" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:AuthorShape ] ;
+    sh:property [ sh:path orkg:publication_info ; sh:name "publication_info" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:PublicationInfoShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:identifiers ; sh:name "identifiers" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:IdentifierMapShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:research_fields ; sh:name "research_fields" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:ResearchFieldShape ] ;
+    sh:property [ sh:path orkg:sections ; sh:name "sections" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:SectionShape ] ;
+    sh:property [ sh:path orkg:sdgs ; sh:name "sdgs" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:SustainableDevelopmentGoalShape ] ;
+    sh:property [ sh:path orkg:versions ; sh:name "versions" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path orkg:acknowledged ; sh:name "acknowledged" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+orkg:SmartReviewShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:SmartReview ;
+    sh:closed false ;
+    rdfs:label "ORKG SmartReview Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/smart-reviews/{id} payloads."@en ;
+    sh:node orkg:ReviewShape .
+
+orkg:LiteratureListShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:LiteratureList ;
+    sh:closed false ;
+    rdfs:label "ORKG LiteratureList Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/literature-lists/{id} payloads."@en ;
+    sh:node orkg:ResourceShape ;
+    sh:property [ sh:path orkg:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:authors ; sh:name "authors" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:AuthorShape ] ;
+    sh:property [ sh:path orkg:publication_info ; sh:name "publication_info" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:PublicationInfoShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:identifiers ; sh:name "identifiers" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:IdentifierMapShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:research_fields ; sh:name "research_fields" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:ResearchFieldShape ] ;
+    sh:property [ sh:path orkg:sections ; sh:name "sections" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:SectionShape ] ;
+    sh:property [ sh:path orkg:sdgs ; sh:name "sdgs" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:SustainableDevelopmentGoalShape ] ;
+    sh:property [ sh:path orkg:versions ; sh:name "versions" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path orkg:acknowledged ; sh:name "acknowledged" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+orkg:VisualizationShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Visualization ;
+    sh:closed false ;
+    rdfs:label "ORKG Visualization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/visualizations/{id} payloads."@en ;
+    sh:node orkg:ResourceShape ;
+    sh:property [ sh:path orkg:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:authors ; sh:name "authors" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:AuthorShape ] .
+
+orkg:TemplateShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Template ;
+    sh:closed false ;
+    rdfs:label "ORKG Template Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/templates/{id} NodeShape templates."@en ;
+    sh:node orkg:ResourceShape ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:formatted_label ; sh:name "formatted_label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:is_closed ; sh:name "is_closed" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:target_class ; sh:name "target_class" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:OrkgClassShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:research_fields ; sh:name "research_fields" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:ResearchFieldShape ] ;
+    sh:property [ sh:path orkg:properties ; sh:name "properties" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+orkg:ResearchFieldShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:ResearchField ;
+    sh:closed false ;
+    rdfs:label "ORKG ResearchField Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG ResearchField taxonomy nodes and references."@en ;
+    sh:node orkg:ResourceShape .
+
+orkg:ProblemShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Problem ;
+    sh:closed false ;
+    rdfs:label "ORKG Problem Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG research Problem nodes."@en ;
+    sh:node orkg:ResourceShape .
+
+orkg:ObservatoryShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Observatory ;
+    sh:closed false ;
+    rdfs:label "ORKG Observatory Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/observatories/{id} payloads."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:display_id ; sh:name "display_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:organization_ids ; sh:name "organization_ids" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:research_field ; sh:name "research_field" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:ResearchFieldShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:sdgs ; sh:name "sdgs" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:SustainableDevelopmentGoalShape ] .
+
+orkg:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Organization ;
+    sh:closed false ;
+    rdfs:label "ORKG Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/organizations/{id} payloads."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:display_id ; sh:name "display_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:logo_id ; sh:name "logo_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:type ; sh:name "type" ; sh:datatype xsd:string ; sh:in ( "GENERAL" "EVENT" "CONFERENCE" "JOURNAL" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_by ; sh:name "created_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orkg:AuthorShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Author ;
+    sh:closed false ;
+    rdfs:label "ORKG Author Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested authors[] objects on Paper, Comparison, SmartReview, and LiteratureList."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:identifiers ; sh:name "identifiers" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:IdentifierMapShape ; sh:maxCount 1 ] .
+
+orkg:PublicationInfoShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:PublicationInfo ;
+    sh:closed false ;
+    rdfs:label "ORKG PublicationInfo Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested publication_info objects."@en ;
+    sh:property [ sh:path orkg:published_month ; sh:name "published_month" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 12 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:published_year ; sh:name "published_year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path orkg:published_in ;
+        sh:name "published_in" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:VenueShape ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path orkg:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orkg:IdentifierMapShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:IdentifierMap ;
+    sh:closed false ;
+    rdfs:label "ORKG IdentifierMap Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested identifiers maps on Paper, Comparison, and Author."@en ;
+    sh:property [ sh:path orkg:doi ; sh:name "doi" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:orcid ; sh:name "orcid" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:wikidata ; sh:name "wikidata" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:arxiv ; sh:name "arxiv" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:pubmed ; sh:name "pubmed" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:isbn ; sh:name "isbn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:issn ; sh:name "issn" ; sh:datatype xsd:string ] .
+
+orkg:SustainableDevelopmentGoalShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:SustainableDevelopmentGoal ;
+    sh:closed false ;
+    rdfs:label "ORKG SustainableDevelopmentGoal Shape"@en ;
+    rdfs:comment "Open SHACL shape validating sdgs[] references ({id, label})."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orkg:DatasetShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Dataset ;
+    sh:closed false ;
+    rdfs:label "ORKG Dataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG Dataset resources."@en ;
+    sh:node orkg:ResourceShape .
+
+orkg:BenchmarkDatasetShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:BenchmarkDataset ;
+    sh:closed false ;
+    rdfs:label "ORKG BenchmarkDataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG BENCHMARK_DATASET resources."@en ;
+    sh:node orkg:DatasetShape .
+
+orkg:MethodShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Method ;
+    sh:closed false ;
+    rdfs:label "ORKG Method Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG Method resources."@en ;
+    sh:node orkg:ResourceShape .
+
+orkg:ModelShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Model ;
+    sh:closed false ;
+    rdfs:label "ORKG Model Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG Model resources."@en ;
+    sh:node orkg:ResourceShape .
+
+orkg:MetricShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Metric ;
+    sh:closed false ;
+    rdfs:label "ORKG Metric Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG Metric resources."@en ;
+    sh:node orkg:ResourceShape .
+
+orkg:SoftwareShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Software ;
+    sh:closed false ;
+    rdfs:label "ORKG Software Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG Software resources."@en ;
+    sh:node orkg:ResourceShape .
+
+orkg:VenueShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Venue ;
+    sh:closed false ;
+    rdfs:label "ORKG Venue Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG Venue resources ({id, label})."@en ;
+    sh:node orkg:ResourceShape .
+
+orkg:SectionShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Section ;
+    sh:closed false ;
+    rdfs:label "ORKG Section Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG rhetorical and content Section resources."@en ;
+    sh:node orkg:ResourceShape ;
+    sh:property [ sh:path orkg:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

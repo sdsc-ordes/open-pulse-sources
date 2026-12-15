@@ -1,0 +1,360 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/rete/gotriple/schema.json",
+  "title": "GoTriple metadata dataset — Parquet row schema",
+  "description": "Row schema for the GoTriple metadata dataset (Zenodo 18185971, CC0) converted to Parquet: one row per SSH publication. Scalars are typed columns; every nested GoTriple field is kept whole as a JSON string.",
+  "$defs": {
+    "document": {
+      "type": "object",
+      "title": "GoTriple document",
+      "description": "One SSH publication indexed by GoTriple (with a full-text link).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Native GoTriple document id (e.g. oai:doaj.org/article:…). Primary key."
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "schema.org @type (Document)."
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "First non-empty DOI. Cross-dataset join key (DataCite/Zenodo/OpenAIRE/OpenCitations); lowercase on join. ~69% of records carry one."
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "First headline text (convenience; full multilingual list in headline_json)."
+        },
+        "discipline": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "GoTriple discipline the record is grouped under (the source filename label): hist, socio, droit, psy, …"
+        },
+        "primary_topic": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Highest-confidence topic discipline id (full scored list in topic_json)."
+        },
+        "date_published": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Publication date string as supplied."
+        },
+        "datestamp": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "OAI datestamp of the record."
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "First language code (full list in in_language_json)."
+        },
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "First source aggregator/repository (e.g. doaj, DNB, serval.unil.ch)."
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "First publisher name."
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "First full-text / landing URL."
+        },
+        "is_cluster": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the record is a duplicate-cluster representative."
+        },
+        "is_duplicate": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether GoTriple flagged the record as a duplicate."
+        },
+        "cluster_children_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Number of records in the cluster (null if not a cluster)."
+        },
+        "n_authors": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Number of authors (convenience; full list in author_json)."
+        },
+        "doi_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all DOIs.",
+          "contentMediaType": "application/json"
+        },
+        "headline_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of titles as CommonTranslatedLabel (lang + text + translation flags).",
+          "contentMediaType": "application/json"
+        },
+        "abstract_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of abstracts as CommonTranslatedLabel (multilingual, with machine translations).",
+          "contentMediaType": "application/json"
+        },
+        "author_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of authors {agg, fullname, id}.",
+          "contentMediaType": "application/json"
+        },
+        "contributor_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of contributors.",
+          "contentMediaType": "application/json"
+        },
+        "keywords_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of keywords as CommonTranslatedLabel.",
+          "contentMediaType": "application/json"
+        },
+        "knows_about_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of linked SSH-LCSH subject authorities {uri, labels:[{lang,text}]} (semantics.gr).",
+          "contentMediaType": "application/json"
+        },
+        "topic_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of confidence-scored topics {id (discipline), confidence}.",
+          "contentMediaType": "application/json"
+        },
+        "provider_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of source providers.",
+          "contentMediaType": "application/json"
+        },
+        "publisher_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of publishers.",
+          "contentMediaType": "application/json"
+        },
+        "producer_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of producers.",
+          "contentMediaType": "application/json"
+        },
+        "in_language_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of language codes.",
+          "contentMediaType": "application/json"
+        },
+        "license_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of licenses.",
+          "contentMediaType": "application/json"
+        },
+        "conditions_of_access_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of access conditions (acr_open-access / acr_closed-access / …).",
+          "contentMediaType": "application/json"
+        },
+        "identifier_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of identifiers (ISSN, DOI, …).",
+          "contentMediaType": "application/json"
+        },
+        "url_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of URLs.",
+          "contentMediaType": "application/json"
+        },
+        "main_entity_of_page_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of main-entity-of-page URLs.",
+          "contentMediaType": "application/json"
+        },
+        "spatial_coverage_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of spatial coverage codes.",
+          "contentMediaType": "application/json"
+        },
+        "temporal_coverage_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of temporal coverage values.",
+          "contentMediaType": "application/json"
+        },
+        "mentions_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of mentioned entities.",
+          "contentMediaType": "application/json"
+        },
+        "additional_type_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of additional GoTriple type codes (e.g. typ_article).",
+          "contentMediaType": "application/json"
+        },
+        "original_languages_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of the source record's original languages.",
+          "contentMediaType": "application/json"
+        },
+        "original_document_types_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of the source record's original document types.",
+          "contentMediaType": "application/json"
+        },
+        "original_license_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of the source record's original license.",
+          "contentMediaType": "application/json"
+        },
+        "original_conditions_of_access_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of the source record's original access conditions.",
+          "contentMediaType": "application/json"
+        },
+        "cluster_id_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of cluster ids.",
+          "contentMediaType": "application/json"
+        },
+        "discarded_keywords_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of keywords dropped during processing.",
+          "contentMediaType": "application/json"
+        },
+        "discarded_authors_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of authors dropped during processing.",
+          "contentMediaType": "application/json"
+        },
+        "extra_json": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON catch-all of any field not promoted to its own column.",
+          "contentMediaType": "application/json"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

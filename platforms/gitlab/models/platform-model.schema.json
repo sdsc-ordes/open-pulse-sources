@@ -1,0 +1,692 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/gitlab/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - GitLab REST API v4",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/gitlab#.",
+  "x-platform": "gitlab",
+  "x-ontology-prefix": "gitLab",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/gitlab#",
+  "$defs": {
+    "AccessLevelCodeEnumeration": {
+      "type": "string",
+      "title": "GitLab Numeric Role Access Level Enumeration",
+      "description": "Integer role codes returned in gitLab:access_level on project/group members and AccessGrant blocks.",
+      "enum": [
+        "10",
+        "20",
+        "30",
+        "40",
+        "50"
+      ]
+    },
+    "FeatureAccessLevelEnumeration": {
+      "type": "string",
+      "title": "GitLab Feature Access Level Enumeration",
+      "description": "Wire values of *_access_level feature flags on GitLab Project payloads.",
+      "enum": [
+        "disabled",
+        "enabled",
+        "private",
+        "public"
+      ]
+    },
+    "NamespaceKindEnumeration": {
+      "type": "string",
+      "title": "GitLab Namespace Kind Enumeration",
+      "description": "Wire values of gitLab:kind on embedded Namespace objects.",
+      "enum": [
+        "group",
+        "user"
+      ]
+    },
+    "UserStateEnumeration": {
+      "type": "string",
+      "title": "GitLab User State Enumeration",
+      "description": "Wire values of gitLab:state on User and member payloads.",
+      "enum": [
+        "active",
+        "banned",
+        "blocked",
+        "deactivated",
+        "ldap_blocked"
+      ]
+    },
+    "VisibilityEnumeration": {
+      "type": "string",
+      "title": "GitLab Visibility Enumeration",
+      "description": "Wire values of gitLab:visibility on Project and Group objects.",
+      "enum": [
+        "internal",
+        "private",
+        "public"
+      ]
+    },
+    "AccessGrant": {
+      "type": "object",
+      "title": "GitLab Access Grant",
+      "additionalProperties": true,
+      "properties": {
+        "access_level": {
+          "type": "integer",
+          "description": "Numeric GitLab role code on member entries or AccessGrant objects (10=Guest, 20=Reporter, 30=Developer, 40=Maintainer, 50=Owner)."
+        },
+        "notification_level": {
+          "type": "integer",
+          "description": "Numeric notification level code inside an AccessGrant."
+        }
+      },
+      "description": "Numeric access_level and notification_level grant descriptor nested under project_access or group_access in Permissions."
+    },
+    "Group": {
+      "type": "object",
+      "title": "GitLab Group",
+      "additionalProperties": true,
+      "properties": {
+        "avatar_url": {
+          "type": "string",
+          "description": "Avatar image URL for a Project, Group, User, or Namespace (nullable)."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC creation timestamp of a Project, Group, or User."
+        },
+        "description": {
+          "type": "string",
+          "description": "Free-text description of a Project or Group."
+        },
+        "full_name": {
+          "type": "string",
+          "description": "Hierarchical display name of a Group including ancestor groups (e.g. 'EPFL / ENAC / IIE')."
+        },
+        "full_path": {
+          "type": "string",
+          "description": "Hierarchical URL slug of a Group or Namespace including ancestor groups (e.g. 'epfl/enac/iie')."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Immutable per-instance numeric GitLab database identifier (integer) on Project, Group, User, or Namespace."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of a Project, Group, User, Namespace, or ProjectLicense."
+        },
+        "parent_id": {
+          "type": "integer",
+          "description": "Numeric ID of the parent Group for a nested subgroup or Namespace (null for top-level groups)."
+        },
+        "path": {
+          "type": "string",
+          "description": "Single-segment URL path slug of a Project, Group, or Namespace (without parent group prefix)."
+        },
+        "project_creation_level": {
+          "type": "string",
+          "description": "Minimum role permitted to create projects inside the Group ('noone', 'maintainer', 'developer')."
+        },
+        "request_access_enabled": {
+          "type": "boolean",
+          "description": "Whether non-members can request membership in the Group or Project."
+        },
+        "subgroup_creation_level": {
+          "type": "string",
+          "description": "Minimum role permitted to create subgroups inside the Group ('owner', 'maintainer')."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal",
+            "private"
+          ],
+          "description": "Access visibility tier of a Project or Group ('public', 'internal', or 'private')."
+        },
+        "web_url": {
+          "type": "string",
+          "description": "Browser-facing HTTPS URL of a Project, Group, User, or Namespace on its GitLab instance."
+        }
+      },
+      "description": "Organizational group or nested subgroup resource returned by GET /api/v4/groups/{id} and GET /api/v4/groups."
+    },
+    "Namespace": {
+      "type": "object",
+      "title": "GitLab Namespace",
+      "additionalProperties": true,
+      "properties": {
+        "avatar_url": {
+          "type": "string",
+          "description": "Avatar image URL for a Project, Group, User, or Namespace (nullable)."
+        },
+        "full_path": {
+          "type": "string",
+          "description": "Hierarchical URL slug of a Group or Namespace including ancestor groups (e.g. 'epfl/enac/iie')."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Immutable per-instance numeric GitLab database identifier (integer) on Project, Group, User, or Namespace."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "group",
+            "user"
+          ],
+          "description": "Namespace discriminator on a GitLab Namespace object ('group' or 'user')."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of a Project, Group, User, Namespace, or ProjectLicense."
+        },
+        "parent_id": {
+          "type": "integer",
+          "description": "Numeric ID of the parent Group for a nested subgroup or Namespace (null for top-level groups)."
+        },
+        "path": {
+          "type": "string",
+          "description": "Single-segment URL path slug of a Project, Group, or Namespace (without parent group prefix)."
+        },
+        "web_url": {
+          "type": "string",
+          "description": "Browser-facing HTTPS URL of a Project, Group, User, or Namespace on its GitLab instance."
+        }
+      },
+      "description": "Embedded namespace summary object (kind 'user' or 'group') returned under project.namespace on GET /api/v4/projects/{id}."
+    },
+    "Permissions": {
+      "type": "object",
+      "title": "GitLab Project Permissions",
+      "additionalProperties": true,
+      "properties": {
+        "group_access": {
+          "$ref": "#/$defs/AccessGrant",
+          "description": "Inherited group-level AccessGrant object inside Permissions (nullable)."
+        },
+        "project_access": {
+          "$ref": "#/$defs/AccessGrant",
+          "description": "Direct project-level AccessGrant object inside Permissions (nullable)."
+        }
+      },
+      "description": "Nested caller permission envelope (project_access, group_access) returned under project.permissions."
+    },
+    "Project": {
+      "type": "object",
+      "title": "GitLab Project",
+      "additionalProperties": true,
+      "properties": {
+        "_links": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Hypermedia REST endpoint links map (self, issues, merge_requests, repo_branches, labels, events, members) on a Project."
+        },
+        "archived": {
+          "type": "boolean",
+          "description": "Whether the Project is archived and read-only."
+        },
+        "avatar_url": {
+          "type": "string",
+          "description": "Avatar image URL for a Project, Group, User, or Namespace (nullable)."
+        },
+        "builds_access_level": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "private",
+            "enabled"
+          ],
+          "description": "Feature access level for Project CI/CD pipelines ('disabled', 'private', or 'enabled')."
+        },
+        "container_registry_enabled": {
+          "type": "boolean",
+          "description": "Whether the GitLab Container Registry is enabled on the Project."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC creation timestamp of a Project, Group, or User."
+        },
+        "creator_id": {
+          "type": "integer",
+          "description": "Numeric user ID of the account that originally created the Project."
+        },
+        "default_branch": {
+          "type": "string",
+          "description": "Default Git branch name of the Project (e.g. 'main' or 'master'; null on empty_repo)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Free-text description of a Project or Group."
+        },
+        "empty_repo": {
+          "type": "boolean",
+          "description": "Whether the Project's Git repository contains zero commits."
+        },
+        "forked_from_project": {
+          "$ref": "#/$defs/Project",
+          "description": "Nested upstream Project summary present when the Project was forked from another Project on the same GitLab instance."
+        },
+        "forking_access_level": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "private",
+            "enabled"
+          ],
+          "description": "Feature access level for Project forking ('disabled', 'private', or 'enabled')."
+        },
+        "forks_count": {
+          "type": "integer",
+          "description": "Number of forks created from the Project."
+        },
+        "http_url_to_repo": {
+          "type": "string",
+          "description": "HTTPS Git clone URL of the Project (e.g. 'https://gitlab.epfl.ch/group/project.git')."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Immutable per-instance numeric GitLab database identifier (integer) on Project, Group, User, or Namespace."
+        },
+        "import_status": {
+          "type": "string",
+          "description": "Repository import state ('none', 'scheduled', 'started', 'finished', 'failed')."
+        },
+        "issues_access_level": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "private",
+            "enabled"
+          ],
+          "description": "Feature access level for Project issues ('disabled', 'private', or 'enabled')."
+        },
+        "issues_enabled": {
+          "type": "boolean",
+          "description": "Whether the GitLab issue tracker is enabled on the Project."
+        },
+        "jobs_enabled": {
+          "type": "boolean",
+          "description": "Whether GitLab CI/CD jobs are enabled on the Project."
+        },
+        "last_activity_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp of the most recent push, issue, or merge-request activity on a Project."
+        },
+        "license": {
+          "$ref": "#/$defs/ProjectLicense",
+          "description": "Nested ProjectLicense object returned when license=true is passed on GET /api/v4/projects/{id}."
+        },
+        "license_url": {
+          "type": "string",
+          "description": "Browser URL to the LICENSE file in the Project repository (returned when license=true)."
+        },
+        "merge_requests_access_level": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "private",
+            "enabled"
+          ],
+          "description": "Feature access level for Project merge requests ('disabled', 'private', or 'enabled')."
+        },
+        "merge_requests_enabled": {
+          "type": "boolean",
+          "description": "Whether merge requests are enabled on the Project."
+        },
+        "mirror": {
+          "type": "boolean",
+          "description": "Whether pull mirroring from an upstream repository is configured on the Project."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of a Project, Group, User, Namespace, or ProjectLicense."
+        },
+        "name_with_namespace": {
+          "type": "string",
+          "description": "Human-readable project name prefixed by its group/user hierarchy (e.g. 'Swiss Data Science Center / GIMIE')."
+        },
+        "namespace": {
+          "$ref": "#/$defs/Namespace",
+          "description": "Nested Namespace object (Group or personal User namespace) hosting the Project."
+        },
+        "open_issues_count": {
+          "type": "integer",
+          "description": "Number of currently open issues on the Project (present when issues are enabled and readable)."
+        },
+        "owner": {
+          "$ref": "#/$defs/User",
+          "description": "Nested User object present when a Project lives directly under a personal user namespace."
+        },
+        "packages_enabled": {
+          "type": "boolean",
+          "description": "Whether the GitLab Package Registry is enabled on the Project."
+        },
+        "pages_access_level": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "private",
+            "enabled",
+            "public"
+          ],
+          "description": "Access control level for GitLab Pages ('disabled', 'private', 'enabled', or 'public')."
+        },
+        "path": {
+          "type": "string",
+          "description": "Single-segment URL path slug of a Project, Group, or Namespace (without parent group prefix)."
+        },
+        "path_with_namespace": {
+          "type": "string",
+          "description": "Full slash-delimited namespace + project slug (e.g. 'group/subgroup/project')."
+        },
+        "permissions": {
+          "$ref": "#/$defs/Permissions",
+          "description": "Nested Permissions object containing project_access and group_access grants for the caller."
+        },
+        "readme_url": {
+          "type": "string",
+          "description": "Browser URL to the default-branch README file of a Project (nullable)."
+        },
+        "repository_access_level": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "private",
+            "enabled"
+          ],
+          "description": "Feature access level for Project Git repository contents ('disabled', 'private', or 'enabled')."
+        },
+        "request_access_enabled": {
+          "type": "boolean",
+          "description": "Whether non-members can request membership in the Group or Project."
+        },
+        "service_desk_enabled": {
+          "type": "boolean",
+          "description": "Whether email Service Desk issues are enabled on the Project."
+        },
+        "snippets_access_level": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "private",
+            "enabled"
+          ],
+          "description": "Feature access level for Project snippets ('disabled', 'private', or 'enabled')."
+        },
+        "snippets_enabled": {
+          "type": "boolean",
+          "description": "Whether code snippets are enabled on the Project."
+        },
+        "ssh_url_to_repo": {
+          "type": "string",
+          "description": "SSH Git clone address of the Project (e.g. 'git@gitlab.epfl.ch:group/project.git')."
+        },
+        "star_count": {
+          "type": "integer",
+          "description": "Number of users who have starred the Project."
+        },
+        "statistics": {
+          "$ref": "#/$defs/ProjectStatistics",
+          "description": "Nested ProjectStatistics object returned when statistics=true is passed on GET /api/v4/projects/{id}."
+        },
+        "tag_list": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Deprecated GitLab REST v4 alias of topics (still emitted alongside topics as a JSON string array). | TRAP: tag_list is free-text categorization topics (pulse:tag), NEVER Git version tags (pulse:gitTagCount)!"
+        },
+        "topics": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Categorization topic strings attached to a Project (GitLab 14.5+ replacement for tag_list)."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Project metadata was last updated."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal",
+            "private"
+          ],
+          "description": "Access visibility tier of a Project or Group ('public', 'internal', or 'private')."
+        },
+        "web_url": {
+          "type": "string",
+          "description": "Browser-facing HTTPS URL of a Project, Group, User, or Namespace on its GitLab instance."
+        },
+        "wiki_access_level": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "private",
+            "enabled"
+          ],
+          "description": "Feature access level for Project wiki ('disabled', 'private', or 'enabled')."
+        },
+        "wiki_enabled": {
+          "type": "boolean",
+          "description": "Whether the Project wiki is enabled."
+        }
+      },
+      "description": "Git repository project resource returned by GET /api/v4/projects/{id}, GET /api/v4/projects, and nested forked_from_project summaries."
+    },
+    "ProjectLicense": {
+      "type": "object",
+      "title": "GitLab Project License",
+      "additionalProperties": true,
+      "properties": {
+        "html_url": {
+          "type": "string",
+          "description": "ChooseALicense reference webpage URL on a ProjectLicense."
+        },
+        "key": {
+          "type": "string",
+          "description": "Lowercase license identifier key on a ProjectLicense (e.g. 'apache-2.0', 'mit', 'gpl-3.0')."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of a Project, Group, User, Namespace, or ProjectLicense."
+        },
+        "nickname": {
+          "type": "string",
+          "description": "Short colloquial license nickname on a ProjectLicense (nullable)."
+        },
+        "source_url": {
+          "type": "string",
+          "description": "Canonical upstream license specification URL on a ProjectLicense."
+        }
+      },
+      "description": "Detected license summary object returned under project.license when license=true on GET /api/v4/projects/{id}."
+    },
+    "ProjectStatistics": {
+      "type": "object",
+      "title": "GitLab Project Statistics",
+      "additionalProperties": true,
+      "properties": {
+        "commit_count": {
+          "type": "integer",
+          "description": "Total commit count on the default branch in ProjectStatistics."
+        },
+        "job_artifacts_size": {
+          "type": "integer",
+          "description": "CI/CD job artifacts storage size in bytes in ProjectStatistics."
+        },
+        "lfs_objects_size": {
+          "type": "integer",
+          "description": "Git LFS objects storage size in bytes in ProjectStatistics."
+        },
+        "packages_size": {
+          "type": "integer",
+          "description": "Package Registry storage size in bytes in ProjectStatistics."
+        },
+        "pipeline_artifacts_size": {
+          "type": "integer",
+          "description": "CI/CD pipeline artifacts storage size in bytes in ProjectStatistics."
+        },
+        "repository_size": {
+          "type": "integer",
+          "description": "Git repository size in bytes in ProjectStatistics."
+        },
+        "snippets_size": {
+          "type": "integer",
+          "description": "Repository snippets storage size in bytes in ProjectStatistics."
+        },
+        "storage_size": {
+          "type": "integer",
+          "description": "Total project storage consumption in bytes in ProjectStatistics."
+        },
+        "uploads_size": {
+          "type": "integer",
+          "description": "Uploaded attachments storage size in bytes in ProjectStatistics."
+        },
+        "wiki_size": {
+          "type": "integer",
+          "description": "Wiki Git repository size in bytes in ProjectStatistics."
+        }
+      },
+      "description": "Nested repository storage and commit statistics object returned under project.statistics when statistics=true."
+    },
+    "User": {
+      "type": "object",
+      "title": "GitLab User",
+      "additionalProperties": true,
+      "properties": {
+        "access_level": {
+          "type": "string",
+          "enum": [
+            "10",
+            "20",
+            "30",
+            "40",
+            "50"
+          ],
+          "description": "Numeric GitLab role code on member entries or AccessGrant objects (10=Guest, 20=Reporter, 30=Developer, 40=Maintainer, 50=Owner)."
+        },
+        "avatar_url": {
+          "type": "string",
+          "description": "Avatar image URL for a Project, Group, User, or Namespace (nullable)."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Free-text biography on a GitLab User profile."
+        },
+        "bot": {
+          "type": "boolean",
+          "description": "Whether the GitLab User is a project/group access-token bot or service account."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC creation timestamp of a Project, Group, or User."
+        },
+        "discord": {
+          "type": "string",
+          "description": "Discord user ID or handle configured on a GitLab User profile."
+        },
+        "expires_at": {
+          "type": "string",
+          "description": "ISO-8601 date ('YYYY-MM-DD') when a project or group membership expires (nullable)."
+        },
+        "followers": {
+          "type": "integer",
+          "description": "Number of accounts following the GitLab User."
+        },
+        "following": {
+          "type": "integer",
+          "description": "Number of accounts followed by the GitLab User."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Immutable per-instance numeric GitLab database identifier (integer) on Project, Group, User, or Namespace."
+        },
+        "job_title": {
+          "type": "string",
+          "description": "Job title or academic role string on a GitLab User profile."
+        },
+        "linkedin": {
+          "type": "string",
+          "description": "LinkedIn profile handle or URL configured on a GitLab User profile."
+        },
+        "location": {
+          "type": "string",
+          "description": "Free-text geographic location on a GitLab User profile."
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "Whether the GitLab User account is currently locked."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of a Project, Group, User, Namespace, or ProjectLicense."
+        },
+        "organization": {
+          "type": "string",
+          "description": "Free-text affiliation/company string on a GitLab User profile (equivalent to GitHub's company field). | TRAP: Despite its name, gitLab:organization on User is an unstructured free-text string (map to pulse:company), NOT an org:Organization object reference."
+        },
+        "pronouns": {
+          "type": "string",
+          "description": "Personal pronouns string on a GitLab User profile."
+        },
+        "public_email": {
+          "type": "string",
+          "description": "Publicly visible contact email address configured on a GitLab User profile."
+        },
+        "skype": {
+          "type": "string",
+          "description": "Skype handle configured on a GitLab User profile."
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active",
+            "blocked",
+            "deactivated",
+            "banned",
+            "ldap_blocked"
+          ],
+          "description": "Lifecycle status of a GitLab User account ('active', 'blocked', 'deactivated', 'banned', 'ldap_blocked')."
+        },
+        "twitter": {
+          "type": "string",
+          "description": "X/Twitter handle or URL configured on a GitLab User profile."
+        },
+        "username": {
+          "type": "string",
+          "description": "Bare GitLab account login handle on a User or member record."
+        },
+        "web_url": {
+          "type": "string",
+          "description": "Browser-facing HTTPS URL of a Project, Group, User, or Namespace on its GitLab instance."
+        },
+        "website_url": {
+          "type": "string",
+          "description": "Personal or academic website URL configured on a GitLab User profile."
+        },
+        "work_information": {
+          "type": "string",
+          "description": "Combined job_title and organization display string on a GitLab User profile."
+        }
+      },
+      "description": "User account resource returned by GET /api/v4/users/{id}, embedded project.owner objects, and GET /api/v4/projects/{id}/members/all."
+    }
+  }
+}

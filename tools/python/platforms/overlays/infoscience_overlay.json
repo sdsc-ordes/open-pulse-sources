@@ -1,0 +1,21 @@
+{
+  "classes": {
+    "Item": {"subclass_of": ["schema:CreativeWork"]},
+    "Publication": {"subclass_of": ["schema:ScholarlyArticle"]},
+    "Person": {"subclass_of": ["schema:Person"]},
+    "OrgUnit": {"subclass_of": ["org:Organization"]}
+  },
+  "properties": {
+    "uuid": {"close_matches": ["pulse:platformInternalId"]},
+    "handle": {"close_matches": ["schema:identifier"]},
+    "name": {"exact_matches": ["schema:name"]},
+    "lastModified": {"close_matches": ["schema:dateModified"]},
+    "dc.title": {"exact_matches": ["schema:name"]},
+    "dc.contributor.author": {
+      "close_matches": ["schema:author"],
+      "editorial_notes": [
+        "TRAP: Infoscience stores author strings in 'Last, First' order; snapshot exact-match queries must format names accordingly."
+      ]
+    }
+  }
+}

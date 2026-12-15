@@ -1,0 +1,190 @@
+@prefix dockerHub: <https://openpulse.science/ontology/platforms/dockerhub#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Docker Hub REST API v2
+# ---------------------------------------------------------
+
+dockerHub:RepositoryShape
+    a sh:NodeShape ;
+    sh:targetClass dockerHub:Repository ;
+    sh:closed false ;
+    rdfs:label "Docker Hub Repository Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /v2/repositories/{namespace}/{name} JSON payloads."@en ;
+    sh:property [ sh:path dockerHub:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:namespace ; sh:name "namespace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:user ; sh:name "user" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:hub_user ; sh:name "hub_user" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:repository_type ; sh:name "repository_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dockerHub:status ;
+        sh:name "status" ;
+        sh:or (
+            [ sh:datatype xsd:integer ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path dockerHub:status_description ; sh:name "status_description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:full_description ; sh:name "full_description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:affiliation ; sh:name "affiliation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:is_private ; sh:name "is_private" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:is_automated ; sh:name "is_automated" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:can_edit ; sh:name "can_edit" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:has_starred ; sh:name "has_starred" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:star_count ; sh:name "star_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:pull_count ; sh:name "pull_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:collaborator_count ; sh:name "collaborator_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:storage_size ; sh:name "storage_size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:media_types ; sh:name "media_types" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dockerHub:content_types ; sh:name "content_types" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path dockerHub:date_registered ;
+        sh:name "date_registered" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dockerHub:last_updated ;
+        sh:name "last_updated" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dockerHub:last_modified ;
+        sh:name "last_modified" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dockerHub:categories ;
+        sh:name "categories" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dockerHub:CategoryShape
+    ] ;
+    sh:property [
+        sh:path dockerHub:permissions ;
+        sh:name "permissions" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dockerHub:RepositoryPermissionsShape ;
+        sh:maxCount 1
+    ] .
+
+dockerHub:TagShape
+    a sh:NodeShape ;
+    sh:targetClass dockerHub:Tag ;
+    sh:closed false ;
+    rdfs:label "Docker Hub Tag Shape"@en ;
+    rdfs:comment "Open SHACL shape validating results[] items on GET /v2/repositories/{namespace}/{name}/tags."@en ;
+    sh:property [ sh:path dockerHub:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:repository ; sh:name "repository" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:creator ; sh:name "creator" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:last_updater ; sh:name "last_updater" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:last_updater_username ; sh:name "last_updater_username" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:image_id ; sh:name "image_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:full_size ; sh:name "full_size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:v2 ; sh:name "v2" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:tag_status ; sh:name "tag_status" ; sh:datatype xsd:string ; sh:in ( "active" "inactive" "stale" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:media_type ; sh:name "media_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:content_type ; sh:name "content_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:digest ; sh:name "digest" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dockerHub:last_updated ;
+        sh:name "last_updated" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dockerHub:tag_last_pushed ;
+        sh:name "tag_last_pushed" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dockerHub:tag_last_pulled ;
+        sh:name "tag_last_pulled" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dockerHub:images ;
+        sh:name "images" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dockerHub:TagImageShape
+    ] .
+
+dockerHub:TagImageShape
+    a sh:NodeShape ;
+    sh:targetClass dockerHub:TagImage ;
+    sh:closed false ;
+    rdfs:label "Docker Hub TagImage Shape"@en ;
+    rdfs:comment "Open SHACL shape validating per-architecture images[] entries inside a Docker Hub Tag."@en ;
+    sh:property [ sh:path dockerHub:architecture ; sh:name "architecture" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:features ; sh:name "features" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:variant ; sh:name "variant" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:digest ; sh:name "digest" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:os ; sh:name "os" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:os_features ; sh:name "os_features" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:os_version ; sh:name "os_version" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:status ; sh:name "status" ; sh:datatype xsd:string ; sh:in ( "active" "inactive" "stale" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dockerHub:last_pulled ;
+        sh:name "last_pulled" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dockerHub:last_pushed ;
+        sh:name "last_pushed" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+dockerHub:CategoryShape
+    a sh:NodeShape ;
+    sh:targetClass dockerHub:Category ;
+    sh:closed false ;
+    rdfs:label "Docker Hub Category Shape"@en ;
+    rdfs:comment "Open SHACL shape validating categories[] items on a Docker Hub Repository."@en ;
+    sh:property [ sh:path dockerHub:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:slug ; sh:name "slug" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dockerHub:RepositoryPermissionsShape
+    a sh:NodeShape ;
+    sh:targetClass dockerHub:RepositoryPermissions ;
+    sh:closed false ;
+    rdfs:label "Docker Hub RepositoryPermissions Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested permissions flags on a Docker Hub Repository."@en ;
+    sh:property [ sh:path dockerHub:read ; sh:name "read" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:write ; sh:name "write" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dockerHub:admin ; sh:name "admin" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .

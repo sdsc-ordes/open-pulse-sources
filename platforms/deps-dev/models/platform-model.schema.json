@@ -1,0 +1,936 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/deps-dev/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - deps.dev (Open Source Insights) API v3",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/deps-dev#.",
+  "x-platform": "deps-dev",
+  "x-ontology-prefix": "depsDev",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/deps-dev#",
+  "$defs": {
+    "AdvisorySeverityEnumeration": {
+      "type": "string",
+      "title": "deps.dev Advisory Severity Enumeration",
+      "description": "Wire values of depsDev:severity on Security Advisories.",
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "LOW",
+        "MEDIUM",
+        "NONE",
+        "UNKNOWN"
+      ]
+    },
+    "DependencyRelationEnumeration": {
+      "type": "string",
+      "title": "deps.dev Dependency Node Relation Enumeration",
+      "description": "Wire values of depsDev:relation on DependencyNode items.",
+      "enum": [
+        "DIRECT",
+        "INDIRECT",
+        "SELF"
+      ]
+    },
+    "ProjectRelationProvenanceEnumeration": {
+      "type": "string",
+      "title": "deps.dev Project Relation Provenance Enumeration",
+      "description": "Wire values of depsDev:relationProvenance indicating whether a package-to-repository link was cryptographically verified.",
+      "enum": [
+        "CARGO_VCS_INFO",
+        "NPM_PROVENANCE",
+        "PYPI_PUBLISHERS",
+        "RUBYGEMS_TRUSTED_PUBLISHER",
+        "SLSA_ATTESTATION",
+        "UNVERIFIED_METADATA"
+      ]
+    },
+    "ProjectRelationTypeEnumeration": {
+      "type": "string",
+      "title": "deps.dev Project Relation Type Enumeration",
+      "description": "Wire values of depsDev:relationType on RelatedProject links.",
+      "enum": [
+        "ISSUE_TRACKER",
+        "SOURCE_REPO"
+      ]
+    },
+    "ProjectTypeEnumeration": {
+      "type": "string",
+      "title": "deps.dev Source Project Host Enumeration",
+      "description": "Wire values of depsDev:type on BigQuery Projects.",
+      "enum": [
+        "BITBUCKET",
+        "GITHUB",
+        "GITLAB"
+      ]
+    },
+    "SystemEnumeration": {
+      "type": "string",
+      "title": "deps.dev Package System Enumeration",
+      "description": "Wire values of depsDev:system across PackageKey, VersionKey, and BigQuery tables.",
+      "enum": [
+        "CARGO",
+        "GO",
+        "MAVEN",
+        "NPM",
+        "NUGET",
+        "PYPI",
+        "RUBYGEMS"
+      ]
+    },
+    "Advisory": {
+      "type": "object",
+      "title": "deps.dev Security Advisory",
+      "additionalProperties": true,
+      "properties": {
+        "advisoryKey": {
+          "$ref": "#/$defs/AdvisoryKey",
+          "description": "Nested AdvisoryKey ({id}) on an Advisory resource."
+        },
+        "aliases": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Alternate vulnerability identifiers (e.g. 'CVE-2024-12345') on an Advisory."
+        },
+        "cvss3Score": {
+          "description": "Numeric CVSS v3 base vulnerability score (0.0 to 10.0) on an Advisory."
+        },
+        "cvss3Vector": {
+          "type": "string",
+          "description": "CVSS v3 vector string (e.g. 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H') on an Advisory."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short text description of a Project, Version, or Advisory."
+        },
+        "disclosed": {
+          "type": "string",
+          "description": "Public disclosure timestamp string of an Advisory."
+        },
+        "githubSeverity": {
+          "type": "string",
+          "description": "GitHub Advisory Database qualitative severity rating on an Advisory."
+        },
+        "packages": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AdvisoryPackage"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AdvisoryPackage"
+              }
+            }
+          ],
+          "description": "Affected AdvisoryPackage entries listed on an Advisory."
+        },
+        "referenceURLs": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "External reference and patch URLs listed on an Advisory."
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL",
+            "UNKNOWN"
+          ],
+          "description": "Qualitative vulnerability severity rating ('NONE', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL', 'UNKNOWN') on an Advisory."
+        },
+        "source": {
+          "type": "string",
+          "description": "Upstream advisory database code ('GHSA', 'OSV', 'NSWG') on Advisory, or identifier source on UpstreamIdentifier."
+        },
+        "sourceID": {
+          "type": "string",
+          "description": "Upstream database identifier of an Advisory."
+        },
+        "sourceURL": {
+          "type": "string",
+          "description": "Canonical upstream advisory URL."
+        },
+        "title": {
+          "type": "string",
+          "description": "Summary headline of a Security Advisory."
+        },
+        "url": {
+          "type": "string",
+          "description": "Target HTTPS URL on Link, SlsaProvenance, Attestation, Advisory, or ScorecardDocumentation."
+        }
+      },
+      "description": "OSV / GHSA security vulnerability advisory returned by GET /v3/advisories/{advisory} and BigQuery Advisories."
+    },
+    "AdvisoryKey": {
+      "type": "object",
+      "title": "deps.dev Advisory Key",
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Host-qualified project slug on ProjectKey (e.g. 'github.com/sdsc-ordes/gimie') or advisory ID on AdvisoryKey (e.g. 'GHSA-xxxx-xxxx-xxxx')."
+        }
+      },
+      "description": "Identifier wrapper ({id}, e.g. 'GHSA-xxxx-xxxx-xxxx') referencing a Security Advisory."
+    },
+    "AdvisoryPackage": {
+      "type": "object",
+      "title": "deps.dev Advisory Affected Package",
+      "additionalProperties": true,
+      "properties": {
+        "affectedVersions": {
+          "type": "string",
+          "description": "Version range expression of affected versions on an AdvisoryPackage."
+        },
+        "name": {
+          "type": "string",
+          "description": "Package name (on PackageKey, VersionKey, AdvisoryPackage), repository slug (on Project, ScorecardRepository), or check name (on ScorecardCheck)."
+        },
+        "system": {
+          "type": "string",
+          "description": "Package registry ecosystem identifier ('NPM', 'GO', 'MAVEN', 'PYPI', 'CARGO', 'NUGET', 'RUBYGEMS')."
+        },
+        "unaffectedVersions": {
+          "type": "string",
+          "description": "Version range expression of patched/unaffected versions on an AdvisoryPackage."
+        }
+      },
+      "description": "Affected package version range entry inside BigQuery Advisories.packages[]."
+    },
+    "Attestation": {
+      "type": "object",
+      "title": "deps.dev Build Attestation",
+      "additionalProperties": true,
+      "properties": {
+        "commit": {
+          "type": "string",
+          "description": "Git commit SHA digest recorded in a SlsaProvenance, Attestation, or ScorecardRepository."
+        },
+        "sourceRepository": {
+          "type": "string",
+          "description": "Source repository URI recorded in a SlsaProvenance or Attestation."
+        },
+        "type": {
+          "type": "string",
+          "description": "Source host type on Project (e.g. 'GITHUB', 'GITLAB', 'BITBUCKET') or attestation URI type on Attestation."
+        },
+        "url": {
+          "type": "string",
+          "description": "Target HTTPS URL on Link, SlsaProvenance, Attestation, Advisory, or ScorecardDocumentation."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "Whether deps.dev cryptographically verified the SlsaProvenance or Attestation."
+        }
+      },
+      "description": "Cryptographic build/publish attestation (e.g. PyPI Trusted Publisher, npm provenance, Sigstore) on a package Version."
+    },
+    "DependencyEdge": {
+      "type": "object",
+      "title": "deps.dev Dependency Graph Edge",
+      "additionalProperties": true,
+      "properties": {
+        "fromNode": {
+          "type": "integer",
+          "description": "Zero-based index into DependencyGraph.nodes[] of the dependent package version."
+        },
+        "requirement": {
+          "type": "string",
+          "description": "Declared version range constraint string on a DependencyEdge (e.g. '^4.17.0', '>=2.28,<3.0')."
+        },
+        "toNode": {
+          "type": "integer",
+          "description": "Zero-based index into DependencyGraph.nodes[] of the required target dependency version."
+        }
+      },
+      "description": "Directed version-requirement edge ({fromNode, toNode, requirement}) inside DependencyGraph.edges[]."
+    },
+    "DependencyGraph": {
+      "type": "object",
+      "title": "deps.dev Resolved Dependency Graph",
+      "additionalProperties": true,
+      "properties": {
+        "edges": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DependencyEdge"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DependencyEdge"
+              }
+            }
+          ],
+          "description": "Directed DependencyEdge list connecting nodes[] indices in a resolved DependencyGraph."
+        },
+        "error": {
+          "type": "string",
+          "description": "Graph-level resolution error message if dependency resolution failed."
+        },
+        "nodes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DependencyNode"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DependencyNode"
+              }
+            }
+          ],
+          "description": "Ordered array of DependencyNode vertices in a resolved DependencyGraph (index 0 is SELF)."
+        }
+      },
+      "description": "Resolved transitive dependency DAG ({nodes[], edges[], error}) returned by GET /v3/systems/{system}/packages/{package}/versions/{version}:dependencies."
+    },
+    "DependencyNode": {
+      "type": "object",
+      "title": "deps.dev Dependency Graph Node",
+      "additionalProperties": true,
+      "properties": {
+        "bundled": {
+          "type": "boolean",
+          "description": "Whether a DependencyNode is vendored/bundled inside its parent package."
+        },
+        "errors": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Node-level resolution warning or error messages on a DependencyNode."
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "SELF",
+            "DIRECT",
+            "INDIRECT"
+          ],
+          "description": "Depth classification of a DependencyNode relative to the queried root ('SELF', 'DIRECT', 'INDIRECT')."
+        },
+        "versionKey": {
+          "$ref": "#/$defs/VersionKey",
+          "description": "Nested VersionKey ({system, name, version}) on a Version or DependencyNode."
+        }
+      },
+      "description": "Node in a resolved DependencyGraph representing the root package version (SELF) or a direct/indirect dependency."
+    },
+    "LicenseDetail": {
+      "type": "object",
+      "title": "deps.dev License Detail",
+      "additionalProperties": true,
+      "properties": {
+        "license": {
+          "type": "string",
+          "description": "Detected license identifier string on a Project or raw license string on LicenseDetail."
+        },
+        "spdx": {
+          "type": "string",
+          "description": "Normalized SPDX license expression string on a LicenseDetail."
+        }
+      },
+      "description": "Structured license entry ({license, spdx}) returned under version.licenseDetails[] in API v3alpha/v3."
+    },
+    "Link": {
+      "type": "object",
+      "title": "deps.dev External Link",
+      "additionalProperties": true,
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Role label of a Link on a package Version (e.g. 'HOMEPAGE', 'SOURCE_REPO', 'ISSUE_TRACKER', 'DOCUMENTATION', 'ORIGIN')."
+        },
+        "url": {
+          "type": "string",
+          "description": "Target HTTPS URL on Link, SlsaProvenance, Attestation, Advisory, or ScorecardDocumentation."
+        }
+      },
+      "description": "Labeled external URL ({label, url}) attached to a package Version (e.g. HOMEPAGE, SOURCE_REPO, ISSUE_TRACKER, DOCUMENTATION)."
+    },
+    "OssFuzzInfo": {
+      "type": "object",
+      "title": "deps.dev OSS-Fuzz Coverage Info",
+      "additionalProperties": true,
+      "properties": {
+        "configUrl": {
+          "type": "string",
+          "description": "URL to the project's OSS-Fuzz project.yaml configuration in google/oss-fuzz."
+        },
+        "date": {
+          "type": "string",
+          "description": "ISO-8601 date/timestamp when OSS-Fuzz coverage or OpenSSF Scorecard was collected."
+        },
+        "lineCount": {
+          "type": "integer",
+          "description": "Total instrumented source lines analyzed by OSS-Fuzz."
+        },
+        "lineCoverCount": {
+          "type": "integer",
+          "description": "Source lines covered during OSS-Fuzz fuzzing runs."
+        }
+      },
+      "description": "Google OSS-Fuzz continuous fuzzing integration and line-coverage metrics nested under project.ossFuzz."
+    },
+    "Package": {
+      "type": "object",
+      "title": "deps.dev Package",
+      "additionalProperties": true,
+      "properties": {
+        "packageKey": {
+          "$ref": "#/$defs/PackageKey",
+          "description": "Nested PackageKey ({system, name}) on a Package."
+        },
+        "purl": {
+          "type": "string",
+          "description": "Canonical Package URL (purl) string (e.g. 'pkg:pypi/requests@2.32.3') serving as the cross-ecosystem join key."
+        },
+        "versions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Version"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Version"
+              }
+            }
+          ],
+          "description": "Array of Version summaries listed on a Package resource."
+        }
+      },
+      "description": "Cross-version package resource returned by GET /v3/systems/{system}/packages/{package}."
+    },
+    "PackageKey": {
+      "type": "object",
+      "title": "deps.dev Package Key",
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Package name (on PackageKey, VersionKey, AdvisoryPackage), repository slug (on Project, ScorecardRepository), or check name (on ScorecardCheck)."
+        },
+        "system": {
+          "type": "string",
+          "enum": [
+            "NPM",
+            "GO",
+            "MAVEN",
+            "PYPI",
+            "CARGO",
+            "NUGET",
+            "RUBYGEMS"
+          ],
+          "description": "Package registry ecosystem identifier ('NPM', 'GO', 'MAVEN', 'PYPI', 'CARGO', 'NUGET', 'RUBYGEMS')."
+        }
+      },
+      "description": "Composite key ({system, name}) uniquely identifying a package within a registry ecosystem."
+    },
+    "Project": {
+      "type": "object",
+      "title": "deps.dev Source Project",
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Short text description of a Project, Version, or Advisory."
+        },
+        "forksCount": {
+          "type": "integer",
+          "description": "Number of forks of the source Project repository."
+        },
+        "homepage": {
+          "type": "string",
+          "description": "Homepage URL string configured on a source Project."
+        },
+        "license": {
+          "type": "string",
+          "description": "Detected license identifier string on a Project or raw license string on LicenseDetail."
+        },
+        "licenses": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Array of SPDX license identifiers or license expression strings detected on a Version or Project."
+        },
+        "name": {
+          "type": "string",
+          "description": "Package name (on PackageKey, VersionKey, AdvisoryPackage), repository slug (on Project, ScorecardRepository), or check name (on ScorecardCheck)."
+        },
+        "openIssuesCount": {
+          "type": "integer",
+          "description": "Count of open issues on the source Project repository."
+        },
+        "ossFuzz": {
+          "$ref": "#/$defs/OssFuzzInfo",
+          "description": "Nested OssFuzzInfo continuous fuzzing metrics on a Project."
+        },
+        "projectKey": {
+          "$ref": "#/$defs/ProjectKey",
+          "description": "Nested ProjectKey ({id}) on a Project or RelatedProject."
+        },
+        "scorecard": {
+          "$ref": "#/$defs/Scorecard",
+          "description": "Nested OpenSSF Scorecard security assessment on a Project."
+        },
+        "starsCount": {
+          "type": "integer",
+          "description": "Number of stargazers on the source Project repository."
+        },
+        "type": {
+          "type": "string",
+          "description": "Source host type on Project (e.g. 'GITHUB', 'GITLAB', 'BITBUCKET') or attestation URI type on Attestation."
+        }
+      },
+      "description": "Source-code repository project resource (GitHub, GitLab, Bitbucket) returned by GET /v3/projects/{project} and BigQuery Projects."
+    },
+    "ProjectKey": {
+      "type": "object",
+      "title": "deps.dev Project Key",
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Host-qualified project slug on ProjectKey (e.g. 'github.com/sdsc-ordes/gimie') or advisory ID on AdvisoryKey (e.g. 'GHSA-xxxx-xxxx-xxxx')."
+        }
+      },
+      "description": "Identifier wrapper ({id}, e.g. 'github.com/sdsc-ordes/gimie') identifying a source-code Project."
+    },
+    "RelatedProject": {
+      "type": "object",
+      "title": "deps.dev Related Project Link",
+      "additionalProperties": true,
+      "properties": {
+        "projectKey": {
+          "$ref": "#/$defs/ProjectKey",
+          "description": "Nested ProjectKey ({id}) on a Project or RelatedProject."
+        },
+        "relationProvenance": {
+          "type": "string",
+          "description": "Verification provenance explaining how deps.dev established a RelatedProject link (e.g. 'SLSA_ATTESTATION', 'PYPI_PUBLISHERS', 'NPM_PROVENANCE', 'CARGO_VCS_INFO', 'UNVERIFIED_METADATA')."
+        },
+        "relationType": {
+          "type": "string",
+          "enum": [
+            "SOURCE_REPO",
+            "ISSUE_TRACKER"
+          ],
+          "description": "Relationship role of a RelatedProject ('SOURCE_REPO' or 'ISSUE_TRACKER')."
+        }
+      },
+      "description": "Typed and provenance-qualified association ({projectKey, relationProvenance, relationType}) linking a package Version to a source Project."
+    },
+    "Scorecard": {
+      "type": "object",
+      "title": "deps.dev OpenSSF Scorecard",
+      "additionalProperties": true,
+      "properties": {
+        "checks": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScorecardCheck"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ScorecardCheck"
+              }
+            }
+          ],
+          "description": "Array of individual ScorecardCheck evaluations on a Scorecard."
+        },
+        "date": {
+          "type": "string",
+          "description": "ISO-8601 date/timestamp when OSS-Fuzz coverage or OpenSSF Scorecard was collected."
+        },
+        "metadata": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Optional metadata strings attached to an OpenSSF Scorecard run."
+        },
+        "overallScore": {
+          "description": "Aggregate weighted OpenSSF Scorecard security score (0.0 to 10.0)."
+        },
+        "repository": {
+          "$ref": "#/$defs/ScorecardRepository",
+          "description": "ScorecardRepository block ({name, commit}) assessed by Scorecard."
+        }
+      },
+      "description": "OpenSSF Security Scorecard assessment object nested under project.scorecard (overallScore, date, checks[])."
+    },
+    "ScorecardCheck": {
+      "type": "object",
+      "title": "deps.dev OpenSSF Scorecard Check",
+      "additionalProperties": true,
+      "properties": {
+        "details": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Diagnostic log lines supporting a ScorecardCheck result."
+        },
+        "documentation": {
+          "$ref": "#/$defs/ScorecardDocumentation",
+          "description": "Nested ScorecardDocumentation block on a ScorecardCheck."
+        },
+        "name": {
+          "type": "string",
+          "description": "Package name (on PackageKey, VersionKey, AdvisoryPackage), repository slug (on Project, ScorecardRepository), or check name (on ScorecardCheck)."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Human-readable explanation for a ScorecardCheck score."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Integer check score (-1 when not applicable, or 0 to 10) on a ScorecardCheck."
+        }
+      },
+      "description": "Individual security heuristic result (e.g. 'Code-Review', 'Maintained', 'Token-Permissions', 'Vulnerabilities') inside scorecard.checks[]."
+    },
+    "ScorecardDocumentation": {
+      "type": "object",
+      "title": "deps.dev Scorecard Check Documentation",
+      "additionalProperties": true,
+      "properties": {
+        "shortDescription": {
+          "type": "string",
+          "description": "Concise summary of what a ScorecardCheck evaluates."
+        },
+        "url": {
+          "type": "string",
+          "description": "Target HTTPS URL on Link, SlsaProvenance, Attestation, Advisory, or ScorecardDocumentation."
+        }
+      },
+      "description": "Short description and documentation URL nested under scorecard.checks[].documentation."
+    },
+    "ScorecardRepository": {
+      "type": "object",
+      "title": "deps.dev Scorecard Assessed Repository",
+      "additionalProperties": true,
+      "properties": {
+        "commit": {
+          "type": "string",
+          "description": "Git commit SHA digest recorded in a SlsaProvenance, Attestation, or ScorecardRepository."
+        },
+        "name": {
+          "type": "string",
+          "description": "Package name (on PackageKey, VersionKey, AdvisoryPackage), repository slug (on Project, ScorecardRepository), or check name (on ScorecardCheck)."
+        }
+      },
+      "description": "Repository name and Git commit SHA assessed by an OpenSSF Scorecard run."
+    },
+    "SlsaProvenance": {
+      "type": "object",
+      "title": "deps.dev SLSA Provenance",
+      "additionalProperties": true,
+      "properties": {
+        "commit": {
+          "type": "string",
+          "description": "Git commit SHA digest recorded in a SlsaProvenance, Attestation, or ScorecardRepository."
+        },
+        "sourceRepository": {
+          "type": "string",
+          "description": "Source repository URI recorded in a SlsaProvenance or Attestation."
+        },
+        "url": {
+          "type": "string",
+          "description": "Target HTTPS URL on Link, SlsaProvenance, Attestation, Advisory, or ScorecardDocumentation."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "Whether deps.dev cryptographically verified the SlsaProvenance or Attestation."
+        }
+      },
+      "description": "Supply-chain Levels for Software Artifacts (SLSA) build provenance record attached to a package Version."
+    },
+    "UpstreamIdentifier": {
+      "type": "object",
+      "title": "deps.dev Upstream Identifier",
+      "additionalProperties": true,
+      "properties": {
+        "packageName": {
+          "type": "string",
+          "description": "Upstream package name string on an UpstreamIdentifier."
+        },
+        "source": {
+          "type": "string",
+          "description": "Upstream advisory database code ('GHSA', 'OSV', 'NSWG') on Advisory, or identifier source on UpstreamIdentifier."
+        },
+        "versionString": {
+          "type": "string",
+          "description": "Upstream version string on an UpstreamIdentifier."
+        }
+      },
+      "description": "Upstream source package/version identifier entry on a package Version."
+    },
+    "Version": {
+      "type": "object",
+      "title": "deps.dev Package Version",
+      "additionalProperties": true,
+      "properties": {
+        "advisoryKeys": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AdvisoryKey"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AdvisoryKey"
+              }
+            }
+          ],
+          "description": "Array of AdvisoryKey references affecting this package Version."
+        },
+        "attestations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Attestation"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Attestation"
+              }
+            }
+          ],
+          "description": "Array of cryptographic build/publish Attestation objects on a package Version."
+        },
+        "deprecated": {
+          "type": "string",
+          "description": "Upstream deprecation notice message string on a package Version."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short text description of a Project, Version, or Advisory."
+        },
+        "isDefault": {
+          "type": "boolean",
+          "description": "Whether this Version is currently the default/latest version installed by the ecosystem's package manager."
+        },
+        "isDeprecated": {
+          "type": "boolean",
+          "description": "Whether this package Version has been marked deprecated or yanked upstream."
+        },
+        "isRelease": {
+          "type": "boolean",
+          "description": "Whether the Version is a stable final release rather than a pre-release."
+        },
+        "licenseDetails": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LicenseDetail"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/LicenseDetail"
+              }
+            }
+          ],
+          "description": "Array of structured LicenseDetail items on a Version."
+        },
+        "licenses": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Array of SPDX license identifiers or license expression strings detected on a Version or Project."
+        },
+        "links": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Link"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Link"
+              }
+            }
+          ],
+          "description": "Array of labeled external Link objects on a package Version."
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "RFC 3339 / ISO-8601 UTC timestamp when the package Version was published to its upstream registry."
+        },
+        "purl": {
+          "type": "string",
+          "description": "Canonical Package URL (purl) string (e.g. 'pkg:pypi/requests@2.32.3') serving as the cross-ecosystem join key."
+        },
+        "registries": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Base URLs of the package registries hosting this Version."
+        },
+        "relatedProjects": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RelatedProject"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/RelatedProject"
+              }
+            }
+          ],
+          "description": "Array of RelatedProject links associating a package Version with its source repository or issue tracker."
+        },
+        "slsaProvenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SlsaProvenance"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SlsaProvenance"
+              }
+            }
+          ],
+          "description": "SLSA build provenance record(s) attached to a package Version."
+        },
+        "slsaProvenances": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SlsaProvenance"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SlsaProvenance"
+              }
+            }
+          ],
+          "description": "Plural array form of SLSA provenance records returned on API v3 Version payloads."
+        },
+        "upstreamIdentifiers": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UpstreamIdentifier"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/UpstreamIdentifier"
+              }
+            }
+          ],
+          "description": "Array of UpstreamIdentifier records on a package Version."
+        },
+        "versionKey": {
+          "$ref": "#/$defs/VersionKey",
+          "description": "Nested VersionKey ({system, name, version}) on a Version or DependencyNode."
+        },
+        "versionOrdinal": {
+          "type": "integer",
+          "description": "Monotonic version ordering index computed by deps.dev within a package."
+        }
+      },
+      "description": "Published package version resource returned by GET /v3/systems/{system}/packages/{package}/versions/{version} and BigQuery PackageVersions."
+    },
+    "VersionKey": {
+      "type": "object",
+      "title": "deps.dev Version Key",
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Package name (on PackageKey, VersionKey, AdvisoryPackage), repository slug (on Project, ScorecardRepository), or check name (on ScorecardCheck)."
+        },
+        "system": {
+          "type": "string",
+          "enum": [
+            "NPM",
+            "GO",
+            "MAVEN",
+            "PYPI",
+            "CARGO",
+            "NUGET",
+            "RUBYGEMS"
+          ],
+          "description": "Package registry ecosystem identifier ('NPM', 'GO', 'MAVEN', 'PYPI', 'CARGO', 'NUGET', 'RUBYGEMS')."
+        },
+        "version": {
+          "type": "string",
+          "description": "Exact published version string on VersionKey (e.g. '4.17.21', 'v1.2.3')."
+        }
+      },
+      "description": "Composite key ({system, name, version}) uniquely identifying a specific published package version."
+    }
+  }
+}

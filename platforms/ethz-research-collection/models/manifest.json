@@ -1,0 +1,98 @@
+{
+  "platform": "ethz-research-collection",
+  "prefix": "ethzResearchCollection",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/ethz-research-collection#",
+  "primary_schema_strategy": "json_schema_xsd",
+  "generated_ttl_files": [
+    {
+      "file": "../ethz-research-collection-definitions.ttl",
+      "role": "definitions",
+      "bytes": 40010,
+      "sha256": "d0d5de3d04b51443894b2599b953692d1f0b86b64463b5ca39319282653605d9"
+    },
+    {
+      "file": "../ethz-research-collection-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 8038,
+      "sha256": "b7535f30e89ee9d79fc6684513c1110c22b96f1af19f9995a6f708fe81286a6d"
+    },
+    {
+      "file": "../ethz-research-collection-shapes.ttl",
+      "role": "shapes",
+      "bytes": 25405,
+      "sha256": "81fed31193fb561c7f82c1782a001adf64f308cbad036afd9c73b3510a320337"
+    },
+    {
+      "file": "../ethz-research-collection-combined.ttl",
+      "role": "combined",
+      "bytes": 72756,
+      "sha256": "82d2abc586278436c2ec3991aa6286905d117cb6684a24d38fefee268fef4dc9"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "ethz-research-collection-combined.ttl",
+      "bytes": 36533,
+      "sha256": "711c227280b9f5b37ceb85f0428cff51bb2a9093197526881370ac6f0b4316c0",
+      "sliced": false
+    },
+    {
+      "file": "01_metadataschemas.json",
+      "kind": "hal-metadata-registry",
+      "format": "application/hal+json (DSpace 7 MetadataSchemas)",
+      "source_url": "https://www.research-collection.ethz.ch/server/api/core/metadataschemas",
+      "bytes": 6545,
+      "sha256": "d86cd97ece553471bb74ef7be590638f954b5c997cd6c31809ed3dafc882a4d1",
+      "sliced": false
+    },
+    {
+      "file": "02_xoai.xsd",
+      "kind": "xsd",
+      "format": "application/xml (XOAI XML Schema)",
+      "source_url": "https://raw.githubusercontent.com/DSpace/xoai/main/schemas/xoai.xsd",
+      "bytes": 1170,
+      "sha256": "a7cd67a8794b523f6e28f0946b4601cfdb3b1f828e8c1803902d69a88d794a29",
+      "sliced": false
+    },
+    {
+      "file": "03_oai_dc.xsd",
+      "kind": "xsd",
+      "format": "application/xml (XML Schema)",
+      "source_url": "https://www.openarchives.org/OAI/2.0/oai_dc.xsd",
+      "bytes": 1444,
+      "sha256": "7383d21bca49c1186627e820a5da7ec209febfc5b4295fada39720ad0cebee9a",
+      "sliced": false
+    },
+    {
+      "file": "04_items.md",
+      "kind": "rest-contract",
+      "format": "text/markdown (DSpace 7 REST Contract)",
+      "source_url": "https://raw.githubusercontent.com/DSpace/RestContract/main/items.md",
+      "bytes": 23952,
+      "sha256": "352948cc5f2e95fd67fc5afbc8722e85de002b452d9fa31fb207c90348e225ff",
+      "sliced": false
+    },
+    {
+      "file": "05_schema.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/ethz-research-collection/schemas/schema.json",
+      "bytes": 5357,
+      "sha256": "e7ddf2998003ab63e0662dfdf1a31e52c8df69ce63bc02e1daa574b6ba9dfb57",
+      "sliced": false
+    },
+    {
+      "file": "06_ethz.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/ethz-research-collection/schemas/ethz.ttl",
+      "bytes": 11204,
+      "sha256": "50084d5419dcaea3c9a023144458990ddfbab2d0d02474d8c474a5fdc177f4de",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

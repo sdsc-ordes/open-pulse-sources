@@ -1,0 +1,752 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://w3id.org/rete/swissubase/schema.json",
+ "title": "swissubase — Parquet table schemas",
+ "description": "SWISSUbase research-data catalogue metadata (FORS/DaSCH/UNINE/UZH): studies, dataset versions (DataCite DOIs, files, DDI-coded metadata, licenses), controlled vocabularies, and the study/dataset/file hierarchy.",
+ "$defs": {
+  "dataset_domain_metadata": {
+   "type": "object",
+   "title": "dataset_domain_metadata",
+   "description": "1,715 rows.",
+   "properties": {
+    "datasetVersionId": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "configBlockId": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "schemaVersion": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "dataType": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "timeMethod": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "dataCollector": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "consentOfRespondents": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "otherDataCollectorFreeText": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "resourceType": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "media_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "keywords_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "participants_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "jsonBlock_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "parts_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    }
+   },
+   "additionalProperties": false
+  },
+  "dataset_files": {
+   "type": "object",
+   "title": "dataset_files",
+   "description": "1,079,488 rows.",
+   "properties": {
+    "datasetVersionId": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "datasetReferenceNumber": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "path": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "datasets": {
+   "type": "object",
+   "title": "datasets",
+   "description": "1,772 rows.",
+   "properties": {
+    "id": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "datasetReferenceNumber": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "datasetVersionUUID": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "languageCode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "mainTitle": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "title_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "doi": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "doiBare": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "canonicalDoi": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "canonicalDoiBare": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "latestPublishedDoi": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "description": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "documentationRemarks": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "versionMajor": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "versionMinor": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "versionLegacyPatch": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "versionLabel": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "versionNotes": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "publicationDate": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "embargoEndDate": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "withdrawalDate": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "withdrawalReasonCode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "md5": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "schemaCode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "statusCode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "isLatestOverall": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "isLatestInOwnStatus": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "datasetDepositPolicyCode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "depositPolicyId": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "dataUrl": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "dataAvailability": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "dataVisualization": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "errata": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "bibliographicalCitation": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "licenseIconCode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "licenseAccessLevelCode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "licensePermissionCode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "licenseUsagePurposes_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "licenseLink": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "licenseTitle_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "license_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "flatFileStructure_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "treeFileStructure_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "domainSpecificMetadata_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "raw_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    }
+   },
+   "additionalProperties": false
+  },
+  "datasets_embargoed": {
+   "type": "object",
+   "title": "datasets_embargoed",
+   "description": "2,217 rows.",
+   "properties": {
+    "datasetVersionId": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "hierarchy": {
+   "type": "object",
+   "title": "hierarchy",
+   "description": "15,817 rows.",
+   "properties": {
+    "studyRef": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "studyVer": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "datasetRef": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "datasetVer": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "fileRef": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "fileVer": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "schema_blocks": {
+   "type": "object",
+   "title": "schema_blocks",
+   "description": "13 rows.",
+   "properties": {
+    "schemaCode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "id": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sort": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "title_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "contextVisibility_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "raw_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    }
+   },
+   "additionalProperties": false
+  },
+  "schema_types": {
+   "type": "object",
+   "title": "schema_types",
+   "description": "11 rows.",
+   "properties": {
+    "schemaCode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "id": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "deprecatedCode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "typeCode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sort": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "title_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "raw_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    }
+   },
+   "additionalProperties": false
+  },
+  "studies": {
+   "type": "object",
+   "title": "studies",
+   "description": "12,530 rows.",
+   "properties": {
+    "studyVersionId": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "referenceNumber": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "mainTitle": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "title_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "abstract_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "endDate": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "datasetsCount": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "licenseTypes": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "licenseTypesText": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "datasets_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    },
+    "raw_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "contentMediaType": "application/json"
+    }
+   },
+   "additionalProperties": false
+  },
+  "study_dataset": {
+   "type": "object",
+   "title": "study_dataset",
+   "description": "1,364 rows.",
+   "properties": {
+    "studyRef": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "studyVer": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "datasetRef": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "datasetVer": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "vocabulary": {
+   "type": "object",
+   "title": "vocabulary",
+   "description": "1,836 rows.",
+   "properties": {
+    "facetName": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lang": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "filterId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "parentFilterId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "level": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "translation": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "docCount": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+}

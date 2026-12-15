@@ -1,0 +1,197 @@
+@prefix imagingPlaza: <https://openpulse.science/ontology/platforms/imaging-plaza#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Open Pulse Platform Ontology - Imaging Plaza
+# ---------------------------------------------------------
+# Open shapes (sh:closed false, zero sh:minCount) validating verbatim
+# upstream payloads wrapped with @vocab = <https://openpulse.science/ontology/platforms/imaging-plaza#>.
+
+imagingPlaza:SoftwareSourceCodeShape
+    a sh:NodeShape ;
+    sh:targetClass imagingPlaza:SoftwareSourceCode ;
+    sh:closed false ;
+    rdfs:label "Imaging Plaza SoftwareSourceCode Shape"@en ;
+    rdfs:comment "Open SHACL shape (zero sh:minCount) validating Imaging Plaza software application payloads."@en ;
+    sh:property [ sh:path imagingPlaza:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:codeRepository ; sh:name "codeRepository" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:citation ; sh:name "citation" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:dateCreated ; sh:name "dateCreated" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:datePublished ; sh:name "datePublished" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ] ;
+    sh:property [ sh:path imagingPlaza:conditionsOfAccess ; sh:name "conditionsOfAccess" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:isAccessibleForFree ; sh:name "isAccessibleForFree" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:isBasedOn ; sh:name "isBasedOn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:applicationCategory ; sh:name "applicationCategory" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:featureList ; sh:name "featureList" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:programmingLanguage ; sh:name "programmingLanguage" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:operatingSystem ; sh:name "operatingSystem" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:processorRequirements ; sh:name "processorRequirements" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:memoryRequirements ; sh:name "memoryRequirements" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:softwareRequirements ; sh:name "softwareRequirements" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:softwareVersion ; sh:name "softwareVersion" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:requiresGPU ; sh:name "requiresGPU" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:imagingModality ; sh:name "imagingModality" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:isPluginModuleOf ; sh:name "isPluginModuleOf" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:relatedToOrganization ; sh:name "relatedToOrganization" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:fairLevel ; sh:name "fairLevel" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:hasAcknowledgements ; sh:name "hasAcknowledgements" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:hasDocumentation ; sh:name "hasDocumentation" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:hasExecutableInstructions ; sh:name "hasExecutableInstructions" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:readme ; sh:name "readme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:author ; sh:name "author" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path imagingPlaza:image ; sh:name "image" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node imagingPlaza:ImageObjectShape ] ;
+    sh:property [ sh:path imagingPlaza:supportingData ; sh:name "supportingData" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node imagingPlaza:DataFeedShape ] ;
+    sh:property [ sh:path imagingPlaza:hasExecutableNotebook ; sh:name "hasExecutableNotebook" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node imagingPlaza:ExecutableNotebookShape ] ;
+    sh:property [ sh:path imagingPlaza:runnableExample ; sh:name "runnableExample" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node imagingPlaza:RunnableExampleShape ] ;
+    sh:property [ sh:path imagingPlaza:hasFunding ; sh:name "hasFunding" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node imagingPlaza:FundingInformationShape ] ;
+    sh:property [ sh:path imagingPlaza:hasParameter ; sh:name "hasParameter" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node imagingPlaza:FormalParameterShape ] ;
+    sh:property [ sh:path imagingPlaza:hasSoftwareImage ; sh:name "hasSoftwareImage" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node imagingPlaza:SoftwareImageShape ] ;
+    sh:property [ sh:path imagingPlaza:hasInput ; sh:name "hasInput" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node imagingPlaza:DatasetSpecificationShape ] ;
+    sh:property [ sh:path imagingPlaza:hasOutput ; sh:name "hasOutput" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node imagingPlaza:DatasetSpecificationShape ] .
+
+imagingPlaza:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass imagingPlaza:Person ;
+    sh:closed false ;
+    rdfs:label "Imaging Plaza Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Imaging Plaza person/author objects."@en ;
+    sh:property [ sh:path imagingPlaza:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:givenName ; sh:name "givenName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:familyName ; sh:name "familyName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:affiliation ; sh:name "affiliation" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:orcidId ; sh:name "orcidId" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+imagingPlaza:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass imagingPlaza:Organization ;
+    sh:closed false ;
+    rdfs:label "Imaging Plaza Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Imaging Plaza organization objects."@en ;
+    sh:property [ sh:path imagingPlaza:legalName ; sh:name "legalName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:hasRorId ; sh:name "hasRorId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+imagingPlaza:DataFeedShape
+    a sh:NodeShape ;
+    sh:targetClass imagingPlaza:DataFeed ;
+    sh:closed false ;
+    rdfs:label "Imaging Plaza DataFeed Shape"@en ;
+    rdfs:comment "Open SHACL shape validating supporting imaging dataset feeds."@en ;
+    sh:property [ sh:path imagingPlaza:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:contentUrl ; sh:name "contentUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:distribution ; sh:name "distribution" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:measurementTechnique ; sh:name "measurementTechnique" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:variableMeasured ; sh:name "variableMeasured" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:imagingModality ; sh:name "imagingModality" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:bodySite ; sh:name "bodySite" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:datasetFormat ; sh:name "datasetFormat" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path imagingPlaza:hasPhysicalQuantity ; sh:name "hasPhysicalQuantity" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:resolution ; sh:name "resolution" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:hasDimensionality ; sh:name "hasDimensionality" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+imagingPlaza:DatasetSpecificationShape
+    a sh:NodeShape ;
+    sh:targetClass imagingPlaza:DatasetSpecification ;
+    sh:closed false ;
+    rdfs:label "Imaging Plaza DatasetSpecification Shape"@en ;
+    rdfs:comment "Open SHACL shape validating model input/output dataset specifications."@en ;
+    sh:property [ sh:path imagingPlaza:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:hasDimensionality ; sh:name "hasDimensionality" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:hasFormat ; sh:name "hasFormat" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:hasPhysicalQuantity ; sh:name "hasPhysicalQuantity" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+imagingPlaza:FormalParameterShape
+    a sh:NodeShape ;
+    sh:targetClass imagingPlaza:FormalParameter ;
+    sh:closed false ;
+    rdfs:label "Imaging Plaza FormalParameter Shape"@en ;
+    rdfs:comment "Open SHACL shape validating workflow/model formal parameters."@en ;
+    sh:property [ sh:path imagingPlaza:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:encodingFormat ; sh:name "encodingFormat" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:defaultValue ; sh:name "defaultValue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:valueRequired ; sh:name "valueRequired" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:hasDimensionality ; sh:name "hasDimensionality" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:hasFormat ; sh:name "hasFormat" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+imagingPlaza:ExecutableNotebookShape
+    a sh:NodeShape ;
+    sh:targetClass imagingPlaza:ExecutableNotebook ;
+    sh:closed false ;
+    rdfs:label "Imaging Plaza ExecutableNotebook Shape"@en ;
+    rdfs:comment "Open SHACL shape validating linked Jupyter/executable notebooks."@en ;
+    sh:property [ sh:path imagingPlaza:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+imagingPlaza:RunnableExampleShape
+    a sh:NodeShape ;
+    sh:targetClass imagingPlaza:RunnableExample ;
+    sh:closed false ;
+    rdfs:label "Imaging Plaza RunnableExample Shape"@en ;
+    rdfs:comment "Open SHACL shape validating runnable interactive software examples."@en ;
+    sh:property [ sh:path imagingPlaza:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:hostType ; sh:name "hostType" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+imagingPlaza:ImageObjectShape
+    a sh:NodeShape ;
+    sh:targetClass imagingPlaza:ImageObject ;
+    sh:closed false ;
+    rdfs:label "Imaging Plaza ImageObject Shape"@en ;
+    rdfs:comment "Open SHACL shape validating software screenshots, before/after images, and logos."@en ;
+    sh:property [ sh:path imagingPlaza:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:keywords ; sh:name "keywords" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+imagingPlaza:SoftwareImageShape
+    a sh:NodeShape ;
+    sh:targetClass imagingPlaza:SoftwareImage ;
+    sh:closed false ;
+    rdfs:label "Imaging Plaza SoftwareImage Shape"@en ;
+    rdfs:comment "Open SHACL shape validating virtualized software container images."@en ;
+    sh:property [ sh:path imagingPlaza:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:softwareVersion ; sh:name "softwareVersion" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:availableInRegistry ; sh:name "availableInRegistry" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+imagingPlaza:FundingInformationShape
+    a sh:NodeShape ;
+    sh:targetClass imagingPlaza:FundingInformation ;
+    sh:closed false ;
+    rdfs:label "Imaging Plaza FundingInformation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating software funding information blocks."@en ;
+    sh:property [ sh:path imagingPlaza:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:fundingGrant ; sh:name "fundingGrant" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:fundingSource ; sh:name "fundingSource" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node imagingPlaza:OrganizationShape ; sh:maxCount 1 ] .
+
+imagingPlaza:GrantShape
+    a sh:NodeShape ;
+    sh:targetClass imagingPlaza:Grant ;
+    sh:closed false ;
+    rdfs:label "Imaging Plaza Grant Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Grant records."@en ;
+    sh:property [ sh:path imagingPlaza:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path imagingPlaza:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+imagingPlaza:ComputerLanguageShape
+    a sh:NodeShape ;
+    sh:targetClass imagingPlaza:ComputerLanguage ;
+    sh:closed false ;
+    rdfs:label "Imaging Plaza ComputerLanguage Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ComputerLanguage nodes."@en ;
+    sh:property [ sh:path imagingPlaza:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

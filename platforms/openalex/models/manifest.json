@@ -1,0 +1,98 @@
+{
+  "platform": "openalex",
+  "prefix": "openAlex",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/openalex#",
+  "primary_schema_strategy": "openapi",
+  "generated_ttl_files": [
+    {
+      "file": "../openalex-definitions.ttl",
+      "role": "definitions",
+      "bytes": 54292,
+      "sha256": "a2966eb84fef60558ad6a4439df2313d5a50a9e700ae02e1d5a5ca58dbf16187"
+    },
+    {
+      "file": "../openalex-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 12927,
+      "sha256": "7ffaa6162235a6642c4a4e99be162b72cdf12385aa1c08a5e766940ecac604e2"
+    },
+    {
+      "file": "../openalex-shapes.ttl",
+      "role": "shapes",
+      "bytes": 48888,
+      "sha256": "bc4a7023e7bdd5cfe6fd413c7d29652bf1ef87bfda661c2a74c9eaa305d87e70"
+    },
+    {
+      "file": "../openalex-combined.ttl",
+      "role": "combined",
+      "bytes": 115375,
+      "sha256": "c51b0ef1ccbeaee4a1e7d85f8f0d3918fa0464abbdc20c698fcf5a9ce7ffe511"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "openalex-combined.ttl",
+      "bytes": 74160,
+      "sha256": "9154c46a1e6cc1dfb686a768ce3782b9b2157b67b108c055e4f62a61855e448c",
+      "sliced": false
+    },
+    {
+      "file": "01_openapi.json",
+      "kind": "openapi",
+      "format": "openapi-3.1.0+json",
+      "source_url": "https://developers.openalex.org/api-reference/openapi.json",
+      "bytes": 360114,
+      "sha256": "a6abc4c3ee8df7af9a884edd715016d52a35147391eeaab6a4b0aa523c559d12",
+      "sliced": false
+    },
+    {
+      "file": "02_openapi.json",
+      "kind": "openapi",
+      "format": "openapi-3.1.0+json",
+      "source_url": "https://help.openalex.org/openapi.json",
+      "bytes": 360114,
+      "sha256": "a6abc4c3ee8df7af9a884edd715016d52a35147391eeaab6a4b0aa523c559d12",
+      "sliced": false
+    },
+    {
+      "file": "03_manifest.json",
+      "kind": "parquet_manifest",
+      "format": "json",
+      "source_url": "https://openalex.s3.amazonaws.com/data/parquet/manifest.json",
+      "bytes": 694359,
+      "sha256": "5abb166c4ae115f8aac56021dbc1eed823e044b48406af146537485fba7f03cc",
+      "sliced": false
+    },
+    {
+      "file": "04_semopenalex-ontology.ttl",
+      "kind": "owl_ontology",
+      "format": "turtle",
+      "source_url": "https://raw.githubusercontent.com/metaphacts/semopenalex/main/ontologies/semopenalex-ontology.ttl",
+      "bytes": 41478,
+      "sha256": "9557078a1fdb75a5aeafd94d1192f752dc5af2cd6912fd58ab5b7434f4c85e29",
+      "sliced": false
+    },
+    {
+      "file": "05_semopenalex-description-void.ttl",
+      "kind": "void_description",
+      "format": "turtle",
+      "source_url": "https://raw.githubusercontent.com/metaphacts/semopenalex/main/linked-dataset-description/semopenalex-description-void.ttl",
+      "bytes": 2944,
+      "sha256": "49993cc9c2e7a2c90ff194f3c2d545102c94d3cff7181eed2ac077f42234e99c",
+      "sliced": false
+    },
+    {
+      "file": "06_ontology.ttl",
+      "kind": "owl_ontology",
+      "format": "turtle",
+      "source_url": "https://semopenalex.org/ontology/",
+      "bytes": 1217,
+      "sha256": "be726b7780c48ed70483c52b17e96ca5c63d7c550b5480940ebaf2a052cc4eaa",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

@@ -1,0 +1,220 @@
+@prefix huggingFace: <https://openpulse.science/ontology/platforms/huggingface#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Hugging Face Hub Wire Vocabularies
+# ---------------------------------------------------------
+
+huggingFace:SpaceSdkEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Hugging Face Space SDK Enumeration"@en ;
+    skos:definition "Wire values of huggingFace:sdk on Space and CardData payloads."@en ;
+    skos:exactMatch pulse:SpaceSdkEnumeration .
+
+huggingFace:sdk_gradio a huggingFace:SpaceSdkEnumeration, skos:Concept ;
+    skos:prefLabel "gradio"@en ;
+    skos:notation "gradio" ;
+    skos:definition "Space built with the Gradio Python SDK."@en ;
+    skos:exactMatch pulse:Gradio .
+
+huggingFace:sdk_streamlit a huggingFace:SpaceSdkEnumeration, skos:Concept ;
+    skos:prefLabel "streamlit"@en ;
+    skos:notation "streamlit" ;
+    skos:definition "Space built with the Streamlit SDK."@en ;
+    skos:exactMatch pulse:Streamlit .
+
+huggingFace:sdk_docker a huggingFace:SpaceSdkEnumeration, skos:Concept ;
+    skos:prefLabel "docker"@en ;
+    skos:notation "docker" ;
+    skos:definition "Space built from a custom Dockerfile container."@en ;
+    skos:exactMatch pulse:DockerSdk .
+
+huggingFace:sdk_static a huggingFace:SpaceSdkEnumeration, skos:Concept ;
+    skos:prefLabel "static"@en ;
+    skos:notation "static" ;
+    skos:definition "Static HTML/JS Space with no server-side container runtime."@en ;
+    skos:exactMatch pulse:StaticSdk .
+
+huggingFace:SpaceStageEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Hugging Face Space Runtime Stage Enumeration"@en ;
+    skos:definition "Wire values of huggingFace:stage under SpaceRuntime on GET /api/spaces/{repo_id}."@en ;
+    skos:closeMatch pulse:SpaceRuntimeStatusEnumeration .
+
+huggingFace:stage_RUNNING a huggingFace:SpaceStageEnumeration, skos:Concept ;
+    skos:prefLabel "RUNNING"@en ;
+    skos:notation "RUNNING" ;
+    skos:definition "Space container is healthy and serving traffic."@en ;
+    skos:exactMatch pulse:RunningStatus .
+
+huggingFace:stage_RUNNING_BUILDING a huggingFace:SpaceStageEnumeration, skos:Concept ;
+    skos:prefLabel "RUNNING_BUILDING"@en ;
+    skos:notation "RUNNING_BUILDING" ;
+    skos:definition "Previous Space revision is serving traffic while a new revision builds."@en ;
+    skos:closeMatch pulse:RunningStatus .
+
+huggingFace:stage_BUILDING a huggingFace:SpaceStageEnumeration, skos:Concept ;
+    skos:prefLabel "BUILDING"@en ;
+    skos:notation "BUILDING" ;
+    skos:definition "Space container image is currently building."@en ;
+    skos:exactMatch pulse:BuildingStatus .
+
+huggingFace:stage_APP_STARTING a huggingFace:SpaceStageEnumeration, skos:Concept ;
+    skos:prefLabel "APP_STARTING"@en ;
+    skos:notation "APP_STARTING" ;
+    skos:definition "Space container has built and the application process is starting."@en ;
+    skos:closeMatch pulse:BuildingStatus .
+
+huggingFace:stage_SLEEPING a huggingFace:SpaceStageEnumeration, skos:Concept ;
+    skos:prefLabel "SLEEPING"@en ;
+    skos:notation "SLEEPING" ;
+    skos:definition "Space is hibernated after inactivity and wakes on next visit."@en ;
+    skos:exactMatch pulse:SleepingStatus .
+
+huggingFace:stage_PAUSED a huggingFace:SpaceStageEnumeration, skos:Concept ;
+    skos:prefLabel "PAUSED"@en ;
+    skos:notation "PAUSED" ;
+    skos:definition "Space has been manually paused by its owner or administrator."@en ;
+    skos:exactMatch pulse:PausedStatus .
+
+huggingFace:stage_STOPPED a huggingFace:SpaceStageEnumeration, skos:Concept ;
+    skos:prefLabel "STOPPED"@en ;
+    skos:notation "STOPPED" ;
+    skos:definition "Space container is stopped."@en ;
+    skos:closeMatch pulse:PausedStatus .
+
+huggingFace:stage_RUNTIME_ERROR a huggingFace:SpaceStageEnumeration, skos:Concept ;
+    skos:prefLabel "RUNTIME_ERROR"@en ;
+    skos:notation "RUNTIME_ERROR" ;
+    skos:definition "Space application crashed during execution."@en ;
+    skos:exactMatch pulse:RuntimeErrorStatus .
+
+huggingFace:stage_BUILD_ERROR a huggingFace:SpaceStageEnumeration, skos:Concept ;
+    skos:prefLabel "BUILD_ERROR"@en ;
+    skos:notation "BUILD_ERROR" ;
+    skos:definition "Space image build failed."@en ;
+    skos:closeMatch pulse:RuntimeErrorStatus .
+
+huggingFace:stage_CONFIG_ERROR a huggingFace:SpaceStageEnumeration, skos:Concept ;
+    skos:prefLabel "CONFIG_ERROR"@en ;
+    skos:notation "CONFIG_ERROR" ;
+    skos:definition "Space YAML cardData configuration is invalid."@en ;
+    skos:closeMatch pulse:RuntimeErrorStatus .
+
+huggingFace:stage_NO_APP_FILE a huggingFace:SpaceStageEnumeration, skos:Concept ;
+    skos:prefLabel "NO_APP_FILE"@en ;
+    skos:notation "NO_APP_FILE" ;
+    skos:definition "Space repository is missing its configured entrypoint file."@en ;
+    skos:closeMatch pulse:RuntimeErrorStatus .
+
+huggingFace:stage_DELETING a huggingFace:SpaceStageEnumeration, skos:Concept ;
+    skos:prefLabel "DELETING"@en ;
+    skos:notation "DELETING" ;
+    skos:definition "Space is being torn down."@en .
+
+huggingFace:GatedModeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Hugging Face Gated Mode Enumeration"@en ;
+    skos:definition "String wire values observed for huggingFace:gated when access gating is enabled (or stringified false)."@en .
+
+huggingFace:gated_auto a huggingFace:GatedModeEnumeration, skos:Concept ;
+    skos:prefLabel "auto"@en ;
+    skos:notation "auto" ;
+    skos:definition "Access is granted automatically once a user accepts the repository's terms."@en .
+
+huggingFace:gated_manual a huggingFace:GatedModeEnumeration, skos:Concept ;
+    skos:prefLabel "manual"@en ;
+    skos:notation "manual" ;
+    skos:definition "Access requests require manual approval by repository maintainers."@en .
+
+huggingFace:gated_false a huggingFace:GatedModeEnumeration, skos:Concept ;
+    skos:prefLabel "false"@en ;
+    skos:notation "false" ;
+    skos:definition "Legacy stringified representation of ungated access (alongside boolean false)."@en .
+
+huggingFace:ModalityTagEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Hugging Face Modality Tag Enumeration"@en ;
+    skos:definition "Structured 'modality:<kind>' wire values emitted inside huggingFace:tags on Dataset payloads."@en ;
+    skos:exactMatch pulse:ModalityEnumeration .
+
+huggingFace:modality_text a huggingFace:ModalityTagEnumeration, skos:Concept ;
+    skos:prefLabel "modality:text"@en ;
+    skos:notation "modality:text" ;
+    skos:definition "Text dataset modality tag."@en ;
+    skos:exactMatch pulse:TextModality .
+
+huggingFace:modality_image a huggingFace:ModalityTagEnumeration, skos:Concept ;
+    skos:prefLabel "modality:image"@en ;
+    skos:notation "modality:image" ;
+    skos:definition "Image dataset modality tag."@en ;
+    skos:exactMatch pulse:ImageModality .
+
+huggingFace:modality_audio a huggingFace:ModalityTagEnumeration, skos:Concept ;
+    skos:prefLabel "modality:audio"@en ;
+    skos:notation "modality:audio" ;
+    skos:definition "Audio dataset modality tag."@en ;
+    skos:exactMatch pulse:AudioModality .
+
+huggingFace:modality_video a huggingFace:ModalityTagEnumeration, skos:Concept ;
+    skos:prefLabel "modality:video"@en ;
+    skos:notation "modality:video" ;
+    skos:definition "Video dataset modality tag."@en ;
+    skos:exactMatch pulse:VideoModality .
+
+huggingFace:modality_tabular a huggingFace:ModalityTagEnumeration, skos:Concept ;
+    skos:prefLabel "modality:tabular"@en ;
+    skos:notation "modality:tabular" ;
+    skos:definition "Tabular dataset modality tag."@en ;
+    skos:exactMatch pulse:TabularModality .
+
+huggingFace:modality_multimodal a huggingFace:ModalityTagEnumeration, skos:Concept ;
+    skos:prefLabel "modality:multimodal"@en ;
+    skos:notation "modality:multimodal" ;
+    skos:definition "Multimodal dataset modality tag."@en ;
+    skos:exactMatch pulse:MultimodalModality .
+
+huggingFace:BaseModelRelationEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Hugging Face Base Model Relation Enumeration"@en ;
+    skos:definition "Wire values of huggingFace:base_model_relation in model CardData."@en .
+
+huggingFace:relation_finetune a huggingFace:BaseModelRelationEnumeration, skos:Concept ;
+    skos:prefLabel "finetune"@en ;
+    skos:notation "finetune" ;
+    skos:definition "Model fine-tuned from base_model."@en .
+
+huggingFace:relation_adapter a huggingFace:BaseModelRelationEnumeration, skos:Concept ;
+    skos:prefLabel "adapter"@en ;
+    skos:notation "adapter" ;
+    skos:definition "Parameter-efficient adapter (e.g. LoRA) trained on base_model."@en .
+
+huggingFace:relation_merge a huggingFace:BaseModelRelationEnumeration, skos:Concept ;
+    skos:prefLabel "merge"@en ;
+    skos:notation "merge" ;
+    skos:definition "Model weights merged from multiple base_model checkpoints."@en .
+
+huggingFace:relation_quantized a huggingFace:BaseModelRelationEnumeration, skos:Concept ;
+    skos:prefLabel "quantized"@en ;
+    skos:notation "quantized" ;
+    skos:definition "Quantized weight variant derived from base_model."@en .
+
+huggingFace:AccountTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Hugging Face Account Type Enumeration"@en ;
+    skos:definition "Wire values of huggingFace:type on User and Organization overview objects."@en .
+
+huggingFace:account_user a huggingFace:AccountTypeEnumeration, skos:Concept ;
+    skos:prefLabel "user"@en ;
+    skos:notation "user" ;
+    skos:definition "Individual user namespace."@en .
+
+huggingFace:account_org a huggingFace:AccountTypeEnumeration, skos:Concept ;
+    skos:prefLabel "org"@en ;
+    skos:notation "org" ;
+    skos:definition "Organization namespace."@en .

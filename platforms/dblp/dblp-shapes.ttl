@@ -1,0 +1,256 @@
+@prefix dblp: <https://openpulse.science/ontology/platforms/dblp#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — DBLP XML DTD, Official DBLP RDF Schema & Search API
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, devoid of sh:minCount) so raw
+# upstream payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/dblp#"}}
+# validate directly with zero key renaming.
+
+dblp:PublicationShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Publication ;
+    sh:closed false ;
+    rdfs:label "DBLP Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP XML/RDF/JSON bibliographic publication records."@en ;
+    sh:property [ sh:path dblp:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dblp:mdate ;
+        sh:name "mdate" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dblp:cdate ;
+        sh:name "cdate" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path dblp:publtype ; sh:name "publtype" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:access ; sh:name "access" ; sh:datatype xsd:string ; sh:in ( "open" "closed" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:author ; sh:name "author" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:editor ; sh:name "editor" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:booktitle ; sh:name "booktitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:journal ; sh:name "journal" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:venue ; sh:name "venue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:pages ; sh:name "pages" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dblp:year ;
+        sh:name "year" ;
+        sh:or (
+            [ sh:datatype xsd:integer ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path dblp:month ; sh:name "month" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:address ; sh:name "address" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:volume ; sh:name "volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:number ; sh:name "number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:url ; sh:name "url" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:ee ; sh:name "ee" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:cdrom ; sh:name "cdrom" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:cite ; sh:name "cite" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:publisher ; sh:name "publisher" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:note ; sh:name "note" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:crossref ; sh:name "crossref" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:isbn ; sh:name "isbn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:series ; sh:name "series" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:school ; sh:name "school" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:chapter ; sh:name "chapter" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:publnr ; sh:name "publnr" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:rel ; sh:name "rel" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:wikidata ; sh:name "wikidata" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:numberOfCreators ; sh:name "numberOfCreators" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dblp:stream ;
+        sh:name "stream" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dblp:StreamShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dblp:hasSignature ;
+        sh:name "hasSignature" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dblp:CreatorSignatureShape
+    ] .
+
+dblp:ArticleShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Article ;
+    sh:closed false ;
+    rdfs:label "DBLP Article Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP <article> journal/CoRR records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:journal ; sh:name "journal" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:volume ; sh:name "volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:number ; sh:name "number" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dblp:InproceedingsShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Inproceedings ;
+    sh:closed false ;
+    rdfs:label "DBLP Inproceedings Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP <inproceedings> conference paper records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:booktitle ; sh:name "booktitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:crossref ; sh:name "crossref" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dblp:ProceedingsShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Proceedings ;
+    sh:closed false ;
+    rdfs:label "DBLP Proceedings Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP <proceedings> volume records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:booktitle ; sh:name "booktitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:publisher ; sh:name "publisher" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:isbn ; sh:name "isbn" ; sh:datatype xsd:string ] .
+
+dblp:BookShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Book ;
+    sh:closed false ;
+    rdfs:label "DBLP Book Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP <book> monograph and edited collection records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:publisher ; sh:name "publisher" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:isbn ; sh:name "isbn" ; sh:datatype xsd:string ] .
+
+dblp:IncollectionShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Incollection ;
+    sh:closed false ;
+    rdfs:label "DBLP Incollection Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP <incollection> book chapter records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:booktitle ; sh:name "booktitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:crossref ; sh:name "crossref" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:chapter ; sh:name "chapter" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dblp:PhdthesisShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Phdthesis ;
+    sh:closed false ;
+    rdfs:label "DBLP Phdthesis Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP <phdthesis> doctoral dissertation records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:school ; sh:name "school" ; sh:datatype xsd:string ] .
+
+dblp:MastersthesisShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Mastersthesis ;
+    sh:closed false ;
+    rdfs:label "DBLP Mastersthesis Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP <mastersthesis> thesis records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:school ; sh:name "school" ; sh:datatype xsd:string ] .
+
+dblp:DataShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Data ;
+    sh:closed false ;
+    rdfs:label "DBLP Data Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP <data> artifact and dataset records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:ee ; sh:name "ee" ; sh:datatype xsd:string ] .
+
+dblp:InformalShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Informal ;
+    sh:closed false ;
+    rdfs:label "DBLP Informal Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP publtype='informal' preprint and report records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:publtype ; sh:name "publtype" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dblp:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Person ;
+    sh:closed false ;
+    rdfs:label "DBLP Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP disambiguated <www> person profiles and dblp:Person RDF resources."@en ;
+    sh:property [ sh:path dblp:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:pid ; sh:name "pid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dblp:mdate ;
+        sh:name "mdate" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path dblp:primaryCreatorName ; sh:name "primaryCreatorName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:creatorName ; sh:name "creatorName" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:author ; sh:name "author" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:affiliation ; sh:name "affiliation" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:homepage ; sh:name "homepage" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:url ; sh:name "url" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:awardWebpage ; sh:name "awardWebpage" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:orcid ; sh:name "orcid" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:wikidata ; sh:name "wikidata" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:note ; sh:name "note" ; sh:datatype xsd:string ] .
+
+dblp:StreamShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Stream ;
+    sh:closed false ;
+    rdfs:label "DBLP Stream Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP journal, conference, and series Stream venues."@en ;
+    sh:property [ sh:path dblp:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:primaryTitle ; sh:name "primaryTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:streamTitle ; sh:name "streamTitle" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:iso4 ; sh:name "iso4" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:url ; sh:name "url" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:wikidata ; sh:name "wikidata" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dblp:CreatorSignatureShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:CreatorSignature ;
+    sh:closed false ;
+    rdfs:label "DBLP CreatorSignature Shape"@en ;
+    rdfs:comment "Open SHACL shape validating reified DBLP creator signatures and authorship rows."@en ;
+    sh:property [ sh:path dblp:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:author ; sh:name "author" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:creatorName ; sh:name "creatorName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:signatureOrdinal ; sh:name "signatureOrdinal" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path dblp:signatureCreator ;
+        sh:name "signatureCreator" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dblp:PersonShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dblp:signaturePublication ;
+        sh:name "signaturePublication" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dblp:PublicationShape ;
+        sh:maxCount 1
+    ] .

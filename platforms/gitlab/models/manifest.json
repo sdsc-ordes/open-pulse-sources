@@ -1,0 +1,63 @@
+{
+  "platform": "gitlab",
+  "prefix": "gitLab",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/gitlab#",
+  "primary_schema_strategy": "openapi",
+  "generated_ttl_files": [
+    {
+      "file": "../gitlab-definitions.ttl",
+      "role": "definitions",
+      "bytes": 31777,
+      "sha256": "1f1ac39ba7169c9383012233dd7cfb62d42ee7dd45ef2de6d20df4934924cd82"
+    },
+    {
+      "file": "../gitlab-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 5969,
+      "sha256": "11e2d22994a396d95690a2889415260cacddb4c6c606cd887a94335abd7a5d0a"
+    },
+    {
+      "file": "../gitlab-shapes.ttl",
+      "role": "shapes",
+      "bytes": 18264,
+      "sha256": "7ca92bbe01f0432b96a96edec8e152e36de29e4a0a1c68289792c6199a42dc11"
+    },
+    {
+      "file": "../gitlab-combined.ttl",
+      "role": "combined",
+      "bytes": 55381,
+      "sha256": "a3d50ff948c42bba7a7e8b1f6fb900728fb1d39fd402beeaffd049db4d3581a5"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "gitlab-combined.ttl",
+      "bytes": 26348,
+      "sha256": "fe1375d37cd2767e6c88e668d3a220307fc78c0d919067e253c0f35f2159a8d5",
+      "sliced": false
+    },
+    {
+      "file": "01_openapi_v3.slice.json",
+      "kind": "openapi",
+      "format": "openapi-3.x-domain-slice-json",
+      "source_url": "https://gitlab.com/gitlab-org/gitlab/-/raw/master/doc/api/openapi/openapi_v3.yaml",
+      "upstream_bytes": 5631687,
+      "upstream_sha256": "5a31fb2bcfb8a129ffbf77d87e3999a52d33f9334178c9f3b191663bd0fc6287",
+      "bytes": 1020746,
+      "sha256": "62883de65fede624123229903a2d16bfcacdcb17e161d0fdce1501ef0be6b35f",
+      "sliced": true
+    }
+  ],
+  "external_large_schemas": [
+    {
+      "url": "https://gitlab.com/gitlab-org/gitlab/-/raw/master/doc/api/openapi/openapi_v2.yaml",
+      "kind": "openapi",
+      "format": "swagger-2.0-yaml",
+      "reported_bytes": 2444751,
+      "reason": "companion_large_spec_referenced_by_url"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/rete/infoscience/schema.json",
+  "title": "EPFL Infoscience — Parquet table schemas",
+  "description": "Row schemas for EPFL Infoscience (DSpace-CRIS, CC0) harvested via the REST discover API and converted to Parquet. One entity type per table (all sharing the `item` schema) plus a `fulltext` table. Each entity table is parquet-<entitytype>/; the fulltext table is parquet-fulltext/. The full DSpace-CRIS metadata map is kept whole in `metadata_json`. Source: https://infoscience.epfl.ch.",
+  "$defs": {
+    "item": {
+      "type": "object",
+      "title": "entity item",
+      "description": "One DSpace-CRIS item. Shared by the tables publication (192,451), person (22,663), orgunit (1,422), journal (14,735), event (29,262), patent (1,896), product (812), funding (43).",
+      "properties": {
+        "uuid": {"type": "string", "description": "DSpace item UUID."},
+        "handle": {"type": ["string", "null"], "description": "Infoscience handle, e.g. 20.500.14299/53470 (native id)."},
+        "name": {"type": ["string", "null"], "description": "Item name / title (dc.title)."},
+        "entity_type": {"type": ["string", "null"], "description": "DSpace-CRIS entityType: Publication | Person | OrgUnit | Journal | Event | Patent | Product | Funding."},
+        "last_modified": {"type": ["string", "null"], "description": "Last modification timestamp (ISO 8601)."},
+        "in_archive": {"type": ["boolean", "null"]},
+        "discoverable": {"type": ["boolean", "null"]},
+        "withdrawn": {"type": ["boolean", "null"]},
+        "doi": {"type": ["string", "null"], "description": "DOI (lowercased, bare) — publications, ~68%. Join key to DataCite/Crossref/OpenAIRE/OpenCitations/ORCID."},
+        "orcid": {"type": ["string", "null"], "description": "ORCID iD — Person profiles. Join key to the ORCID dataset."},
+        "sciper": {"type": ["string", "null"], "description": "EPFL sciperId — Person profiles. Join key to the epfl-graph dataset."},
+        "metadata_json": {"type": ["string", "null"], "contentMediaType": "application/json", "description": "The full DSpace-CRIS metadata map as JSON: {field: [{value, language, authority, place, confidence}]}. Holds all dc.*, epfl.*, cris.*, oairecerif.* fields, and the `authority` links to related entities (author→Person, publication→Journal, orgunit→parent, …)."}
+      },
+      "required": ["uuid"],
+      "additionalProperties": false
+    },
+    "fulltext": {
+      "type": "object",
+      "title": "publication full text",
+      "description": "Extracted full text of open-access publications (DSpace TEXT bundle). ~81,268 of 192,451 publications (~42%). Table parquet-fulltext/.",
+      "properties": {
+        "uuid": {"type": "string", "description": "Publication UUID (joins the publication table)."},
+        "handle": {"type": ["string", "null"], "description": "Infoscience handle."},
+        "doi": {"type": ["string", "null"], "description": "DOI (lowercased, bare)."},
+        "name": {"type": ["string", "null"], "description": "Publication title."},
+        "n_text_bitstreams": {"type": ["integer", "null"], "description": "Number of TEXT bitstreams concatenated."},
+        "n_chars": {"type": ["integer", "null"], "description": "Character count of the concatenated text."},
+        "text": {"type": ["string", "null"], "description": "Extracted full text (DSpace caps extraction ~100,000 chars per file)."}
+      },
+      "required": ["uuid"],
+      "additionalProperties": false
+    }
+  }
+}

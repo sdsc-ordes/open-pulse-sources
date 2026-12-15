@@ -1,0 +1,86 @@
+@prefix cordis: <https://openpulse.science/ontology/platforms/cordis#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — EU CORDIS / EURIO Controlled Values
+# ---------------------------------------------------------
+
+cordis:ProjectStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "CORDIS Project Status Enumeration"@en ;
+    skos:definition "Wire values of cordis:projectStatus (s66:projectStatus) on CORDIS Projects."@en .
+
+cordis:status_SIGNED a cordis:ProjectStatusEnumeration, skos:Concept ;
+    skos:prefLabel "SIGNED"@en ; skos:notation "SIGNED" ;
+    skos:definition "Grant agreement signed; project is active or commencing."@en .
+
+cordis:status_ONGOING a cordis:ProjectStatusEnumeration, skos:Concept ;
+    skos:prefLabel "ONGOING"@en ; skos:notation "ONGOING" ;
+    skos:definition "Project currently under execution."@en .
+
+cordis:status_CLOSED a cordis:ProjectStatusEnumeration, skos:Concept ;
+    skos:prefLabel "CLOSED"@en ; skos:notation "CLOSED" ;
+    skos:definition "Project execution and final reporting completed."@en .
+
+cordis:status_TERMINATED a cordis:ProjectStatusEnumeration, skos:Concept ;
+    skos:prefLabel "TERMINATED"@en ; skos:notation "TERMINATED" ;
+    skos:definition "Grant agreement terminated prior to scheduled completion."@en .
+
+cordis:ParticipantRoleEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "CORDIS Participant Role Enumeration"@en ;
+    skos:definition "Wire values of cordis:roleLabel (s66:roleLabel) on OrganisationRole."@en .
+
+cordis:role_coordinator a cordis:ParticipantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "coordinator"@en ; skos:notation "coordinator" ;
+    skos:definition "Lead beneficiary coordinating the project consortium."@en .
+
+cordis:role_participant a cordis:ParticipantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "participant"@en ; skos:notation "participant" ;
+    skos:definition "Beneficiary consortium member signatory to the grant agreement."@en .
+
+cordis:role_thirdParty a cordis:ParticipantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "thirdParty"@en ; skos:notation "thirdParty" ;
+    skos:definition "Affiliated entity or linked third party contributing resources to a beneficiary."@en .
+
+cordis:role_associatedPartner a cordis:ParticipantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "associatedPartner"@en ; skos:notation "associatedPartner" ;
+    skos:definition "Associated partner (e.g. Swiss or UK entity funded nationally) participating without direct EC budget transfer."@en .
+
+cordis:role_internationalPartner a cordis:ParticipantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "internationalPartner"@en ; skos:notation "internationalPartner" ;
+    skos:definition "Non-EU international partner organization."@en .
+
+cordis:FrameworkProgrammeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "CORDIS EU Framework Programme Enumeration"@en ;
+    skos:definition "Top-level EU Research and Innovation Framework Programme codes on CORDIS FundingSchemes."@en .
+
+cordis:fp_HORIZON a cordis:FrameworkProgrammeEnumeration, skos:Concept ;
+    skos:prefLabel "HORIZON"@en ; skos:notation "HORIZON" ;
+    skos:definition "Horizon Europe Framework Programme (2021-2027)."@en .
+
+cordis:fp_H2020 a cordis:FrameworkProgrammeEnumeration, skos:Concept ;
+    skos:prefLabel "H2020"@en ; skos:notation "H2020" ;
+    skos:definition "Horizon 2020 — Eighth EU Framework Programme (2014-2020)."@en .
+
+cordis:fp_FP7 a cordis:FrameworkProgrammeEnumeration, skos:Concept ;
+    skos:prefLabel "FP7"@en ; skos:notation "FP7" ;
+    skos:definition "Seventh EU Framework Programme for Research and Technological Development (2007-2013)."@en .
+
+cordis:fp_FP6 a cordis:FrameworkProgrammeEnumeration, skos:Concept ;
+    skos:prefLabel "FP6"@en ; skos:notation "FP6" ;
+    skos:definition "Sixth EU Framework Programme (2002-2006)."@en .
+
+cordis:fp_FP5 a cordis:FrameworkProgrammeEnumeration, skos:Concept ;
+    skos:prefLabel "FP5"@en ; skos:notation "FP5" ;
+    skos:definition "Fifth EU Framework Programme (1998-2002)."@en .
+
+cordis:fp_EURATOM a cordis:FrameworkProgrammeEnumeration, skos:Concept ;
+    skos:prefLabel "EURATOM"@en ; skos:notation "EURATOM" ;
+    skos:definition "Euratom Research and Training Programme."@en .

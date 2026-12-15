@@ -1,0 +1,1615 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/rete/epfl-graph/schema.json",
+  "title": "EPFL GraphOntology — Parquet table schemas",
+  "description": "Row schemas for the EPFL GraphOntology (Wikipedia-derived concept graph) converted to Parquet. One $def per table. Source: https://zenodo.org/records/20306788 (Apache-2.0).",
+  "$defs": {
+    "Data_N_Object_T_CustomFields": {
+      "type": "object",
+      "title": "Data_N_Object_T_CustomFields",
+      "description": "31,131,216 rows.",
+      "properties": {
+        "institution_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source institution id (constant 'Ont' for the ontology)."
+        },
+        "object_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Node type of the object (Concept, Category, CuratedArea, …)."
+        },
+        "object_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Identifier of the object within the graph."
+        },
+        "field_language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Language of the custom field."
+        },
+        "field_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Custom field name."
+        },
+        "field_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Custom field value."
+        },
+        "record_created_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Record creation timestamp."
+        },
+        "record_updated_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Record update timestamp."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Data_N_Object_T_Embeddings": {
+      "type": "object",
+      "title": "Data_N_Object_T_Embeddings",
+      "description": "1,569,241 rows.",
+      "properties": {
+        "institution_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source institution id (constant 'Ont' for the ontology)."
+        },
+        "object_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Node type of the object (Concept, Category, CuratedArea, …)."
+        },
+        "object_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Identifier of the object within the graph."
+        },
+        "embedding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Vector embedding (serialized)."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Data_N_Object_T_FullContent": {
+      "type": "object",
+      "title": "Data_N_Object_T_FullContent",
+      "description": "853,148 rows.",
+      "properties": {
+        "institution_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source institution id (constant 'Ont' for the ontology)."
+        },
+        "object_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Node type of the object (Concept, Category, CuratedArea, …)."
+        },
+        "object_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Identifier of the object within the graph."
+        },
+        "full_content_no_markup_en": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full page text (en, plain)."
+        },
+        "full_content_no_markup_fr": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full page text (fr, plain)."
+        },
+        "full_content_no_markup_de": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full page text (de, plain)."
+        },
+        "full_content_no_markup_it": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full page text (it, plain)."
+        },
+        "full_content_html_en": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full page text (en, HTML)."
+        },
+        "full_content_html_fr": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full page text (fr, HTML)."
+        },
+        "full_content_html_de": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full page text (de, HTML)."
+        },
+        "full_content_html_it": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full page text (it, HTML)."
+        },
+        "record_created_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Record creation timestamp."
+        },
+        "record_updated_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Record update timestamp."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Data_N_Object_T_PageProfile": {
+      "type": "object",
+      "title": "Data_N_Object_T_PageProfile",
+      "description": "855,517 rows.",
+      "properties": {
+        "institution_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source institution id (constant 'Ont' for the ontology)."
+        },
+        "object_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Node type of the object (Concept, Category, CuratedArea, …)."
+        },
+        "object_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Identifier of the object within the graph."
+        },
+        "numeric_id_en": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Numeric page id (en)."
+        },
+        "numeric_id_fr": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Numeric page id (fr)."
+        },
+        "numeric_id_de": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Numeric page id (de)."
+        },
+        "numeric_id_it": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Numeric page id (it)."
+        },
+        "short_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Short code."
+        },
+        "subtype_en": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Subtype (en)."
+        },
+        "subtype_fr": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Subtype (fr)."
+        },
+        "subtype_de": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Subtype (de)."
+        },
+        "subtype_it": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Subtype (it)."
+        },
+        "name_en_is_auto_generated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'name_en_is_auto_generated'."
+        },
+        "name_en_is_auto_corrected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'name_en_is_auto_corrected'."
+        },
+        "name_en_is_auto_translated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'name_en_is_auto_translated'."
+        },
+        "name_en_translated_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'name_en_translated_from'."
+        },
+        "name_en_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'name_en_value'."
+        },
+        "name_fr_is_auto_generated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'name_fr_is_auto_generated'."
+        },
+        "name_fr_is_auto_corrected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'name_fr_is_auto_corrected'."
+        },
+        "name_fr_is_auto_translated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'name_fr_is_auto_translated'."
+        },
+        "name_fr_translated_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'name_fr_translated_from'."
+        },
+        "name_fr_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'name_fr_value'."
+        },
+        "name_de_is_auto_generated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'name_de_is_auto_generated'."
+        },
+        "name_de_is_auto_corrected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'name_de_is_auto_corrected'."
+        },
+        "name_de_is_auto_translated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'name_de_is_auto_translated'."
+        },
+        "name_de_translated_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'name_de_translated_from'."
+        },
+        "name_de_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'name_de_value'."
+        },
+        "name_it_is_auto_generated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'name_it_is_auto_generated'."
+        },
+        "name_it_is_auto_corrected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'name_it_is_auto_corrected'."
+        },
+        "name_it_is_auto_translated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'name_it_is_auto_translated'."
+        },
+        "name_it_translated_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'name_it_translated_from'."
+        },
+        "name_it_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'name_it_value'."
+        },
+        "description_short_en_is_auto_generated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_en_is_auto_generated'."
+        },
+        "description_short_en_is_auto_corrected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_en_is_auto_corrected'."
+        },
+        "description_short_en_is_auto_translated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_en_is_auto_translated'."
+        },
+        "description_short_en_translated_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_en_translated_from'."
+        },
+        "description_short_en_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_en_value'."
+        },
+        "description_short_fr_is_auto_generated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_fr_is_auto_generated'."
+        },
+        "description_short_fr_is_auto_corrected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_fr_is_auto_corrected'."
+        },
+        "description_short_fr_is_auto_translated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_fr_is_auto_translated'."
+        },
+        "description_short_fr_translated_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_fr_translated_from'."
+        },
+        "description_short_fr_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_fr_value'."
+        },
+        "description_short_de_is_auto_generated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_de_is_auto_generated'."
+        },
+        "description_short_de_is_auto_corrected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_de_is_auto_corrected'."
+        },
+        "description_short_de_is_auto_translated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_de_is_auto_translated'."
+        },
+        "description_short_de_translated_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_de_translated_from'."
+        },
+        "description_short_de_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_de_value'."
+        },
+        "description_short_it_is_auto_generated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_it_is_auto_generated'."
+        },
+        "description_short_it_is_auto_corrected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_it_is_auto_corrected'."
+        },
+        "description_short_it_is_auto_translated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_it_is_auto_translated'."
+        },
+        "description_short_it_translated_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_it_translated_from'."
+        },
+        "description_short_it_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_short_it_value'."
+        },
+        "description_medium_en_is_auto_generated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_en_is_auto_generated'."
+        },
+        "description_medium_en_is_auto_corrected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_en_is_auto_corrected'."
+        },
+        "description_medium_en_is_auto_translated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_en_is_auto_translated'."
+        },
+        "description_medium_en_translated_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_en_translated_from'."
+        },
+        "description_medium_en_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_en_value'."
+        },
+        "description_medium_fr_is_auto_generated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_fr_is_auto_generated'."
+        },
+        "description_medium_fr_is_auto_corrected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_fr_is_auto_corrected'."
+        },
+        "description_medium_fr_is_auto_translated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_fr_is_auto_translated'."
+        },
+        "description_medium_fr_translated_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_fr_translated_from'."
+        },
+        "description_medium_fr_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_fr_value'."
+        },
+        "description_medium_de_is_auto_generated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_de_is_auto_generated'."
+        },
+        "description_medium_de_is_auto_corrected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_de_is_auto_corrected'."
+        },
+        "description_medium_de_is_auto_translated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_de_is_auto_translated'."
+        },
+        "description_medium_de_translated_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_de_translated_from'."
+        },
+        "description_medium_de_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_de_value'."
+        },
+        "description_medium_it_is_auto_generated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_it_is_auto_generated'."
+        },
+        "description_medium_it_is_auto_corrected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_it_is_auto_corrected'."
+        },
+        "description_medium_it_is_auto_translated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_it_is_auto_translated'."
+        },
+        "description_medium_it_translated_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_it_translated_from'."
+        },
+        "description_medium_it_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_medium_it_value'."
+        },
+        "description_long_en_is_auto_generated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_en_is_auto_generated'."
+        },
+        "description_long_en_is_auto_corrected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_en_is_auto_corrected'."
+        },
+        "description_long_en_is_auto_translated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_en_is_auto_translated'."
+        },
+        "description_long_en_translated_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_en_translated_from'."
+        },
+        "description_long_en_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_en_value'."
+        },
+        "description_long_fr_is_auto_generated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_fr_is_auto_generated'."
+        },
+        "description_long_fr_is_auto_corrected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_fr_is_auto_corrected'."
+        },
+        "description_long_fr_is_auto_translated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_fr_is_auto_translated'."
+        },
+        "description_long_fr_translated_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_fr_translated_from'."
+        },
+        "description_long_fr_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_fr_value'."
+        },
+        "description_long_de_is_auto_generated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_de_is_auto_generated'."
+        },
+        "description_long_de_is_auto_corrected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_de_is_auto_corrected'."
+        },
+        "description_long_de_is_auto_translated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_de_is_auto_translated'."
+        },
+        "description_long_de_translated_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_de_translated_from'."
+        },
+        "description_long_de_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_de_value'."
+        },
+        "description_long_it_is_auto_generated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_it_is_auto_generated'."
+        },
+        "description_long_it_is_auto_corrected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_it_is_auto_corrected'."
+        },
+        "description_long_it_is_auto_translated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_it_is_auto_translated'."
+        },
+        "description_long_it_translated_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_it_translated_from'."
+        },
+        "description_long_it_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'description_long_it_value'."
+        },
+        "external_key_en": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'external_key_en'."
+        },
+        "external_key_fr": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'external_key_fr'."
+        },
+        "external_key_de": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'external_key_de'."
+        },
+        "external_key_it": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'external_key_it'."
+        },
+        "external_url_en": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'external_url_en'."
+        },
+        "external_url_fr": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'external_url_fr'."
+        },
+        "external_url_de": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'external_url_de'."
+        },
+        "external_url_it": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page-profile field 'external_url_it'."
+        },
+        "is_visible": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Page-profile field 'is_visible'."
+        },
+        "record_created_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Record creation timestamp."
+        },
+        "record_updated_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Record update timestamp."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Edges_N_Category_N_Category_T_ChildToParent": {
+      "type": "object",
+      "title": "Edges_N_Category_N_Category_T_ChildToParent",
+      "description": "2,226 rows.",
+      "properties": {
+        "from_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source node id of the edge."
+        },
+        "to_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Target node id of the edge."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Edges_N_Category_N_Concept_T_AnchorPage": {
+      "type": "object",
+      "title": "Edges_N_Category_N_Concept_T_AnchorPage",
+      "description": "2,226 rows.",
+      "properties": {
+        "from_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source node id of the edge."
+        },
+        "to_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Target node id of the edge."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Edges_N_Category_N_ConceptsCluster_T_ParentToChild": {
+      "type": "object",
+      "title": "Edges_N_Category_N_ConceptsCluster_T_ParentToChild",
+      "description": "4,812 rows.",
+      "properties": {
+        "from_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source node id of the edge."
+        },
+        "to_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Target node id of the edge."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Edges_N_Category_N_OAlexTopic_T_Semantic": {
+      "type": "object",
+      "title": "Edges_N_Category_N_OAlexTopic_T_Semantic",
+      "description": "46,264 rows.",
+      "properties": {
+        "category_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Category id."
+        },
+        "category_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Category name."
+        },
+        "topic_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "OpenAlex topic id."
+        },
+        "topic_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "OpenAlex topic name."
+        },
+        "embedding_score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Embedding-based alignment score."
+        },
+        "wikipedia_score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Wikipedia-based alignment score."
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Edge weight / similarity score."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Edges_N_Concept_N_Concept_T_Directed": {
+      "type": "object",
+      "title": "Edges_N_Concept_N_Concept_T_Directed",
+      "description": "20,119,292 rows.",
+      "properties": {
+        "from_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source node id of the edge."
+        },
+        "to_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Target node id of the edge."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Edges_N_Concept_N_Concept_T_Embeddings": {
+      "type": "object",
+      "title": "Edges_N_Concept_N_Concept_T_Embeddings",
+      "description": "192,581,518 rows.",
+      "properties": {
+        "from_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source node id of the edge."
+        },
+        "to_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Target node id of the edge."
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Edge weight / similarity score."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Edges_N_Concept_N_Concept_T_Symmetric": {
+      "type": "object",
+      "title": "Edges_N_Concept_N_Concept_T_Symmetric",
+      "description": "3,100,436 rows.",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Node identifier."
+        },
+        "from_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source node id of the edge."
+        },
+        "to_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Target node id of the edge."
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Edge weight / similarity score."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Edges_N_Concept_N_Concept_T_Undirected": {
+      "type": "object",
+      "title": "Edges_N_Concept_N_Concept_T_Undirected",
+      "description": "1,497,301 rows.",
+      "properties": {
+        "from_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source node id of the edge."
+        },
+        "to_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Target node id of the edge."
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Edge weight / similarity score."
+        },
+        "normalised_score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Normalised edge score."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Edges_N_ConceptsCluster_N_Concept_T_ParentToChild": {
+      "type": "object",
+      "title": "Edges_N_ConceptsCluster_N_Concept_T_ParentToChild",
+      "description": "40,053 rows.",
+      "properties": {
+        "from_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source node id of the edge."
+        },
+        "to_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Target node id of the edge."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Edges_N_CuratedArea_N_Concept_T_AreaSketcher": {
+      "type": "object",
+      "title": "Edges_N_CuratedArea_N_Concept_T_AreaSketcher",
+      "description": "27 rows.",
+      "properties": {
+        "from_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source node id of the edge."
+        },
+        "to_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Target node id of the edge."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Edges_N_CuratedArea_N_CuratedArea_T_ChildToParent": {
+      "type": "object",
+      "title": "Edges_N_CuratedArea_N_CuratedArea_T_ChildToParent",
+      "description": "19 rows.",
+      "properties": {
+        "from_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source node id of the edge."
+        },
+        "to_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Target node id of the edge."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Nodes_N_Category": {
+      "type": "object",
+      "title": "Nodes_N_Category",
+      "description": "2,226 rows.",
+      "properties": {
+        "institution_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source institution id (constant 'Ont' for the ontology)."
+        },
+        "object_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Node type of the object (Concept, Category, CuratedArea, …)."
+        },
+        "object_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Identifier of the object within the graph."
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Node identifier."
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Display name / label of the node."
+        },
+        "depth": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Depth of the node in its hierarchy."
+        },
+        "reference_page_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Wikipedia reference page id."
+        },
+        "reference_page_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Wikipedia reference page key."
+        },
+        "reference_page_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Wikipedia reference page URL."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Nodes_N_Concept": {
+      "type": "object",
+      "title": "Nodes_N_Concept",
+      "description": "6,225,797 rows.",
+      "properties": {
+        "institution_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source institution id (constant 'Ont' for the ontology)."
+        },
+        "object_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Node type of the object (Concept, Category, CuratedArea, …)."
+        },
+        "object_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Identifier of the object within the graph."
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Node identifier."
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Display name / label of the node."
+        },
+        "is_ontology_category": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Flag: node is an ontology category."
+        },
+        "is_ontology_concept": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Flag: node is an ontology concept."
+        },
+        "is_ontology_neighbour": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Flag: node is an ontology neighbour."
+        },
+        "is_noise": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Flag: node marked as noise."
+        },
+        "is_unused": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Flag: node unused."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Nodes_N_CuratedArea": {
+      "type": "object",
+      "title": "Nodes_N_CuratedArea",
+      "description": "30 rows.",
+      "properties": {
+        "institution_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source institution id (constant 'Ont' for the ontology)."
+        },
+        "object_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Node type of the object (Concept, Category, CuratedArea, …)."
+        },
+        "object_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Identifier of the object within the graph."
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Display name / label of the node."
+        },
+        "subtype": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Node subtype."
+        },
+        "depth": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Depth of the node in its hierarchy."
+        },
+        "institution": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Institution."
+        },
+        "context": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Context."
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "URL."
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Description."
+        },
+        "date_created": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Creation date."
+        },
+        "date_terminated": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Termination date."
+        },
+        "row_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Row sequence id from the source dump."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

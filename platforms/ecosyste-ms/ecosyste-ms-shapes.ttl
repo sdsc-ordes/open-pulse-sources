@@ -1,0 +1,369 @@
+@prefix ecosysteMs: <https://openpulse.science/ontology/platforms/ecosyste-ms#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Ecosyste.ms REST APIs
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating raw
+# Ecosyste.ms JSON payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/ecosyste-ms#"}}
+
+ecosysteMs:PackageShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:Package ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms Package Shape"@en ;
+    rdfs:comment "Open SHACL shape validating packages.ecosyste.ms package payloads."@en ;
+    sh:property [ sh:path ecosysteMs:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:ecosystem ; sh:name "ecosystem" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:namespace ; sh:name "namespace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:licenses ; sh:name "licenses" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:normalized_licenses ; sh:name "normalized_licenses" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:repository_url ; sh:name "repository_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:keywords_array ; sh:name "keywords_array" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:versions_count ; sh:name "versions_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:latest_release_number ; sh:name "latest_release_number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ecosysteMs:first_release_published_at ;
+        sh:name "first_release_published_at" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ecosysteMs:latest_release_published_at ;
+        sh:name "latest_release_published_at" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ecosysteMs:downloads ; sh:name "downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:downloads_period ; sh:name "downloads_period" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:dependent_packages_count ; sh:name "dependent_packages_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:dependent_repos_count ; sh:name "dependent_repos_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:docker_dependents_count ; sh:name "docker_dependents_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:docker_downloads_count ; sh:name "docker_downloads_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:mentions_count ; sh:name "mentions_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:rankings ; sh:name "rankings" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:PackageRankingsShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:purl ; sh:name "purl" ; sh:datatype xsd:string ; sh:pattern "^pkg:" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:registry_url ; sh:name "registry_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:documentation_url ; sh:name "documentation_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:install_command ; sh:name "install_command" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:version_numbers_url ; sh:name "version_numbers_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:dependent_repositories_url ; sh:name "dependent_repositories_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:docker_usage_url ; sh:name "docker_usage_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:usage_url ; sh:name "usage_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:metadata ; sh:name "metadata" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:repo_metadata ; sh:name "repo_metadata" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:maintainers ; sh:name "maintainers" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:MaintainerShape ] ;
+    sh:property [ sh:path ecosysteMs:advisories ; sh:name "advisories" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:AdvisoryShape ] ;
+    sh:property [ sh:path ecosysteMs:versions ; sh:name "versions" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:PackageVersionShape ] ;
+    sh:property [ sh:path ecosysteMs:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:updated_at ; sh:name "updated_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:last_synced_at ; sh:name "last_synced_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+ecosysteMs:PackageVersionShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:PackageVersion ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms PackageVersion Shape"@en ;
+    rdfs:comment "Open SHACL shape validating package version objects."@en ;
+    sh:property [ sh:path ecosysteMs:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:number ; sh:name "number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:purl ; sh:name "purl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:spdx_expression ; sh:name "spdx_expression" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:original_license ; sh:name "original_license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:download_url ; sh:name "download_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:integrity ; sh:name "integrity" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:dependencies_url ; sh:name "dependencies_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:published_at ; sh:name "published_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+ecosysteMs:PackageRankingsShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:PackageRankings ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms PackageRankings Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested package.rankings percentile scores."@en ;
+    sh:property [ sh:path ecosysteMs:downloads ; sh:name "downloads" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:dependent_packages_count ; sh:name "dependent_packages_count" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:dependent_repos_count ; sh:name "dependent_repos_count" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:stargazers_count ; sh:name "stargazers_count" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:forks_count ; sh:name "forks_count" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:average ; sh:name "average" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] .
+
+ecosysteMs:MaintainerShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:Maintainer ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms Maintainer Shape"@en ;
+    rdfs:comment "Open SHACL shape validating package.maintainers[] items."@en ;
+    sh:property [ sh:path ecosysteMs:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:login ; sh:name "login" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:role ; sh:name "role" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:packages_count ; sh:name "packages_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:updated_at ; sh:name "updated_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+ecosysteMs:RepositoryShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:Repository ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms Repository Shape"@en ;
+    rdfs:comment "Open SHACL shape validating repos.ecosyste.ms repository payloads."@en ;
+    sh:property [ sh:path ecosysteMs:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:host ; sh:name "host" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:full_name ; sh:name "full_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:owner ; sh:name "owner" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:owner_details ; sh:name "owner_details" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:OwnerShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:fork ; sh:name "fork" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:archived ; sh:name "archived" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:stargazers_count ; sh:name "stargazers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:forks_count ; sh:name "forks_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:open_issues_count ; sh:name "open_issues_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:subscribers_count ; sh:name "subscribers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:default_branch ; sh:name "default_branch" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:topics ; sh:name "topics" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:purl ; sh:name "purl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:score ; sh:name "score" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:updated_at ; sh:name "updated_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:pushed_at ; sh:name "pushed_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:last_synced_at ; sh:name "last_synced_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+ecosysteMs:OwnerShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:Owner ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms Owner Shape"@en ;
+    rdfs:comment "Open SHACL shape validating repos.ecosyste.ms owner account payloads."@en ;
+    sh:property [ sh:path ecosysteMs:login ; sh:name "login" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:kind ; sh:name "kind" ; sh:datatype xsd:string ; sh:in ( "user" "organization" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:company ; sh:name "company" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:location ; sh:name "location" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:bio ; sh:name "bio" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:followers ; sh:name "followers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:following ; sh:name "following" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:public_repos ; sh:name "public_repos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ecosysteMs:ProjectShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:Project ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ost.ecosyste.ms and science.ecosyste.ms project payloads."@en ;
+    sh:property [ sh:path ecosysteMs:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:repository_url ; sh:name "repository_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:ecosystem ; sh:name "ecosystem" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:purl ; sh:name "purl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:normalized_licenses ; sh:name "normalized_licenses" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:topics ; sh:name "topics" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:category ; sh:name "category" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:sub_category ; sh:name "sub_category" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:score ; sh:name "score" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ecosysteMs:science_score ;
+        sh:name "science_score" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ecosysteMs:indicators ; sh:name "indicators" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:citation_file ; sh:name "citation_file" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:fields ; sh:name "fields" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:mentions_count ; sh:name "mentions_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:downloads ; sh:name "downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:stargazers_count ; sh:name "stargazers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:forks_count ; sh:name "forks_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:dependent_packages_count ; sh:name "dependent_packages_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:dependent_repos_count ; sh:name "dependent_repos_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:collective ; sh:name "collective" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:CollectiveShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:updated_at ; sh:name "updated_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:last_synced_at ; sh:name "last_synced_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+ecosysteMs:PaperShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:Paper ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms Paper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating papers.ecosyste.ms publication payloads."@en ;
+    sh:property [ sh:path ecosysteMs:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:openalex_id ; sh:name "openalex_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:publication_year ; sh:name "publication_year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:journal ; sh:name "journal" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:topics ; sh:name "topics" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:mentions_count ; sh:name "mentions_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:packages ; sh:name "packages" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:PackageShape ] ;
+    sh:property [ sh:path ecosysteMs:repositories ; sh:name "repositories" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:RepositoryShape ] ;
+    sh:property [ sh:path ecosysteMs:published_at ; sh:name "published_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ecosysteMs:AdvisoryShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:Advisory ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms Advisory Shape"@en ;
+    rdfs:comment "Open SHACL shape validating advisories.ecosyste.ms vulnerability payloads."@en ;
+    sh:property [ sh:path ecosysteMs:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:origin ; sh:name "origin" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:source_kind ; sh:name "source_kind" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ecosysteMs:severity ;
+        sh:name "severity" ;
+        sh:datatype xsd:string ;
+        sh:in ( "LOW" "MODERATE" "MEDIUM" "HIGH" "CRITICAL" "UNKNOWN" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ecosysteMs:cvss_score ;
+        sh:name "cvss_score" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ecosysteMs:cvss_vector ; sh:name "cvss_vector" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ecosysteMs:epss_percentage ;
+        sh:name "epss_percentage" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ecosysteMs:epss_percentile ;
+        sh:name "epss_percentile" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ecosysteMs:blast_radius ;
+        sh:name "blast_radius" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ecosysteMs:identifiers ; sh:name "identifiers" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:references ; sh:name "references" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:packages ; sh:name "packages" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:AdvisoryPackageShape ] ;
+    sh:property [ sh:path ecosysteMs:published_at ; sh:name "published_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:withdrawn_at ; sh:name "withdrawn_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:updated_at ; sh:name "updated_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ecosysteMs:AdvisoryPackageShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:AdvisoryPackage ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms AdvisoryPackage Shape"@en ;
+    rdfs:comment "Open SHACL shape validating advisory.packages[] items."@en ;
+    sh:property [ sh:path ecosysteMs:ecosystem ; sh:name "ecosystem" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:package_name ; sh:name "package_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:purl ; sh:name "purl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:vulnerable_version_range ; sh:name "vulnerable_version_range" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:first_patched_version ; sh:name "first_patched_version" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ecosysteMs:CollectiveShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:Collective ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms Collective Shape"@en ;
+    rdfs:comment "Open SHACL shape validating funds.ecosyste.ms Open Collective payloads."@en ;
+    sh:property [ sh:path ecosysteMs:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:slug ; sh:name "slug" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:currency ; sh:name "currency" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ecosysteMs:total_donations ;
+        sh:name "total_donations" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ecosysteMs:current_balance ;
+        sh:name "current_balance" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ecosysteMs:yearly_income ;
+        sh:name "yearly_income" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ecosysteMs:backers_count ; sh:name "backers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:repository_url ; sh:name "repository_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:updated_at ; sh:name "updated_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:last_synced_at ; sh:name "last_synced_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+ecosysteMs:SponsorAccountShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:SponsorAccount ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms SponsorAccount Shape"@en ;
+    rdfs:comment "Open SHACL shape validating funds.ecosyste.ms GitHub Sponsors payloads."@en ;
+    sh:property [ sh:path ecosysteMs:login ; sh:name "login" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:kind ; sh:name "kind" ; sh:datatype xsd:string ; sh:in ( "user" "organization" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:sponsors_count ; sh:name "sponsors_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:active_sponsors_count ; sh:name "active_sponsors_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:minimum_sponsorship_amount ; sh:name "minimum_sponsorship_amount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:currency ; sh:name "currency" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:last_synced_at ; sh:name "last_synced_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+ecosysteMs:AwesomeListShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:AwesomeList ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms AwesomeList Shape"@en ;
+    rdfs:comment "Open SHACL shape validating awesome.ecosyste.ms curated topic list payloads."@en ;
+    sh:property [ sh:path ecosysteMs:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:repository_url ; sh:name "repository_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:topics ; sh:name "topics" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:repositories ; sh:name "repositories" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:RepositoryShape ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

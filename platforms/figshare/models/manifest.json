@@ -1,0 +1,89 @@
+{
+  "platform": "figshare",
+  "prefix": "figshare",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/figshare#",
+  "primary_schema_strategy": "openapi",
+  "generated_ttl_files": [
+    {
+      "file": "../figshare-definitions.ttl",
+      "role": "definitions",
+      "bytes": 31968,
+      "sha256": "09d995bc243eda29131d3f619384b826a0c67367ec8d0a01d09e6d2315c44fc6"
+    },
+    {
+      "file": "../figshare-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 12560,
+      "sha256": "fe8d4f06ea2af454262ce2a41ea1bfeca097a1fc5d1613b07b4d2df529e9a1ba"
+    },
+    {
+      "file": "../figshare-shapes.ttl",
+      "role": "shapes",
+      "bytes": 20106,
+      "sha256": "cc56b4b5a8f92d010ff300a65576bf8e0b592338db1fa95ef229556bddb2d297"
+    },
+    {
+      "file": "../figshare-combined.ttl",
+      "role": "combined",
+      "bytes": 63893,
+      "sha256": "30db31e5e5546f9713f513543d22b887d2ac3ead938e7daa2a4b58ba7f9a55f8"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "figshare-combined.ttl",
+      "bytes": 35324,
+      "sha256": "6c474d42077824589bb414fa61f6ff438187de6f478ef0d9d8c1729868c1b0f8",
+      "sliced": false
+    },
+    {
+      "file": "01_swagger.json",
+      "kind": "openapi",
+      "format": "application/vnd.oai.openapi+json (OpenAPI 3.0.3)",
+      "source_url": "https://docs.figshare.com/swagger.json",
+      "bytes": 697151,
+      "sha256": "b5ef22364ddb67a43c836ef790ea58e6a9ce574bd404de49dd36815136b19baa",
+      "sliced": false
+    },
+    {
+      "file": "02_figshare-oai-qdc.xsd",
+      "kind": "xsd",
+      "format": "application/xml (XML Schema)",
+      "source_url": "https://api.figshare.com/v2/static/figshare-oai-qdc.xsd",
+      "bytes": 513,
+      "sha256": "f22dfd964a9f216916244dba9082c9ca1137234c3d217709dd87b9c1f1976f66",
+      "sliced": false
+    },
+    {
+      "file": "03_oai.xsd",
+      "kind": "xsd",
+      "format": "application/xml (XML Schema)",
+      "source_url": "https://schema.datacite.org/oai/oai-1.0/oai.xsd",
+      "bytes": 1860,
+      "sha256": "833ac84228f0c75ba273231ef4671a61ad974ec9f1b3efae7e351ac2d932aa55",
+      "sliced": false
+    },
+    {
+      "file": "04_OAI-PMH.xsd",
+      "kind": "xsd",
+      "format": "application/xml (XML Schema)",
+      "source_url": "https://www.openarchives.org/OAI/2.0/OAI-PMH.xsd",
+      "bytes": 11365,
+      "sha256": "da217eb992fff3261ce109282e8be17f46f84cfb2e417667aa5c9359744fc55d",
+      "sliced": false
+    },
+    {
+      "file": "05_datacite.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/datacite/datacite.ttl",
+      "bytes": 35218,
+      "sha256": "af775272960550d413c597f976ba91fbc1cde6715a5d73d44bc35085a9c481a1",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

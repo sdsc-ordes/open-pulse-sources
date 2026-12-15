@@ -1,0 +1,94 @@
+@prefix wikidataOntology: <https://openpulse.science/ontology/platforms/wikidata-ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix wdt: <http://www.wikidata.org/prop/direct/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Wikidata Class Ontology & Taxonomy
+# ---------------------------------------------------------
+
+# --- Wikidata Entity Namespace Enumeration ---
+
+wikidataOntology:EntityNamespaceEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Wikidata Entity Namespace Enumeration"@en ;
+    skos:definition "Canonical Wikidata URI namespaces appearing in Classes, P279, Triplets, ClassCounts, and <https://w3id.org/rete/wikidata-taxonomy>."@en .
+
+wikidataOntology:ns_wd_entity a wikidataOntology:EntityNamespaceEnumeration, skos:Concept ;
+    skos:prefLabel "wd: (entity)"@en ;
+    skos:notation "http://www.wikidata.org/entity/" ;
+    skos:definition "Canonical Wikidata item/property entity IRI namespace (wd:Q*, wd:P*), shared verbatim by Open Pulse pulse:DisciplineEnumeration."@en .
+
+wikidataOntology:ns_wdt_direct_prop a wikidataOntology:EntityNamespaceEnumeration, skos:Concept ;
+    skos:prefLabel "wdt: (truthy direct property)"@en ;
+    skos:notation "http://www.wikidata.org/prop/direct/" ;
+    skos:definition "Wikidata truthy direct statement predicate namespace (wdt:P*)."@en .
+
+# --- Core Taxonomic Predicate Enumeration ---
+
+wikidataOntology:CoreTaxonomicPredicateEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Wikidata Core Taxonomic Predicate Enumeration"@en ;
+    skos:definition "Core predicate URI strings occurring in wikidataOntology:predicate on Triplets rows for class taxonomy, equivalence, and lexical labeling."@en .
+
+wikidataOntology:pred_P279_subclass_of a wikidataOntology:CoreTaxonomicPredicateEnumeration, skos:Concept ;
+    skos:prefLabel "wdt:P279 (subclass of)"@en ;
+    skos:notation "http://www.wikidata.org/prop/direct/P279" ;
+    skos:definition "Wikidata subclass-of relation (projected to rdfs:subClassOf in <https://w3id.org/rete/wikidata-taxonomy> and pulse:DisciplineEnumeration)."@en ;
+    skos:exactMatch wdt:P279 .
+
+wikidataOntology:pred_P31_instance_of a wikidataOntology:CoreTaxonomicPredicateEnumeration, skos:Concept ;
+    skos:prefLabel "wdt:P31 (instance of)"@en ;
+    skos:notation "http://www.wikidata.org/prop/direct/P31" ;
+    skos:definition "Wikidata instance-of relation (aggregated into ClassCounts.n and rete:instanceCount)."@en ;
+    skos:exactMatch wdt:P31 .
+
+wikidataOntology:pred_P361_part_of a wikidataOntology:CoreTaxonomicPredicateEnumeration, skos:Concept ;
+    skos:prefLabel "wdt:P361 (part of)"@en ;
+    skos:notation "http://www.wikidata.org/prop/direct/P361" ;
+    skos:definition "Wikidata mereological part-of relation between disciplines or domains."@en ;
+    skos:exactMatch wdt:P361 .
+
+wikidataOntology:pred_P1269_facet_of a wikidataOntology:CoreTaxonomicPredicateEnumeration, skos:Concept ;
+    skos:prefLabel "wdt:P1269 (facet of)"@en ;
+    skos:notation "http://www.wikidata.org/prop/direct/P1269" ;
+    skos:definition "Wikidata facet/aspect relation linking sub-topics to broader fields."@en ;
+    skos:exactMatch wdt:P1269 .
+
+wikidataOntology:pred_P460_same_as a wikidataOntology:CoreTaxonomicPredicateEnumeration, skos:Concept ;
+    skos:prefLabel "wdt:P460 (said to be the same as)"@en ;
+    skos:notation "http://www.wikidata.org/prop/direct/P460" ;
+    skos:definition "Wikidata near-equivalence relation between closely overlapping concepts."@en ;
+    skos:exactMatch wdt:P460 .
+
+wikidataOntology:pred_P1709_equivalent_class a wikidataOntology:CoreTaxonomicPredicateEnumeration, skos:Concept ;
+    skos:prefLabel "wdt:P1709 (equivalent class)"@en ;
+    skos:notation "http://www.wikidata.org/prop/direct/P1709" ;
+    skos:definition "External OWL/RDFS class IRI equivalent to a Wikidata class."@en ;
+    skos:exactMatch wdt:P1709 .
+
+wikidataOntology:pred_P1628_equivalent_property a wikidataOntology:CoreTaxonomicPredicateEnumeration, skos:Concept ;
+    skos:prefLabel "wdt:P1628 (equivalent property)"@en ;
+    skos:notation "http://www.wikidata.org/prop/direct/P1628" ;
+    skos:definition "External RDF property IRI equivalent to a Wikidata property."@en ;
+    skos:exactMatch wdt:P1628 .
+
+wikidataOntology:pred_rdfs_label a wikidataOntology:CoreTaxonomicPredicateEnumeration, skos:Concept ;
+    skos:prefLabel "rdfs:label"@en ;
+    skos:notation "http://www.w3.org/2000/01/rdf-schema#label" ;
+    skos:definition "Multilingual primary label predicate in Triplets and <https://w3id.org/rete/wikidata-taxonomy>."@en .
+
+wikidataOntology:pred_schema_description a wikidataOntology:CoreTaxonomicPredicateEnumeration, skos:Concept ;
+    skos:prefLabel "schema:description"@en ;
+    skos:notation "http://schema.org/description" ;
+    skos:definition "Multilingual short description predicate in Triplets."@en .
+
+wikidataOntology:pred_skos_altLabel a wikidataOntology:CoreTaxonomicPredicateEnumeration, skos:Concept ;
+    skos:prefLabel "skos:altLabel"@en ;
+    skos:notation "http://www.w3.org/2004/02/skos/core#altLabel" ;
+    skos:definition "Multilingual alias/synonym predicate in Triplets."@en .

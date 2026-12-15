@@ -1,0 +1,1300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/orkg/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - Open Research Knowledge Graph (ORKG)",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/orkg#.",
+  "x-platform": "orkg",
+  "x-ontology-prefix": "orkg",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/orkg#",
+  "$defs": {
+    "ExtractionMethodEnumeration": {
+      "type": "string",
+      "title": "ORKG Extraction Method Enumeration",
+      "description": "Wire values of orkg:extraction_method on Resource, Predicate, Statement, Paper, and Comparison objects.",
+      "enum": [
+        "AUTOMATIC",
+        "MANUAL",
+        "UNKNOWN"
+      ]
+    },
+    "OrganizationTypeEnumeration": {
+      "type": "string",
+      "title": "ORKG Organization Type Enumeration",
+      "description": "Wire values of orkg:type on ORKG Organization endpoints.",
+      "enum": [
+        "CONFERENCE",
+        "EVENT",
+        "GENERAL",
+        "JOURNAL"
+      ]
+    },
+    "RhetoricalSectionClassEnumeration": {
+      "type": "string",
+      "title": "ORKG Rhetorical Section Class Enumeration",
+      "description": "Rhetorical section class identifiers from https://orkg.org/class/ annotating paper and review sections.",
+      "enum": [
+        "Background",
+        "Conclusion",
+        "Discussion",
+        "Method",
+        "ProblemStatement",
+        "RelatedWork",
+        "Results"
+      ]
+    },
+    "VisibilityEnumeration": {
+      "type": "string",
+      "title": "ORKG Visibility Enumeration",
+      "description": "Wire values of orkg:visibility on Resource, Paper, Comparison, SmartReview, LiteratureList, Visualization, and Template objects.",
+      "enum": [
+        "DEFAULT",
+        "DELETED",
+        "FEATURED",
+        "UNLISTED"
+      ]
+    },
+    "Author": {
+      "type": "object",
+      "title": "ORKG Author",
+      "additionalProperties": true,
+      "properties": {
+        "homepage": {
+          "type": "string",
+          "description": "Website URL on Author or Organization."
+        },
+        "id": {
+          "type": "string",
+          "description": "ORKG identifier string ('R*' for Resource/Paper/Comparison, 'P*' for Predicate, 'L*' for Literal, 'S*' for Statement, class slug for OrkgClass, or UUID for Observatory/Organization)."
+        },
+        "identifiers": {
+          "$ref": "#/$defs/IdentifierMap",
+          "description": "Nested IdentifierMap dictionary of external persistent identifiers (doi, orcid, wikidata, arxiv, pubmed, isbn, issn) on Paper, Comparison, SmartReview, LiteratureList, or Author."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label of an ORKG Resource, Predicate, Literal, OrkgClass, or SustainableDevelopmentGoal."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name on Author, Observatory, or Organization."
+        },
+        "orcid": {
+          "type": "string",
+          "description": "ORCID identifier string(s) in Author.identifiers.orcid."
+        }
+      },
+      "description": "Author descriptor returned in authors[] on Paper, Comparison, SmartReview, and LiteratureList."
+    },
+    "BenchmarkDataset": {
+      "type": "object",
+      "title": "ORKG Benchmark Dataset",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Standardized benchmark dataset resource used in quantitative ORKG leaderboards and comparisons."
+    },
+    "Comparison": {
+      "type": "object",
+      "title": "ORKG Comparison",
+      "additionalProperties": true,
+      "properties": {
+        "authors": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Author"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Author"
+              }
+            }
+          ],
+          "description": "Ordered array of Author objects on a Paper, Comparison, Review, SmartReview, LiteratureList, or Visualization."
+        },
+        "contributions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Contribution"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Contribution"
+              }
+            }
+          ],
+          "description": "Array of Contribution resource references ({id, label}) belonging to a Paper or synthesized by a Comparison."
+        },
+        "description": {
+          "type": "string",
+          "description": "Descriptive summary text on Predicate, OrkgClass, Comparison, SmartReview, LiteratureList, Visualization, Template, or Observatory."
+        },
+        "doi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Digital Object Identifier string(s) on IdentifierMap, Paper, or published Comparison."
+        },
+        "identifiers": {
+          "$ref": "#/$defs/IdentifierMap",
+          "description": "Nested IdentifierMap dictionary of external persistent identifiers (doi, orcid, wikidata, arxiv, pubmed, isbn, issn) on Paper, Comparison, SmartReview, LiteratureList, or Author."
+        },
+        "is_anonymized": {
+          "type": "boolean",
+          "description": "Whether a Comparison has author identities hidden for double-blind peer review."
+        },
+        "publication_info": {
+          "$ref": "#/$defs/PublicationInfo",
+          "description": "Nested PublicationInfo block containing published_month, published_year, published_in, and url."
+        },
+        "references": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "BibTeX or plain-text reference entries cited by a Comparison or SmartReview."
+        },
+        "research_fields": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResearchField"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ResearchField"
+              }
+            }
+          ],
+          "description": "Array of ResearchField resource references ({id, label}) classifying a Paper, Comparison, SmartReview, or LiteratureList."
+        },
+        "sdgs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SustainableDevelopmentGoal"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SustainableDevelopmentGoal"
+              }
+            }
+          ],
+          "description": "Array of UN SustainableDevelopmentGoal references ({id, label}) tagged on a Paper, Comparison, SmartReview, LiteratureList, or Observatory."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary title string on Paper, Comparison, Review, SmartReview, LiteratureList, or Visualization in ORKG REST v2."
+        },
+        "versions": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Version history block (head and published snapshots) on a Comparison, SmartReview, or LiteratureList."
+        },
+        "visualizations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Visualization"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Visualization"
+              }
+            }
+          ],
+          "description": "Linked Visualization references attached to a Comparison."
+        }
+      },
+      "description": "Structured tabular comparison across multiple ORKG Contributions returned by GET /api/comparisons/{id} (optionally versioned with its own DOI)."
+    },
+    "Contribution": {
+      "type": "object",
+      "title": "ORKG Contribution",
+      "additionalProperties": true,
+      "properties": {
+        "statements": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Statement"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Statement"
+              }
+            }
+          ],
+          "description": "Reified ORKG Statement triples describing a Paper, Contribution, or subgraph bundle."
+        }
+      },
+      "description": "Machine-actionable scientific research contribution of an ORKG Paper describing addressed problems, methods, datasets, models, and results."
+    },
+    "Dataset": {
+      "type": "object",
+      "title": "ORKG Dataset",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Dataset artifact resource described or evaluated in an ORKG Contribution."
+    },
+    "IdentifierMap": {
+      "type": "object",
+      "title": "ORKG Identifier Map",
+      "additionalProperties": true,
+      "properties": {
+        "arxiv": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "arXiv preprint identifier in identifiers.arxiv."
+        },
+        "doi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Digital Object Identifier string(s) on IdentifierMap, Paper, or published Comparison."
+        },
+        "isbn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "ISBN string in identifiers.isbn."
+        },
+        "issn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "ISSN string in identifiers.issn."
+        },
+        "orcid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "ORCID identifier string(s) in Author.identifiers.orcid."
+        },
+        "pubmed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "PubMed PMID string in identifiers.pubmed."
+        },
+        "wikidata": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Wikidata entity QID or URI in identifiers.wikidata."
+        }
+      },
+      "description": "Nested dictionary of external persistent identifiers (doi, orcid, wikidata, arxiv, pubmed, isbn, issn) under identifiers."
+    },
+    "Literal": {
+      "type": "object",
+      "title": "ORKG Literal",
+      "additionalProperties": true,
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "description": "ISO-8601 creation timestamp with timezone offset (e.g. '2024-03-15T10:22:01.123+01:00')."
+        },
+        "created_by": {
+          "type": "string",
+          "description": "UUID of the ORKG user who created the entity ('00000000-0000-0000-0000-000000000000' when anonymous or system-created)."
+        },
+        "datatype": {
+          "type": "string",
+          "description": "XSD or ORKG datatype identifier string on a Literal (e.g. 'xsd:string', 'xsd:integer', 'xsd:decimal', 'xsd:date', 'xsd:anyURI')."
+        },
+        "id": {
+          "type": "string",
+          "description": "ORKG identifier string ('R*' for Resource/Paper/Comparison, 'P*' for Predicate, 'L*' for Literal, 'S*' for Statement, class slug for OrkgClass, or UUID for Observatory/Organization)."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label of an ORKG Resource, Predicate, Literal, OrkgClass, or SustainableDevelopmentGoal."
+        },
+        "modifiable": {
+          "type": "boolean",
+          "description": "Whether the Resource, Predicate, Literal, OrkgClass, or Statement is editable through the API."
+        }
+      },
+      "description": "Typed scalar literal value node in ORKG returned by GET /api/literals/{id} (identified by an L-prefixed ID such as 'L987' with lexical label and datatype)."
+    },
+    "LiteratureList": {
+      "type": "object",
+      "title": "ORKG Literature List",
+      "additionalProperties": true,
+      "properties": {
+        "acknowledged": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Contributor attribution map crediting ORKG curators on a SmartReview or LiteratureList."
+        },
+        "authors": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Author"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Author"
+              }
+            }
+          ],
+          "description": "Ordered array of Author objects on a Paper, Comparison, Review, SmartReview, LiteratureList, or Visualization."
+        },
+        "description": {
+          "type": "string",
+          "description": "Descriptive summary text on Predicate, OrkgClass, Comparison, SmartReview, LiteratureList, Visualization, Template, or Observatory."
+        },
+        "identifiers": {
+          "$ref": "#/$defs/IdentifierMap",
+          "description": "Nested IdentifierMap dictionary of external persistent identifiers (doi, orcid, wikidata, arxiv, pubmed, isbn, issn) on Paper, Comparison, SmartReview, LiteratureList, or Author."
+        },
+        "publication_info": {
+          "$ref": "#/$defs/PublicationInfo",
+          "description": "Nested PublicationInfo block containing published_month, published_year, published_in, and url."
+        },
+        "research_fields": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResearchField"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ResearchField"
+              }
+            }
+          ],
+          "description": "Array of ResearchField resource references ({id, label}) classifying a Paper, Comparison, SmartReview, or LiteratureList."
+        },
+        "sdgs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SustainableDevelopmentGoal"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SustainableDevelopmentGoal"
+              }
+            }
+          ],
+          "description": "Array of UN SustainableDevelopmentGoal references ({id, label}) tagged on a Paper, Comparison, SmartReview, LiteratureList, or Observatory."
+        },
+        "sections": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Section"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Section"
+              }
+            }
+          ],
+          "description": "Ordered Section objects composing a SmartReview or LiteratureList."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary title string on Paper, Comparison, Review, SmartReview, LiteratureList, or Visualization in ORKG REST v2."
+        },
+        "versions": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Version history block (head and published snapshots) on a Comparison, SmartReview, or LiteratureList."
+        }
+      },
+      "description": "Curated, versionable bibliography and reading list returned by GET /api/literature-lists/{id}."
+    },
+    "Method": {
+      "type": "object",
+      "title": "ORKG Method",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Algorithm, experimental protocol, or methodology resource applied in an ORKG Contribution."
+    },
+    "Metric": {
+      "type": "object",
+      "title": "ORKG Metric",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Quantitative evaluation metric resource (e.g. Accuracy, F1, BLEU, RMSE) in ORKG."
+    },
+    "Model": {
+      "type": "object",
+      "title": "ORKG Model",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Machine-learning, statistical, or theoretical model resource evaluated in an ORKG Contribution."
+    },
+    "Observatory": {
+      "type": "object",
+      "title": "ORKG Observatory",
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Descriptive summary text on Predicate, OrkgClass, Comparison, SmartReview, LiteratureList, Visualization, Template, or Observatory."
+        },
+        "display_id": {
+          "type": "string",
+          "description": "URL-friendly slug handle of an ORKG Observatory or Organization."
+        },
+        "id": {
+          "type": "string",
+          "description": "ORKG identifier string ('R*' for Resource/Paper/Comparison, 'P*' for Predicate, 'L*' for Literal, 'S*' for Statement, class slug for OrkgClass, or UUID for Observatory/Organization)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name on Author, Observatory, or Organization."
+        },
+        "organization_ids": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Array of partner Organization UUIDs associated with an Observatory."
+        },
+        "research_field": {
+          "$ref": "#/$defs/ResearchField",
+          "description": "Primary ResearchField resource reference ({id, label}) associated with an Observatory."
+        },
+        "sdgs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SustainableDevelopmentGoal"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SustainableDevelopmentGoal"
+              }
+            }
+          ],
+          "description": "Array of UN SustainableDevelopmentGoal references ({id, label}) tagged on a Paper, Comparison, SmartReview, LiteratureList, or Observatory."
+        }
+      },
+      "description": "Domain-specific community curation observatory returned by GET /api/observatories/{id}."
+    },
+    "Organization": {
+      "type": "object",
+      "title": "ORKG Organization",
+      "additionalProperties": true,
+      "properties": {
+        "created_by": {
+          "type": "string",
+          "description": "UUID of the ORKG user who created the entity ('00000000-0000-0000-0000-000000000000' when anonymous or system-created)."
+        },
+        "display_id": {
+          "type": "string",
+          "description": "URL-friendly slug handle of an ORKG Observatory or Organization."
+        },
+        "homepage": {
+          "type": "string",
+          "description": "Website URL on Author or Organization."
+        },
+        "id": {
+          "type": "string",
+          "description": "ORKG identifier string ('R*' for Resource/Paper/Comparison, 'P*' for Predicate, 'L*' for Literal, 'S*' for Statement, class slug for OrkgClass, or UUID for Observatory/Organization)."
+        },
+        "logo_id": {
+          "type": "string",
+          "description": "Logo image asset identifier on an ORKG Organization."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name on Author, Observatory, or Organization."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "GENERAL",
+            "EVENT",
+            "CONFERENCE",
+            "JOURNAL"
+          ],
+          "description": "Organization category ('GENERAL', 'EVENT', 'CONFERENCE', 'JOURNAL') on Organization, or section type on Section."
+        }
+      },
+      "description": "Partner institution, research center, conference, or journal organization in ORKG returned by GET /api/organizations/{id}."
+    },
+    "OrkgClass": {
+      "type": "object",
+      "title": "ORKG Class",
+      "additionalProperties": true,
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "description": "ISO-8601 creation timestamp with timezone offset (e.g. '2024-03-15T10:22:01.123+01:00')."
+        },
+        "created_by": {
+          "type": "string",
+          "description": "UUID of the ORKG user who created the entity ('00000000-0000-0000-0000-000000000000' when anonymous or system-created)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Descriptive summary text on Predicate, OrkgClass, Comparison, SmartReview, LiteratureList, Visualization, Template, or Observatory."
+        },
+        "extraction_method": {
+          "type": "string",
+          "enum": [
+            "UNKNOWN",
+            "MANUAL",
+            "AUTOMATIC"
+          ],
+          "description": "Provenance indicator of how the knowledge was acquired ('UNKNOWN', 'MANUAL', 'AUTOMATIC') matching ExtractionMethodEnumeration."
+        },
+        "id": {
+          "type": "string",
+          "description": "ORKG identifier string ('R*' for Resource/Paper/Comparison, 'P*' for Predicate, 'L*' for Literal, 'S*' for Statement, class slug for OrkgClass, or UUID for Observatory/Organization)."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label of an ORKG Resource, Predicate, Literal, OrkgClass, or SustainableDevelopmentGoal."
+        },
+        "modifiable": {
+          "type": "boolean",
+          "description": "Whether the Resource, Predicate, Literal, OrkgClass, or Statement is editable through the API."
+        },
+        "uri": {
+          "type": "string",
+          "description": "External ontology class URI mapped to an OrkgClass (nullable)."
+        }
+      },
+      "description": "Class descriptor resource in ORKG returned by GET /api/classes/{id} (under http://orkg.org/orkg/class/ or https://orkg.org/class/)."
+    },
+    "Paper": {
+      "type": "object",
+      "title": "ORKG Paper",
+      "additionalProperties": true,
+      "properties": {
+        "authors": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Author"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Author"
+              }
+            }
+          ],
+          "description": "Ordered array of Author objects on a Paper, Comparison, Review, SmartReview, LiteratureList, or Visualization."
+        },
+        "contributions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Contribution"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Contribution"
+              }
+            }
+          ],
+          "description": "Array of Contribution resource references ({id, label}) belonging to a Paper or synthesized by a Comparison."
+        },
+        "doi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Digital Object Identifier string(s) on IdentifierMap, Paper, or published Comparison."
+        },
+        "identifiers": {
+          "$ref": "#/$defs/IdentifierMap",
+          "description": "Nested IdentifierMap dictionary of external persistent identifiers (doi, orcid, wikidata, arxiv, pubmed, isbn, issn) on Paper, Comparison, SmartReview, LiteratureList, or Author."
+        },
+        "publication_info": {
+          "$ref": "#/$defs/PublicationInfo",
+          "description": "Nested PublicationInfo block containing published_month, published_year, published_in, and url."
+        },
+        "published_in": {
+          "$ref": "#/$defs/Venue",
+          "description": "Venue Resource object ({id, label}) or venue title indicating where the Paper was published."
+        },
+        "published_month": {
+          "type": "integer",
+          "description": "Numeric publication month (1..12) in publication_info or on Paper."
+        },
+        "published_year": {
+          "type": "integer",
+          "description": "Four-digit publication year in publication_info or on Paper."
+        },
+        "research_fields": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResearchField"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ResearchField"
+              }
+            }
+          ],
+          "description": "Array of ResearchField resource references ({id, label}) classifying a Paper, Comparison, SmartReview, or LiteratureList."
+        },
+        "sdgs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SustainableDevelopmentGoal"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SustainableDevelopmentGoal"
+              }
+            }
+          ],
+          "description": "Array of UN SustainableDevelopmentGoal references ({id, label}) tagged on a Paper, Comparison, SmartReview, LiteratureList, or Observatory."
+        },
+        "statements": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Statement"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Statement"
+              }
+            }
+          ],
+          "description": "Reified ORKG Statement triples describing a Paper, Contribution, or subgraph bundle."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary title string on Paper, Comparison, Review, SmartReview, LiteratureList, or Visualization in ORKG REST v2."
+        },
+        "titles": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Title or alternative title strings on ORKG Paper payloads."
+        },
+        "url": {
+          "type": "string",
+          "description": "External landing-page or full-text URL of the Paper or resource."
+        }
+      },
+      "description": "Scholarly paper resource returned by ORKG REST API v2 GET /api/papers/{id} and typed Paper in ORKG RDF dumps."
+    },
+    "Predicate": {
+      "type": "object",
+      "title": "ORKG Predicate",
+      "additionalProperties": true,
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "description": "ISO-8601 creation timestamp with timezone offset (e.g. '2024-03-15T10:22:01.123+01:00')."
+        },
+        "created_by": {
+          "type": "string",
+          "description": "UUID of the ORKG user who created the entity ('00000000-0000-0000-0000-000000000000' when anonymous or system-created)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Descriptive summary text on Predicate, OrkgClass, Comparison, SmartReview, LiteratureList, Visualization, Template, or Observatory."
+        },
+        "extraction_method": {
+          "type": "string",
+          "enum": [
+            "UNKNOWN",
+            "MANUAL",
+            "AUTOMATIC"
+          ],
+          "description": "Provenance indicator of how the knowledge was acquired ('UNKNOWN', 'MANUAL', 'AUTOMATIC') matching ExtractionMethodEnumeration."
+        },
+        "id": {
+          "type": "string",
+          "description": "ORKG identifier string ('R*' for Resource/Paper/Comparison, 'P*' for Predicate, 'L*' for Literal, 'S*' for Statement, class slug for OrkgClass, or UUID for Observatory/Organization)."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label of an ORKG Resource, Predicate, Literal, OrkgClass, or SustainableDevelopmentGoal."
+        },
+        "modifiable": {
+          "type": "boolean",
+          "description": "Whether the Resource, Predicate, Literal, OrkgClass, or Statement is editable through the API."
+        }
+      },
+      "description": "Property/predicate resource in ORKG returned by GET /api/predicates/{id} (identified by a P-prefixed ID such as 'P32' under http://orkg.org/orkg/predicate/)."
+    },
+    "Problem": {
+      "type": "object",
+      "title": "ORKG Research Problem",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Scientific or engineering research problem investigated by one or more ORKG Contributions."
+    },
+    "PublicationInfo": {
+      "type": "object",
+      "title": "ORKG Publication Info",
+      "additionalProperties": true,
+      "properties": {
+        "published_in": {
+          "$ref": "#/$defs/Venue",
+          "description": "Venue Resource object ({id, label}) or venue title indicating where the Paper was published."
+        },
+        "published_month": {
+          "type": "integer",
+          "description": "Numeric publication month (1..12) in publication_info or on Paper."
+        },
+        "published_year": {
+          "type": "integer",
+          "description": "Four-digit publication year in publication_info or on Paper."
+        },
+        "url": {
+          "type": "string",
+          "description": "External landing-page or full-text URL of the Paper or resource."
+        }
+      },
+      "description": "Nested publication_info object (published_month, published_year, published_in, url) on Paper, Comparison, SmartReview, and LiteratureList."
+    },
+    "ResearchField": {
+      "type": "object",
+      "title": "ORKG Research Field",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Taxonomic discipline node in the ORKG Research Fields hierarchy (rooted at R11)."
+    },
+    "Resource": {
+      "type": "object",
+      "title": "ORKG Resource",
+      "additionalProperties": true,
+      "properties": {
+        "classes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Array of ORKG class ID strings typing a Resource (e.g. ['Paper'], ['Contribution'], ['Comparison'], ['ResearchField'])."
+        },
+        "created_at": {
+          "type": "string",
+          "description": "ISO-8601 creation timestamp with timezone offset (e.g. '2024-03-15T10:22:01.123+01:00')."
+        },
+        "created_by": {
+          "type": "string",
+          "description": "UUID of the ORKG user who created the entity ('00000000-0000-0000-0000-000000000000' when anonymous or system-created)."
+        },
+        "extraction_method": {
+          "type": "string",
+          "enum": [
+            "UNKNOWN",
+            "MANUAL",
+            "AUTOMATIC"
+          ],
+          "description": "Provenance indicator of how the knowledge was acquired ('UNKNOWN', 'MANUAL', 'AUTOMATIC') matching ExtractionMethodEnumeration."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Boolean flag indicating whether the Resource, Paper, or Comparison is featured on ORKG."
+        },
+        "id": {
+          "type": "string",
+          "description": "ORKG identifier string ('R*' for Resource/Paper/Comparison, 'P*' for Predicate, 'L*' for Literal, 'S*' for Statement, class slug for OrkgClass, or UUID for Observatory/Organization)."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label of an ORKG Resource, Predicate, Literal, OrkgClass, or SustainableDevelopmentGoal."
+        },
+        "modifiable": {
+          "type": "boolean",
+          "description": "Whether the Resource, Predicate, Literal, OrkgClass, or Statement is editable through the API."
+        },
+        "observatory_id": {
+          "type": "string",
+          "description": "UUID of the curating ORKG Observatory ('00000000-0000-0000-0000-000000000000' when unassigned)."
+        },
+        "organization_id": {
+          "type": "string",
+          "description": "UUID of the affiliated ORKG Organization ('00000000-0000-0000-0000-000000000000' when unassigned)."
+        },
+        "shared": {
+          "type": "integer",
+          "description": "Incoming reference count indicating how many ORKG Statements point to this Resource as object."
+        },
+        "unlisted": {
+          "type": "boolean",
+          "description": "Boolean flag indicating whether the Resource has been unlisted from default public listings."
+        },
+        "unlisted_by": {
+          "type": "string",
+          "description": "Contributor account UUID that marked the Resource unlisted (nullable)."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "Boolean flag indicating whether an ORKG curator has verified the Paper or Comparison."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "DEFAULT",
+            "FEATURED",
+            "UNLISTED",
+            "DELETED"
+          ],
+          "description": "Content visibility state ('DEFAULT', 'FEATURED', 'UNLISTED', 'DELETED') matching VisibilityEnumeration."
+        }
+      },
+      "description": "Base graph node resource in ORKG returned by GET /api/resources/{id} (identified by an R-prefixed ID such as 'R12345' and dynamically typed via classes[])."
+    },
+    "Review": {
+      "type": "object",
+      "title": "ORKG Review",
+      "additionalProperties": true,
+      "properties": {
+        "acknowledged": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Contributor attribution map crediting ORKG curators on a SmartReview or LiteratureList."
+        },
+        "authors": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Author"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Author"
+              }
+            }
+          ],
+          "description": "Ordered array of Author objects on a Paper, Comparison, Review, SmartReview, LiteratureList, or Visualization."
+        },
+        "description": {
+          "type": "string",
+          "description": "Descriptive summary text on Predicate, OrkgClass, Comparison, SmartReview, LiteratureList, Visualization, Template, or Observatory."
+        },
+        "identifiers": {
+          "$ref": "#/$defs/IdentifierMap",
+          "description": "Nested IdentifierMap dictionary of external persistent identifiers (doi, orcid, wikidata, arxiv, pubmed, isbn, issn) on Paper, Comparison, SmartReview, LiteratureList, or Author."
+        },
+        "publication_info": {
+          "$ref": "#/$defs/PublicationInfo",
+          "description": "Nested PublicationInfo block containing published_month, published_year, published_in, and url."
+        },
+        "references": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "BibTeX or plain-text reference entries cited by a Comparison or SmartReview."
+        },
+        "research_fields": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResearchField"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ResearchField"
+              }
+            }
+          ],
+          "description": "Array of ResearchField resource references ({id, label}) classifying a Paper, Comparison, SmartReview, or LiteratureList."
+        },
+        "sdgs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SustainableDevelopmentGoal"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SustainableDevelopmentGoal"
+              }
+            }
+          ],
+          "description": "Array of UN SustainableDevelopmentGoal references ({id, label}) tagged on a Paper, Comparison, SmartReview, LiteratureList, or Observatory."
+        },
+        "sections": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Section"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Section"
+              }
+            }
+          ],
+          "description": "Ordered Section objects composing a SmartReview or LiteratureList."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary title string on Paper, Comparison, Review, SmartReview, LiteratureList, or Visualization in ORKG REST v2."
+        },
+        "versions": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Version history block (head and published snapshots) on a Comparison, SmartReview, or LiteratureList."
+        }
+      },
+      "description": "Published living review article resource in ORKG synthesizing structured graph entities."
+    },
+    "Section": {
+      "type": "object",
+      "title": "ORKG Section",
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Descriptive summary text on Predicate, OrkgClass, Comparison, SmartReview, LiteratureList, Visualization, Template, or Observatory."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary title string on Paper, Comparison, Review, SmartReview, LiteratureList, or Visualization in ORKG REST v2."
+        },
+        "type": {
+          "type": "string",
+          "description": "Organization category ('GENERAL', 'EVENT', 'CONFERENCE', 'JOURNAL') on Organization, or section type on Section."
+        }
+      },
+      "description": "Structured narrative or rhetorical section resource in an ORKG Paper, SmartReview, or LiteratureList."
+    },
+    "SmartReview": {
+      "type": "object",
+      "title": "ORKG Smart Review",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Dynamic ORKG Smart Review document returned by GET /api/smart-reviews/{id}, embedding live comparisons, visualizations, and ontology tables inside narrative sections."
+    },
+    "Software": {
+      "type": "object",
+      "title": "ORKG Software",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Research software or code artifact resource referenced in an ORKG Contribution."
+    },
+    "Statement": {
+      "type": "object",
+      "title": "ORKG Statement",
+      "additionalProperties": true,
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "description": "ISO-8601 creation timestamp with timezone offset (e.g. '2024-03-15T10:22:01.123+01:00')."
+        },
+        "created_by": {
+          "type": "string",
+          "description": "UUID of the ORKG user who created the entity ('00000000-0000-0000-0000-000000000000' when anonymous or system-created)."
+        },
+        "extraction_method": {
+          "type": "string",
+          "enum": [
+            "UNKNOWN",
+            "MANUAL",
+            "AUTOMATIC"
+          ],
+          "description": "Provenance indicator of how the knowledge was acquired ('UNKNOWN', 'MANUAL', 'AUTOMATIC') matching ExtractionMethodEnumeration."
+        },
+        "id": {
+          "type": "string",
+          "description": "ORKG identifier string ('R*' for Resource/Paper/Comparison, 'P*' for Predicate, 'L*' for Literal, 'S*' for Statement, class slug for OrkgClass, or UUID for Observatory/Organization)."
+        },
+        "index": {
+          "type": "integer",
+          "description": "Zero-based list position on ordered ORKG list Statements (nullable)."
+        },
+        "modifiable": {
+          "type": "boolean",
+          "description": "Whether the Resource, Predicate, Literal, OrkgClass, or Statement is editable through the API."
+        },
+        "object": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Target Resource or Literal node of an ORKG Statement."
+        },
+        "predicate": {
+          "$ref": "#/$defs/Predicate",
+          "description": "Predicate node of an ORKG Statement."
+        },
+        "subject": {
+          "$ref": "#/$defs/Resource",
+          "description": "Subject Resource node of an ORKG Statement."
+        }
+      },
+      "description": "Reified directed triple edge in ORKG returned by GET /api/statements/{id} (identified by an S-prefixed ID linking subject Resource, predicate Predicate, and object Resource or Literal)."
+    },
+    "SustainableDevelopmentGoal": {
+      "type": "object",
+      "title": "ORKG Sustainable Development Goal",
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ORKG identifier string ('R*' for Resource/Paper/Comparison, 'P*' for Predicate, 'L*' for Literal, 'S*' for Statement, class slug for OrkgClass, or UUID for Observatory/Organization)."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label of an ORKG Resource, Predicate, Literal, OrkgClass, or SustainableDevelopmentGoal."
+        }
+      },
+      "description": "UN Sustainable Development Goal (SDG_1..SDG_17) resource reference returned in sdgs[]."
+    },
+    "Template": {
+      "type": "object",
+      "title": "ORKG Template",
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Descriptive summary text on Predicate, OrkgClass, Comparison, SmartReview, LiteratureList, Visualization, Template, or Observatory."
+        },
+        "formatted_label": {
+          "type": "string",
+          "description": "Dynamic label template pattern string (e.g. '{P32}') on an ORKG Template."
+        },
+        "is_closed": {
+          "type": "boolean",
+          "description": "Whether an ORKG Template restricts instances exclusively to template-declared properties."
+        },
+        "properties": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Array of template property constraint objects on an ORKG Template."
+        },
+        "research_fields": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResearchField"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ResearchField"
+              }
+            }
+          ],
+          "description": "Array of ResearchField resource references ({id, label}) classifying a Paper, Comparison, SmartReview, or LiteratureList."
+        },
+        "target_class": {
+          "$ref": "#/$defs/OrkgClass",
+          "description": "Target OrkgClass ({id, label}) constrained by an ORKG Template."
+        }
+      },
+      "description": "Reusable contribution shape template (NodeShape) returned by GET /api/templates/{id} defining target_class, formatted_label, and property constraints."
+    },
+    "Venue": {
+      "type": "object",
+      "title": "ORKG Venue",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Journal, conference series, or proceedings venue resource in ORKG."
+    },
+    "Visualization": {
+      "type": "object",
+      "title": "ORKG Visualization",
+      "additionalProperties": true,
+      "properties": {
+        "authors": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Author"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Author"
+              }
+            }
+          ],
+          "description": "Ordered array of Author objects on a Paper, Comparison, Review, SmartReview, LiteratureList, or Visualization."
+        },
+        "description": {
+          "type": "string",
+          "description": "Descriptive summary text on Predicate, OrkgClass, Comparison, SmartReview, LiteratureList, Visualization, Template, or Observatory."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary title string on Paper, Comparison, Review, SmartReview, LiteratureList, or Visualization in ORKG REST v2."
+        }
+      },
+      "description": "Interactive chart or visual representation derived from an ORKG Comparison and returned by GET /api/visualizations/{id}."
+    }
+  }
+}

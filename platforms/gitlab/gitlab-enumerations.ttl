@@ -1,0 +1,135 @@
+@prefix gitLab: <https://openpulse.science/ontology/platforms/gitlab#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — GitLab REST API v4 Wire Vocabularies
+# ---------------------------------------------------------
+
+gitLab:VisibilityEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitLab Visibility Enumeration"@en ;
+    skos:definition "Wire values of gitLab:visibility on Project and Group objects."@en ;
+    skos:exactMatch pulse:VisibilityEnumeration .
+
+gitLab:visibility_public a gitLab:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "public"@en ;
+    skos:notation "public" ;
+    skos:definition "Publicly accessible without authentication."@en ;
+    skos:exactMatch pulse:PublicVisibility .
+
+gitLab:visibility_internal a gitLab:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "internal"@en ;
+    skos:notation "internal" ;
+    skos:definition "Accessible to any authenticated user on the GitLab instance."@en ;
+    skos:exactMatch pulse:InternalVisibility .
+
+gitLab:visibility_private a gitLab:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "private"@en ;
+    skos:notation "private" ;
+    skos:definition "Accessible only to explicit project or group members."@en ;
+    skos:exactMatch pulse:PrivateVisibility .
+
+gitLab:NamespaceKindEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitLab Namespace Kind Enumeration"@en ;
+    skos:definition "Wire values of gitLab:kind on embedded Namespace objects."@en .
+
+gitLab:kind_group a gitLab:NamespaceKindEnumeration, skos:Concept ;
+    skos:prefLabel "group"@en ;
+    skos:notation "group" ;
+    skos:definition "Organizational group or subgroup namespace."@en .
+
+gitLab:kind_user a gitLab:NamespaceKindEnumeration, skos:Concept ;
+    skos:prefLabel "user"@en ;
+    skos:notation "user" ;
+    skos:definition "Personal user namespace."@en .
+
+gitLab:UserStateEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitLab User State Enumeration"@en ;
+    skos:definition "Wire values of gitLab:state on User and member payloads."@en .
+
+gitLab:state_active a gitLab:UserStateEnumeration, skos:Concept ;
+    skos:prefLabel "active"@en ;
+    skos:notation "active" ;
+    skos:definition "Active user account."@en .
+
+gitLab:state_blocked a gitLab:UserStateEnumeration, skos:Concept ;
+    skos:prefLabel "blocked"@en ;
+    skos:notation "blocked" ;
+    skos:definition "Administrator-blocked user account."@en .
+
+gitLab:state_deactivated a gitLab:UserStateEnumeration, skos:Concept ;
+    skos:prefLabel "deactivated"@en ;
+    skos:notation "deactivated" ;
+    skos:definition "Dormant user account deactivated due to inactivity."@en .
+
+gitLab:state_banned a gitLab:UserStateEnumeration, skos:Concept ;
+    skos:prefLabel "banned"@en ;
+    skos:notation "banned" ;
+    skos:definition "Banned user account."@en .
+
+gitLab:state_ldap_blocked a gitLab:UserStateEnumeration, skos:Concept ;
+    skos:prefLabel "ldap_blocked"@en ;
+    skos:notation "ldap_blocked" ;
+    skos:definition "Account blocked via institutional LDAP/SSO synchronization."@en .
+
+gitLab:FeatureAccessLevelEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitLab Feature Access Level Enumeration"@en ;
+    skos:definition "Wire values of *_access_level feature flags on GitLab Project payloads."@en .
+
+gitLab:feature_disabled a gitLab:FeatureAccessLevelEnumeration, skos:Concept ;
+    skos:prefLabel "disabled"@en ;
+    skos:notation "disabled" ;
+    skos:definition "Feature is turned off on the project."@en .
+
+gitLab:feature_private a gitLab:FeatureAccessLevelEnumeration, skos:Concept ;
+    skos:prefLabel "private"@en ;
+    skos:notation "private" ;
+    skos:definition "Feature is restricted to project members."@en .
+
+gitLab:feature_enabled a gitLab:FeatureAccessLevelEnumeration, skos:Concept ;
+    skos:prefLabel "enabled"@en ;
+    skos:notation "enabled" ;
+    skos:definition "Feature is enabled for anyone who can view the project."@en .
+
+gitLab:feature_public a gitLab:FeatureAccessLevelEnumeration, skos:Concept ;
+    skos:prefLabel "public"@en ;
+    skos:notation "public" ;
+    skos:definition "Feature (such as GitLab Pages) is publicly accessible even on non-public projects."@en .
+
+gitLab:AccessLevelCodeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitLab Numeric Role Access Level Enumeration"@en ;
+    skos:definition "Integer role codes returned in gitLab:access_level on project/group members and AccessGrant blocks."@en .
+
+gitLab:role_10_guest a gitLab:AccessLevelCodeEnumeration, skos:Concept ;
+    skos:prefLabel "Guest (10)"@en ;
+    skos:notation "10" ;
+    skos:definition "Guest access level (10)."@en .
+
+gitLab:role_20_reporter a gitLab:AccessLevelCodeEnumeration, skos:Concept ;
+    skos:prefLabel "Reporter (20)"@en ;
+    skos:notation "20" ;
+    skos:definition "Reporter access level (20)."@en .
+
+gitLab:role_30_developer a gitLab:AccessLevelCodeEnumeration, skos:Concept ;
+    skos:prefLabel "Developer (30)"@en ;
+    skos:notation "30" ;
+    skos:definition "Developer access level (30)."@en .
+
+gitLab:role_40_maintainer a gitLab:AccessLevelCodeEnumeration, skos:Concept ;
+    skos:prefLabel "Maintainer (40)"@en ;
+    skos:notation "40" ;
+    skos:definition "Maintainer access level (40)."@en .
+
+gitLab:role_50_owner a gitLab:AccessLevelCodeEnumeration, skos:Concept ;
+    skos:prefLabel "Owner (50)"@en ;
+    skos:notation "50" ;
+    skos:definition "Owner access level (50)."@en .

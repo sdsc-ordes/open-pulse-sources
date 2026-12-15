@@ -1,0 +1,329 @@
+@prefix goTriple: <https://openpulse.science/ontology/platforms/gotriple#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — GoTRIPLE SSH Discovery Platform API
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating
+# verbatim GoTRIPLE /documents, /profiles, /projects JSON and Zenodo 18185971 rows.
+
+goTriple:DocumentShape
+    a sh:NodeShape ;
+    sh:targetClass goTriple:Document ;
+    sh:closed false ;
+    rdfs:label "GoTRIPLE Document Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GoTRIPLE GET /documents/{id} JSON payloads and Zenodo 18185971 document rows."@en ;
+    sh:property [ sh:path goTriple:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:doi ; sh:name "doi" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path goTriple:pids ;
+        sh:name "pids" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:PidEntryShape ]
+        )
+    ] ;
+    sh:property [
+        sh:path goTriple:identifier ;
+        sh:name "identifier" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:PidEntryShape ]
+        )
+    ] ;
+    sh:property [ sh:path goTriple:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path goTriple:headline ;
+        sh:name "headline" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:HeadlineShape ]
+        )
+    ] ;
+    sh:property [
+        sh:path goTriple:abstract ;
+        sh:name "abstract" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:AbstractTextShape ]
+        )
+    ] ;
+    sh:property [
+        sh:path goTriple:author ;
+        sh:name "author" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node goTriple:AuthorProfileShape
+    ] ;
+    sh:property [
+        sh:path goTriple:contributor ;
+        sh:name "contributor" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:AuthorProfileShape ]
+        )
+    ] ;
+    sh:property [ sh:path goTriple:provider ; sh:name "provider" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:aggregator ; sh:name "aggregator" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:publisher ; sh:name "publisher" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:producer ; sh:name "producer" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:in_language ; sh:name "in_language" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:date_published ; sh:name "date_published" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:date_created ; sh:name "date_created" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:date_modified ; sh:name "date_modified" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:datestamp ; sh:name "datestamp" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:conditions_of_access ; sh:name "conditions_of_access" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:license ; sh:name "license" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:document_type ; sh:name "document_type" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:additional_type ; sh:name "additional_type" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:is_free_to_read ; sh:name "is_free_to_read" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path goTriple:keywords ;
+        sh:name "keywords" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:KeywordShape ]
+        )
+    ] ;
+    sh:property [
+        sh:path goTriple:knows_about ;
+        sh:name "knows_about" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node goTriple:SubjectAuthorityShape
+    ] ;
+    sh:property [
+        sh:path goTriple:topic ;
+        sh:name "topic" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:DisciplineShape ]
+        )
+    ] ;
+    sh:property [
+        sh:path goTriple:primary_topic ;
+        sh:name "primary_topic" ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "anthro-bio" "anthro-se" "archeo" "archi" "art" "class" "demo" "droit"
+            "eco" "edu" "envir" "genre" "geo" "hisphilso" "hist" "info" "lang"
+            "litt" "manag" "museo" "musiq" "phil" "psy" "relig" "scipo" "socio" "stat"
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path goTriple:discipline ;
+        sh:name "discipline" ;
+        sh:or (
+            [
+                sh:datatype xsd:string ;
+                sh:in (
+                    "anthro-bio" "anthro-se" "archeo" "archi" "art" "class" "demo" "droit"
+                    "eco" "edu" "envir" "genre" "geo" "hisphilso" "hist" "info" "lang"
+                    "litt" "manag" "museo" "musiq" "phil" "psy" "relig" "scipo" "socio" "stat"
+                )
+            ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:DisciplineShape ]
+        )
+    ] ;
+    sh:property [ sh:path goTriple:spatial_coverage ; sh:name "spatial_coverage" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:temporal_coverage ; sh:name "temporal_coverage" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:mentions ; sh:name "mentions" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path goTriple:funding ;
+        sh:name "funding" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:ProjectShape ]
+        )
+    ] ;
+    sh:property [ sh:path goTriple:url ; sh:name "url" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:main_entity_of_page ; sh:name "main_entity_of_page" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:is_cluster ; sh:name "is_cluster" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:is_duplicate ; sh:name "is_duplicate" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:cluster_id ; sh:name "cluster_id" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:cluster_children_count ; sh:name "cluster_children_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:n_authors ; sh:name "n_authors" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:original_languages ; sh:name "original_languages" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:original_document_types ; sh:name "original_document_types" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:original_license ; sh:name "original_license" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:original_conditions_of_access ; sh:name "original_conditions_of_access" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:doi_json ; sh:name "doi_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:headline_json ; sh:name "headline_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:abstract_json ; sh:name "abstract_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:author_json ; sh:name "author_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:contributor_json ; sh:name "contributor_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:keywords_json ; sh:name "keywords_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:knows_about_json ; sh:name "knows_about_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:topic_json ; sh:name "topic_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:provider_json ; sh:name "provider_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:publisher_json ; sh:name "publisher_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:producer_json ; sh:name "producer_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:in_language_json ; sh:name "in_language_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:license_json ; sh:name "license_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:conditions_of_access_json ; sh:name "conditions_of_access_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:identifier_json ; sh:name "identifier_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:url_json ; sh:name "url_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:main_entity_of_page_json ; sh:name "main_entity_of_page_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:spatial_coverage_json ; sh:name "spatial_coverage_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:temporal_coverage_json ; sh:name "temporal_coverage_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:mentions_json ; sh:name "mentions_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:additional_type_json ; sh:name "additional_type_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:original_languages_json ; sh:name "original_languages_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:original_document_types_json ; sh:name "original_document_types_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:original_license_json ; sh:name "original_license_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:original_conditions_of_access_json ; sh:name "original_conditions_of_access_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:cluster_id_json ; sh:name "cluster_id_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:discarded_keywords_json ; sh:name "discarded_keywords_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:discarded_authors_json ; sh:name "discarded_authors_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:extra_json ; sh:name "extra_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+goTriple:AuthorProfileShape
+    a sh:NodeShape ;
+    sh:targetClass goTriple:AuthorProfile ;
+    sh:closed false ;
+    rdfs:label "GoTRIPLE AuthorProfile Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /profiles/{id} payloads and nested document.author[] entries."@en ;
+    sh:property [ sh:path goTriple:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:fullname ; sh:name "fullname" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:agg ; sh:name "agg" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:affiliations ; sh:name "affiliations" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:biography ; sh:name "biography" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:url ; sh:name "url" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:date_created ; sh:name "date_created" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:date_modified ; sh:name "date_modified" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path goTriple:pids ;
+        sh:name "pids" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:PidEntryShape ]
+        )
+    ] ;
+    sh:property [
+        sh:path goTriple:knows_about ;
+        sh:name "knows_about" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node goTriple:SubjectAuthorityShape
+    ] .
+
+goTriple:ProjectShape
+    a sh:NodeShape ;
+    sh:targetClass goTriple:Project ;
+    sh:closed false ;
+    rdfs:label "GoTRIPLE Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /projects/{id} payloads and nested document.funding objects."@en ;
+    sh:property [ sh:path goTriple:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:acronym ; sh:name "acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:start_date ; sh:name "start_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:end_date ; sh:name "end_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:funder ; sh:name "funder" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:grant_number ; sh:name "grant_number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:url ; sh:name "url" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path goTriple:topic ;
+        sh:name "topic" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:DisciplineShape ]
+        )
+    ] ;
+    sh:property [
+        sh:path goTriple:discipline ;
+        sh:name "discipline" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:DisciplineShape ]
+        )
+    ] .
+
+goTriple:HeadlineShape
+    a sh:NodeShape ;
+    sh:targetClass goTriple:Headline ;
+    sh:closed false ;
+    rdfs:label "GoTRIPLE Headline Shape"@en ;
+    rdfs:comment "Open SHACL shape validating multilingual CommonTranslatedLabel entries in document.headline[]."@en ;
+    sh:property [ sh:path goTriple:text ; sh:name "text" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:is_original ; sh:name "is_original" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+goTriple:AbstractTextShape
+    a sh:NodeShape ;
+    sh:targetClass goTriple:AbstractText ;
+    sh:closed false ;
+    rdfs:label "GoTRIPLE AbstractText Shape"@en ;
+    rdfs:comment "Open SHACL shape validating multilingual CommonTranslatedLabel entries in document.abstract[]."@en ;
+    sh:property [ sh:path goTriple:text ; sh:name "text" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:is_original ; sh:name "is_original" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+goTriple:KeywordShape
+    a sh:NodeShape ;
+    sh:targetClass goTriple:Keyword ;
+    sh:closed false ;
+    rdfs:label "GoTRIPLE Keyword Shape"@en ;
+    rdfs:comment "Open SHACL shape validating multilingual CommonTranslatedLabel entries in document.keywords[] and authority labels."@en ;
+    sh:property [ sh:path goTriple:text ; sh:name "text" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:is_original ; sh:name "is_original" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+goTriple:DisciplineShape
+    a sh:NodeShape ;
+    sh:targetClass goTriple:Discipline ;
+    sh:closed false ;
+    rdfs:label "GoTRIPLE Discipline Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GoTRIPLE MORESS SSH discipline / scored topic items."@en ;
+    sh:property [
+        sh:path goTriple:id ;
+        sh:name "id" ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "anthro-bio" "anthro-se" "archeo" "archi" "art" "class" "demo" "droit"
+            "eco" "edu" "envir" "genre" "geo" "hisphilso" "hist" "info" "lang"
+            "litt" "manag" "museo" "musiq" "phil" "psy" "relig" "scipo" "socio" "stat"
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path goTriple:confidence ;
+        sh:name "confidence" ;
+        sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] ) ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path goTriple:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+goTriple:SubjectAuthorityShape
+    a sh:NodeShape ;
+    sh:targetClass goTriple:SubjectAuthority ;
+    sh:closed false ;
+    rdfs:label "GoTRIPLE SubjectAuthority Shape"@en ;
+    rdfs:comment "Open SHACL shape validating SSH-LCSH SubjectAuthority objects in knows_about[]."@en ;
+    sh:property [ sh:path goTriple:uri ; sh:name "uri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path goTriple:labels ;
+        sh:name "labels" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node goTriple:KeywordShape
+    ] .
+
+goTriple:PidEntryShape
+    a sh:NodeShape ;
+    sh:targetClass goTriple:PidEntry ;
+    sh:closed false ;
+    rdfs:label "GoTRIPLE PidEntry Shape"@en ;
+    rdfs:comment "Open SHACL shape validating structured PID descriptors in pids[] and identifier[]."@en ;
+    sh:property [ sh:path goTriple:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:scheme ; sh:name "scheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

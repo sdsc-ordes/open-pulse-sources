@@ -1,0 +1,4707 @@
+[
+  {
+    "_links": {
+      "accessStatus": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/818847e5-10ad-4744-8c72-840b95e3cc57/accessStatus"
+      },
+      "bundles": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/818847e5-10ad-4744-8c72-840b95e3cc57/bundles"
+      },
+      "identifiers": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/818847e5-10ad-4744-8c72-840b95e3cc57/identifiers"
+      },
+      "mappedCollections": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/818847e5-10ad-4744-8c72-840b95e3cc57/mappedCollections"
+      },
+      "metrics": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/818847e5-10ad-4744-8c72-840b95e3cc57/metrics"
+      },
+      "owningCollection": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/818847e5-10ad-4744-8c72-840b95e3cc57/owningCollection"
+      },
+      "relationships": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/818847e5-10ad-4744-8c72-840b95e3cc57/relationships"
+      },
+      "self": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/818847e5-10ad-4744-8c72-840b95e3cc57"
+      },
+      "submitter": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/818847e5-10ad-4744-8c72-840b95e3cc57/submitter"
+      },
+      "templateItemOf": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/818847e5-10ad-4744-8c72-840b95e3cc57/templateItemOf"
+      },
+      "thumbnail": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/818847e5-10ad-4744-8c72-840b95e3cc57/thumbnail"
+      },
+      "version": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/818847e5-10ad-4744-8c72-840b95e3cc57/version"
+      }
+    },
+    "discoverable": true,
+    "entityType": "Publication",
+    "handle": "20.500.14299/247408",
+    "id": "818847e5-10ad-4744-8c72-840b95e3cc57",
+    "inArchive": true,
+    "lastModified": "2026-02-18T13:34:17.547+00:00",
+    "metadata": {
+      "cris.lastimport.scopus": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-24T08:25:19Z"
+        }
+      ],
+      "cris.lastimport.wos": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-20T03:11:13Z"
+        }
+      ],
+      "cris.virtual.author-scopus": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.department": [
+        {
+          "authority": "aabdeb0c-a031-4323-9410-975b35f3bfb1",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "LSPN"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.parent-organization": [
+        {
+          "authority": "e885ff1a-d112-42e5-8c4d-af8aa3b58d06",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "IPHYS"
+        },
+        {
+          "authority": "f03a742a-d6c3-4c44-afed-6e6526a3eb5a",
+          "confidence": 600,
+          "language": null,
+          "place": 1,
+          "value": "SB"
+        },
+        {
+          "authority": "41674f42-ba15-4612-9817-2a6f60985c01",
+          "confidence": 600,
+          "language": null,
+          "place": 2,
+          "value": "EPFL"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.rid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.sciperId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "371692"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "182185"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "284688"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "317411"
+        }
+      ],
+      "cris.virtual.unitId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "13679"
+        }
+      ],
+      "cris.virtual.unitManager": [
+        {
+          "authority": "37b1add5-92ef-4a4b-a842-8302cd812471",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "Sorin, Fabien"
+        },
+        {
+          "authority": "352218c0-fcc9-4312-b43e-01bedefe1757",
+          "confidence": 600,
+          "language": null,
+          "place": 1,
+          "value": "Martinoli, Alcherio"
+        },
+        {
+          "authority": "b9d4e7a3-374f-406b-8911-b5c9bd3576f8",
+          "confidence": 600,
+          "language": null,
+          "place": 2,
+          "value": "Ford, Bryan Alexander"
+        },
+        {
+          "authority": "2ade9c95-59ba-410e-8ce4-651eb2e556d5",
+          "confidence": 600,
+          "language": null,
+          "place": 3,
+          "value": "Beyer, Katrin"
+        }
+      ],
+      "cris.virtualsource.author-scopus": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "4da9435c-66e7-4b5f-af6f-9ee595cb6db7"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "d779042f-ce5d-4bbc-b264-c76ad3406d64"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "c6719afa-b215-4e10-9889-9033de5767a3"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "139441a1-bb61-462d-92be-51132dd65705"
+        }
+      ],
+      "cris.virtualsource.department": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "4da9435c-66e7-4b5f-af6f-9ee595cb6db7"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "d779042f-ce5d-4bbc-b264-c76ad3406d64"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "c6719afa-b215-4e10-9889-9033de5767a3"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "139441a1-bb61-462d-92be-51132dd65705"
+        }
+      ],
+      "cris.virtualsource.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "4da9435c-66e7-4b5f-af6f-9ee595cb6db7"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "d779042f-ce5d-4bbc-b264-c76ad3406d64"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "c6719afa-b215-4e10-9889-9033de5767a3"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "139441a1-bb61-462d-92be-51132dd65705"
+        }
+      ],
+      "cris.virtualsource.parent-organization": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        }
+      ],
+      "cris.virtualsource.rid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "4da9435c-66e7-4b5f-af6f-9ee595cb6db7"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "d779042f-ce5d-4bbc-b264-c76ad3406d64"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "c6719afa-b215-4e10-9889-9033de5767a3"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "139441a1-bb61-462d-92be-51132dd65705"
+        }
+      ],
+      "cris.virtualsource.sciperId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "4da9435c-66e7-4b5f-af6f-9ee595cb6db7"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "d779042f-ce5d-4bbc-b264-c76ad3406d64"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "c6719afa-b215-4e10-9889-9033de5767a3"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "139441a1-bb61-462d-92be-51132dd65705"
+        }
+      ],
+      "cris.virtualsource.unitId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        }
+      ],
+      "cris.virtualsource.unitManager": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "07b6e007-4ee0-4d4d-8cca-088c971879d5"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "e3882bd4-da94-43f3-b9e7-26ea8fef55d7"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "a83e762c-7e21-424f-85de-a23d7fe3626c"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "4ad7855d-45b0-45cf-be96-27732b43f66c"
+        }
+      ],
+      "datacite.rights": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "openaccess"
+        }
+      ],
+      "dc.contributor.author": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Tumasyan, A."
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "Adam, W."
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "Andrejkovic, J. W."
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "Bergauer, T."
+        }
+      ],
+      "dc.date.accessioned": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2025-03-05T07:08:34Z"
+        }
+      ],
+      "dc.date.available": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2025-03-05T07:08:34Z"
+        }
+      ],
+      "dc.date.created": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2025-03-03"
+        }
+      ],
+      "dc.date.issued": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2024-07-16"
+        }
+      ],
+      "dc.date.modified": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-18T13:34:17.547742Z"
+        }
+      ],
+      "dc.description.abstract": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "A search is presented for high-mass exclusive diphoton production via photon-photon fusion in proton-proton collisions at root s = 13 TeV in events where both protons survive the interaction. The analysis utilizes data corresponding to an integrated luminosity of 103 fb(-1) collected in 2016-2018 with the central CMS detector and the CMS and TOTEM precision proton spectrometer (PPS). Events that have two photons with high transverse momenta (p(T)(gamma) > 100 GeV), back-to-back in azimuth, and with a large diphoton invariant mass (m(gamma gamma) > 350 GeV) are selected. To remove the dominant inclusive diphoton backgrounds, the kinematic properties of the protons detected in PPS are required to match those of the central diphoton system. Only events having opposite-side forward protons detected with a fractional momentum loss between 0.035 and 0.15 (0.18) for the detectors on the negative (positive) side of CMS are considered. One exclusive diphoton candidate is observed for an expected background of 1.1 events. Limits at 95% confidence level are derived for the four-photon anomalous coupling parameters |zeta(1)| < 0.073 TeV-4 and |zeta(2)| < 0.15 TeV-4, using an effective field theory. Additionally, upper limits are placed on the production of axionlike particles with coupling strength to photons f(-1) that varies from 0.03 TeV-1 to 1 TeV-1 over the mass range from 500 to 2000 GeV."
+        }
+      ],
+      "dc.description.sponsorship": [
+        {
+          "authority": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "LPHE-LS"
+        }
+      ],
+      "dc.identifier": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "10.1103/PhysRevD.110.012010"
+        }
+      ],
+      "dc.identifier.doi": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "10.1103/PhysRevD.110.012010"
+        }
+      ],
+      "dc.identifier.isi": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "WOS:001412689900001"
+        }
+      ],
+      "dc.identifier.uri": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "https://infoscience.epfl.ch/handle/20.500.14299/247408"
+        }
+      ],
+      "dc.language.iso": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "English"
+        }
+      ],
+      "dc.publisher": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "AMER PHYSICAL SOC"
+        }
+      ],
+      "dc.relation.ispartof": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "PHYSICAL REVIEW D"
+        }
+      ],
+      "dc.relation.issn": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "2470-0010"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "securityLevel": 0,
+          "value": "2470-0029"
+        }
+      ],
+      "dc.relation.journal": [
+        {
+          "authority": "4bd01cfb-04e0-4a0d-ab11-12bbbda3fd4d",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "Physical Review D"
+        }
+      ],
+      "dc.subject": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Science & Technology"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "Physical Sciences"
+        }
+      ],
+      "dc.title": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Search for high-mass exclusive diphoton production with tagged protons in proton-proton collisions at \u221a<i>s</i>=13 TeV"
+        }
+      ],
+      "dc.type": [
+        {
+          "authority": "article-coar-types:c_6501",
+          "confidence": 400,
+          "language": null,
+          "place": 0,
+          "value": "text::journal::journal article"
+        }
+      ],
+      "dspace.entity.type": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Publication"
+        }
+      ],
+      "dspace.file.type": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "main document"
+        }
+      ],
+      "epfl.author.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "epfl.contributor.role": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "epfl.peerreviewed": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "REVIEWED"
+        }
+      ],
+      "epfl.workflow.startDateTime": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2025-03-04T13:42:43.971Z"
+        }
+      ],
+      "epfl.writtenAt": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "EPFL"
+        }
+      ],
+      "local.wos.sourceType": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Article"
+        }
+      ],
+      "oaire.citation.articlenumber": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "012010"
+        }
+      ],
+      "oaire.citation.edition": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "WOS.SCI"
+        }
+      ],
+      "oaire.citation.issue": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "1"
+        }
+      ],
+      "oaire.citation.volume": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "110"
+        }
+      ],
+      "oaire.licenseCondition": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "CC BY"
+        }
+      ],
+      "oaire.version": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "http://purl.org/coar/version/c_970fb48d4fbd8a85"
+        }
+      ],
+      "oairecerif.author.affiliation": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "person.identifier.rid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ]
+    },
+    "name": "Search for high-mass exclusive diphoton production with tagged protons in proton-proton collisions at \u221a<i>s</i>=13 TeV",
+    "type": "item",
+    "uniqueType": "core.item",
+    "uuid": "818847e5-10ad-4744-8c72-840b95e3cc57",
+    "withdrawn": false
+  },
+  {
+    "_links": {
+      "accessStatus": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/74e39b77-819c-4a0e-9992-fbb4e4802cec/accessStatus"
+      },
+      "bundles": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/74e39b77-819c-4a0e-9992-fbb4e4802cec/bundles"
+      },
+      "identifiers": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/74e39b77-819c-4a0e-9992-fbb4e4802cec/identifiers"
+      },
+      "mappedCollections": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/74e39b77-819c-4a0e-9992-fbb4e4802cec/mappedCollections"
+      },
+      "metrics": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/74e39b77-819c-4a0e-9992-fbb4e4802cec/metrics"
+      },
+      "owningCollection": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/74e39b77-819c-4a0e-9992-fbb4e4802cec/owningCollection"
+      },
+      "relationships": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/74e39b77-819c-4a0e-9992-fbb4e4802cec/relationships"
+      },
+      "self": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/74e39b77-819c-4a0e-9992-fbb4e4802cec"
+      },
+      "submitter": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/74e39b77-819c-4a0e-9992-fbb4e4802cec/submitter"
+      },
+      "templateItemOf": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/74e39b77-819c-4a0e-9992-fbb4e4802cec/templateItemOf"
+      },
+      "thumbnail": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/74e39b77-819c-4a0e-9992-fbb4e4802cec/thumbnail"
+      },
+      "version": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/74e39b77-819c-4a0e-9992-fbb4e4802cec/version"
+      }
+    },
+    "discoverable": true,
+    "entityType": "Publication",
+    "handle": "20.500.14299/242414",
+    "id": "74e39b77-819c-4a0e-9992-fbb4e4802cec",
+    "inArchive": true,
+    "lastModified": "2026-01-01T02:40:49.583+00:00",
+    "metadata": {
+      "cris.lastimport.scopus": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-24T06:20:28Z"
+        }
+      ],
+      "cris.lastimport.wos": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-18T03:36:54Z"
+        }
+      ],
+      "cris.virtual.author-scopus": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "13103118400"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "36037682900"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.department": [
+        {
+          "authority": "0f40ed2e-ee19-4a03-80b3-568df8cee330",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "LPHE-OS"
+        },
+        {
+          "authority": "81ca2c4d-7c1c-43ad-b2f7-90075bb54133",
+          "confidence": 600,
+          "language": null,
+          "place": 1,
+          "value": "PH-SB"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.parent-organization": [
+        {
+          "authority": "e885ff1a-d112-42e5-8c4d-af8aa3b58d06",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "IPHYS"
+        },
+        {
+          "authority": "f03a742a-d6c3-4c44-afed-6e6526a3eb5a",
+          "confidence": 600,
+          "language": null,
+          "place": 1,
+          "value": "SB"
+        },
+        {
+          "authority": "41674f42-ba15-4612-9817-2a6f60985c01",
+          "confidence": 600,
+          "language": null,
+          "place": 2,
+          "value": "EPFL"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.rid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "GWS-1088-2022"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.sciperId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "161435"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "122784"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "292560"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "317652"
+        }
+      ],
+      "cris.virtual.unitId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "13679"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "14311"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "10864"
+        }
+      ],
+      "cris.virtual.unitManager": [
+        {
+          "authority": "64b9ec38-a755-4d01-bb23-7f2d24ec6f7e",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "Shchutska, Lesya"
+        },
+        {
+          "authority": "6276e8c1-c743-4e54-a28d-f7eb106bcab1",
+          "confidence": 600,
+          "language": null,
+          "place": 1,
+          "value": "Dyson, Paul"
+        },
+        {
+          "authority": "6d03d251-85bc-43e0-93f0-1be8b4cda54b",
+          "confidence": 600,
+          "language": null,
+          "place": 2,
+          "value": "Marchevski, Radoslav"
+        },
+        {
+          "authority": "d8d75451-17c7-4202-97fe-7632e2ef0c7b",
+          "confidence": 600,
+          "language": null,
+          "place": 3,
+          "value": "Blanc, Fr\u00e9d\u00e9ric"
+        }
+      ],
+      "cris.virtualsource.author-scopus": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "02ec8c4e-c962-42dd-bdf3-abb652f9804e"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "dc366dbf-6dad-4440-b609-e2b63e3e1fcf"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "35c9c3e4-6d9d-4b03-bb68-0f0dba5ae3fe"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "a90fd6a8-3ac7-4962-a2a0-c151a9049de3"
+        }
+      ],
+      "cris.virtualsource.department": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "02ec8c4e-c962-42dd-bdf3-abb652f9804e"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "dc366dbf-6dad-4440-b609-e2b63e3e1fcf"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "35c9c3e4-6d9d-4b03-bb68-0f0dba5ae3fe"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "a90fd6a8-3ac7-4962-a2a0-c151a9049de3"
+        }
+      ],
+      "cris.virtualsource.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "02ec8c4e-c962-42dd-bdf3-abb652f9804e"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "dc366dbf-6dad-4440-b609-e2b63e3e1fcf"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "35c9c3e4-6d9d-4b03-bb68-0f0dba5ae3fe"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "a90fd6a8-3ac7-4962-a2a0-c151a9049de3"
+        }
+      ],
+      "cris.virtualsource.parent-organization": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        }
+      ],
+      "cris.virtualsource.rid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "02ec8c4e-c962-42dd-bdf3-abb652f9804e"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "dc366dbf-6dad-4440-b609-e2b63e3e1fcf"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "35c9c3e4-6d9d-4b03-bb68-0f0dba5ae3fe"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "a90fd6a8-3ac7-4962-a2a0-c151a9049de3"
+        }
+      ],
+      "cris.virtualsource.sciperId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "02ec8c4e-c962-42dd-bdf3-abb652f9804e"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "dc366dbf-6dad-4440-b609-e2b63e3e1fcf"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "35c9c3e4-6d9d-4b03-bb68-0f0dba5ae3fe"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "a90fd6a8-3ac7-4962-a2a0-c151a9049de3"
+        }
+      ],
+      "cris.virtualsource.unitId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "7e3c5b78-4d1a-4bbf-89fe-9c496dcde741"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "0f40ed2e-ee19-4a03-80b3-568df8cee330"
+        }
+      ],
+      "cris.virtualsource.unitManager": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "81ca2c4d-7c1c-43ad-b2f7-90075bb54133"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "7e3c5b78-4d1a-4bbf-89fe-9c496dcde741"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "f35f479d-5e1c-47c6-803a-d6967073a9bf"
+        }
+      ],
+      "crisfund.award.uri": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "datacite.rights": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "openaccess"
+        }
+      ],
+      "dc.contributor.author": [
+        {
+          "authority": null,
+          "confidence": 0,
+          "language": null,
+          "place": 0,
+          "value": "Aaij, R."
+        },
+        {
+          "authority": null,
+          "confidence": 0,
+          "language": null,
+          "place": 1,
+          "value": "Abdelmotteleb, A. S. W."
+        },
+        {
+          "authority": null,
+          "confidence": 0,
+          "language": null,
+          "place": 2,
+          "value": "Abellan Beteta, C."
+        },
+        {
+          "authority": null,
+          "confidence": 0,
+          "language": null,
+          "place": 3,
+          "value": "Abudinen, F."
+        }
+      ],
+      "dc.date.accessioned": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2024-12-23T08:17:00Z"
+        }
+      ],
+      "dc.date.available": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2024-12-23T08:17:00Z"
+        }
+      ],
+      "dc.date.created": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2024-12-19"
+        }
+      ],
+      "dc.date.issued": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2024-01-08"
+        }
+      ],
+      "dc.date.modified": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-01-01T02:40:49.583885Z"
+        }
+      ],
+      "dc.description.abstract": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": "en",
+          "place": 0,
+          "value": "A measurement of time-dependent CP violation in the decays of B-0 and (B) over bar (0) mesons to the final states J/psi(-> mu(+) mu(-))K-S(0), psi(2S)(-> mu(+) mu(-))K-S(0) and J/psi(-> e(+)e(-))K-S(0) with K-S(0) -> pi(+)pi(-) is presented. The data correspond to an integrated luminosity of 6 fb(-1) collected at a center-of-mass energy of root s = 13 TeV with the LHCb detector. The CP-violation parameters are measured to be S-psi KS0 = 0.717 +/- 0.013(stat) +/- 0.008(syst) and C-psi KS0 = 0.008 +/- 0.012(stat) +/- 0.003(syst). This measurement of S-psi KS0 represents the most precise single measurement of the CKM angle beta to date and is more precise than the current world average. In addition, measurements of the CP-violation parameters of the individual channels are reported and a combination with the LHCb Run 1 measurements is performed."
+        }
+      ],
+      "dc.description.sponsorship": [
+        {
+          "authority": "0f40ed2e-ee19-4a03-80b3-568df8cee330",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "LPHE-OS"
+        },
+        {
+          "authority": "7e3c5b78-4d1a-4bbf-89fe-9c496dcde741",
+          "confidence": 600,
+          "language": null,
+          "place": 1,
+          "securityLevel": 0,
+          "value": "LPHE-RM"
+        },
+        {
+          "authority": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2",
+          "confidence": 600,
+          "language": null,
+          "place": 2,
+          "securityLevel": 0,
+          "value": "LPHE-LS"
+        }
+      ],
+      "dc.identifier": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "10.1103/PhysRevLett.132.021801"
+        }
+      ],
+      "dc.identifier.doi": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "10.1103/PhysRevLett.132.021801"
+        }
+      ],
+      "dc.identifier.isi": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "WOS:001305290100005"
+        }
+      ],
+      "dc.identifier.uri": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "https://infoscience.epfl.ch/handle/20.500.14299/242414"
+        }
+      ],
+      "dc.language.iso": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "English"
+        }
+      ],
+      "dc.publisher": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "AMER PHYSICAL SOC"
+        }
+      ],
+      "dc.relation.funding": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "dc.relation.grantno": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "dc.relation.ispartof": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "PHYSICAL REVIEW LETTERS"
+        }
+      ],
+      "dc.relation.issn": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "0031-9007"
+        }
+      ],
+      "dc.relation.journal": [
+        {
+          "authority": "bd614816-b02e-4d88-88e7-c0b08f693b65",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "Physical Review Letters"
+        }
+      ],
+      "dc.subject": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "MESON SYSTEM"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "Science & Technology"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "Physical Sciences"
+        }
+      ],
+      "dc.title": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Measurement of <i>CP</i> Violation in <i>B</i><SUP>0</SUP> \u2192 \u03c8(\u2192 <i>l</i><SUP>+</SUP> <i>l</i><SUP>-</SUP>)<i>K<sub>S</sub></i><SUP>0</SUP>(\u2192 \u03c0<SUP>+</SUP> \u03c0<SUP>-</SUP>) Decays"
+        }
+      ],
+      "dc.type": [
+        {
+          "authority": "article-coar-types:c_2df8fbb1",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "text::journal::journal article::research article"
+        }
+      ],
+      "dspace.entity.type": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Publication"
+        }
+      ],
+      "dspace.file.type": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "main document"
+        }
+      ],
+      "epfl.author.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "epfl.contributor.role": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "epfl.peerreviewed": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": "en",
+          "place": 0,
+          "value": "REVIEWED"
+        }
+      ],
+      "epfl.workflow.startDateTime": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2024-12-19T14:38:50.601Z"
+        }
+      ],
+      "epfl.writtenAt": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": "en",
+          "place": 0,
+          "value": "EPFL"
+        }
+      ],
+      "local.wos.sourceType": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Article"
+        }
+      ],
+      "oaire.citation.articlenumber": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "021801"
+        }
+      ],
+      "oaire.citation.edition": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "WOS.SCI"
+        }
+      ],
+      "oaire.citation.issue": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2"
+        }
+      ],
+      "oaire.citation.volume": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "132"
+        }
+      ],
+      "oaire.licenseCondition": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "CC BY"
+        }
+      ],
+      "oaire.version": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "http://purl.org/coar/version/c_970fb48d4fbd8a85"
+        }
+      ],
+      "oairecerif.author.affiliation": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "oairecerif.funder": [
+        {
+          "authority": "will be referenced::ROR-ID::https://ror.org/01ggx4157",
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "European Organization for Nuclear Research"
+        },
+        {
+          "authority": "will be referenced::ROR-ID::https://ror.org/00x0ma614",
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "securityLevel": 0,
+          "value": "Coordena\u00e7\u00e3o de Aperfeicoamento de Pessoal de N\u00edvel Superior"
+        },
+        {
+          "authority": "will be referenced::ROR-ID::https://ror.org/03swz6y49",
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "securityLevel": 0,
+          "value": "National Council for Scientific and Technological Development"
+        },
+        {
+          "authority": "will be referenced::ROR-ID::https://ror.org/03kk0s825",
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "securityLevel": 0,
+          "value": "Funda\u00e7\u00e3o Carlos Chagas Filho de Amparo \u00e0 Pesquisa do Estado do Rio de Janeiro"
+        }
+      ],
+      "person.identifier.rid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ]
+    },
+    "name": "Measurement of <i>CP</i> Violation in <i>B</i><SUP>0</SUP> \u2192 \u03c8(\u2192 <i>l</i><SUP>+</SUP> <i>l</i><SUP>-</SUP>)<i>K<sub>S</sub></i><SUP>0</SUP>(\u2192 \u03c0<SUP>+</SUP> \u03c0<SUP>-</SUP>) Decays",
+    "type": "item",
+    "uniqueType": "core.item",
+    "uuid": "74e39b77-819c-4a0e-9992-fbb4e4802cec",
+    "withdrawn": false
+  },
+  {
+    "_links": {
+      "accessStatus": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/da69c956-b0c1-426c-ab29-47ce43825386/accessStatus"
+      },
+      "bundles": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/da69c956-b0c1-426c-ab29-47ce43825386/bundles"
+      },
+      "identifiers": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/da69c956-b0c1-426c-ab29-47ce43825386/identifiers"
+      },
+      "mappedCollections": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/da69c956-b0c1-426c-ab29-47ce43825386/mappedCollections"
+      },
+      "metrics": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/da69c956-b0c1-426c-ab29-47ce43825386/metrics"
+      },
+      "owningCollection": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/da69c956-b0c1-426c-ab29-47ce43825386/owningCollection"
+      },
+      "relationships": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/da69c956-b0c1-426c-ab29-47ce43825386/relationships"
+      },
+      "self": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/da69c956-b0c1-426c-ab29-47ce43825386"
+      },
+      "submitter": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/da69c956-b0c1-426c-ab29-47ce43825386/submitter"
+      },
+      "templateItemOf": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/da69c956-b0c1-426c-ab29-47ce43825386/templateItemOf"
+      },
+      "thumbnail": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/da69c956-b0c1-426c-ab29-47ce43825386/thumbnail"
+      },
+      "version": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/da69c956-b0c1-426c-ab29-47ce43825386/version"
+      }
+    },
+    "discoverable": true,
+    "entityType": "Publication",
+    "handle": "20.500.14299/259530",
+    "id": "da69c956-b0c1-426c-ab29-47ce43825386",
+    "inArchive": true,
+    "lastModified": "2026-02-17T07:33:58.273+00:00",
+    "metadata": {
+      "cris.lastimport.scopus": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-24T02:23:49Z"
+        }
+      ],
+      "cris.lastimport.wos": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-18T03:01:15Z"
+        }
+      ],
+      "cris.virtual.author-scopus": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.department": [
+        {
+          "authority": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "LPHE-LS"
+        }
+      ],
+      "cris.virtual.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.parent-organization": [
+        {
+          "authority": "e885ff1a-d112-42e5-8c4d-af8aa3b58d06",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "IPHYS"
+        },
+        {
+          "authority": "f03a742a-d6c3-4c44-afed-6e6526a3eb5a",
+          "confidence": 600,
+          "language": null,
+          "place": 1,
+          "value": "SB"
+        },
+        {
+          "authority": "41674f42-ba15-4612-9817-2a6f60985c01",
+          "confidence": 600,
+          "language": null,
+          "place": 2,
+          "value": "EPFL"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.rid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.sciperId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "364228"
+        }
+      ],
+      "cris.virtual.unitId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "13679"
+        }
+      ],
+      "cris.virtual.unitManager": [
+        {
+          "authority": "64b9ec38-a755-4d01-bb23-7f2d24ec6f7e",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "Shchutska, Lesya"
+        }
+      ],
+      "cris.virtualsource.author-scopus": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "324fedd4-25ef-4ca4-bfd3-39a6fb5434cc"
+        }
+      ],
+      "cris.virtualsource.department": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "324fedd4-25ef-4ca4-bfd3-39a6fb5434cc"
+        }
+      ],
+      "cris.virtualsource.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "324fedd4-25ef-4ca4-bfd3-39a6fb5434cc"
+        }
+      ],
+      "cris.virtualsource.parent-organization": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        }
+      ],
+      "cris.virtualsource.rid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "324fedd4-25ef-4ca4-bfd3-39a6fb5434cc"
+        }
+      ],
+      "cris.virtualsource.sciperId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "324fedd4-25ef-4ca4-bfd3-39a6fb5434cc"
+        }
+      ],
+      "cris.virtualsource.unitId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        }
+      ],
+      "cris.virtualsource.unitManager": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        }
+      ],
+      "crisfund.award.uri": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "datacite.rights": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "openaccess"
+        }
+      ],
+      "dc.contributor": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "BESIII Collaboration"
+        }
+      ],
+      "dc.contributor.author": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Ablikim, M."
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "Achasov, M. N."
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "Adlarson, P."
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "Afedulidis, O."
+        }
+      ],
+      "dc.date.accessioned": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-17T07:33:51Z"
+        }
+      ],
+      "dc.date.available": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-17T07:33:51Z"
+        }
+      ],
+      "dc.date.created": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-16"
+        }
+      ],
+      "dc.date.issued": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2025-03-14"
+        }
+      ],
+      "dc.date.modified": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-17T07:33:58.273547Z"
+        }
+      ],
+      "dc.description.abstract": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": "en",
+          "place": 0,
+          "value": "Utilizing 4.5 fb(-1) of e(+)e(-) annihilation data collected with the BESIII detector at the BEPCII collider at center-of-mass energies between 4.600 and 4.699 GeV, the first observation of the singly Cabibbo-suppressed decay Lambda(+)(c) -> p pi(0) is presented, with a statistical significance of 5.4 sigma. The ratio of the branching fractions of Lambda(+)(c) -> p pi(0) and Lambda(+)(c) -> p eta is measured as B(Lambda(+)(c) -> p pi(0))/B(Lambda(+)(c) -> p eta) = (0.120 +/- 0.026(stat) +/- 0.007(syst)). This result resolves the longstanding discrepancy between earlier experimental searches, providing both a decisive conclusion and valuable input for QCD-inspired theoretical models. A sophisticated deep learning approach using a Transformer-based architecture is employed to distinguish the signal from the prevalent hadronic backgrounds, complemented by thorough validation and systematic uncertainty quantification."
+        }
+      ],
+      "dc.description.sponsorship": [
+        {
+          "authority": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "LPHE-LS"
+        }
+      ],
+      "dc.identifier": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "10.1103/PhysRevD.111.L051101"
+        }
+      ],
+      "dc.identifier.doi": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "10.1103/PhysRevD.111.L051101"
+        }
+      ],
+      "dc.identifier.isi": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "WOS:001639640600001"
+        }
+      ],
+      "dc.identifier.uri": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "https://infoscience.epfl.ch/handle/20.500.14299/259530"
+        }
+      ],
+      "dc.language.iso": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "English"
+        }
+      ],
+      "dc.publisher": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "AMER PHYSICAL SOC"
+        }
+      ],
+      "dc.relation.funding": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "dc.relation.grantno": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "securityLevel": 0,
+          "value": "2020YFA0406400;2020YFA0406300;2023YFA1606000"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "securityLevel": 0,
+          "value": "11635010;11735014;11935015;11935016;11935018;12025502;12035009;12035013;12061131003;12192260;12192261;12192262;12192263;12192264;12192265;12221005;12225509;12235017;12361141819"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "dc.relation.ispartof": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "PHYSICAL REVIEW D"
+        }
+      ],
+      "dc.relation.issn": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2470-0010"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "2470-0029"
+        }
+      ],
+      "dc.relation.journal": [
+        {
+          "authority": "4bd01cfb-04e0-4a0d-ab11-12bbbda3fd4d",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "Physical Review D"
+        }
+      ],
+      "dc.title": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Observation of the Singly Cabibbo-suppressed Decay \u039b<sup>+</sup><i><sub>c</sub></i> \u2192 <i>p</i>\u03c0<sup>0</sup>"
+        }
+      ],
+      "dc.type": [
+        {
+          "authority": "article-coar-types:c_2df8fbb1",
+          "confidence": 600,
+          "language": "en",
+          "place": 0,
+          "value": "text::journal::journal article::research article"
+        }
+      ],
+      "dspace.entity.type": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Publication"
+        }
+      ],
+      "dspace.file.type": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "main document"
+        }
+      ],
+      "epfl.author.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "epfl.contributor.role": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "epfl.peerreviewed": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "REVIEWED"
+        }
+      ],
+      "epfl.workflow.startDateTime": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-16T19:53:58.727Z"
+        }
+      ],
+      "epfl.writtenAt": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "EPFL"
+        }
+      ],
+      "local.wos.sourceType": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Article"
+        }
+      ],
+      "oaire.citation.articlenumber": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "L051101"
+        }
+      ],
+      "oaire.citation.edition": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "WOS.SCI"
+        }
+      ],
+      "oaire.citation.volume": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "111"
+        }
+      ],
+      "oaire.licenseCondition": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "CC BY"
+        }
+      ],
+      "oaire.version": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "http://purl.org/coar/version/c_970fb48d4fbd8a85"
+        }
+      ],
+      "oairecerif.author.affiliation": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Chinese Academy of Sciences"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "Budker Inst Nucl Phys SB RAS BINP"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "Uppsala University"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "Ruhr University Bochum"
+        }
+      ],
+      "oairecerif.funder": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "IHEP computing center"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "securityLevel": 0,
+          "value": "National Key R&D Program of China"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "securityLevel": 0,
+          "value": "National Natural Science Foundation of China (NSFC)"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "securityLevel": 0,
+          "value": "Chinese Academy of Sciences"
+        }
+      ],
+      "person.identifier.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "person.identifier.rid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ]
+    },
+    "name": "Observation of the Singly Cabibbo-suppressed Decay \u039b<sup>+</sup><i><sub>c</sub></i> \u2192 <i>p</i>\u03c0<sup>0</sup>",
+    "type": "item",
+    "uniqueType": "core.item",
+    "uuid": "da69c956-b0c1-426c-ab29-47ce43825386",
+    "withdrawn": false
+  },
+  {
+    "_links": {
+      "accessStatus": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/f7cd4574-39fc-4cbc-83d3-e3ed9a9c4b29/accessStatus"
+      },
+      "bundles": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/f7cd4574-39fc-4cbc-83d3-e3ed9a9c4b29/bundles"
+      },
+      "identifiers": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/f7cd4574-39fc-4cbc-83d3-e3ed9a9c4b29/identifiers"
+      },
+      "mappedCollections": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/f7cd4574-39fc-4cbc-83d3-e3ed9a9c4b29/mappedCollections"
+      },
+      "metrics": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/f7cd4574-39fc-4cbc-83d3-e3ed9a9c4b29/metrics"
+      },
+      "owningCollection": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/f7cd4574-39fc-4cbc-83d3-e3ed9a9c4b29/owningCollection"
+      },
+      "relationships": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/f7cd4574-39fc-4cbc-83d3-e3ed9a9c4b29/relationships"
+      },
+      "self": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/f7cd4574-39fc-4cbc-83d3-e3ed9a9c4b29"
+      },
+      "submitter": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/f7cd4574-39fc-4cbc-83d3-e3ed9a9c4b29/submitter"
+      },
+      "templateItemOf": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/f7cd4574-39fc-4cbc-83d3-e3ed9a9c4b29/templateItemOf"
+      },
+      "thumbnail": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/f7cd4574-39fc-4cbc-83d3-e3ed9a9c4b29/thumbnail"
+      },
+      "version": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/f7cd4574-39fc-4cbc-83d3-e3ed9a9c4b29/version"
+      }
+    },
+    "discoverable": true,
+    "entityType": "Publication",
+    "handle": "20.500.14299/259528",
+    "id": "f7cd4574-39fc-4cbc-83d3-e3ed9a9c4b29",
+    "inArchive": true,
+    "lastModified": "2026-02-17T07:33:37.611+00:00",
+    "metadata": {
+      "cris.lastimport.scopus": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-24T02:23:49Z"
+        }
+      ],
+      "cris.lastimport.wos": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-18T03:01:11Z"
+        }
+      ],
+      "cris.virtual.author-scopus": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.department": [
+        {
+          "authority": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "LPHE-LS"
+        }
+      ],
+      "cris.virtual.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.parent-organization": [
+        {
+          "authority": "e885ff1a-d112-42e5-8c4d-af8aa3b58d06",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "IPHYS"
+        },
+        {
+          "authority": "f03a742a-d6c3-4c44-afed-6e6526a3eb5a",
+          "confidence": 600,
+          "language": null,
+          "place": 1,
+          "value": "SB"
+        },
+        {
+          "authority": "41674f42-ba15-4612-9817-2a6f60985c01",
+          "confidence": 600,
+          "language": null,
+          "place": 2,
+          "value": "EPFL"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.rid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.sciperId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "364228"
+        }
+      ],
+      "cris.virtual.unitId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "13679"
+        }
+      ],
+      "cris.virtual.unitManager": [
+        {
+          "authority": "64b9ec38-a755-4d01-bb23-7f2d24ec6f7e",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "Shchutska, Lesya"
+        }
+      ],
+      "cris.virtualsource.author-scopus": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "324fedd4-25ef-4ca4-bfd3-39a6fb5434cc"
+        }
+      ],
+      "cris.virtualsource.department": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "324fedd4-25ef-4ca4-bfd3-39a6fb5434cc"
+        }
+      ],
+      "cris.virtualsource.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "324fedd4-25ef-4ca4-bfd3-39a6fb5434cc"
+        }
+      ],
+      "cris.virtualsource.parent-organization": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        }
+      ],
+      "cris.virtualsource.rid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "324fedd4-25ef-4ca4-bfd3-39a6fb5434cc"
+        }
+      ],
+      "cris.virtualsource.sciperId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "324fedd4-25ef-4ca4-bfd3-39a6fb5434cc"
+        }
+      ],
+      "cris.virtualsource.unitId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        }
+      ],
+      "cris.virtualsource.unitManager": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        }
+      ],
+      "crisfund.award.uri": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "datacite.rights": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "openaccess"
+        }
+      ],
+      "dc.contributor": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "BESIII Collaboration"
+        }
+      ],
+      "dc.contributor.author": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Ablikim, M."
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "Achasov, M. N."
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "Adlarson, P."
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "Afedulidis, O."
+        }
+      ],
+      "dc.date.accessioned": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-17T07:33:31Z"
+        }
+      ],
+      "dc.date.available": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-17T07:33:31Z"
+        }
+      ],
+      "dc.date.created": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-16"
+        }
+      ],
+      "dc.date.issued": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2025-02-14"
+        }
+      ],
+      "dc.date.modified": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-17T07:33:37.611972Z"
+        }
+      ],
+      "dc.description.abstract": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": "en",
+          "place": 0,
+          "value": "Using (2712.4 +/- 14.3) x 10(6) psi(3686) events collected by the BESIII detector operating at the BEPCII collider, we present the first observations of the decays chi(cJ) (J = 0, 1, 2) -> p (p) over bar eta pi(0). Their decay branching fractions are determined to be B(chi(c0) -> p (p) over bar eta pi(0)) = (2.42 +/- 0.07 +/- 0.19) x 10(-4), B(chi(c1) -> p (p) over bar eta pi(0)) = (1.95 +/- 0.05 +/- 0.12) x 10(-4), and B(chi(c2) -> p (p) over bar eta pi(0)) = (1.33 +/- 0.05 +/- 0.08) x 10(-4), where the first uncertainties are statistical and the second systematic."
+        }
+      ],
+      "dc.description.sponsorship": [
+        {
+          "authority": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "LPHE-LS"
+        }
+      ],
+      "dc.identifier": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "10.1103/PhysRevD.111.032008"
+        }
+      ],
+      "dc.identifier.doi": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "10.1103/PhysRevD.111.032008"
+        }
+      ],
+      "dc.identifier.isi": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "WOS:001639639300001"
+        }
+      ],
+      "dc.identifier.uri": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "https://infoscience.epfl.ch/handle/20.500.14299/259528"
+        }
+      ],
+      "dc.language.iso": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "English"
+        }
+      ],
+      "dc.publisher": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "AMER PHYSICAL SOC"
+        }
+      ],
+      "dc.relation.funding": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "dc.relation.grantno": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "securityLevel": 0,
+          "value": "2020YFA0406300;2020YFA0406400"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "securityLevel": 0,
+          "value": "11635010;11735014;11835012;11935015;11935016;11935018;11961141012;12022510;12025502;12035009;12035013;12061131003;12192260;12192261;12192262;12192263;12192264;12192265;12221005;12225509;12235017;12150004;12475197;12275067;11875033"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "securityLevel": 0,
+          "value": "20210508047RQ;20230101021JC"
+        }
+      ],
+      "dc.relation.ispartof": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "PHYSICAL REVIEW D"
+        }
+      ],
+      "dc.relation.issn": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2470-0010"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "2470-0029"
+        }
+      ],
+      "dc.relation.journal": [
+        {
+          "authority": "4bd01cfb-04e0-4a0d-ab11-12bbbda3fd4d",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "Physical Review D"
+        }
+      ],
+      "dc.title": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Measurement of the Branching Fraction for the Decay \u03a7<i><sub>cj</sub></i> \u2192 <i>p</i>(<i>p</i>)over-bar\u03b7\u03c0<sup>0</sup>"
+        }
+      ],
+      "dc.type": [
+        {
+          "authority": "article-coar-types:c_2df8fbb1",
+          "confidence": 600,
+          "language": "en",
+          "place": 0,
+          "value": "text::journal::journal article::research article"
+        }
+      ],
+      "dspace.entity.type": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Publication"
+        }
+      ],
+      "dspace.file.type": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "main document"
+        }
+      ],
+      "epfl.author.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "epfl.contributor.role": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "epfl.peerreviewed": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "REVIEWED"
+        }
+      ],
+      "epfl.workflow.startDateTime": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-16T19:52:45.595Z"
+        }
+      ],
+      "epfl.writtenAt": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "EPFL"
+        }
+      ],
+      "local.wos.sourceType": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Article"
+        }
+      ],
+      "oaire.citation.articlenumber": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "032008"
+        }
+      ],
+      "oaire.citation.edition": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "WOS.SCI"
+        }
+      ],
+      "oaire.citation.volume": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "111"
+        }
+      ],
+      "oaire.licenseCondition": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "CC BY"
+        }
+      ],
+      "oaire.version": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "http://purl.org/coar/version/c_970fb48d4fbd8a85"
+        }
+      ],
+      "oairecerif.author.affiliation": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Chinese Academy of Sciences"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "Budker Inst Nucl Phys SB RAS BINP"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "Uppsala University"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "Ruhr University Bochum"
+        }
+      ],
+      "oairecerif.funder": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "securityLevel": 0,
+          "value": "IHEP computing center"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "securityLevel": 0,
+          "value": "National Key R and D Program of China"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "securityLevel": 0,
+          "value": "National Natural Science Foundation of China (NSFC)"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "securityLevel": 0,
+          "value": "Program of Science and Technology Development Plan of Jilin Province of China"
+        }
+      ],
+      "person.identifier.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "person.identifier.rid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ]
+    },
+    "name": "Measurement of the Branching Fraction for the Decay \u03a7<i><sub>cj</sub></i> \u2192 <i>p</i>(<i>p</i>)over-bar\u03b7\u03c0<sup>0</sup>",
+    "type": "item",
+    "uniqueType": "core.item",
+    "uuid": "f7cd4574-39fc-4cbc-83d3-e3ed9a9c4b29",
+    "withdrawn": false
+  },
+  {
+    "_links": {
+      "accessStatus": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/bc6f9437-fe24-48d6-ab93-6f7eef1e2bfb/accessStatus"
+      },
+      "bundles": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/bc6f9437-fe24-48d6-ab93-6f7eef1e2bfb/bundles"
+      },
+      "identifiers": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/bc6f9437-fe24-48d6-ab93-6f7eef1e2bfb/identifiers"
+      },
+      "mappedCollections": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/bc6f9437-fe24-48d6-ab93-6f7eef1e2bfb/mappedCollections"
+      },
+      "metrics": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/bc6f9437-fe24-48d6-ab93-6f7eef1e2bfb/metrics"
+      },
+      "owningCollection": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/bc6f9437-fe24-48d6-ab93-6f7eef1e2bfb/owningCollection"
+      },
+      "relationships": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/bc6f9437-fe24-48d6-ab93-6f7eef1e2bfb/relationships"
+      },
+      "self": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/bc6f9437-fe24-48d6-ab93-6f7eef1e2bfb"
+      },
+      "submitter": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/bc6f9437-fe24-48d6-ab93-6f7eef1e2bfb/submitter"
+      },
+      "templateItemOf": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/bc6f9437-fe24-48d6-ab93-6f7eef1e2bfb/templateItemOf"
+      },
+      "thumbnail": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/bc6f9437-fe24-48d6-ab93-6f7eef1e2bfb/thumbnail"
+      },
+      "version": {
+        "href": "https://infoscience.epfl.ch/server/api/core/items/bc6f9437-fe24-48d6-ab93-6f7eef1e2bfb/version"
+      }
+    },
+    "discoverable": true,
+    "entityType": "Publication",
+    "handle": "20.500.14299/251404",
+    "id": "bc6f9437-fe24-48d6-ab93-6f7eef1e2bfb",
+    "inArchive": true,
+    "lastModified": "2025-10-16T09:55:51.256+00:00",
+    "metadata": {
+      "cris.lastimport.scopus": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-22T06:49:40Z"
+        }
+      ],
+      "cris.lastimport.wos": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2026-02-13T03:26:56Z"
+        }
+      ],
+      "cris.virtual.author-scopus": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.department": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "0000-0003-4420-5510"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.parent-organization": [
+        {
+          "authority": "e885ff1a-d112-42e5-8c4d-af8aa3b58d06",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "IPHYS"
+        },
+        {
+          "authority": "f03a742a-d6c3-4c44-afed-6e6526a3eb5a",
+          "confidence": 600,
+          "language": null,
+          "place": 1,
+          "value": "SB"
+        },
+        {
+          "authority": "41674f42-ba15-4612-9817-2a6f60985c01",
+          "confidence": 600,
+          "language": null,
+          "place": 2,
+          "value": "EPFL"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.rid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "cris.virtual.sciperId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "298212"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "331157"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "314811"
+        }
+      ],
+      "cris.virtual.unitId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "13679"
+        }
+      ],
+      "cris.virtual.unitManager": [
+        {
+          "authority": "64b9ec38-a755-4d01-bb23-7f2d24ec6f7e",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "Shchutska, Lesya"
+        }
+      ],
+      "cris.virtualsource.author-scopus": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "76204e92-6c79-443b-9647-052b2d75b4b0"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "a99865d6-3306-4503-bd61-10d53cc899f8"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "0f470f1f-aec4-4145-9f3a-c98d62fd91eb"
+        }
+      ],
+      "cris.virtualsource.department": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "76204e92-6c79-443b-9647-052b2d75b4b0"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "a99865d6-3306-4503-bd61-10d53cc899f8"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "0f470f1f-aec4-4145-9f3a-c98d62fd91eb"
+        }
+      ],
+      "cris.virtualsource.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "76204e92-6c79-443b-9647-052b2d75b4b0"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "a99865d6-3306-4503-bd61-10d53cc899f8"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "0f470f1f-aec4-4145-9f3a-c98d62fd91eb"
+        }
+      ],
+      "cris.virtualsource.parent-organization": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        }
+      ],
+      "cris.virtualsource.rid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "76204e92-6c79-443b-9647-052b2d75b4b0"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "a99865d6-3306-4503-bd61-10d53cc899f8"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "0f470f1f-aec4-4145-9f3a-c98d62fd91eb"
+        }
+      ],
+      "cris.virtualsource.sciperId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "76204e92-6c79-443b-9647-052b2d75b4b0"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "a99865d6-3306-4503-bd61-10d53cc899f8"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "0f470f1f-aec4-4145-9f3a-c98d62fd91eb"
+        }
+      ],
+      "cris.virtualsource.unitId": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        }
+      ],
+      "cris.virtualsource.unitManager": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2"
+        }
+      ],
+      "datacite.rights": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "openaccess"
+        }
+      ],
+      "dc.contributor": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "CMS Collaboration"
+        }
+      ],
+      "dc.contributor.author": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Hayrapetyan, A."
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "Tumasyan, A."
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "Adam, W."
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "Andrejkovic, J. W."
+        }
+      ],
+      "dc.date.accessioned": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2025-06-17T08:18:29Z"
+        }
+      ],
+      "dc.date.available": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2025-06-17T08:18:29Z"
+        }
+      ],
+      "dc.date.created": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2025-06-16"
+        }
+      ],
+      "dc.date.issued": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2025-03-01"
+        }
+      ],
+      "dc.date.modified": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2025-10-16T09:55:51.256034Z"
+        }
+      ],
+      "dc.description.abstract": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": "en",
+          "place": 0,
+          "value": "Three rare decay processes of the Higgs boson to a rho(770)(0), phi(1020), or K-* (892)(0) meson and a photon are searched for using root s = 13 TeV proton-proton collision data collected by the CMS experiment at the LHC. Events are selected assuming the mesons decay into a pair of charged pions, a pair of charged kaons, or a charged kaon and pion, respectively. Depending on the Higgs boson production mode, different triggering and reconstruction techniques are adopted. The analyzed data sets correspond to integrated luminosities up to 138 fb(-1), depending on the reconstructed final state. After combining various data sets and categories, no significant excess above the background expectations is observed. Upper limits at 95% confidence level on the Higgs boson branching fractions into rho(770)(0)gamma, phi(1020)gamma, and K-*(892)(0)gamma are determined to be 3.7 x 10(-4), 3.0 x 10(-4), and 3.0 x 10(-4), respectively. In case of the rho(770)(0)gamma and phi(1020)gamma channels, these are the most stringent experimental limits to date."
+        }
+      ],
+      "dc.description.sponsorship": [
+        {
+          "authority": "63cff9dd-7d0f-402d-80ff-bc2318c8ead2",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "LPHE-LS"
+        }
+      ],
+      "dc.identifier": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "10.1016/j.physletb.2025.139296"
+        }
+      ],
+      "dc.identifier.doi": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "10.1016/j.physletb.2025.139296"
+        }
+      ],
+      "dc.identifier.isi": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "WOS:001493694200001"
+        }
+      ],
+      "dc.identifier.uri": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "https://infoscience.epfl.ch/handle/20.500.14299/251404"
+        }
+      ],
+      "dc.language.iso": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "English"
+        }
+      ],
+      "dc.publisher": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "ELSEVIER"
+        }
+      ],
+      "dc.relation.ispartof": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "PHYSICS LETTERS B"
+        }
+      ],
+      "dc.relation.issn": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "0370-2693"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "1873-2445"
+        }
+      ],
+      "dc.relation.journal": [
+        {
+          "authority": "dd7d257e-bad5-4a61-a45e-c28f837cdaf8",
+          "confidence": 600,
+          "language": null,
+          "place": 0,
+          "value": "Physics Letters B"
+        }
+      ],
+      "dc.subject": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "CMS"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "Higgs"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "Rare decays"
+        }
+      ],
+      "dc.title": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Search for the Higgs Boson Decays to a \u03a1<sup>0</sup>, K, or K*<sup>0</sup> Meson and a Photon in \u221aproton-proton Collisions at \u221a<i>s</i>=13 Tev"
+        }
+      ],
+      "dc.type": [
+        {
+          "authority": "article-coar-types:c_2df8fbb1",
+          "confidence": 600,
+          "language": "en",
+          "place": 0,
+          "value": "text::journal::journal article::research article"
+        }
+      ],
+      "dspace.entity.type": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Publication"
+        }
+      ],
+      "dspace.file.type": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "main document"
+        }
+      ],
+      "epfl.author.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "epfl.contributor.role": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "epfl.peerreviewed": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "REVIEWED"
+        }
+      ],
+      "epfl.workflow.startDateTime": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "2025-06-16T11:36:55.047Z"
+        }
+      ],
+      "epfl.writtenAt": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "EPFL"
+        }
+      ],
+      "local.wos.sourceType": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Article"
+        }
+      ],
+      "oaire.citation.articlenumber": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "139296"
+        }
+      ],
+      "oaire.citation.edition": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "WOS.SCI"
+        }
+      ],
+      "oaire.citation.volume": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "862"
+        }
+      ],
+      "oaire.licenseCondition": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "CC BY"
+        }
+      ],
+      "oaire.version": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "http://purl.org/coar/version/c_970fb48d4fbd8a85"
+        }
+      ],
+      "oairecerif.author.affiliation": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "Yerevan Physics Institute"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "Yerevan Physics Institute"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "Austrian Academy of Sciences"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "Austrian Academy of Sciences"
+        }
+      ],
+      "person.identifier.orcid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ],
+      "person.identifier.rid": [
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 0,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 1,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 2,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        },
+        {
+          "authority": null,
+          "confidence": -1,
+          "language": null,
+          "place": 3,
+          "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+        }
+      ]
+    },
+    "name": "Search for the Higgs Boson Decays to a \u03a1<sup>0</sup>, K, or K*<sup>0</sup> Meson and a Photon in \u221aproton-proton Collisions at \u221a<i>s</i>=13 Tev",
+    "type": "item",
+    "uniqueType": "core.item",
+    "uuid": "bc6f9437-fe24-48d6-ab93-6f7eef1e2bfb",
+    "withdrawn": false
+  }
+]

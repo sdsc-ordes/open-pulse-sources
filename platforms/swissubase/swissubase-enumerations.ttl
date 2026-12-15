@@ -1,0 +1,124 @@
+@prefix swissUbase: <https://openpulse.science/ontology/platforms/swissubase#> .
+@prefix reteSu: <https://w3id.org/rete/swissubase#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — SWISSUbase Wire Value Vocabularies
+# ---------------------------------------------------------
+
+swissUbase:LicenseAccessLevelEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SWISSUbase License Access Level Enumeration"@en ;
+    skos:definition "Wire values of swissUbase:licenseAccessLevelCode, swissUbase:licenseTypes, and swissUbase:availability."@en ;
+    skos:closeMatch pulse:AccessRightEnumeration .
+
+swissUbase:access_open a swissUbase:LicenseAccessLevelEnumeration, skos:Concept ;
+    skos:prefLabel "open"@en ; skos:notation "open" ;
+    skos:definition "Openly downloadable dataset without bilateral contract restriction."@en ;
+    skos:exactMatch pulse:OpenAccess .
+
+swissUbase:access_restricted a swissUbase:LicenseAccessLevelEnumeration, skos:Concept ;
+    skos:prefLabel "restricted"@en ; skos:notation "restricted" ;
+    skos:definition "Restricted dataset requiring researcher registration and/or bilateral usage agreement."@en ;
+    skos:exactMatch pulse:RestrictedAccess .
+
+swissUbase:access_embargoed a swissUbase:LicenseAccessLevelEnumeration, skos:Concept ;
+    skos:prefLabel "embargoed"@en ; skos:notation "embargoed" ;
+    skos:definition "Dataset under temporary embargo until embargoEndDate."@en ;
+    skos:exactMatch pulse:EmbargoedAccess .
+
+swissUbase:access_mixed a swissUbase:LicenseAccessLevelEnumeration, skos:Concept ;
+    skos:prefLabel "mixed"@en ; skos:notation "mixed" ;
+    skos:definition "Study containing both open and restricted datasets."@en ;
+    skos:closeMatch pulse:RestrictedAccess .
+
+swissUbase:LicensePermissionEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SWISSUbase License Permission Enumeration"@en ;
+    skos:definition "Wire values of swissUbase:licensePermissionCode on DatasetVersion."@en .
+
+swissUbase:perm_none a swissUbase:LicensePermissionEnumeration, skos:Concept ;
+    skos:prefLabel "none"@en ; skos:notation "none" ;
+    skos:definition "No download contract required (open download)."@en .
+
+swissUbase:perm_with_agreement_author a swissUbase:LicensePermissionEnumeration, skos:Concept ;
+    skos:prefLabel "with-agreement-author"@en ; skos:notation "with-agreement-author" ;
+    skos:definition "Bilateral download agreement with the author/depositor is required."@en .
+
+swissUbase:DepositPolicyEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SWISSUbase Deposit Policy Enumeration"@en ;
+    skos:definition "Wire values of swissUbase:datasetDepositPolicyCode on DatasetVersion."@en .
+
+swissUbase:policy_data_metadata a swissUbase:DepositPolicyEnumeration, skos:Concept ;
+    skos:prefLabel "data-metadata"@en ; skos:notation "data-metadata" ;
+    skos:definition "Both data files and descriptive metadata are archived in SWISSUbase."@en .
+
+swissUbase:policy_metadata a swissUbase:DepositPolicyEnumeration, skos:Concept ;
+    skos:prefLabel "metadata"@en ; skos:notation "metadata" ;
+    skos:definition "Metadata-only catalogue entry pointing to external dataUrl."@en .
+
+swissUbase:MetadataSchemaCodeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SWISSUbase Metadata Schema Code Enumeration"@en ;
+    skos:definition "Domain metadata schema codes of swissUbase:schemaCode."@en .
+
+swissUbase:schema_social_sciences a swissUbase:MetadataSchemaCodeEnumeration, skos:Concept ;
+    skos:prefLabel "social-sciences"@en ; skos:notation "social-sciences" ;
+    skos:definition "FORS DDI social-sciences domain schema."@en .
+swissUbase:schema_linguistics a swissUbase:MetadataSchemaCodeEnumeration, skos:Concept ;
+    skos:prefLabel "linguistics"@en ; skos:notation "linguistics" ;
+    skos:definition "UZH/LaRS linguistics domain schema."@en .
+swissUbase:schema_humanities a swissUbase:MetadataSchemaCodeEnumeration, skos:Concept ;
+    skos:prefLabel "humanities"@en ; skos:notation "humanities" ;
+    skos:definition "DaSCH humanities domain schema."@en .
+swissUbase:schema_other a swissUbase:MetadataSchemaCodeEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ; skos:notation "other" ;
+    skos:definition "General cross-disciplinary metadata schema."@en .
+
+swissUbase:DataServiceUnitEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SWISSUbase Data Service Unit Enumeration"@en ;
+    skos:definition "Partner Data Service Units operating SWISSUbase."@en .
+
+swissUbase:dsu_FORS a swissUbase:DataServiceUnitEnumeration, skos:Concept ;
+    skos:prefLabel "FORS"@en ; skos:notation "FORS" ;
+    skos:definition "Swiss Centre of Expertise in the Social Sciences (Lausanne)."@en .
+swissUbase:dsu_DaSCH a swissUbase:DataServiceUnitEnumeration, skos:Concept ;
+    skos:prefLabel "DaSCH"@en ; skos:notation "DaSCH" ;
+    skos:definition "Swiss National Data and Service Center for the Humanities (Basel)."@en .
+swissUbase:dsu_UNINE a swissUbase:DataServiceUnitEnumeration, skos:Concept ;
+    skos:prefLabel "UNINE"@en ; skos:notation "UNINE" ;
+    skos:definition "University of Neuchatel Data Service Unit."@en .
+swissUbase:dsu_LaRS a swissUbase:DataServiceUnitEnumeration, skos:Concept ;
+    skos:prefLabel "LaRS"@en ; skos:notation "LaRS" ;
+    skos:definition "Language Repository of Switzerland at University of Zurich (UZH)."@en .
+
+swissUbase:CatalogueFacetEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SWISSUbase Catalogue Facet Enumeration"@en ;
+    skos:definition "Wire values of swissUbase:facetName on VocabularyConcept."@en .
+
+swissUbase:facet_discipline a swissUbase:CatalogueFacetEnumeration, skos:Concept ;
+    skos:prefLabel "discipline"@en ; skos:notation "discipline" ; skos:definition "Research discipline facet (SNSF classification)."@en ; skos:exactMatch reteSu:disciplineScheme .
+swissUbase:facet_country a swissUbase:CatalogueFacetEnumeration, skos:Concept ;
+    skos:prefLabel "country"@en ; skos:notation "country" ; skos:definition "Geographic coverage facet."@en ; skos:exactMatch reteSu:countryScheme .
+swissUbase:facet_financedBy a swissUbase:CatalogueFacetEnumeration, skos:Concept ;
+    skos:prefLabel "financedBy"@en ; skos:notation "financedBy" ; skos:definition "Funding source facet."@en ; skos:exactMatch reteSu:financedByScheme .
+swissUbase:facet_nccr a swissUbase:CatalogueFacetEnumeration, skos:Concept ;
+    skos:prefLabel "nccr"@en ; skos:notation "nccr" ; skos:definition "SNSF National Centres of Competence in Research (NCCR) facet."@en ; skos:exactMatch reteSu:nccrScheme .
+swissUbase:facet_nrp a swissUbase:CatalogueFacetEnumeration, skos:Concept ;
+    skos:prefLabel "nrp"@en ; skos:notation "nrp" ; skos:definition "SNSF National Research Programmes (NRP) facet."@en ; skos:exactMatch reteSu:nrpScheme .
+swissUbase:facet_licenseType a swissUbase:CatalogueFacetEnumeration, skos:Concept ;
+    skos:prefLabel "licenseType"@en ; skos:notation "licenseType" ; skos:definition "Coarse license access tier facet."@en ; skos:exactMatch reteSu:licenseTypeScheme .
+swissUbase:facet_schema a swissUbase:CatalogueFacetEnumeration, skos:Concept ;
+    skos:prefLabel "schema"@en ; skos:notation "schema" ; skos:definition "Domain metadata schema facet."@en ; skos:exactMatch reteSu:schemaScheme .
+swissUbase:facet_dsu a swissUbase:CatalogueFacetEnumeration, skos:Concept ;
+    skos:prefLabel "dsu"@en ; skos:notation "dsu" ; skos:definition "Data Service Unit facet."@en ; skos:exactMatch reteSu:dsuScheme .
+swissUbase:facet_metadataLanguage a swissUbase:CatalogueFacetEnumeration, skos:Concept ;
+    skos:prefLabel "metadataLanguage"@en ; skos:notation "metadataLanguage" ; skos:definition "Metadata language facet."@en ; skos:exactMatch reteSu:metadataLanguageScheme .

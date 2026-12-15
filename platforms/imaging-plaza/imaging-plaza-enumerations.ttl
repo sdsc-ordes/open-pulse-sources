@@ -1,0 +1,967 @@
+@prefix imagingPlaza: <https://openpulse.science/ontology/platforms/imaging-plaza#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Open Pulse Platform Ontology - Imaging Plaza
+# ---------------------------------------------------------
+
+imagingPlaza:AffiliationEnum a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Affiliation Enumeration"@en ;
+    skos:definition "Enumeration class for affiliation"@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#AffiliationEnum>, <https://w3id.org/rete/imaging-plaza#AffiliationEnum> .
+
+imagingPlaza:EPFL a imagingPlaza:AffiliationEnum, skos:Concept ;
+    skos:prefLabel "EPFL"@en ;
+    skos:notation "EPFL" ;
+    skos:definition "Imaging Plaza Affiliation Enumeration value 'EPFL'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#EPFL>, <https://w3id.org/rete/imaging-plaza#EPFL> .
+
+imagingPlaza:ETHZ a imagingPlaza:AffiliationEnum, skos:Concept ;
+    skos:prefLabel "ETHZ"@en ;
+    skos:notation "ETHZ" ;
+    skos:definition "Imaging Plaza Affiliation Enumeration value 'ETHZ'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ETHZ>, <https://w3id.org/rete/imaging-plaza#ETHZ> .
+
+imagingPlaza:NoneAffiliation a imagingPlaza:AffiliationEnum, skos:Concept ;
+    skos:prefLabel "None"@en ;
+    skos:notation "None" ;
+    skos:definition "Imaging Plaza Affiliation Enumeration value 'None'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#NoneAffiliation>, <https://w3id.org/rete/imaging-plaza#NoneAffiliation> .
+
+imagingPlaza:UNIL a imagingPlaza:AffiliationEnum, skos:Concept ;
+    skos:prefLabel "UNIL"@en ;
+    skos:notation "UNIL" ;
+    skos:definition "Imaging Plaza Affiliation Enumeration value 'UNIL'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#UNIL>, <https://w3id.org/rete/imaging-plaza#UNIL> .
+
+imagingPlaza:UZH a imagingPlaza:AffiliationEnum, skos:Concept ;
+    skos:prefLabel "UZH"@en ;
+    skos:notation "UZH" ;
+    skos:definition "Imaging Plaza Affiliation Enumeration value 'UZH'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#UZH>, <https://w3id.org/rete/imaging-plaza#UZH> .
+
+imagingPlaza:ApplicationCategoryEnum a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Application Category Enumeration"@en ;
+    skos:definition "Enumeration class for application category"@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ApplicationCategoryEnum>, <https://w3id.org/rete/imaging-plaza#ApplicationCategoryEnum> .
+
+imagingPlaza:DesktopApp a imagingPlaza:ApplicationCategoryEnum, skos:Concept ;
+    skos:prefLabel "Desktop app"@en ;
+    skos:notation "Desktop app" ;
+    skos:definition "Imaging Plaza Application Category Enumeration value 'Desktop app'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#DesktopApp>, <https://w3id.org/rete/imaging-plaza#DesktopApp> ;
+    skos:closeMatch pulse:Software .
+
+imagingPlaza:Library a imagingPlaza:ApplicationCategoryEnum, skos:Concept ;
+    skos:prefLabel "Library"@en ;
+    skos:notation "Library" ;
+    skos:definition "Imaging Plaza Application Category Enumeration value 'Library'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Library>, <https://w3id.org/rete/imaging-plaza#Library> ;
+    skos:closeMatch pulse:Software .
+
+imagingPlaza:Notebook a imagingPlaza:ApplicationCategoryEnum, skos:Concept ;
+    skos:prefLabel "Notebook"@en ;
+    skos:notation "Notebook" ;
+    skos:definition "Imaging Plaza Application Category Enumeration value 'Notebook'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Notebook>, <https://w3id.org/rete/imaging-plaza#Notebook> .
+
+imagingPlaza:Plugin a imagingPlaza:ApplicationCategoryEnum, skos:Concept ;
+    skos:prefLabel "Plugin"@en ;
+    skos:notation "Plugin" ;
+    skos:definition "Imaging Plaza Application Category Enumeration value 'Plugin'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Plugin>, <https://w3id.org/rete/imaging-plaza#Plugin> ;
+    skos:closeMatch pulse:Software .
+
+imagingPlaza:WebApp a imagingPlaza:ApplicationCategoryEnum, skos:Concept ;
+    skos:prefLabel "Web app"@en ;
+    skos:notation "Web app" ;
+    skos:definition "Imaging Plaza Application Category Enumeration value 'Web app'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#WebApp>, <https://w3id.org/rete/imaging-plaza#WebApp> ;
+    skos:closeMatch pulse:Software .
+
+imagingPlaza:ComputerLanguageEnum a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Computer Language Enumeration"@en ;
+    skos:definition "Enumeration class for computer languages"@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ComputerLanguageEnum>, <https://w3id.org/rete/imaging-plaza#ComputerLanguageEnum> .
+
+imagingPlaza:Bash a imagingPlaza:ComputerLanguageEnum, skos:Concept ;
+    skos:prefLabel "bash"@en ;
+    skos:notation "bash" ;
+    skos:definition "Imaging Plaza Computer Language Enumeration value 'bash'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Bash>, <https://w3id.org/rete/imaging-plaza#Bash> .
+
+imagingPlaza:C a imagingPlaza:ComputerLanguageEnum, skos:Concept ;
+    skos:prefLabel "C"@en ;
+    skos:notation "C" ;
+    skos:definition "Imaging Plaza Computer Language Enumeration value 'C'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#C>, <https://w3id.org/rete/imaging-plaza#C> .
+
+imagingPlaza:Cplusplus a imagingPlaza:ComputerLanguageEnum, skos:Concept ;
+    skos:prefLabel "C++"@en ;
+    skos:notation "C++" ;
+    skos:definition "Imaging Plaza Computer Language Enumeration value 'C++'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Cplusplus>, <https://w3id.org/rete/imaging-plaza#Cplusplus> .
+
+imagingPlaza:Csharp a imagingPlaza:ComputerLanguageEnum, skos:Concept ;
+    skos:prefLabel "C#"@en ;
+    skos:notation "C#" ;
+    skos:definition "Imaging Plaza Computer Language Enumeration value 'C#'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Csharp>, <https://w3id.org/rete/imaging-plaza#Csharp> .
+
+imagingPlaza:GoLang a imagingPlaza:ComputerLanguageEnum, skos:Concept ;
+    skos:prefLabel "GoLang"@en ;
+    skos:notation "GoLang" ;
+    skos:definition "Imaging Plaza Computer Language Enumeration value 'GoLang'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#GoLang>, <https://w3id.org/rete/imaging-plaza#GoLang> .
+
+imagingPlaza:Java a imagingPlaza:ComputerLanguageEnum, skos:Concept ;
+    skos:prefLabel "Java"@en ;
+    skos:notation "Java" ;
+    skos:definition "Imaging Plaza Computer Language Enumeration value 'Java'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Java>, <https://w3id.org/rete/imaging-plaza#Java> .
+
+imagingPlaza:JavaScript a imagingPlaza:ComputerLanguageEnum, skos:Concept ;
+    skos:prefLabel "JavaScript"@en ;
+    skos:notation "JavaScript" ;
+    skos:definition "Imaging Plaza Computer Language Enumeration value 'JavaScript'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#JavaScript>, <https://w3id.org/rete/imaging-plaza#JavaScript> .
+
+imagingPlaza:MatLab a imagingPlaza:ComputerLanguageEnum, skos:Concept ;
+    skos:prefLabel "MATLAB"@en ;
+    skos:notation "MATLAB" ;
+    skos:definition "Imaging Plaza Computer Language Enumeration value 'MATLAB'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#MatLab>, <https://w3id.org/rete/imaging-plaza#MatLab> .
+
+imagingPlaza:Python a imagingPlaza:ComputerLanguageEnum, skos:Concept ;
+    skos:prefLabel "Python"@en ;
+    skos:notation "Python" ;
+    skos:definition "Imaging Plaza Computer Language Enumeration value 'Python'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Python>, <https://w3id.org/rete/imaging-plaza#Python> .
+
+imagingPlaza:R a imagingPlaza:ComputerLanguageEnum, skos:Concept ;
+    skos:prefLabel "R"@en ;
+    skos:notation "R" ;
+    skos:definition "Imaging Plaza Computer Language Enumeration value 'R'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#R>, <https://w3id.org/rete/imaging-plaza#R> .
+
+imagingPlaza:Rust a imagingPlaza:ComputerLanguageEnum, skos:Concept ;
+    skos:prefLabel "Rust"@en ;
+    skos:notation "Rust" ;
+    skos:definition "Imaging Plaza Computer Language Enumeration value 'Rust'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Rust>, <https://w3id.org/rete/imaging-plaza#Rust> .
+
+imagingPlaza:Scala a imagingPlaza:ComputerLanguageEnum, skos:Concept ;
+    skos:prefLabel "Scala"@en ;
+    skos:notation "Scala" ;
+    skos:definition "Imaging Plaza Computer Language Enumeration value 'Scala'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Scala>, <https://w3id.org/rete/imaging-plaza#Scala> .
+
+imagingPlaza:Shell a imagingPlaza:ComputerLanguageEnum, skos:Concept ;
+    skos:prefLabel "shell"@en ;
+    skos:notation "shell" ;
+    skos:definition "Imaging Plaza Computer Language Enumeration value 'shell'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Shell>, <https://w3id.org/rete/imaging-plaza#Shell> .
+
+imagingPlaza:DatasetFormatEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Dataset Format Enumeration"@en ;
+    skos:definition "Enumeration class for dataset formats"@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#DatasetFormatEnumeration>, <https://w3id.org/rete/imaging-plaza#DatasetFormatEnumeration> .
+
+imagingPlaza:CSV_TSV a imagingPlaza:DatasetFormatEnumeration, skos:Concept ;
+    skos:prefLabel "CSV/TSV (Tabular Data)"@en ;
+    skos:notation "CSV/TSV (Tabular Data)" ;
+    skos:definition "Imaging Plaza Dataset Format Enumeration value 'CSV/TSV (Tabular Data)'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#CSV_TSV>, <https://w3id.org/rete/imaging-plaza#CSV_TSV> .
+
+imagingPlaza:DICOM a imagingPlaza:DatasetFormatEnumeration, skos:Concept ;
+    skos:prefLabel "DICOM (Medical Imaging Format)"@en ;
+    skos:notation "DICOM (Medical Imaging Format)" ;
+    skos:definition "Imaging Plaza Dataset Format Enumeration value 'DICOM (Medical Imaging Format)'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#DICOM>, <https://w3id.org/rete/imaging-plaza#DICOM> .
+
+imagingPlaza:HDF5 a imagingPlaza:DatasetFormatEnumeration, skos:Concept ;
+    skos:prefLabel "HDF5 (Hierarchical Data Format)"@en ;
+    skos:notation "HDF5 (Hierarchical Data Format)" ;
+    skos:definition "Imaging Plaza Dataset Format Enumeration value 'HDF5 (Hierarchical Data Format)'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#HDF5>, <https://w3id.org/rete/imaging-plaza#HDF5> .
+
+imagingPlaza:JPEG_PNG_TIFF a imagingPlaza:DatasetFormatEnumeration, skos:Concept ;
+    skos:prefLabel "JPEG/PNG/TIFF (Standard Image Formats)"@en ;
+    skos:notation "JPEG/PNG/TIFF (Standard Image Formats)" ;
+    skos:definition "Imaging Plaza Dataset Format Enumeration value 'JPEG/PNG/TIFF (Standard Image Formats)'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#JPEG_PNG_TIFF>, <https://w3id.org/rete/imaging-plaza#JPEG_PNG_TIFF> .
+
+imagingPlaza:JSON_XML a imagingPlaza:DatasetFormatEnumeration, skos:Concept ;
+    skos:prefLabel "JSON/XML (Structured Data Formats)"@en ;
+    skos:notation "JSON/XML (Structured Data Formats)" ;
+    skos:definition "Imaging Plaza Dataset Format Enumeration value 'JSON/XML (Structured Data Formats)'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#JSON_XML>, <https://w3id.org/rete/imaging-plaza#JSON_XML> .
+
+imagingPlaza:MINC a imagingPlaza:DatasetFormatEnumeration, skos:Concept ;
+    skos:prefLabel "MINC (Medical Imaging NetCDF)"@en ;
+    skos:notation "MINC (Medical Imaging NetCDF)" ;
+    skos:definition "Imaging Plaza Dataset Format Enumeration value 'MINC (Medical Imaging NetCDF)'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#MINC>, <https://w3id.org/rete/imaging-plaza#MINC> .
+
+imagingPlaza:NIfTI a imagingPlaza:DatasetFormatEnumeration, skos:Concept ;
+    skos:prefLabel "NIfTI (Neuroimaging Informatics Technology Initiative)"@en ;
+    skos:notation "NIfTI (Neuroimaging Informatics Technology Initiative)" ;
+    skos:definition "Imaging Plaza Dataset Format Enumeration value 'NIfTI (Neuroimaging Informatics Technology Initiative)'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#NIfTI>, <https://w3id.org/rete/imaging-plaza#NIfTI> .
+
+imagingPlaza:NRRD a imagingPlaza:DatasetFormatEnumeration, skos:Concept ;
+    skos:prefLabel "NRRD (Nearly Raw Raster Data)"@en ;
+    skos:notation "NRRD (Nearly Raw Raster Data)" ;
+    skos:definition "Imaging Plaza Dataset Format Enumeration value 'NRRD (Nearly Raw Raster Data)'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#NRRD>, <https://w3id.org/rete/imaging-plaza#NRRD> .
+
+imagingPlaza:OtherDatasetFormat a imagingPlaza:DatasetFormatEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ;
+    skos:notation "Other" ;
+    skos:definition "Imaging Plaza Dataset Format Enumeration value 'Other'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#OtherDatasetFormat>, <https://w3id.org/rete/imaging-plaza#OtherDatasetFormat> .
+
+imagingPlaza:Parquet a imagingPlaza:DatasetFormatEnumeration, skos:Concept ;
+    skos:prefLabel "Parquet"@en ;
+    skos:notation "Parquet" ;
+    skos:definition "Imaging Plaza Dataset Format Enumeration value 'Parquet'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Parquet>, <https://w3id.org/rete/imaging-plaza#Parquet> .
+
+imagingPlaza:RAW a imagingPlaza:DatasetFormatEnumeration, skos:Concept ;
+    skos:prefLabel "RAW (Unprocessed Binary Data)"@en ;
+    skos:notation "RAW (Unprocessed Binary Data)" ;
+    skos:definition "Imaging Plaza Dataset Format Enumeration value 'RAW (Unprocessed Binary Data)'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#RAW>, <https://w3id.org/rete/imaging-plaza#RAW> .
+
+imagingPlaza:FeatureEnum a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Feature Enumeration"@en ;
+    skos:definition "Enumeration class for software features"@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#FeatureEnum>, <https://w3id.org/rete/imaging-plaza#FeatureEnum> .
+
+imagingPlaza:Annotation a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Annotation"@en ;
+    skos:notation "Annotation" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Annotation'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Annotation>, <https://w3id.org/rete/imaging-plaza#Annotation> .
+
+imagingPlaza:Classification a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Classification"@en ;
+    skos:notation "Classification" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Classification'."@en ;
+    skos:broader imagingPlaza:Segmentation ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Classification>, <https://w3id.org/rete/imaging-plaza#Classification> .
+
+imagingPlaza:Clustering a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Clustering"@en ;
+    skos:notation "Clustering" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Clustering'."@en ;
+    skos:broader imagingPlaza:Segmentation ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Clustering>, <https://w3id.org/rete/imaging-plaza#Clustering> .
+
+imagingPlaza:CurvatureEstimation a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Curvature estimation"@en ;
+    skos:notation "Curvature estimation" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Curvature estimation'."@en ;
+    skos:broader imagingPlaza:SceneReconstruction ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#CurvatureEstimation>, <https://w3id.org/rete/imaging-plaza#CurvatureEstimation> .
+
+imagingPlaza:Deblurring a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Deblurring"@en ;
+    skos:notation "Deblurring" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Deblurring'."@en ;
+    skos:broader imagingPlaza:Denoising ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Deblurring>, <https://w3id.org/rete/imaging-plaza#Deblurring> .
+
+imagingPlaza:Deconvolution a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Deconvolution"@en ;
+    skos:notation "Deconvolution" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Deconvolution'."@en ;
+    skos:broader imagingPlaza:Denoising ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Deconvolution>, <https://w3id.org/rete/imaging-plaza#Deconvolution> .
+
+imagingPlaza:Denoising a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Denoising"@en ;
+    skos:notation "Denoising" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Denoising'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Denoising>, <https://w3id.org/rete/imaging-plaza#Denoising> .
+
+imagingPlaza:DepthEstimation a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Depth estimation"@en ;
+    skos:notation "Depth estimation" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Depth estimation'."@en ;
+    skos:broader imagingPlaza:SceneReconstruction ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#DepthEstimation>, <https://w3id.org/rete/imaging-plaza#DepthEstimation> .
+
+imagingPlaza:DigitalImageCorrelation a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Digital image correlation"@en ;
+    skos:notation "Digital image correlation" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Digital image correlation'."@en ;
+    skos:broader imagingPlaza:OpticalFlow ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#DigitalImageCorrelation>, <https://w3id.org/rete/imaging-plaza#DigitalImageCorrelation> .
+
+imagingPlaza:DimensionalityReduction a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Dimensionality reduction"@en ;
+    skos:notation "Dimensionality reduction" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Dimensionality reduction'."@en ;
+    skos:broader imagingPlaza:FeatureExtraction ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#DimensionalityReduction>, <https://w3id.org/rete/imaging-plaza#DimensionalityReduction> .
+
+imagingPlaza:DirectionalImageAnalysis a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Directional image analysis"@en ;
+    skos:notation "Directional image analysis" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Directional image analysis'."@en ;
+    skos:broader imagingPlaza:FeatureExtraction ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#DirectionalImageAnalysis>, <https://w3id.org/rete/imaging-plaza#DirectionalImageAnalysis> .
+
+imagingPlaza:DistributionMeasurements a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Distribution measurements"@en ;
+    skos:notation "Distribution measurements" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Distribution measurements'."@en ;
+    skos:broader imagingPlaza:StatisticsMeasurement ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#DistributionMeasurements>, <https://w3id.org/rete/imaging-plaza#DistributionMeasurements> .
+
+imagingPlaza:Drawing a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Drawing"@en ;
+    skos:notation "Drawing" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Drawing'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Drawing>, <https://w3id.org/rete/imaging-plaza#Drawing> .
+
+imagingPlaza:DriftCorrection a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Drift correction"@en ;
+    skos:notation "Drift correction" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Drift correction'."@en ;
+    skos:broader imagingPlaza:OpticalFlow ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#DriftCorrection>, <https://w3id.org/rete/imaging-plaza#DriftCorrection> .
+
+imagingPlaza:FeatureDetection a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Feature detection"@en ;
+    skos:notation "Feature detection" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Feature detection'."@en ;
+    skos:broader imagingPlaza:MorphologicalAnalysis ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#FeatureDetection>, <https://w3id.org/rete/imaging-plaza#FeatureDetection> .
+
+imagingPlaza:FeatureExtraction a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Feature extraction"@en ;
+    skos:notation "Feature extraction" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Feature extraction'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#FeatureExtraction>, <https://w3id.org/rete/imaging-plaza#FeatureExtraction> .
+
+imagingPlaza:Filtering a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Filtering"@en ;
+    skos:notation "Filtering" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Filtering'."@en ;
+    skos:broader imagingPlaza:Preprocessing ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Filtering>, <https://w3id.org/rete/imaging-plaza#Filtering> .
+
+imagingPlaza:Grouping a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Grouping"@en ;
+    skos:notation "Grouping" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Grouping'."@en ;
+    skos:broader imagingPlaza:Segmentation ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Grouping>, <https://w3id.org/rete/imaging-plaza#Grouping> .
+
+imagingPlaza:ImageEnhancement a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Image enhancement"@en ;
+    skos:notation "Image enhancement" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Image enhancement'."@en ;
+    skos:broader imagingPlaza:Drawing ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ImageEnhancement>, <https://w3id.org/rete/imaging-plaza#ImageEnhancement> .
+
+imagingPlaza:ImageQualityAssessment a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Image quality assessment"@en ;
+    skos:notation "Image quality assessment" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Image quality assessment'."@en ;
+    skos:broader imagingPlaza:StatisticsMeasurement ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ImageQualityAssessment>, <https://w3id.org/rete/imaging-plaza#ImageQualityAssessment> .
+
+imagingPlaza:ImageSimplification a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Image simplification"@en ;
+    skos:notation "Image simplification" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Image simplification'."@en ;
+    skos:broader imagingPlaza:Preprocessing ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ImageSimplification>, <https://w3id.org/rete/imaging-plaza#ImageSimplification> .
+
+imagingPlaza:InstanceSegmentation a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Instance segmentation"@en ;
+    skos:notation "Instance segmentation" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Instance segmentation'."@en ;
+    skos:broader imagingPlaza:Segmentation ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#InstanceSegmentation>, <https://w3id.org/rete/imaging-plaza#InstanceSegmentation> .
+
+imagingPlaza:Labelling a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Labelling"@en ;
+    skos:notation "Labelling" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Labelling'."@en ;
+    skos:broader imagingPlaza:Annotation ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Labelling>, <https://w3id.org/rete/imaging-plaza#Labelling> .
+
+imagingPlaza:MeshGeneration a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Mesh generation"@en ;
+    skos:notation "Mesh generation" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Mesh generation'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#MeshGeneration>, <https://w3id.org/rete/imaging-plaza#MeshGeneration> .
+
+imagingPlaza:ModelGeneration3d a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "3d model generation"@en ;
+    skos:notation "3d model generation" ;
+    skos:definition "Imaging Plaza Feature Enumeration value '3d model generation'."@en ;
+    skos:broader imagingPlaza:SceneReconstruction ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ModelGeneration3d>, <https://w3id.org/rete/imaging-plaza#ModelGeneration3d> .
+
+imagingPlaza:Modelling a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Modelling"@en ;
+    skos:notation "Modelling" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Modelling'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Modelling>, <https://w3id.org/rete/imaging-plaza#Modelling> .
+
+imagingPlaza:MorphologicalAnalysis a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Morphological analysis"@en ;
+    skos:notation "Morphological analysis" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Morphological analysis'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#MorphologicalAnalysis>, <https://w3id.org/rete/imaging-plaza#MorphologicalAnalysis> .
+
+imagingPlaza:MorphologicalReconstruction a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Morphological reconstruction"@en ;
+    skos:notation "Morphological reconstruction" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Morphological reconstruction'."@en ;
+    skos:broader imagingPlaza:SceneReconstruction ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#MorphologicalReconstruction>, <https://w3id.org/rete/imaging-plaza#MorphologicalReconstruction> .
+
+imagingPlaza:MotionEstimation a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Motion estimation"@en ;
+    skos:notation "Motion estimation" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Motion estimation'."@en ;
+    skos:broader imagingPlaza:OpticalFlow ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#MotionEstimation>, <https://w3id.org/rete/imaging-plaza#MotionEstimation> .
+
+imagingPlaza:ObjectDetection a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Object detection"@en ;
+    skos:notation "Object detection" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Object detection'."@en ;
+    skos:broader imagingPlaza:Segmentation ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ObjectDetection>, <https://w3id.org/rete/imaging-plaza#ObjectDetection> .
+
+imagingPlaza:ObjectRecognition a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Object recognition"@en ;
+    skos:notation "Object recognition" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Object recognition'."@en ;
+    skos:broader imagingPlaza:Segmentation ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ObjectRecognition>, <https://w3id.org/rete/imaging-plaza#ObjectRecognition> .
+
+imagingPlaza:OpticalFlow a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Optical flow"@en ;
+    skos:notation "Optical flow" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Optical flow'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#OpticalFlow>, <https://w3id.org/rete/imaging-plaza#OpticalFlow> .
+
+imagingPlaza:OrientationAnalysis a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Orientation analysis"@en ;
+    skos:notation "Orientation analysis" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Orientation analysis'."@en ;
+    skos:broader imagingPlaza:PoseEstimation ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#OrientationAnalysis>, <https://w3id.org/rete/imaging-plaza#OrientationAnalysis> .
+
+imagingPlaza:PatternRecognition a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Pattern recognition"@en ;
+    skos:notation "Pattern recognition" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Pattern recognition'."@en ;
+    skos:broader imagingPlaza:Segmentation ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#PatternRecognition>, <https://w3id.org/rete/imaging-plaza#PatternRecognition> .
+
+imagingPlaza:PixelClassification a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Pixel classification"@en ;
+    skos:notation "Pixel classification" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Pixel classification'."@en ;
+    skos:broader imagingPlaza:Segmentation ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#PixelClassification>, <https://w3id.org/rete/imaging-plaza#PixelClassification> .
+
+imagingPlaza:PoseDetection a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Pose detection"@en ;
+    skos:notation "Pose detection" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Pose detection'."@en ;
+    skos:broader imagingPlaza:PoseEstimation ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#PoseDetection>, <https://w3id.org/rete/imaging-plaza#PoseDetection> .
+
+imagingPlaza:PoseEstimation a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Pose estimation"@en ;
+    skos:notation "Pose estimation" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Pose estimation'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#PoseEstimation>, <https://w3id.org/rete/imaging-plaza#PoseEstimation> .
+
+imagingPlaza:PoseInformation a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Pose information"@en ;
+    skos:notation "Pose information" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Pose information'."@en ;
+    skos:broader imagingPlaza:PoseEstimation ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#PoseInformation>, <https://w3id.org/rete/imaging-plaza#PoseInformation> .
+
+imagingPlaza:Preprocessing a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Preprocessing"@en ;
+    skos:notation "Preprocessing" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Preprocessing'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Preprocessing>, <https://w3id.org/rete/imaging-plaza#Preprocessing> .
+
+imagingPlaza:QualityMetricMeasurement a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Quality metric measurement"@en ;
+    skos:notation "Quality metric measurement" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Quality metric measurement'."@en ;
+    skos:broader imagingPlaza:StatisticsMeasurement ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#QualityMetricMeasurement>, <https://w3id.org/rete/imaging-plaza#QualityMetricMeasurement> .
+
+imagingPlaza:Reconstruction3d a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "3d reconstruction"@en ;
+    skos:notation "3d reconstruction" ;
+    skos:definition "Imaging Plaza Feature Enumeration value '3d reconstruction'."@en ;
+    skos:broader imagingPlaza:SceneReconstruction ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Reconstruction3d>, <https://w3id.org/rete/imaging-plaza#Reconstruction3d> .
+
+imagingPlaza:Registration a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Registration"@en ;
+    skos:notation "Registration" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Registration'."@en ;
+    skos:broader imagingPlaza:OpticalFlow ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Registration>, <https://w3id.org/rete/imaging-plaza#Registration> .
+
+imagingPlaza:Rendering a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Rendering"@en ;
+    skos:notation "Rendering" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Rendering'."@en ;
+    skos:broader imagingPlaza:Drawing ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Rendering>, <https://w3id.org/rete/imaging-plaza#Rendering> .
+
+imagingPlaza:SceneReconstruction a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Scene reconstruction"@en ;
+    skos:notation "Scene reconstruction" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Scene reconstruction'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#SceneReconstruction>, <https://w3id.org/rete/imaging-plaza#SceneReconstruction> .
+
+imagingPlaza:Segmentation a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Segmentation"@en ;
+    skos:notation "Segmentation" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Segmentation'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Segmentation>, <https://w3id.org/rete/imaging-plaza#Segmentation> .
+
+imagingPlaza:ShadingEstimation a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Shading estimation"@en ;
+    skos:notation "Shading estimation" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Shading estimation'."@en ;
+    skos:broader imagingPlaza:SceneReconstruction ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ShadingEstimation>, <https://w3id.org/rete/imaging-plaza#ShadingEstimation> .
+
+imagingPlaza:Simulation a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Simulation"@en ;
+    skos:notation "Simulation" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Simulation'."@en ;
+    skos:broader imagingPlaza:Modelling ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Simulation>, <https://w3id.org/rete/imaging-plaza#Simulation> .
+
+imagingPlaza:Smoothing a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Smoothing"@en ;
+    skos:notation "Smoothing" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Smoothing'."@en ;
+    skos:broader imagingPlaza:Denoising ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Smoothing>, <https://w3id.org/rete/imaging-plaza#Smoothing> .
+
+imagingPlaza:StatisticsMeasurement a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Statistics measurement"@en ;
+    skos:notation "Statistics measurement" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Statistics measurement'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#StatisticsMeasurement>, <https://w3id.org/rete/imaging-plaza#StatisticsMeasurement> .
+
+imagingPlaza:Stitching a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Stitching"@en ;
+    skos:notation "Stitching" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Stitching'."@en ;
+    skos:broader imagingPlaza:OpticalFlow ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Stitching>, <https://w3id.org/rete/imaging-plaza#Stitching> .
+
+imagingPlaza:SurfaceParameterisation a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Surface parameterisation"@en ;
+    skos:notation "Surface parameterisation" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Surface parameterisation'."@en ;
+    skos:broader imagingPlaza:MeshGeneration ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#SurfaceParameterisation>, <https://w3id.org/rete/imaging-plaza#SurfaceParameterisation> .
+
+imagingPlaza:TemplateMatching a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Template matching"@en ;
+    skos:notation "Template matching" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Template matching'."@en ;
+    skos:broader imagingPlaza:Segmentation ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#TemplateMatching>, <https://w3id.org/rete/imaging-plaza#TemplateMatching> .
+
+imagingPlaza:Tracking a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Tracking"@en ;
+    skos:notation "Tracking" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Tracking'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Tracking>, <https://w3id.org/rete/imaging-plaza#Tracking> .
+
+imagingPlaza:VisualQuestionAnswering a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Visual question answering"@en ;
+    skos:notation "Visual question answering" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Visual question answering'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#VisualQuestionAnswering>, <https://w3id.org/rete/imaging-plaza#VisualQuestionAnswering> .
+
+imagingPlaza:Visualization a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Visualization"@en ;
+    skos:notation "Visualization" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Visualization'."@en ;
+    skos:broader imagingPlaza:Drawing ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Visualization>, <https://w3id.org/rete/imaging-plaza#Visualization> .
+
+imagingPlaza:Voxelization a imagingPlaza:FeatureEnum, skos:Concept ;
+    skos:prefLabel "Voxelization"@en ;
+    skos:notation "Voxelization" ;
+    skos:definition "Imaging Plaza Feature Enumeration value 'Voxelization'."@en ;
+    skos:broader imagingPlaza:MeshGeneration ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Voxelization>, <https://w3id.org/rete/imaging-plaza#Voxelization> .
+
+imagingPlaza:HostTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Host Type Enumeration"@en ;
+    skos:definition "Enumeration class for host type"@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#HostTypeEnumeration>, <https://w3id.org/rete/imaging-plaza#HostTypeEnumeration> .
+
+imagingPlaza:GoogleColab a imagingPlaza:HostTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Google Colab"@en ;
+    skos:notation "google-colab" ;
+    skos:definition "Imaging Plaza Host Type Enumeration value 'Google Colab'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#GoogleColab>, <https://w3id.org/rete/imaging-plaza#GoogleColab> .
+
+imagingPlaza:OtherHostType a imagingPlaza:HostTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ;
+    skos:notation "other" ;
+    skos:definition "Imaging Plaza Host Type Enumeration value 'Other'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#OtherHostType>, <https://w3id.org/rete/imaging-plaza#OtherHostType> .
+
+imagingPlaza:PlazaGradioApplication a imagingPlaza:HostTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Plaza Gradio Application"@en ;
+    skos:notation "plaza-gradio-application" ;
+    skos:definition "Imaging Plaza Host Type Enumeration value 'Plaza Gradio Application'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#PlazaGradioApplication>, <https://w3id.org/rete/imaging-plaza#PlazaGradioApplication> ;
+    skos:closeMatch pulse:Gradio .
+
+imagingPlaza:RenkuProject a imagingPlaza:HostTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Renku Project"@en ;
+    skos:notation "renku-project" ;
+    skos:definition "Imaging Plaza Host Type Enumeration value 'Renku Project'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#RenkuProject>, <https://w3id.org/rete/imaging-plaza#RenkuProject> .
+
+imagingPlaza:Wasm a imagingPlaza:HostTypeEnumeration, skos:Concept ;
+    skos:prefLabel "WebAssembly"@en ;
+    skos:notation "wasm" ;
+    skos:definition "Imaging Plaza Host Type Enumeration value 'WebAssembly'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Wasm>, <https://w3id.org/rete/imaging-plaza#Wasm> .
+
+imagingPlaza:ImageObjectTagEnum a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Image Object Tag Enumeration"@en ;
+    skos:definition "Enumeration class for image object tag"@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ImageObjectTagEnum>, <https://w3id.org/rete/imaging-plaza#ImageObjectTagEnum> .
+
+imagingPlaza:AfterImage a imagingPlaza:ImageObjectTagEnum, skos:Concept ;
+    skos:prefLabel "after image"@en ;
+    skos:notation "after image" ;
+    skos:definition "Imaging Plaza Image Object Tag Enumeration value 'after image'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#AfterImage>, <https://w3id.org/rete/imaging-plaza#AfterImage> .
+
+imagingPlaza:AnimatedImage a imagingPlaza:ImageObjectTagEnum, skos:Concept ;
+    skos:prefLabel "animated image"@en ;
+    skos:notation "animated image" ;
+    skos:definition "Imaging Plaza Image Object Tag Enumeration value 'animated image'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#AnimatedImage>, <https://w3id.org/rete/imaging-plaza#AnimatedImage> .
+
+imagingPlaza:BeforeImage a imagingPlaza:ImageObjectTagEnum, skos:Concept ;
+    skos:prefLabel "before image"@en ;
+    skos:notation "before image" ;
+    skos:definition "Imaging Plaza Image Object Tag Enumeration value 'before image'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#BeforeImage>, <https://w3id.org/rete/imaging-plaza#BeforeImage> .
+
+imagingPlaza:IllustrativeImage a imagingPlaza:ImageObjectTagEnum, skos:Concept ;
+    skos:prefLabel "illustrative image"@en ;
+    skos:notation "illustrative image" ;
+    skos:definition "Imaging Plaza Image Object Tag Enumeration value 'illustrative image'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#IllustrativeImage>, <https://w3id.org/rete/imaging-plaza#IllustrativeImage> .
+
+imagingPlaza:Logo a imagingPlaza:ImageObjectTagEnum, skos:Concept ;
+    skos:prefLabel "logo"@en ;
+    skos:notation "logo" ;
+    skos:definition "Imaging Plaza Image Object Tag Enumeration value 'logo'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Logo>, <https://w3id.org/rete/imaging-plaza#Logo> .
+
+imagingPlaza:ImagingModalityEnum a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Imaging Modality Enumeration"@en ;
+    skos:definition "Enumeration class for imaging modality"@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ImagingModalityEnum>, <https://w3id.org/rete/imaging-plaza#ImagingModalityEnum> ;
+    skos:closeMatch pulse:ModalityEnumeration .
+
+imagingPlaza:Any a imagingPlaza:ImagingModalityEnum, skos:Concept ;
+    skos:prefLabel "Any"@en ;
+    skos:notation "Any" ;
+    skos:definition "Imaging Plaza Imaging Modality Enumeration value 'Any'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Any>, <https://w3id.org/rete/imaging-plaza#Any> .
+
+imagingPlaza:CAT a imagingPlaza:ImagingModalityEnum, skos:Concept ;
+    skos:prefLabel "CAT"@en ;
+    skos:notation "CAT" ;
+    skos:definition "Imaging Plaza Imaging Modality Enumeration value 'CAT'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#CAT>, <https://w3id.org/rete/imaging-plaza#CAT> ;
+    skos:closeMatch pulse:ImageModality .
+
+imagingPlaza:MRI a imagingPlaza:ImagingModalityEnum, skos:Concept ;
+    skos:prefLabel "MRI"@en ;
+    skos:notation "MRI" ;
+    skos:definition "Imaging Plaza Imaging Modality Enumeration value 'MRI'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#MRI>, <https://w3id.org/rete/imaging-plaza#MRI> ;
+    skos:closeMatch pulse:ImageModality .
+
+imagingPlaza:XRay a imagingPlaza:ImagingModalityEnum, skos:Concept ;
+    skos:prefLabel "X-ray"@en ;
+    skos:notation "X-ray" ;
+    skos:definition "Imaging Plaza Imaging Modality Enumeration value 'X-ray'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#XRay>, <https://w3id.org/rete/imaging-plaza#XRay> ;
+    skos:closeMatch pulse:ImageModality .
+
+imagingPlaza:IsPluginModuleOfEnum a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Plugin Module Enumeration"@en ;
+    skos:definition "Enumeration class for plugin module"@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#IsPluginModuleOfEnum>, <https://w3id.org/rete/imaging-plaza#IsPluginModuleOfEnum> .
+
+imagingPlaza:Fiji a imagingPlaza:IsPluginModuleOfEnum, skos:Concept ;
+    skos:prefLabel "Fiji"@en ;
+    skos:notation "Fiji" ;
+    skos:definition "Imaging Plaza Plugin Module Enumeration value 'Fiji'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Fiji>, <https://w3id.org/rete/imaging-plaza#Fiji> .
+
+imagingPlaza:Icy a imagingPlaza:IsPluginModuleOfEnum, skos:Concept ;
+    skos:prefLabel "icy"@en ;
+    skos:notation "icy" ;
+    skos:definition "Imaging Plaza Plugin Module Enumeration value 'icy'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Icy>, <https://w3id.org/rete/imaging-plaza#Icy> .
+
+imagingPlaza:Napari a imagingPlaza:IsPluginModuleOfEnum, skos:Concept ;
+    skos:prefLabel "napari"@en ;
+    skos:notation "napari" ;
+    skos:definition "Imaging Plaza Plugin Module Enumeration value 'napari'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Napari>, <https://w3id.org/rete/imaging-plaza#Napari> .
+
+imagingPlaza:NonePluginModule a imagingPlaza:IsPluginModuleOfEnum, skos:Concept ;
+    skos:prefLabel "None"@en ;
+    skos:notation "None" ;
+    skos:definition "Imaging Plaza Plugin Module Enumeration value 'None'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#NonePluginModule>, <https://w3id.org/rete/imaging-plaza#NonePluginModule> .
+
+imagingPlaza:OMERO a imagingPlaza:IsPluginModuleOfEnum, skos:Concept ;
+    skos:prefLabel "OMERO"@en ;
+    skos:notation "OMERO" ;
+    skos:definition "Imaging Plaza Plugin Module Enumeration value 'OMERO'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#OMERO>, <https://w3id.org/rete/imaging-plaza#OMERO> .
+
+imagingPlaza:Pyxu a imagingPlaza:IsPluginModuleOfEnum, skos:Concept ;
+    skos:prefLabel "pyxu"@en ;
+    skos:notation "pyxu" ;
+    skos:definition "Imaging Plaza Plugin Module Enumeration value 'pyxu'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Pyxu>, <https://w3id.org/rete/imaging-plaza#Pyxu> .
+
+imagingPlaza:QuPath a imagingPlaza:IsPluginModuleOfEnum, skos:Concept ;
+    skos:prefLabel "qupath"@en ;
+    skos:notation "qupath" ;
+    skos:definition "Imaging Plaza Plugin Module Enumeration value 'qupath'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#QuPath>, <https://w3id.org/rete/imaging-plaza#QuPath> .
+
+imagingPlaza:OperatingSystemEnum a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Operating System Enumeration"@en ;
+    skos:definition "Enumeration class for operating system"@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#OperatingSystemEnum>, <https://w3id.org/rete/imaging-plaza#OperatingSystemEnum> .
+
+imagingPlaza:Linux a imagingPlaza:OperatingSystemEnum, skos:Concept ;
+    skos:prefLabel "Linux"@en ;
+    skos:notation "Linux" ;
+    skos:definition "Imaging Plaza Operating System Enumeration value 'Linux'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Linux>, <https://w3id.org/rete/imaging-plaza#Linux> .
+
+imagingPlaza:MacOS a imagingPlaza:OperatingSystemEnum, skos:Concept ;
+    skos:prefLabel "MacOS"@en ;
+    skos:notation "MacOS" ;
+    skos:definition "Imaging Plaza Operating System Enumeration value 'MacOS'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#MacOS>, <https://w3id.org/rete/imaging-plaza#MacOS> .
+
+imagingPlaza:OtherOS a imagingPlaza:OperatingSystemEnum, skos:Concept ;
+    skos:prefLabel "Other"@en ;
+    skos:notation "Other" ;
+    skos:definition "Imaging Plaza Operating System Enumeration value 'Other'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#OtherOS>, <https://w3id.org/rete/imaging-plaza#OtherOS> .
+
+imagingPlaza:Windows a imagingPlaza:OperatingSystemEnum, skos:Concept ;
+    skos:prefLabel "Windows"@en ;
+    skos:notation "Windows" ;
+    skos:definition "Imaging Plaza Operating System Enumeration value 'Windows'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Windows>, <https://w3id.org/rete/imaging-plaza#Windows> .
+
+imagingPlaza:ProcessorRequirementsEnum a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Processor Requirements Enumeration"@en ;
+    skos:definition "Enumeration class for processor requirements"@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ProcessorRequirementsEnum>, <https://w3id.org/rete/imaging-plaza#ProcessorRequirementsEnum> .
+
+imagingPlaza:AMD64 a imagingPlaza:ProcessorRequirementsEnum, skos:Concept ;
+    skos:prefLabel "AMD64"@en ;
+    skos:notation "AMD64" ;
+    skos:definition "Imaging Plaza Processor Requirements Enumeration value 'AMD64'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#AMD64>, <https://w3id.org/rete/imaging-plaza#AMD64> .
+
+imagingPlaza:ARM64 a imagingPlaza:ProcessorRequirementsEnum, skos:Concept ;
+    skos:prefLabel "ARM64"@en ;
+    skos:notation "ARM64" ;
+    skos:definition "Imaging Plaza Processor Requirements Enumeration value 'ARM64'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ARM64>, <https://w3id.org/rete/imaging-plaza#ARM64> .
+
+imagingPlaza:NoneProcessorRequirement a imagingPlaza:ProcessorRequirementsEnum, skos:Concept ;
+    skos:prefLabel "None"@en ;
+    skos:notation "None" ;
+    skos:definition "Imaging Plaza Processor Requirements Enumeration value 'None'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#NoneProcessorRequirement>, <https://w3id.org/rete/imaging-plaza#NoneProcessorRequirement> .
+
+imagingPlaza:SoftwareRequirementsEnum a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Software Requirements Enumeration"@en ;
+    skos:definition "Enumeration class for software requirements"@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum>, <https://w3id.org/rete/imaging-plaza#SoftwareRequirementsEnum> .
+
+imagingPlaza:CUDA_10_1 a imagingPlaza:SoftwareRequirementsEnum, skos:Concept ;
+    skos:prefLabel "CUDA 10.1"@en ;
+    skos:notation "CUDA 10.1" ;
+    skos:definition "Imaging Plaza Software Requirements Enumeration value 'CUDA 10.1'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#CUDA_10_1>, <https://w3id.org/rete/imaging-plaza#CUDA_10_1> .
+
+imagingPlaza:CUDA_11_8 a imagingPlaza:SoftwareRequirementsEnum, skos:Concept ;
+    skos:prefLabel "CUDA 11.8"@en ;
+    skos:notation "CUDA 11.8" ;
+    skos:definition "Imaging Plaza Software Requirements Enumeration value 'CUDA 11.8'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#CUDA_11_8>, <https://w3id.org/rete/imaging-plaza#CUDA_11_8> .
+
+imagingPlaza:CUDA_12_1 a imagingPlaza:SoftwareRequirementsEnum, skos:Concept ;
+    skos:prefLabel "CUDA 12.1"@en ;
+    skos:notation "CUDA 12.1" ;
+    skos:definition "Imaging Plaza Software Requirements Enumeration value 'CUDA 12.1'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#CUDA_12_1>, <https://w3id.org/rete/imaging-plaza#CUDA_12_1> .
+
+imagingPlaza:CUDA_9_0 a imagingPlaza:SoftwareRequirementsEnum, skos:Concept ;
+    skos:prefLabel "CUDA 9.0"@en ;
+    skos:notation "CUDA 9.0" ;
+    skos:definition "Imaging Plaza Software Requirements Enumeration value 'CUDA 9.0'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#CUDA_9_0>, <https://w3id.org/rete/imaging-plaza#CUDA_9_0> .
+
+imagingPlaza:NoneSoftwareRequirement a imagingPlaza:SoftwareRequirementsEnum, skos:Concept ;
+    skos:prefLabel "None"@en ;
+    skos:notation "None" ;
+    skos:definition "Imaging Plaza Software Requirements Enumeration value 'None'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#NoneSoftwareRequirement>, <https://w3id.org/rete/imaging-plaza#NoneSoftwareRequirement> .
+
+imagingPlaza:PyTorch_1_13 a imagingPlaza:SoftwareRequirementsEnum, skos:Concept ;
+    skos:prefLabel "PyTorch 1.13"@en ;
+    skos:notation "PyTorch 1.13" ;
+    skos:definition "Imaging Plaza Software Requirements Enumeration value 'PyTorch 1.13'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#PyTorch_1_13>, <https://w3id.org/rete/imaging-plaza#PyTorch_1_13> .
+
+imagingPlaza:PyTorch_2_0 a imagingPlaza:SoftwareRequirementsEnum, skos:Concept ;
+    skos:prefLabel "PyTorch 2.0"@en ;
+    skos:notation "PyTorch 2.0" ;
+    skos:definition "Imaging Plaza Software Requirements Enumeration value 'PyTorch 2.0'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#PyTorch_2_0>, <https://w3id.org/rete/imaging-plaza#PyTorch_2_0> .
+
+imagingPlaza:PyTorch_2_1 a imagingPlaza:SoftwareRequirementsEnum, skos:Concept ;
+    skos:prefLabel "PyTorch 2.1"@en ;
+    skos:notation "PyTorch 2.1" ;
+    skos:definition "Imaging Plaza Software Requirements Enumeration value 'PyTorch 2.1'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#PyTorch_2_1>, <https://w3id.org/rete/imaging-plaza#PyTorch_2_1> .
+
+imagingPlaza:PyTorch_2_2 a imagingPlaza:SoftwareRequirementsEnum, skos:Concept ;
+    skos:prefLabel "PyTorch 2.2"@en ;
+    skos:notation "PyTorch 2.2" ;
+    skos:definition "Imaging Plaza Software Requirements Enumeration value 'PyTorch 2.2'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#PyTorch_2_2>, <https://w3id.org/rete/imaging-plaza#PyTorch_2_2> .
+
+imagingPlaza:Tensorflow_1_4 a imagingPlaza:SoftwareRequirementsEnum, skos:Concept ;
+    skos:prefLabel "Tensorflow 1.4"@en ;
+    skos:notation "Tensorflow 1.4" ;
+    skos:definition "Imaging Plaza Software Requirements Enumeration value 'Tensorflow 1.4'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Tensorflow_1_4>, <https://w3id.org/rete/imaging-plaza#Tensorflow_1_4> .
+
+imagingPlaza:Tensorflow_1_5 a imagingPlaza:SoftwareRequirementsEnum, skos:Concept ;
+    skos:prefLabel "Tensorflow 1.5"@en ;
+    skos:notation "Tensorflow 1.5" ;
+    skos:definition "Imaging Plaza Software Requirements Enumeration value 'Tensorflow 1.5'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Tensorflow_1_5>, <https://w3id.org/rete/imaging-plaza#Tensorflow_1_5> .
+
+imagingPlaza:Tensorflow_1_8 a imagingPlaza:SoftwareRequirementsEnum, skos:Concept ;
+    skos:prefLabel "Tensorflow 1.8"@en ;
+    skos:notation "Tensorflow 1.8" ;
+    skos:definition "Imaging Plaza Software Requirements Enumeration value 'Tensorflow 1.8'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Tensorflow_1_8>, <https://w3id.org/rete/imaging-plaza#Tensorflow_1_8> .
+
+imagingPlaza:Tensorflow_2_0 a imagingPlaza:SoftwareRequirementsEnum, skos:Concept ;
+    skos:prefLabel "Tensorflow 2.0"@en ;
+    skos:notation "Tensorflow 2.0" ;
+    skos:definition "Imaging Plaza Software Requirements Enumeration value 'Tensorflow 2.0'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Tensorflow_2_0>, <https://w3id.org/rete/imaging-plaza#Tensorflow_2_0> .
+
+imagingPlaza:Tensorflow_2_15 a imagingPlaza:SoftwareRequirementsEnum, skos:Concept ;
+    skos:prefLabel "Tensorflow 2.15"@en ;
+    skos:notation "Tensorflow 2.15" ;
+    skos:definition "Imaging Plaza Software Requirements Enumeration value 'Tensorflow 2.15'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Tensorflow_2_15>, <https://w3id.org/rete/imaging-plaza#Tensorflow_2_15> .
+
+imagingPlaza:Tensorflow_2_2 a imagingPlaza:SoftwareRequirementsEnum, skos:Concept ;
+    skos:prefLabel "Tensorflow 2.2"@en ;
+    skos:notation "Tensorflow 2.2" ;
+    skos:definition "Imaging Plaza Software Requirements Enumeration value 'Tensorflow 2.2'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Tensorflow_2_2>, <https://w3id.org/rete/imaging-plaza#Tensorflow_2_2> .
+
+imagingPlaza:Tensorflow_2_4 a imagingPlaza:SoftwareRequirementsEnum, skos:Concept ;
+    skos:prefLabel "Tensorflow 2.4"@en ;
+    skos:notation "Tensorflow 2.4" ;
+    skos:definition "Imaging Plaza Software Requirements Enumeration value 'Tensorflow 2.4'."@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#Tensorflow_2_4>, <https://w3id.org/rete/imaging-plaza#Tensorflow_2_4> .
+
+imagingPlaza:FairLevelEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Imaging Plaza FAIR Level Enumeration"@en ;
+    skos:definition "Rule-inferred FAIR software compliance tiers ('Fair level 1' through 'Fair level 5') on Imaging Plaza."@en .
+
+imagingPlaza:FairLevel1 a imagingPlaza:FairLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Fair level 1"@en ;
+    skos:notation "Fair level 1" ;
+    skos:definition "Imaging Plaza FAIR compliance level 1."@en .
+
+imagingPlaza:FairLevel2 a imagingPlaza:FairLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Fair level 2"@en ;
+    skos:notation "Fair level 2" ;
+    skos:definition "Imaging Plaza FAIR compliance level 2."@en .
+
+imagingPlaza:FairLevel3 a imagingPlaza:FairLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Fair level 3"@en ;
+    skos:notation "Fair level 3" ;
+    skos:definition "Imaging Plaza FAIR compliance level 3."@en .
+
+imagingPlaza:FairLevel4 a imagingPlaza:FairLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Fair level 4"@en ;
+    skos:notation "Fair level 4" ;
+    skos:definition "Imaging Plaza FAIR compliance level 4."@en .
+
+imagingPlaza:FairLevel5 a imagingPlaza:FairLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Fair level 5"@en ;
+    skos:notation "Fair level 5" ;
+    skos:definition "Imaging Plaza FAIR compliance level 5."@en .

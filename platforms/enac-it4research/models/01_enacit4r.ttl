@@ -1,0 +1,431 @@
+@prefix enac:   <https://w3id.org/rete/enac-it4research#> .
+# One prefix per concept scheme: Turtle forbids "/" inside a prefixed local
+# name, and every concept IRI is <https://w3id.org/rete/enac-it4research/{scheme}/{value}>.
+@prefix ecat:   <https://w3id.org/rete/enac-it4research/category/> .
+@prefix etech:  <https://w3id.org/rete/enac-it4research/technology/> .
+@prefix etheme: <https://w3id.org/rete/enac-it4research/theme/> .
+@prefix eplat:  <https://w3id.org/rete/enac-it4research/platform/> .
+@prefix eunit:  <https://w3id.org/rete/enac-it4research/unit/> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix dcat:   <http://www.w3.org/ns/dcat#> .
+@prefix org:    <http://www.w3.org/ns/org#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix schema: <http://schema.org/> .
+@prefix schemas: <https://schema.org/> .
+@prefix pulse:  <https://open-pulse.epfl.ch/ontology#> .
+@prefix ror:    <https://ror.org/> .
+
+# ===========================================================================
+#  EPFL ENAC open-science / ENAC-IT4Research ontology
+#
+#  DESIGN: like its sibling vocabularies (c4dt, oss-benchmark) this ontology is
+#  deliberately mostly ALIGNMENT, not invention. The entities that matter —
+#  code repositories, GitHub/GitLab organizations, people, EPFL — reuse the
+#  *same IRIs* Open Pulse mints, so the graphs merge into one without a
+#  reconciliation step:
+#
+#      repository    <https://github.com/{owner}/{repo}>   schema:SoftwareSourceCode
+#      organization  <https://github.com/{owner}>          org:Organization
+#      person        <https://people.epfl.ch/{id}>         schema:Person
+#      EPFL          <https://ror.org/02s376052>           org:FormalOrganization
+#      dataset       <https://doi.org/10.5281/zenodo.{n}>  schema:Dataset
+#
+#  Only facts with no Open Pulse counterpart — the ENAC unit hierarchy, the
+#  open-science showcase entries, ENAC-IT4Research's own contribution to each
+#  project, the student project offers — are minted in the enac: namespace.
+#
+#  NAMESPACE NOTE: schema.org terms are used in their `http://schema.org/`
+#  form, because that is the form Open Pulse declares, and an IRI that differs
+#  by one character does not join. §7 aligns the https:// twins for consumers
+#  that use those instead.
+#
+#  OWL 2 QL: only rdfs:subClassOf, rdfs:subPropertyOf, rdfs:domain, rdfs:range
+#  and owl:inverseOf are used, so rete's lazy query-rewriting reasoner can
+#  consume this. No transitive, functional or cardinality axioms.
+#
+#  owl:equivalentClass is asserted for documentation but is NOT relied on:
+#  rete's OWL 2 QL rewriter reads rdfs:subClassOf / rdfs:subPropertyOf /
+#  rdfs:domain / rdfs:range / owl:inverseOf only, and equivalence alone was
+#  verified to be a silent no-op. A ≡ B is exactly A ⊑ B plus B ⊑ A, so every
+#  equivalence below is ALSO written as a mutual subsumption pair, which is
+#  sound, QL-legal, and actually fires under --entail.
+# ===========================================================================
+
+<https://w3id.org/rete/enac-it4research#>
+    a owl:Ontology ;
+    dct:title "EPFL ENAC Open Science & ENAC-IT4Research Ontology"@en ;
+    dct:description """Vocabulary for the open research software, open data and
+digital research projects of EPFL's School of Architecture, Civil and
+Environmental Engineering (ENAC), as published on the school's open-science
+pages and by the ENAC-IT4Research group. Aligned with the Open Pulse ontology
+so that EPFL research-software queries span this graph, Open Pulse, the C4DT
+showcase and the OSS GitHub Benchmark."""@en ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    dct:source <https://www.epfl.ch/schools/enac/category/research/enac-it4research/> ;
+    dct:created "2026-07-20"^^xsd:date ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:seeAlso <https://github.com/sdsc-ordes/open-pulse-ontology> ,
+                 <https://www.epfl.ch/schools/enac/about/open-science/open-research-scripts-software/> .
+
+# ---------------------------------------------------------------------------
+#  1. Organizational units
+# ---------------------------------------------------------------------------
+
+enac:Unit a owl:Class ;
+    rdfs:subClassOf org:Organization , org:OrganizationalUnit ;
+    rdfs:label "ENAC Unit"@en ;
+    skos:definition """An organizational unit of the ENAC school: the school
+itself, one of its institutes, a teaching section, or a laboratory."""@en .
+
+enac:School a owl:Class ;
+    rdfs:subClassOf enac:Unit ;
+    rdfs:label "School"@en ;
+    skos:definition "An EPFL school. Here, ENAC itself."@en .
+
+enac:Institute a owl:Class ;
+    rdfs:subClassOf enac:Unit ;
+    rdfs:label "Institute"@en ;
+    skos:definition """One of ENAC's institutes: IA (Architecture and the City),
+IIC (Civil Engineering) and IIE (Environmental Engineering)."""@en .
+
+enac:Section a owl:Class ;
+    rdfs:subClassOf enac:Unit ;
+    rdfs:label "Section"@en ;
+    skos:definition "A teaching section of the school."@en .
+
+enac:Laboratory a owl:Class ;
+    rdfs:subClassOf enac:Unit ;
+    rdfs:label "Laboratory"@en ;
+    skos:definition """A research laboratory or chair of ENAC, identified by its
+short code (LESO-PB, VITA, IBOIS, …)."""@en .
+
+# ---------------------------------------------------------------------------
+#  2. Showcased work
+# ---------------------------------------------------------------------------
+
+enac:Project a owl:Class ;
+    rdfs:subClassOf schema:CreativeWork ;
+    rdfs:label "ENAC Open Science Project"@en ;
+    skos:definition """A project presented on ENAC's open-science pages: an
+open-software, open-data or ENAC-IT4Research showcase entry. One entry
+corresponds to one published page on epfl.ch."""@en .
+
+enac:IT4ResearchProject a owl:Class ;
+    rdfs:subClassOf enac:Project ;
+    rdfs:label "ENAC-IT4Research Project"@en ;
+    skos:definition """A project the ENAC-IT4Research (ENAC-IT4R) group built or
+supported. These carry enac:it4rContribution describing what the group did."""@en .
+
+enac:OpenSoftwareProject a owl:Class ;
+    rdfs:subClassOf enac:Project , schema:SoftwareSourceCode ;
+    rdfs:label "Open Software Project"@en ;
+    skos:definition """A showcase project that ships open software. Typed also
+as schema:SoftwareSourceCode — the Open Pulse repository class — so Open Pulse
+software queries reach ENAC showcase projects."""@en .
+
+enac:OpenDataProject a owl:Class ;
+    rdfs:subClassOf enac:Project ;
+    rdfs:label "Open Data Project"@en ;
+    skos:definition """A showcase project whose primary output is openly
+published data. It is NOT typed as schema:Dataset: the project is the work that
+produces the data, and the data it releases is linked with enac:releasesDataset."""@en .
+
+enac:ResearchSoftware a owl:Class ;
+    rdfs:subClassOf schema:SoftwareApplication , schema:SoftwareSourceCode ;
+    rdfs:label "Research Software"@en ;
+    skos:definition """A named piece of research software or a script listed in
+ENAC's "Open Research Scripts & Software" directory, attributed to a laboratory.
+Typed as both schema:SoftwareApplication (it is a usable tool) and
+schema:SoftwareSourceCode (Open Pulse's class for code), so it is reachable from
+either vocabulary. The location it lives at — a repository, a package index or a
+project homepage — is given by enac:hasRepository or schema:url."""@en .
+
+enac:StudentProject a owl:Class ;
+    rdfs:subClassOf schema:CreativeWork ;
+    rdfs:label "Student Data Project"@en ;
+    skos:definition """A student data-project offer advertised by an ENAC lab
+(semester or master project). These are proposals, not completed work; the page
+that lists them was last updated in 2023 and says so."""@en .
+
+# ---------------------------------------------------------------------------
+#  3. Concept schemes
+# ---------------------------------------------------------------------------
+
+enac:Category a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Publication Category"@en ;
+    skos:definition """A category the school's website files a project under:
+ENAC-IT4Research, Open Software, Open Data, Open Science."""@en .
+
+enac:Technology a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Technology"@en ;
+    skos:definition """A technology named as used to build a project (VueJS,
+Python, GDAL, …), as listed in the "Technologies" field of a project page."""@en .
+
+enac:Theme a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Theme"@en ;
+    skos:definition """A thematic grouping of student data projects: Machine
+Learning, Machine learning (Computer vision), Earth Observations."""@en .
+
+enac:CodePlatform a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Code Platform"@en ;
+    skos:definition """A hosting platform a repository or deposit lives on:
+github, gitlab.com, gitlab.epfl.ch, c4science, zenodo, cran, food4rhino."""@en .
+
+# ---------------------------------------------------------------------------
+#  4. Object properties
+# ---------------------------------------------------------------------------
+
+enac:developedBy a owl:ObjectProperty ;
+    rdfs:subPropertyOf pulse:ownedBy ;
+    rdfs:range enac:Unit ;
+    owl:inverseOf enac:develops ;
+    rdfs:label "developed by"@en ;
+    skos:definition """Links a project, a piece of research software or a student
+project offer to the ENAC unit behind it. Sub-property of pulse:ownedBy so Open
+Pulse ownership queries also return ENAC entries. NO rdfs:domain is declared on
+purpose: projects, software and student offers all carry it."""@en .
+
+enac:develops a owl:ObjectProperty ;
+    rdfs:subPropertyOf pulse:owns ;
+    rdfs:domain enac:Unit ;
+    rdfs:label "develops"@en ;
+    skos:definition "Inverse of enac:developedBy."@en .
+
+enac:hasRepository a owl:ObjectProperty ;
+    rdfs:subPropertyOf schema:codeRepository ;
+    rdfs:range schema:SoftwareSourceCode ;
+    rdfs:label "has repository"@en ;
+    skos:definition """Links a project, software entry or unit to a source-code
+repository on GitHub, GitLab or c4science. The object is the bare platform URL —
+the same IRI Open Pulse mints — so the repository node is shared."""@en .
+
+enac:hasCodeOrganization a owl:ObjectProperty ;
+    rdfs:domain enac:Unit ;
+    rdfs:range org:Organization ;
+    rdfs:label "has code organization"@en ;
+    skos:definition """Links an ENAC unit to the GitHub organization or GitLab
+group it publishes its code under."""@en .
+
+enac:releasesDataset a owl:ObjectProperty ;
+    rdfs:range schema:Dataset ;
+    rdfs:label "releases dataset"@en ;
+    skos:definition """Links a project or software entry to a dataset it
+publishes — typically a Zenodo deposit, identified by its DOI."""@en .
+
+enac:usesTechnology a owl:ObjectProperty ;
+    rdfs:range enac:Technology ;
+    rdfs:label "uses technology"@en ;
+    skos:definition "Links a project to a technology used to build it."@en .
+
+enac:category a owl:ObjectProperty ;
+    rdfs:subPropertyOf dct:subject ;
+    rdfs:range enac:Category ;
+    rdfs:label "category"@en ;
+    skos:definition "The website category a project is filed under."@en .
+
+enac:theme a owl:ObjectProperty ;
+    rdfs:subPropertyOf dct:subject ;
+    rdfs:domain enac:StudentProject ;
+    rdfs:range enac:Theme ;
+    rdfs:label "theme"@en ;
+    skos:definition "The thematic section a student project offer sits in."@en .
+
+enac:codePlatform a owl:ObjectProperty ;
+    rdfs:range enac:CodePlatform ;
+    rdfs:label "code platform"@en ;
+    skos:definition "The platform a repository, package or deposit is hosted on."@en .
+
+enac:contact a owl:ObjectProperty ;
+    rdfs:subPropertyOf schema:author ;
+    rdfs:range schema:Person ;
+    rdfs:label "contact"@en ;
+    skos:definition """The person named as contact for a project. Sub-property of
+schema:author because on these pages the contact is the person who did the work.
+Email addresses are deliberately not carried: they are obfuscated on the source
+pages and are not republished here."""@en .
+
+enac:mentions a owl:ObjectProperty ;
+    rdfs:subPropertyOf schema:mentions ;
+    rdfs:label "mentions"@en ;
+    skos:definition """A weaker link than enac:hasRepository or
+enac:releasesDataset: the source page merely referenced this resource (a cited
+paper, a third-party repository, a related site)."""@en .
+
+# ---------------------------------------------------------------------------
+#  4b. Lab inference — evidence for a lab the page does not state outright
+#
+#  DELIBERATE: enac:inferredLab is NOT a sub-property of enac:developedBy. Only
+#  17 of 52 project pages state their lab structurally; the rest are inferred
+#  from a link to the lab's site, the GitHub org the code sits in, the lab's
+#  full name in the prose, or the name of the professor who heads it. Making
+#  the inference entail the assertion would erase the distinction between what
+#  a page says and what this pipeline concluded. Consumers who want both write
+#  a UNION over the two properties.
+# ---------------------------------------------------------------------------
+
+enac:inferredLab a owl:ObjectProperty ;
+    rdfs:range enac:Unit ;
+    rdfs:label "inferred lab"@en ;
+    skos:definition """The ENAC unit a project is attributed to by inference
+rather than by an explicit statement on its page. Every such link is backed by
+an enac:LabInference node giving the method, the confidence and the verbatim
+evidence."""@en .
+
+enac:LabInference a owl:Class ;
+    rdfs:label "Lab Inference"@en ;
+    skos:definition """A single piece of evidence linking a project to a lab,
+so an inference can be audited or rejected instead of taken on trust."""@en .
+
+enac:aboutProject a owl:ObjectProperty ;
+    rdfs:domain enac:LabInference ;
+    rdfs:range enac:Project ;
+    rdfs:label "about project"@en .
+
+enac:inferredUnit a owl:ObjectProperty ;
+    rdfs:domain enac:LabInference ;
+    rdfs:range enac:Unit ;
+    rdfs:label "inferred unit"@en .
+
+enac:inferenceMethod a owl:DatatypeProperty ;
+    rdfs:domain enac:LabInference ;
+    rdfs:label "inference method"@en ;
+    skos:definition """One of: lab-site-link, code-org, head-professor,
+full-name, acronym."""@en .
+
+enac:inferenceConfidence a owl:DatatypeProperty ;
+    rdfs:domain enac:LabInference ;
+    rdfs:label "inference confidence"@en ;
+    skos:definition """"high" for a link, an owning GitHub org, a head professor
+or a full lab name; "medium" for a bare acronym match."""@en .
+
+enac:evidence a owl:DatatypeProperty ;
+    rdfs:domain enac:LabInference ;
+    rdfs:label "evidence"@en ;
+    skos:definition "The verbatim text or URL the inference was drawn from."@en .
+
+# ---------------------------------------------------------------------------
+#  5. Datatype properties
+# ---------------------------------------------------------------------------
+
+enac:headOfLab a owl:DatatypeProperty ;
+    rdfs:domain enac:Unit ;
+    rdfs:label "head of lab"@en ;
+    skos:definition """Name of the professor heading a lab, per the school's own
+laboratory directory. Carried as a literal; it is additionally linked with
+schema:employee when the person also appears with a people.epfl.ch IRI."""@en .
+
+enac:openAccessPdf a owl:DatatypeProperty ;
+    rdfs:label "open-access PDF"@en ;
+    skos:definition """URL of the open-access full text of a publication, as
+held by EPFL Infoscience."""@en .
+
+enac:peerReviewed a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "peer reviewed"@en ;
+    skos:definition "True when Infoscience records the publication as REVIEWED."@en .
+
+enac:campus a owl:DatatypeProperty ;
+    rdfs:domain enac:Unit ;
+    rdfs:label "campus"@en ;
+    skos:definition "The EPFL campus a lab sits on: Lausanne, Sion, Fribourg, Geneva."@en .
+
+enac:it4rContribution a owl:DatatypeProperty ;
+    rdfs:domain enac:Project ;
+    rdfs:label "ENAC-IT4Research contribution"@en ;
+    skos:definition """Verbatim description of what the ENAC-IT4Research group
+contributed to a project — the field that distinguishes an IT4R-supported
+project from a merely listed one."""@en .
+
+enac:unitCode a owl:DatatypeProperty ;
+    rdfs:domain enac:Unit ;
+    rdfs:subPropertyOf skos:notation ;
+    rdfs:label "unit code"@en ;
+    skos:definition "The short code of an ENAC unit, upper-cased (VITA, LESO-PB)."@en .
+
+enac:sourcePage a owl:DatatypeProperty ;
+    rdfs:subPropertyOf dct:source ;
+    rdfs:label "source page"@en ;
+    skos:definition "URL of the epfl.ch page this record was extracted from."@en .
+
+enac:quote a owl:DatatypeProperty ;
+    rdfs:domain enac:Project ;
+    rdfs:label "pull quote"@en ;
+    skos:definition "The pull quote a project page opens with, in the words of its author."@en .
+
+enac:inOpenPulse a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "present in Open Pulse"@en ;
+    skos:definition """True when this repository or organization IRI was verified
+to already exist in the Open Pulse graph, i.e. the node is shared between the two
+datasets rather than introduced by this one."""@en .
+
+# ---------------------------------------------------------------------------
+#  6. Concept schemes as instances
+# ---------------------------------------------------------------------------
+
+<https://w3id.org/rete/enac-it4research/scheme/category> a skos:ConceptScheme ;
+    skos:prefLabel "ENAC website categories"@en .
+<https://w3id.org/rete/enac-it4research/scheme/technology> a skos:ConceptScheme ;
+    skos:prefLabel "Technologies"@en .
+<https://w3id.org/rete/enac-it4research/scheme/theme> a skos:ConceptScheme ;
+    skos:prefLabel "Student project themes"@en .
+<https://w3id.org/rete/enac-it4research/scheme/platform> a skos:ConceptScheme ;
+    skos:prefLabel "Code hosting platforms"@en .
+
+# The school and its institutes are fixed, so they are asserted here rather
+# than derived from the pages.
+eunit:ENAC a enac:School , org:Organization ;
+    enac:unitCode "ENAC" ;
+    org:unitOf ror:02s376052 ;
+    schema:name "School of Architecture, Civil and Environmental Engineering"@en ;
+    rdfs:label "ENAC"@en ;
+    schema:url <https://www.epfl.ch/schools/enac/> .
+
+ror:02s376052 a org:FormalOrganization , org:Organization ;
+    schema:name "EPFL" ;
+    rdfs:label "EPFL" .
+
+# ---------------------------------------------------------------------------
+#  7. schema.org https:// alignment
+#
+#  Emitted data uses http://schema.org/. These pairs let a consumer that queries
+#  the https:// twins reach the same instances. Each equivalence is written BOTH
+#  as owl:equivalentClass (documentation) and as a mutual rdfs:subClassOf pair
+#  (what rete's reasoner actually rewrites over).
+# ---------------------------------------------------------------------------
+
+schema:SoftwareSourceCode owl:equivalentClass schemas:SoftwareSourceCode ;
+    rdfs:subClassOf schemas:SoftwareSourceCode .
+schemas:SoftwareSourceCode rdfs:subClassOf schema:SoftwareSourceCode .
+
+schema:SoftwareApplication owl:equivalentClass schemas:SoftwareApplication ;
+    rdfs:subClassOf schemas:SoftwareApplication .
+schemas:SoftwareApplication rdfs:subClassOf schema:SoftwareApplication .
+
+schema:Dataset owl:equivalentClass schemas:Dataset ;
+    rdfs:subClassOf schemas:Dataset .
+schemas:Dataset rdfs:subClassOf schema:Dataset .
+
+schema:Person owl:equivalentClass schemas:Person ;
+    rdfs:subClassOf schemas:Person .
+schemas:Person rdfs:subClassOf schema:Person .
+
+schema:CreativeWork owl:equivalentClass schemas:CreativeWork ;
+    rdfs:subClassOf schemas:CreativeWork .
+schemas:CreativeWork rdfs:subClassOf schema:CreativeWork .
+
+schema:ScholarlyArticle owl:equivalentClass schemas:ScholarlyArticle ;
+    rdfs:subClassOf schemas:ScholarlyArticle .
+schemas:ScholarlyArticle rdfs:subClassOf schema:ScholarlyArticle .
+
+# A Zenodo deposit is both a schema:Dataset and a DCAT dataset.
+schema:Dataset rdfs:subClassOf dcat:Resource .

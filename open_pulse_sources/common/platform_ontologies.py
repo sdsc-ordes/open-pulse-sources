@@ -1,10 +1,11 @@
 """Immutable registry of the 33 Open Pulse source-faithful platform ontologies.
 
-Maps each upstream platform slug (matching
-``open-pulse-ontology/src/platforms/<platform>/`` byte-for-byte) to its
-canonical camelCase RDF prefix and ``https://openpulse.science/ontology/platforms/<platform>#``
-namespace IRI, plus deterministic resolvers from federated index store names
-and ``.rete`` / scholar-snapshot dataset keys.
+Maps each upstream platform slug (matching ``platforms/<platform>/`` inside
+``open-pulse-sources``) to its canonical camelCase RDF prefix,
+``https://openpulse.science/ontology/platforms/<platform>#`` namespace IRI,
+and local ``platforms/<platform>/models`` + Turtle bundle paths, plus
+deterministic resolvers from federated index store names and ``.rete`` /
+scholar-snapshot dataset keys.
 """
 
 from __future__ import annotations
@@ -21,12 +22,13 @@ PLATFORM_ONTOLOGY_BASE_IRI = "https://openpulse.science/ontology/platforms"
 
 @dataclass(frozen=True, slots=True)
 class PlatformOntology:
-    """Descriptor for one source-faithful platform ontology package."""
+    """Descriptor for one source-faithful platform ontology and data model package."""
 
     platform: str
     prefix: str
     ontology_iri: str
     ontology_repo_path: str
+    models_repo_path: str = ""
 
 
 def _entry(platform: str, prefix: str) -> PlatformOntology:
@@ -34,7 +36,8 @@ def _entry(platform: str, prefix: str) -> PlatformOntology:
         platform=platform,
         prefix=prefix,
         ontology_iri=f"{PLATFORM_ONTOLOGY_BASE_IRI}/{platform}#",
-        ontology_repo_path=f"src/platforms/{platform}",
+        ontology_repo_path=f"platforms/{platform}",
+        models_repo_path=f"platforms/{platform}/models",
     )
 
 

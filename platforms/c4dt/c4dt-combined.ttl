@@ -1,0 +1,1040 @@
+@prefix c4dt: <https://openpulse.science/ontology/platforms/c4dt#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — EPFL Center for Digital Trust (C4DT) Showcase
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/c4dt#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - EPFL C4DT Showcase" ;
+    dct:abstract "Source-faithful platform ontology modeling 100% verbatim c4dt/schema.json tables (projects, labs, products, resources, concepts, notes, ratings) and controlled vocabularies from the EPFL Center for Digital Trust (C4DT) technology showcase, aligned with rete/c4dt# and Open Pulse." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://c4dt.epfl.ch/>, <https://github.com/c4dt/showcase_v2>, <https://w3id.org/rete/c4dt#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES
+# ---------------------------------------------------------
+
+c4dt:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Showcase Project"@en ;
+    skos:definition "Research project catalogued in the EPFL Center for Digital Trust (C4DT) technology showcase ($defs.projects, 315 rows)."@en ;
+    rdfs:subClassOf schema:CreativeWork, schema:Project ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Project> .
+
+c4dt:SoftwareProject a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Software Project"@en ;
+    skos:definition "C4DT showcase project delivering software (Application, Library, Framework, Toolset, Simulation, or Experiments)."@en ;
+    rdfs:subClassOf c4dt:Project, schema:SoftwareSourceCode ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#SoftwareProject> .
+
+c4dt:Lab a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Affiliated EPFL Research Lab"@en ;
+    skos:definition "EPFL research laboratory whose projects appear in the C4DT showcase ($defs.labs, 36 rows), always org:unitOf EPFL (https://ror.org/02s376052)."@en ;
+    rdfs:subClassOf org:Organization, org:OrganizationalUnit, pulse:OrganizationProfile ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Lab> .
+
+c4dt:Product a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Incubation Product"@en ;
+    skos:definition "Deliverable produced by a C4DT incubation ($defs.products, 19 rows): demo, hands-on workshop, pilot, app, library, white paper, or report."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Product> .
+
+c4dt:Resource a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Related Resource"@en ;
+    skos:definition "Publication, video, blog post, tutorial, demo, or web page linked to a C4DT project or lab ($defs.resources, 275 rows)."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Resource> .
+
+c4dt:Concept a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Controlled Vocabulary Concept"@en ;
+    skos:definition "Controlled or open SKOS concept entry in the C4DT showcase ($defs.concepts, 149 rows across category, application, projectType, resourceType, productType, incubationStatus, maturity, language, license, tag, codePlatform, codeOwnership)."@en ;
+    rdfs:subClassOf skos:Concept .
+
+c4dt:Note a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Resource Note"@en ;
+    skos:definition "Editorial annotation attached to a C4DT Resource ($defs.notes, 166 rows), such as paper venue or artifact link."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Note> .
+
+c4dt:Rating a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Showcase Interest Rating"@en ;
+    skos:definition "Internal C4DT staff showcase interest rating (score 1-5 with rater attribution; $defs.ratings, 81 rows)."@en ;
+    rdfs:subClassOf schema:Rating ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#InterestRating> .
+
+c4dt:Incubation a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Incubation Record"@en ;
+    skos:definition "Reified record of C4DT's incubation engagement with a project (status, work description, and resulting products)."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Incubation> .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Upstream Wire & Schema Field Names
+# ---------------------------------------------------------
+
+c4dt:project_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "project_id"@en ;
+    skos:definition "Composite showcase project identifier (<lab_id>/<slug>) in $defs.projects, products, notes, and ratings."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId .
+
+c4dt:slug a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "slug"@en ;
+    skos:definition "URL path slug of a C4DT showcase project ($defs.projects.slug; scoped to lab_id)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#slug> .
+
+c4dt:lab_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lab_id"@en ;
+    skos:definition "Short EPFL laboratory identifier code (e.g. 'DEDIS', 'SPRING', 'HexHive', 'MLO') in $defs.labs.lab_id and $defs.projects.lab_id."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#labIdentifier> ;
+    skos:closeMatch pulse:organizationHandle .
+
+c4dt:product_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "product_id"@en ;
+    skos:definition "Unique incubation product identifier in $defs.products.product_id."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+c4dt:resource_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource_id"@en ;
+    skos:definition "Unique related resource identifier in $defs.resources.resource_id and $defs.notes.resource_id."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+c4dt:concept_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "concept_id"@en ;
+    skos:definition "Canonical concept IRI or identifier in $defs.concepts.concept_id."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+c4dt:note_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "note_id"@en ;
+    skos:definition "Unique editorial note identifier in $defs.notes.note_id."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+c4dt:rating_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rating_id"@en ;
+    skos:definition "Unique showcase interest rating identifier in $defs.ratings.rating_id."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+c4dt:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Display title of a C4DT Project, Product, or Resource ($defs.projects.title, products.title, resources.title)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+c4dt:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Summary description of a C4DT Project or Lab ($defs.projects.description, labs.description)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+c4dt:layman_desc a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "layman_desc"@en ;
+    skos:definition "2-3 sentence general-audience description of a C4DT Project ($defs.projects.layman_desc)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#laymanDescription> .
+
+c4dt:tech_desc a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tech_desc"@en ;
+    skos:definition "2-3 sentence domain-expert technical description of a C4DT Project ($defs.projects.tech_desc)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#technicalDescription> .
+
+c4dt:notes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "notes"@en ;
+    skos:definition "Free-text editorial notes field on a C4DT Project or Lab ($defs.projects.notes, labs.notes)."@en ;
+    rdfs:range xsd:string .
+
+c4dt:types a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "types"@en ;
+    skos:definition "Deliverable artefact types array on a C4DT Project ($defs.projects.types, e.g. 'Library', 'Application', 'Framework')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#projectType>, pulse:repositoryType .
+
+c4dt:categories a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "categories"@en ;
+    skos:definition "C4DT research pillar categories array on a Project ($defs.projects.categories: Privacy, Blockchain, Verification, Security, Learning, Other)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#category>, pulse:tag .
+
+c4dt:applications a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "applications"@en ;
+    skos:definition "Target application domain verticals array on a Project ($defs.projects.applications: Finance, Health, Gov, Infra, Info, Other)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#applicationDomain>, pulse:tag .
+
+c4dt:tags a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tags"@en ;
+    skos:definition "Technical topic tags array on a C4DT Project ($defs.projects.tags)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:tag ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#tag> .
+
+c4dt:languages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "languages"@en ;
+    skos:definition "Programming languages array in which a C4DT Project is implemented ($defs.projects.languages)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:programmingLanguage ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#programmingLanguage> .
+
+c4dt:license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "Software license label or SPDX identifier on a C4DT Project ($defs.projects.license)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#license>, schema:license .
+
+c4dt:license_iri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license_iri"@en ;
+    skos:definition "Resolved SPDX license URI on a C4DT Project ($defs.projects.license_iri)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:license .
+
+c4dt:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Primary web URL of a C4DT Project, Lab, Product, Resource, or Note ($defs.projects, labs, products, resources, notes)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+c4dt:doc_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doc_url"@en ;
+    skos:definition "Documentation website URL of a C4DT Project ($defs.projects.doc_url)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#documentation> .
+
+c4dt:logo a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "logo"@en ;
+    skos:definition "Logo image URL or path of a C4DT Project or Lab ($defs.projects.logo, labs.logo)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image .
+
+c4dt:code_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code_url"@en ;
+    skos:definition "Source-code repository or download URL on a C4DT Project or Product ($defs.projects.code_url, products.code_url)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:codeRepository .
+
+c4dt:code_type_raw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code_type_raw"@en ;
+    skos:definition "Raw unsplit code.type string from the upstream showcase YAML ($defs.projects.code_type_raw)."@en ;
+    rdfs:range xsd:string .
+
+c4dt:code_platform a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code_platform"@en ;
+    skos:definition "Normalized hosting platform of a C4DT Project's code ($defs.projects.code_platform: 'GitHub', 'GitLab', 'Zenodo', 'Download')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#codePlatform>, pulse:platform .
+
+c4dt:code_ownership a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code_ownership"@en ;
+    skos:definition "Account ownership tier of a C4DT Project's code ($defs.projects.code_ownership: 'Lab', 'Personal', 'Project', 'NonLab', 'Private', 'Public', 'C4DT')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#codeOwnership> .
+
+c4dt:github_handle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "github_handle"@en ;
+    skos:definition "Normalized '<owner>/<repo>' GitHub repository slug ($defs.projects.github_handle), joining directly with Open Pulse repositories."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:repositoryHandle .
+
+c4dt:date_last_commit a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date_last_commit"@en ;
+    skos:definition "ISO-8601 date of the last observed repository commit ($defs.projects.date_last_commit)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#dateLastCommit> ;
+    skos:closeMatch pulse:pushedDate .
+
+c4dt:date_added a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date_added"@en ;
+    skos:definition "ISO-8601 date when the project was added to the C4DT showcase ($defs.projects.date_added)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateCreated ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#dateAdded> .
+
+c4dt:date_updated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date_updated"@en ;
+    skos:definition "ISO-8601 date when the showcase entry was last updated ($defs.projects.date_updated)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateModified ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#dateUpdated> .
+
+c4dt:lines_of_code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lines_of_code"@en ;
+    skos:definition "Parsed integer source lines of code ($defs.projects.lines_of_code)."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#linesOfCode> .
+
+c4dt:lines_of_code_raw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lines_of_code_raw"@en ;
+    skos:definition "Verbatim unparsed lines-of-code string from upstream YAML ($defs.projects.lines_of_code_raw, e.g. '6500 / 1500')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#linesOfCodeRaw> .
+
+c4dt:maturity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "maturity"@en ;
+    skos:definition "Integer code maturity score 0..3 ($defs.projects.maturity: 0=Prototype, 1=Research code, 2=Usable, 3=Production-ready)."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#maturity> .
+
+c4dt:maturity_label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "maturity_label"@en ;
+    skos:definition "Human-readable code maturity level label ($defs.projects.maturity_label)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#maturityLevel> .
+
+c4dt:incubated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "incubated"@en ;
+    skos:definition "Boolean flag indicating whether C4DT ran an incubation with the project ($defs.projects.incubated)."@en ;
+    rdfs:range xsd:boolean .
+
+c4dt:incubator_status a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "incubator_status"@en ;
+    skos:definition "Lifecycle status of the C4DT incubation ($defs.projects.incubator_status: 'incubated', 'incubated_market', 'retired', 'retired_archived')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#incubationStatus> .
+
+c4dt:incubator_work a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "incubator_work"@en ;
+    skos:definition "Description of engineering/transfer work performed by C4DT during incubation ($defs.projects.incubator_work)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#incubationWork> .
+
+c4dt:highlighted a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "highlighted"@en ;
+    skos:definition "Whether the project is featured on the C4DT showcase home page ($defs.projects.highlighted)."@en ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#highlighted> .
+
+c4dt:resource_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource_count"@en ;
+    skos:definition "Count of related Resource entries attached to a Project ($defs.projects.resource_count)."@en ;
+    rdfs:range xsd:integer .
+
+c4dt:product_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "product_count"@en ;
+    skos:definition "Count of incubation Product deliverables attached to a Project ($defs.projects.product_count)."@en ;
+    rdfs:range xsd:integer .
+
+c4dt:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Full name of an EPFL research laboratory ($defs.labs.name)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+c4dt:prof_name_parts a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof_name_parts"@en ;
+    skos:definition "Tokenized name parts array of the professor heading the lab ($defs.labs.prof_name_parts)."@en ;
+    rdfs:range xsd:string .
+
+c4dt:prof_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof_name"@en ;
+    skos:definition "Full display name of the professor heading the lab ($defs.labs.prof_name)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#headOfLab> .
+
+c4dt:prof_family_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof_family_name"@en ;
+    skos:definition "Family/last name of the professor heading the lab ($defs.labs.prof_family_name)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:familyName .
+
+c4dt:prof_given_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof_given_name"@en ;
+    skos:definition "Given/first name of the professor heading the lab ($defs.labs.prof_given_name)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:givenName .
+
+c4dt:prof_email a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof_email"@en ;
+    skos:definition "EPFL contact email of the professor heading the lab ($defs.labs.prof_email)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:email .
+
+c4dt:prof_picture a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof_picture"@en ;
+    skos:definition "Portrait image URL/path of the professor heading the lab ($defs.labs.prof_picture)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image .
+
+c4dt:information_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "information_count"@en ;
+    skos:definition "Count of related Resource (`information[]`) entries attached to a Lab ($defs.labs.information_count)."@en ;
+    rdfs:range xsd:integer .
+
+c4dt:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Normalized deliverable type on Product ($defs.products.type) or resource type on Resource ($defs.resources.type)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/c4dt#productType>, <https://w3id.org/rete/c4dt#resourceType> .
+
+c4dt:type_raw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type_raw"@en ;
+    skos:definition "Verbatim upstream resource type label before normalization ($defs.resources.type_raw, e.g. 'Relevant paper', 'Other Repos')."@en ;
+    rdfs:range xsd:string .
+
+c4dt:owner_kind a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "owner_kind"@en ;
+    skos:definition "Parent entity kind ('project' or 'lab') owning a Resource ($defs.resources.owner_kind)."@en ;
+    rdfs:range xsd:string .
+
+c4dt:owner_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "owner_id"@en ;
+    skos:definition "Identifier of the parent project or lab owning a Resource ($defs.resources.owner_id)."@en ;
+    rdfs:range xsd:string .
+
+c4dt:scheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "scheme"@en ;
+    skos:definition "Concept scheme slug in $defs.concepts.scheme (e.g. 'category', 'application', 'projectType', 'language', 'license', 'tag')."@en ;
+    rdfs:range xsd:string .
+
+c4dt:notation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "notation"@en ;
+    skos:definition "Short code or wire notation of a concept in $defs.concepts.notation."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:notation .
+
+c4dt:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "label"@en ;
+    skos:definition "Display label of a Concept ($defs.concepts.label) or Note ($defs.notes.label)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#noteLabel> .
+
+c4dt:count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "count"@en ;
+    skos:definition "Usage count of a Concept across C4DT showcase projects ($defs.concepts.count)."@en ;
+    rdfs:range xsd:integer .
+
+c4dt:text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "text"@en ;
+    skos:definition "Annotation body text on a Resource Note ($defs.notes.text)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#noteText> .
+
+c4dt:rater a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rater"@en ;
+    skos:definition "First name/handle of the C4DT staff member who authored an interest Rating ($defs.ratings.rater)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#rater> .
+
+c4dt:score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "score"@en ;
+    skos:definition "Integer showcase interest score (1..5) on a Rating ($defs.ratings.score)."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf schema:ratingValue .
+
+c4dt:developedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "developedBy"@en ;
+    skos:definition "Links a C4DT Project to the EPFL Lab that develops it."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:Lab ;
+    rdfs:subPropertyOf pulse:ownedBy ;
+    owl:inverseOf c4dt:develops ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#developedBy> .
+
+c4dt:develops a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "develops"@en ;
+    skos:definition "Links an EPFL Lab to a C4DT Project it develops."@en ;
+    rdfs:domain c4dt:Lab ;
+    rdfs:range c4dt:Project ;
+    rdfs:subPropertyOf pulse:owns ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#develops> .
+
+c4dt:hasResource a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasResource"@en ;
+    skos:definition "Links a C4DT Project or Lab to a related Resource."@en ;
+    rdfs:range c4dt:Resource ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#hasResource> .
+
+c4dt:hasNote a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasNote"@en ;
+    skos:definition "Links a C4DT Resource to an editorial Note."@en ;
+    rdfs:domain c4dt:Resource ;
+    rdfs:range c4dt:Note ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#hasNote> .
+
+c4dt:incubation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "incubation"@en ;
+    skos:definition "Links a C4DT Project to its reified Incubation record."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:Incubation ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#incubation> .
+
+c4dt:hasProduct a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasProduct"@en ;
+    skos:definition "Links a C4DT Incubation to a resulting Product deliverable."@en ;
+    rdfs:domain c4dt:Incubation ;
+    rdfs:range c4dt:Product ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#hasProduct> .
+
+c4dt:interestRating a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "interestRating"@en ;
+    skos:definition "Links a C4DT Project to a staff Rating node."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:Rating ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#interestRating> .
+
+c4dt:headOfLab a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "headOfLab"@en ;
+    skos:definition "Links a C4DT Lab to the professor leading it."@en ;
+    rdfs:domain c4dt:Lab ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#headOfLab> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Open Pulse Platform Ontology - EPFL C4DT Showcase
+# ---------------------------------------------------------
+
+c4dt:CategoryEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Research Category Enumeration"@en ;
+    skos:definition "Closed vocabulary of C4DT research pillars ($defs.projects.categories)."@en .
+
+c4dt:cat_Privacy a c4dt:CategoryEnumeration, skos:Concept ;
+    skos:prefLabel "Privacy"@en ;
+    skos:notation "Privacy" ;
+    skos:definition "Privacy-enhancing technologies and data protection."@en .
+
+c4dt:cat_Blockchain a c4dt:CategoryEnumeration, skos:Concept ;
+    skos:prefLabel "Blockchain"@en ;
+    skos:notation "Blockchain" ;
+    skos:definition "Distributed ledgers, consensus, and smart contracts."@en .
+
+c4dt:cat_Verification a c4dt:CategoryEnumeration, skos:Concept ;
+    skos:prefLabel "Verification"@en ;
+    skos:notation "Verification" ;
+    skos:definition "Formal verification, program analysis, and correctness."@en .
+
+c4dt:cat_Security a c4dt:CategoryEnumeration, skos:Concept ;
+    skos:prefLabel "Security"@en ;
+    skos:notation "Security" ;
+    skos:definition "Systems, network, and cryptographic security."@en .
+
+c4dt:cat_Learning a c4dt:CategoryEnumeration, skos:Concept ;
+    skos:prefLabel "Learning"@en ;
+    skos:notation "Learning" ;
+    skos:definition "Trustworthy machine learning and AI."@en .
+
+c4dt:cat_Other a c4dt:CategoryEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ;
+    skos:notation "Other" ;
+    skos:definition "Other digital trust research pillar."@en .
+
+c4dt:ApplicationDomainEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Application Domain Enumeration"@en ;
+    skos:definition "Closed vocabulary of application verticals targeted by C4DT projects ($defs.projects.applications)."@en .
+
+c4dt:app_Finance a c4dt:ApplicationDomainEnumeration, skos:Concept ;
+    skos:prefLabel "Finance"@en ;
+    skos:notation "Finance" ;
+    skos:definition "Financial services and decentralized finance."@en .
+
+c4dt:app_Health a c4dt:ApplicationDomainEnumeration, skos:Concept ;
+    skos:prefLabel "Health"@en ;
+    skos:notation "Health" ;
+    skos:definition "Healthcare, biomedical data, and clinical privacy."@en .
+
+c4dt:app_Gov a c4dt:ApplicationDomainEnumeration, skos:Concept ;
+    skos:prefLabel "Government"@en ;
+    skos:notation "Gov" ;
+    skos:definition "E-government, civic tech, and public administration."@en .
+
+c4dt:app_Infra a c4dt:ApplicationDomainEnumeration, skos:Concept ;
+    skos:prefLabel "Infrastructure"@en ;
+    skos:notation "Infra" ;
+    skos:definition "Critical infrastructure, cloud, and communications."@en .
+
+c4dt:app_Info a c4dt:ApplicationDomainEnumeration, skos:Concept ;
+    skos:prefLabel "Information"@en ;
+    skos:notation "Info" ;
+    skos:definition "Media authenticity, misinformation defense, and information systems."@en .
+
+c4dt:app_Other a c4dt:ApplicationDomainEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ;
+    skos:notation "Other" ;
+    skos:definition "Other application vertical."@en .
+
+c4dt:ProjectTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Project Type Enumeration"@en ;
+    skos:definition "Artefact types delivered by C4DT showcase projects ($defs.projects.types)."@en ;
+    skos:closeMatch pulse:RepositoryTypeEnumeration .
+
+c4dt:ptype_Application a c4dt:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Application"@en ;
+    skos:notation "Application" ;
+    skos:definition "End-user or deployable software application."@en ;
+    skos:closeMatch pulse:Software .
+
+c4dt:ptype_Library a c4dt:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Library"@en ;
+    skos:notation "Library" ;
+    skos:definition "Reusable software library or SDK."@en ;
+    skos:closeMatch pulse:Software .
+
+c4dt:ptype_Framework a c4dt:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Framework"@en ;
+    skos:notation "Framework" ;
+    skos:definition "Software framework."@en ;
+    skos:closeMatch pulse:Software .
+
+c4dt:ptype_Toolset a c4dt:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Toolset"@en ;
+    skos:notation "Toolset" ;
+    skos:definition "Suite of command-line or developer tools."@en ;
+    skos:closeMatch pulse:Software .
+
+c4dt:ptype_Simulation a c4dt:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Simulation"@en ;
+    skos:notation "Simulation" ;
+    skos:definition "Simulation software or benchmark suite."@en ;
+    skos:closeMatch pulse:Software .
+
+c4dt:ptype_Experiments a c4dt:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Experiments"@en ;
+    skos:notation "Experiments" ;
+    skos:definition "Research evaluation scripts and experimental artifacts."@en ;
+    skos:closeMatch pulse:Software .
+
+c4dt:ptype_Grant a c4dt:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Grant"@en ;
+    skos:notation "Grant" ;
+    skos:definition "Funded research grant entry without standalone code."@en .
+
+c4dt:ptype_Hands_on a c4dt:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Hands-on"@en ;
+    skos:notation "Hands-on" ;
+    skos:definition "Interactive educational or training workshop material."@en ;
+    skos:closeMatch pulse:EducationalResource .
+
+c4dt:ResourceTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Related Resource Type Enumeration"@en ;
+    skos:definition "Normalized resource types in $defs.resources.type."@en .
+
+c4dt:res_Paper a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Paper"@en ;
+    skos:notation "Paper" ;
+    skos:definition "Peer-reviewed scholarly paper or preprint."@en ;
+    skos:closeMatch pulse:JournalArticle .
+
+c4dt:res_Video a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Video"@en ;
+    skos:notation "Video" ;
+    skos:definition "Recorded talk or demonstration video."@en ;
+    skos:exactMatch pulse:Video .
+
+c4dt:res_BlogPost a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Blog post"@en ;
+    skos:notation "BlogPost" ;
+    skos:definition "Technical or outreach blog post."@en .
+
+c4dt:res_Tutorial a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Tutorial"@en ;
+    skos:notation "Tutorial" ;
+    skos:definition "Step-by-step tutorial."@en .
+
+c4dt:res_Article a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Article"@en ;
+    skos:notation "Article" ;
+    skos:definition "News or magazine article."@en .
+
+c4dt:res_Application a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Application"@en ;
+    skos:notation "Application" ;
+    skos:definition "Live or mobile application."@en .
+
+c4dt:res_WebPage a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Web page"@en ;
+    skos:notation "WebPage" ;
+    skos:definition "Project or lab web page."@en .
+
+c4dt:res_Demo a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Demo"@en ;
+    skos:notation "Demo" ;
+    skos:definition "Interactive demonstration."@en .
+
+c4dt:res_Report a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Report"@en ;
+    skos:notation "Report" ;
+    skos:definition "Technical report."@en ;
+    skos:exactMatch pulse:Report .
+
+c4dt:res_Library a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Library"@en ;
+    skos:notation "Library" ;
+    skos:definition "Companion software library."@en .
+
+c4dt:res_Presentation a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Presentation"@en ;
+    skos:notation "Presentation" ;
+    skos:definition "Slide deck or talk."@en ;
+    skos:exactMatch pulse:Presentation .
+
+c4dt:res_SourceCode a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Source code"@en ;
+    skos:notation "SourceCode" ;
+    skos:definition "Secondary source-code repository."@en ;
+    skos:exactMatch pulse:SoftwarePublication .
+
+c4dt:res_Documentation a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Documentation"@en ;
+    skos:notation "Documentation" ;
+    skos:definition "Technical documentation site."@en ;
+    skos:closeMatch pulse:Documentation .
+
+c4dt:ProductTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Incubation Product Type Enumeration"@en ;
+    skos:definition "Deliverable types produced by C4DT incubations ($defs.products.type)."@en .
+
+c4dt:prod_Demo a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Demo"@en ;
+    skos:notation "Demo" ;
+    skos:definition "Interactive demonstrator built by C4DT."@en .
+
+c4dt:prod_Hands_on a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Hands-on"@en ;
+    skos:notation "Hands-on" ;
+    skos:definition "Hands-on partner training workshop."@en .
+
+c4dt:prod_Pilot a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Pilot"@en ;
+    skos:notation "Pilot" ;
+    skos:definition "Industry or public-sector pilot deployment."@en .
+
+c4dt:prod_App a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "App"@en ;
+    skos:notation "App" ;
+    skos:definition "Application prototype."@en .
+
+c4dt:prod_Library a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Library"@en ;
+    skos:notation "Library" ;
+    skos:definition "Hardened software library."@en .
+
+c4dt:prod_OSS_participation a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "OSS participation"@en ;
+    skos:notation "OSS-participation" ;
+    skos:definition "Upstream open-source contribution."@en .
+
+c4dt:prod_Archive a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Archive"@en ;
+    skos:notation "Archive" ;
+    skos:definition "Archived incubation deliverable."@en .
+
+c4dt:prod_Project a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Project"@en ;
+    skos:notation "Project" ;
+    skos:definition "Follow-on collaborative project."@en .
+
+c4dt:prod_Blog a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Blog"@en ;
+    skos:notation "Blog" ;
+    skos:definition "Technical blog series."@en .
+
+c4dt:prod_White_paper a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "White paper"@en ;
+    skos:notation "White-paper" ;
+    skos:definition "C4DT white paper."@en .
+
+c4dt:prod_Report a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Report"@en ;
+    skos:notation "Report" ;
+    skos:definition "Technical assessment report."@en ;
+    skos:closeMatch pulse:Report .
+
+c4dt:IncubationStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Incubation Status Enumeration"@en ;
+    skos:definition "Lifecycle states in $defs.projects.incubator_status."@en .
+
+c4dt:inc_incubated a c4dt:IncubationStatusEnumeration, skos:Concept ;
+    skos:prefLabel "Incubated"@en ;
+    skos:notation "incubated" ;
+    skos:definition "Currently being incubated by C4DT."@en .
+
+c4dt:inc_incubated_market a c4dt:IncubationStatusEnumeration, skos:Concept ;
+    skos:prefLabel "Incubated, on the market"@en ;
+    skos:notation "incubated_market" ;
+    skos:definition "Incubated by C4DT and transitioned to market deployment."@en .
+
+c4dt:inc_retired a c4dt:IncubationStatusEnumeration, skos:Concept ;
+    skos:prefLabel "Retired"@en ;
+    skos:notation "retired" ;
+    skos:definition "Incubation completed or retired."@en .
+
+c4dt:inc_retired_archived a c4dt:IncubationStatusEnumeration, skos:Concept ;
+    skos:prefLabel "Retired and archived"@en ;
+    skos:notation "retired_archived" ;
+    skos:definition "Incubation ended and artefacts archived."@en .
+
+c4dt:MaturityLevelEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Code Maturity Level Enumeration"@en ;
+    skos:definition "0..3 code maturity scale in $defs.projects.maturity."@en .
+
+c4dt:mat_0 a c4dt:MaturityLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Prototype"@en ;
+    skos:notation "0" ;
+    skos:definition "Early proof-of-concept prototype (maturity = 0)."@en .
+
+c4dt:mat_1 a c4dt:MaturityLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Research code"@en ;
+    skos:notation "1" ;
+    skos:definition "Academic research prototype code (maturity = 1)."@en .
+
+c4dt:mat_2 a c4dt:MaturityLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Usable"@en ;
+    skos:notation "2" ;
+    skos:definition "Documented, usable software package (maturity = 2)."@en .
+
+c4dt:mat_3 a c4dt:MaturityLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Production-ready"@en ;
+    skos:notation "3" ;
+    skos:definition "Hardened production-ready software (maturity = 3)."@en .
+
+c4dt:CodePlatformEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Code Hosting Platform Enumeration"@en ;
+    skos:definition "Normalized hosting platforms in $defs.projects.code_platform."@en ;
+    skos:closeMatch pulse:PlatformEnumeration .
+
+c4dt:cplat_GitHub a c4dt:CodePlatformEnumeration, skos:Concept ;
+    skos:prefLabel "GitHub"@en ;
+    skos:notation "GitHub" ;
+    skos:definition "Hosted on GitHub (github.com)."@en ;
+    skos:exactMatch pulse:GitHub .
+
+c4dt:cplat_GitLab a c4dt:CodePlatformEnumeration, skos:Concept ;
+    skos:prefLabel "GitLab"@en ;
+    skos:notation "GitLab" ;
+    skos:definition "Hosted on GitLab (gitlab.com or gitlab.epfl.ch)."@en ;
+    skos:exactMatch pulse:GitLab .
+
+c4dt:cplat_Zenodo a c4dt:CodePlatformEnumeration, skos:Concept ;
+    skos:prefLabel "Zenodo"@en ;
+    skos:notation "Zenodo" ;
+    skos:definition "Archived on Zenodo."@en ;
+    skos:exactMatch pulse:Zenodo .
+
+c4dt:cplat_Download a c4dt:CodePlatformEnumeration, skos:Concept ;
+    skos:prefLabel "Direct download"@en ;
+    skos:notation "Download" ;
+    skos:definition "Direct archive/tarball download URL."@en .
+
+c4dt:CodeOwnershipEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Code Ownership Enumeration"@en ;
+    skos:definition "Repository account ownership tiers in $defs.projects.code_ownership."@en .
+
+c4dt:cown_Lab a c4dt:CodeOwnershipEnumeration, skos:Concept ;
+    skos:prefLabel "Lab account"@en ;
+    skos:notation "Lab" ;
+    skos:definition "Hosted under the EPFL laboratory's official account."@en .
+
+c4dt:cown_Personal a c4dt:CodeOwnershipEnumeration, skos:Concept ;
+    skos:prefLabel "Personal account"@en ;
+    skos:notation "Personal" ;
+    skos:definition "Hosted under an individual researcher's personal account."@en .
+
+c4dt:cown_Project a c4dt:CodeOwnershipEnumeration, skos:Concept ;
+    skos:prefLabel "Dedicated project org"@en ;
+    skos:notation "Project" ;
+    skos:definition "Hosted under a dedicated project organization."@en .
+
+c4dt:cown_NonLab a c4dt:CodeOwnershipEnumeration, skos:Concept ;
+    skos:prefLabel "Third-party account"@en ;
+    skos:notation "NonLab" ;
+    skos:definition "Hosted under an external collaborator or third-party organization."@en .
+
+c4dt:cown_Private a c4dt:CodeOwnershipEnumeration, skos:Concept ;
+    skos:prefLabel "Private repository"@en ;
+    skos:notation "Private" ;
+    skos:definition "Hosted in a non-public repository."@en ;
+    skos:closeMatch pulse:PrivateVisibility .
+
+c4dt:cown_Public a c4dt:CodeOwnershipEnumeration, skos:Concept ;
+    skos:prefLabel "Public account"@en ;
+    skos:notation "Public" ;
+    skos:definition "Hosted in a public repository."@en ;
+    skos:closeMatch pulse:PublicVisibility .
+
+c4dt:cown_C4DT a c4dt:CodeOwnershipEnumeration, skos:Concept ;
+    skos:prefLabel "C4DT account"@en ;
+    skos:notation "C4DT" ;
+    skos:definition "Hosted under the C4DT GitHub organization (github.com/c4dt)."@en .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Open Pulse Platform Ontology - EPFL C4DT Showcase
+# ---------------------------------------------------------
+# Open shapes (sh:closed false, zero sh:minCount) validating verbatim
+# upstream payloads wrapped with @vocab = <https://openpulse.science/ontology/platforms/c4dt#>.
+
+c4dt:ProjectShape
+    a sh:NodeShape ;
+    sh:targetClass c4dt:Project ;
+    sh:closed false ;
+    rdfs:label "C4DT Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating 100% verbatim c4dt/schema.json projects rows."@en ;
+    sh:property [ sh:path c4dt:project_id ; sh:name "project_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:slug ; sh:name "slug" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:lab_id ; sh:name "lab_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:layman_desc ; sh:name "layman_desc" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:tech_desc ; sh:name "tech_desc" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:notes ; sh:name "notes" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:types ; sh:name "types" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path c4dt:categories ; sh:name "categories" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path c4dt:applications ; sh:name "applications" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path c4dt:tags ; sh:name "tags" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path c4dt:languages ; sh:name "languages" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path c4dt:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:license_iri ; sh:name "license_iri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:doc_url ; sh:name "doc_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:logo ; sh:name "logo" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:code_url ; sh:name "code_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:code_type_raw ; sh:name "code_type_raw" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:code_platform ; sh:name "code_platform" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:code_ownership ; sh:name "code_ownership" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:github_handle ; sh:name "github_handle" ; sh:datatype xsd:string ; sh:pattern "^[^/\\s]+/[^/\\s]+$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:date_last_commit ; sh:name "date_last_commit" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:date_added ; sh:name "date_added" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:date_updated ; sh:name "date_updated" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:lines_of_code ; sh:name "lines_of_code" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:lines_of_code_raw ; sh:name "lines_of_code_raw" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:maturity ; sh:name "maturity" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 3 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:maturity_label ; sh:name "maturity_label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:incubated ; sh:name "incubated" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:incubator_status ; sh:name "incubator_status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:incubator_work ; sh:name "incubator_work" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:highlighted ; sh:name "highlighted" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:resource_count ; sh:name "resource_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:product_count ; sh:name "product_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:developedBy ; sh:name "developedBy" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node c4dt:LabShape ] ;
+    sh:property [ sh:path c4dt:hasResource ; sh:name "hasResource" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node c4dt:ResourceShape ] ;
+    sh:property [ sh:path c4dt:incubation ; sh:name "incubation" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node c4dt:IncubationShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:interestRating ; sh:name "interestRating" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node c4dt:RatingShape ] .
+
+c4dt:SoftwareProjectShape
+    a sh:NodeShape ;
+    sh:targetClass c4dt:SoftwareProject ;
+    sh:closed false ;
+    rdfs:label "C4DT SoftwareProject Shape"@en ;
+    rdfs:comment "Open SHACL shape validating C4DT software projects."@en ;
+    sh:node c4dt:ProjectShape .
+
+c4dt:LabShape
+    a sh:NodeShape ;
+    sh:targetClass c4dt:Lab ;
+    sh:closed false ;
+    rdfs:label "C4DT Lab Shape"@en ;
+    rdfs:comment "Open SHACL shape validating 100% verbatim c4dt/schema.json labs rows."@en ;
+    sh:property [ sh:path c4dt:lab_id ; sh:name "lab_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:notes ; sh:name "notes" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:logo ; sh:name "logo" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:prof_name_parts ; sh:name "prof_name_parts" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path c4dt:prof_name ; sh:name "prof_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:prof_family_name ; sh:name "prof_family_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:prof_given_name ; sh:name "prof_given_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:prof_email ; sh:name "prof_email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:prof_picture ; sh:name "prof_picture" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:information_count ; sh:name "information_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:develops ; sh:name "develops" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node c4dt:ProjectShape ] ;
+    sh:property [ sh:path c4dt:hasResource ; sh:name "hasResource" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node c4dt:ResourceShape ] ;
+    sh:property [ sh:path c4dt:headOfLab ; sh:name "headOfLab" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+c4dt:ProductShape
+    a sh:NodeShape ;
+    sh:targetClass c4dt:Product ;
+    sh:closed false ;
+    rdfs:label "C4DT Product Shape"@en ;
+    rdfs:comment "Open SHACL shape validating 100% verbatim c4dt/schema.json products rows."@en ;
+    sh:property [ sh:path c4dt:product_id ; sh:name "product_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:project_id ; sh:name "project_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:code_url ; sh:name "code_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+c4dt:ResourceShape
+    a sh:NodeShape ;
+    sh:targetClass c4dt:Resource ;
+    sh:closed false ;
+    rdfs:label "C4DT Resource Shape"@en ;
+    rdfs:comment "Open SHACL shape validating 100% verbatim c4dt/schema.json resources rows."@en ;
+    sh:property [ sh:path c4dt:resource_id ; sh:name "resource_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:owner_kind ; sh:name "owner_kind" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:owner_id ; sh:name "owner_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:type_raw ; sh:name "type_raw" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:hasNote ; sh:name "hasNote" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node c4dt:NoteShape ] .
+
+c4dt:ConceptShape
+    a sh:NodeShape ;
+    sh:targetClass c4dt:Concept ;
+    sh:closed false ;
+    rdfs:label "C4DT Concept Shape"@en ;
+    rdfs:comment "Open SHACL shape validating 100% verbatim c4dt/schema.json concepts rows."@en ;
+    sh:property [ sh:path c4dt:concept_id ; sh:name "concept_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:scheme ; sh:name "scheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:notation ; sh:name "notation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:count ; sh:name "count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+c4dt:NoteShape
+    a sh:NodeShape ;
+    sh:targetClass c4dt:Note ;
+    sh:closed false ;
+    rdfs:label "C4DT Note Shape"@en ;
+    rdfs:comment "Open SHACL shape validating 100% verbatim c4dt/schema.json notes rows."@en ;
+    sh:property [ sh:path c4dt:note_id ; sh:name "note_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:resource_id ; sh:name "resource_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:project_id ; sh:name "project_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:text ; sh:name "text" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+c4dt:RatingShape
+    a sh:NodeShape ;
+    sh:targetClass c4dt:Rating ;
+    sh:closed false ;
+    rdfs:label "C4DT Rating Shape"@en ;
+    rdfs:comment "Open SHACL shape validating 100% verbatim c4dt/schema.json ratings rows."@en ;
+    sh:property [ sh:path c4dt:rating_id ; sh:name "rating_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:project_id ; sh:name "project_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:rater ; sh:name "rater" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:score ; sh:name "score" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 5 ; sh:maxCount 1 ] .
+
+c4dt:IncubationShape
+    a sh:NodeShape ;
+    sh:targetClass c4dt:Incubation ;
+    sh:closed false ;
+    rdfs:label "C4DT Incubation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating reified C4DT Incubation nodes."@en ;
+    sh:property [ sh:path c4dt:incubator_status ; sh:name "incubator_status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:incubator_work ; sh:name "incubator_work" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path c4dt:hasProduct ; sh:name "hasProduct" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node c4dt:ProductShape ] .

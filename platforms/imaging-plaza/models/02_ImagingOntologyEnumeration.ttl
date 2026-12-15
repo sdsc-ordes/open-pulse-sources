@@ -1,0 +1,672 @@
+@prefix schema: <http://schema.org/>.
+@prefix sd: <https://w3id.org/okn/o/sd#>.
+@prefix bio: <https://bioschemas.org/>.
+@prefix spe: <https://openschemas.github.io/spec-container/specifications/>.
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix shsh: <http://www.w3.org/ns/shacl-shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix imag: <https://imaging-plaza.epfl.ch/ontology#> .
+@prefix md4i: <http://w3id.org/nfdi4ing/metadata4ing#>.
+@prefix sphn: <https://biomedit.ch/rdf/sphn-schema/sphn#>.
+@prefix dmib: <https://biomedit.ch/rdf/sphn-schema/dmib#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+imag:EnumerationType a rdfs:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    rdfs:comment "EnumerationType class used to group all enumeration classes under" ;
+    rdfs:label "Enumeration Type" ;
+.
+
+imag:ImagingModalityEnum a rdfs:Class ;
+    rdfs:comment "Enumeration class for imaging modality" ;
+    rdfs:label "Imaging Modality Enumeration" ;
+    rdfs:subClassOf imag:EnumerationType ;
+.
+
+imag:MRI a imag:ImagingModalityEnum ;
+    rdfs:label "MRI" ;
+.
+
+imag:CAT a imag:ImagingModalityEnum ;
+    rdfs:label "CAT" ;
+.
+
+imag:XRay a imag:ImagingModalityEnum ;
+    rdfs:label "X-ray" ;
+.
+
+imag:Any a imag:ImagingModalityEnum ;
+    rdfs:label "Any" ;
+.
+
+imag:AffiliationEnum a rdfs:Class ;
+    rdfs:comment "Enumeration class for affiliation" ;
+    rdfs:label "Affiliation Enumeration" ;
+    rdfs:subClassOf imag:EnumerationType ;
+.
+
+imag:EPFL a imag:AffiliationEnum ;
+    rdfs:label "EPFL" ;
+.
+
+imag:UNIL a imag:AffiliationEnum ;
+    rdfs:label "UNIL" ;
+.
+
+imag:ETHZ a imag:AffiliationEnum ;
+    rdfs:label "ETHZ" ;
+.
+
+imag:UZH a imag:AffiliationEnum ;
+    rdfs:label "UZH" ;
+.
+
+imag:NoneAffiliation a imag:AffiliationEnum ;
+    rdfs:label "None" ;
+.
+
+imag:IsPluginModuleOfEnum a rdfs:Class ;
+    rdfs:comment "Enumeration class for plugin module" ;
+    rdfs:label "Plugin Module Enumeration" ;
+    rdfs:subClassOf imag:EnumerationType ;
+.
+
+imag:Fiji a imag:IsPluginModuleOfEnum ;
+    rdfs:label "Fiji" ;
+.
+
+imag:Napari a imag:IsPluginModuleOfEnum ;
+    rdfs:label "napari" ;
+.
+
+imag:Icy a imag:IsPluginModuleOfEnum ;
+    rdfs:label "icy" ;
+.
+
+imag:QuPath a imag:IsPluginModuleOfEnum ;
+    rdfs:label "qupath" ;
+.
+
+imag:OMERO a imag:IsPluginModuleOfEnum ;
+    rdfs:label "OMERO" ;
+.
+
+imag:Pyxu a imag:IsPluginModuleOfEnum ;
+    rdfs:label "pyxu" ;
+.
+
+imag:NonePluginModule a imag:IsPluginModuleOfEnum ;
+    rdfs:label "None" ;
+.
+
+imag:ApplicationCategoryEnum a rdfs:Class ;
+    rdfs:comment "Enumeration class for application category" ;
+    rdfs:label "Application Category Enumeration" ;
+    rdfs:subClassOf imag:EnumerationType ;
+.
+
+imag:DesktopApp a imag:ApplicationCategoryEnum ;
+    rdfs:label "Desktop app" ;
+.
+
+imag:Plugin a imag:ApplicationCategoryEnum ;
+    rdfs:label "Plugin" ;
+.
+
+imag:WebApp a imag:ApplicationCategoryEnum ;
+    rdfs:label "Web app" ;
+.
+
+imag:Notebook a imag:ApplicationCategoryEnum ;
+    rdfs:label "Notebook" ;
+.
+
+imag:Library a imag:ApplicationCategoryEnum ;
+    rdfs:label "Library" ;
+.
+
+imag:ImageObjectTagEnum a rdfs:Class ;
+    rdfs:comment "Enumeration class for image object tag" ;
+    rdfs:label "Image Object Tag Enumeration" ;
+    rdfs:subClassOf imag:EnumerationType ;
+.
+
+imag:Logo a imag:ImageObjectTagEnum ;
+    rdfs:label "logo" ;
+.
+
+imag:IllustrativeImage a imag:ImageObjectTagEnum ;
+    rdfs:label "illustrative image" ;
+.
+
+imag:BeforeImage a imag:ImageObjectTagEnum ;
+    rdfs:label "before image" ;
+.
+
+imag:AfterImage a imag:ImageObjectTagEnum ;
+    rdfs:label "after image" ;
+.
+
+imag:AnimatedImage a imag:ImageObjectTagEnum ;
+    rdfs:label "animated image" ;
+.
+
+imag:OperatingSystemEnum a rdfs:Class ;
+    rdfs:comment "Enumeration class for operating system" ;
+    rdfs:label "Operating System Enumeration" ;
+    rdfs:subClassOf imag:EnumerationType ;
+.
+
+imag:Windows a imag:OperatingSystemEnum ;
+    rdfs:label "Windows" ;
+.
+
+imag:Linux a imag:OperatingSystemEnum ;
+    rdfs:label "Linux" ;
+.
+
+imag:MacOS a imag:OperatingSystemEnum ;
+    rdfs:label "MacOS" ;
+.
+
+imag:OtherOS a imag:OperatingSystemEnum ;
+    rdfs:label "Other" ;
+.
+
+imag:ProcessorRequirementsEnum a rdfs:Class ;
+    rdfs:comment "Enumeration class for processor requirements" ;
+    rdfs:label "Processor Requirements Enumeration" ;
+    rdfs:subClassOf imag:EnumerationType ;
+.
+
+imag:ARM64 a imag:ProcessorRequirementsEnum ;
+    rdfs:label "ARM64" ;
+.
+
+imag:AMD64 a imag:ProcessorRequirementsEnum ;
+    rdfs:label "AMD64" ;
+.
+
+imag:NoneProcessorRequirement a imag:ProcessorRequirementsEnum ;
+    rdfs:label "None" ;
+.
+
+imag:FeatureEnum a rdfs:Class ;
+    rdfs:comment "Enumeration class for software features" ;
+    rdfs:label "Feature Enumeration" ;
+    rdfs:subClassOf imag:EnumerationType ;
+.
+
+imag:Annotation a imag:FeatureEnum ;
+    rdfs:label "Annotation" ;
+.
+
+imag:Labelling a imag:FeatureEnum ;
+    skos:broader imag:Annotation ;
+    rdfs:label "Labelling" ;
+.
+
+imag:OpticalFlow a imag:FeatureEnum ;
+    rdfs:label "Optical flow" ;
+.
+
+imag:DigitalImageCorrelation a imag:FeatureEnum ;
+    skos:broader imag:OpticalFlow ;
+    rdfs:label "Digital image correlation" ;
+.
+
+imag:MotionEstimation a imag:FeatureEnum ;
+    skos:broader imag:OpticalFlow ;
+    rdfs:label "Motion estimation" ;
+.
+
+imag:Registration a imag:FeatureEnum ;
+    skos:broader imag:OpticalFlow ;
+    rdfs:label "Registration" ;
+.
+
+imag:Stitching a imag:FeatureEnum ;
+    skos:broader imag:OpticalFlow ;
+    rdfs:label "Stitching" ;
+.
+
+imag:DriftCorrection a imag:FeatureEnum ;
+    skos:broader imag:OpticalFlow ;
+    rdfs:label "Drift correction" ;
+.
+
+imag:Denoising a imag:FeatureEnum ;
+    rdfs:label "Denoising" ;
+.
+
+imag:Deblurring a imag:FeatureEnum ;
+    skos:broader imag:Denoising ;
+    rdfs:label "Deblurring" ;
+.
+
+imag:Smoothing a imag:FeatureEnum ;
+    skos:broader imag:Denoising ;
+    rdfs:label "Smoothing" ;
+.
+
+imag:Deconvolution a imag:FeatureEnum ;
+    skos:broader imag:Denoising ;
+    rdfs:label "Deconvolution" ;
+.
+
+imag:Preprocessing a imag:FeatureEnum ;
+    rdfs:label "Preprocessing" ;
+.
+
+imag:Filtering a imag:FeatureEnum ;
+    skos:broader imag:Preprocessing ;
+    rdfs:label "Filtering" ;
+.
+
+imag:ImageSimplification a imag:FeatureEnum ;
+    skos:broader imag:Preprocessing ;
+    rdfs:label "Image simplification" ;
+.
+
+imag:Segmentation a imag:FeatureEnum ;
+    rdfs:label "Segmentation" ;
+.
+
+imag:Classification a imag:FeatureEnum ;
+    skos:broader imag:Segmentation ;
+    rdfs:label "Classification" ;
+.
+
+imag:ObjectDetection a imag:FeatureEnum ;
+    skos:broader imag:Segmentation ;
+    rdfs:label "Object detection" ;
+.
+
+imag:ObjectRecognition a imag:FeatureEnum ;
+    skos:broader imag:Segmentation ;
+    rdfs:label "Object recognition" ;
+.
+
+imag:Clustering a imag:FeatureEnum ;
+    skos:broader imag:Segmentation ;
+    rdfs:label "Clustering" ;
+.
+
+imag:Grouping a imag:FeatureEnum ;
+    skos:broader imag:Segmentation ;
+    rdfs:label "Grouping" ;
+.
+
+imag:PatternRecognition a imag:FeatureEnum ;
+    skos:broader imag:Segmentation ;
+    rdfs:label "Pattern recognition" ;
+.
+
+imag:TemplateMatching a imag:FeatureEnum ;
+    skos:broader imag:Segmentation ;
+    rdfs:label "Template matching" ;
+.
+
+imag:InstanceSegmentation a imag:FeatureEnum ;
+    skos:broader imag:Segmentation ;
+    rdfs:label "Instance segmentation" ;
+.
+
+imag:PixelClassification a imag:FeatureEnum ;
+    skos:broader imag:Segmentation ;
+    rdfs:label "Pixel classification" ;
+.
+
+imag:FeatureExtraction a imag:FeatureEnum ;
+    rdfs:label "Feature extraction" ;
+.
+
+imag:DimensionalityReduction a imag:FeatureEnum ;
+    skos:broader imag:FeatureExtraction ;
+    rdfs:label "Dimensionality reduction" ;
+.
+
+imag:DirectionalImageAnalysis a imag:FeatureEnum ;
+    skos:broader imag:FeatureExtraction ;
+    rdfs:label "Directional image analysis" ;
+.
+
+imag:PoseEstimation a imag:FeatureEnum ;
+    rdfs:label "Pose estimation" ;
+.
+
+imag:PoseInformation a imag:FeatureEnum ;
+    skos:broader  imag:PoseEstimation ;
+    rdfs:label "Pose information" ;
+.
+
+imag:PoseDetection a imag:FeatureEnum ;
+    skos:broader  imag:PoseEstimation ;
+    rdfs:label "Pose detection" ;
+.
+
+imag:OrientationAnalysis a imag:FeatureEnum ;
+    skos:broader  imag:PoseEstimation ;
+    rdfs:label "Orientation analysis" ;
+.
+
+imag:SceneReconstruction a imag:FeatureEnum ;
+    rdfs:label "Scene reconstruction" ;
+.
+
+imag:Reconstruction3d a imag:FeatureEnum ;
+    skos:broader imag:SceneReconstruction ;
+    rdfs:label "3d reconstruction" ;
+.
+
+imag:ModelGeneration3d a imag:FeatureEnum ;
+    skos:broader imag:SceneReconstruction ;
+    rdfs:label "3d model generation" ;
+.
+
+imag:MorphologicalReconstruction a imag:FeatureEnum ;
+    skos:broader imag:SceneReconstruction ;
+    rdfs:label "Morphological reconstruction" ;
+.
+
+imag:DepthEstimation a imag:FeatureEnum ;
+    skos:broader imag:SceneReconstruction ;
+    rdfs:label "Depth estimation" ;
+.
+
+imag:CurvatureEstimation a imag:FeatureEnum ;
+    skos:broader imag:SceneReconstruction ;
+    rdfs:label "Curvature estimation" ;
+.
+
+imag:ShadingEstimation a imag:FeatureEnum ;
+    skos:broader imag:SceneReconstruction ;
+    rdfs:label "Shading estimation" ;
+.
+
+imag:Modelling a imag:FeatureEnum ;
+    rdfs:label "Modelling" ;
+.
+
+imag:Simulation a imag:FeatureEnum ;
+    skos:broader imag:Modelling ;
+    rdfs:label "Simulation" ;
+.
+
+imag:Drawing a imag:FeatureEnum ;
+    rdfs:label "Drawing" ;
+.
+
+imag:Visualization a imag:FeatureEnum ;
+    skos:broader imag:Drawing ;
+    rdfs:label "Visualization" ;
+.
+
+imag:Rendering a imag:FeatureEnum ;
+    skos:broader imag:Drawing ;
+    rdfs:label "Rendering" ;
+.
+
+imag:ImageEnhancement a imag:FeatureEnum ;
+    skos:broader imag:Drawing ;
+    rdfs:label "Image enhancement" ;
+.
+
+imag:StatisticsMeasurement a imag:FeatureEnum ;
+    rdfs:label "Statistics measurement" ;
+.
+
+imag:QualityMetricMeasurement a imag:FeatureEnum ;
+    skos:broader imag:StatisticsMeasurement ;
+    rdfs:label "Quality metric measurement" ;
+.
+
+imag:DistributionMeasurements a imag:FeatureEnum ;
+    skos:broader imag:StatisticsMeasurement ;
+    rdfs:label "Distribution measurements" ;
+.
+
+imag:ImageQualityAssessment a imag:FeatureEnum ;
+    skos:broader imag:StatisticsMeasurement ;
+    rdfs:label "Image quality assessment" ;
+.
+
+imag:MeshGeneration a imag:FeatureEnum ;
+    rdfs:label "Mesh generation" ;
+.
+
+imag:Voxelization a imag:FeatureEnum ;
+    skos:broader imag:MeshGeneration ;
+    rdfs:label "Voxelization" ;
+.
+
+imag:SurfaceParameterisation a imag:FeatureEnum ;
+    skos:broader imag:MeshGeneration ;
+    rdfs:label "Surface parameterisation" ;
+.
+
+imag:MorphologicalAnalysis a imag:FeatureEnum ;
+    rdfs:label "Morphological analysis" ;
+.
+
+imag:FeatureDetection a imag:FeatureEnum ;
+    skos:broader imag:MorphologicalAnalysis  ;
+    rdfs:label "Feature detection" ;
+.
+
+imag:Tracking a imag:FeatureEnum ;
+    rdfs:label "Tracking" ;
+.
+
+imag:VisualQuestionAnswering a imag:FeatureEnum ;
+    rdfs:label "Visual question answering" ;
+.
+
+imag:SoftwareRequirementsEnum a rdfs:Class ;
+    rdfs:comment "Enumeration class for software requirements" ;
+    rdfs:label "Software Requirements Enumeration" ;
+    rdfs:subClassOf imag:EnumerationType ;
+.
+
+imag:PyTorch_2_2 a imag:SoftwareRequirementsEnum ;
+    rdfs:label "PyTorch 2.2" ;
+.
+
+imag:PyTorch_2_1 a imag:SoftwareRequirementsEnum ;
+    rdfs:label "PyTorch 2.1" ;
+.
+
+imag:PyTorch_2_0 a imag:SoftwareRequirementsEnum ;
+    rdfs:label "PyTorch 2.0" ;
+.
+
+imag:PyTorch_1_13 a imag:SoftwareRequirementsEnum ;
+    rdfs:label "PyTorch 1.13" ;
+.
+
+imag:Tensorflow_2_15 a imag:SoftwareRequirementsEnum ;
+    rdfs:label "Tensorflow 2.15" ;
+.
+
+imag:Tensorflow_2_4 a imag:SoftwareRequirementsEnum ;
+    rdfs:label "Tensorflow 2.4" ;
+.
+
+imag:Tensorflow_2_2 a imag:SoftwareRequirementsEnum ;
+    rdfs:label "Tensorflow 2.2" ;
+.
+
+imag:Tensorflow_2_0 a imag:SoftwareRequirementsEnum ;
+    rdfs:label "Tensorflow 2.0" ;
+.
+
+imag:Tensorflow_1_8 a imag:SoftwareRequirementsEnum ;
+    rdfs:label "Tensorflow 1.8" ;
+.
+
+imag:Tensorflow_1_5 a imag:SoftwareRequirementsEnum ;
+    rdfs:label "Tensorflow 1.5" ;
+.
+
+imag:Tensorflow_1_4 a imag:SoftwareRequirementsEnum ;
+    rdfs:label "Tensorflow 1.4" ;
+.
+
+imag:CUDA_11_8 a imag:SoftwareRequirementsEnum ;
+    rdfs:label "CUDA 11.8" ;
+.
+
+imag:CUDA_12_1 a imag:SoftwareRequirementsEnum ;
+    rdfs:label "CUDA 12.1" ;
+.
+
+imag:CUDA_10_1 a imag:SoftwareRequirementsEnum ;
+    rdfs:label "CUDA 10.1" ;
+.
+
+imag:CUDA_9_0 a imag:SoftwareRequirementsEnum ;
+    rdfs:label "CUDA 9.0" ;
+.
+
+imag:NoneSoftwareRequirement a imag:SoftwareRequirementsEnum ;
+    rdfs:label "None" ;
+.
+
+imag:ComputerLanguageEnum a rdfs:Class ;
+    rdfs:comment "Enumeration class for computer languages" ;
+    rdfs:label "Computer Language Enumeration" ;
+    rdfs:subClassOf imag:EnumerationType ;
+.
+
+imag:Python a imag:ComputerLanguageEnum ;
+    rdfs:label "Python" ;
+.
+
+imag:Scala a imag:ComputerLanguageEnum ;
+    rdfs:label "Scala" ;
+.
+
+imag:Java a imag:ComputerLanguageEnum ;
+    rdfs:label "Java" ;
+.
+
+imag:JavaScript a imag:ComputerLanguageEnum ;
+    rdfs:label "JavaScript" ;
+.
+
+imag:GoLang a imag:ComputerLanguageEnum ;
+    rdfs:label "GoLang" ;
+.
+
+imag:Csharp a imag:ComputerLanguageEnum ;
+    rdfs:label "C#" ;
+.
+
+imag:C a imag:ComputerLanguageEnum ;
+    rdfs:label "C" ;
+.
+
+imag:Bash a imag:ComputerLanguageEnum ;
+    rdfs:label "bash" ;
+.
+
+imag:Shell a imag:ComputerLanguageEnum ;
+    rdfs:label "shell" ;
+.
+
+imag:R a imag:ComputerLanguageEnum ;
+    rdfs:label "R" ;
+.
+
+imag:Rust a imag:ComputerLanguageEnum ;
+    rdfs:label "Rust" ;
+.
+
+imag:Cplusplus a imag:ComputerLanguageEnum ;
+    rdfs:label "C++" ;
+.
+
+imag:MatLab a imag:ComputerLanguageEnum ;
+    rdfs:label "MATLAB" ;
+.
+
+imag:HostTypeEnumeration a rdfs:Class ;
+    rdfs:comment "Enumeration class for host type" ;
+    rdfs:label "Host Type Enumeration" ;
+    rdfs:subClassOf imag:EnumerationType ;
+.
+
+imag:PlazaGradioApplication a imag:HostTypeEnumeration ;
+    rdfs:label "Plaza Gradio Application" ;
+    .
+
+imag:RenkuProject a imag:HostTypeEnumeration ;
+    rdfs:label "Renku Project" ;
+    .
+
+imag:GoogleColab a imag:HostTypeEnumeration ;
+    rdfs:label "Google Colab" ;
+    .
+
+imag:Wasm a imag:HostTypeEnumeration ;
+    rdfs:label "WebAssembly" ;
+    .
+
+
+imag:OtherHostType a imag:HostTypeEnumeration ;
+    rdfs:label "Other" ;
+    .
+
+imag:DatasetFormatEnumeration a rdfs:Class ;
+    rdfs:comment "Enumeration class for dataset formats" ;
+    rdfs:label "Dataset Format Enumeration" ;
+    rdfs:subClassOf imag:EnumerationType ;
+.
+
+imag:DICOM a imag:DatasetFormatEnumeration ;
+    rdfs:label "DICOM (Medical Imaging Format)" ;
+.
+
+imag:NIfTI a imag:DatasetFormatEnumeration ;
+    rdfs:label "NIfTI (Neuroimaging Informatics Technology Initiative)" ;
+.
+
+imag:MINC a imag:DatasetFormatEnumeration ;
+    rdfs:label "MINC (Medical Imaging NetCDF)" ;
+.
+
+imag:NRRD a imag:DatasetFormatEnumeration ;
+    rdfs:label "NRRD (Nearly Raw Raster Data)" ;
+.
+
+imag:HDF5 a imag:DatasetFormatEnumeration ;
+    rdfs:label "HDF5 (Hierarchical Data Format)" ;
+.
+
+imag:Parquet a imag:DatasetFormatEnumeration ;
+    rdfs:label "Parquet" ;
+.
+
+imag:CSV_TSV a imag:DatasetFormatEnumeration ;
+    rdfs:label "CSV/TSV (Tabular Data)" ;
+.
+
+imag:JSON_XML a imag:DatasetFormatEnumeration ;
+    rdfs:label "JSON/XML (Structured Data Formats)" ;
+.
+
+imag:JPEG_PNG_TIFF a imag:DatasetFormatEnumeration ;
+    rdfs:label "JPEG/PNG/TIFF (Standard Image Formats)" ;
+.
+
+imag:RAW a imag:DatasetFormatEnumeration ;
+    rdfs:label "RAW (Unprocessed Binary Data)" ;
+.
+
+imag:OtherDatasetFormat a imag:DatasetFormatEnumeration ;
+    rdfs:label "Other" ;
+.

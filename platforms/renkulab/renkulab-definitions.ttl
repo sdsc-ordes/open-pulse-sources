@@ -1,0 +1,322 @@
+@prefix renkuLab: <https://openpulse.science/ontology/platforms/renkulab#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — RenkuLab Data Services v2 & KG API
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/renkulab#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - RenkuLab Data Services API" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim RenkuLab Data Services v2 REST (https://renkulab.io/api/data) and Search/Knowledge Graph JSON wire payloads for reproducible research projects, users, groups, namespaces, linked Git repositories, members, and data connectors, with direct alignments to the Open Pulse ontology." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://renkulab.io/api/data/spec.json>, <https://docs.renkulab.io/>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (PascalCase per RenkuLab API resource type)
+# ---------------------------------------------------------
+
+renkuLab:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "RenkuLab Project"@en ;
+    skos:definition "Reproducible research project resource returned by GET /api/data/projects, GET /api/data/projects/{id}, and /api/data/search/query?q=type:Project."@en ;
+    rdfs:subClassOf schema:Project, schema:SoftwareSourceCode .
+
+renkuLab:User a rdfs:Class, owl:Class ;
+    skos:prefLabel "RenkuLab User"@en ;
+    skos:definition "User account resource returned by GET /api/data/users, GET /api/data/user, and /api/data/search/query?q=type:User."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile .
+
+renkuLab:Group a rdfs:Class, owl:Class ;
+    skos:prefLabel "RenkuLab Group"@en ;
+    skos:definition "Collaborative research group resource returned by GET /api/data/groups, GET /api/data/groups/{slug}, and /api/data/search/query?q=type:Group."@en ;
+    rdfs:subClassOf org:Organization, pulse:OrganizationProfile .
+
+renkuLab:Namespace a rdfs:Class, owl:Class ;
+    skos:prefLabel "RenkuLab Namespace"@en ;
+    skos:definition "User or Group namespace descriptor returned by GET /api/data/namespaces/{slug} or embedded under project.namespace."@en ;
+    rdfs:subClassOf pulse:PlatformProfile .
+
+renkuLab:Repository a rdfs:Class, owl:Class ;
+    skos:prefLabel "RenkuLab Linked Git Repository"@en ;
+    skos:definition "External Git code repository reference linked under repositories[] on a RenkuLab v2 Project."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode .
+
+renkuLab:Member a rdfs:Class, owl:Class ;
+    skos:prefLabel "RenkuLab Member"@en ;
+    skos:definition "Role-annotated user membership entry returned by GET /api/data/projects/{id}/members and GET /api/data/groups/{slug}/members."@en ;
+    rdfs:subClassOf org:Membership .
+
+renkuLab:DataConnector a rdfs:Class, owl:Class ;
+    skos:prefLabel "RenkuLab Data Connector"@en ;
+    skos:definition "External cloud or repository storage mount resource returned by GET /api/data/data_connectors."@en ;
+    rdfs:subClassOf schema:Dataset .
+
+renkuLab:StorageConfiguration a rdfs:Class, owl:Class ;
+    skos:prefLabel "RenkuLab Storage Configuration"@en ;
+    skos:definition "Nested rclone storage backend configuration block returned under data_connector.storage."@en .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim RenkuLab REST & Search Wire Keys
+# ---------------------------------------------------------
+
+# --- Core Identity, Slugs & Namespaces ---
+
+renkuLab:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Immutable ULID string (on Project, Group, Namespace, DataConnector) or Keycloak UUID string (on User and Member)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch pulse:platformInternalId .
+
+renkuLab:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Human-readable display title of a Project, Group, Namespace, or DataConnector."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+renkuLab:slug a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "slug"@en ;
+    skos:definition "URL-safe single-segment slug of a Project, Group, User, Namespace, or DataConnector."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:platformUsername, pulse:organizationHandle .
+
+renkuLab:path a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "path"@en ;
+    skos:definition "Full '<namespace>/<slug>' path on search/resource payloads (or bare slug on User/Group search items)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:repositoryHandle, pulse:platformUsername, pulse:organizationHandle .
+
+renkuLab:namespace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "namespace"@en ;
+    skos:definition "Owning user or group namespace slug string (or embedded Namespace object) on a Project, DataConnector, or Member."@en ;
+    skos:closeMatch pulse:ownedBy, pulse:organizationHandle, pulse:platformUsername ;
+    skos:editorialNote "RenkuLab v2 emits namespace as a string slug on flat endpoints (e.g. 'swiss-data-science-center') and occasionally as a nested Namespace dict; combine '{namespace}/{slug}' for canonical https://renkulab.io/p/{namespace}/{slug} project URLs."@en .
+
+renkuLab:namespace_kind a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "namespace_kind"@en ;
+    skos:definition "Discriminator on GET /api/data/namespaces/{slug} ('user' or 'group')."@en ;
+    rdfs:domain renkuLab:Namespace ;
+    rdfs:range xsd:string .
+
+renkuLab:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Entity type discriminator returned on /api/data/search/query items ('Project', 'User', 'Group', 'DataConnector')."@en ;
+    rdfs:range xsd:string .
+
+renkuLab:etag a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "etag"@en ;
+    skos:definition "Entity tag version token for optimistic concurrency control on RenkuLab v2 resources."@en ;
+    rdfs:range xsd:string .
+
+# --- Project Metadata, Visibility, Templates & Repositories ---
+
+renkuLab:visibility a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "visibility"@en ;
+    skos:definition "Access visibility level of a Project or DataConnector ('public', 'private', or 'internal')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:visibility ;
+    skos:editorialNote "Map 'public' -> pulse:PublicVisibility, 'private' -> pulse:PrivateVisibility, 'internal' -> pulse:InternalVisibility."@en .
+
+renkuLab:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Short summary description of a Project, Group, or DataConnector."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+renkuLab:documentation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "documentation"@en ;
+    skos:definition "Long-form Markdown project documentation / overview content returned on GET /api/data/projects/{id}."@en ;
+    rdfs:domain renkuLab:Project ;
+    rdfs:range xsd:string ;
+    skos:subPropertyOf schema:description ;
+    skos:closeMatch pulse:readme .
+
+renkuLab:keywords a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keywords"@en ;
+    skos:definition "Array of free-text topical keywords attached to a Project or DataConnector."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:tag, pulse:keyword .
+
+renkuLab:repositories a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "repositories"@en ;
+    skos:definition "External Git repository HTTPS URLs (or Repository descriptors) mounted into a RenkuLab v2 Project."@en ;
+    rdfs:domain renkuLab:Project ;
+    skos:closeMatch pulse:relatedRepository, schema:codeRepository ;
+    skos:editorialNote "In RenkuLab v2, a Project decouples project metadata from one or more external Git repositories (GitHub, GitLab, etc.) listed as URL strings in repositories[]."@en .
+
+renkuLab:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Git repository URL on a Repository descriptor."@en ;
+    rdfs:domain renkuLab:Repository ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:codeRepository, schema:url .
+
+renkuLab:provider a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "provider"@en ;
+    skos:definition "Hosting provider identifier on a Repository or StorageConfiguration (e.g. 'github', 'gitlab', 'switchDrive', 'envidat_v1')."@en ;
+    rdfs:range xsd:string .
+
+renkuLab:template_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "template_id"@en ;
+    skos:definition "ULID of the source RenkuLab template project from which this Project was instantiated (nullable)."@en ;
+    rdfs:domain renkuLab:Project ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:externalReference .
+
+renkuLab:is_template a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_template"@en ;
+    skos:definition "Whether the RenkuLab Project is published as a reusable starter template."@en ;
+    rdfs:domain renkuLab:Project ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch pulse:isTemplate .
+
+# --- Authorship & Timestamps (snake_case REST + camelCase Search) ---
+
+renkuLab:created_by a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created_by"@en ;
+    skos:definition "Creator user UUID string (or embedded User summary) on GET /api/data/{projects,groups,data_connectors}."@en ;
+    rdfs:subPropertyOf schema:author ;
+    skos:closeMatch pulse:ownedBy .
+
+renkuLab:createdBy a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "createdBy"@en ;
+    skos:definition "Creator user UUID string on /api/data/search/query items (camelCase counterpart of created_by)."@en ;
+    rdfs:subPropertyOf schema:author ;
+    skos:closeMatch pulse:ownedBy ;
+    skos:editorialNote "RenkuLab uses snake_case on resource endpoints (/projects, /groups, /data_connectors) and camelCase on /search/query."@en .
+
+renkuLab:creation_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "creation_date"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the Project, Group, Namespace, or DataConnector was created (resource endpoints)."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateCreated .
+
+renkuLab:creationDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "creationDate"@en ;
+    skos:definition "ISO-8601 UTC creation timestamp on /api/data/search/query items (camelCase counterpart of creation_date)."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateCreated .
+
+renkuLab:updated_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated_at"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the Project was most recently modified (resource endpoints)."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+renkuLab:updatedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updatedAt"@en ;
+    skos:definition "ISO-8601 UTC modification timestamp on /api/data/search/query items (camelCase counterpart of updated_at)."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+# --- User & Membership Properties ---
+
+renkuLab:username a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "username"@en ;
+    skos:definition "Account login username on RenkuLab User endpoints."@en ;
+    rdfs:domain renkuLab:User ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:platformUsername .
+
+renkuLab:first_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "first_name"@en ;
+    skos:definition "Given name of a User or Member (snake_case resource endpoints)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+renkuLab:firstName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "firstName"@en ;
+    skos:definition "Given name of a User on /api/data/search/query (camelCase counterpart of first_name)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+renkuLab:last_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last_name"@en ;
+    skos:definition "Family name of a User or Member (snake_case resource endpoints)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+renkuLab:lastName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lastName"@en ;
+    skos:definition "Family name of a User on /api/data/search/query (camelCase counterpart of last_name)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+renkuLab:email a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "email"@en ;
+    skos:definition "Email address on authenticated RenkuLab User or Knowledge Graph records (omitted on anonymous public /search/query User items)."@en ;
+    rdfs:domain renkuLab:User ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:email ;
+    skos:editorialNote "PRIVACY: Apply Open Pulse personal-email anonymization before emitting Person/PlatformProfile graphs."@en .
+
+renkuLab:is_admin a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_admin"@en ;
+    skos:definition "Whether the RenkuLab User has platform administrator privileges."@en ;
+    rdfs:domain renkuLab:User ;
+    rdfs:range xsd:boolean .
+
+renkuLab:role a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "role"@en ;
+    skos:definition "Membership access role on a Project or Group Member entry ('owner', 'editor', or 'viewer')."@en ;
+    rdfs:domain renkuLab:Member ;
+    rdfs:range xsd:string ;
+    skos:closeMatch org:role .
+
+# --- DataConnector & StorageConfiguration Properties ---
+
+renkuLab:storage a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "storage"@en ;
+    skos:definition "Nested StorageConfiguration object describing the rclone backend of a DataConnector."@en ;
+    rdfs:domain renkuLab:DataConnector ;
+    rdfs:range renkuLab:StorageConfiguration .
+
+renkuLab:storage_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "storage_type"@en ;
+    skos:definition "Rclone storage backend type identifier (e.g. 's3', 'switchDrive', 'polybox', 'webdav', 'doi', 'sftp')."@en ;
+    rdfs:range xsd:string .
+
+renkuLab:storageType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "storageType"@en ;
+    skos:definition "CamelCase counterpart of storage_type on /api/data/search/query DataConnector items."@en ;
+    rdfs:range xsd:string .
+
+renkuLab:configuration a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "configuration"@en ;
+    skos:definition "Backend-specific rclone connection parameters object inside StorageConfiguration."@en ;
+    rdfs:domain renkuLab:StorageConfiguration .
+
+renkuLab:source_path a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source_path"@en ;
+    skos:definition "Remote bucket/container path mounted by a DataConnector."@en ;
+    rdfs:domain renkuLab:StorageConfiguration ;
+    rdfs:range xsd:string .
+
+renkuLab:sourcePath a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sourcePath"@en ;
+    skos:definition "CamelCase counterpart of source_path."@en ;
+    rdfs:range xsd:string .
+
+renkuLab:target_path a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "target_path"@en ;
+    skos:definition "Default local filesystem mount directory inside a RenkuLab session."@en ;
+    rdfs:domain renkuLab:StorageConfiguration ;
+    rdfs:range xsd:string .
+
+renkuLab:targetPath a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "targetPath"@en ;
+    skos:definition "CamelCase counterpart of target_path."@en ;
+    rdfs:range xsd:string .
+
+renkuLab:readonly a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "readonly"@en ;
+    skos:definition "Whether the DataConnector mounts its remote storage in read-only mode."@en ;
+    rdfs:range xsd:boolean .

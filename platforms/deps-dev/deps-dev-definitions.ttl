@@ -1,0 +1,645 @@
+@prefix depsDev: <https://openpulse.science/ontology/platforms/deps-dev#> .
+@prefix reteDeps: <https://w3id.org/rete/deps-dev#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Google deps.dev API v3
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/deps-dev#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - deps.dev (Open Source Insights) API v3" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim Google Open Source Insights (deps.dev) API v3 and BigQuery export schemas for cross-ecosystem packages and versions (NPM, GO, MAVEN, PYPI, CARGO, NUGET, RUBYGEMS), resolved dependency graphs (nodes, edges, requirements), SLSA provenance and attestations, linked source-code projects with OpenSSF Scorecard and OSS-Fuzz metrics, and security advisories, aligned to Open Pulse and https://w3id.org/rete/deps-dev#." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://docs.deps.dev/api/v3/>, <https://docs.deps.dev/bigquery/v1/>, <https://w3id.org/rete/deps-dev#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (PascalCase per deps.dev API v3 object type)
+# ---------------------------------------------------------
+
+depsDev:Package a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Package"@en ;
+    skos:definition "Cross-version package resource returned by GET /v3/systems/{system}/packages/{package}."@en ;
+    rdfs:subClassOf schema:SoftwareApplication .
+
+depsDev:PackageKey a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Package Key"@en ;
+    skos:definition "Composite key ({system, name}) uniquely identifying a package within a registry ecosystem."@en .
+
+depsDev:Version a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Package Version"@en ;
+    skos:definition "Published package version resource returned by GET /v3/systems/{system}/packages/{package}/versions/{version} and BigQuery PackageVersions."@en ;
+    rdfs:subClassOf schema:SoftwareApplication ;
+    skos:exactMatch reteDeps:PackageVersion .
+
+depsDev:VersionKey a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Version Key"@en ;
+    skos:definition "Composite key ({system, name, version}) uniquely identifying a specific published package version."@en .
+
+depsDev:LicenseDetail a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev License Detail"@en ;
+    skos:definition "Structured license entry ({license, spdx}) returned under version.licenseDetails[] in API v3alpha/v3."@en .
+
+depsDev:Link a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev External Link"@en ;
+    skos:definition "Labeled external URL ({label, url}) attached to a package Version (e.g. HOMEPAGE, SOURCE_REPO, ISSUE_TRACKER, DOCUMENTATION)."@en .
+
+depsDev:SlsaProvenance a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev SLSA Provenance"@en ;
+    skos:definition "Supply-chain Levels for Software Artifacts (SLSA) build provenance record attached to a package Version."@en .
+
+depsDev:Attestation a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Build Attestation"@en ;
+    skos:definition "Cryptographic build/publish attestation (e.g. PyPI Trusted Publisher, npm provenance, Sigstore) on a package Version."@en .
+
+depsDev:UpstreamIdentifier a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Upstream Identifier"@en ;
+    skos:definition "Upstream source package/version identifier entry on a package Version."@en .
+
+depsDev:RelatedProject a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Related Project Link"@en ;
+    skos:definition "Typed and provenance-qualified association ({projectKey, relationProvenance, relationType}) linking a package Version to a source Project."@en .
+
+depsDev:ProjectKey a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Project Key"@en ;
+    skos:definition "Identifier wrapper ({id}, e.g. 'github.com/sdsc-ordes/gimie') identifying a source-code Project."@en .
+
+depsDev:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Source Project"@en ;
+    skos:definition "Source-code repository project resource (GitHub, GitLab, Bitbucket) returned by GET /v3/projects/{project} and BigQuery Projects."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode ;
+    skos:exactMatch reteDeps:Project .
+
+depsDev:OssFuzzInfo a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev OSS-Fuzz Coverage Info"@en ;
+    skos:definition "Google OSS-Fuzz continuous fuzzing integration and line-coverage metrics nested under project.ossFuzz."@en .
+
+depsDev:Scorecard a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev OpenSSF Scorecard"@en ;
+    skos:definition "OpenSSF Security Scorecard assessment object nested under project.scorecard (overallScore, date, checks[])."@en .
+
+depsDev:ScorecardRepository a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Scorecard Assessed Repository"@en ;
+    skos:definition "Repository name and Git commit SHA assessed by an OpenSSF Scorecard run."@en .
+
+depsDev:ScorecardCheck a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev OpenSSF Scorecard Check"@en ;
+    skos:definition "Individual security heuristic result (e.g. 'Code-Review', 'Maintained', 'Token-Permissions', 'Vulnerabilities') inside scorecard.checks[]."@en .
+
+depsDev:ScorecardDocumentation a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Scorecard Check Documentation"@en ;
+    skos:definition "Short description and documentation URL nested under scorecard.checks[].documentation."@en .
+
+depsDev:DependencyGraph a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Resolved Dependency Graph"@en ;
+    skos:definition "Resolved transitive dependency DAG ({nodes[], edges[], error}) returned by GET /v3/systems/{system}/packages/{package}/versions/{version}:dependencies."@en .
+
+depsDev:DependencyNode a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Dependency Graph Node"@en ;
+    skos:definition "Node in a resolved DependencyGraph representing the root package version (SELF) or a direct/indirect dependency."@en .
+
+depsDev:DependencyEdge a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Dependency Graph Edge"@en ;
+    skos:definition "Directed version-requirement edge ({fromNode, toNode, requirement}) inside DependencyGraph.edges[]."@en .
+
+depsDev:Advisory a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Security Advisory"@en ;
+    skos:definition "OSV / GHSA security vulnerability advisory returned by GET /v3/advisories/{advisory} and BigQuery Advisories."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch reteDeps:Advisory .
+
+depsDev:AdvisoryKey a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Advisory Key"@en ;
+    skos:definition "Identifier wrapper ({id}, e.g. 'GHSA-xxxx-xxxx-xxxx') referencing a Security Advisory."@en .
+
+depsDev:AdvisoryPackage a rdfs:Class, owl:Class ;
+    skos:prefLabel "deps.dev Advisory Affected Package"@en ;
+    skos:definition "Affected package version range entry inside BigQuery Advisories.packages[]."@en .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim deps.dev API v3 / BigQuery Keys
+# ---------------------------------------------------------
+
+# --- Package & Version Identity Keys ---
+
+depsDev:packageKey a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "packageKey"@en ;
+    skos:definition "Nested PackageKey ({system, name}) on a Package."@en ;
+    rdfs:domain depsDev:Package ;
+    rdfs:range depsDev:PackageKey .
+
+depsDev:versionKey a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "versionKey"@en ;
+    skos:definition "Nested VersionKey ({system, name, version}) on a Version or DependencyNode."@en ;
+    rdfs:range depsDev:VersionKey .
+
+depsDev:versions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "versions"@en ;
+    skos:definition "Array of Version summaries listed on a Package resource."@en ;
+    rdfs:domain depsDev:Package ;
+    rdfs:range depsDev:Version .
+
+depsDev:system a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "system"@en ;
+    skos:definition "Package registry ecosystem identifier ('NPM', 'GO', 'MAVEN', 'PYPI', 'CARGO', 'NUGET', 'RUBYGEMS')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDeps:system .
+
+depsDev:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Package name (on PackageKey, VersionKey, AdvisoryPackage), repository slug (on Project, ScorecardRepository), or check name (on ScorecardCheck)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch reteDeps:packageName .
+
+depsDev:version a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version"@en ;
+    skos:definition "Exact published version string on VersionKey (e.g. '4.17.21', 'v1.2.3')."@en ;
+    rdfs:domain depsDev:VersionKey ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:version .
+
+depsDev:purl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "purl"@en ;
+    skos:definition "Canonical Package URL (purl) string (e.g. 'pkg:pypi/requests@2.32.3') serving as the cross-ecosystem join key."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier, schema:identifier ;
+    skos:exactMatch reteDeps:purl .
+
+depsDev:isDefault a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isDefault"@en ;
+    skos:definition "Whether this Version is currently the default/latest version installed by the ecosystem's package manager."@en ;
+    rdfs:domain depsDev:Version ;
+    rdfs:range xsd:boolean .
+
+depsDev:isDeprecated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isDeprecated"@en ;
+    skos:definition "Whether this package Version has been marked deprecated or yanked upstream."@en ;
+    rdfs:domain depsDev:Version ;
+    rdfs:range xsd:boolean .
+
+depsDev:deprecated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "deprecated"@en ;
+    skos:definition "Upstream deprecation notice message string on a package Version."@en ;
+    rdfs:domain depsDev:Version ;
+    rdfs:range xsd:string .
+
+depsDev:isRelease a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isRelease"@en ;
+    skos:definition "Whether the Version is a stable final release rather than a pre-release."@en ;
+    rdfs:domain depsDev:Version ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteDeps:isRelease .
+
+depsDev:versionOrdinal a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "versionOrdinal"@en ;
+    skos:definition "Monotonic version ordering index computed by deps.dev within a package."@en ;
+    rdfs:domain depsDev:Version ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteDeps:versionOrdinal .
+
+depsDev:publishedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publishedAt"@en ;
+    skos:definition "RFC 3339 / ISO-8601 UTC timestamp when the package Version was published to its upstream registry."@en ;
+    rdfs:domain depsDev:Version ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:datePublished .
+
+# --- Licenses, Links, Provenance & Attestations ---
+
+depsDev:licenses a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "licenses"@en ;
+    skos:definition "Array of SPDX license identifiers or license expression strings detected on a Version or Project."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:license ;
+    skos:editorialNote "Map recognized SPDX identifiers (excluding 'non-standard' / 'unknown') to https://spdx.org/licenses/{id}.html for schema:license."@en .
+
+depsDev:licenseDetails a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "licenseDetails"@en ;
+    skos:definition "Array of structured LicenseDetail items on a Version."@en ;
+    rdfs:domain depsDev:Version ;
+    rdfs:range depsDev:LicenseDetail .
+
+depsDev:spdx a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "spdx"@en ;
+    skos:definition "Normalized SPDX license expression string on a LicenseDetail."@en ;
+    rdfs:domain depsDev:LicenseDetail ;
+    rdfs:range xsd:string .
+
+depsDev:links a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "links"@en ;
+    skos:definition "Array of labeled external Link objects on a package Version."@en ;
+    rdfs:domain depsDev:Version ;
+    rdfs:range depsDev:Link ;
+    skos:closeMatch schema:url, schema:codeRepository .
+
+depsDev:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "label"@en ;
+    skos:definition "Role label of a Link on a package Version (e.g. 'HOMEPAGE', 'SOURCE_REPO', 'ISSUE_TRACKER', 'DOCUMENTATION', 'ORIGIN')."@en ;
+    rdfs:domain depsDev:Link ;
+    rdfs:range xsd:string .
+
+depsDev:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Target HTTPS URL on Link, SlsaProvenance, Attestation, Advisory, or ScorecardDocumentation."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+depsDev:registries a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "registries"@en ;
+    skos:definition "Base URLs of the package registries hosting this Version."@en ;
+    rdfs:domain depsDev:Version ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDeps:registry .
+
+depsDev:slsaProvenance a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "slsaProvenance"@en ;
+    skos:definition "SLSA build provenance record(s) attached to a package Version."@en ;
+    rdfs:domain depsDev:Version ;
+    rdfs:range depsDev:SlsaProvenance .
+
+depsDev:slsaProvenances a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "slsaProvenances"@en ;
+    skos:definition "Plural array form of SLSA provenance records returned on API v3 Version payloads."@en ;
+    rdfs:domain depsDev:Version ;
+    rdfs:range depsDev:SlsaProvenance .
+
+depsDev:attestations a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "attestations"@en ;
+    skos:definition "Array of cryptographic build/publish Attestation objects on a package Version."@en ;
+    rdfs:domain depsDev:Version ;
+    rdfs:range depsDev:Attestation .
+
+depsDev:sourceRepository a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sourceRepository"@en ;
+    skos:definition "Source repository URI recorded in a SlsaProvenance or Attestation."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:codeRepository ;
+    skos:exactMatch reteDeps:slsaSourceRepository .
+
+depsDev:commit a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "commit"@en ;
+    skos:definition "Git commit SHA digest recorded in a SlsaProvenance, Attestation, or ScorecardRepository."@en ;
+    rdfs:range xsd:string .
+
+depsDev:verified a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "verified"@en ;
+    skos:definition "Whether deps.dev cryptographically verified the SlsaProvenance or Attestation."@en ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteDeps:slsaVerified .
+
+depsDev:upstreamIdentifiers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "upstreamIdentifiers"@en ;
+    skos:definition "Array of UpstreamIdentifier records on a package Version."@en ;
+    rdfs:domain depsDev:Version ;
+    rdfs:range depsDev:UpstreamIdentifier .
+
+depsDev:packageName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "packageName"@en ;
+    skos:definition "Upstream package name string on an UpstreamIdentifier."@en ;
+    rdfs:domain depsDev:UpstreamIdentifier ;
+    rdfs:range xsd:string .
+
+depsDev:versionString a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "versionString"@en ;
+    skos:definition "Upstream version string on an UpstreamIdentifier."@en ;
+    rdfs:domain depsDev:UpstreamIdentifier ;
+    rdfs:range xsd:string .
+
+# --- Related Projects & Project Metrics ---
+
+depsDev:advisoryKeys a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "advisoryKeys"@en ;
+    skos:definition "Array of AdvisoryKey references affecting this package Version."@en ;
+    rdfs:domain depsDev:Version ;
+    rdfs:range depsDev:AdvisoryKey ;
+    skos:closeMatch reteDeps:hasAdvisory .
+
+depsDev:relatedProjects a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relatedProjects"@en ;
+    skos:definition "Array of RelatedProject links associating a package Version with its source repository or issue tracker."@en ;
+    rdfs:domain depsDev:Version ;
+    rdfs:range depsDev:RelatedProject ;
+    skos:closeMatch reteDeps:hasProject, schema:codeRepository .
+
+depsDev:projectKey a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "projectKey"@en ;
+    skos:definition "Nested ProjectKey ({id}) on a Project or RelatedProject."@en ;
+    rdfs:range depsDev:ProjectKey .
+
+depsDev:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Host-qualified project slug on ProjectKey (e.g. 'github.com/sdsc-ordes/gimie') or advisory ID on AdvisoryKey (e.g. 'GHSA-xxxx-xxxx-xxxx')."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:repositoryHandle ;
+    skos:editorialNote "On ProjectKey, strip leading 'github.com/' / 'gitlab.com/' / 'bitbucket.org/' host prefix when projecting to pulse:repositoryHandle ('owner/repo')."@en .
+
+depsDev:relationType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relationType"@en ;
+    skos:definition "Relationship role of a RelatedProject ('SOURCE_REPO' or 'ISSUE_TRACKER')."@en ;
+    rdfs:domain depsDev:RelatedProject ;
+    rdfs:range xsd:string .
+
+depsDev:relationProvenance a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relationProvenance"@en ;
+    skos:definition "Verification provenance explaining how deps.dev established a RelatedProject link (e.g. 'SLSA_ATTESTATION', 'PYPI_PUBLISHERS', 'NPM_PROVENANCE', 'CARGO_VCS_INFO', 'UNVERIFIED_METADATA')."@en ;
+    rdfs:domain depsDev:RelatedProject ;
+    rdfs:range xsd:string .
+
+depsDev:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Source host type on Project (e.g. 'GITHUB', 'GITLAB', 'BITBUCKET') or attestation URI type on Attestation."@en ;
+    rdfs:range xsd:string .
+
+depsDev:openIssuesCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openIssuesCount"@en ;
+    skos:definition "Count of open issues on the source Project repository."@en ;
+    rdfs:domain depsDev:Project ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:openIssueCount, reteDeps:openIssuesCount .
+
+depsDev:starsCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "starsCount"@en ;
+    skos:definition "Number of stargazers on the source Project repository."@en ;
+    rdfs:domain depsDev:Project ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:repositoryStars, reteDeps:starsCount .
+
+depsDev:forksCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "forksCount"@en ;
+    skos:definition "Number of forks of the source Project repository."@en ;
+    rdfs:domain depsDev:Project ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:repositoryForks, reteDeps:forksCount .
+
+depsDev:license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "Detected license identifier string on a Project or raw license string on LicenseDetail."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:license .
+
+depsDev:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Short text description of a Project, Version, or Advisory."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+depsDev:homepage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "homepage"@en ;
+    skos:definition "Homepage URL string configured on a source Project."@en ;
+    rdfs:domain depsDev:Project ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+# --- OSS-Fuzz & OpenSSF Scorecard Keys ---
+
+depsDev:ossFuzz a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "ossFuzz"@en ;
+    skos:definition "Nested OssFuzzInfo continuous fuzzing metrics on a Project."@en ;
+    rdfs:domain depsDev:Project ;
+    rdfs:range depsDev:OssFuzzInfo .
+
+depsDev:lineCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lineCount"@en ;
+    skos:definition "Total instrumented source lines analyzed by OSS-Fuzz."@en ;
+    rdfs:domain depsDev:OssFuzzInfo ;
+    rdfs:range xsd:integer .
+
+depsDev:lineCoverCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lineCoverCount"@en ;
+    skos:definition "Source lines covered during OSS-Fuzz fuzzing runs."@en ;
+    rdfs:domain depsDev:OssFuzzInfo ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteDeps:ossFuzzLineCoverCount .
+
+depsDev:configUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "configUrl"@en ;
+    skos:definition "URL to the project's OSS-Fuzz project.yaml configuration in google/oss-fuzz."@en ;
+    rdfs:domain depsDev:OssFuzzInfo ;
+    rdfs:range xsd:string .
+
+depsDev:date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date"@en ;
+    skos:definition "ISO-8601 date/timestamp when OSS-Fuzz coverage or OpenSSF Scorecard was collected."@en ;
+    rdfs:range xsd:string .
+
+depsDev:scorecard a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "scorecard"@en ;
+    skos:definition "Nested OpenSSF Scorecard security assessment on a Project."@en ;
+    rdfs:domain depsDev:Project ;
+    rdfs:range depsDev:Scorecard .
+
+depsDev:repository a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "repository"@en ;
+    skos:definition "ScorecardRepository block ({name, commit}) assessed by Scorecard."@en ;
+    rdfs:domain depsDev:Scorecard ;
+    rdfs:range depsDev:ScorecardRepository .
+
+depsDev:overallScore a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "overallScore"@en ;
+    skos:definition "Aggregate weighted OpenSSF Scorecard security score (0.0 to 10.0)."@en ;
+    rdfs:domain depsDev:Scorecard .
+
+depsDev:checks a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "checks"@en ;
+    skos:definition "Array of individual ScorecardCheck evaluations on a Scorecard."@en ;
+    rdfs:domain depsDev:Scorecard ;
+    rdfs:range depsDev:ScorecardCheck .
+
+depsDev:metadata a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "metadata"@en ;
+    skos:definition "Optional metadata strings attached to an OpenSSF Scorecard run."@en ;
+    rdfs:domain depsDev:Scorecard ;
+    rdfs:range xsd:string .
+
+depsDev:score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "score"@en ;
+    skos:definition "Integer check score (-1 when not applicable, or 0 to 10) on a ScorecardCheck."@en ;
+    rdfs:domain depsDev:ScorecardCheck ;
+    rdfs:range xsd:integer .
+
+depsDev:reason a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "reason"@en ;
+    skos:definition "Human-readable explanation for a ScorecardCheck score."@en ;
+    rdfs:domain depsDev:ScorecardCheck ;
+    rdfs:range xsd:string .
+
+depsDev:details a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "details"@en ;
+    skos:definition "Diagnostic log lines supporting a ScorecardCheck result."@en ;
+    rdfs:domain depsDev:ScorecardCheck ;
+    rdfs:range xsd:string .
+
+depsDev:documentation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "documentation"@en ;
+    skos:definition "Nested ScorecardDocumentation block on a ScorecardCheck."@en ;
+    rdfs:domain depsDev:ScorecardCheck ;
+    rdfs:range depsDev:ScorecardDocumentation .
+
+depsDev:shortDescription a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "shortDescription"@en ;
+    skos:definition "Concise summary of what a ScorecardCheck evaluates."@en ;
+    rdfs:domain depsDev:ScorecardDocumentation ;
+    rdfs:range xsd:string .
+
+# --- Dependency Graph Keys (:dependencies) ---
+
+depsDev:nodes a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "nodes"@en ;
+    skos:definition "Ordered array of DependencyNode vertices in a resolved DependencyGraph (index 0 is SELF)."@en ;
+    rdfs:domain depsDev:DependencyGraph ;
+    rdfs:range depsDev:DependencyNode .
+
+depsDev:edges a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "edges"@en ;
+    skos:definition "Directed DependencyEdge list connecting nodes[] indices in a resolved DependencyGraph."@en ;
+    rdfs:domain depsDev:DependencyGraph ;
+    rdfs:range depsDev:DependencyEdge ;
+    skos:closeMatch pulse:dependsOn, reteDeps:dependsOn .
+
+depsDev:error a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "error"@en ;
+    skos:definition "Graph-level resolution error message if dependency resolution failed."@en ;
+    rdfs:domain depsDev:DependencyGraph ;
+    rdfs:range xsd:string .
+
+depsDev:bundled a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "bundled"@en ;
+    skos:definition "Whether a DependencyNode is vendored/bundled inside its parent package."@en ;
+    rdfs:domain depsDev:DependencyNode ;
+    rdfs:range xsd:boolean .
+
+depsDev:relation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relation"@en ;
+    skos:definition "Depth classification of a DependencyNode relative to the queried root ('SELF', 'DIRECT', 'INDIRECT')."@en ;
+    rdfs:domain depsDev:DependencyNode ;
+    rdfs:range xsd:string .
+
+depsDev:errors a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "errors"@en ;
+    skos:definition "Node-level resolution warning or error messages on a DependencyNode."@en ;
+    rdfs:domain depsDev:DependencyNode ;
+    rdfs:range xsd:string .
+
+depsDev:fromNode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fromNode"@en ;
+    skos:definition "Zero-based index into DependencyGraph.nodes[] of the dependent package version."@en ;
+    rdfs:domain depsDev:DependencyEdge ;
+    rdfs:range xsd:integer .
+
+depsDev:toNode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "toNode"@en ;
+    skos:definition "Zero-based index into DependencyGraph.nodes[] of the required target dependency version."@en ;
+    rdfs:domain depsDev:DependencyEdge ;
+    rdfs:range xsd:integer ;
+    skos:closeMatch pulse:dependsOn, reteDeps:dependsOn .
+
+depsDev:requirement a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "requirement"@en ;
+    skos:definition "Declared version range constraint string on a DependencyEdge (e.g. '^4.17.0', '>=2.28,<3.0')."@en ;
+    rdfs:domain depsDev:DependencyEdge ;
+    rdfs:range xsd:string .
+
+# --- Security Advisory Keys ---
+
+depsDev:advisoryKey a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "advisoryKey"@en ;
+    skos:definition "Nested AdvisoryKey ({id}) on an Advisory resource."@en ;
+    rdfs:domain depsDev:Advisory ;
+    rdfs:range depsDev:AdvisoryKey .
+
+depsDev:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Summary headline of a Security Advisory."@en ;
+    rdfs:domain depsDev:Advisory ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+depsDev:aliases a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "aliases"@en ;
+    skos:definition "Alternate vulnerability identifiers (e.g. 'CVE-2024-12345') on an Advisory."@en ;
+    rdfs:domain depsDev:Advisory ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDeps:alias .
+
+depsDev:cvss3Score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cvss3Score"@en ;
+    skos:definition "Numeric CVSS v3 base vulnerability score (0.0 to 10.0) on an Advisory."@en ;
+    rdfs:domain depsDev:Advisory ;
+    skos:exactMatch reteDeps:cvss3Score .
+
+depsDev:cvss3Vector a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cvss3Vector"@en ;
+    skos:definition "CVSS v3 vector string (e.g. 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H') on an Advisory."@en ;
+    rdfs:domain depsDev:Advisory ;
+    rdfs:range xsd:string .
+
+depsDev:severity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "severity"@en ;
+    skos:definition "Qualitative vulnerability severity rating ('NONE', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL', 'UNKNOWN') on an Advisory."@en ;
+    rdfs:domain depsDev:Advisory ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDeps:severity .
+
+depsDev:githubSeverity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "githubSeverity"@en ;
+    skos:definition "GitHub Advisory Database qualitative severity rating on an Advisory."@en ;
+    rdfs:domain depsDev:Advisory ;
+    rdfs:range xsd:string .
+
+depsDev:source a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "Upstream advisory database code ('GHSA', 'OSV', 'NSWG') on Advisory, or identifier source on UpstreamIdentifier."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDeps:advisorySource .
+
+depsDev:sourceID a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sourceID"@en ;
+    skos:definition "Upstream database identifier of an Advisory."@en ;
+    rdfs:domain depsDev:Advisory ;
+    rdfs:range xsd:string .
+
+depsDev:sourceURL a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sourceURL"@en ;
+    skos:definition "Canonical upstream advisory URL."@en ;
+    rdfs:domain depsDev:Advisory ;
+    rdfs:range xsd:string .
+
+depsDev:referenceURLs a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "referenceURLs"@en ;
+    skos:definition "External reference and patch URLs listed on an Advisory."@en ;
+    rdfs:domain depsDev:Advisory ;
+    rdfs:range xsd:string .
+
+depsDev:disclosed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "disclosed"@en ;
+    skos:definition "Public disclosure timestamp string of an Advisory."@en ;
+    rdfs:domain depsDev:Advisory ;
+    rdfs:range xsd:string .
+
+depsDev:packages a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "packages"@en ;
+    skos:definition "Affected AdvisoryPackage entries listed on an Advisory."@en ;
+    rdfs:domain depsDev:Advisory ;
+    rdfs:range depsDev:AdvisoryPackage ;
+    skos:closeMatch reteDeps:affects .
+
+depsDev:affectedVersions a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affectedVersions"@en ;
+    skos:definition "Version range expression of affected versions on an AdvisoryPackage."@en ;
+    rdfs:domain depsDev:AdvisoryPackage ;
+    rdfs:range xsd:string .
+
+depsDev:unaffectedVersions a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unaffectedVersions"@en ;
+    skos:definition "Version range expression of patched/unaffected versions on an AdvisoryPackage."@en ;
+    rdfs:domain depsDev:AdvisoryPackage ;
+    rdfs:range xsd:string .

@@ -1,0 +1,125 @@
+{
+  "platform": "datacite",
+  "prefix": "dataCite",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/datacite#",
+  "primary_schema_strategy": "openapi",
+  "generated_ttl_files": [
+    {
+      "file": "../datacite-definitions.ttl",
+      "role": "definitions",
+      "bytes": 49721,
+      "sha256": "9430a57db3978f64f6f37b634d037d7624f2a0567f2aef3fb19d4ce9caab39db"
+    },
+    {
+      "file": "../datacite-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 34211,
+      "sha256": "a62cfae8546632af2cc162968544f1ca515b04e5970d4c01dca333c0a91018a9"
+    },
+    {
+      "file": "../datacite-shapes.ttl",
+      "role": "shapes",
+      "bytes": 34216,
+      "sha256": "b6c4791c5be9da87f281e5c5726b3d0991e45b686b1bdc793bcc5dc432a5f377"
+    },
+    {
+      "file": "../datacite-combined.ttl",
+      "role": "combined",
+      "bytes": 117276,
+      "sha256": "dff25bd7e8f328cfa146105546cf55d1a644b24d281b43b4991921ac7a34cb7d"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "datacite-combined.ttl",
+      "bytes": 53282,
+      "sha256": "9f5479b3582eca5dd02e8b3bf0b35bf863ecee33730fc0f2dec1fb4f120868bb",
+      "sliced": false
+    },
+    {
+      "file": "01_metadata.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://schema.datacite.org/meta/kernel-4.5/metadata.xsd",
+      "bytes": 41985,
+      "sha256": "e37de897a5bfc51ffe4aa04930c68b607ff4b12ed68a32286920d08d93f713ee",
+      "sliced": false
+    },
+    {
+      "file": "02_metadata.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://raw.githubusercontent.com/datacite/schema/master/source/meta/kernel-4.5/metadata.xsd",
+      "bytes": 41985,
+      "sha256": "e37de897a5bfc51ffe4aa04930c68b607ff4b12ed68a32286920d08d93f713ee",
+      "sliced": false
+    },
+    {
+      "file": "03_metadata.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://schema.datacite.org/meta/kernel-4.6/metadata.xsd",
+      "bytes": 42288,
+      "sha256": "11341a599b41edd0f92145df8863d43e9067c6aea9ed6fcd549d1340ace0c522",
+      "sliced": false
+    },
+    {
+      "file": "04_metadata.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://schema.datacite.org/meta/kernel-4.7/metadata.xsd",
+      "bytes": 42747,
+      "sha256": "be878f9afddeb677ec4cd274233de0c328246748305d9f58ee78352714412522",
+      "sliced": false
+    },
+    {
+      "file": "05_openapi.yaml",
+      "kind": "openapi",
+      "format": "openapi-3.0.0+yaml",
+      "source_url": "https://raw.githubusercontent.com/datacite/lupo/master/openapi.yaml",
+      "bytes": 131647,
+      "sha256": "45ede3c58075b5024f42dcb42cfa59261ef4f8307b7185dc81023dec38ab2256",
+      "sliced": false
+    },
+    {
+      "file": "06_schema.graphql",
+      "kind": "graphql_sdl",
+      "format": "graphql",
+      "source_url": "https://raw.githubusercontent.com/datacite/lupo/master/app/graphql/schema.graphql",
+      "bytes": 336728,
+      "sha256": "ad9a6f3501176ba012f0de2c7feb2084c7c304378e12027898242698e12ae4bb",
+      "sliced": false
+    },
+    {
+      "file": "07_definitions.json",
+      "kind": "json_schema",
+      "format": "json-schema-2020-12",
+      "source_url": "https://raw.githubusercontent.com/datacite/lupo/master/app/models/schemas/doi/definitions.json",
+      "bytes": 3077,
+      "sha256": "abf91033566aa7a616cc3496909e53ef28d4617fb2c4272aa98446e28684f196",
+      "sliced": false
+    },
+    {
+      "file": "08_relation_type.json",
+      "kind": "json_schema",
+      "format": "json-schema-2020-12",
+      "source_url": "https://raw.githubusercontent.com/datacite/lupo/master/app/models/schemas/doi/controlled_vocabularies/relation_type.json",
+      "bytes": 1002,
+      "sha256": "a54515ef7de7fad7185fdcd70e98de460f776bdb2ac6a943457ecc94df8a2033",
+      "sliced": false
+    },
+    {
+      "file": "09_datacite_4.3_schema.json",
+      "kind": "json_schema",
+      "format": "json-schema-draft-07",
+      "source_url": "https://schema.datacite.org/json/kernel-4.3/datacite_4.3_schema.json",
+      "bytes": 16851,
+      "sha256": "464100493475c0d430600135d952e84847e44b5e57e0d005b11e0513dcf517c2",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

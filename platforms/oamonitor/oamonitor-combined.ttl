@@ -1,0 +1,786 @@
+@prefix oaMonitor: <https://openpulse.science/ontology/platforms/oamonitor#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix coar-access: <http://purl.org/coar/access_right/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Swiss Open Access Monitor (OAM-CH) API
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/oamonitor#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Swiss Open Access Monitor (OAM-CH) API" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim JSON wire documents served by the Swiss Open Access Monitor API (https://oam.oamonitor.ch/api/data/public) for scholarly publications, journals, research organizations, academic publishers, consortial read-and-publish contracts, and APC/BPC publication cost data, with direct Open Access route alignments to COAR Access Rights and Open Pulse." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://oamonitor.ch/>, <https://oamonitor.ch/wiki/api/>, <http://purl.org/coar/access_right/>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (PascalCase per OAM-CH API entity; zero internal DB tables)
+# ---------------------------------------------------------
+
+oaMonitor:Publication a rdfs:Class, owl:Class ;
+    skos:prefLabel "OAM-CH Publication"@en ;
+    skos:definition "Scholarly publication document returned from the OAM-CH 'Publications' collection via GET /api/data/public."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle, pulse:Deposit .
+
+oaMonitor:Journal a rdfs:Class, owl:Class ;
+    skos:prefLabel "OAM-CH Journal"@en ;
+    skos:definition "Serial venue / journal document returned from the OAM-CH 'Journals' collection (and embedded under publication.source / publication.journal)."@en ;
+    rdfs:subClassOf schema:Periodical .
+
+oaMonitor:Organization a rdfs:Class, owl:Class ;
+    skos:prefLabel "OAM-CH Organization"@en ;
+    skos:altLabel "OAM-CH Organisation"@en ;
+    skos:definition "Swiss or partner research organization document returned from the OAM-CH 'Organisations' collection (keyed by canonical ROR IRI in _id) and embedded in publication.organisations[]."@en ;
+    rdfs:subClassOf org:Organization ;
+    skos:editorialNote "Upstream MongoDB collection is named 'Organisations' (British spelling)."@en .
+
+oaMonitor:Publisher a rdfs:Class, owl:Class ;
+    skos:prefLabel "OAM-CH Publisher"@en ;
+    skos:definition "Academic publisher document returned from the OAM-CH 'Publishers' collection and embedded under publication.publisher."@en ;
+    rdfs:subClassOf org:Organization .
+
+oaMonitor:Contract a rdfs:Class, owl:Class ;
+    skos:prefLabel "OAM-CH Read-and-Publish Contract"@en ;
+    skos:definition "Consortial (CSAL/swissuniversities) or institutional transformative / read-and-publish agreement modeled in the Swiss Open Access Monitor."@en ;
+    rdfs:subClassOf schema:CreativeWork .
+
+oaMonitor:CostData a rdfs:Class, owl:Class ;
+    skos:prefLabel "OAM-CH Publication Cost Data"@en ;
+    skos:definition "Article or book processing charge (APC/BPC) and transformative-agreement expenditure record associated with an OAM-CH Publication or Contract."@en ;
+    rdfs:subClassOf schema:MonetaryAmount .
+
+oaMonitor:PublishedDate a rdfs:Class, owl:Class ;
+    skos:prefLabel "OAM-CH Published Date Parts"@en ;
+    skos:definition "Nested date-parts object ({'year': YYYY, 'month': MM, 'day': DD}) returned under publication.published_date."@en .
+
+oaMonitor:Address a rdfs:Class, owl:Class ;
+    skos:prefLabel "OAM-CH Organization Address"@en ;
+    skos:definition "Nested geographic address object (city, country, country_code) returned under organisation.address."@en ;
+    rdfs:subClassOf schema:PostalAddress .
+
+oaMonitor:LocalizedLabel a rdfs:Class, owl:Class ;
+    skos:prefLabel "OAM-CH Localized Organization Label"@en ;
+    skos:definition "Language-tagged name entry ({'label': '...', 'iso639': '...'}) returned in organisation.labels[]."@en .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim OAM-CH Mongo-Proxy JSON Wire Keys
+# ---------------------------------------------------------
+
+# --- Shared Identity & Lifecycle Properties ---
+
+oaMonitor:_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "_id"@en ;
+    skos:definition "Primary document key across OAM-CH Mongo collections (e.g. ROR IRI 'https://ror.org/02s376052' on Organization, or opaque OAM ID on Publication, Journal, Publisher, Contract)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId, pulse:ror ;
+    skos:editorialNote "On Organization documents, _id is frequently the canonical https://ror.org/<id> URI directly."@en .
+
+oaMonitor:updated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the OAM-CH document was last refreshed upstream."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+# --- Publication, Journal & Open Access Classification Properties ---
+
+oaMonitor:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Digital Object Identifier string of an OAM-CH Publication."@en ;
+    rdfs:domain oaMonitor:Publication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:doi .
+
+oaMonitor:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Title of a Publication, Journal (including embedded publication.source.title), or Contract."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name, schema:headline .
+
+oaMonitor:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Landing page or best Open Access location URL on an OAM-CH Publication."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+oaMonitor:oa_color a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "oa_color"@en ;
+    skos:definition "OAM-CH Open Access route code on Publication, Journal, or Publisher: integer enum 0..7 in raw Mongo documents (0=closed, 1=gold, 2=green, 3=hybrid, 4=bronze, 5=diamond, 6=subscribe-to-open, 7=transformative) or lowercase color token."@en ;
+    skos:closeMatch pulse:accessRight, pulse:openAccessStatus, coar-access:c_abf2, coar-access:c_14cb ;
+    skos:editorialNote "TRAP: Raw Mongo cursor payloads encode oa_color as integer 0..7 (0='closed' -> pulse:ClosedAccess; 1..7 -> pulse:OpenAccess). Always map both integer code and lowercase color string."@en .
+
+oaMonitor:oa_status a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "oa_status"@en ;
+    skos:definition "Normalized textual Open Access status string ('gold', 'green', 'hybrid', 'bronze', 'closed', 'diamond', 'subscribe-to-open', 'transformative')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:accessRight, pulse:openAccessStatus, coar-access:c_abf2, coar-access:c_14cb .
+
+oaMonitor:license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "Content license identifier or URL detected on an OAM-CH Publication (e.g. 'cc-by', 'cc-by-nc-nd')."@en ;
+    rdfs:domain oaMonitor:Publication ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:license .
+
+oaMonitor:published_date a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "published_date"@en ;
+    skos:definition "Nested PublishedDate object ({'year': YYYY, 'month': MM, 'day': DD}) on an OAM-CH Publication."@en ;
+    rdfs:domain oaMonitor:Publication ;
+    rdfs:range oaMonitor:PublishedDate ;
+    skos:closeMatch schema:datePublished .
+
+oaMonitor:year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "year"@en ;
+    skos:definition "Four-digit publication or reporting year integer on Publication, PublishedDate, or CostData."@en ;
+    rdfs:range xsd:integer .
+
+oaMonitor:month a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "month"@en ;
+    skos:definition "Calendar month integer (1-12) inside PublishedDate."@en ;
+    rdfs:domain oaMonitor:PublishedDate ;
+    rdfs:range xsd:integer .
+
+oaMonitor:day a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "day"@en ;
+    skos:definition "Calendar day integer (1-31) inside PublishedDate."@en ;
+    rdfs:domain oaMonitor:PublishedDate ;
+    rdfs:range xsd:integer .
+
+oaMonitor:publisher a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Embedded Publisher summary ({'_id': '...', 'name': '...'}) or publisher name on Publication, Journal, or Contract."@en ;
+    rdfs:subPropertyOf schema:publisher .
+
+oaMonitor:source a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "Embedded container Journal object ({'_id': '...', 'title': '...', 'issns': [...]}) on an OAM-CH Publication."@en ;
+    rdfs:domain oaMonitor:Publication ;
+    rdfs:range oaMonitor:Journal .
+
+oaMonitor:journal a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "journal"@en ;
+    skos:definition "Journal reference or title associated with a Publication or Contract."@en .
+
+oaMonitor:issn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issn"@en ;
+    skos:definition "Primary ISSN string (print or electronic, e.g. '2041-1723') of a Journal or Publication venue."@en ;
+    rdfs:range xsd:string .
+
+oaMonitor:issns a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issns"@en ;
+    skos:definition "Array of all print and electronic ISSN strings attached to an OAM-CH Journal."@en ;
+    rdfs:range xsd:string .
+
+oaMonitor:doaj_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doaj_id"@en ;
+    skos:definition "Directory of Open Access Journals (DOAJ) identifier on an OAM-CH Journal."@en ;
+    rdfs:domain oaMonitor:Journal ;
+    rdfs:range xsd:string .
+
+oaMonitor:organisations a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "organisations"@en ;
+    skos:definition "Array of affiliated Organization summary objects ({'_id': 'https://ror.org/...', 'name': '...'}) on a Publication or Contract."@en ;
+    rdfs:range oaMonitor:Organization ;
+    rdfs:subPropertyOf schema:sourceOrganization .
+
+oaMonitor:is_epfl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_epfl"@en ;
+    skos:definition "Boolean flag indicating whether the Publication or Organization is affiliated with EPFL (https://ror.org/02s376052)."@en ;
+    rdfs:range xsd:boolean .
+
+# --- Organization & Publisher Properties ---
+
+oaMonitor:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Canonical display name of an Organization, Publisher, or Contract."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+oaMonitor:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "GRID/ROR institutional sector type on Organization (e.g. 'Education', 'Facility', 'Company'), document genre on Publication, or agreement type on Contract."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:organizationType .
+
+oaMonitor:ror_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ror_id"@en ;
+    skos:definition "Research Organization Registry (ROR) identifier URL or code on Organization or Publication."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:ror .
+
+oaMonitor:grid_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "grid_id"@en ;
+    skos:definition "Legacy Global Research Identifier Database (GRID) code (e.g. 'grid.5333.6') on Organization."@en ;
+    rdfs:domain oaMonitor:Organization ;
+    rdfs:range xsd:string .
+
+oaMonitor:acronyms a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "acronyms"@en ;
+    skos:definition "Institutional acronym strings array (e.g. ['EPFL']) on Organization."@en ;
+    rdfs:domain oaMonitor:Organization ;
+    rdfs:range xsd:string .
+
+oaMonitor:aliases a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "aliases"@en ;
+    skos:definition "Alternate name strings array on Organization or Publisher."@en ;
+    rdfs:range xsd:string .
+
+oaMonitor:labels a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "labels"@en ;
+    skos:definition "Language-tagged LocalizedLabel entries on Organization."@en ;
+    rdfs:domain oaMonitor:Organization ;
+    rdfs:range oaMonitor:LocalizedLabel .
+
+oaMonitor:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "label"@en ;
+    skos:definition "Translated organization name string inside LocalizedLabel."@en ;
+    rdfs:domain oaMonitor:LocalizedLabel ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+oaMonitor:iso639 a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "iso639"@en ;
+    skos:definition "ISO 639-1 two-letter language code ('fr', 'de', 'it', 'en') inside LocalizedLabel."@en ;
+    rdfs:domain oaMonitor:LocalizedLabel ;
+    rdfs:range xsd:string .
+
+oaMonitor:address a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "address"@en ;
+    skos:definition "Nested Address object on Organization."@en ;
+    rdfs:domain oaMonitor:Organization ;
+    rdfs:range oaMonitor:Address .
+
+oaMonitor:city a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "city"@en ;
+    skos:definition "City name inside Organization Address."@en ;
+    rdfs:domain oaMonitor:Address ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:location .
+
+oaMonitor:country a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country"@en ;
+    skos:definition "Country name inside Organization Address."@en ;
+    rdfs:domain oaMonitor:Address ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:country .
+
+oaMonitor:country_code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country_code"@en ;
+    skos:definition "ISO 3166-1 alpha-2 country code (e.g. 'CH') on Address or Organization."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:country .
+
+oaMonitor:prefixes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prefixes"@en ;
+    skos:definition "Crossref/DataCite DOI registrant prefixes owned by a Publisher (e.g. ['10.1038', '10.1007'])."@en ;
+    rdfs:domain oaMonitor:Publisher ;
+    rdfs:range xsd:string .
+
+# --- Contract & CostData Properties ---
+
+oaMonitor:contracts a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contracts"@en ;
+    skos:definition "Consortial or institutional Contract records covering a Publication or Journal."@en ;
+    rdfs:range oaMonitor:Contract .
+
+oaMonitor:contract_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contract_id"@en ;
+    skos:definition "Identifier referencing an OAM-CH Contract on CostData or Publication."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+oaMonitor:contract_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contract_type"@en ;
+    skos:definition "Agreement model classification on Contract (e.g. 'read-and-publish', 'publish-only', 'gold-discount')."@en ;
+    rdfs:domain oaMonitor:Contract ;
+    rdfs:range xsd:string .
+
+oaMonitor:consortium a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "consortium"@en ;
+    skos:definition "Negotiating library consortium name on Contract (e.g. 'CSAL')."@en ;
+    rdfs:domain oaMonitor:Contract ;
+    rdfs:range xsd:string .
+
+oaMonitor:identifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "identifier"@en ;
+    skos:definition "External agreement registry identifier (such as an ESAC Transformative Agreement ID) on Contract."@en ;
+    rdfs:domain oaMonitor:Contract ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+oaMonitor:start_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "start_date"@en ;
+    skos:definition "Effective start date of a Contract."@en ;
+    rdfs:domain oaMonitor:Contract ;
+    rdfs:subPropertyOf time:hasBeginning .
+
+oaMonitor:end_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "end_date"@en ;
+    skos:definition "Effective expiration date of a Contract."@en ;
+    rdfs:domain oaMonitor:Contract ;
+    rdfs:subPropertyOf time:hasEnd .
+
+oaMonitor:journals a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "journals"@en ;
+    skos:definition "Eligible Journal entries covered under a Contract."@en ;
+    rdfs:domain oaMonitor:Contract ;
+    rdfs:range oaMonitor:Journal .
+
+oaMonitor:cost_data a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "cost_data"@en ;
+    skos:definition "Nested CostData expenditure record attached to a Publication or Contract."@en ;
+    rdfs:range oaMonitor:CostData .
+
+oaMonitor:amount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "amount"@en ;
+    skos:definition "Monetary payment value on CostData."@en ;
+    rdfs:domain oaMonitor:CostData ;
+    rdfs:range xsd:decimal .
+
+oaMonitor:currency a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "currency"@en ;
+    skos:definition "ISO 4217 three-letter currency code (e.g. 'CHF', 'EUR', 'USD') on CostData."@en ;
+    rdfs:domain oaMonitor:CostData ;
+    rdfs:range xsd:string .
+
+oaMonitor:cost_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cost_type"@en ;
+    skos:definition "Expenditure category on CostData ('apc', 'bpc', 'hybrid-oa', 'read-and-publish', 'other')."@en ;
+    rdfs:domain oaMonitor:CostData ;
+    rdfs:range xsd:string .
+
+oaMonitor:invoice_year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "invoice_year"@en ;
+    skos:definition "Four-digit fiscal invoice year on CostData."@en ;
+    rdfs:domain oaMonitor:CostData ;
+    rdfs:range xsd:integer .
+
+oaMonitor:is_estimated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_estimated"@en ;
+    skos:definition "Whether the CostData amount is a list-price estimate rather than an audited institutional invoice."@en ;
+    rdfs:domain oaMonitor:CostData ;
+    rdfs:range xsd:boolean .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — OAM-CH Open Access & Institutional Vocabularies
+# ---------------------------------------------------------
+
+oaMonitor:OaColorEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OAM-CH Open Access Color Enumeration"@en ;
+    skos:definition "Open Access route classifications in the Swiss Open Access Monitor (oa_status tokens and oa_color integer codes 0..7)."@en ;
+    skos:closeMatch pulse:AccessRightEnumeration .
+
+oaMonitor:oa_closed a oaMonitor:OaColorEnumeration, skos:Concept ;
+    skos:prefLabel "closed"@en ;
+    skos:notation "closed" ;
+    skos:definition "Toll-access / closed publication without a legal free-to-read copy (OAM wire integer oa_color = 0)."@en ;
+    skos:exactMatch pulse:ClosedAccess ;
+    skos:closeMatch coar-access:c_14cb .
+
+oaMonitor:oa_gold a oaMonitor:OaColorEnumeration, skos:Concept ;
+    skos:prefLabel "gold"@en ;
+    skos:notation "gold" ;
+    skos:definition "Published in a fully Open Access journal (APC-funded or subsidized; OAM wire integer oa_color = 1)."@en ;
+    skos:closeMatch pulse:OpenAccess, coar-access:c_abf2 .
+
+oaMonitor:oa_green a oaMonitor:OaColorEnumeration, skos:Concept ;
+    skos:prefLabel "green"@en ;
+    skos:notation "green" ;
+    skos:definition "Toll-access journal article self-archived in an institutional or disciplinary repository (OAM wire integer oa_color = 2)."@en ;
+    skos:closeMatch pulse:OpenAccess, coar-access:c_abf2 .
+
+oaMonitor:oa_hybrid a oaMonitor:OaColorEnumeration, skos:Concept ;
+    skos:prefLabel "hybrid"@en ;
+    skos:notation "hybrid" ;
+    skos:definition "Open Access article under an open license in a subscription journal (individual APC or transformative agreement; OAM wire integer oa_color = 3)."@en ;
+    skos:closeMatch pulse:OpenAccess, coar-access:c_abf2 .
+
+oaMonitor:oa_bronze a oaMonitor:OaColorEnumeration, skos:Concept ;
+    skos:prefLabel "bronze"@en ;
+    skos:notation "bronze" ;
+    skos:definition "Free to read on the publisher website without an explicit open reuse license (OAM wire integer oa_color = 4)."@en ;
+    skos:closeMatch pulse:OpenAccess, coar-access:c_abf2 .
+
+oaMonitor:oa_diamond a oaMonitor:OaColorEnumeration, skos:Concept ;
+    skos:prefLabel "diamond"@en ;
+    skos:notation "diamond" ;
+    skos:definition "Published in a pure Open Access venue charging zero fees to either authors or readers (OAM wire integer oa_color = 5)."@en ;
+    skos:closeMatch pulse:OpenAccess, coar-access:c_abf2 .
+
+oaMonitor:oa_subscribe_to_open a oaMonitor:OaColorEnumeration, skos:Concept ;
+    skos:prefLabel "subscribe-to-open"@en ;
+    skos:notation "subscribe-to-open" ;
+    skos:definition "Open Access unlocked for the volume year via library Subscribe-to-Open (S2O) renewals (OAM wire integer oa_color = 6)."@en ;
+    skos:closeMatch pulse:OpenAccess, coar-access:c_abf2 .
+
+oaMonitor:oa_transformative a oaMonitor:OaColorEnumeration, skos:Concept ;
+    skos:prefLabel "transformative"@en ;
+    skos:notation "transformative" ;
+    skos:definition "Open Access published under a consortial transformative / read-and-publish agreement (OAM wire integer oa_color = 7)."@en ;
+    skos:closeMatch pulse:OpenAccess, coar-access:c_abf2 .
+
+oaMonitor:CostTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OAM-CH Cost Type Enumeration"@en ;
+    skos:definition "Wire values of oaMonitor:cost_type on CostData."@en .
+
+oaMonitor:cost_apc a oaMonitor:CostTypeEnumeration, skos:Concept ;
+    skos:prefLabel "apc"@en ; skos:notation "apc" ; skos:definition "Gold Open Access article processing charge."@en .
+oaMonitor:cost_bpc a oaMonitor:CostTypeEnumeration, skos:Concept ;
+    skos:prefLabel "bpc"@en ; skos:notation "bpc" ; skos:definition "Open Access book processing charge."@en .
+oaMonitor:cost_hybrid_oa a oaMonitor:CostTypeEnumeration, skos:Concept ;
+    skos:prefLabel "hybrid-oa"@en ; skos:notation "hybrid-oa" ; skos:definition "Hybrid journal Open Access fee outside a consortial bundle."@en .
+oaMonitor:cost_read_and_publish a oaMonitor:CostTypeEnumeration, skos:Concept ;
+    skos:prefLabel "read-and-publish"@en ; skos:notation "read-and-publish" ; skos:definition "Transformative read-and-publish agreement allocation."@en .
+oaMonitor:cost_other a oaMonitor:CostTypeEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ; skos:notation "other" ; skos:definition "Other publication charge (page, color, or submission fee)."@en .
+
+oaMonitor:OrganizationTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OAM-CH Organization Type Enumeration"@en ;
+    skos:definition "GRID/ROR institutional sector wire values of oaMonitor:type on Organization."@en ;
+    skos:closeMatch pulse:OrganizationTypeEnumeration .
+
+oaMonitor:org_Education a oaMonitor:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Education"@en ; skos:notation "Education" ; skos:definition "University or higher-education institution."@en ;
+    skos:exactMatch pulse:University .
+oaMonitor:org_Facility a oaMonitor:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Facility"@en ; skos:notation "Facility" ; skos:definition "Dedicated research institute or national laboratory facility."@en ;
+    skos:exactMatch pulse:ResearchInstitution .
+oaMonitor:org_Healthcare a oaMonitor:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Healthcare"@en ; skos:notation "Healthcare" ; skos:definition "University hospital or clinical center."@en ;
+    skos:closeMatch pulse:ResearchInstitution .
+oaMonitor:org_Company a oaMonitor:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Company"@en ; skos:notation "Company" ; skos:definition "Commercial enterprise."@en ;
+    skos:exactMatch pulse:PrivateCompany .
+oaMonitor:org_Government a oaMonitor:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Government"@en ; skos:notation "Government" ; skos:definition "Federal, cantonal, or municipal government agency."@en ;
+    skos:exactMatch pulse:GovernmentAgency .
+oaMonitor:org_Nonprofit a oaMonitor:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Nonprofit"@en ; skos:notation "Nonprofit" ; skos:definition "Non-profit association or foundation."@en ;
+    skos:exactMatch pulse:NonProfitOrganization .
+oaMonitor:org_Archive a oaMonitor:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Archive"@en ; skos:notation "Archive" ; skos:definition "Library, museum, or archive institution."@en ;
+    skos:closeMatch pulse:ResearchInstitution .
+oaMonitor:org_Other a oaMonitor:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ; skos:notation "Other" ; skos:definition "Other organization category."@en ;
+    skos:exactMatch pulse:OtherOrganizationType .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Swiss Open Access Monitor (OAM-CH) API
+# ---------------------------------------------------------
+# Open shapes (sh:closed false, zero sh:minCount) validating verbatim
+# OAM-CH JSON payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/oamonitor#"}}
+
+oaMonitor:PublicationShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:Publication ;
+    sh:closed false ;
+    rdfs:label "OAM-CH Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim OAM-CH Publications documents."@en ;
+    sh:property [ sh:path oaMonitor:_id ; sh:name "_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path oaMonitor:oa_color ;
+        sh:name "oa_color" ;
+        sh:or (
+            [ sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 7 ]
+            [ sh:datatype xsd:string ; sh:in ( "closed" "gold" "green" "hybrid" "bronze" "diamond" "subscribe-to-open" "transformative" ) ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:oa_status ;
+        sh:name "oa_status" ;
+        sh:datatype xsd:string ;
+        sh:in ( "closed" "gold" "green" "hybrid" "bronze" "diamond" "subscribe-to-open" "transformative" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path oaMonitor:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:year ; sh:name "year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path oaMonitor:published_date ;
+        sh:name "published_date" ;
+        sh:or (
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node oaMonitor:PublishedDateShape ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:publisher ;
+        sh:name "publisher" ;
+        sh:or (
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node oaMonitor:PublisherShape ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:source ;
+        sh:name "source" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node oaMonitor:JournalShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:journal ;
+        sh:name "journal" ;
+        sh:or (
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node oaMonitor:JournalShape ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path oaMonitor:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path oaMonitor:issns ; sh:name "issns" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path oaMonitor:organisations ;
+        sh:name "organisations" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node oaMonitor:OrganizationShape
+    ] ;
+    sh:property [ sh:path oaMonitor:ror_id ; sh:name "ror_id" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path oaMonitor:is_epfl ; sh:name "is_epfl" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path oaMonitor:contracts ;
+        sh:name "contracts" ;
+        sh:or (
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node oaMonitor:ContractShape ]
+            [ sh:datatype xsd:string ]
+        )
+    ] ;
+    sh:property [
+        sh:path oaMonitor:cost_data ;
+        sh:name "cost_data" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node oaMonitor:CostDataShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:updated ;
+        sh:name "updated" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] .
+
+oaMonitor:PublishedDateShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:PublishedDate ;
+    sh:closed false ;
+    rdfs:label "OAM-CH PublishedDate Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested publication.published_date objects."@en ;
+    sh:property [ sh:path oaMonitor:year ; sh:name "year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:month ; sh:name "month" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 12 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:day ; sh:name "day" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 31 ; sh:maxCount 1 ] .
+
+oaMonitor:JournalShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:Journal ;
+    sh:closed false ;
+    rdfs:label "OAM-CH Journal Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim OAM-CH Journals documents and embedded source objects."@en ;
+    sh:property [ sh:path oaMonitor:_id ; sh:name "_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path oaMonitor:oa_color ;
+        sh:name "oa_color" ;
+        sh:or (
+            [ sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 7 ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path oaMonitor:oa_status ; sh:name "oa_status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path oaMonitor:issns ; sh:name "issns" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path oaMonitor:doaj_id ; sh:name "doaj_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path oaMonitor:publisher ;
+        sh:name "publisher" ;
+        sh:or (
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node oaMonitor:PublisherShape ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:updated ;
+        sh:name "updated" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] .
+
+oaMonitor:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:Organization ;
+    sh:closed false ;
+    rdfs:label "OAM-CH Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim OAM-CH Organisations documents and embedded publication.organisations[] entries."@en ;
+    sh:property [ sh:path oaMonitor:_id ; sh:name "_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:ror_id ; sh:name "ror_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:grid_id ; sh:name "grid_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:country_code ; sh:name "country_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:acronyms ; sh:name "acronyms" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path oaMonitor:aliases ; sh:name "aliases" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path oaMonitor:is_epfl ; sh:name "is_epfl" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path oaMonitor:labels ;
+        sh:name "labels" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node oaMonitor:LocalizedLabelShape
+    ] ;
+    sh:property [
+        sh:path oaMonitor:address ;
+        sh:name "address" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node oaMonitor:AddressShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:updated ;
+        sh:name "updated" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] .
+
+oaMonitor:LocalizedLabelShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:LocalizedLabel ;
+    sh:closed false ;
+    rdfs:label "OAM-CH LocalizedLabel Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested organisation.labels[] entries."@en ;
+    sh:property [ sh:path oaMonitor:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:iso639 ; sh:name "iso639" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+oaMonitor:AddressShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:Address ;
+    sh:closed false ;
+    rdfs:label "OAM-CH Address Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested organisation.address objects."@en ;
+    sh:property [ sh:path oaMonitor:city ; sh:name "city" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:country ; sh:name "country" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:country_code ; sh:name "country_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+oaMonitor:PublisherShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:Publisher ;
+    sh:closed false ;
+    rdfs:label "OAM-CH Publisher Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim OAM-CH Publishers documents."@en ;
+    sh:property [ sh:path oaMonitor:_id ; sh:name "_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path oaMonitor:oa_color ;
+        sh:name "oa_color" ;
+        sh:or (
+            [ sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 7 ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path oaMonitor:oa_status ; sh:name "oa_status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:aliases ; sh:name "aliases" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path oaMonitor:prefixes ; sh:name "prefixes" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path oaMonitor:updated ;
+        sh:name "updated" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] .
+
+oaMonitor:ContractShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:Contract ;
+    sh:closed false ;
+    rdfs:label "OAM-CH Contract Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OAM-CH consortial or institutional Contract records."@en ;
+    sh:property [ sh:path oaMonitor:_id ; sh:name "_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:contract_type ; sh:name "contract_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:consortium ; sh:name "consortium" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path oaMonitor:start_date ;
+        sh:name "start_date" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:end_date ;
+        sh:name "end_date" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:publisher ;
+        sh:name "publisher" ;
+        sh:or (
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node oaMonitor:PublisherShape ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oaMonitor:organisations ;
+        sh:name "organisations" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node oaMonitor:OrganizationShape
+    ] ;
+    sh:property [
+        sh:path oaMonitor:journals ;
+        sh:name "journals" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node oaMonitor:JournalShape
+    ] ;
+    sh:property [
+        sh:path oaMonitor:cost_data ;
+        sh:name "cost_data" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node oaMonitor:CostDataShape
+    ] ;
+    sh:property [
+        sh:path oaMonitor:updated ;
+        sh:name "updated" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] .
+
+oaMonitor:CostDataShape
+    a sh:NodeShape ;
+    sh:targetClass oaMonitor:CostData ;
+    sh:closed false ;
+    rdfs:label "OAM-CH CostData Shape"@en ;
+    rdfs:comment "Open SHACL shape validating APC/BPC and transformative-agreement CostData objects."@en ;
+    sh:property [
+        sh:path oaMonitor:amount ;
+        sh:name "amount" ;
+        sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path oaMonitor:currency ; sh:name "currency" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:cost_type ; sh:name "cost_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:year ; sh:name "year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:invoice_year ; sh:name "invoice_year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:contract_id ; sh:name "contract_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path oaMonitor:is_estimated ; sh:name "is_estimated" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .

@@ -1,0 +1,1054 @@
+@prefix openAlex: <https://openpulse.science/ontology/platforms/openalex#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — OpenAlex REST API v1 & Snapshot Wire Schema
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, devoid of sh:minCount) so raw
+# upstream payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/openalex#"}}
+# validate directly with zero key renaming.
+
+openAlex:WorkShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Work ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Work Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /works/{id} JSON payloads."@en ;
+    sh:property [ sh:path openAlex:id ; sh:name "id" ; sh:datatype xsd:string ; sh:pattern "^https://openalex\\.org/W\\d+$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:display_name ; sh:name "display_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:publication_year ; sh:name "publication_year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:publication_date ;
+        sh:name "publication_date" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:ids ;
+        sh:name "ids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:IdsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAlex:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:primary_location ;
+        sh:name "primary_location" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:LocationShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:best_oa_location ;
+        sh:name "best_oa_location" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:LocationShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:locations ;
+        sh:name "locations" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:LocationShape
+    ] ;
+    sh:property [ sh:path openAlex:locations_count ; sh:name "locations_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:open_access ;
+        sh:name "open_access" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:OpenAccessShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAlex:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:type_crossref ; sh:name "type_crossref" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:indexed_in ; sh:name "indexed_in" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAlex:authorships ;
+        sh:name "authorships" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:AuthorshipShape
+    ] ;
+    sh:property [ sh:path openAlex:countries_distinct_count ; sh:name "countries_distinct_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:institutions_distinct_count ; sh:name "institutions_distinct_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:corresponding_author_ids ; sh:name "corresponding_author_ids" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:corresponding_institution_ids ; sh:name "corresponding_institution_ids" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAlex:apc_list ;
+        sh:name "apc_list" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:APCShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:apc_paid ;
+        sh:name "apc_paid" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:APCShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:fwci ;
+        sh:name "fwci" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAlex:has_fulltext ; sh:name "has_fulltext" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:fulltext_origin ; sh:name "fulltext_origin" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:cited_by_count ; sh:name "cited_by_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:citation_normalized_percentile ;
+        sh:name "citation_normalized_percentile" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:CitationNormalizedPercentileShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:biblio ;
+        sh:name "biblio" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:BiblioShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAlex:is_retracted ; sh:name "is_retracted" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:is_paratext ; sh:name "is_paratext" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:primary_topic ;
+        sh:name "primary_topic" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:TopicShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:topics ;
+        sh:name "topics" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:TopicShape
+    ] ;
+    sh:property [
+        sh:path openAlex:keywords ;
+        sh:name "keywords" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:KeywordShape
+    ] ;
+    sh:property [
+        sh:path openAlex:concepts ;
+        sh:name "concepts" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:ConceptShape
+    ] ;
+    sh:property [
+        sh:path openAlex:mesh ;
+        sh:name "mesh" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:MeshTagShape
+    ] ;
+    sh:property [
+        sh:path openAlex:sustainable_development_goals ;
+        sh:name "sustainable_development_goals" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:SustainableDevelopmentGoalShape
+    ] ;
+    sh:property [
+        sh:path openAlex:grants ;
+        sh:name "grants" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:GrantShape
+    ] ;
+    sh:property [ sh:path openAlex:datasets ; sh:name "datasets" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:versions ; sh:name "versions" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:referenced_works_count ; sh:name "referenced_works_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:referenced_works ; sh:name "referenced_works" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:related_works ; sh:name "related_works" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:abstract_inverted_index ; sh:name "abstract_inverted_index" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:cited_by_api_url ; sh:name "cited_by_api_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:ngrams_url ; sh:name "ngrams_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:counts_by_year ;
+        sh:name "counts_by_year" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:CountsByYearShape
+    ] ;
+    sh:property [
+        sh:path openAlex:updated_date ;
+        sh:name "updated_date" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:created_date ;
+        sh:name "created_date" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+openAlex:AuthorShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Author ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Author Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /authors/{id} and embedded authorship.author summaries."@en ;
+    sh:property [ sh:path openAlex:id ; sh:name "id" ; sh:datatype xsd:string ; sh:pattern "^https://openalex\\.org/A\\d+$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:display_name ; sh:name "display_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:display_name_alternatives ; sh:name "display_name_alternatives" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:works_count ; sh:name "works_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:cited_by_count ; sh:name "cited_by_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:summary_stats ;
+        sh:name "summary_stats" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:SummaryStatsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:ids ;
+        sh:name "ids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:IdsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:affiliations ;
+        sh:name "affiliations" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:AffiliationShape
+    ] ;
+    sh:property [
+        sh:path openAlex:last_known_institutions ;
+        sh:name "last_known_institutions" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:InstitutionShape
+    ] ;
+    sh:property [
+        sh:path openAlex:topics ;
+        sh:name "topics" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:TopicShape
+    ] ;
+    sh:property [
+        sh:path openAlex:x_concepts ;
+        sh:name "x_concepts" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:ConceptShape
+    ] ;
+    sh:property [
+        sh:path openAlex:counts_by_year ;
+        sh:name "counts_by_year" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:CountsByYearShape
+    ] ;
+    sh:property [ sh:path openAlex:works_api_url ; sh:name "works_api_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:updated_date ;
+        sh:name "updated_date" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:created_date ;
+        sh:name "created_date" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+openAlex:SourceShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Source ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Source Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /sources/{id} and embedded location.source summaries."@en ;
+    sh:property [ sh:path openAlex:id ; sh:name "id" ; sh:datatype xsd:string ; sh:pattern "^https://openalex\\.org/S\\d+$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:issn_l ; sh:name "issn_l" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:display_name ; sh:name "display_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:host_organization ; sh:name "host_organization" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:host_organization_name ; sh:name "host_organization_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:host_organization_lineage ; sh:name "host_organization_lineage" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:works_count ; sh:name "works_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:cited_by_count ; sh:name "cited_by_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:summary_stats ;
+        sh:name "summary_stats" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:SummaryStatsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAlex:is_oa ; sh:name "is_oa" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:is_in_doaj ; sh:name "is_in_doaj" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:is_core ; sh:name "is_core" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:ids ;
+        sh:name "ids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:IdsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAlex:homepage_url ; sh:name "homepage_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:apc_usd ; sh:name "apc_usd" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:country_code ; sh:name "country_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:display_name_alternatives ; sh:name "display_name_alternatives" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:type ; sh:name "type" ; sh:datatype xsd:string ; sh:in ( "journal" "repository" "conference" "ebook platform" "book series" "metadata" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:topics ;
+        sh:name "topics" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:TopicShape
+    ] ;
+    sh:property [
+        sh:path openAlex:counts_by_year ;
+        sh:name "counts_by_year" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:CountsByYearShape
+    ] ;
+    sh:property [ sh:path openAlex:works_api_url ; sh:name "works_api_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:updated_date ;
+        sh:name "updated_date" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:created_date ;
+        sh:name "created_date" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+openAlex:InstitutionShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Institution ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Institution Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /institutions/{id} and embedded authorship.institutions[] summaries."@en ;
+    sh:property [ sh:path openAlex:id ; sh:name "id" ; sh:datatype xsd:string ; sh:pattern "^https://openalex\\.org/I\\d+$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:ror ; sh:name "ror" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:display_name ; sh:name "display_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:country_code ; sh:name "country_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:type ; sh:name "type" ; sh:datatype xsd:string ; sh:in ( "education" "healthcare" "company" "archive" "nonprofit" "government" "facility" "funder" "other" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:lineage ; sh:name "lineage" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:homepage_url ; sh:name "homepage_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:image_url ; sh:name "image_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:image_thumbnail_url ; sh:name "image_thumbnail_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:display_name_acronyms ; sh:name "display_name_acronyms" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:display_name_alternatives ; sh:name "display_name_alternatives" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAlex:repositories ;
+        sh:name "repositories" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:SourceShape
+    ] ;
+    sh:property [ sh:path openAlex:works_count ; sh:name "works_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:cited_by_count ; sh:name "cited_by_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:summary_stats ;
+        sh:name "summary_stats" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:SummaryStatsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:ids ;
+        sh:name "ids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:IdsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:geo ;
+        sh:name "geo" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:GeoShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAlex:international ; sh:name "international" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:associated_institutions ;
+        sh:name "associated_institutions" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:AssociatedInstitutionShape
+    ] ;
+    sh:property [
+        sh:path openAlex:counts_by_year ;
+        sh:name "counts_by_year" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:CountsByYearShape
+    ] ;
+    sh:property [
+        sh:path openAlex:roles ;
+        sh:name "roles" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:RoleShape
+    ] ;
+    sh:property [
+        sh:path openAlex:topics ;
+        sh:name "topics" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:TopicShape
+    ] ;
+    sh:property [ sh:path openAlex:works_api_url ; sh:name "works_api_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:updated_date ;
+        sh:name "updated_date" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:created_date ;
+        sh:name "created_date" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+openAlex:TopicShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Topic ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Topic Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /topics/{id} and embedded work.primary_topic / topics[] items."@en ;
+    sh:property [ sh:path openAlex:id ; sh:name "id" ; sh:datatype xsd:string ; sh:pattern "^https://openalex\\.org/T\\d+$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:display_name ; sh:name "display_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAlex:score ;
+        sh:name "score" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:subfield ;
+        sh:name "subfield" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:TopicHierarchyNodeShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:field ;
+        sh:name "field" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:TopicHierarchyNodeShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:domain ;
+        sh:name "domain" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:TopicHierarchyNodeShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:siblings ;
+        sh:name "siblings" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:TopicHierarchyNodeShape
+    ] ;
+    sh:property [ sh:path openAlex:works_count ; sh:name "works_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:cited_by_count ; sh:name "cited_by_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:ids ;
+        sh:name "ids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:IdsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:updated_date ;
+        sh:name "updated_date" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:created_date ;
+        sh:name "created_date" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+openAlex:TopicHierarchyNodeShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:TopicHierarchyNode ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Topic Hierarchy Node Shape"@en ;
+    rdfs:comment "Open SHACL shape validating embedded subfield, field, and domain descriptors on Topic."@en ;
+    sh:property [ sh:path openAlex:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:display_name ; sh:name "display_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAlex:ConceptShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Concept ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Concept Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /concepts/{id} and embedded work.concepts[] tags."@en ;
+    sh:property [ sh:path openAlex:id ; sh:name "id" ; sh:datatype xsd:string ; sh:pattern "^https://openalex\\.org/C\\d+$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:wikidata ; sh:name "wikidata" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:display_name ; sh:name "display_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:level ; sh:name "level" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 5 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:score ;
+        sh:name "score" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAlex:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:works_count ; sh:name "works_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:cited_by_count ; sh:name "cited_by_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:ids ;
+        sh:name "ids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:IdsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAlex:image_url ; sh:name "image_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:image_thumbnail_url ; sh:name "image_thumbnail_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:ancestors ;
+        sh:name "ancestors" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:ConceptShape
+    ] ;
+    sh:property [
+        sh:path openAlex:related_concepts ;
+        sh:name "related_concepts" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:ConceptShape
+    ] ;
+    sh:property [
+        sh:path openAlex:counts_by_year ;
+        sh:name "counts_by_year" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:CountsByYearShape
+    ] ;
+    sh:property [ sh:path openAlex:works_api_url ; sh:name "works_api_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:updated_date ;
+        sh:name "updated_date" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:created_date ;
+        sh:name "created_date" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+openAlex:PublisherShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Publisher ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Publisher Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /publishers/{id} payloads."@en ;
+    sh:property [ sh:path openAlex:id ; sh:name "id" ; sh:datatype xsd:string ; sh:pattern "^https://openalex\\.org/P\\d+$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:display_name ; sh:name "display_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:display_name_alternatives ; sh:name "display_name_alternatives" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:hierarchy_level ; sh:name "hierarchy_level" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:parent_publisher ;
+        sh:name "parent_publisher" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:PublisherShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAlex:lineage ; sh:name "lineage" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:country_codes ; sh:name "country_codes" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:homepage_url ; sh:name "homepage_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:image_url ; sh:name "image_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:image_thumbnail_url ; sh:name "image_thumbnail_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:works_count ; sh:name "works_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:cited_by_count ; sh:name "cited_by_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:summary_stats ;
+        sh:name "summary_stats" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:SummaryStatsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:ids ;
+        sh:name "ids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:IdsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:counts_by_year ;
+        sh:name "counts_by_year" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:CountsByYearShape
+    ] ;
+    sh:property [
+        sh:path openAlex:roles ;
+        sh:name "roles" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:RoleShape
+    ] ;
+    sh:property [
+        sh:path openAlex:updated_date ;
+        sh:name "updated_date" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:created_date ;
+        sh:name "created_date" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+openAlex:FunderShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Funder ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Funder Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /funders/{id} payloads."@en ;
+    sh:property [ sh:path openAlex:id ; sh:name "id" ; sh:datatype xsd:string ; sh:pattern "^https://openalex\\.org/F\\d+$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:display_name ; sh:name "display_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:display_name_alternatives ; sh:name "display_name_alternatives" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:country_code ; sh:name "country_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:homepage_url ; sh:name "homepage_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:image_url ; sh:name "image_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:image_thumbnail_url ; sh:name "image_thumbnail_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:grants_count ; sh:name "grants_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:works_count ; sh:name "works_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:cited_by_count ; sh:name "cited_by_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:summary_stats ;
+        sh:name "summary_stats" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:SummaryStatsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:ids ;
+        sh:name "ids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:IdsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:counts_by_year ;
+        sh:name "counts_by_year" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:CountsByYearShape
+    ] ;
+    sh:property [
+        sh:path openAlex:roles ;
+        sh:name "roles" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:RoleShape
+    ] ;
+    sh:property [
+        sh:path openAlex:updated_date ;
+        sh:name "updated_date" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:created_date ;
+        sh:name "created_date" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+openAlex:AuthorshipShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Authorship ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Authorship Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested work.authorships[] items."@en ;
+    sh:property [ sh:path openAlex:author_position ; sh:name "author_position" ; sh:datatype xsd:string ; sh:in ( "first" "middle" "last" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:author ;
+        sh:name "author" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:AuthorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:institutions ;
+        sh:name "institutions" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:InstitutionShape
+    ] ;
+    sh:property [ sh:path openAlex:countries ; sh:name "countries" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:is_corresponding ; sh:name "is_corresponding" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:raw_author_name ; sh:name "raw_author_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:raw_affiliation_strings ; sh:name "raw_affiliation_strings" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAlex:affiliations ;
+        sh:name "affiliations" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:AffiliationShape
+    ] .
+
+openAlex:AffiliationShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Affiliation ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Affiliation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating authorship.affiliations[] and author.affiliations[] entries."@en ;
+    sh:property [ sh:path openAlex:raw_affiliation_string ; sh:name "raw_affiliation_string" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:institution_ids ; sh:name "institution_ids" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openAlex:institution ;
+        sh:name "institution" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:InstitutionShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAlex:years ; sh:name "years" ; sh:datatype xsd:integer ] .
+
+openAlex:LocationShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Location ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Location Shape"@en ;
+    rdfs:comment "Open SHACL shape validating primary_location, best_oa_location, and locations[] items."@en ;
+    sh:property [ sh:path openAlex:is_oa ; sh:name "is_oa" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:landing_page_url ; sh:name "landing_page_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:pdf_url ; sh:name "pdf_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:source ;
+        sh:name "source" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openAlex:SourceShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAlex:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:license_id ; sh:name "license_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:version ; sh:name "version" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:is_accepted ; sh:name "is_accepted" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:is_published ; sh:name "is_published" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+openAlex:OpenAccessShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:OpenAccess ;
+    sh:closed false ;
+    rdfs:label "OpenAlex OpenAccess Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested work.open_access blocks."@en ;
+    sh:property [ sh:path openAlex:is_oa ; sh:name "is_oa" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:oa_status ; sh:name "oa_status" ; sh:datatype xsd:string ; sh:in ( "diamond" "gold" "green" "hybrid" "bronze" "closed" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:oa_url ; sh:name "oa_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:any_repository_has_fulltext ; sh:name "any_repository_has_fulltext" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+openAlex:BiblioShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Biblio ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Biblio Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested work.biblio pagination fields."@en ;
+    sh:property [ sh:path openAlex:volume ; sh:name "volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:issue ; sh:name "issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:first_page ; sh:name "first_page" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:last_page ; sh:name "last_page" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAlex:GrantShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Grant ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Grant Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested work.grants[] items."@en ;
+    sh:property [ sh:path openAlex:funder ; sh:name "funder" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:funder_display_name ; sh:name "funder_display_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:award_id ; sh:name "award_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAlex:APCShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:APC ;
+    sh:closed false ;
+    rdfs:label "OpenAlex APC Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested work.apc_list and work.apc_paid objects."@en ;
+    sh:property [
+        sh:path openAlex:value ;
+        sh:name "value" ;
+        sh:or (
+            [ sh:datatype xsd:integer ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:double ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAlex:currency ; sh:name "currency" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:provenance ; sh:name "provenance" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:value_usd ; sh:name "value_usd" ; sh:datatype xsd:integer ; sh:maxCount 1 ] .
+
+openAlex:CountsByYearShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:CountsByYear ;
+    sh:closed false ;
+    rdfs:label "OpenAlex CountsByYear Shape"@en ;
+    rdfs:comment "Open SHACL shape validating annual counts_by_year[] time-series entries."@en ;
+    sh:property [ sh:path openAlex:year ; sh:name "year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:works_count ; sh:name "works_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:oa_works_count ; sh:name "oa_works_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:cited_by_count ; sh:name "cited_by_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+openAlex:SummaryStatsShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:SummaryStats ;
+    sh:closed false ;
+    rdfs:label "OpenAlex SummaryStats Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested summary_stats objects."@en ;
+    sh:property [
+        sh:path openAlex:2yr_mean_citedness ;
+        sh:name "2yr_mean_citedness" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAlex:h_index ; sh:name "h_index" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:i10_index ; sh:name "i10_index" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:oa_percent ;
+        sh:name "oa_percent" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+openAlex:IdsShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Ids ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Ids Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested external ids dictionaries across OpenAlex entities."@en ;
+    sh:property [ sh:path openAlex:openalex ; sh:name "openalex" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:mag ;
+        sh:name "mag" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAlex:pmid ; sh:name "pmid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:pmcid ; sh:name "pmcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:scopus ; sh:name "scopus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:ror ; sh:name "ror" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:grid ; sh:name "grid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:wikidata ; sh:name "wikidata" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:wikipedia ; sh:name "wikipedia" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:twitter ; sh:name "twitter" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:issn_l ; sh:name "issn_l" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openAlex:fatcat ; sh:name "fatcat" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAlex:CitationNormalizedPercentileShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:CitationNormalizedPercentile ;
+    sh:closed false ;
+    rdfs:label "OpenAlex CitationNormalizedPercentile Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.citation_normalized_percentile."@en ;
+    sh:property [
+        sh:path openAlex:value ;
+        sh:name "value" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openAlex:is_in_top_1_percent ; sh:name "is_in_top_1_percent" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:is_in_top_10_percent ; sh:name "is_in_top_10_percent" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+openAlex:KeywordShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Keyword ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Keyword Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.keywords[] and /keywords/{id} objects."@en ;
+    sh:property [ sh:path openAlex:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:display_name ; sh:name "display_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:score ;
+        sh:name "score" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+openAlex:MeshTagShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:MeshTag ;
+    sh:closed false ;
+    rdfs:label "OpenAlex MeshTag Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.mesh[] MeSH heading descriptors."@en ;
+    sh:property [ sh:path openAlex:descriptor_ui ; sh:name "descriptor_ui" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:descriptor_name ; sh:name "descriptor_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:qualifier_ui ; sh:name "qualifier_ui" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:qualifier_name ; sh:name "qualifier_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:is_major_topic ; sh:name "is_major_topic" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+openAlex:SustainableDevelopmentGoalShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:SustainableDevelopmentGoal ;
+    sh:closed false ;
+    rdfs:label "OpenAlex SustainableDevelopmentGoal Shape"@en ;
+    rdfs:comment "Open SHACL shape validating work.sustainable_development_goals[] entries."@en ;
+    sh:property [ sh:path openAlex:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:display_name ; sh:name "display_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:score ;
+        sh:name "score" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+openAlex:GeoShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Geo ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Geo Shape"@en ;
+    rdfs:comment "Open SHACL shape validating institution.geo coordinates and locality metadata."@en ;
+    sh:property [ sh:path openAlex:city ; sh:name "city" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:geonames_city_id ; sh:name "geonames_city_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:region ; sh:name "region" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:country_code ; sh:name "country_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:country ; sh:name "country" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openAlex:latitude ;
+        sh:name "latitude" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openAlex:longitude ;
+        sh:name "longitude" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+openAlex:AssociatedInstitutionShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:AssociatedInstitution ;
+    sh:closed false ;
+    rdfs:label "OpenAlex AssociatedInstitution Shape"@en ;
+    rdfs:comment "Open SHACL shape validating institution.associated_institutions[] items."@en ;
+    sh:property [ sh:path openAlex:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:ror ; sh:name "ror" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:display_name ; sh:name "display_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:country_code ; sh:name "country_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:relationship ; sh:name "relationship" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+openAlex:RoleShape
+    a sh:NodeShape ;
+    sh:targetClass openAlex:Role ;
+    sh:closed false ;
+    rdfs:label "OpenAlex Role Shape"@en ;
+    rdfs:comment "Open SHACL shape validating organization roles[] entries."@en ;
+    sh:property [ sh:path openAlex:role ; sh:name "role" ; sh:datatype xsd:string ; sh:in ( "institution" "publisher" "funder" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openAlex:works_count ; sh:name "works_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .

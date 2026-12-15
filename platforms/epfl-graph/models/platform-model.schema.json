@@ -1,0 +1,1129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/epfl-graph/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - EPFL Graph",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/epfl-graph#.",
+  "x-platform": "epfl-graph",
+  "x-ontology-prefix": "epflGraph",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/epfl-graph#",
+  "$defs": {
+    "EntityTypeEnumeration": {
+      "type": "string",
+      "title": "EPFL GraphSearch Institutional Entity Type Enumeration",
+      "description": "Institutional entity kinds indexed in EPFL GraphSearch.",
+      "enum": [
+        "Course",
+        "Person",
+        "Publication",
+        "Software",
+        "Unit"
+      ]
+    },
+    "NodeKindEnumeration": {
+      "type": "string",
+      "title": "EPFL GraphOntology Node Kind Enumeration",
+      "description": "Ontology node classes in EPFL GraphOntology v1.0.1.",
+      "enum": [
+        "Category",
+        "Concept",
+        "ConceptsCluster",
+        "CuratedArea"
+      ]
+    },
+    "UnitLevelEnumeration": {
+      "type": "string",
+      "title": "EPFL Organizational Unit Level Enumeration",
+      "description": "Organizational hierarchy tiers for EPFL Graph Unit records.",
+      "enum": [
+        "Center",
+        "College",
+        "Group",
+        "Institute",
+        "Laboratory",
+        "School",
+        "Section"
+      ]
+    },
+    "Category": {
+      "type": "object",
+      "title": "EPFL GraphOntology Category",
+      "additionalProperties": true,
+      "properties": {
+        "child_to_parent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TreeEdge"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TreeEdge"
+              }
+            }
+          ],
+          "description": "Array of TreeEdge ({child_id, parent_id}) objects returned by GET /ontology/tree."
+        }
+      },
+      "description": "Category node in the published EPFL GraphOntology (.rete snapshot), equivalent to an academic discipline category in GraphSearch."
+    },
+    "CategoryInfoBlock": {
+      "type": "object",
+      "title": "EPFL GraphAI Category Info Block",
+      "additionalProperties": true,
+      "properties": {
+        "depth": {
+          "type": "integer",
+          "description": "Tree depth (1..5) of a Category/Discipline from the synthetic root in EPFL GraphOntology and GraphAI /ontology/tree/category/{id}."
+        },
+        "id": {
+          "type": "string",
+          "description": "Node identifier or Wikipedia curid/pageid inside GraphAI category info blocks."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name or preferred label of a Concept, Discipline, Unit, Person, Course, Publication, or Software node."
+        }
+      },
+      "description": "Nested info object returned inside GET /ontology/tree/category/{category_id} carrying id (Wikipedia page ID), name, and depth."
+    },
+    "Concept": {
+      "type": "object",
+      "title": "EPFL Graph Concept",
+      "additionalProperties": true,
+      "properties": {
+        "concept_id": {
+          "type": "string",
+          "description": "Wikipedia page ID or GraphAI concept identifier."
+        },
+        "concept_name": {
+          "type": "string",
+          "description": "Display label of an anchor Wikipedia concept associated with a Discipline."
+        },
+        "description": {
+          "type": "string",
+          "description": "Text summary, abstract, or description of a Discipline, Unit, Course, Publication, or Software node."
+        },
+        "embedding": {
+          "type": "string",
+          "description": "Serialized vector embedding of a Concept or Category node in EPFL GraphOntology."
+        },
+        "fullContent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Multilingual full Wikipedia page text of a Concept node."
+        },
+        "id": {
+          "type": "string",
+          "description": "Node identifier or Wikipedia curid/pageid inside GraphAI category info blocks."
+        },
+        "inScheme": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Links an EPFL Graph Concept or Category to its skos:ConceptScheme."
+        },
+        "isNoise": {
+          "type": "boolean",
+          "description": "Whether GraphAI flagged the Concept node as non-topical noise."
+        },
+        "isOntologyCategory": {
+          "type": "boolean",
+          "description": "Whether the Concept node directly backs an ontology Category."
+        },
+        "isOntologyConcept": {
+          "type": "boolean",
+          "description": "Whether the Concept node belongs to the curated EPFL ontology subset."
+        },
+        "memberOfCluster": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConceptsCluster"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ConceptsCluster"
+              }
+            }
+          ],
+          "description": "Links a Concept node to a ConceptsCluster it belongs to."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name or preferred label of a Concept, Discipline, Unit, Person, Course, Publication, or Software node."
+        },
+        "nodeId": {
+          "type": "string",
+          "description": "Graph-internal node identifier in EPFL GraphOntology."
+        },
+        "rank": {
+          "type": "integer",
+          "description": "1-based rank of an anchor concept or nearest-neighbor discipline match."
+        },
+        "related": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Concept"
+              }
+            }
+          ],
+          "description": "Symmetric semantic association between two EPFL Graph Concept nodes."
+        },
+        "relatedDirected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Concept"
+              }
+            }
+          ],
+          "description": "Directed semantic link from one Concept node to another."
+        },
+        "score": {
+          "type": "number",
+          "description": "Similarity, edge weight, or concept-detection confidence score."
+        },
+        "similarTo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Concept"
+              }
+            }
+          ],
+          "description": "Embedding-similarity edge between Concept nodes in the 192.6M-edge GraphOntology similarity graph."
+        },
+        "wikidata_id": {
+          "type": "string",
+          "description": "Wikidata entity QID (e.g. 'Q2539' for Machine learning) bridged from the backing Wikipedia page via MediaWiki wikibase_item."
+        },
+        "wikipedia_page_id": {
+          "type": "string",
+          "description": "Numeric MediaWiki pageid / curid of the backing English Wikipedia page."
+        },
+        "wikipedia_title": {
+          "type": "string",
+          "description": "Canonical English Wikipedia article title backing a Concept or Discipline."
+        },
+        "wikipedia_url": {
+          "type": "string",
+          "description": "English Wikipedia URL (https://en.wikipedia.org/?curid={id} or /wiki/{title}) for a Concept or Discipline."
+        }
+      },
+      "description": "Wikipedia-derived concept node (~6.2M nodes) in EPFL GraphOntology and GraphAI concept extraction endpoints."
+    },
+    "ConceptDetection": {
+      "type": "object",
+      "title": "EPFL GraphAI Concept Detection",
+      "additionalProperties": true,
+      "properties": {
+        "category_id": {
+          "type": "string",
+          "description": "URL-safe category/discipline slug (e.g. 'topics-in-natural-language-processing', 'computer-graphics')."
+        },
+        "concept_id": {
+          "type": "string",
+          "description": "Wikipedia page ID or GraphAI concept identifier."
+        },
+        "concept_name": {
+          "type": "string",
+          "description": "Display label of an anchor Wikipedia concept associated with a Discipline."
+        },
+        "embedding_score": {
+          "type": "number",
+          "description": "Embedding similarity component of an OpenAlex topic alignment."
+        },
+        "end_pos": {
+          "type": "integer",
+          "description": "Zero-based character end offset of a detected concept span in input text."
+        },
+        "matched_text": {
+          "type": "string",
+          "description": "Surface text span in input prose that triggered a GraphAI ConceptDetection."
+        },
+        "normalised_score": {
+          "type": "number",
+          "description": "Normalized similarity or detection score in [0, 1]."
+        },
+        "rank": {
+          "type": "integer",
+          "description": "1-based rank of an anchor concept or nearest-neighbor discipline match."
+        },
+        "score": {
+          "type": "number",
+          "description": "Similarity, edge weight, or concept-detection confidence score."
+        },
+        "start_pos": {
+          "type": "integer",
+          "description": "Zero-based character start offset of a detected concept span in input text."
+        },
+        "topic_id": {
+          "type": "string",
+          "description": "Aligned OpenAlex topic identifier returned by GET /ontology/openalex/category/{id}/nearest_topics."
+        },
+        "topic_name": {
+          "type": "string",
+          "description": "Aligned OpenAlex topic display name."
+        },
+        "wikidata_id": {
+          "type": "string",
+          "description": "Wikidata entity QID (e.g. 'Q2539' for Machine learning) bridged from the backing Wikipedia page via MediaWiki wikibase_item."
+        },
+        "wikipedia_score": {
+          "type": "number",
+          "description": "Wikipedia concept-overlap score of an OpenAlex topic alignment."
+        },
+        "wikipedia_title": {
+          "type": "string",
+          "description": "Canonical English Wikipedia article title backing a Concept or Discipline."
+        }
+      },
+      "description": "Detected concept or nearest-discipline/topic match entry returned by GraphAI /text/extract_concepts, /ontology/nearest_neighbor/concept/category, and /ontology/openalex/category/{id}/nearest_topics."
+    },
+    "ConceptsCluster": {
+      "type": "object",
+      "title": "EPFL Graph Concepts Cluster",
+      "additionalProperties": true,
+      "properties": {
+        "hasMember": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Concept"
+              }
+            }
+          ],
+          "description": "Links a ConceptsCluster to a member Concept node."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name or preferred label of a Concept, Discipline, Unit, Person, Course, Publication, or Software node."
+        },
+        "narrower": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Parent-to-child hierarchical relation between Discipline/Category or ConceptsCluster nodes."
+        },
+        "nodeId": {
+          "type": "string",
+          "description": "Graph-internal node identifier in EPFL GraphOntology."
+        }
+      },
+      "description": "Cluster collection grouping semantically related Concept nodes in EPFL GraphOntology."
+    },
+    "Course": {
+      "type": "object",
+      "title": "EPFL Graph Course",
+      "additionalProperties": true,
+      "properties": {
+        "academic_year": {
+          "type": "string",
+          "description": "Academic year string on an EPFL Course (e.g. '2025-2026')."
+        },
+        "course_code": {
+          "type": "string",
+          "description": "Official EPFL course code (e.g. 'CS-433', 'EE-558')."
+        },
+        "credits": {
+          "type": "integer",
+          "description": "ECTS credit count of an EPFL Course."
+        },
+        "description": {
+          "type": "string",
+          "description": "Text summary, abstract, or description of a Discipline, Unit, Course, Publication, or Software node."
+        },
+        "detections": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConceptDetection"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ConceptDetection"
+              }
+            }
+          ],
+          "description": "ConceptDetection results attached to a text, Publication, Course, or Software record."
+        },
+        "disciplines": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Discipline"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Discipline"
+              }
+            }
+          ],
+          "description": "Academic Discipline nodes associated with a Person, Unit, Course, Publication, or Software record."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Keyphrases extracted by GraphAI /text/extract_keywords."
+        },
+        "language": {
+          "type": "string",
+          "description": "ISO language code of a Course, Publication, or Concept text."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name or preferred label of a Concept, Discipline, Unit, Person, Course, Publication, or Software node."
+        },
+        "teachers": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Person"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Person"
+              }
+            }
+          ],
+          "description": "EPFL Person instructors teaching a Course."
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Unit"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Unit"
+              }
+            }
+          ],
+          "description": "Affiliated EPFL Unit of a Person, Course, Publication, or Software record."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web URL of the Person, Unit, Course, Publication, or Software on epfl.ch / graphsearch.epfl.ch."
+        }
+      },
+      "description": "EPFL academic course node in EPFL GraphSearch linked to instructors, organizational units, and detected concepts/disciplines."
+    },
+    "CuratedArea": {
+      "type": "object",
+      "title": "EPFL Graph Curated Area",
+      "additionalProperties": true,
+      "properties": {
+        "broader": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CuratedArea"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CuratedArea"
+              }
+            }
+          ],
+          "description": "Child-to-parent hierarchical relation between Discipline/Category or CuratedArea nodes."
+        },
+        "depth": {
+          "type": "integer",
+          "description": "Tree depth (1..5) of a Category/Discipline from the synthetic root in EPFL GraphOntology and GraphAI /ontology/tree/category/{id}."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name or preferred label of a Concept, Discipline, Unit, Person, Course, Publication, or Software node."
+        },
+        "nodeId": {
+          "type": "string",
+          "description": "Graph-internal node identifier in EPFL GraphOntology."
+        }
+      },
+      "description": "Human-curated thematic domain area in EPFL GraphOntology."
+    },
+    "Discipline": {
+      "type": "object",
+      "title": "EPFL Graph Academic Discipline",
+      "additionalProperties": true,
+      "properties": {
+        "alignedTopic": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Cross-scheme alignment from an EPFL Category/Discipline to an OpenAlex topic."
+        },
+        "ancestors": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Ordered ancestor category slugs walking upward from a Discipline to the root of the EPFL Graph tree."
+        },
+        "anchorPage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Concept"
+              }
+            }
+          ],
+          "description": "Representative Wikipedia Concept node anchoring a Category/Discipline."
+        },
+        "broader": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Discipline"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Discipline"
+              }
+            }
+          ],
+          "description": "Child-to-parent hierarchical relation between Discipline/Category or CuratedArea nodes."
+        },
+        "category_id": {
+          "type": "string",
+          "description": "URL-safe category/discipline slug (e.g. 'topics-in-natural-language-processing', 'computer-graphics')."
+        },
+        "child_categories": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Direct child category slugs returned by GET /ontology/tree/category/{category_id}."
+        },
+        "concepts": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Anchor or detected Concept / ConceptDetection items attached to a Discipline, Course, Publication, or Software record."
+        },
+        "depth": {
+          "type": "integer",
+          "description": "Tree depth (1..5) of a Category/Discipline from the synthetic root in EPFL GraphOntology and GraphAI /ontology/tree/category/{id}."
+        },
+        "description": {
+          "type": "string",
+          "description": "Text summary, abstract, or description of a Discipline, Unit, Course, Publication, or Software node."
+        },
+        "embedding": {
+          "type": "string",
+          "description": "Serialized vector embedding of a Concept or Category node in EPFL GraphOntology."
+        },
+        "embedding_text": {
+          "type": "string",
+          "description": "Concatenated category label and anchor-concept text used for semantic discipline retrieval."
+        },
+        "graphsearch_url": {
+          "type": "string",
+          "description": "Public EPFL GraphSearch landing page URL (https://graphsearch.epfl.ch/en/category/{category_id})."
+        },
+        "id": {
+          "type": "string",
+          "description": "Node identifier or Wikipedia curid/pageid inside GraphAI category info blocks."
+        },
+        "inScheme": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Links an EPFL Graph Concept or Category to its skos:ConceptScheme."
+        },
+        "info": {
+          "$ref": "#/$defs/CategoryInfoBlock",
+          "description": "Nested CategoryInfoBlock returned by GET /ontology/tree/category/{category_id}."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Hierarchy level integer in the EPFL Graph discipline or organizational unit tree."
+        },
+        "n_children": {
+          "type": "integer",
+          "description": "Number of direct child categories under a Discipline category."
+        },
+        "n_concepts": {
+          "type": "integer",
+          "description": "Number of anchor Wikipedia concepts attached to a Discipline category."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name or preferred label of a Concept, Discipline, Unit, Person, Course, Publication, or Software node."
+        },
+        "narrower": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Discipline"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Discipline"
+              }
+            }
+          ],
+          "description": "Parent-to-child hierarchical relation between Discipline/Category or ConceptsCluster nodes."
+        },
+        "nodeId": {
+          "type": "string",
+          "description": "Graph-internal node identifier in EPFL GraphOntology."
+        },
+        "parent_category": {
+          "type": "string",
+          "description": "Immediate parent category slug returned by GET /ontology/tree/category/{category_id}."
+        },
+        "parent_id": {
+          "type": "string",
+          "description": "Identifier/slug of the immediate parent Discipline or organizational Unit."
+        },
+        "referencePageUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Reference Wikipedia page URL on a GraphOntology Category node."
+        },
+        "rerank_score": {
+          "type": "number",
+          "description": "Cross-encoder reranker relevance score for a candidate Discipline."
+        },
+        "score": {
+          "type": "number",
+          "description": "Similarity, edge weight, or concept-detection confidence score."
+        },
+        "vector_score": {
+          "type": "number",
+          "description": "Dense embedding cosine similarity score from semantic discipline search."
+        },
+        "wikidata_id": {
+          "type": "string",
+          "description": "Wikidata entity QID (e.g. 'Q2539' for Machine learning) bridged from the backing Wikipedia page via MediaWiki wikibase_item."
+        },
+        "wikidata_qid": {
+          "type": "string",
+          "description": "Wikidata QID column in open-pulse-sources epfl_graph categories table (e.g. 'Q2539'), used to stamp granular wd:* IRIs onto pulse:discipline."
+        },
+        "wikipedia_extract": {
+          "type": "string",
+          "description": "Plain-text lead extract from the backing English Wikipedia article."
+        },
+        "wikipedia_page_id": {
+          "type": "string",
+          "description": "Numeric MediaWiki pageid / curid of the backing English Wikipedia page."
+        },
+        "wikipedia_title": {
+          "type": "string",
+          "description": "Canonical English Wikipedia article title backing a Concept or Discipline."
+        },
+        "wikipedia_url": {
+          "type": "string",
+          "description": "English Wikipedia URL (https://en.wikipedia.org/?curid={id} or /wiki/{title}) for a Concept or Discipline."
+        }
+      },
+      "description": "Hierarchical academic discipline / category node (~2,226 categories across depths 1..5) in EPFL GraphAI (/ontology/tree/category/{category_id}) and GraphSearch, aligned via wikidata_id/wikidata_qid to wd:* instances of pulse:DisciplineEnumeration."
+    },
+    "Person": {
+      "type": "object",
+      "title": "EPFL Graph Person",
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Text summary, abstract, or description of a Discipline, Unit, Course, Publication, or Software node."
+        },
+        "detections": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConceptDetection"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ConceptDetection"
+              }
+            }
+          ],
+          "description": "ConceptDetection results attached to a text, Publication, Course, or Software record."
+        },
+        "disciplines": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Discipline"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Discipline"
+              }
+            }
+          ],
+          "description": "Academic Discipline nodes associated with a Person, Unit, Course, Publication, or Software record."
+        },
+        "email": {
+          "type": "string",
+          "description": "EPFL institutional email address of a Person or Unit."
+        },
+        "family_name": {
+          "type": "string",
+          "description": "Family name of an EPFL Person."
+        },
+        "given_name": {
+          "type": "string",
+          "description": "Given name of an EPFL Person."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Keyphrases extracted by GraphAI /text/extract_keywords."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name or preferred label of a Concept, Discipline, Unit, Person, Course, Publication, or Software node."
+        },
+        "orcid": {
+          "type": "string",
+          "description": "ORCID iD linked to an EPFL Graph Person record."
+        },
+        "position": {
+          "type": "string",
+          "description": "Academic title or position of an EPFL Person."
+        },
+        "sciper": {
+          "type": "string",
+          "description": "6-digit EPFL SCIPER unique person identifier keying EPFL Graph Person records."
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Unit"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Unit"
+              }
+            }
+          ],
+          "description": "Affiliated EPFL Unit of a Person, Course, Publication, or Software record."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web URL of the Person, Unit, Course, Publication, or Software on epfl.ch / graphsearch.epfl.ch."
+        }
+      },
+      "description": "EPFL researcher, faculty member, or staff profile in EPFL GraphSearch keyed by 6-digit SCIPER identifier."
+    },
+    "Publication": {
+      "type": "object",
+      "title": "EPFL Graph Publication",
+      "additionalProperties": true,
+      "properties": {
+        "authors": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Person"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Person"
+              }
+            }
+          ],
+          "description": "EPFL Person authors linked to a Publication or Software record."
+        },
+        "description": {
+          "type": "string",
+          "description": "Text summary, abstract, or description of a Discipline, Unit, Course, Publication, or Software node."
+        },
+        "detections": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConceptDetection"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ConceptDetection"
+              }
+            }
+          ],
+          "description": "ConceptDetection results attached to a text, Publication, Course, or Software record."
+        },
+        "disciplines": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Discipline"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Discipline"
+              }
+            }
+          ],
+          "description": "Academic Discipline nodes associated with a Person, Unit, Course, Publication, or Software record."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Digital Object Identifier of a Publication in EPFL GraphSearch."
+        },
+        "id": {
+          "type": "string",
+          "description": "Node identifier or Wikipedia curid/pageid inside GraphAI category info blocks."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Keyphrases extracted by GraphAI /text/extract_keywords."
+        },
+        "language": {
+          "type": "string",
+          "description": "ISO language code of a Course, Publication, or Concept text."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name or preferred label of a Concept, Discipline, Unit, Person, Course, Publication, or Software node."
+        },
+        "publication_year": {
+          "type": "integer",
+          "description": "Four-digit publication year of a Publication."
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Unit"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Unit"
+              }
+            }
+          ],
+          "description": "Affiliated EPFL Unit of a Person, Course, Publication, or Software record."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web URL of the Person, Unit, Course, Publication, or Software on epfl.ch / graphsearch.epfl.ch."
+        }
+      },
+      "description": "Scholarly article or Infoscience publication node indexed in EPFL GraphSearch with detected Wikipedia concepts and academic disciplines."
+    },
+    "Software": {
+      "type": "object",
+      "title": "EPFL Graph Software",
+      "additionalProperties": true,
+      "properties": {
+        "authors": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Person"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Person"
+              }
+            }
+          ],
+          "description": "EPFL Person authors linked to a Publication or Software record."
+        },
+        "code_repository": {
+          "type": "string",
+          "description": "Source-code repository URL (GitHub/GitLab) of an EPFL Graph Software entry."
+        },
+        "description": {
+          "type": "string",
+          "description": "Text summary, abstract, or description of a Discipline, Unit, Course, Publication, or Software node."
+        },
+        "detections": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConceptDetection"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ConceptDetection"
+              }
+            }
+          ],
+          "description": "ConceptDetection results attached to a text, Publication, Course, or Software record."
+        },
+        "disciplines": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Discipline"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Discipline"
+              }
+            }
+          ],
+          "description": "Academic Discipline nodes associated with a Person, Unit, Course, Publication, or Software record."
+        },
+        "id": {
+          "type": "string",
+          "description": "Node identifier or Wikipedia curid/pageid inside GraphAI category info blocks."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Keyphrases extracted by GraphAI /text/extract_keywords."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name or preferred label of a Concept, Discipline, Unit, Person, Course, Publication, or Software node."
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Unit"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Unit"
+              }
+            }
+          ],
+          "description": "Affiliated EPFL Unit of a Person, Course, Publication, or Software record."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web URL of the Person, Unit, Course, Publication, or Software on epfl.ch / graphsearch.epfl.ch."
+        }
+      },
+      "description": "Research software repository node tagged with EPFL Graph concepts, keywords, and academic disciplines."
+    },
+    "TreeEdge": {
+      "type": "object",
+      "title": "EPFL GraphAI Ontology Tree Edge",
+      "additionalProperties": true,
+      "properties": {
+        "child_id": {
+          "type": "string",
+          "description": "Child category slug in GET /ontology/tree child_to_parent edge objects."
+        },
+        "parent_id": {
+          "type": "string",
+          "description": "Identifier/slug of the immediate parent Discipline or organizational Unit."
+        }
+      },
+      "description": "Child-to-parent edge object ({child_id, parent_id}) returned inside GET /ontology/tree."
+    },
+    "Unit": {
+      "type": "object",
+      "title": "EPFL Graph Organizational Unit",
+      "additionalProperties": true,
+      "properties": {
+        "acronym": {
+          "type": "string",
+          "description": "Short uppercase EPFL unit acronym (e.g. 'LTS2', 'MLO', 'SDSC', 'ENAC')."
+        },
+        "cf_id": {
+          "type": "string",
+          "description": "EPFL 'centre de frais' / numeric organizational unit identifier."
+        },
+        "description": {
+          "type": "string",
+          "description": "Text summary, abstract, or description of a Discipline, Unit, Course, Publication, or Software node."
+        },
+        "detections": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConceptDetection"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ConceptDetection"
+              }
+            }
+          ],
+          "description": "ConceptDetection results attached to a text, Publication, Course, or Software record."
+        },
+        "disciplines": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Discipline"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Discipline"
+              }
+            }
+          ],
+          "description": "Academic Discipline nodes associated with a Person, Unit, Course, Publication, or Software record."
+        },
+        "email": {
+          "type": "string",
+          "description": "EPFL institutional email address of a Person or Unit."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Hierarchy level integer in the EPFL Graph discipline or organizational unit tree."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name or preferred label of a Concept, Discipline, Unit, Person, Course, Publication, or Software node."
+        },
+        "parent_id": {
+          "type": "string",
+          "description": "Identifier/slug of the immediate parent Discipline or organizational Unit."
+        },
+        "parent_unit": {
+          "$ref": "#/$defs/Unit",
+          "description": "Parent organizational Unit in the EPFL unit hierarchy."
+        },
+        "unit_path": {
+          "type": "string",
+          "description": "Full hierarchical EPFL unit lineage string (e.g. 'EPFL / IC / IINFCOM / MLO')."
+        },
+        "unit_type": {
+          "type": "string",
+          "description": "EPFL organizational unit level classification ('School', 'Institute', 'Laboratory', 'Section', 'Center')."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web URL of the Person, Unit, Course, Publication, or Software on epfl.ch / graphsearch.epfl.ch."
+        }
+      },
+      "description": "EPFL school, institute, research laboratory, center, or section node in EPFL GraphSearch, keyed by acronym, cf_id, and hierarchical unit_path."
+    }
+  }
+}

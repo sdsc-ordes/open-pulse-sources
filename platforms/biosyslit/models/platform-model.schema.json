@@ -1,0 +1,933 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/biosyslit/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - BioSysLit (Biodiversity Literature Repository)",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/biosyslit#.",
+  "x-platform": "biosyslit",
+  "x-ontology-prefix": "biosyslit",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/biosyslit#",
+  "$defs": {
+    "AccessStatusEnumeration": {
+      "type": "string",
+      "title": "BioSysLit Access Status Enumeration",
+      "description": "Wire values of biosyslit:access_status in Zenodo biosyslit records.",
+      "enum": [
+        "closed",
+        "embargoed",
+        "open",
+        "restricted"
+      ]
+    },
+    "NomenclaturalStatusEnumeration": {
+      "type": "string",
+      "title": "BioSysLit Nomenclatural Status Enumeration",
+      "description": "Common Plazi/BLR nomenclatural act wire strings on biosyslit:status.",
+      "enum": [
+        "comb. nov.",
+        "gen. nov.",
+        "nom. nov.",
+        "sp. nov.",
+        "stat. nov.",
+        "subsp. nov.",
+        "syn. nov."
+      ]
+    },
+    "ResourceTypeEnumeration": {
+      "type": "string",
+      "title": "BioSysLit Resource Type Enumeration",
+      "description": "Wire values of biosyslit:resource_type_id in Biodiversity Literature Repository (Zenodo biosyslit) records.",
+      "enum": [
+        "dataset",
+        "image-drawing",
+        "image-figure",
+        "image-photo",
+        "other",
+        "publication-article",
+        "publication-book",
+        "publication-conferencepaper",
+        "publication-preprint",
+        "publication-report",
+        "publication-section",
+        "publication-taxonomictreatment",
+        "publication-thesis"
+      ]
+    },
+    "TaxonRankEnumeration": {
+      "type": "string",
+      "title": "BioSysLit Darwin Core Taxon Rank Enumeration",
+      "description": "Wire values of biosyslit:rank (dwc:taxonRank) on TaxonomicTreatment and TaxonName.",
+      "enum": [
+        "class",
+        "family",
+        "form",
+        "genus",
+        "kingdom",
+        "order",
+        "phylum",
+        "species",
+        "subfamily",
+        "subgenus",
+        "subspecies",
+        "tribe",
+        "variety"
+      ]
+    },
+    "TypeStatusEnumeration": {
+      "type": "string",
+      "title": "BioSysLit Specimen Type Status Enumeration",
+      "description": "Wire values of biosyslit:typeStatus (dwc:typeStatus) on MaterialCitation and Specimen.",
+      "enum": [
+        "allotype",
+        "epitype",
+        "holotype",
+        "isotype",
+        "lectotype",
+        "neotype",
+        "paralectotype",
+        "paratype",
+        "syntype"
+      ]
+    },
+    "Creator": {
+      "type": "object",
+      "title": "BioSysLit Creator",
+      "additionalProperties": true,
+      "properties": {
+        "affiliation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Institutional affiliation string of a Creator."
+        },
+        "familyName": {
+          "type": "string",
+          "description": "Family/last name of a Creator."
+        },
+        "givenName": {
+          "type": "string",
+          "description": "Given/first name of a Creator."
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name string of a Creator (e.g. 'Agosti, Donat')."
+        },
+        "orcid": {
+          "type": "string",
+          "description": "ORCID identifier of a Creator."
+        }
+      },
+      "description": "Nested author/creator entry on a BLR Publication, TaxonomicTreatment, or Figure."
+    },
+    "DeletedRecord": {
+      "type": "object",
+      "title": "BioSysLit Deleted Record",
+      "additionalProperties": true,
+      "properties": {
+        "citation_text": {
+          "type": "string",
+          "description": "Verbatim nomenclatural citation text on TreatmentCitation, or tombstone citation on DeletedRecord."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Version-specific Digital Object Identifier of the BLR Publication, TaxonomicTreatment, or Figure (primary lowercase cross-dataset join key)."
+        },
+        "parent_doi": {
+          "type": "string",
+          "description": "Version-independent Zenodo concept DOI resolving to the latest version of the BLR deposit. | TRAP: Map parent_doi exclusively to pulse:conceptDoi — NEVER to version-scoped pulse:doi!"
+        },
+        "parent_id": {
+          "type": "string",
+          "description": "Zenodo concept (all-versions parent) record identifier shared across versions of a BLR deposit."
+        },
+        "record_id": {
+          "type": "string",
+          "description": "Zenodo numeric record identifier string (recid; landing page https://zenodo.org/records/{record_id})."
+        },
+        "removal_date": {
+          "type": "string",
+          "description": "ISO removal date (YYYY-MM-DD) on a biosyslit_deleted DeletedRecord."
+        },
+        "removal_note": {
+          "type": "string",
+          "description": "Free-text removal note on a biosyslit_deleted DeletedRecord."
+        },
+        "removal_reason": {
+          "type": "string",
+          "description": "Removal reason code on a biosyslit_deleted DeletedRecord."
+        }
+      },
+      "description": "Tombstone deletion ledger row from the Zenodo biosyslit_deleted export."
+    },
+    "Figure": {
+      "type": "object",
+      "title": "BioSysLit Figure",
+      "additionalProperties": true,
+      "properties": {
+        "caption": {
+          "type": "string",
+          "description": "Verbatim figure caption text accompanying a taxonomic plate or Figure."
+        },
+        "parentPublication": {
+          "$ref": "#/$defs/Publication",
+          "description": "Parent biodiversity Publication from which a TaxonomicTreatment or Figure was extracted."
+        }
+      },
+      "description": "Taxonomic plate, specimen photograph, diagnostic drawing, or distribution map deposited in BLR (resource_type_id 'image-figure') with IIIF Presentation manifest support."
+    },
+    "FileEntry": {
+      "type": "object",
+      "title": "BioSysLit File Entry",
+      "additionalProperties": true,
+      "properties": {
+        "checksum": {
+          "type": "string",
+          "description": "File digest string (e.g. 'md5:...') on FileEntry."
+        },
+        "key": {
+          "type": "string",
+          "description": "Filename key on a Zenodo FileEntry."
+        },
+        "mimetype": {
+          "type": "string",
+          "description": "MIME media type of a FileEntry."
+        },
+        "size": {
+          "type": "integer",
+          "description": "Byte size of an individual FileEntry."
+        }
+      },
+      "description": "Attached file bitstream entry (XML, PDF, PNG/JPG plate) on a BLR Zenodo record."
+    },
+    "MaterialCitation": {
+      "type": "object",
+      "title": "BioSysLit Material Citation",
+      "additionalProperties": true,
+      "properties": {
+        "basisOfRecord": {
+          "type": "string",
+          "description": "Darwin Core basisOfRecord term ('PreservedSpecimen', 'MaterialCitation', 'FossilSpecimen', 'LivingSpecimen')."
+        },
+        "catalogNumber": {
+          "type": "string",
+          "description": "Museum or herbarium specimen voucher catalog identifier (dwc:catalogNumber)."
+        },
+        "collectionCode": {
+          "type": "string",
+          "description": "Specific collection code within the holding institution (dwc:collectionCode)."
+        },
+        "country": {
+          "type": "string",
+          "description": "Country or major administrative territory of specimen collection (dwc:country)."
+        },
+        "decimalLatitude": {
+          "type": "number",
+          "description": "Geographic latitude in WGS84 decimal degrees (-90 to +90) of a MaterialCitation."
+        },
+        "decimalLongitude": {
+          "type": "number",
+          "description": "Geographic longitude in WGS84 decimal degrees (-180 to +180) of a MaterialCitation."
+        },
+        "elevation": {
+          "type": "string",
+          "description": "Elevation above sea level recorded on a MaterialCitation."
+        },
+        "eventDate": {
+          "type": "string",
+          "description": "ISO-8601 collection date or date interval of a MaterialCitation (dwc:eventDate)."
+        },
+        "gbifOccurrenceId": {
+          "type": "string",
+          "description": "GBIF occurrence identifier corresponding to a published MaterialCitation or Specimen."
+        },
+        "holotype": {
+          "description": "Holotype designation flag or verbatim holotype specimen label on a TaxonomicTreatment, MaterialCitation, or Specimen."
+        },
+        "individualCount": {
+          "type": "integer",
+          "description": "Number of individual specimens counted in a MaterialCitation (dwc:individualCount)."
+        },
+        "institutionCode": {
+          "type": "string",
+          "description": "Natural history museum or herbarium acronym holding the Specimen (e.g. 'NHMUK', 'MNHN', 'MHNG')."
+        },
+        "recordedBy": {
+          "type": "string",
+          "description": "Collector name(s) recorded on a MaterialCitation or Specimen label (dwc:recordedBy)."
+        },
+        "sex": {
+          "type": "string",
+          "description": "Biological sex of cited specimen(s) (dwc:sex)."
+        },
+        "specimen": {
+          "$ref": "#/$defs/Specimen",
+          "description": "Vouchered physical Specimen referenced by a MaterialCitation."
+        },
+        "stateProvince": {
+          "type": "string",
+          "description": "State, province, canton, or first-level administrative division of specimen collection (dwc:stateProvince)."
+        },
+        "typeLocality": {
+          "type": "string",
+          "description": "Verbatim geographic locality where the type specimen was collected."
+        },
+        "typeStatus": {
+          "type": "string",
+          "description": "Nomenclatural type status of a Specimen or MaterialCitation (e.g. 'holotype', 'paratype', 'lectotype', 'neotype', 'syntype')."
+        }
+      },
+      "description": "Verbatim and Darwin Core structured specimen occurrence / type-material citation inside a TaxonomicTreatment (holotype/paratype status, typeLocality, coordinates, collector, eventDate, institution/collection codes)."
+    },
+    "Publication": {
+      "type": "object",
+      "title": "BioSysLit Publication",
+      "additionalProperties": true,
+      "properties": {
+        "access_status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "embargoed",
+            "restricted",
+            "closed"
+          ],
+          "description": "Zenodo access right code ('open', 'embargoed', 'restricted', 'closed')."
+        },
+        "additional_descriptions_json": {
+          "type": "string",
+          "description": "Serialized JSON array of typed additional descriptions in the Zenodo biosyslit exporter row schema."
+        },
+        "communities": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Zenodo community slug(s) to which the record belongs (always includes 'biosyslit')."
+        },
+        "created": {
+          "type": "string",
+          "description": "ISO-8601 UTC timestamp when the BLR Zenodo record was created."
+        },
+        "creators": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Creator"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Creator"
+              }
+            }
+          ],
+          "description": "Ordered Creator objects of a Publication, TaxonomicTreatment, or Figure."
+        },
+        "creators_json": {
+          "type": "string",
+          "description": "Serialized JSON array of creators in the Zenodo biosyslit exporter row schema."
+        },
+        "custom_fields_json": {
+          "type": "string",
+          "description": "Serialized JSON map of custom fields (dwc:kingdom..dwc:genus, dwc:taxonRank, dwc:scientificNameAuthorship, journal:journal) in the Zenodo biosyslit exporter row schema."
+        },
+        "description": {
+          "type": "string",
+          "description": "HTML abstract on Publication, full delimited treatment text on TaxonomicTreatment, or figure description."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Version-specific Digital Object Identifier of the BLR Publication, TaxonomicTreatment, or Figure (primary lowercase cross-dataset join key)."
+        },
+        "downloads": {
+          "type": "integer",
+          "description": "Total file downloads across all versions of the BLR record."
+        },
+        "extra_json": {
+          "type": "string",
+          "description": "Serialized JSON catch-all of extra exporter fields in the Zenodo biosyslit exporter row schema."
+        },
+        "figures": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Figure"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Figure"
+              }
+            }
+          ],
+          "description": "Figure records extracted from a Publication or cited within a TaxonomicTreatment."
+        },
+        "file_count": {
+          "type": "integer",
+          "description": "Number of files attached to the BLR record."
+        },
+        "files": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FileEntry"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FileEntry"
+              }
+            }
+          ],
+          "description": "Attached FileEntry objects on a BLR Publication, TaxonomicTreatment, or Figure."
+        },
+        "files_json": {
+          "type": "string",
+          "description": "Serialized JSON map of file entries in the Zenodo biosyslit exporter row schema."
+        },
+        "identifiers_json": {
+          "type": "string",
+          "description": "Serialized JSON array of alternate identifiers (such as Plazi treatment URLs) in the Zenodo biosyslit exporter row schema."
+        },
+        "iiif_manifest": {
+          "type": "string",
+          "description": "IIIF Presentation API manifest URL for high-resolution plate and figure images on the record."
+        },
+        "is_published": {
+          "type": "boolean",
+          "description": "Whether the BLR Zenodo record is publicly published."
+        },
+        "journal_issue": {
+          "type": "string",
+          "description": "Issue identifier of the host journal."
+        },
+        "journal_pages": {
+          "type": "string",
+          "description": "Page span of the article or taxonomic treatment within the host journal."
+        },
+        "journal_title": {
+          "type": "string",
+          "description": "Title of the source taxonomic journal (Zenodo custom field 'journal:journal', e.g. 'Zootaxa', 'PhytoKeys')."
+        },
+        "journal_volume": {
+          "type": "string",
+          "description": "Volume identifier of the host journal."
+        },
+        "journal_year": {
+          "type": "string",
+          "description": "Publication year of the host journal issue."
+        },
+        "parent_doi": {
+          "type": "string",
+          "description": "Version-independent Zenodo concept DOI resolving to the latest version of the BLR deposit. | TRAP: Map parent_doi exclusively to pulse:conceptDoi — NEVER to version-scoped pulse:doi!"
+        },
+        "parent_id": {
+          "type": "string",
+          "description": "Zenodo concept (all-versions parent) record identifier shared across versions of a BLR deposit."
+        },
+        "pids_json": {
+          "type": "string",
+          "description": "Serialized JSON map of persistent identifiers (doi, oai) in the Zenodo biosyslit exporter row schema."
+        },
+        "plaziDocId": {
+          "type": "string",
+          "description": "32-character hexadecimal UUID of the parent GoldenGATE/TaxPub XML document in Plazi."
+        },
+        "publication_date": {
+          "type": "string",
+          "description": "Publication date string (YYYY-MM-DD or YYYY) of the BLR deposit."
+        },
+        "publisher": {
+          "type": "string",
+          "description": "Publisher name ('Zenodo' or original taxonomic journal publisher such as Pensoft, Magnolia Press, EJT)."
+        },
+        "record_id": {
+          "type": "string",
+          "description": "Zenodo numeric record identifier string (recid; landing page https://zenodo.org/records/{record_id})."
+        },
+        "references_json": {
+          "type": "string",
+          "description": "Serialized JSON array of bibliographic references in the Zenodo biosyslit exporter row schema."
+        },
+        "related_identifiers_json": {
+          "type": "string",
+          "description": "Serialized JSON array of DataCite relatedIdentifiers (IsPartOf, HasPart, Cites, IsVersionOf) in the Zenodo biosyslit exporter row schema."
+        },
+        "resource_type_id": {
+          "type": "string",
+          "description": "Zenodo controlled resource type slug (e.g. 'publication-taxonomictreatment', 'publication-article', 'image-figure', 'dataset')."
+        },
+        "resource_type_title": {
+          "type": "string",
+          "description": "English human-readable label of the Zenodo resource type (e.g. 'Taxonomic treatment', 'Figure')."
+        },
+        "rights_json": {
+          "type": "string",
+          "description": "Serialized JSON array of license/rights descriptors in the Zenodo biosyslit exporter row schema."
+        },
+        "subjects_json": {
+          "type": "string",
+          "description": "Serialized JSON array of subjects/keywords in the Zenodo biosyslit exporter row schema."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary title of the Publication, TaxonomicTreatment, Figure, or cited work."
+        },
+        "total_bytes": {
+          "type": "integer",
+          "description": "Aggregate byte size of all files attached to the BLR record."
+        },
+        "treatments": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TaxonomicTreatment"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TaxonomicTreatment"
+              }
+            }
+          ],
+          "description": "TaxonomicTreatment records extracted from a parent biodiversity Publication."
+        },
+        "unique_downloads": {
+          "type": "integer",
+          "description": "Unique session file downloads across all versions of the BLR record."
+        },
+        "unique_views": {
+          "type": "integer",
+          "description": "Unique session page views across all versions of the BLR record."
+        },
+        "updated": {
+          "type": "string",
+          "description": "ISO-8601 UTC timestamp when the BLR Zenodo record was last updated."
+        },
+        "views": {
+          "type": "integer",
+          "description": "Total page views across all versions of the BLR record."
+        }
+      },
+      "description": "Biodiversity publication record deposited in the Biodiversity Literature Repository (Zenodo 'biosyslit' community / Plazi parent document), carrying DataCite metadata, usage metrics, files, and extracted treatments/figures."
+    },
+    "Specimen": {
+      "type": "object",
+      "title": "BioSysLit Specimen",
+      "additionalProperties": true,
+      "properties": {
+        "basisOfRecord": {
+          "type": "string",
+          "description": "Darwin Core basisOfRecord term ('PreservedSpecimen', 'MaterialCitation', 'FossilSpecimen', 'LivingSpecimen')."
+        },
+        "boldId": {
+          "type": "string",
+          "description": "Barcode of Life Data System (BOLD) Barcode Index Number (BIN) or specimen process ID."
+        },
+        "catalogNumber": {
+          "type": "string",
+          "description": "Museum or herbarium specimen voucher catalog identifier (dwc:catalogNumber)."
+        },
+        "collectionCode": {
+          "type": "string",
+          "description": "Specific collection code within the holding institution (dwc:collectionCode)."
+        },
+        "gbifOccurrenceId": {
+          "type": "string",
+          "description": "GBIF occurrence identifier corresponding to a published MaterialCitation or Specimen."
+        },
+        "holotype": {
+          "description": "Holotype designation flag or verbatim holotype specimen label on a TaxonomicTreatment, MaterialCitation, or Specimen."
+        },
+        "institutionCode": {
+          "type": "string",
+          "description": "Natural history museum or herbarium acronym holding the Specimen (e.g. 'NHMUK', 'MNHN', 'MHNG')."
+        },
+        "typeStatus": {
+          "type": "string",
+          "description": "Nomenclatural type status of a Specimen or MaterialCitation (e.g. 'holotype', 'paratype', 'lectotype', 'neotype', 'syntype')."
+        }
+      },
+      "description": "Physical vouchered biological specimen curated in a natural history collection and cited by a MaterialCitation."
+    },
+    "TaxonConcept": {
+      "type": "object",
+      "title": "BioSysLit Taxon Concept",
+      "additionalProperties": true,
+      "properties": {
+        "authority": {
+          "type": "string",
+          "description": "Scientific name authorship and year (e.g. 'Linnaeus, 1758') from dwc:scientificNameAuthorship."
+        },
+        "boldId": {
+          "type": "string",
+          "description": "Barcode of Life Data System (BOLD) Barcode Index Number (BIN) or specimen process ID."
+        },
+        "gbifTaxonKey": {
+          "type": "string",
+          "description": "GBIF Backbone Taxonomy species/taxon usage key matched to the TaxonConcept or TaxonomicTreatment."
+        },
+        "rank": {
+          "type": "string",
+          "description": "Taxonomic rank of the treated taxon (e.g. 'species', 'genus', 'family') from dwc:taxonRank."
+        },
+        "scientificName": {
+          "type": "string",
+          "description": "Full scientific taxon name with or without authorship (dwc:scientificName)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Nomenclatural act or taxonomic status string (e.g. 'sp. nov.', 'comb. nov.', 'syn. nov.', 'valid')."
+        },
+        "taxonName": {
+          "$ref": "#/$defs/TaxonName",
+          "description": "Structured Linnaean TaxonName of a TaxonomicTreatment or TaxonConcept."
+        }
+      },
+      "description": "Circumscribed biological taxon usage asserted by a TaxonomicTreatment and cross-linked to backbone taxonomies (GBIF gbifTaxonKey, BOLD boldId)."
+    },
+    "TaxonName": {
+      "type": "object",
+      "title": "BioSysLit Taxon Name",
+      "additionalProperties": true,
+      "properties": {
+        "authority": {
+          "type": "string",
+          "description": "Scientific name authorship and year (e.g. 'Linnaeus, 1758') from dwc:scientificNameAuthorship."
+        },
+        "class": {
+          "type": "string",
+          "description": "Biological class name (e.g. 'Insecta', 'Mammalia', 'Magnoliopsida') from dwc:class."
+        },
+        "family": {
+          "type": "string",
+          "description": "Biological family name (e.g. 'Formicidae', 'Curculionidae') from dwc:family."
+        },
+        "genus": {
+          "type": "string",
+          "description": "Biological genus name from dwc:genus."
+        },
+        "kingdom": {
+          "type": "string",
+          "description": "Biological kingdom name (e.g. 'Animalia', 'Plantae', 'Fungi') from custom field dwc:kingdom."
+        },
+        "lsid": {
+          "type": "string",
+          "description": "ZooBank or IPNI Life Science Identifier (urn:lsid:zoobank.org:act:...) registering a nomenclatural act."
+        },
+        "order": {
+          "type": "string",
+          "description": "Biological order name (e.g. 'Coleoptera', 'Hymenoptera') from dwc:order."
+        },
+        "phylum": {
+          "type": "string",
+          "description": "Biological phylum or botanical division name (e.g. 'Arthropoda', 'Chordata', 'Tracheophyta') from dwc:phylum."
+        },
+        "rank": {
+          "type": "string",
+          "description": "Taxonomic rank of the treated taxon (e.g. 'species', 'genus', 'family') from dwc:taxonRank."
+        },
+        "scientificName": {
+          "type": "string",
+          "description": "Full scientific taxon name with or without authorship (dwc:scientificName)."
+        },
+        "species": {
+          "type": "string",
+          "description": "Specific epithet or binomial species string treated or cited in BLR/Plazi."
+        },
+        "status": {
+          "type": "string",
+          "description": "Nomenclatural act or taxonomic status string (e.g. 'sp. nov.', 'comb. nov.', 'syn. nov.', 'valid')."
+        },
+        "subgenus": {
+          "type": "string",
+          "description": "Biological subgenus name from dwc:subgenus."
+        },
+        "subspecies": {
+          "type": "string",
+          "description": "Infraspecific epithet (subspecies/variety) from dwc:infraspecificEpithet."
+        }
+      },
+      "description": "Structured Linnaean scientific name and classification hierarchy (kingdom through subspecies, rank, status, authority, LSID) governed by ICZN/ICN."
+    },
+    "TaxonomicTreatment": {
+      "type": "object",
+      "title": "BioSysLit Taxonomic Treatment",
+      "additionalProperties": true,
+      "properties": {
+        "authority": {
+          "type": "string",
+          "description": "Scientific name authorship and year (e.g. 'Linnaeus, 1758') from dwc:scientificNameAuthorship."
+        },
+        "boldId": {
+          "type": "string",
+          "description": "Barcode of Life Data System (BOLD) Barcode Index Number (BIN) or specimen process ID."
+        },
+        "class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Biological class name (e.g. 'Insecta', 'Mammalia', 'Magnoliopsida') from dwc:class."
+        },
+        "family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Biological family name (e.g. 'Formicidae', 'Curculionidae') from dwc:family."
+        },
+        "gbifTaxonKey": {
+          "type": "string",
+          "description": "GBIF Backbone Taxonomy species/taxon usage key matched to the TaxonConcept or TaxonomicTreatment."
+        },
+        "genus": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Biological genus name from dwc:genus."
+        },
+        "holotype": {
+          "description": "Holotype designation flag or verbatim holotype specimen label on a TaxonomicTreatment, MaterialCitation, or Specimen."
+        },
+        "kingdom": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Biological kingdom name (e.g. 'Animalia', 'Plantae', 'Fungi') from custom field dwc:kingdom."
+        },
+        "lsid": {
+          "type": "string",
+          "description": "ZooBank or IPNI Life Science Identifier (urn:lsid:zoobank.org:act:...) registering a nomenclatural act."
+        },
+        "materialCitations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterialCitation"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/MaterialCitation"
+              }
+            }
+          ],
+          "description": "MaterialCitation occurrence records examined in a TaxonomicTreatment."
+        },
+        "order": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Biological order name (e.g. 'Coleoptera', 'Hymenoptera') from dwc:order."
+        },
+        "parentPublication": {
+          "$ref": "#/$defs/Publication",
+          "description": "Parent biodiversity Publication from which a TaxonomicTreatment or Figure was extracted."
+        },
+        "phylum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Biological phylum or botanical division name (e.g. 'Arthropoda', 'Chordata', 'Tracheophyta') from dwc:phylum."
+        },
+        "rank": {
+          "type": "string",
+          "description": "Taxonomic rank of the treated taxon (e.g. 'species', 'genus', 'family') from dwc:taxonRank."
+        },
+        "scientificName": {
+          "type": "string",
+          "description": "Full scientific taxon name with or without authorship (dwc:scientificName)."
+        },
+        "species": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Specific epithet or binomial species string treated or cited in BLR/Plazi."
+        },
+        "status": {
+          "type": "string",
+          "description": "Nomenclatural act or taxonomic status string (e.g. 'sp. nov.', 'comb. nov.', 'syn. nov.', 'valid')."
+        },
+        "subgenus": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Biological subgenus name from dwc:subgenus."
+        },
+        "subspecies": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Infraspecific epithet (subspecies/variety) from dwc:infraspecificEpithet."
+        },
+        "taxonConcept": {
+          "$ref": "#/$defs/TaxonConcept",
+          "description": "Circumscribed TaxonConcept defined or revised by a TaxonomicTreatment."
+        },
+        "taxonName": {
+          "$ref": "#/$defs/TaxonName",
+          "description": "Structured Linnaean TaxonName of a TaxonomicTreatment or TaxonConcept."
+        },
+        "treatmentBankId": {
+          "type": "string",
+          "description": "32-character hexadecimal UUID of the treatment in Plazi TreatmentBank (http://treatment.plazi.org/id/{treatmentBankId})."
+        },
+        "treatmentCitations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TreatmentCitation"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TreatmentCitation"
+              }
+            }
+          ],
+          "description": "Prior taxonomic treatments or nomenclatural references cited by a TaxonomicTreatment."
+        },
+        "typeLocality": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Verbatim geographic locality where the type specimen was collected."
+        },
+        "vernacularName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Common or vernacular taxon name (dwc:vernacularName)."
+        }
+      },
+      "description": "Delimited taxonomic treatment section extracted from a biodiversity publication (Zenodo resource_type_id 'publication-taxonomictreatment' / Plazi TreatmentBank), describing a taxon with Darwin Core classification, nomenclatural acts, material citations, and treatment citations."
+    },
+    "TreatmentCitation": {
+      "type": "object",
+      "title": "BioSysLit Treatment Citation",
+      "additionalProperties": true,
+      "properties": {
+        "authority": {
+          "type": "string",
+          "description": "Scientific name authorship and year (e.g. 'Linnaeus, 1758') from dwc:scientificNameAuthorship."
+        },
+        "citation_text": {
+          "type": "string",
+          "description": "Verbatim nomenclatural citation text on TreatmentCitation, or tombstone citation on DeletedRecord."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Version-specific Digital Object Identifier of the BLR Publication, TaxonomicTreatment, or Figure (primary lowercase cross-dataset join key)."
+        },
+        "scientificName": {
+          "type": "string",
+          "description": "Full scientific taxon name with or without authorship (dwc:scientificName)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary title of the Publication, TaxonomicTreatment, Figure, or cited work."
+        },
+        "treatmentBankId": {
+          "type": "string",
+          "description": "32-character hexadecimal UUID of the treatment in Plazi TreatmentBank (http://treatment.plazi.org/id/{treatmentBankId})."
+        }
+      },
+      "description": "Nomenclatural or bibliographic citation within a TaxonomicTreatment referencing a prior treatment, original description, or synonymy."
+    }
+  }
+}

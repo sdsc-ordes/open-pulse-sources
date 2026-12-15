@@ -1,0 +1,89 @@
+{
+  "platform": "epfl-graph",
+  "prefix": "epflGraph",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/epfl-graph#",
+  "primary_schema_strategy": "json_schema_rdf",
+  "generated_ttl_files": [
+    {
+      "file": "../epfl-graph-definitions.ttl",
+      "role": "definitions",
+      "bytes": 27901,
+      "sha256": "ef9d8c3f9dba33ac1f12af48b7bbc21336309a459ec959a39f2541ceb3cf4a26"
+    },
+    {
+      "file": "../epfl-graph-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 4990,
+      "sha256": "ddfaa73276a465da48e633574ddd317d4072725752d59c82c44014cc8bfe35bd"
+    },
+    {
+      "file": "../epfl-graph-shapes.ttl",
+      "role": "shapes",
+      "bytes": 21915,
+      "sha256": "235f881402a20e5dd0d32e71cde90dc69229c5426db2e2db0682908e0f392ae2"
+    },
+    {
+      "file": "../epfl-graph-combined.ttl",
+      "role": "combined",
+      "bytes": 54070,
+      "sha256": "abcefc5d78718fc914cdcce4fdc7b7190d1facb888e1f0e439a92b01e5db50a2"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "epfl-graph-combined.ttl",
+      "bytes": 38765,
+      "sha256": "a29f5b68ba38e259ecfc21b00b2c9c651023635e70a3bc87294581820c0557a5",
+      "sliced": false
+    },
+    {
+      "file": "01_schemas.py",
+      "kind": "pydantic-api-schema",
+      "format": "python/pydantic-v2 (FastAPI `/ontology/*` models)",
+      "source_url": "https://raw.githubusercontent.com/epflgraph/graphai/master/graphai/api/ontology/schemas.py",
+      "bytes": 12893,
+      "sha256": "8882f05500fc65fe150e676f58c7e221e30fbce4c314aed3b24f8bad6b942036",
+      "sliced": false
+    },
+    {
+      "file": "02_schemas.py",
+      "kind": "pydantic-api-schema",
+      "format": "python/pydantic-v2 (FastAPI `/text/*` Wikify/concept models)",
+      "source_url": "https://raw.githubusercontent.com/epflgraph/graphai/master/graphai/api/text/schemas.py",
+      "bytes": 30132,
+      "sha256": "c2da109ebc07e2178e4801ab03c7b5d89d9830b0dc4ab0dcd45ecaed22875c7c",
+      "sliced": false
+    },
+    {
+      "file": "03_ontology_structure.json",
+      "kind": "taxonomy-tree-json",
+      "format": "application/json (hierarchical category-cluster tree)",
+      "source_url": "https://raw.githubusercontent.com/epflgraph/graphontology/main/data/ontology_structure.json",
+      "bytes": 903692,
+      "sha256": "6b04b26f7f319b7cd342ebdf554c31ad47c330a5a7786a4eec3df9f7d7191b83",
+      "sliced": false
+    },
+    {
+      "file": "04_epfl-graph.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle (OWL 2 QL / SKOS)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/graphontology/epfl-graph.ttl",
+      "bytes": 7516,
+      "sha256": "3060aba54df4bf71c0b1998133c99c7b20ef5d9f6a5df54c363076d84b746b42",
+      "sliced": false
+    },
+    {
+      "file": "05_schema.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/graphontology/schema.json",
+      "bytes": 43536,
+      "sha256": "cf3a64676a66dfaf0f84da068d4f3b97c4a343b6b5ee383c5d486722fe194b9c",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

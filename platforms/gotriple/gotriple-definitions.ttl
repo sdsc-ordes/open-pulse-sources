@@ -1,0 +1,549 @@
+@prefix goTriple: <https://openpulse.science/ontology/platforms/gotriple#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix gtr: <https://w3id.org/rete/gotriple#> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — GoTRIPLE SSH Discovery Platform API
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/gotriple#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - GoTRIPLE SSH Discovery Platform" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim OPERAS GoTRIPLE Social Sciences and Humanities (SSH) Discovery Platform API (/documents, /profiles, /projects) JSON wire payloads and Zenodo 18185971 corpus records, covering multilingual titles/abstracts/keywords, author profiles, funded SSH projects, SSH-LCSH subject authorities, and the 27 MORESS SSH disciplines, aligned to rete GoTriple (gtr:) and Open Pulse." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://www.gotriple.eu/>, <https://zenodo.org/records/18185971>, <https://w3id.org/rete/gotriple#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (PascalCase per GoTRIPLE API wire object type)
+# ---------------------------------------------------------
+
+goTriple:Document a rdfs:Class, owl:Class ;
+    skos:prefLabel "GoTRIPLE Document"@en ;
+    skos:definition "Social Sciences & Humanities publication document returned by GoTRIPLE API GET /documents/{id} (and Zenodo 18185971 JSON/Parquet corpus)."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle, pulse:Deposit ;
+    skos:exactMatch gtr:Document .
+
+goTriple:AuthorProfile a rdfs:Class, owl:Class ;
+    skos:prefLabel "GoTRIPLE Author Profile"@en ;
+    skos:definition "Researcher profile returned by GoTRIPLE API GET /profiles/{id} and nested author/contributor entries on Document."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile ;
+    skos:exactMatch gtr:Author .
+
+goTriple:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "GoTRIPLE Project"@en ;
+    skos:definition "Funded Social Sciences & Humanities research project returned by GoTRIPLE API GET /projects/{id} and referenced under document.funding."@en ;
+    rdfs:subClassOf schema:Project .
+
+goTriple:Headline a rdfs:Class, owl:Class ;
+    skos:prefLabel "GoTRIPLE Headline"@en ;
+    skos:definition "Multilingual title entry (CommonTranslatedLabel: text, lang, is_original, source) in document.headline[]."@en .
+
+goTriple:AbstractText a rdfs:Class, owl:Class ;
+    skos:prefLabel "GoTRIPLE Abstract Text"@en ;
+    skos:definition "Multilingual abstract entry (CommonTranslatedLabel: text, lang, is_original, source) in document.abstract[], retaining detected original language and machine translations."@en .
+
+goTriple:Keyword a rdfs:Class, owl:Class ;
+    skos:prefLabel "GoTRIPLE Keyword"@en ;
+    skos:definition "Multilingual keyword entry (CommonTranslatedLabel: text, lang, is_original, source) in document.keywords[]."@en ;
+    rdfs:subClassOf skos:Concept .
+
+goTriple:Discipline a rdfs:Class, owl:Class ;
+    skos:prefLabel "GoTRIPLE Discipline"@en ;
+    skos:definition "GoTRIPLE MORESS SSH discipline classification object or confidence-scored topic item (id, confidence, label) on Document, AuthorProfile, or Project."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch gtr:Discipline .
+
+goTriple:SubjectAuthority a rdfs:Class, owl:Class ;
+    skos:prefLabel "GoTRIPLE Subject Authority"@en ;
+    skos:definition "Linked SSH-LCSH subject authority concept in knows_about[] carrying a semantics.gr URI and multilingual labels."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch gtr:Subject .
+
+goTriple:PidEntry a rdfs:Class, owl:Class ;
+    skos:prefLabel "GoTRIPLE PID Entry"@en ;
+    skos:definition "Structured persistent identifier entry (type/scheme, value) returned under pids[] or identifier[]."@en ;
+    rdfs:subClassOf pulse:ExternalIdentifier .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim GoTRIPLE API & Corpus Wire Field Names
+# ---------------------------------------------------------
+
+# --- Shared Identity, PIDs & Type Discriminator ---
+
+goTriple:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Native GoTRIPLE identifier on Document (e.g. 'oai:doaj.org/article:...'), AuthorProfile, Project, or MORESS discipline slug on Discipline/topic."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch gtr:gotripleId ;
+    skos:closeMatch pulse:platformInternalId .
+
+goTriple:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "GoTRIPLE entity type discriminator ('Document', 'Person', 'Grant', or PID type code on PidEntry)."@en ;
+    rdfs:range xsd:string .
+
+goTriple:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Digital Object Identifier string(s) on a GoTRIPLE Document (~69% of corpus records carry a DOI; lowercase on join)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:doi ;
+    skos:exactMatch pulse:doi, datacite:doi, gtr:doi .
+
+goTriple:pids a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "pids"@en ;
+    skos:definition "Persistent identifier entries (DOI, Handle, URN, OAI, ORCID) attached to a Document, AuthorProfile, or Project."@en ;
+    rdfs:range goTriple:PidEntry ;
+    skos:closeMatch pulse:hasExternalIdentifier .
+
+goTriple:identifier a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "identifier"@en ;
+    skos:definition "Source identifier entries (ISSN, ISBN, DOI, repository ID) attached to a Document."@en ;
+    rdfs:range goTriple:PidEntry ;
+    skos:closeMatch pulse:hasExternalIdentifier .
+
+goTriple:scheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "scheme"@en ;
+    skos:definition "Persistent identifier registry scheme name on PidEntry (e.g. 'doi', 'handle', 'issn', 'isbn', 'orcid')."@en ;
+    rdfs:domain goTriple:PidEntry ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:identifierScheme .
+
+goTriple:value a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "value"@en ;
+    skos:definition "Persistent identifier value string on PidEntry."@en ;
+    rdfs:domain goTriple:PidEntry ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .
+
+# --- Multilingual Titles, Abstracts & Keywords ---
+
+goTriple:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Primary headline string convenience field on Document."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name, schema:headline ;
+    skos:exactMatch gtr:title .
+
+goTriple:headline a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "headline"@en ;
+    skos:definition "Array of multilingual Headline objects (lang, text, is_original) on Document."@en ;
+    rdfs:range goTriple:Headline ;
+    skos:closeMatch schema:headline, gtr:title .
+
+goTriple:abstract a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "abstract"@en ;
+    skos:definition "Array of multilingual AbstractText objects (lang, text, is_original) on Document."@en ;
+    rdfs:range goTriple:AbstractText ;
+    skos:closeMatch schema:description, gtr:abstract .
+
+goTriple:keywords a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "keywords"@en ;
+    skos:definition "Array of multilingual Keyword objects (lang, text, is_original) on Document or Project."@en ;
+    rdfs:range goTriple:Keyword ;
+    skos:closeMatch pulse:keyword, gtr:keyword .
+
+goTriple:text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "text"@en ;
+    skos:definition "Localized text literal on Headline, AbstractText, Keyword, or SubjectAuthority label."@en ;
+    rdfs:range xsd:string .
+
+goTriple:lang a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lang"@en ;
+    skos:definition "ISO-639 / BCP-47 language code of a Headline, AbstractText, or Keyword entry (e.g. 'en', 'fr', 'de', 'es', 'it')."@en ;
+    rdfs:range xsd:string .
+
+goTriple:is_original a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_original"@en ;
+    skos:definition "True when the text was harvested directly from the upstream source rather than machine-translated by GoTRIPLE."@en ;
+    rdfs:range xsd:boolean .
+
+goTriple:source a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "Origin tag of a CommonTranslatedLabel entry ('original' vs translation engine)."@en ;
+    rdfs:range xsd:string .
+
+# --- Authorship, Providers, Aggregators & Publishers ---
+
+goTriple:author a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "author"@en ;
+    skos:definition "Ordered array of AuthorProfile items ({id, fullname, agg, orcid}) authoring a Document."@en ;
+    rdfs:domain goTriple:Document ;
+    rdfs:range goTriple:AuthorProfile ;
+    rdfs:subPropertyOf schema:author ;
+    skos:exactMatch gtr:hasAuthor .
+
+goTriple:contributor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contributor"@en ;
+    skos:definition "Array of secondary contributor AuthorProfile items on a Document."@en ;
+    rdfs:domain goTriple:Document ;
+    rdfs:range goTriple:AuthorProfile ;
+    rdfs:subPropertyOf pulse:contributor .
+
+goTriple:provider a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "provider"@en ;
+    skos:definition "Upstream repository or publishing platform from which the record was harvested (e.g. 'doaj', 'DNB', 'serval.unil.ch')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch gtr:provider .
+
+goTriple:aggregator a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "aggregator"@en ;
+    skos:definition "Scholarly metadata aggregator supplying the record to GoTRIPLE (e.g. 'isidore', 'openaire', 'base', 'europeana')."@en ;
+    rdfs:range xsd:string .
+
+goTriple:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Publisher name(s) of the Document."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:publisher ;
+    skos:exactMatch gtr:publisherName .
+
+goTriple:producer a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "producer"@en ;
+    skos:definition "Research institution or laboratory that produced the Document."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:sourceOrganization .
+
+# --- Languages, Dates, Access Rights, Licenses & Document Types ---
+
+goTriple:in_language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "in_language"@en ;
+    skos:definition "Normalized ISO-639 language code(s) of the Document."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:language, gtr:language .
+
+goTriple:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "Primary normalized ISO-639 language code convenience field on Document."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:language, gtr:language .
+
+goTriple:date_published a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date_published"@en ;
+    skos:definition "Publication date string (YYYY-MM-DD or YYYY) of the Document."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:datePublished ;
+    skos:exactMatch gtr:datePublished .
+
+goTriple:date_created a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date_created"@en ;
+    skos:definition "Creation or ingestion timestamp of the Document, AuthorProfile, or Project in GoTRIPLE."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateCreated .
+
+goTriple:date_modified a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date_modified"@en ;
+    skos:definition "Last modification timestamp of the Document, AuthorProfile, or Project in GoTRIPLE."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateModified .
+
+goTriple:datestamp a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "datestamp"@en ;
+    skos:definition "Upstream OAI-PMH header datestamp of the harvested record."@en ;
+    rdfs:range xsd:string .
+
+goTriple:conditions_of_access a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "conditions_of_access"@en ;
+    skos:definition "GoTRIPLE normalized access condition code (e.g. 'acr_open-access', 'acr_closed-access', 'acr_embargoed-access', 'acr_restricted-access')."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:accessRights ;
+    skos:exactMatch gtr:conditionsOfAccess ;
+    skos:closeMatch pulse:accessRight .
+
+goTriple:license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "GoTRIPLE normalized license code (e.g. 'lic_cc-by', 'lic_cc0') or license URL."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:license ;
+    skos:exactMatch gtr:license ;
+    skos:closeMatch schema:license .
+
+goTriple:document_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "document_type"@en ;
+    skos:definition "GoTRIPLE controlled document type code (e.g. 'typ_article', 'typ_book', 'typ_book-part', 'typ_doctoral-thesis')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:publicationType .
+
+goTriple:additional_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "additional_type"@en ;
+    skos:definition "Additional GoTRIPLE document type code(s) from schema.org/additionalType (e.g. 'typ_article')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:publicationType .
+
+goTriple:is_free_to_read a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_free_to_read"@en ;
+    skos:definition "Boolean flag indicating whether the Document's full text is freely readable online."@en ;
+    rdfs:domain goTriple:Document ;
+    rdfs:range xsd:boolean ;
+    skos:closeMatch pulse:accessRight .
+
+# --- SSH Disciplines, Topics, Subject Authorities, Coverage, Funding & URLs ---
+
+goTriple:discipline a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "discipline"@en ;
+    skos:definition "Assigned GoTRIPLE MORESS SSH discipline slug or Discipline object (one of the 27 SshDisciplineEnumeration values: 'hist', 'socio', 'droit', 'psy', ...)."@en ;
+    rdfs:range goTriple:Discipline ;
+    skos:exactMatch gtr:inDiscipline ;
+    skos:closeMatch pulse:discipline .
+
+goTriple:topic a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "topic"@en ;
+    skos:definition "Confidence-scored GoTRIPLE MORESS SSH discipline classification(s) ({id, confidence}) on Document, AuthorProfile, or Project."@en ;
+    rdfs:range goTriple:Discipline ;
+    skos:closeMatch pulse:discipline, gtr:inDiscipline .
+
+goTriple:primary_topic a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "primary_topic"@en ;
+    skos:definition "Highest-confidence MORESS SSH discipline slug on Document."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:discipline .
+
+goTriple:confidence a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "confidence"@en ;
+    skos:definition "Classifier probability score in [0.0, 1.0] on a GoTRIPLE topic/Discipline entry."@en ;
+    rdfs:domain goTriple:Discipline ;
+    rdfs:range xsd:decimal .
+
+goTriple:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "label"@en ;
+    skos:definition "Human-readable discipline or authority label string."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:prefLabel .
+
+goTriple:knows_about a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "knows_about"@en ;
+    skos:definition "Linked SSH-LCSH SubjectAuthority concepts (semantics.gr URIs + multilingual labels) describing a Document or AuthorProfile."@en ;
+    rdfs:range goTriple:SubjectAuthority ;
+    skos:exactMatch gtr:knowsAbout .
+
+goTriple:uri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "uri"@en ;
+    skos:definition "SSH-LCSH authority concept URI (http://lod.nal.usda.gov/... or http://www.semantics.gr/authorities/...) on SubjectAuthority."@en ;
+    rdfs:domain goTriple:SubjectAuthority ;
+    rdfs:range xsd:string ;
+    skos:exactMatch gtr:subjectUri .
+
+goTriple:labels a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "labels"@en ;
+    skos:definition "Multilingual label objects ({lang, text}) on SubjectAuthority."@en ;
+    rdfs:domain goTriple:SubjectAuthority ;
+    rdfs:range goTriple:Keyword .
+
+goTriple:spatial_coverage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "spatial_coverage"@en ;
+    skos:definition "Geographic coverage ISO code or place name covered by the SSH Document."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:spatial ;
+    skos:exactMatch gtr:spatialCoverage .
+
+goTriple:temporal_coverage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "temporal_coverage"@en ;
+    skos:definition "Historical era, century, or date span covered by the SSH Document."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:temporal ;
+    skos:exactMatch gtr:temporalCoverage .
+
+goTriple:mentions a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mentions"@en ;
+    skos:definition "Named entities, historical figures, places, or works mentioned in the Document."@en ;
+    rdfs:range xsd:string .
+
+goTriple:funding a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "funding"@en ;
+    skos:definition "Funded Project or grant reference(s) acknowledged by the Document."@en ;
+    rdfs:range goTriple:Project ;
+    skos:closeMatch schema:funder, pulse:projectOutput .
+
+goTriple:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Full-text or landing-page URL(s) of the Document, AuthorProfile, or Project."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch gtr:fullTextUrl .
+
+goTriple:main_entity_of_page a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "main_entity_of_page"@en ;
+    skos:definition "Upstream repository record page URL(s) from schema:mainEntityOfPage."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+# --- Deduplication Cluster & Original Source Metadata ---
+
+goTriple:is_cluster a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_cluster"@en ;
+    skos:definition "Whether the Document is a deduplicated cluster representative record."@en ;
+    rdfs:domain goTriple:Document ;
+    rdfs:range xsd:boolean .
+
+goTriple:is_duplicate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_duplicate"@en ;
+    skos:definition "Whether GoTRIPLE marked the Document as a duplicate member of a cluster."@en ;
+    rdfs:domain goTriple:Document ;
+    rdfs:range xsd:boolean .
+
+goTriple:cluster_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cluster_id"@en ;
+    skos:definition "Deduplication cluster identifier(s) linking duplicate copies of an SSH work."@en ;
+    rdfs:domain goTriple:Document ;
+    rdfs:range xsd:string .
+
+goTriple:cluster_children_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cluster_children_count"@en ;
+    skos:definition "Count of member documents grouped under a cluster representative."@en ;
+    rdfs:domain goTriple:Document ;
+    rdfs:range xsd:integer .
+
+goTriple:n_authors a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n_authors"@en ;
+    skos:definition "Number of authors listed on the Document."@en ;
+    rdfs:domain goTriple:Document ;
+    rdfs:range xsd:integer .
+
+goTriple:original_languages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "original_languages"@en ;
+    skos:definition "Unnormalized language string(s) supplied by the upstream OAI provider."@en ;
+    rdfs:domain goTriple:Document ;
+    rdfs:range xsd:string .
+
+goTriple:original_document_types a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "original_document_types"@en ;
+    skos:definition "Unnormalized document type string(s) supplied by the upstream OAI provider."@en ;
+    rdfs:domain goTriple:Document ;
+    rdfs:range xsd:string .
+
+goTriple:original_license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "original_license"@en ;
+    skos:definition "Unnormalized license string(s) supplied by the upstream OAI provider."@en ;
+    rdfs:domain goTriple:Document ;
+    rdfs:range xsd:string .
+
+goTriple:original_conditions_of_access a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "original_conditions_of_access"@en ;
+    skos:definition "Unnormalized access rights string(s) supplied by the upstream OAI provider."@en ;
+    rdfs:domain goTriple:Document ;
+    rdfs:range xsd:string .
+
+# --- AuthorProfile & Project Specific Properties ---
+
+goTriple:fullname a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fullname"@en ;
+    skos:definition "Display full name of an AuthorProfile in GoTRIPLE."@en ;
+    rdfs:domain goTriple:AuthorProfile ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch gtr:authorName .
+
+goTriple:agg a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "agg"@en ;
+    skos:definition "Normalized aggregation key for author disambiguation/facet counts in document.author[].agg."@en ;
+    rdfs:domain goTriple:AuthorProfile ;
+    rdfs:range xsd:string .
+
+goTriple:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcid"@en ;
+    skos:definition "ORCID identifier linked to a GoTRIPLE AuthorProfile."@en ;
+    rdfs:domain goTriple:AuthorProfile ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:orcidIdentifier, datacite:orcid .
+
+goTriple:affiliations a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliations"@en ;
+    skos:definition "Institutional affiliation name(s) listed on a GoTRIPLE AuthorProfile."@en ;
+    rdfs:domain goTriple:AuthorProfile ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:company .
+
+goTriple:biography a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "biography"@en ;
+    skos:definition "Self-authored researcher biography on a GoTRIPLE AuthorProfile."@en ;
+    rdfs:domain goTriple:AuthorProfile ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:biography .
+
+goTriple:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Title/name of a GoTRIPLE Project (or AuthorProfile)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+goTriple:acronym a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "acronym"@en ;
+    skos:definition "Short project acronym on a GoTRIPLE Project (e.g. 'TRIPLE')."@en ;
+    rdfs:domain goTriple:Project ;
+    rdfs:range xsd:string .
+
+goTriple:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Summary/objective text of a GoTRIPLE Project."@en ;
+    rdfs:domain goTriple:Project ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+goTriple:start_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "start_date"@en ;
+    skos:definition "Start date (YYYY-MM-DD) of a funded GoTRIPLE Project."@en ;
+    rdfs:domain goTriple:Project ;
+    rdfs:range xsd:string ;
+    skos:closeMatch time:hasBeginning .
+
+goTriple:end_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "end_date"@en ;
+    skos:definition "End date (YYYY-MM-DD) of a funded GoTRIPLE Project."@en ;
+    rdfs:domain goTriple:Project ;
+    rdfs:range xsd:string ;
+    skos:closeMatch time:hasEnd .
+
+goTriple:funder a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funder"@en ;
+    skos:definition "Funding agency or programme name (e.g. 'European Commission', 'ANR', 'SNSF') on a GoTRIPLE Project."@en ;
+    rdfs:domain goTriple:Project ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:funder .
+
+goTriple:grant_number a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "grant_number"@en ;
+    skos:definition "Grant agreement identifier on a GoTRIPLE Project."@en ;
+    rdfs:domain goTriple:Project ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+# --- Verbatim Zenodo 18185971 GoTRIPLE Parquet Row Serialized JSON Columns ---
+
+goTriple:doi_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "doi_json"@en ; skos:definition "Serialized JSON array of all DOIs in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:headline_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "headline_json"@en ; skos:definition "Serialized JSON array of CommonTranslatedLabel headlines in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:abstract_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "abstract_json"@en ; skos:definition "Serialized JSON array of CommonTranslatedLabel abstracts in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:author_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "author_json"@en ; skos:definition "Serialized JSON array of author objects {agg, fullname, id} in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:contributor_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "contributor_json"@en ; skos:definition "Serialized JSON array of contributors in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:keywords_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "keywords_json"@en ; skos:definition "Serialized JSON array of CommonTranslatedLabel keywords in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:knows_about_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "knows_about_json"@en ; skos:definition "Serialized JSON array of SSH-LCSH subject authorities {uri, labels} in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:topic_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "topic_json"@en ; skos:definition "Serialized JSON array of confidence-scored MORESS topics {id, confidence} in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:provider_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "provider_json"@en ; skos:definition "Serialized JSON array of providers in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:publisher_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "publisher_json"@en ; skos:definition "Serialized JSON array of publishers in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:producer_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "producer_json"@en ; skos:definition "Serialized JSON array of producers in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:in_language_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "in_language_json"@en ; skos:definition "Serialized JSON array of language codes in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:license_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "license_json"@en ; skos:definition "Serialized JSON array of license codes in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:conditions_of_access_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "conditions_of_access_json"@en ; skos:definition "Serialized JSON array of access conditions in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:identifier_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "identifier_json"@en ; skos:definition "Serialized JSON array of source identifiers in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:url_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "url_json"@en ; skos:definition "Serialized JSON array of full-text/landing URLs in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:main_entity_of_page_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "main_entity_of_page_json"@en ; skos:definition "Serialized JSON array of mainEntityOfPage URLs in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:spatial_coverage_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "spatial_coverage_json"@en ; skos:definition "Serialized JSON array of spatial coverage values in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:temporal_coverage_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "temporal_coverage_json"@en ; skos:definition "Serialized JSON array of temporal coverage values in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:mentions_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "mentions_json"@en ; skos:definition "Serialized JSON array of mentioned entities in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:additional_type_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "additional_type_json"@en ; skos:definition "Serialized JSON array of GoTRIPLE typ_* codes in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:original_languages_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "original_languages_json"@en ; skos:definition "Serialized JSON array of original language values in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:original_document_types_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "original_document_types_json"@en ; skos:definition "Serialized JSON array of original document type values in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:original_license_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "original_license_json"@en ; skos:definition "Serialized JSON array of original license values in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:original_conditions_of_access_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "original_conditions_of_access_json"@en ; skos:definition "Serialized JSON array of original access condition values in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:cluster_id_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "cluster_id_json"@en ; skos:definition "Serialized JSON array of deduplication cluster IDs in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:discarded_keywords_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "discarded_keywords_json"@en ; skos:definition "Serialized JSON array of filtered-out keywords in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:discarded_authors_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "discarded_authors_json"@en ; skos:definition "Serialized JSON array of filtered-out author strings in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .
+goTriple:extra_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "extra_json"@en ; skos:definition "Serialized JSON catch-all map in the GoTRIPLE Parquet row schema."@en ; rdfs:domain goTriple:Document ; rdfs:range xsd:string .

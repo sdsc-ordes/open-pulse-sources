@@ -1,0 +1,80 @@
+{
+  "platform": "deps-dev",
+  "prefix": "depsDev",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/deps-dev#",
+  "primary_schema_strategy": "protobuf_json_schema",
+  "generated_ttl_files": [
+    {
+      "file": "../deps-dev-definitions.ttl",
+      "role": "definitions",
+      "bytes": 30698,
+      "sha256": "b22e7af664db48c8b66cc50b43f4e46426e1a36d9f69d1bd4995b8e18c03632b"
+    },
+    {
+      "file": "../deps-dev-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 8250,
+      "sha256": "651e0cb8d053444986c4974f0b9b47f4f116b281b0e706dfd973863f8cdded58"
+    },
+    {
+      "file": "../deps-dev-shapes.ttl",
+      "role": "shapes",
+      "bytes": 19880,
+      "sha256": "c29d4a5934d98c46951b027ae40ced3907692bad6555d2b0985659058f05e4e2"
+    },
+    {
+      "file": "../deps-dev-combined.ttl",
+      "role": "combined",
+      "bytes": 58193,
+      "sha256": "c3558244e85760f2e881d8edfc93678eb96a31f6770de3c80f576cdaafc6e9b5"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "deps-dev-combined.ttl",
+      "bytes": 32881,
+      "sha256": "935d70e67e0d1b9bf24f8020e6ee568a0b50f769c6aade73c2374070a6d208d0",
+      "sliced": false
+    },
+    {
+      "file": "01_api.proto",
+      "kind": "protobuf",
+      "format": "proto3",
+      "source_url": "https://raw.githubusercontent.com/google/deps.dev/main/api/v3/api.proto",
+      "bytes": 41870,
+      "sha256": "25d0412492b559321a3bbbb9105f1cbbda8c1fa5f09d3265085d5adeee5316a4",
+      "sliced": false
+    },
+    {
+      "file": "02_apiv3alpha.proto",
+      "kind": "protobuf",
+      "format": "proto3",
+      "source_url": "https://raw.githubusercontent.com/google/deps.dev/main/api/v3alpha/apiv3alpha.proto",
+      "bytes": 64968,
+      "sha256": "df82658f52f867896fab766832a0188f44088e3023ee17085ac277d22608b1b7",
+      "sliced": false
+    },
+    {
+      "file": "03_schema.json",
+      "kind": "json-schema",
+      "format": "json-schema-draft-2020-12",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/deps-dev/schema.json",
+      "bytes": 6402,
+      "sha256": "272323a0b280de8b115f9f8df664c2c737c4ee110267e05a6c0189b1930b9c2a",
+      "sliced": false
+    },
+    {
+      "file": "04_deps-dev.ttl",
+      "kind": "rdf-ontology",
+      "format": "turtle",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/deps-dev/deps-dev.ttl",
+      "bytes": 7393,
+      "sha256": "d032ec0c9078a415c0c65837ce84525e6c57870440109a44494d08b9f14462a6",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

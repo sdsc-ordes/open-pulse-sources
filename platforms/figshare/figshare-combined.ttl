@@ -1,0 +1,1212 @@
+@prefix figshare: <https://openpulse.science/ontology/platforms/figshare#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix dcite: <https://w3id.org/rete/datacite#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Figshare REST API v2 & OAI-PMH (oai_datacite)
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/figshare#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Figshare REST API v2 & OAI-PMH" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim Figshare REST API v2 (/v2/articles/{id}, /v2/collections/{id}) JSON wire payloads and Figshare OAI-PMH (oai_datacite item_type_1..item_type_30) harvest records across figshare.com and institutional portals, aligned to Open Pulse raw/canonical vocabularies and DataCite." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://docs.figshare.com/>, <https://api.figshare.com/v2/oai>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (PascalCase per Figshare API & OAI-PMH wire object type)
+# ---------------------------------------------------------
+
+figshare:Article a rdfs:Class, owl:Class ;
+    skos:prefLabel "Figshare Article"@en ;
+    skos:definition "Full public item/article resource returned by Figshare REST API v2 GET /v2/articles/{id} (covers all 28 defined_type research outputs including figures, datasets, media, software, posters, preprints, theses, and journal contributions)."@en ;
+    rdfs:subClassOf schema:CreativeWork, pulse:Deposit ;
+    skos:closeMatch dcite:Resource .
+
+figshare:Author a rdfs:Class, owl:Class ;
+    skos:prefLabel "Figshare Author"@en ;
+    skos:definition "Nested author/creator object returned in article.authors[] and collection.authors[] by Figshare REST API v2."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile ;
+    skos:closeMatch dcite:Agent .
+
+figshare:Category a rdfs:Class, owl:Class ;
+    skos:prefLabel "Figshare Category"@en ;
+    skos:definition "Nested ANZSRC/Figshare subject category descriptor returned in article.categories[] and collection.categories[]."@en ;
+    rdfs:subClassOf skos:Concept .
+
+figshare:FileInfo a rdfs:Class, owl:Class ;
+    skos:prefLabel "Figshare File Info"@en ;
+    skos:definition "Nested attached file bitstream descriptor returned in article.files[] by GET /v2/articles/{id}."@en ;
+    rdfs:subClassOf schema:MediaObject .
+
+figshare:FundingItem a rdfs:Class, owl:Class ;
+    skos:prefLabel "Figshare Funding Item"@en ;
+    skos:definition "Structured grant or funding award entry returned in article.funding_list[] by GET /v2/articles/{id}."@en ;
+    rdfs:subClassOf pulse:Funding ;
+    skos:closeMatch dcite:FundingReference .
+
+figshare:License a rdfs:Class, owl:Class ;
+    skos:prefLabel "Figshare License"@en ;
+    skos:definition "Nested license object (value, name, url) returned under article.license by GET /v2/articles/{id}."@en ;
+    rdfs:subClassOf schema:CreativeWork .
+
+figshare:CustomField a rdfs:Class, owl:Class ;
+    skos:prefLabel "Figshare Custom Field"@en ;
+    skos:definition "Portal- or institution-defined custom metadata key/value object returned in article.custom_fields[] and collection.custom_fields[]."@en .
+
+figshare:Timeline a rdfs:Class, owl:Class ;
+    skos:prefLabel "Figshare Timeline"@en ;
+    skos:definition "Nested publication timeline dates object (posted, submission, revision, firstOnline, publisherPublication, publisherAcceptance) returned under article.timeline."@en .
+
+figshare:Collection a rdfs:Class, owl:Class ;
+    skos:prefLabel "Figshare Collection"@en ;
+    skos:definition "Curated public collection of Figshare articles returned by GET /v2/collections/{id}."@en ;
+    rdfs:subClassOf pulse:Collection, schema:Collection ;
+    skos:closeMatch dcite:Collection .
+
+figshare:OaiDataciteRecord a rdfs:Class, owl:Class ;
+    skos:prefLabel "Figshare OAI-DataCite Record"@en ;
+    skos:definition "OAI-PMH oai_datacite XML record harvested from https://api.figshare.com/v2/oai partitioned by set=item_type_N."@en ;
+    rdfs:subClassOf schema:CreativeWork, pulse:Deposit ;
+    skos:exactMatch dcite:Resource .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Figshare REST API v2 & OAI-PMH Wire Field Names
+# ---------------------------------------------------------
+
+# --- Shared Identity, Title & URL Properties ---
+
+figshare:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Immutable numeric Figshare identifier on Article, Author, Category, FileInfo, FundingItem, or Collection."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId ;
+    skos:editorialNote "Cast integer to xsd:string when projecting to pulse:platformInternalId."@en .
+
+figshare:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Title of an Article, Category, FundingItem, Collection, or OaiDataciteRecord."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name, schema:headline ;
+    skos:exactMatch dcite:title .
+
+figshare:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "HTML or plain-text abstract/description of an Article, Collection, or OaiDataciteRecord."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description, dct:description .
+
+figshare:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Digital Object Identifier string assigned to the Figshare Article or Collection (e.g. '10.6084/m9.figshare.123456.v1', or empty string '' before minting)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:doi ;
+    skos:exactMatch pulse:doi, datacite:doi, dcite:doi ;
+    skos:editorialNote "TRAP: Unminted drafts/items return empty string ''; filter empty strings and lowercase on cross-dataset join. Versioned DOIs carry '.vN' suffix whereas base concept DOIs omit '.vN'."@en .
+
+figshare:handle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "handle"@en ;
+    skos:definition "Institutional Handle.Net persistent identifier string (empty string '' on standard figshare.com records)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:hasExternalIdentifier .
+
+figshare:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "REST API self-URL on Article/Collection, license deed URL on License, or grant URL on FundingItem."@en ;
+    rdfs:range xsd:string ;
+    skos:editorialNote "On License (article.license.url), maps via transform: web_iri to schema:license; on Article, article.url is the API JSON endpoint so use url_public_html for browser-facing schema:url."@en .
+
+figshare:url_public_html a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url_public_html"@en ;
+    skos:definition "Public browser landing-page URL for an Article or Collection (https://figshare.com/articles/...)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:closeMatch dcite:landingPage .
+
+figshare:url_public_api a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url_public_api"@en ;
+    skos:definition "Public Figshare REST API v2 URL for an Article or Collection (https://api.figshare.com/v2/articles/{id})."@en ;
+    rdfs:range xsd:string .
+
+figshare:url_private_html a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url_private_html"@en ;
+    skos:definition "Authenticated author dashboard HTML URL for managing the Article or Collection."@en ;
+    rdfs:range xsd:string .
+
+figshare:url_private_api a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url_private_api"@en ;
+    skos:definition "Authenticated private REST API v2 URL for managing the Article or Collection."@en ;
+    rdfs:range xsd:string .
+
+figshare:figshare_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "figshare_url"@en ;
+    skos:definition "Canonical Figshare portal item URL returned on Article payloads."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+figshare:thumb a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "thumb"@en ;
+    skos:definition "Preview thumbnail image URL (nullable or empty string '') on Article or FileInfo."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image .
+
+# --- Type Classification, Linked Publication & Portal Scope ---
+
+figshare:defined_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "defined_type"@en ;
+    skos:definition "Numeric Figshare item type code (1=figure, 2=media, 3=dataset, 4=fileset, 5=poster, 6=journal contribution, 7=presentation, 8=thesis, 9=software, 11..29)."@en ;
+    rdfs:domain figshare:Article ;
+    rdfs:range xsd:integer .
+
+figshare:defined_type_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "defined_type_name"@en ;
+    skos:definition "Verbatim lowercase Figshare item type string matching DefinedTypeEnumeration (e.g. 'dataset', 'software', 'figure', 'journal contribution')."@en ;
+    rdfs:domain figshare:Article ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:publicationType, pulse:repositoryType, dcite:resourceType .
+
+figshare:institution_defined_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institution_defined_type"@en ;
+    skos:definition "Institution-custom item type label overriding or refining defined_type_name on institutional portals."@en ;
+    rdfs:range xsd:string .
+
+figshare:resource_title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource_title"@en ;
+    skos:definition "Title of the peer-reviewed journal article or primary publication that this Figshare deposit supplements."@en ;
+    rdfs:range xsd:string .
+
+figshare:resource_doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource_doi"@en ;
+    skos:definition "DOI of the external peer-reviewed article or primary publication supplemented by this Figshare deposit."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:references, dcite:isSupplementTo ;
+    skos:editorialNote "TRAP: resource_doi identifies the linked external publication, NEVER the Figshare item's own DOI (figshare:doi)!"@en .
+
+figshare:group_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "group_id"@en ;
+    skos:definition "Numeric identifier of the institutional group or sub-portal owning the Article or Collection."@en ;
+    rdfs:range xsd:integer .
+
+figshare:institution_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institution_id"@en ;
+    skos:definition "Numeric identifier of the Figshare institutional portal hosting the Article or Collection."@en ;
+    rdfs:range xsd:integer .
+
+figshare:account_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "account_id"@en ;
+    skos:definition "Numeric identifier of the depositor account on Figshare."@en ;
+    rdfs:range xsd:integer .
+
+# --- Dates & Nested Timeline Properties ---
+
+figshare:published_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "published_date"@en ;
+    skos:definition "ISO-8601 UTC publication timestamp of the Article or Collection."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:datePublished ;
+    skos:closeMatch dcite:registered .
+
+figshare:created_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created_date"@en ;
+    skos:definition "ISO-8601 UTC creation timestamp of the Article or Collection."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateCreated ;
+    skos:closeMatch dcite:created .
+
+figshare:modified_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "modified_date"@en ;
+    skos:definition "ISO-8601 UTC last-modified timestamp of the Article or Collection."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateModified ;
+    skos:closeMatch dcite:updated .
+
+figshare:posted_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "posted_date"@en ;
+    skos:definition "ISO-8601 UTC date when the Article was publicly posted (returned on summary list responses)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:datePublished .
+
+figshare:timeline a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "timeline"@en ;
+    skos:definition "Nested Timeline object recording editorial and publication milestone dates on an Article or Collection."@en ;
+    rdfs:range figshare:Timeline .
+
+figshare:posted a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "posted"@en ;
+    skos:definition "Date string when the item was first publicly posted in timeline.posted."@en ;
+    rdfs:domain figshare:Timeline ;
+    rdfs:range xsd:string .
+
+figshare:submission a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "submission"@en ;
+    skos:definition "Date string when the item was submitted in timeline.submission."@en ;
+    rdfs:domain figshare:Timeline ;
+    rdfs:range xsd:string .
+
+figshare:firstOnline a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "firstOnline"@en ;
+    skos:definition "Date string when the item first appeared online in timeline.firstOnline."@en ;
+    rdfs:domain figshare:Timeline ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:datePublished .
+
+figshare:publisherPublication a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisherPublication"@en ;
+    skos:definition "Publisher formal publication date string in timeline.publisherPublication."@en ;
+    rdfs:domain figshare:Timeline ;
+    rdfs:range xsd:string .
+
+figshare:publisherAcceptance a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisherAcceptance"@en ;
+    skos:definition "Publisher formal acceptance date string in timeline.publisherAcceptance."@en ;
+    rdfs:domain figshare:Timeline ;
+    rdfs:range xsd:string .
+
+figshare:revision a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "revision"@en ;
+    skos:definition "Revision date string in timeline.revision (or revision counter where emitted)."@en .
+
+# --- Versioning, Size, Status & Embargo Flags ---
+
+figshare:version a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version"@en ;
+    skos:definition "Integer version number of the published Article or Collection (1, 2, ...)."@en ;
+    rdfs:range xsd:integer ;
+    skos:closeMatch pulse:version, dcite:version .
+
+figshare:size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "size"@en ;
+    skos:definition "Total byte size across attached files on Article, or single file byte size on FileInfo."@en ;
+    rdfs:range xsd:integer .
+
+figshare:status a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "status"@en ;
+    skos:definition "Lifecycle status string ('public', 'draft', 'private' on Article; 'available', 'created' on FileInfo)."@en ;
+    rdfs:range xsd:string .
+
+figshare:is_public a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_public"@en ;
+    skos:definition "Whether the Article or Collection is publicly visible."@en ;
+    rdfs:range xsd:boolean .
+
+figshare:is_confidential a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_confidential"@en ;
+    skos:definition "Whether the Article's files are marked confidential with restricted file access."@en ;
+    rdfs:domain figshare:Article ;
+    rdfs:range xsd:boolean .
+
+figshare:is_metadata_record a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_metadata_record"@en ;
+    skos:definition "Whether the Article is a metadata-only record with no hosted file bitstreams."@en ;
+    rdfs:domain figshare:Article ;
+    rdfs:range xsd:boolean .
+
+figshare:is_embargoed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_embargoed"@en ;
+    skos:definition "Whether the Article or its files are currently under an active embargo."@en ;
+    rdfs:domain figshare:Article ;
+    rdfs:range xsd:boolean ;
+    skos:closeMatch pulse:accessRight .
+
+figshare:embargo_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embargo_date"@en ;
+    skos:definition "ISO date or timestamp when the embargo expires (nullable or empty when unembargoed)."@en ;
+    rdfs:domain figshare:Article ;
+    rdfs:range xsd:string .
+
+figshare:embargo_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embargo_type"@en ;
+    skos:definition "Scope of embargo ('article' for whole record or 'file' for attached files only; nullable)."@en ;
+    rdfs:domain figshare:Article ;
+    rdfs:range xsd:string .
+
+figshare:embargo_title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embargo_title"@en ;
+    skos:definition "Short heading summarizing the embargo terms on an embargoed Article."@en ;
+    rdfs:domain figshare:Article ;
+    rdfs:range xsd:string .
+
+figshare:embargo_reason a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embargo_reason"@en ;
+    skos:definition "Free-text explanation provided for placing the Article under embargo."@en ;
+    rdfs:domain figshare:Article ;
+    rdfs:range xsd:string .
+
+figshare:embargo_options a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "embargo_options"@en ;
+    skos:definition "Structured institutional embargo configuration options attached to an Article."@en ;
+    rdfs:domain figshare:Article .
+
+figshare:has_linked_file a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "has_linked_file"@en ;
+    skos:definition "Whether the Article references at least one external link-only file."@en ;
+    rdfs:domain figshare:Article ;
+    rdfs:range xsd:boolean .
+
+figshare:articles_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "articles_count"@en ;
+    skos:definition "Number of articles grouped inside a Figshare Collection."@en ;
+    rdfs:domain figshare:Collection ;
+    rdfs:range xsd:integer .
+
+# --- License, Custom Fields, Tags, Keywords, References & Citation ---
+
+figshare:license a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "Nested License object (value, name, url) governing reuse of the Article."@en ;
+    rdfs:domain figshare:Article ;
+    rdfs:range figshare:License ;
+    skos:closeMatch schema:license .
+
+figshare:value a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "value"@en ;
+    skos:definition "Numeric Figshare license identifier on License (e.g. 1 for CC BY 4.0), or string/list field value on CustomField."@en .
+
+figshare:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Display name of a License (e.g. 'CC BY 4.0'), filename on FileInfo, or field label on CustomField."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+figshare:tags a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tags"@en ;
+    skos:definition "Free-text keyword/tag strings attached to an Article or Collection (legacy alias paired with keywords in REST v2)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:keyword, pulse:tag .
+
+figshare:keywords a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keywords"@en ;
+    skos:definition "Free-text keyword strings attached to an Article or Collection in Figshare REST v2."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:keyword .
+
+figshare:references a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "references"@en ;
+    skos:definition "External URLs, DOIs, or bibliographic reference strings listed under article.references[] or collection.references[]."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:externalReference, pulse:references .
+
+figshare:citation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citation"@en ;
+    skos:definition "Pre-formatted bibliographic citation string generated by Figshare for the Article."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:citation .
+
+figshare:custom_fields a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "custom_fields"@en ;
+    skos:definition "Array of portal-specific CustomField key/value objects on an Article or Collection."@en ;
+    rdfs:range figshare:CustomField .
+
+# --- Categories ---
+
+figshare:categories a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "categories"@en ;
+    skos:definition "Array of nested Figshare/ANZSRC Category objects classifying an Article or Collection."@en ;
+    rdfs:range figshare:Category ;
+    skos:closeMatch pulse:discipline .
+
+figshare:parent_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent_id"@en ;
+    skos:definition "Numeric parent Category ID in the Figshare category hierarchy (nullable for root categories)."@en ;
+    rdfs:domain figshare:Category ;
+    rdfs:range xsd:integer .
+
+figshare:path a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "path"@en ;
+    skos:definition "Slash-delimited hierarchical category ID path on Category."@en ;
+    rdfs:domain figshare:Category ;
+    rdfs:range xsd:string .
+
+figshare:source_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source_id"@en ;
+    skos:definition "External classification code (such as ANZSRC Field of Research code) on Category."@en ;
+    rdfs:domain figshare:Category ;
+    rdfs:range xsd:string .
+
+figshare:taxonomy_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "taxonomy_id"@en ;
+    skos:definition "Numeric taxonomy scheme identifier on Category."@en ;
+    rdfs:domain figshare:Category ;
+    rdfs:range xsd:integer .
+
+# --- Authors ---
+
+figshare:authors a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "authors"@en ;
+    skos:definition "Ordered array of nested Author objects on an Article or Collection."@en ;
+    rdfs:range figshare:Author ;
+    rdfs:subPropertyOf schema:author ;
+    skos:closeMatch dcite:creator .
+
+figshare:full_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "full_name"@en ;
+    skos:definition "Full display name of an Author (e.g. 'Jane Doe')."@en ;
+    rdfs:domain figshare:Author ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:closeMatch dcite:creatorName .
+
+figshare:first_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "first_name"@en ;
+    skos:definition "Given/first name of an Author."@en ;
+    rdfs:domain figshare:Author ;
+    rdfs:range xsd:string .
+
+figshare:last_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last_name"@en ;
+    skos:definition "Family/last name of an Author."@en ;
+    rdfs:domain figshare:Author ;
+    rdfs:range xsd:string .
+
+figshare:orcid_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcid_id"@en ;
+    skos:definition "ORCID identifier string of an Author (e.g. '0000-0002-1825-0097', or empty string '' when unlinked)."@en ;
+    rdfs:domain figshare:Author ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:orcidIdentifier, datacite:orcid, dcite:orcid ;
+    skos:editorialNote "TRAP: Figshare often emits empty string '' for unlinked authors; validate 0000-000X-XXXX-XXXX pattern before minting ORCID IRIs."@en .
+
+figshare:is_active a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_active"@en ;
+    skos:definition "Whether the Author record corresponds to an active claimed Figshare user profile."@en ;
+    rdfs:domain figshare:Author ;
+    rdfs:range xsd:boolean .
+
+figshare:url_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url_name"@en ;
+    skos:definition "Figshare profile URL slug for an Author (e.g. 'Jane_Doe')."@en ;
+    rdfs:domain figshare:Author ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:platformUsername .
+
+# --- Files ---
+
+figshare:files a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "files"@en ;
+    skos:definition "Array of nested FileInfo descriptors for files attached to an Article."@en ;
+    rdfs:domain figshare:Article ;
+    rdfs:range figshare:FileInfo ;
+    skos:closeMatch dcite:hasPart .
+
+figshare:download_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "download_url"@en ;
+    skos:definition "Direct file download URL (typically https://ndownloader.figshare.com/files/{id}) on FileInfo."@en ;
+    rdfs:domain figshare:FileInfo ;
+    rdfs:range xsd:string .
+
+figshare:computed_md5 a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "computed_md5"@en ;
+    skos:definition "32-character hexadecimal MD5 checksum computed by Figshare storage after upload."@en ;
+    rdfs:domain figshare:FileInfo ;
+    rdfs:range xsd:string .
+
+figshare:supplied_md5 a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "supplied_md5"@en ;
+    skos:definition "32-character hexadecimal MD5 checksum supplied by the depositor at upload."@en ;
+    rdfs:domain figshare:FileInfo ;
+    rdfs:range xsd:string .
+
+figshare:mimetype a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mimetype"@en ;
+    skos:definition "IANA MIME media type string of the attached file on FileInfo."@en ;
+    rdfs:domain figshare:FileInfo ;
+    rdfs:range xsd:string .
+
+figshare:is_link_only a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_link_only"@en ;
+    skos:definition "Whether the FileInfo entry is an external link rather than a Figshare-hosted bitstream."@en ;
+    rdfs:domain figshare:FileInfo ;
+    rdfs:range xsd:boolean .
+
+figshare:preview_state a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "preview_state"@en ;
+    skos:definition "Preview rendering availability state on FileInfo."@en ;
+    rdfs:domain figshare:FileInfo ;
+    rdfs:range xsd:string .
+
+figshare:viewer_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "viewer_type"@en ;
+    skos:definition "In-browser preview viewer widget identifier on FileInfo."@en ;
+    rdfs:domain figshare:FileInfo ;
+    rdfs:range xsd:string .
+
+figshare:upload_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "upload_url"@en ;
+    skos:definition "Multipart upload session URL on private FileInfo payloads."@en ;
+    rdfs:domain figshare:FileInfo ;
+    rdfs:range xsd:string .
+
+# --- Funding ---
+
+figshare:funding a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funding"@en ;
+    skos:definition "Raw free-text funding statement string on an Article (nullable)."@en ;
+    rdfs:domain figshare:Article ;
+    rdfs:range xsd:string .
+
+figshare:funding_list a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "funding_list"@en ;
+    skos:definition "Array of structured FundingItem grant/funder objects linked to an Article."@en ;
+    rdfs:domain figshare:Article ;
+    rdfs:range figshare:FundingItem ;
+    skos:closeMatch schema:funder, dcite:hasFundingReference .
+
+figshare:grant_code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "grant_code"@en ;
+    skos:definition "Grant number or award code on FundingItem."@en ;
+    rdfs:domain figshare:FundingItem ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+figshare:funder_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funder_name"@en ;
+    skos:definition "Display name of the funding agency on FundingItem (nullable for unlinked free-text grants)."@en ;
+    rdfs:domain figshare:FundingItem ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dcite:funderName .
+
+figshare:is_user_defined a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_user_defined"@en ;
+    skos:definition "Whether the FundingItem was entered as user-defined text rather than selected from Dimensions/FundRef."@en ;
+    rdfs:domain figshare:FundingItem ;
+    rdfs:range xsd:boolean .
+
+# --- OAI-PMH (oai_datacite) Harvest Wire Elements ---
+
+figshare:setSpec a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "setSpec"@en ;
+    skos:definition "OAI-PMH header setSpec partitioning the Figshare harvest (e.g. 'item_type_1'..'item_type_30', 'portal_N')."@en ;
+    rdfs:domain figshare:OaiDataciteRecord ;
+    rdfs:range xsd:string .
+
+figshare:datestamp a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "datestamp"@en ;
+    skos:definition "OAI-PMH header last-modification datestamp on OaiDataciteRecord."@en ;
+    rdfs:domain figshare:OaiDataciteRecord ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateModified .
+
+figshare:oai_identifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "oai_identifier"@en ;
+    skos:definition "OAI-PMH record header identifier (e.g. 'oai:figshare.com:article/123456')."@en ;
+    rdfs:domain figshare:OaiDataciteRecord ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+figshare:publicationYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publicationYear"@en ;
+    skos:definition "Four-digit publication year from OAI-DataCite <publicationYear>."@en ;
+    rdfs:domain figshare:OaiDataciteRecord ;
+    rdfs:range xsd:string ;
+    skos:closeMatch dcite:publicationYear .
+
+figshare:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Publisher name from OAI-DataCite <publisher> ('figshare' or institutional portal name)."@en ;
+    rdfs:domain figshare:OaiDataciteRecord ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:publisher ;
+    skos:exactMatch dcite:publisherName .
+
+figshare:resourceTypeGeneral a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resourceTypeGeneral"@en ;
+    skos:definition "DataCite resourceTypeGeneral attribute (Dataset, Software, Text, Image, Audiovisual, Workflow, Model, ...)."@en ;
+    rdfs:domain figshare:OaiDataciteRecord ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:publicationType .
+
+figshare:resourceType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resourceType"@en ;
+    skos:definition "Granular Figshare item-type label emitted in OAI-DataCite <resourceType>."@en ;
+    rdfs:domain figshare:OaiDataciteRecord ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dcite:resourceType .
+
+figshare:subject a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subject"@en ;
+    skos:definition "Category or keyword string from OAI-DataCite <subject>."@en ;
+    rdfs:domain figshare:OaiDataciteRecord ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:keyword .
+
+figshare:rights a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rights"@en ;
+    skos:definition "License label or rights statement from OAI-DataCite <rights>."@en ;
+    rdfs:domain figshare:OaiDataciteRecord ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:rights .
+
+figshare:rightsURI a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rightsURI"@en ;
+    skos:definition "License deed URI from OAI-DataCite rights[@rightsURI]."@en ;
+    rdfs:domain figshare:OaiDataciteRecord ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:license .
+
+figshare:alternateIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "alternateIdentifier"@en ;
+    skos:definition "Landing-page URL from OAI-DataCite <alternateIdentifier alternateIdentifierType='URL'>."@en ;
+    rdfs:domain figshare:OaiDataciteRecord ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:closeMatch dcite:landingPage .
+
+figshare:relatedIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relatedIdentifier"@en ;
+    skos:definition "Downloadable file URL (relationType='HasPart' -> ndownloader.figshare.com/files/...) or related PID in OAI-DataCite."@en ;
+    rdfs:domain figshare:OaiDataciteRecord ;
+    rdfs:range xsd:string ;
+    skos:closeMatch dcite:hasPart .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Figshare Wire Value Vocabularies
+# ---------------------------------------------------------
+
+# --- Complete 28-Member Figshare DefinedTypeEnumeration ---
+
+figshare:DefinedTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Figshare Defined Type Enumeration"@en ;
+    skos:definition "Complete 28-member wire value vocabulary of figshare:defined_type_name on REST v2 /v2/articles/{id} and OAI-PMH item_type sets."@en ;
+    skos:closeMatch pulse:PublicationTypeEnumeration, pulse:RepositoryTypeEnumeration .
+
+figshare:defined_type_figure a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "figure"@en ;
+    skos:notation "figure" ;
+    skos:definition "Scientific figure, chart, plot, or illustration (defined_type=1, OAI set item_type_1)."@en ;
+    skos:exactMatch pulse:Image ;
+    skos:closeMatch dcite:Image .
+
+figshare:defined_type_media a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "media"@en ;
+    skos:notation "media" ;
+    skos:definition "Video, audio, or multimedia research output (defined_type=2, OAI set item_type_2)."@en ;
+    skos:exactMatch pulse:Video ;
+    skos:closeMatch dcite:Audiovisual .
+
+figshare:defined_type_dataset a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dataset"@en ;
+    skos:notation "dataset" ;
+    skos:definition "Tabular, raw, or processed research dataset (defined_type=3, OAI set item_type_3)."@en ;
+    skos:exactMatch pulse:DatasetPublication ;
+    skos:closeMatch pulse:Data, dcite:Dataset .
+
+figshare:defined_type_fileset a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "fileset"@en ;
+    skos:notation "fileset" ;
+    skos:definition "Multi-file research archive or fileset bundle (defined_type=4)."@en ;
+    skos:closeMatch pulse:DatasetPublication, dcite:Collection .
+
+figshare:defined_type_poster a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "poster"@en ;
+    skos:notation "poster" ;
+    skos:definition "Conference or symposium poster (defined_type=5, OAI set item_type_5)."@en ;
+    skos:exactMatch pulse:Poster ;
+    skos:closeMatch dcite:Text .
+
+figshare:defined_type_journal_contribution a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal contribution"@en ;
+    skos:notation "journal contribution" ;
+    skos:definition "Peer-reviewed journal article or journal supplementary contribution (defined_type=6, OAI set item_type_6)."@en ;
+    skos:exactMatch pulse:JournalArticle ;
+    skos:closeMatch dcite:JournalArticle .
+
+figshare:defined_type_presentation a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "presentation"@en ;
+    skos:notation "presentation" ;
+    skos:definition "Slide deck or recorded scholarly talk (defined_type=7, OAI set item_type_7)."@en ;
+    skos:exactMatch pulse:Presentation ;
+    skos:closeMatch dcite:Text .
+
+figshare:defined_type_thesis a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "thesis"@en ;
+    skos:notation "thesis" ;
+    skos:definition "Doctoral dissertation or master's/bachelor's thesis (defined_type=8, OAI set item_type_8)."@en ;
+    skos:exactMatch pulse:Dissertation ;
+    skos:closeMatch dcite:Dissertation .
+
+figshare:defined_type_software a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "software"@en ;
+    skos:notation "software" ;
+    skos:definition "Research software source code or executable package (defined_type=9, OAI set item_type_9)."@en ;
+    skos:exactMatch pulse:SoftwarePublication ;
+    skos:closeMatch pulse:Software, dcite:Software .
+
+figshare:defined_type_online_resource a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "online resource"@en ;
+    skos:notation "online resource" ;
+    skos:definition "Interactive web resource or online scholarly asset (defined_type=11, OAI set item_type_11)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:InteractiveResource .
+
+figshare:defined_type_preprint a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "preprint"@en ;
+    skos:notation "preprint" ;
+    skos:definition "Preprint manuscript shared prior to formal peer review (defined_type=12, OAI set item_type_12)."@en ;
+    skos:exactMatch pulse:Preprint ;
+    skos:closeMatch dcite:Preprint .
+
+figshare:defined_type_book a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book"@en ;
+    skos:notation "book" ;
+    skos:definition "Authored or edited scholarly book (defined_type=13, OAI set item_type_13)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Book .
+
+figshare:defined_type_conference_contribution a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "conference contribution"@en ;
+    skos:notation "conference contribution" ;
+    skos:definition "Conference proceedings paper or extended abstract (defined_type=14, OAI set item_type_14)."@en ;
+    skos:exactMatch pulse:ConferencePaper ;
+    skos:closeMatch dcite:ConferencePaper .
+
+figshare:defined_type_chapter a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "chapter"@en ;
+    skos:notation "chapter" ;
+    skos:definition "Chapter or section in an edited book (defined_type=15, OAI set item_type_15)."@en ;
+    skos:exactMatch pulse:BookChapter ;
+    skos:closeMatch dcite:BookChapter .
+
+figshare:defined_type_peer_review a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "peer review"@en ;
+    skos:notation "peer review" ;
+    skos:definition "Open peer-review referee report (defined_type=16, OAI set item_type_16)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:PeerReview .
+
+figshare:defined_type_educational_resource a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "educational resource"@en ;
+    skos:notation "educational resource" ;
+    skos:definition "Teaching material, lecture notes, or courseware deposit (defined_type=17, OAI set item_type_17)."@en ;
+    skos:closeMatch pulse:EducationalResource, pulse:OtherPublicationType .
+
+figshare:defined_type_report a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "report"@en ;
+    skos:notation "report" ;
+    skos:definition "Technical, policy, or working research report (defined_type=18, OAI set item_type_18)."@en ;
+    skos:exactMatch pulse:Report ;
+    skos:closeMatch dcite:Report .
+
+figshare:defined_type_standard a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "standard"@en ;
+    skos:notation "standard" ;
+    skos:definition "Technical standard, specification, or normative guideline (defined_type=19, OAI set item_type_19)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Standard .
+
+figshare:defined_type_composition a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "composition"@en ;
+    skos:notation "composition" ;
+    skos:definition "Musical score or creative composition (defined_type=20, OAI set item_type_20)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Sound .
+
+figshare:defined_type_funding a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "funding"@en ;
+    skos:notation "funding" ;
+    skos:definition "Grant proposal or funding award record (defined_type=21, OAI set item_type_21)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Award .
+
+figshare:defined_type_physical_object a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "physical object"@en ;
+    skos:notation "physical object" ;
+    skos:definition "Physical sample, specimen, or hardware design deposit (defined_type=22, OAI set item_type_22)."@en ;
+    skos:exactMatch pulse:PhysicalObject ;
+    skos:closeMatch dcite:PhysicalObject .
+
+figshare:defined_type_data_management_plan a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "data management plan"@en ;
+    skos:notation "data management plan" ;
+    skos:definition "Research Data Management Plan (DMP) document (defined_type=23, OAI set item_type_23)."@en ;
+    skos:closeMatch pulse:Report, dcite:OutputManagementPlan .
+
+figshare:defined_type_workflow a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "workflow"@en ;
+    skos:notation "workflow" ;
+    skos:definition "Automated computational or laboratory workflow (defined_type=24, OAI set item_type_24)."@en ;
+    skos:exactMatch pulse:Workflow ;
+    skos:closeMatch dcite:Workflow .
+
+figshare:defined_type_monograph a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "monograph"@en ;
+    skos:notation "monograph" ;
+    skos:definition "Single-subject scholarly monograph (defined_type=25, OAI set item_type_25)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Book .
+
+figshare:defined_type_performance a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "performance"@en ;
+    skos:notation "performance" ;
+    skos:definition "Live or recorded artistic/dramatic performance output (defined_type=26, OAI set item_type_26)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Event .
+
+figshare:defined_type_event a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "event"@en ;
+    skos:notation "event" ;
+    skos:definition "Academic workshop, exhibition, or conference event record (defined_type=27, OAI set item_type_27)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Event .
+
+figshare:defined_type_service a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "service"@en ;
+    skos:notation "service" ;
+    skos:definition "Research infrastructure or web service description (defined_type=28, OAI set item_type_28)."@en ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Service .
+
+figshare:defined_type_model a figshare:DefinedTypeEnumeration, skos:Concept ;
+    skos:prefLabel "model"@en ;
+    skos:notation "model" ;
+    skos:definition "Machine-learning, statistical, or simulation model (defined_type=29, OAI set item_type_29)."@en ;
+    skos:closeMatch pulse:Model, dcite:Model .
+
+# --- Article Lifecycle Status Enumeration ---
+
+figshare:ArticleStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Figshare Article Status Enumeration"@en ;
+    skos:definition "Wire values of figshare:status on REST API v2 Article objects."@en .
+
+figshare:status_public a figshare:ArticleStatusEnumeration, skos:Concept ;
+    skos:prefLabel "public"@en ;
+    skos:notation "public" ;
+    skos:definition "Published, publicly accessible Figshare article."@en ;
+    skos:closeMatch pulse:OpenAccess .
+
+figshare:status_draft a figshare:ArticleStatusEnumeration, skos:Concept ;
+    skos:prefLabel "draft"@en ;
+    skos:notation "draft" ;
+    skos:definition "Unpublished draft Figshare article."@en ;
+    skos:closeMatch pulse:ClosedAccess .
+
+figshare:status_private a figshare:ArticleStatusEnumeration, skos:Concept ;
+    skos:prefLabel "private"@en ;
+    skos:notation "private" ;
+    skos:definition "Privately shared or restricted Figshare article."@en ;
+    skos:closeMatch pulse:RestrictedAccess .
+
+# --- Embargo Type Enumeration ---
+
+figshare:EmbargoTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Figshare Embargo Type Enumeration"@en ;
+    skos:definition "Wire values of figshare:embargo_type on embargoed Figshare articles."@en .
+
+figshare:embargo_article a figshare:EmbargoTypeEnumeration, skos:Concept ;
+    skos:prefLabel "article"@en ;
+    skos:notation "article" ;
+    skos:definition "Entire article metadata and files remain under embargo until embargo_date."@en ;
+    skos:closeMatch pulse:EmbargoedAccess .
+
+figshare:embargo_file a figshare:EmbargoTypeEnumeration, skos:Concept ;
+    skos:prefLabel "file"@en ;
+    skos:notation "file" ;
+    skos:definition "Metadata is public while attached file downloads remain embargoed until embargo_date."@en ;
+    skos:closeMatch pulse:EmbargoedAccess .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Figshare REST API v2 & OAI-PMH (oai_datacite)
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating
+# verbatim Figshare REST v2 JSON payloads and OAI-DataCite harvest records.
+
+figshare:ArticleShape
+    a sh:NodeShape ;
+    sh:targetClass figshare:Article ;
+    sh:closed false ;
+    rdfs:label "Figshare Article Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /v2/articles/{id} JSON payloads."@en ;
+    sh:property [ sh:path figshare:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:handle ; sh:name "handle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:url_public_html ; sh:name "url_public_html" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:url_public_api ; sh:name "url_public_api" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:url_private_html ; sh:name "url_private_html" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:url_private_api ; sh:name "url_private_api" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:figshare_url ; sh:name "figshare_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:thumb ; sh:name "thumb" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:defined_type ; sh:name "defined_type" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path figshare:defined_type_name ;
+        sh:name "defined_type_name" ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "figure" "media" "dataset" "fileset" "poster" "journal contribution"
+            "presentation" "thesis" "software" "online resource" "preprint" "book"
+            "conference contribution" "chapter" "peer review" "educational resource"
+            "report" "standard" "composition" "funding" "physical object"
+            "data management plan" "workflow" "monograph" "performance" "event"
+            "service" "model"
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path figshare:institution_defined_type ; sh:name "institution_defined_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:resource_title ; sh:name "resource_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:resource_doi ; sh:name "resource_doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:group_id ; sh:name "group_id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:institution_id ; sh:name "institution_id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:account_id ; sh:name "account_id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path figshare:published_date ;
+        sh:name "published_date" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figshare:created_date ;
+        sh:name "created_date" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figshare:modified_date ;
+        sh:name "modified_date" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figshare:posted_date ;
+        sh:name "posted_date" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figshare:timeline ;
+        sh:name "timeline" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node figshare:TimelineShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figshare:revision ;
+        sh:name "revision" ;
+        sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path figshare:version ; sh:name "version" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:status ; sh:name "status" ; sh:datatype xsd:string ; sh:in ( "public" "draft" "private" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:is_public ; sh:name "is_public" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:is_confidential ; sh:name "is_confidential" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:is_metadata_record ; sh:name "is_metadata_record" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:is_embargoed ; sh:name "is_embargoed" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:embargo_date ; sh:name "embargo_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:embargo_type ; sh:name "embargo_type" ; sh:datatype xsd:string ; sh:in ( "article" "file" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:embargo_title ; sh:name "embargo_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:embargo_reason ; sh:name "embargo_reason" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:embargo_options ; sh:name "embargo_options" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path figshare:has_linked_file ; sh:name "has_linked_file" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path figshare:license ;
+        sh:name "license" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node figshare:LicenseShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path figshare:tags ; sh:name "tags" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path figshare:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path figshare:references ; sh:name "references" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path figshare:citation ; sh:name "citation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path figshare:categories ;
+        sh:name "categories" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node figshare:CategoryShape
+    ] ;
+    sh:property [
+        sh:path figshare:authors ;
+        sh:name "authors" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node figshare:AuthorShape
+    ] ;
+    sh:property [
+        sh:path figshare:files ;
+        sh:name "files" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node figshare:FileInfoShape
+    ] ;
+    sh:property [ sh:path figshare:funding ; sh:name "funding" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path figshare:funding_list ;
+        sh:name "funding_list" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node figshare:FundingItemShape
+    ] ;
+    sh:property [
+        sh:path figshare:custom_fields ;
+        sh:name "custom_fields" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node figshare:CustomFieldShape
+    ] .
+
+figshare:AuthorShape
+    a sh:NodeShape ;
+    sh:targetClass figshare:Author ;
+    sh:closed false ;
+    rdfs:label "Figshare Author Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested article.authors[] objects."@en ;
+    sh:property [ sh:path figshare:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:full_name ; sh:name "full_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:first_name ; sh:name "first_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:last_name ; sh:name "last_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:is_active ; sh:name "is_active" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:url_name ; sh:name "url_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:orcid_id ; sh:name "orcid_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+figshare:CategoryShape
+    a sh:NodeShape ;
+    sh:targetClass figshare:Category ;
+    sh:closed false ;
+    rdfs:label "Figshare Category Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested article.categories[] objects."@en ;
+    sh:property [ sh:path figshare:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:parent_id ; sh:name "parent_id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:source_id ; sh:name "source_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:taxonomy_id ; sh:name "taxonomy_id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] .
+
+figshare:FileInfoShape
+    a sh:NodeShape ;
+    sh:targetClass figshare:FileInfo ;
+    sh:closed false ;
+    rdfs:label "Figshare FileInfo Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested article.files[] objects."@en ;
+    sh:property [ sh:path figshare:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:is_link_only ; sh:name "is_link_only" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:download_url ; sh:name "download_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:supplied_md5 ; sh:name "supplied_md5" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:computed_md5 ; sh:name "computed_md5" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:mimetype ; sh:name "mimetype" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:status ; sh:name "status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:preview_state ; sh:name "preview_state" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:viewer_type ; sh:name "viewer_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:thumb ; sh:name "thumb" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:upload_url ; sh:name "upload_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+figshare:FundingItemShape
+    a sh:NodeShape ;
+    sh:targetClass figshare:FundingItem ;
+    sh:closed false ;
+    rdfs:label "Figshare FundingItem Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested article.funding_list[] grant objects."@en ;
+    sh:property [ sh:path figshare:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:grant_code ; sh:name "grant_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:funder_name ; sh:name "funder_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:is_user_defined ; sh:name "is_user_defined" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+figshare:LicenseShape
+    a sh:NodeShape ;
+    sh:targetClass figshare:License ;
+    sh:closed false ;
+    rdfs:label "Figshare License Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested article.license objects."@en ;
+    sh:property [
+        sh:path figshare:value ;
+        sh:name "value" ;
+        sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path figshare:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+figshare:CustomFieldShape
+    a sh:NodeShape ;
+    sh:targetClass figshare:CustomField ;
+    sh:closed false ;
+    rdfs:label "Figshare CustomField Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested article.custom_fields[] key/value objects."@en ;
+    sh:property [ sh:path figshare:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path figshare:value ;
+        sh:name "value" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:boolean ] )
+    ] .
+
+figshare:TimelineShape
+    a sh:NodeShape ;
+    sh:targetClass figshare:Timeline ;
+    sh:closed false ;
+    rdfs:label "Figshare Timeline Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested article.timeline publication dates."@en ;
+    sh:property [ sh:path figshare:posted ; sh:name "posted" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:submission ; sh:name "submission" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path figshare:revision ;
+        sh:name "revision" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path figshare:firstOnline ; sh:name "firstOnline" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:publisherPublication ; sh:name "publisherPublication" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:publisherAcceptance ; sh:name "publisherAcceptance" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+figshare:CollectionShape
+    a sh:NodeShape ;
+    sh:targetClass figshare:Collection ;
+    sh:closed false ;
+    rdfs:label "Figshare Collection Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /v2/collections/{id} payloads."@en ;
+    sh:property [ sh:path figshare:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:handle ; sh:name "handle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:url_public_html ; sh:name "url_public_html" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:url_public_api ; sh:name "url_public_api" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:version ; sh:name "version" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:articles_count ; sh:name "articles_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:resource_title ; sh:name "resource_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:resource_doi ; sh:name "resource_doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:group_id ; sh:name "group_id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:institution_id ; sh:name "institution_id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:published_date ; sh:name "published_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:created_date ; sh:name "created_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:modified_date ; sh:name "modified_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:tags ; sh:name "tags" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path figshare:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path figshare:references ; sh:name "references" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path figshare:citation ; sh:name "citation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:authors ; sh:name "authors" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node figshare:AuthorShape ] ;
+    sh:property [ sh:path figshare:categories ; sh:name "categories" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node figshare:CategoryShape ] ;
+    sh:property [ sh:path figshare:custom_fields ; sh:name "custom_fields" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node figshare:CustomFieldShape ] ;
+    sh:property [ sh:path figshare:timeline ; sh:name "timeline" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node figshare:TimelineShape ; sh:maxCount 1 ] .
+
+figshare:OaiDataciteRecordShape
+    a sh:NodeShape ;
+    sh:targetClass figshare:OaiDataciteRecord ;
+    sh:closed false ;
+    rdfs:label "Figshare OAI-DataCite Record Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Figshare OAI-PMH oai_datacite records partitioned by item_type_N."@en ;
+    sh:property [ sh:path figshare:oai_identifier ; sh:name "oai_identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:setSpec ; sh:name "setSpec" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path figshare:datestamp ; sh:name "datestamp" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:title ; sh:name "title" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path figshare:description ; sh:name "description" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path figshare:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path figshare:publicationYear ;
+        sh:name "publicationYear" ;
+        sh:or ( [ sh:datatype xsd:gYear ] [ sh:datatype xsd:string ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path figshare:resourceTypeGeneral ; sh:name "resourceTypeGeneral" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:resourceType ; sh:name "resourceType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path figshare:subject ; sh:name "subject" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path figshare:rights ; sh:name "rights" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path figshare:rightsURI ; sh:name "rightsURI" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path figshare:alternateIdentifier ; sh:name "alternateIdentifier" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path figshare:relatedIdentifier ; sh:name "relatedIdentifier" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path figshare:authors ; sh:name "authors" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node figshare:AuthorShape ] .

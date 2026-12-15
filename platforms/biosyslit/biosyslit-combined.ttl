@@ -1,0 +1,1111 @@
+@prefix biosyslit: <https://openpulse.science/ontology/platforms/biosyslit#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix reteBsl: <https://w3id.org/rete/biosyslit#> .
+@prefix zen: <https://w3id.org/rete/zenodo#> .
+@prefix dcite: <https://w3id.org/rete/datacite#> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — BioSysLit (BLR / Plazi / SIBiLS / Zenodo biosyslit)
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/biosyslit#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - BioSysLit (Biodiversity Literature Repository)" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim Biodiversity Literature Repository (BLR / Plazi TreatmentBank / SIBiLS / Zenodo 'biosyslit' community exporter) publications, taxonomic treatments, taxon concepts, Linnaean taxon names, material citations, preserved specimens, IIIF figures, and nomenclatural treatment citations, aligned to Darwin Core (dwc:), rete BioSysLit/Zenodo, and Open Pulse." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://zenodo.org/communities/biosyslit>, <https://plazi.org/>, <http://rs.tdwg.org/dwc/terms/>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (PascalCase per BLR / Plazi / Zenodo biosyslit object type)
+# ---------------------------------------------------------
+
+biosyslit:Publication a rdfs:Class, owl:Class ;
+    skos:prefLabel "BioSysLit Publication"@en ;
+    skos:definition "Biodiversity publication record deposited in the Biodiversity Literature Repository (Zenodo 'biosyslit' community / Plazi parent document), carrying DataCite metadata, usage metrics, files, and extracted treatments/figures."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle, pulse:Deposit ;
+    skos:closeMatch zen:Record, reteBsl:Publication, dcite:Resource .
+
+biosyslit:TaxonomicTreatment a rdfs:Class, owl:Class ;
+    skos:prefLabel "BioSysLit Taxonomic Treatment"@en ;
+    skos:definition "Delimited taxonomic treatment section extracted from a biodiversity publication (Zenodo resource_type_id 'publication-taxonomictreatment' / Plazi TreatmentBank), describing a taxon with Darwin Core classification, nomenclatural acts, material citations, and treatment citations."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle, pulse:Deposit ;
+    skos:exactMatch zen:TaxonomicTreatment, reteBsl:TaxonomicTreatment ;
+    skos:closeMatch dwc:Taxon .
+
+biosyslit:TaxonConcept a rdfs:Class, owl:Class ;
+    skos:prefLabel "BioSysLit Taxon Concept"@en ;
+    skos:definition "Circumscribed biological taxon usage asserted by a TaxonomicTreatment and cross-linked to backbone taxonomies (GBIF gbifTaxonKey, BOLD boldId)."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch reteBsl:TaxonConcept ;
+    skos:closeMatch dwc:Taxon .
+
+biosyslit:TaxonName a rdfs:Class, owl:Class ;
+    skos:prefLabel "BioSysLit Taxon Name"@en ;
+    skos:definition "Structured Linnaean scientific name and classification hierarchy (kingdom through subspecies, rank, status, authority, LSID) governed by ICZN/ICN."@en ;
+    skos:exactMatch reteBsl:TaxonName ;
+    skos:closeMatch dwc:Taxon .
+
+biosyslit:MaterialCitation a rdfs:Class, owl:Class ;
+    skos:prefLabel "BioSysLit Material Citation"@en ;
+    skos:definition "Verbatim and Darwin Core structured specimen occurrence / type-material citation inside a TaxonomicTreatment (holotype/paratype status, typeLocality, coordinates, collector, eventDate, institution/collection codes)."@en ;
+    skos:exactMatch dwc:MaterialCitation, reteBsl:MaterialCitation ;
+    skos:closeMatch dwc:Occurrence .
+
+biosyslit:Figure a rdfs:Class, owl:Class ;
+    skos:prefLabel "BioSysLit Figure"@en ;
+    skos:definition "Taxonomic plate, specimen photograph, diagnostic drawing, or distribution map deposited in BLR (resource_type_id 'image-figure') with IIIF Presentation manifest support."@en ;
+    rdfs:subClassOf schema:ImageObject, pulse:Deposit ;
+    skos:exactMatch reteBsl:Figure ;
+    skos:closeMatch dcite:Image .
+
+biosyslit:Specimen a rdfs:Class, owl:Class ;
+    skos:prefLabel "BioSysLit Specimen"@en ;
+    skos:definition "Physical vouchered biological specimen curated in a natural history collection and cited by a MaterialCitation."@en ;
+    skos:exactMatch reteBsl:Specimen ;
+    skos:closeMatch dwc:PreservedSpecimen .
+
+biosyslit:TreatmentCitation a rdfs:Class, owl:Class ;
+    skos:prefLabel "BioSysLit Treatment Citation"@en ;
+    skos:definition "Nomenclatural or bibliographic citation within a TaxonomicTreatment referencing a prior treatment, original description, or synonymy."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch reteBsl:TreatmentCitation .
+
+biosyslit:Creator a rdfs:Class, owl:Class ;
+    skos:prefLabel "BioSysLit Creator"@en ;
+    skos:definition "Nested author/creator entry on a BLR Publication, TaxonomicTreatment, or Figure."@en ;
+    rdfs:subClassOf schema:Person ;
+    skos:closeMatch dcite:Agent .
+
+biosyslit:FileEntry a rdfs:Class, owl:Class ;
+    skos:prefLabel "BioSysLit File Entry"@en ;
+    skos:definition "Attached file bitstream entry (XML, PDF, PNG/JPG plate) on a BLR Zenodo record."@en ;
+    rdfs:subClassOf schema:MediaObject ;
+    skos:exactMatch zen:File .
+
+biosyslit:DeletedRecord a rdfs:Class, owl:Class ;
+    skos:prefLabel "BioSysLit Deleted Record"@en ;
+    skos:definition "Tombstone deletion ledger row from the Zenodo biosyslit_deleted export."@en .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Zenodo biosyslit, Plazi & Darwin Core Wire Keys
+# ---------------------------------------------------------
+
+# --- Zenodo biosyslit Record Identity, Dates & Provenance ---
+
+biosyslit:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Version-specific Digital Object Identifier of the BLR Publication, TaxonomicTreatment, or Figure (primary lowercase cross-dataset join key)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:doi ;
+    skos:exactMatch pulse:doi, datacite:doi, dcite:doi .
+
+biosyslit:record_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "record_id"@en ;
+    skos:definition "Zenodo numeric record identifier string (recid; landing page https://zenodo.org/records/{record_id})."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch zen:recordId ;
+    skos:closeMatch pulse:platformInternalId .
+
+biosyslit:parent_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent_id"@en ;
+    skos:definition "Zenodo concept (all-versions parent) record identifier shared across versions of a BLR deposit."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch zen:conceptRecordId .
+
+biosyslit:parent_doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent_doi"@en ;
+    skos:definition "Version-independent Zenodo concept DOI resolving to the latest version of the BLR deposit."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:conceptDoi, zen:conceptDoi ;
+    skos:editorialNote "TRAP: Map parent_doi exclusively to pulse:conceptDoi — NEVER to version-scoped pulse:doi!"@en .
+
+biosyslit:created a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the BLR Zenodo record was created."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateCreated ;
+    skos:closeMatch dcite:created .
+
+biosyslit:updated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the BLR Zenodo record was last updated."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateModified ;
+    skos:closeMatch dcite:updated .
+
+biosyslit:publication_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication_date"@en ;
+    skos:definition "Publication date string (YYYY-MM-DD or YYYY) of the BLR deposit."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:datePublished, dct:issued ;
+    skos:exactMatch zen:publicationDate .
+
+biosyslit:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Publisher name ('Zenodo' or original taxonomic journal publisher such as Pensoft, Magnolia Press, EJT)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:publisher ;
+    skos:exactMatch dcite:publisherName .
+
+biosyslit:resource_type_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource_type_id"@en ;
+    skos:definition "Zenodo controlled resource type slug (e.g. 'publication-taxonomictreatment', 'publication-article', 'image-figure', 'dataset')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:publicationType .
+
+biosyslit:resource_type_title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource_type_title"@en ;
+    skos:definition "English human-readable label of the Zenodo resource type (e.g. 'Taxonomic treatment', 'Figure')."@en ;
+    rdfs:range xsd:string .
+
+biosyslit:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Primary title of the Publication, TaxonomicTreatment, Figure, or cited work."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name, schema:headline ;
+    skos:exactMatch dcite:title .
+
+biosyslit:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "HTML abstract on Publication, full delimited treatment text on TaxonomicTreatment, or figure description."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description, dct:description .
+
+biosyslit:caption a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "caption"@en ;
+    skos:definition "Verbatim figure caption text accompanying a taxonomic plate or Figure."@en ;
+    rdfs:domain biosyslit:Figure ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+biosyslit:is_published a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is_published"@en ;
+    skos:definition "Whether the BLR Zenodo record is publicly published."@en ;
+    rdfs:range xsd:boolean .
+
+biosyslit:access_status a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "access_status"@en ;
+    skos:definition "Zenodo access right code ('open', 'embargoed', 'restricted', 'closed')."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:accessRights ;
+    skos:exactMatch zen:accessStatus ;
+    skos:closeMatch pulse:accessRight .
+
+biosyslit:communities a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "communities"@en ;
+    skos:definition "Zenodo community slug(s) to which the record belongs (always includes 'biosyslit')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:memberOfCommunity, zen:inCommunity .
+
+# --- Usage Metrics, File Counts & IIIF ---
+
+biosyslit:views a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "views"@en ;
+    skos:definition "Total page views across all versions of the BLR record."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch zen:views ;
+    rdfs:subPropertyOf dcite:viewCount .
+
+biosyslit:unique_views a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unique_views"@en ;
+    skos:definition "Unique session page views across all versions of the BLR record."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch zen:uniqueViews .
+
+biosyslit:downloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "downloads"@en ;
+    skos:definition "Total file downloads across all versions of the BLR record."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:downloadCount, zen:downloads ;
+    rdfs:subPropertyOf dcite:downloadCount .
+
+biosyslit:unique_downloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unique_downloads"@en ;
+    skos:definition "Unique session file downloads across all versions of the BLR record."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch zen:uniqueDownloads .
+
+biosyslit:file_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "file_count"@en ;
+    skos:definition "Number of files attached to the BLR record."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:fileCount .
+
+biosyslit:total_bytes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "total_bytes"@en ;
+    skos:definition "Aggregate byte size of all files attached to the BLR record."@en ;
+    rdfs:range xsd:integer .
+
+biosyslit:iiif_manifest a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "iiif_manifest"@en ;
+    skos:definition "IIIF Presentation API manifest URL for high-resolution plate and figure images on the record."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch zen:iiifManifest .
+
+# --- Publishing Journal Custom Fields ---
+
+biosyslit:journal_title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal_title"@en ;
+    skos:definition "Title of the source taxonomic journal (Zenodo custom field 'journal:journal', e.g. 'Zootaxa', 'PhytoKeys')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch zen:journalTitle .
+
+biosyslit:journal_year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal_year"@en ;
+    skos:definition "Publication year of the host journal issue."@en ;
+    rdfs:range xsd:string .
+
+biosyslit:journal_volume a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal_volume"@en ;
+    skos:definition "Volume identifier of the host journal."@en ;
+    rdfs:range xsd:string .
+
+biosyslit:journal_issue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal_issue"@en ;
+    skos:definition "Issue identifier of the host journal."@en ;
+    rdfs:range xsd:string .
+
+biosyslit:journal_pages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal_pages"@en ;
+    skos:definition "Page span of the article or taxonomic treatment within the host journal."@en ;
+    rdfs:range xsd:string .
+
+# --- Darwin Core (dwc:) Taxonomic Hierarchy & Nomenclatural Properties ---
+
+biosyslit:kingdom a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "kingdom"@en ;
+    skos:definition "Biological kingdom name (e.g. 'Animalia', 'Plantae', 'Fungi') from custom field dwc:kingdom."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:kingdom, reteBsl:kingdom .
+
+biosyslit:phylum a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "phylum"@en ;
+    skos:definition "Biological phylum or botanical division name (e.g. 'Arthropoda', 'Chordata', 'Tracheophyta') from dwc:phylum."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:phylum, reteBsl:phylum .
+
+biosyslit:class a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "class"@en ;
+    skos:definition "Biological class name (e.g. 'Insecta', 'Mammalia', 'Magnoliopsida') from dwc:class."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:class, reteBsl:class .
+
+biosyslit:order a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "order"@en ;
+    skos:definition "Biological order name (e.g. 'Coleoptera', 'Hymenoptera') from dwc:order."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:order, reteBsl:order .
+
+biosyslit:family a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "family"@en ;
+    skos:definition "Biological family name (e.g. 'Formicidae', 'Curculionidae') from dwc:family."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:family, reteBsl:family .
+
+biosyslit:genus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "genus"@en ;
+    skos:definition "Biological genus name from dwc:genus."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:genus, reteBsl:genus .
+
+biosyslit:subgenus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subgenus"@en ;
+    skos:definition "Biological subgenus name from dwc:subgenus."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:subgenus .
+
+biosyslit:species a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "species"@en ;
+    skos:definition "Specific epithet or binomial species string treated or cited in BLR/Plazi."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:specificEpithet, reteBsl:species .
+
+biosyslit:subspecies a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subspecies"@en ;
+    skos:definition "Infraspecific epithet (subspecies/variety) from dwc:infraspecificEpithet."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:infraspecificEpithet .
+
+biosyslit:scientificName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "scientificName"@en ;
+    skos:definition "Full scientific taxon name with or without authorship (dwc:scientificName)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch dwc:scientificName .
+
+biosyslit:rank a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rank"@en ;
+    skos:definition "Taxonomic rank of the treated taxon (e.g. 'species', 'genus', 'family') from dwc:taxonRank."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:taxonRank, reteBsl:rank .
+
+biosyslit:status a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "status"@en ;
+    skos:definition "Nomenclatural act or taxonomic status string (e.g. 'sp. nov.', 'comb. nov.', 'syn. nov.', 'valid')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:taxonomicStatus, reteBsl:status .
+
+biosyslit:authority a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "authority"@en ;
+    skos:definition "Scientific name authorship and year (e.g. 'Linnaeus, 1758') from dwc:scientificNameAuthorship."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:scientificNameAuthorship, reteBsl:authority .
+
+biosyslit:vernacularName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "vernacularName"@en ;
+    skos:definition "Common or vernacular taxon name (dwc:vernacularName)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:vernacularName .
+
+# --- External Biodiversity Registry Identifiers (Plazi, GBIF, BOLD, ZooBank/IPNI) ---
+
+biosyslit:treatmentBankId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "treatmentBankId"@en ;
+    skos:definition "32-character hexadecimal UUID of the treatment in Plazi TreatmentBank (http://treatment.plazi.org/id/{treatmentBankId})."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteBsl:treatmentBankId ;
+    skos:closeMatch pulse:hasExternalIdentifier .
+
+biosyslit:plaziDocId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "plaziDocId"@en ;
+    skos:definition "32-character hexadecimal UUID of the parent GoldenGATE/TaxPub XML document in Plazi."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteBsl:plaziDocId .
+
+biosyslit:gbifTaxonKey a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "gbifTaxonKey"@en ;
+    skos:definition "GBIF Backbone Taxonomy species/taxon usage key matched to the TaxonConcept or TaxonomicTreatment."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteBsl:gbifTaxonKey .
+
+biosyslit:gbifOccurrenceId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "gbifOccurrenceId"@en ;
+    skos:definition "GBIF occurrence identifier corresponding to a published MaterialCitation or Specimen."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:occurrenceID .
+
+biosyslit:boldId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "boldId"@en ;
+    skos:definition "Barcode of Life Data System (BOLD) Barcode Index Number (BIN) or specimen process ID."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteBsl:boldId .
+
+biosyslit:lsid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lsid"@en ;
+    skos:definition "ZooBank or IPNI Life Science Identifier (urn:lsid:zoobank.org:act:...) registering a nomenclatural act."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch dwc:taxonID .
+
+# --- Specimen & Material Citation Properties (Darwin Core Occurrence) ---
+
+biosyslit:holotype a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "holotype"@en ;
+    skos:definition "Holotype designation flag or verbatim holotype specimen label on a TaxonomicTreatment, MaterialCitation, or Specimen."@en ;
+    skos:exactMatch reteBsl:holotype ;
+    skos:closeMatch dwc:typeStatus .
+
+biosyslit:typeStatus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "typeStatus"@en ;
+    skos:definition "Nomenclatural type status of a Specimen or MaterialCitation (e.g. 'holotype', 'paratype', 'lectotype', 'neotype', 'syntype')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:typeStatus .
+
+biosyslit:typeLocality a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "typeLocality"@en ;
+    skos:definition "Verbatim geographic locality where the type specimen was collected."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:verbatimLocality, reteBsl:typeLocality .
+
+biosyslit:country a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country"@en ;
+    skos:definition "Country or major administrative territory of specimen collection (dwc:country)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:country ;
+    skos:closeMatch pulse:country .
+
+biosyslit:stateProvince a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "stateProvince"@en ;
+    skos:definition "State, province, canton, or first-level administrative division of specimen collection (dwc:stateProvince)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:stateProvince .
+
+biosyslit:decimalLatitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "decimalLatitude"@en ;
+    skos:definition "Geographic latitude in WGS84 decimal degrees (-90 to +90) of a MaterialCitation."@en ;
+    rdfs:range xsd:decimal ;
+    skos:exactMatch dwc:decimalLatitude .
+
+biosyslit:decimalLongitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "decimalLongitude"@en ;
+    skos:definition "Geographic longitude in WGS84 decimal degrees (-180 to +180) of a MaterialCitation."@en ;
+    rdfs:range xsd:decimal ;
+    skos:exactMatch dwc:decimalLongitude .
+
+biosyslit:elevation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "elevation"@en ;
+    skos:definition "Elevation above sea level recorded on a MaterialCitation."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch dwc:verbatimElevation .
+
+biosyslit:eventDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "eventDate"@en ;
+    skos:definition "ISO-8601 collection date or date interval of a MaterialCitation (dwc:eventDate)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:eventDate .
+
+biosyslit:recordedBy a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "recordedBy"@en ;
+    skos:definition "Collector name(s) recorded on a MaterialCitation or Specimen label (dwc:recordedBy)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:recordedBy .
+
+biosyslit:institutionCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institutionCode"@en ;
+    skos:definition "Natural history museum or herbarium acronym holding the Specimen (e.g. 'NHMUK', 'MNHN', 'MHNG')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:institutionCode .
+
+biosyslit:collectionCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "collectionCode"@en ;
+    skos:definition "Specific collection code within the holding institution (dwc:collectionCode)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:collectionCode .
+
+biosyslit:catalogNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "catalogNumber"@en ;
+    skos:definition "Museum or herbarium specimen voucher catalog identifier (dwc:catalogNumber)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:catalogNumber .
+
+biosyslit:basisOfRecord a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "basisOfRecord"@en ;
+    skos:definition "Darwin Core basisOfRecord term ('PreservedSpecimen', 'MaterialCitation', 'FossilSpecimen', 'LivingSpecimen')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:basisOfRecord .
+
+biosyslit:sex a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sex"@en ;
+    skos:definition "Biological sex of cited specimen(s) (dwc:sex)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dwc:sex .
+
+biosyslit:individualCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "individualCount"@en ;
+    skos:definition "Number of individual specimens counted in a MaterialCitation (dwc:individualCount)."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch dwc:individualCount .
+
+# --- Entity Relationship Object Properties ---
+
+biosyslit:creators a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "creators"@en ;
+    skos:definition "Ordered Creator objects of a Publication, TaxonomicTreatment, or Figure."@en ;
+    rdfs:range biosyslit:Creator ;
+    rdfs:subPropertyOf schema:author ;
+    skos:closeMatch dcite:creator .
+
+biosyslit:files a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "files"@en ;
+    skos:definition "Attached FileEntry objects on a BLR Publication, TaxonomicTreatment, or Figure."@en ;
+    rdfs:range biosyslit:FileEntry ;
+    skos:exactMatch zen:hasFile .
+
+biosyslit:treatments a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "treatments"@en ;
+    skos:definition "TaxonomicTreatment records extracted from a parent biodiversity Publication."@en ;
+    rdfs:domain biosyslit:Publication ;
+    rdfs:range biosyslit:TaxonomicTreatment ;
+    skos:closeMatch dcite:hasPart .
+
+biosyslit:figures a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "figures"@en ;
+    skos:definition "Figure records extracted from a Publication or cited within a TaxonomicTreatment."@en ;
+    rdfs:range biosyslit:Figure ;
+    skos:closeMatch dcite:hasPart .
+
+biosyslit:parentPublication a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "parentPublication"@en ;
+    skos:definition "Parent biodiversity Publication from which a TaxonomicTreatment or Figure was extracted."@en ;
+    rdfs:range biosyslit:Publication ;
+    skos:closeMatch dcite:isPartOf .
+
+biosyslit:taxonConcept a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "taxonConcept"@en ;
+    skos:definition "Circumscribed TaxonConcept defined or revised by a TaxonomicTreatment."@en ;
+    rdfs:range biosyslit:TaxonConcept .
+
+biosyslit:taxonName a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "taxonName"@en ;
+    skos:definition "Structured Linnaean TaxonName of a TaxonomicTreatment or TaxonConcept."@en ;
+    rdfs:range biosyslit:TaxonName .
+
+biosyslit:materialCitations a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "materialCitations"@en ;
+    skos:definition "MaterialCitation occurrence records examined in a TaxonomicTreatment."@en ;
+    rdfs:domain biosyslit:TaxonomicTreatment ;
+    rdfs:range biosyslit:MaterialCitation .
+
+biosyslit:specimen a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "specimen"@en ;
+    skos:definition "Vouchered physical Specimen referenced by a MaterialCitation."@en ;
+    rdfs:domain biosyslit:MaterialCitation ;
+    rdfs:range biosyslit:Specimen .
+
+biosyslit:treatmentCitations a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "treatmentCitations"@en ;
+    skos:definition "Prior taxonomic treatments or nomenclatural references cited by a TaxonomicTreatment."@en ;
+    rdfs:domain biosyslit:TaxonomicTreatment ;
+    rdfs:range biosyslit:TreatmentCitation ;
+    rdfs:subPropertyOf pulse:references ;
+    skos:closeMatch dcite:cites .
+
+# --- Nested Creator, FileEntry, TreatmentCitation & DeletedRecord Properties ---
+
+biosyslit:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Full name string of a Creator (e.g. 'Agosti, Donat')."@en ;
+    rdfs:domain biosyslit:Creator ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch dcite:creatorName .
+
+biosyslit:givenName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "givenName"@en ;
+    skos:definition "Given/first name of a Creator."@en ;
+    rdfs:domain biosyslit:Creator ;
+    rdfs:range xsd:string .
+
+biosyslit:familyName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "familyName"@en ;
+    skos:definition "Family/last name of a Creator."@en ;
+    rdfs:domain biosyslit:Creator ;
+    rdfs:range xsd:string .
+
+biosyslit:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcid"@en ;
+    skos:definition "ORCID identifier of a Creator."@en ;
+    rdfs:domain biosyslit:Creator ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:orcidIdentifier, datacite:orcid, dcite:orcid .
+
+biosyslit:affiliation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliation"@en ;
+    skos:definition "Institutional affiliation string of a Creator."@en ;
+    rdfs:domain biosyslit:Creator ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dcite:affiliationName ;
+    skos:closeMatch pulse:company .
+
+biosyslit:key a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "key"@en ;
+    skos:definition "Filename key on a Zenodo FileEntry."@en ;
+    rdfs:domain biosyslit:FileEntry ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch zen:fileName .
+
+biosyslit:checksum a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "checksum"@en ;
+    skos:definition "File digest string (e.g. 'md5:...') on FileEntry."@en ;
+    rdfs:domain biosyslit:FileEntry ;
+    rdfs:range xsd:string ;
+    skos:exactMatch zen:checksum .
+
+biosyslit:size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "size"@en ;
+    skos:definition "Byte size of an individual FileEntry."@en ;
+    rdfs:domain biosyslit:FileEntry ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch zen:byteSize .
+
+biosyslit:mimetype a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mimetype"@en ;
+    skos:definition "MIME media type of a FileEntry."@en ;
+    rdfs:domain biosyslit:FileEntry ;
+    rdfs:range xsd:string ;
+    skos:exactMatch zen:mediaType .
+
+biosyslit:citation_text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citation_text"@en ;
+    skos:definition "Verbatim nomenclatural citation text on TreatmentCitation, or tombstone citation on DeletedRecord."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:citation .
+
+biosyslit:removal_note a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "removal_note"@en ;
+    skos:definition "Free-text removal note on a biosyslit_deleted DeletedRecord."@en ;
+    rdfs:domain biosyslit:DeletedRecord ;
+    rdfs:range xsd:string .
+
+biosyslit:removal_reason a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "removal_reason"@en ;
+    skos:definition "Removal reason code on a biosyslit_deleted DeletedRecord."@en ;
+    rdfs:domain biosyslit:DeletedRecord ;
+    rdfs:range xsd:string .
+
+biosyslit:removal_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "removal_date"@en ;
+    skos:definition "ISO removal date (YYYY-MM-DD) on a biosyslit_deleted DeletedRecord."@en ;
+    rdfs:domain biosyslit:DeletedRecord ;
+    rdfs:range xsd:string .
+
+# --- Verbatim Zenodo Exporter 'biosyslit' Parquet Row Serialized JSON Columns ---
+
+biosyslit:creators_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "creators_json"@en ; skos:definition "Serialized JSON array of creators in the Zenodo biosyslit exporter row schema."@en ; rdfs:range xsd:string .
+biosyslit:subjects_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "subjects_json"@en ; skos:definition "Serialized JSON array of subjects/keywords in the Zenodo biosyslit exporter row schema."@en ; rdfs:range xsd:string .
+biosyslit:identifiers_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "identifiers_json"@en ; skos:definition "Serialized JSON array of alternate identifiers (such as Plazi treatment URLs) in the Zenodo biosyslit exporter row schema."@en ; rdfs:range xsd:string .
+biosyslit:related_identifiers_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "related_identifiers_json"@en ; skos:definition "Serialized JSON array of DataCite relatedIdentifiers (IsPartOf, HasPart, Cites, IsVersionOf) in the Zenodo biosyslit exporter row schema."@en ; rdfs:range xsd:string .
+biosyslit:rights_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "rights_json"@en ; skos:definition "Serialized JSON array of license/rights descriptors in the Zenodo biosyslit exporter row schema."@en ; rdfs:range xsd:string .
+biosyslit:additional_descriptions_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "additional_descriptions_json"@en ; skos:definition "Serialized JSON array of typed additional descriptions in the Zenodo biosyslit exporter row schema."@en ; rdfs:range xsd:string .
+biosyslit:references_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "references_json"@en ; skos:definition "Serialized JSON array of bibliographic references in the Zenodo biosyslit exporter row schema."@en ; rdfs:range xsd:string .
+biosyslit:custom_fields_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "custom_fields_json"@en ; skos:definition "Serialized JSON map of custom fields (dwc:kingdom..dwc:genus, dwc:taxonRank, dwc:scientificNameAuthorship, journal:journal) in the Zenodo biosyslit exporter row schema."@en ; rdfs:range xsd:string .
+biosyslit:files_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "files_json"@en ; skos:definition "Serialized JSON map of file entries in the Zenodo biosyslit exporter row schema."@en ; rdfs:range xsd:string .
+biosyslit:pids_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "pids_json"@en ; skos:definition "Serialized JSON map of persistent identifiers (doi, oai) in the Zenodo biosyslit exporter row schema."@en ; rdfs:range xsd:string .
+biosyslit:extra_json a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "extra_json"@en ; skos:definition "Serialized JSON catch-all of extra exporter fields in the Zenodo biosyslit exporter row schema."@en ; rdfs:range xsd:string .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — BioSysLit (BLR / Plazi / Zenodo biosyslit)
+# ---------------------------------------------------------
+
+# --- Zenodo BioSysLit Resource Type Enumeration ---
+
+biosyslit:ResourceTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "BioSysLit Resource Type Enumeration"@en ;
+    skos:definition "Wire values of biosyslit:resource_type_id in Biodiversity Literature Repository (Zenodo biosyslit) records."@en ;
+    skos:closeMatch pulse:PublicationTypeEnumeration .
+
+biosyslit:type_publication_taxonomictreatment a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Taxonomic treatment"@en ;
+    skos:notation "publication-taxonomictreatment" ;
+    skos:definition "Delimited taxonomic treatment extracted from a biodiversity publication."@en ;
+    skos:exactMatch zen:type-publication-taxonomictreatment ;
+    skos:closeMatch zen:TaxonomicTreatment, pulse:OtherPublicationType .
+
+biosyslit:type_publication_article a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Journal article"@en ;
+    skos:notation "publication-article" ;
+    skos:definition "Peer-reviewed biodiversity journal article."@en ;
+    skos:exactMatch pulse:JournalArticle, zen:type-publication-article .
+
+biosyslit:type_publication_book a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Book"@en ;
+    skos:notation "publication-book" ;
+    skos:definition "Biodiversity monograph or taxonomic book."@en ;
+    skos:exactMatch zen:type-publication-book ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Book .
+
+biosyslit:type_publication_section a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Book section"@en ;
+    skos:notation "publication-section" ;
+    skos:definition "Chapter or section in an edited biodiversity volume."@en ;
+    skos:exactMatch pulse:BookChapter ;
+    skos:closeMatch dcite:BookChapter .
+
+biosyslit:type_publication_conferencepaper a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Conference paper"@en ;
+    skos:notation "publication-conferencepaper" ;
+    skos:definition "Biodiversity symposium or conference paper."@en ;
+    skos:exactMatch pulse:ConferencePaper, zen:type-publication-conferencepaper .
+
+biosyslit:type_publication_preprint a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Preprint"@en ;
+    skos:notation "publication-preprint" ;
+    skos:definition "Biodiversity preprint manuscript."@en ;
+    skos:exactMatch pulse:Preprint, zen:type-publication-preprint .
+
+biosyslit:type_publication_thesis a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Thesis"@en ;
+    skos:notation "publication-thesis" ;
+    skos:definition "Academic dissertation or thesis in systematics/biodiversity."@en ;
+    skos:exactMatch pulse:Dissertation, zen:type-publication-thesis .
+
+biosyslit:type_publication_report a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Report"@en ;
+    skos:notation "publication-report" ;
+    skos:definition "Biodiversity survey or technical report."@en ;
+    skos:exactMatch pulse:Report, zen:type-publication-report .
+
+biosyslit:type_image_figure a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Figure"@en ;
+    skos:notation "image-figure" ;
+    skos:definition "Extracted taxonomic plate, diagnostic figure, or map."@en ;
+    skos:exactMatch pulse:Image, zen:type-image-figure .
+
+biosyslit:type_image_photo a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Photo"@en ;
+    skos:notation "image-photo" ;
+    skos:definition "Specimen or habitat photograph."@en ;
+    skos:exactMatch pulse:Image .
+
+biosyslit:type_image_drawing a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Drawing"@en ;
+    skos:notation "image-drawing" ;
+    skos:definition "Line drawing or anatomical taxonomic illustration."@en ;
+    skos:exactMatch pulse:Image .
+
+biosyslit:type_dataset a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Dataset"@en ;
+    skos:notation "dataset" ;
+    skos:definition "Darwin Core Archive, occurrence table, or phylogenetic matrix."@en ;
+    skos:exactMatch pulse:DatasetPublication, zen:type-dataset .
+
+biosyslit:type_other a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ;
+    skos:notation "other" ;
+    skos:definition "Other biodiversity resource deposit."@en ;
+    skos:exactMatch pulse:OtherPublicationType, zen:type-other .
+
+# --- Access Status Enumeration ---
+
+biosyslit:AccessStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "BioSysLit Access Status Enumeration"@en ;
+    skos:definition "Wire values of biosyslit:access_status in Zenodo biosyslit records."@en ;
+    skos:exactMatch pulse:AccessRightEnumeration .
+
+biosyslit:access_open a biosyslit:AccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "open"@en ;
+    skos:notation "open" ;
+    skos:definition "Openly accessible record and files."@en ;
+    skos:exactMatch pulse:OpenAccess .
+
+biosyslit:access_embargoed a biosyslit:AccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "embargoed"@en ;
+    skos:notation "embargoed" ;
+    skos:definition "Files under embargo until publication release date."@en ;
+    skos:exactMatch pulse:EmbargoedAccess .
+
+biosyslit:access_restricted a biosyslit:AccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "restricted"@en ;
+    skos:notation "restricted" ;
+    skos:definition "Files accessible upon approved access request."@en ;
+    skos:exactMatch pulse:RestrictedAccess .
+
+biosyslit:access_closed a biosyslit:AccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "closed"@en ;
+    skos:notation "closed" ;
+    skos:definition "Closed-access files."@en ;
+    skos:exactMatch pulse:ClosedAccess .
+
+# --- Darwin Core Taxon Rank Enumeration ---
+
+biosyslit:TaxonRankEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "BioSysLit Darwin Core Taxon Rank Enumeration"@en ;
+    skos:definition "Wire values of biosyslit:rank (dwc:taxonRank) on TaxonomicTreatment and TaxonName."@en .
+
+biosyslit:rank_kingdom a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "kingdom"@en ; skos:notation "kingdom" ; skos:definition "Kingdom rank."@en .
+biosyslit:rank_phylum a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "phylum"@en ; skos:notation "phylum" ; skos:definition "Phylum / division rank."@en .
+biosyslit:rank_class a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "class"@en ; skos:notation "class" ; skos:definition "Class rank."@en .
+biosyslit:rank_order a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "order"@en ; skos:notation "order" ; skos:definition "Order rank."@en .
+biosyslit:rank_family a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "family"@en ; skos:notation "family" ; skos:definition "Family rank."@en .
+biosyslit:rank_subfamily a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "subfamily"@en ; skos:notation "subfamily" ; skos:definition "Subfamily rank."@en .
+biosyslit:rank_tribe a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "tribe"@en ; skos:notation "tribe" ; skos:definition "Tribe rank."@en .
+biosyslit:rank_genus a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "genus"@en ; skos:notation "genus" ; skos:definition "Genus rank."@en .
+biosyslit:rank_subgenus a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "subgenus"@en ; skos:notation "subgenus" ; skos:definition "Subgenus rank."@en .
+biosyslit:rank_species a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "species"@en ; skos:notation "species" ; skos:definition "Species rank."@en .
+biosyslit:rank_subspecies a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "subspecies"@en ; skos:notation "subspecies" ; skos:definition "Subspecies rank."@en .
+biosyslit:rank_variety a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "variety"@en ; skos:notation "variety" ; skos:definition "Botanical variety rank."@en .
+biosyslit:rank_form a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "form"@en ; skos:notation "form" ; skos:definition "Botanical form rank."@en .
+
+# --- Specimen Type Status Enumeration ---
+
+biosyslit:TypeStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "BioSysLit Specimen Type Status Enumeration"@en ;
+    skos:definition "Wire values of biosyslit:typeStatus (dwc:typeStatus) on MaterialCitation and Specimen."@en .
+
+biosyslit:typestatus_holotype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "holotype"@en ; skos:notation "holotype" ; skos:definition "Single primary name-bearing specimen designated in the original description."@en .
+biosyslit:typestatus_paratype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "paratype"@en ; skos:notation "paratype" ; skos:definition "Additional specimen of the type series other than the holotype."@en .
+biosyslit:typestatus_lectotype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "lectotype"@en ; skos:notation "lectotype" ; skos:definition "Syntype subsequently designated as the sole name-bearing type."@en .
+biosyslit:typestatus_paralectotype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "paralectotype"@en ; skos:notation "paralectotype" ; skos:definition "Remaining specimen from a syntype series after lectotype designation."@en .
+biosyslit:typestatus_neotype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "neotype"@en ; skos:notation "neotype" ; skos:definition "Replacement name-bearing specimen designated when all original type material is lost."@en .
+biosyslit:typestatus_syntype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "syntype"@en ; skos:notation "syntype" ; skos:definition "One of multiple specimens collectively bearing the name when no holotype was fixed."@en .
+biosyslit:typestatus_allotype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "allotype"@en ; skos:notation "allotype" ; skos:definition "Paratype of opposite sex to the holotype."@en .
+biosyslit:typestatus_epitype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "epitype"@en ; skos:notation "epitype" ; skos:definition "Interpretative supplementary type specimen under ICN."@en .
+biosyslit:typestatus_isotype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "isotype"@en ; skos:notation "isotype" ; skos:definition "Duplicate specimen of the botanical holotype."@en .
+
+# --- Nomenclatural Status Enumeration ---
+
+biosyslit:NomenclaturalStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "BioSysLit Nomenclatural Status Enumeration"@en ;
+    skos:definition "Common Plazi/BLR nomenclatural act wire strings on biosyslit:status."@en .
+
+biosyslit:nom_sp_nov a biosyslit:NomenclaturalStatusEnumeration, skos:Concept ; skos:prefLabel "sp. nov."@en ; skos:notation "sp. nov." ; skos:definition "Species nova (new species description)."@en .
+biosyslit:nom_gen_nov a biosyslit:NomenclaturalStatusEnumeration, skos:Concept ; skos:prefLabel "gen. nov."@en ; skos:notation "gen. nov." ; skos:definition "Genus novum (new genus description)."@en .
+biosyslit:nom_comb_nov a biosyslit:NomenclaturalStatusEnumeration, skos:Concept ; skos:prefLabel "comb. nov."@en ; skos:notation "comb. nov." ; skos:definition "Combinatio nova (new taxonomic combination)."@en .
+biosyslit:nom_syn_nov a biosyslit:NomenclaturalStatusEnumeration, skos:Concept ; skos:prefLabel "syn. nov."@en ; skos:notation "syn. nov." ; skos:definition "Synonymum novum (newly established synonymy)."@en .
+biosyslit:nom_nom_nov a biosyslit:NomenclaturalStatusEnumeration, skos:Concept ; skos:prefLabel "nom. nov."@en ; skos:notation "nom. nov." ; skos:definition "Nomen novum (replacement name)."@en .
+biosyslit:nom_stat_nov a biosyslit:NomenclaturalStatusEnumeration, skos:Concept ; skos:prefLabel "stat. nov."@en ; skos:notation "stat. nov." ; skos:definition "Status novus (change in taxonomic rank)."@en .
+biosyslit:nom_subsp_nov a biosyslit:NomenclaturalStatusEnumeration, skos:Concept ; skos:prefLabel "subsp. nov."@en ; skos:notation "subsp. nov." ; skos:definition "Subspecies nova (new subspecies description)."@en .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — BioSysLit (BLR / Plazi / Zenodo biosyslit)
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating
+# verbatim BLR/Plazi biodiversity entities and Zenodo biosyslit exporter rows.
+
+biosyslit:PublicationShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:Publication ;
+    sh:closed false ;
+    rdfs:label "BioSysLit Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Biodiversity Literature Repository publication records and Zenodo biosyslit rows."@en ;
+    sh:property [ sh:path biosyslit:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:record_id ; sh:name "record_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:parent_id ; sh:name "parent_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:parent_doi ; sh:name "parent_doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:plaziDocId ; sh:name "plaziDocId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:created ; sh:name "created" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:updated ; sh:name "updated" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:publication_date ; sh:name "publication_date" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:resource_type_id ; sh:name "resource_type_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:resource_type_title ; sh:name "resource_type_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:is_published ; sh:name "is_published" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:access_status ; sh:name "access_status" ; sh:datatype xsd:string ; sh:in ( "open" "embargoed" "restricted" "closed" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:communities ; sh:name "communities" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:views ; sh:name "views" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:unique_views ; sh:name "unique_views" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:downloads ; sh:name "downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:unique_downloads ; sh:name "unique_downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:file_count ; sh:name "file_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:total_bytes ; sh:name "total_bytes" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:iiif_manifest ; sh:name "iiif_manifest" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:journal_title ; sh:name "journal_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:journal_year ; sh:name "journal_year" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:journal_volume ; sh:name "journal_volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:journal_issue ; sh:name "journal_issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:journal_pages ; sh:name "journal_pages" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:creators ; sh:name "creators" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:CreatorShape ] ;
+    sh:property [ sh:path biosyslit:files ; sh:name "files" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:FileEntryShape ] ;
+    sh:property [ sh:path biosyslit:treatments ; sh:name "treatments" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:TaxonomicTreatmentShape ] ;
+    sh:property [ sh:path biosyslit:figures ; sh:name "figures" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:FigureShape ] ;
+    sh:property [ sh:path biosyslit:creators_json ; sh:name "creators_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:subjects_json ; sh:name "subjects_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:identifiers_json ; sh:name "identifiers_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:related_identifiers_json ; sh:name "related_identifiers_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:rights_json ; sh:name "rights_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:additional_descriptions_json ; sh:name "additional_descriptions_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:references_json ; sh:name "references_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:custom_fields_json ; sh:name "custom_fields_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:files_json ; sh:name "files_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:pids_json ; sh:name "pids_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:extra_json ; sh:name "extra_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+biosyslit:TaxonomicTreatmentShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:TaxonomicTreatment ;
+    sh:closed false ;
+    rdfs:label "BioSysLit TaxonomicTreatment Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Plazi / SIBiLS / Zenodo biosyslit taxonomic treatment records."@en ;
+    sh:node biosyslit:PublicationShape ;
+    sh:property [ sh:path biosyslit:treatmentBankId ; sh:name "treatmentBankId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:gbifTaxonKey ; sh:name "gbifTaxonKey" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:boldId ; sh:name "boldId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:lsid ; sh:name "lsid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:kingdom ; sh:name "kingdom" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:phylum ; sh:name "phylum" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:class ; sh:name "class" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:order ; sh:name "order" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:family ; sh:name "family" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:genus ; sh:name "genus" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:subgenus ; sh:name "subgenus" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:species ; sh:name "species" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:subspecies ; sh:name "subspecies" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:scientificName ; sh:name "scientificName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:rank ; sh:name "rank" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:status ; sh:name "status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:authority ; sh:name "authority" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:vernacularName ; sh:name "vernacularName" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path biosyslit:holotype ;
+        sh:name "holotype" ;
+        sh:or ( [ sh:datatype xsd:boolean ] [ sh:datatype xsd:string ] )
+    ] ;
+    sh:property [ sh:path biosyslit:typeLocality ; sh:name "typeLocality" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:parentPublication ; sh:name "parentPublication" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:PublicationShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:taxonConcept ; sh:name "taxonConcept" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:TaxonConceptShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:taxonName ; sh:name "taxonName" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:TaxonNameShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:materialCitations ; sh:name "materialCitations" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:MaterialCitationShape ] ;
+    sh:property [ sh:path biosyslit:treatmentCitations ; sh:name "treatmentCitations" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:TreatmentCitationShape ] .
+
+biosyslit:TaxonConceptShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:TaxonConcept ;
+    sh:closed false ;
+    rdfs:label "BioSysLit TaxonConcept Shape"@en ;
+    rdfs:comment "Open SHACL shape validating circumscribed TaxonConcept nodes linked to GBIF/BOLD."@en ;
+    sh:property [ sh:path biosyslit:scientificName ; sh:name "scientificName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:rank ; sh:name "rank" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:status ; sh:name "status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:authority ; sh:name "authority" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:gbifTaxonKey ; sh:name "gbifTaxonKey" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:boldId ; sh:name "boldId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:taxonName ; sh:name "taxonName" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:TaxonNameShape ; sh:maxCount 1 ] .
+
+biosyslit:TaxonNameShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:TaxonName ;
+    sh:closed false ;
+    rdfs:label "BioSysLit TaxonName Shape"@en ;
+    rdfs:comment "Open SHACL shape validating structured Linnaean TaxonName objects."@en ;
+    sh:property [ sh:path biosyslit:kingdom ; sh:name "kingdom" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:phylum ; sh:name "phylum" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:class ; sh:name "class" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:order ; sh:name "order" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:family ; sh:name "family" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:genus ; sh:name "genus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:subgenus ; sh:name "subgenus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:species ; sh:name "species" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:subspecies ; sh:name "subspecies" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:scientificName ; sh:name "scientificName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:rank ; sh:name "rank" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:status ; sh:name "status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:authority ; sh:name "authority" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:lsid ; sh:name "lsid" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+biosyslit:MaterialCitationShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:MaterialCitation ;
+    sh:closed false ;
+    rdfs:label "BioSysLit MaterialCitation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Darwin Core specimen MaterialCitation occurrences inside treatments."@en ;
+    sh:property [ sh:path biosyslit:gbifOccurrenceId ; sh:name "gbifOccurrenceId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:typeStatus ; sh:name "typeStatus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path biosyslit:holotype ;
+        sh:name "holotype" ;
+        sh:or ( [ sh:datatype xsd:boolean ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path biosyslit:typeLocality ; sh:name "typeLocality" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:country ; sh:name "country" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:stateProvince ; sh:name "stateProvince" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path biosyslit:decimalLatitude ;
+        sh:name "decimalLatitude" ;
+        sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] ) ;
+        sh:minInclusive -90 ;
+        sh:maxInclusive 90 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path biosyslit:decimalLongitude ;
+        sh:name "decimalLongitude" ;
+        sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] ) ;
+        sh:minInclusive -180 ;
+        sh:maxInclusive 180 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path biosyslit:elevation ; sh:name "elevation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:eventDate ; sh:name "eventDate" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:recordedBy ; sh:name "recordedBy" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:institutionCode ; sh:name "institutionCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:collectionCode ; sh:name "collectionCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:catalogNumber ; sh:name "catalogNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:basisOfRecord ; sh:name "basisOfRecord" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:sex ; sh:name "sex" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:individualCount ; sh:name "individualCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:specimen ; sh:name "specimen" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:SpecimenShape ; sh:maxCount 1 ] .
+
+biosyslit:FigureShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:Figure ;
+    sh:closed false ;
+    rdfs:label "BioSysLit Figure Shape"@en ;
+    rdfs:comment "Open SHACL shape validating BLR Figure deposits with IIIF manifests and captions."@en ;
+    sh:node biosyslit:PublicationShape ;
+    sh:property [ sh:path biosyslit:caption ; sh:name "caption" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:parentPublication ; sh:name "parentPublication" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:PublicationShape ; sh:maxCount 1 ] .
+
+biosyslit:SpecimenShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:Specimen ;
+    sh:closed false ;
+    rdfs:label "BioSysLit Specimen Shape"@en ;
+    rdfs:comment "Open SHACL shape validating vouchered museum/herbarium Specimen records."@en ;
+    sh:property [ sh:path biosyslit:catalogNumber ; sh:name "catalogNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:collectionCode ; sh:name "collectionCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:institutionCode ; sh:name "institutionCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:basisOfRecord ; sh:name "basisOfRecord" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:typeStatus ; sh:name "typeStatus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path biosyslit:holotype ;
+        sh:name "holotype" ;
+        sh:or ( [ sh:datatype xsd:boolean ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path biosyslit:boldId ; sh:name "boldId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:gbifOccurrenceId ; sh:name "gbifOccurrenceId" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+biosyslit:TreatmentCitationShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:TreatmentCitation ;
+    sh:closed false ;
+    rdfs:label "BioSysLit TreatmentCitation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nomenclatural and bibliographic TreatmentCitation links."@en ;
+    sh:property [ sh:path biosyslit:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:treatmentBankId ; sh:name "treatmentBankId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:scientificName ; sh:name "scientificName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:authority ; sh:name "authority" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:citation_text ; sh:name "citation_text" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+biosyslit:CreatorShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:Creator ;
+    sh:closed false ;
+    rdfs:label "BioSysLit Creator Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested creator objects."@en ;
+    sh:property [ sh:path biosyslit:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:givenName ; sh:name "givenName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:familyName ; sh:name "familyName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:affiliation ; sh:name "affiliation" ; sh:datatype xsd:string ] .
+
+biosyslit:FileEntryShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:FileEntry ;
+    sh:closed false ;
+    rdfs:label "BioSysLit FileEntry Shape"@en ;
+    rdfs:comment "Open SHACL shape validating attached file descriptors."@en ;
+    sh:property [ sh:path biosyslit:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:checksum ; sh:name "checksum" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:mimetype ; sh:name "mimetype" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+biosyslit:DeletedRecordShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:DeletedRecord ;
+    sh:closed false ;
+    rdfs:label "BioSysLit DeletedRecord Shape"@en ;
+    rdfs:comment "Open SHACL shape validating biosyslit_deleted tombstone rows."@en ;
+    sh:property [ sh:path biosyslit:record_id ; sh:name "record_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:parent_id ; sh:name "parent_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:parent_doi ; sh:name "parent_doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:removal_note ; sh:name "removal_note" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:removal_reason ; sh:name "removal_reason" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:removal_date ; sh:name "removal_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:citation_text ; sh:name "citation_text" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

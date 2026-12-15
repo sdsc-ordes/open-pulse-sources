@@ -1,0 +1,425 @@
+@prefix orkg: <https://openpulse.science/ontology/platforms/orkg#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Open Research Knowledge Graph (ORKG REST v2 & RDF)
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating
+# verbatim ORKG REST API v2 JSON payloads and RDF graph resources.
+
+orkg:ResourceShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Resource ;
+    sh:closed false ;
+    rdfs:label "ORKG Resource Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /api/resources/{id} payloads and embedded resource summaries."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:classes ; sh:name "classes" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:shared ; sh:name "shared" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:featured ; sh:name "featured" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:verified ; sh:name "verified" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path orkg:visibility ;
+        sh:name "visibility" ;
+        sh:datatype xsd:string ;
+        sh:in ( "DEFAULT" "FEATURED" "UNLISTED" "DELETED" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path orkg:unlisted ; sh:name "unlisted" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:unlisted_by ; sh:name "unlisted_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:modifiable ; sh:name "modifiable" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path orkg:created_at ;
+        sh:name "created_at" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path orkg:created_by ; sh:name "created_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:observatory_id ; sh:name "observatory_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:organization_id ; sh:name "organization_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path orkg:extraction_method ;
+        sh:name "extraction_method" ;
+        sh:datatype xsd:string ;
+        sh:in ( "UNKNOWN" "MANUAL" "AUTOMATIC" ) ;
+        sh:maxCount 1
+    ] .
+
+orkg:PredicateShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Predicate ;
+    sh:closed false ;
+    rdfs:label "ORKG Predicate Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/predicates/{id} payloads."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:modifiable ; sh:name "modifiable" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_by ; sh:name "created_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:extraction_method ; sh:name "extraction_method" ; sh:datatype xsd:string ; sh:in ( "UNKNOWN" "MANUAL" "AUTOMATIC" ) ; sh:maxCount 1 ] .
+
+orkg:LiteralShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Literal ;
+    sh:closed false ;
+    rdfs:label "ORKG Literal Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/literals/{id} payloads."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:datatype ; sh:name "datatype" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:modifiable ; sh:name "modifiable" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_by ; sh:name "created_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orkg:OrkgClassShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:OrkgClass ;
+    sh:closed false ;
+    rdfs:label "ORKG Class Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/classes/{id} payloads."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:uri ; sh:name "uri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:modifiable ; sh:name "modifiable" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_by ; sh:name "created_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:extraction_method ; sh:name "extraction_method" ; sh:datatype xsd:string ; sh:in ( "UNKNOWN" "MANUAL" "AUTOMATIC" ) ; sh:maxCount 1 ] .
+
+orkg:StatementShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Statement ;
+    sh:closed false ;
+    rdfs:label "ORKG Statement Shape"@en ;
+    rdfs:comment "Open SHACL shape validating reified GET /api/statements/{id} triple objects."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path orkg:subject ;
+        sh:name "subject" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node orkg:ResourceShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:predicate ;
+        sh:name "predicate" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node orkg:PredicateShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:object ;
+        sh:name "object" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:or (
+            [ sh:node orkg:ResourceShape ]
+            [ sh:node orkg:LiteralShape ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path orkg:index ; sh:name "index" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:modifiable ; sh:name "modifiable" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_by ; sh:name "created_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:extraction_method ; sh:name "extraction_method" ; sh:datatype xsd:string ; sh:in ( "UNKNOWN" "MANUAL" "AUTOMATIC" ) ; sh:maxCount 1 ] .
+
+orkg:PaperShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Paper ;
+    sh:closed false ;
+    rdfs:label "ORKG Paper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /api/papers/{id} payloads."@en ;
+    sh:node orkg:ResourceShape ;
+    sh:property [ sh:path orkg:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:titles ; sh:name "titles" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:doi ; sh:name "doi" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:published_month ; sh:name "published_month" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 12 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:published_year ; sh:name "published_year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path orkg:published_in ;
+        sh:name "published_in" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:VenueShape ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path orkg:authors ; sh:name "authors" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:AuthorShape ] ;
+    sh:property [ sh:path orkg:publication_info ; sh:name "publication_info" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:PublicationInfoShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:identifiers ; sh:name "identifiers" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:IdentifierMapShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:research_fields ; sh:name "research_fields" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:ResearchFieldShape ] ;
+    sh:property [ sh:path orkg:contributions ; sh:name "contributions" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:ContributionShape ] ;
+    sh:property [ sh:path orkg:statements ; sh:name "statements" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:StatementShape ] ;
+    sh:property [ sh:path orkg:sdgs ; sh:name "sdgs" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:SustainableDevelopmentGoalShape ] .
+
+orkg:ContributionShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Contribution ;
+    sh:closed false ;
+    rdfs:label "ORKG Contribution Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG Contribution resources and references."@en ;
+    sh:node orkg:ResourceShape ;
+    sh:property [ sh:path orkg:statements ; sh:name "statements" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:StatementShape ] .
+
+orkg:ComparisonShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Comparison ;
+    sh:closed false ;
+    rdfs:label "ORKG Comparison Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/comparisons/{id} payloads."@en ;
+    sh:node orkg:ResourceShape ;
+    sh:property [ sh:path orkg:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:doi ; sh:name "doi" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:is_anonymized ; sh:name "is_anonymized" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:references ; sh:name "references" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:authors ; sh:name "authors" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:AuthorShape ] ;
+    sh:property [ sh:path orkg:publication_info ; sh:name "publication_info" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:PublicationInfoShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:identifiers ; sh:name "identifiers" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:IdentifierMapShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:research_fields ; sh:name "research_fields" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:ResearchFieldShape ] ;
+    sh:property [ sh:path orkg:contributions ; sh:name "contributions" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:ContributionShape ] ;
+    sh:property [ sh:path orkg:visualizations ; sh:name "visualizations" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:VisualizationShape ] ;
+    sh:property [ sh:path orkg:sdgs ; sh:name "sdgs" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:SustainableDevelopmentGoalShape ] ;
+    sh:property [ sh:path orkg:versions ; sh:name "versions" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+orkg:ReviewShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Review ;
+    sh:closed false ;
+    rdfs:label "ORKG Review Shape"@en ;
+    rdfs:comment "Open SHACL shape validating published ORKG Review resources."@en ;
+    sh:node orkg:ResourceShape ;
+    sh:property [ sh:path orkg:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:references ; sh:name "references" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:authors ; sh:name "authors" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:AuthorShape ] ;
+    sh:property [ sh:path orkg:publication_info ; sh:name "publication_info" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:PublicationInfoShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:identifiers ; sh:name "identifiers" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:IdentifierMapShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:research_fields ; sh:name "research_fields" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:ResearchFieldShape ] ;
+    sh:property [ sh:path orkg:sections ; sh:name "sections" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:SectionShape ] ;
+    sh:property [ sh:path orkg:sdgs ; sh:name "sdgs" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:SustainableDevelopmentGoalShape ] ;
+    sh:property [ sh:path orkg:versions ; sh:name "versions" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path orkg:acknowledged ; sh:name "acknowledged" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+orkg:SmartReviewShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:SmartReview ;
+    sh:closed false ;
+    rdfs:label "ORKG SmartReview Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/smart-reviews/{id} payloads."@en ;
+    sh:node orkg:ReviewShape .
+
+orkg:LiteratureListShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:LiteratureList ;
+    sh:closed false ;
+    rdfs:label "ORKG LiteratureList Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/literature-lists/{id} payloads."@en ;
+    sh:node orkg:ResourceShape ;
+    sh:property [ sh:path orkg:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:authors ; sh:name "authors" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:AuthorShape ] ;
+    sh:property [ sh:path orkg:publication_info ; sh:name "publication_info" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:PublicationInfoShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:identifiers ; sh:name "identifiers" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:IdentifierMapShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:research_fields ; sh:name "research_fields" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:ResearchFieldShape ] ;
+    sh:property [ sh:path orkg:sections ; sh:name "sections" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:SectionShape ] ;
+    sh:property [ sh:path orkg:sdgs ; sh:name "sdgs" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:SustainableDevelopmentGoalShape ] ;
+    sh:property [ sh:path orkg:versions ; sh:name "versions" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path orkg:acknowledged ; sh:name "acknowledged" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+orkg:VisualizationShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Visualization ;
+    sh:closed false ;
+    rdfs:label "ORKG Visualization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/visualizations/{id} payloads."@en ;
+    sh:node orkg:ResourceShape ;
+    sh:property [ sh:path orkg:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:authors ; sh:name "authors" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:AuthorShape ] .
+
+orkg:TemplateShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Template ;
+    sh:closed false ;
+    rdfs:label "ORKG Template Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/templates/{id} NodeShape templates."@en ;
+    sh:node orkg:ResourceShape ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:formatted_label ; sh:name "formatted_label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:is_closed ; sh:name "is_closed" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:target_class ; sh:name "target_class" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:OrkgClassShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:research_fields ; sh:name "research_fields" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:ResearchFieldShape ] ;
+    sh:property [ sh:path orkg:properties ; sh:name "properties" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+orkg:ResearchFieldShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:ResearchField ;
+    sh:closed false ;
+    rdfs:label "ORKG ResearchField Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG ResearchField taxonomy nodes and references."@en ;
+    sh:node orkg:ResourceShape .
+
+orkg:ProblemShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Problem ;
+    sh:closed false ;
+    rdfs:label "ORKG Problem Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG research Problem nodes."@en ;
+    sh:node orkg:ResourceShape .
+
+orkg:ObservatoryShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Observatory ;
+    sh:closed false ;
+    rdfs:label "ORKG Observatory Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/observatories/{id} payloads."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:display_id ; sh:name "display_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:organization_ids ; sh:name "organization_ids" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:research_field ; sh:name "research_field" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:ResearchFieldShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:sdgs ; sh:name "sdgs" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:SustainableDevelopmentGoalShape ] .
+
+orkg:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Organization ;
+    sh:closed false ;
+    rdfs:label "ORKG Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/organizations/{id} payloads."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:display_id ; sh:name "display_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:logo_id ; sh:name "logo_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:type ; sh:name "type" ; sh:datatype xsd:string ; sh:in ( "GENERAL" "EVENT" "CONFERENCE" "JOURNAL" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:created_by ; sh:name "created_by" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orkg:AuthorShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Author ;
+    sh:closed false ;
+    rdfs:label "ORKG Author Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested authors[] objects on Paper, Comparison, SmartReview, and LiteratureList."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:identifiers ; sh:name "identifiers" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:IdentifierMapShape ; sh:maxCount 1 ] .
+
+orkg:PublicationInfoShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:PublicationInfo ;
+    sh:closed false ;
+    rdfs:label "ORKG PublicationInfo Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested publication_info objects."@en ;
+    sh:property [ sh:path orkg:published_month ; sh:name "published_month" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 12 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:published_year ; sh:name "published_year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path orkg:published_in ;
+        sh:name "published_in" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node orkg:VenueShape ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path orkg:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orkg:IdentifierMapShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:IdentifierMap ;
+    sh:closed false ;
+    rdfs:label "ORKG IdentifierMap Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested identifiers maps on Paper, Comparison, and Author."@en ;
+    sh:property [ sh:path orkg:doi ; sh:name "doi" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:orcid ; sh:name "orcid" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:wikidata ; sh:name "wikidata" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:arxiv ; sh:name "arxiv" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:pubmed ; sh:name "pubmed" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:isbn ; sh:name "isbn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path orkg:issn ; sh:name "issn" ; sh:datatype xsd:string ] .
+
+orkg:SustainableDevelopmentGoalShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:SustainableDevelopmentGoal ;
+    sh:closed false ;
+    rdfs:label "ORKG SustainableDevelopmentGoal Shape"@en ;
+    rdfs:comment "Open SHACL shape validating sdgs[] references ({id, label})."@en ;
+    sh:property [ sh:path orkg:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+orkg:DatasetShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Dataset ;
+    sh:closed false ;
+    rdfs:label "ORKG Dataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG Dataset resources."@en ;
+    sh:node orkg:ResourceShape .
+
+orkg:BenchmarkDatasetShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:BenchmarkDataset ;
+    sh:closed false ;
+    rdfs:label "ORKG BenchmarkDataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG BENCHMARK_DATASET resources."@en ;
+    sh:node orkg:DatasetShape .
+
+orkg:MethodShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Method ;
+    sh:closed false ;
+    rdfs:label "ORKG Method Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG Method resources."@en ;
+    sh:node orkg:ResourceShape .
+
+orkg:ModelShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Model ;
+    sh:closed false ;
+    rdfs:label "ORKG Model Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG Model resources."@en ;
+    sh:node orkg:ResourceShape .
+
+orkg:MetricShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Metric ;
+    sh:closed false ;
+    rdfs:label "ORKG Metric Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG Metric resources."@en ;
+    sh:node orkg:ResourceShape .
+
+orkg:SoftwareShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Software ;
+    sh:closed false ;
+    rdfs:label "ORKG Software Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG Software resources."@en ;
+    sh:node orkg:ResourceShape .
+
+orkg:VenueShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Venue ;
+    sh:closed false ;
+    rdfs:label "ORKG Venue Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG Venue resources ({id, label})."@en ;
+    sh:node orkg:ResourceShape .
+
+orkg:SectionShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Section ;
+    sh:closed false ;
+    rdfs:label "ORKG Section Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ORKG rhetorical and content Section resources."@en ;
+    sh:node orkg:ResourceShape ;
+    sh:property [ sh:path orkg:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path orkg:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

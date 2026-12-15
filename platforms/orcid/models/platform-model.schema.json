@@ -1,0 +1,1962 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/orcid/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - ORCID Public API v3.0",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/orcid#.",
+  "x-platform": "orcid",
+  "x-ontology-prefix": "orcid",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/orcid#",
+  "$defs": {
+    "AffiliationTypeEnumeration": {
+      "type": "string",
+      "title": "ORCID Affiliation Type Enumeration",
+      "description": "The seven affiliation categories supported by ORCID v3.0 activities.",
+      "enum": [
+        "distinction",
+        "education",
+        "employment",
+        "invited-position",
+        "membership",
+        "qualification",
+        "service"
+      ]
+    },
+    "DisambiguationSourceEnumeration": {
+      "type": "string",
+      "title": "ORCID Organization Disambiguation Source Enumeration",
+      "description": "Wire values of orcid:disambiguation-source identifying the external organization authority.",
+      "enum": [
+        "FUNDREF",
+        "GRID",
+        "LEI",
+        "RINGGOLD",
+        "ROR"
+      ]
+    },
+    "ExternalIdRelationshipEnumeration": {
+      "type": "string",
+      "title": "ORCID External Identifier Relationship Enumeration",
+      "description": "Wire values of orcid:external-id-relationship relating an identifier to the item.",
+      "enum": [
+        "funded-by",
+        "part-of",
+        "self",
+        "version-of"
+      ]
+    },
+    "ExternalIdSchemeEnumeration": {
+      "type": "string",
+      "title": "ORCID External Identifier Type Enumeration",
+      "description": "Common wire values of orcid:external-id-type across ORCID person profiles and work/funding summaries.",
+      "enum": [
+        "ResearcherID",
+        "Scopus Author ID",
+        "arxiv",
+        "doi",
+        "eid",
+        "isbn",
+        "isni",
+        "issn",
+        "pmid",
+        "swhid"
+      ]
+    },
+    "FundingTypeEnumeration": {
+      "type": "string",
+      "title": "ORCID Funding Type Enumeration",
+      "description": "Wire values of orcid:type on ORCID v3.0 FundingSummary records.",
+      "enum": [
+        "award",
+        "contract",
+        "grant",
+        "salary-award"
+      ]
+    },
+    "VisibilityEnumeration": {
+      "type": "string",
+      "title": "ORCID Item Visibility Enumeration",
+      "description": "Wire values of orcid:visibility on ORCID v3.0 profile items and activity summaries.",
+      "enum": [
+        "limited",
+        "private",
+        "public",
+        "registered-only"
+      ]
+    },
+    "WorkTypeEnumeration": {
+      "type": "string",
+      "title": "ORCID Work Type Enumeration",
+      "description": "Wire values of orcid:type / orcid:work-type on ORCID v3.0 WorkSummary records.",
+      "enum": [
+        "book",
+        "book-chapter",
+        "conference-paper",
+        "conference-poster",
+        "data-set",
+        "dissertation",
+        "dissertation-thesis",
+        "journal-article",
+        "lecture-speech",
+        "other",
+        "patent",
+        "preprint",
+        "report",
+        "review",
+        "software",
+        "standard-and-policy",
+        "working-paper"
+      ]
+    },
+    "ActivitiesSummary": {
+      "type": "object",
+      "title": "ORCID Activities Summary",
+      "additionalProperties": true,
+      "properties": {
+        "distinctions": {
+          "$ref": "#/$defs/AffiliationsSection",
+          "description": "Distinctions AffiliationsSection under activities-summary.distinctions."
+        },
+        "educations": {
+          "$ref": "#/$defs/AffiliationsSection",
+          "description": "Educations AffiliationsSection under activities-summary.educations."
+        },
+        "employments": {
+          "$ref": "#/$defs/AffiliationsSection",
+          "description": "Employments AffiliationsSection under activities-summary.employments."
+        },
+        "fundings": {
+          "$ref": "#/$defs/FundingsSection",
+          "description": "FundingsSection under activities-summary.fundings."
+        },
+        "invited-positions": {
+          "$ref": "#/$defs/AffiliationsSection",
+          "description": "Invited positions AffiliationsSection under activities-summary.invited-positions."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "memberships": {
+          "$ref": "#/$defs/AffiliationsSection",
+          "description": "Society memberships AffiliationsSection under activities-summary.memberships."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "peer-reviews": {
+          "$ref": "#/$defs/PeerReviewsSection",
+          "description": "PeerReviewsSection under activities-summary.peer-reviews."
+        },
+        "qualifications": {
+          "$ref": "#/$defs/AffiliationsSection",
+          "description": "Qualifications AffiliationsSection under activities-summary.qualifications."
+        },
+        "research-resources": {
+          "$ref": "#/$defs/ResearchResourcesSection",
+          "description": "ResearchResourcesSection under activities-summary.research-resources."
+        },
+        "services": {
+          "$ref": "#/$defs/AffiliationsSection",
+          "description": "Professional services AffiliationsSection under activities-summary.services."
+        },
+        "works": {
+          "$ref": "#/$defs/WorksSection",
+          "description": "WorksSection under activities-summary.works."
+        }
+      },
+      "description": "Aggregated activities container returned by GET /v3.0/{orcid}/activities and record.activities-summary."
+    },
+    "Address": {
+      "type": "object",
+      "title": "ORCID Person Address Entry",
+      "additionalProperties": true,
+      "properties": {
+        "country": {
+          "description": "ISO 3166-1 alpha-2 country code: wrapped as StringValue on person Address and WorkSummary, or plain two-letter string on OrganizationAddress."
+        },
+        "created-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the assertion was created."
+        },
+        "display-index": {
+          "description": "User-ordered display priority index (emitted as integer on person items and string on activity summaries in ORCID v3.0 JSON)."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "put-code": {
+          "description": "Record-scoped numeric identifier of an individual ORCID profile item or activity summary."
+        },
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "Assertion provenance Source block identifying the client or ORCID user who wrote the item."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "limited",
+            "private",
+            "registered-only"
+          ],
+          "description": "ORCID item-level privacy tier ('public', 'limited', 'private', 'registered-only')."
+        }
+      },
+      "description": "Country residence entry inside person.addresses.address[]."
+    },
+    "Addresses": {
+      "type": "object",
+      "title": "ORCID Addresses Section",
+      "additionalProperties": true,
+      "properties": {
+        "address": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Address"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Address"
+              }
+            }
+          ],
+          "description": "Address entries inside person.addresses.address[] (orcid:Address) or geographic address object on organization.address (orcid:OrganizationAddress)."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        }
+      },
+      "description": "Container object returned by GET /v3.0/{orcid}/address and person.addresses."
+    },
+    "AffiliationGroup": {
+      "type": "object",
+      "title": "ORCID Affiliation Group",
+      "additionalProperties": true,
+      "properties": {
+        "external-ids": {
+          "$ref": "#/$defs/ExternalIdentifiers",
+          "description": "ExternalIdentifiers container on affiliation groups/summaries, funding groups/summaries, and work groups/summaries."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "summaries": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AffiliationSummaryWrapper"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AffiliationSummaryWrapper"
+              }
+            }
+          ],
+          "description": "Array of AffiliationSummaryWrapper items inside an AffiliationGroup."
+        }
+      },
+      "description": "Deduplicated affiliation group inside affiliation-group[] containing external-ids and summaries[]."
+    },
+    "AffiliationSummary": {
+      "type": "object",
+      "title": "ORCID Affiliation Summary",
+      "additionalProperties": true,
+      "properties": {
+        "created-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the assertion was created."
+        },
+        "department-name": {
+          "type": "string",
+          "description": "Department, faculty, or laboratory name within the organization on an AffiliationSummary."
+        },
+        "display-index": {
+          "description": "User-ordered display priority index (emitted as integer on person items and string on activity summaries in ORCID v3.0 JSON)."
+        },
+        "end-date": {
+          "$ref": "#/$defs/FuzzyDate",
+          "description": "FuzzyDate end date of an affiliation, funding, or research resource (null when ongoing)."
+        },
+        "external-ids": {
+          "$ref": "#/$defs/ExternalIdentifiers",
+          "description": "ExternalIdentifiers container on affiliation groups/summaries, funding groups/summaries, and work groups/summaries."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "organization": {
+          "$ref": "#/$defs/Organization",
+          "description": "Affiliated or funding Organization block on an AffiliationSummary or FundingSummary."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "put-code": {
+          "description": "Record-scoped numeric identifier of an individual ORCID profile item or activity summary."
+        },
+        "role-title": {
+          "type": "string",
+          "description": "Position title on Employment/InvitedPosition/Membership/Service (maps to org:role) or degree/certificate title on Education/Qualification (maps to pulse:qualification / org:role)."
+        },
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "Assertion provenance Source block identifying the client or ORCID user who wrote the item."
+        },
+        "start-date": {
+          "$ref": "#/$defs/FuzzyDate",
+          "description": "FuzzyDate start date of an affiliation, funding, or research resource. | TRAP: ORCID accepts unvalidated calendar days (e.g. 1930-02-29 on Josiah Carberry's live record 0000-0002-1825-0097); clamp overflowing days to calendar.monthrange(year, month)[1] when projecting to xsd:date."
+        },
+        "url": {
+          "$ref": "#/$defs/StringValue",
+          "description": "StringValue URL wrapper on ResearcherUrl, AffiliationSummary, FundingSummary, and WorkSummary."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "limited",
+            "private",
+            "registered-only"
+          ],
+          "description": "ORCID item-level privacy tier ('public', 'limited', 'private', 'registered-only')."
+        }
+      },
+      "description": "Abstract superclass of all seven ORCID v3.0 affiliation summary payloads linking a researcher to an organization with role, department, and date span."
+    },
+    "AffiliationSummaryWrapper": {
+      "type": "object",
+      "title": "ORCID Affiliation Summary Wrapper",
+      "additionalProperties": true,
+      "properties": {
+        "distinction-summary": {
+          "$ref": "#/$defs/DistinctionSummary",
+          "description": "DistinctionSummary object inside an AffiliationSummaryWrapper."
+        },
+        "education-summary": {
+          "$ref": "#/$defs/EducationSummary",
+          "description": "EducationSummary object inside an AffiliationSummaryWrapper."
+        },
+        "employment-summary": {
+          "$ref": "#/$defs/EmploymentSummary",
+          "description": "EmploymentSummary object inside an AffiliationSummaryWrapper."
+        },
+        "invited-position-summary": {
+          "$ref": "#/$defs/InvitedPositionSummary",
+          "description": "InvitedPositionSummary object inside an AffiliationSummaryWrapper."
+        },
+        "membership-summary": {
+          "$ref": "#/$defs/MembershipSummary",
+          "description": "MembershipSummary object inside an AffiliationSummaryWrapper."
+        },
+        "qualification-summary": {
+          "$ref": "#/$defs/QualificationSummary",
+          "description": "QualificationSummary object inside an AffiliationSummaryWrapper."
+        },
+        "service-summary": {
+          "$ref": "#/$defs/ServiceSummary",
+          "description": "ServiceSummary object inside an AffiliationSummaryWrapper."
+        }
+      },
+      "description": "Single-key wrapper element inside affiliation-group[].summaries[] holding employment-summary, education-summary, or one of the five sibling affiliation summaries."
+    },
+    "AffiliationsSection": {
+      "type": "object",
+      "title": "ORCID Affiliations Section",
+      "additionalProperties": true,
+      "properties": {
+        "affiliation-group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AffiliationGroup"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AffiliationGroup"
+              }
+            }
+          ],
+          "description": "Array of AffiliationGroup objects inside an AffiliationsSection."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        }
+      },
+      "description": "Section wrapper returned by GET /v3.0/{orcid}/{employments|educations|qualifications|invited-positions|distinctions|memberships|services} containing affiliation-group[]."
+    },
+    "Amount": {
+      "type": "object",
+      "title": "ORCID Monetary Amount",
+      "additionalProperties": true,
+      "properties": {
+        "currency-code": {
+          "type": "string",
+          "description": "ISO 4217 3-letter currency code (e.g. 'CHF', 'EUR', 'USD') on Amount."
+        },
+        "value": {
+          "type": "string",
+          "description": "Wrapped primitive value inside ORCID v3.0 JSON wrapper objects: xsd:string on StringValue/TranslatedTitle/Amount, or Unix epoch milliseconds (xsd:integer) on EpochTimestamp."
+        }
+      },
+      "description": "Monetary award amount pairing string value and ISO 4217 currency-code on a Funding record."
+    },
+    "Biography": {
+      "type": "object",
+      "title": "ORCID Biography",
+      "additionalProperties": true,
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "Text payload on Biography, OtherName, and Keyword items."
+        },
+        "created-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the assertion was created."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "limited",
+            "private",
+            "registered-only"
+          ],
+          "description": "ORCID item-level privacy tier ('public', 'limited', 'private', 'registered-only')."
+        }
+      },
+      "description": "Biography text block returned under person.biography."
+    },
+    "ContributorAttributes": {
+      "type": "object",
+      "title": "ORCID Contributor Attributes",
+      "additionalProperties": true,
+      "properties": {
+        "contributor-role": {
+          "type": "string",
+          "description": "Role played by a WorkContributor (e.g. 'author', 'assignee', 'editor', 'chair-or-translator', or CRediT role URI)."
+        },
+        "contributor-sequence": {
+          "type": "string",
+          "description": "Ordering tier of a WorkContributor ('first' or 'additional')."
+        }
+      },
+      "description": "Role and sequence metadata (contributor-sequence, contributor-role) on a WorkContributor."
+    },
+    "DisambiguatedOrganization": {
+      "type": "object",
+      "title": "ORCID Disambiguated Organization",
+      "additionalProperties": true,
+      "properties": {
+        "disambiguated-organization-identifier": {
+          "type": "string",
+          "description": "External organization identifier value (e.g. 'https://ror.org/02s376052', 'grid.5333.6', Ringgold numeric ID '5468', or FundRef URI). | TRAP: Only project directly to pulse:ror when disambiguation-source is 'ROR' (normalizing bare 9-char IDs to https://ror.org/<id>); RINGGOLD, GRID, and FUNDREF IDs must map via pulse:ExternalIdentifier or be resolved through ROR."
+        },
+        "disambiguation-source": {
+          "type": "string",
+          "description": "Authority registry of disambiguated-organization-identifier ('ROR', 'RINGGOLD', 'GRID', 'FUNDREF', 'LEI')."
+        }
+      },
+      "description": "Registry-resolved organization identifier block (disambiguated-organization-identifier and disambiguation-source such as ROR, RINGGOLD, GRID, or FUNDREF)."
+    },
+    "DistinctionSummary": {
+      "type": "object",
+      "title": "ORCID Distinction Summary",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Honor, award, or distinction affiliation summary returned under distinction-summary."
+    },
+    "EducationSummary": {
+      "type": "object",
+      "title": "ORCID Education Summary",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Education affiliation summary returned under education-summary."
+    },
+    "Email": {
+      "type": "object",
+      "title": "ORCID Email Entry",
+      "additionalProperties": true,
+      "properties": {
+        "created-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the assertion was created."
+        },
+        "email": {
+          "type": "string",
+          "description": "Array of Email objects under Emails, literal email address string inside an Email object, or array of public email strings on ExpandedSearchHit."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "primary": {
+          "type": "boolean",
+          "description": "Whether an individual Email entry is the researcher's primary address."
+        },
+        "put-code": {
+          "description": "Record-scoped numeric identifier of an individual ORCID profile item or activity summary."
+        },
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "Assertion provenance Source block identifying the client or ORCID user who wrote the item."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "Whether an individual Email entry has been verified by ORCID."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "limited",
+            "private",
+            "registered-only"
+          ],
+          "description": "ORCID item-level privacy tier ('public', 'limited', 'private', 'registered-only')."
+        }
+      },
+      "description": "Email address record with visibility, primary, and verified flags inside emails.email[]."
+    },
+    "Emails": {
+      "type": "object",
+      "title": "ORCID Emails Section",
+      "additionalProperties": true,
+      "properties": {
+        "email": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Email"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Email"
+              }
+            }
+          ],
+          "description": "Array of Email objects under Emails, literal email address string inside an Email object, or array of public email strings on ExpandedSearchHit."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        }
+      },
+      "description": "Container object returned by GET /v3.0/{orcid}/email and person.emails."
+    },
+    "EmploymentSummary": {
+      "type": "object",
+      "title": "ORCID Employment Summary",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Employment affiliation summary returned under employment-summary."
+    },
+    "EpochTimestamp": {
+      "type": "object",
+      "title": "ORCID Epoch Millisecond Timestamp",
+      "additionalProperties": true,
+      "properties": {
+        "value": {
+          "type": "integer",
+          "description": "Wrapped primitive value inside ORCID v3.0 JSON wrapper objects: xsd:string on StringValue/TranslatedTitle/Amount, or Unix epoch milliseconds (xsd:integer) on EpochTimestamp."
+        }
+      },
+      "description": "ORCID v3.0 JSON timestamp wrapper carrying Unix epoch milliseconds (integer) in its 'value' key (created-date, last-modified-date, submission-date)."
+    },
+    "ExpandedSearchHit": {
+      "type": "object",
+      "title": "ORCID Expanded Search Hit",
+      "additionalProperties": true,
+      "properties": {
+        "credit-name": {
+          "type": "string",
+          "description": "Published/display credit name StringValue wrapper on PersonName and WorkContributor (or literal string on ExpandedSearchHit)."
+        },
+        "email": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Array of Email objects under Emails, literal email address string inside an Email object, or array of public email strings on ExpandedSearchHit."
+        },
+        "family-names": {
+          "type": "string",
+          "description": "Family name string returned on an ExpandedSearchHit (note plural 'family-names' in expanded-search vs singular 'family-name' on PersonName)."
+        },
+        "given-names": {
+          "type": "string",
+          "description": "Given/first names StringValue wrapper on PersonName (or literal string on ExpandedSearchHit)."
+        },
+        "institution-name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Array of current and past affiliated organization name strings on an ExpandedSearchHit."
+        },
+        "orcid-id": {
+          "type": "string",
+          "description": "Bare 19-character ORCID identifier string on an ExpandedSearchHit."
+        },
+        "other-name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Array of OtherName entries under other-names (or array of alternate name strings on ExpandedSearchHit)."
+        }
+      },
+      "description": "Flattened person summary item inside expanded-search expanded-result[] (orcid-id, given-names, family-names, credit-name, other-name, email, institution-name)."
+    },
+    "ExpandedSearchResponse": {
+      "type": "object",
+      "title": "ORCID Expanded Search Response",
+      "additionalProperties": true,
+      "properties": {
+        "expanded-result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExpandedSearchHit"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ExpandedSearchHit"
+              }
+            }
+          ],
+          "description": "Array of ExpandedSearchHit items returned by GET /v3.0/expanded-search/."
+        },
+        "num-found": {
+          "type": "integer",
+          "description": "Total hit count returned by GET /v3.0/expanded-search/."
+        }
+      },
+      "description": "Search result envelope returned by GET /v3.0/expanded-search/ (num-found, expanded-result[])."
+    },
+    "ExternalIdentifier": {
+      "type": "object",
+      "title": "ORCID External Identifier",
+      "additionalProperties": true,
+      "properties": {
+        "created-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the assertion was created."
+        },
+        "display-index": {
+          "description": "User-ordered display priority index (emitted as integer on person items and string on activity summaries in ORCID v3.0 JSON)."
+        },
+        "external-id-normalized": {
+          "$ref": "#/$defs/StringValue",
+          "description": "ORCID-normalized identifier value wrapper (e.g. lowercased bare DOI)."
+        },
+        "external-id-normalized-error": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Error descriptor when ORCID could not normalize an external-id-value (nullable)."
+        },
+        "external-id-relationship": {
+          "type": "string",
+          "enum": [
+            "self",
+            "part-of",
+            "version-of",
+            "funded-by"
+          ],
+          "description": "Relationship of the identifier to the item ('self', 'part-of', 'version-of', 'funded-by'). | TRAP: Only 'self' identifiers on WorkSummary identify the work itself (e.g. pulse:doi); 'part-of' frequently carries the journal ISSN or book ISBN and MUST NOT be promoted to the work's own DOI!"
+        },
+        "external-id-type": {
+          "type": "string",
+          "description": "Identifier scheme code on an ExternalIdentifier (e.g. 'doi', 'arxiv', 'isbn', 'issn', 'pmid', 'eid', 'Scopus Author ID', 'ResearcherID', 'grant_number')."
+        },
+        "external-id-url": {
+          "$ref": "#/$defs/StringValue",
+          "description": "Resolved landing-page URL StringValue wrapper for an ExternalIdentifier."
+        },
+        "external-id-value": {
+          "type": "string",
+          "description": "Raw identifier string value on an ExternalIdentifier."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "put-code": {
+          "description": "Record-scoped numeric identifier of an individual ORCID profile item or activity summary."
+        },
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "Assertion provenance Source block identifying the client or ORCID user who wrote the item."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "limited",
+            "private",
+            "registered-only"
+          ],
+          "description": "ORCID item-level privacy tier ('public', 'limited', 'private', 'registered-only')."
+        }
+      },
+      "description": "External persistent identifier assertion (external-id-type, external-id-value, external-id-url, external-id-relationship) on a person or activity."
+    },
+    "ExternalIdentifiers": {
+      "type": "object",
+      "title": "ORCID External Identifiers Container",
+      "additionalProperties": true,
+      "properties": {
+        "external-id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExternalIdentifier"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ExternalIdentifier"
+              }
+            }
+          ],
+          "description": "Activity-level ExternalIdentifier item inside external-ids.external-id[]."
+        },
+        "external-identifier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExternalIdentifier"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ExternalIdentifier"
+              }
+            }
+          ],
+          "description": "Person-level ExternalIdentifier item inside external-identifiers.external-identifier[]."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        }
+      },
+      "description": "Container object holding external-identifier[] on Person or external-id[] on activities, works, fundings, and affiliation groups."
+    },
+    "FundingGroup": {
+      "type": "object",
+      "title": "ORCID Funding Group",
+      "additionalProperties": true,
+      "properties": {
+        "external-ids": {
+          "$ref": "#/$defs/ExternalIdentifiers",
+          "description": "ExternalIdentifiers container on affiliation groups/summaries, funding groups/summaries, and work groups/summaries."
+        },
+        "funding-summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FundingSummary"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FundingSummary"
+              }
+            }
+          ],
+          "description": "Array of FundingSummary items inside a FundingGroup."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        }
+      },
+      "description": "Deduplicated funding group inside fundings.group[] containing external-ids and funding-summary[]."
+    },
+    "FundingSummary": {
+      "type": "object",
+      "title": "ORCID Funding Summary",
+      "additionalProperties": true,
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Amount",
+          "description": "Monetary Amount wrapper (value, currency-code) on a full ORCID Funding record."
+        },
+        "created-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the assertion was created."
+        },
+        "display-index": {
+          "description": "User-ordered display priority index (emitted as integer on person items and string on activity summaries in ORCID v3.0 JSON)."
+        },
+        "end-date": {
+          "$ref": "#/$defs/FuzzyDate",
+          "description": "FuzzyDate end date of an affiliation, funding, or research resource (null when ongoing)."
+        },
+        "external-ids": {
+          "$ref": "#/$defs/ExternalIdentifiers",
+          "description": "ExternalIdentifiers container on affiliation groups/summaries, funding groups/summaries, and work groups/summaries."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "organization": {
+          "$ref": "#/$defs/Organization",
+          "description": "Affiliated or funding Organization block on an AffiliationSummary or FundingSummary."
+        },
+        "organization-defined-type": {
+          "$ref": "#/$defs/StringValue",
+          "description": "Funder-specific award category StringValue wrapper on FundingSummary."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "put-code": {
+          "description": "Record-scoped numeric identifier of an individual ORCID profile item or activity summary."
+        },
+        "short-description": {
+          "type": "string",
+          "description": "Abstract or short description text on a full ORCID Work or Funding record."
+        },
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "Assertion provenance Source block identifying the client or ORCID user who wrote the item."
+        },
+        "start-date": {
+          "$ref": "#/$defs/FuzzyDate",
+          "description": "FuzzyDate start date of an affiliation, funding, or research resource. | TRAP: ORCID accepts unvalidated calendar days (e.g. 1930-02-29 on Josiah Carberry's live record 0000-0002-1825-0097); clamp overflowing days to calendar.monthrange(year, month)[1] when projecting to xsd:date."
+        },
+        "title": {
+          "$ref": "#/$defs/FundingTitle",
+          "description": "WorkTitle/FundingTitle container on WorkSummary/FundingSummary, or inner StringValue primary title inside WorkTitle/FundingTitle."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "grant",
+            "contract",
+            "award",
+            "salary-award"
+          ],
+          "description": "ORCID v3.0 JSON work type string on WorkSummary (e.g. 'journal-article', 'conference-paper', 'software', 'data-set') or funding type string on FundingSummary ('grant', 'contract', 'award', 'salary-award')."
+        },
+        "url": {
+          "$ref": "#/$defs/StringValue",
+          "description": "StringValue URL wrapper on ResearcherUrl, AffiliationSummary, FundingSummary, and WorkSummary."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "limited",
+            "private",
+            "registered-only"
+          ],
+          "description": "ORCID item-level privacy tier ('public', 'limited', 'private', 'registered-only')."
+        }
+      },
+      "description": "Grant, contract, or award summary returned inside funding-summary[] or GET /v3.0/{orcid}/funding/{put-code}."
+    },
+    "FundingTitle": {
+      "type": "object",
+      "title": "ORCID Funding Title",
+      "additionalProperties": true,
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/StringValue",
+          "description": "WorkTitle/FundingTitle container on WorkSummary/FundingSummary, or inner StringValue primary title inside WorkTitle/FundingTitle."
+        },
+        "translated-title": {
+          "$ref": "#/$defs/TranslatedTitle",
+          "description": "TranslatedTitle wrapper inside WorkTitle or FundingTitle."
+        }
+      },
+      "description": "Structured title block (title, translated-title) on a FundingSummary."
+    },
+    "FundingsSection": {
+      "type": "object",
+      "title": "ORCID Fundings Section",
+      "additionalProperties": true,
+      "properties": {
+        "group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FundingGroup"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FundingGroup"
+              }
+            }
+          ],
+          "description": "Array of deduplicated activity groups (WorkGroup, FundingGroup, PeerReview group, or ResearchResource group) inside a section."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        }
+      },
+      "description": "Section wrapper returned by GET /v3.0/{orcid}/fundings and activities-summary.fundings."
+    },
+    "FuzzyDate": {
+      "type": "object",
+      "title": "ORCID Fuzzy Date",
+      "additionalProperties": true,
+      "properties": {
+        "day": {
+          "$ref": "#/$defs/StringValue",
+          "description": "Two-digit day StringValue wrapper ('01'-'31') inside FuzzyDate (nullable)."
+        },
+        "media-type": {
+          "type": "string",
+          "description": "Optional media context ('print', 'online', 'other') on publication-date FuzzyDate."
+        },
+        "month": {
+          "$ref": "#/$defs/StringValue",
+          "description": "Two-digit month StringValue wrapper ('01'-'12') inside FuzzyDate (nullable)."
+        },
+        "year": {
+          "$ref": "#/$defs/StringValue",
+          "description": "Four-digit year StringValue wrapper inside FuzzyDate."
+        }
+      },
+      "description": "Partial or complete calendar date object composed of nested year, month, and day StringValue wrappers on start-date, end-date, and publication-date."
+    },
+    "History": {
+      "type": "object",
+      "title": "ORCID Record History",
+      "additionalProperties": true,
+      "properties": {
+        "claimed": {
+          "type": "boolean",
+          "description": "Whether the researcher has claimed the ORCID account."
+        },
+        "completion-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch timestamp when registration was completed on History."
+        },
+        "creation-method": {
+          "type": "string",
+          "description": "How the ORCID record was created (e.g. 'Direct', 'Member-referred', 'API', 'website')."
+        },
+        "deactivation-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch timestamp if the ORCID record has been deactivated (nullable)."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "Assertion provenance Source block identifying the client or ORCID user who wrote the item."
+        },
+        "submission-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch timestamp when the ORCID record was originally submitted."
+        },
+        "verified-email": {
+          "type": "boolean",
+          "description": "Whether the account has at least one verified email address."
+        },
+        "verified-primary-email": {
+          "type": "boolean",
+          "description": "Whether the account's primary email address is verified."
+        }
+      },
+      "description": "Account lifecycle metadata object returned under record.history (creation-method, submission-date, claimed, verified-email)."
+    },
+    "InvitedPositionSummary": {
+      "type": "object",
+      "title": "ORCID Invited Position Summary",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Invited position or visiting fellowship summary returned under invited-position-summary."
+    },
+    "Keyword": {
+      "type": "object",
+      "title": "ORCID Keyword Entry",
+      "additionalProperties": true,
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "Text payload on Biography, OtherName, and Keyword items."
+        },
+        "created-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the assertion was created."
+        },
+        "display-index": {
+          "description": "User-ordered display priority index (emitted as integer on person items and string on activity summaries in ORCID v3.0 JSON)."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "put-code": {
+          "description": "Record-scoped numeric identifier of an individual ORCID profile item or activity summary."
+        },
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "Assertion provenance Source block identifying the client or ORCID user who wrote the item."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "limited",
+            "private",
+            "registered-only"
+          ],
+          "description": "ORCID item-level privacy tier ('public', 'limited', 'private', 'registered-only')."
+        }
+      },
+      "description": "Research interest keyword item inside person.keywords.keyword[]."
+    },
+    "Keywords": {
+      "type": "object",
+      "title": "ORCID Keywords Section",
+      "additionalProperties": true,
+      "properties": {
+        "keyword": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Keyword"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Keyword"
+              }
+            }
+          ],
+          "description": "Keyword item inside person.keywords.keyword[] (keyword.content maps to pulse:keyword)."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        }
+      },
+      "description": "Container object returned by GET /v3.0/{orcid}/keywords and person.keywords."
+    },
+    "MembershipSummary": {
+      "type": "object",
+      "title": "ORCID Membership Summary",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Society or association membership summary returned under membership-summary."
+    },
+    "OrcidIdentifier": {
+      "type": "object",
+      "title": "ORCID Identifier Object",
+      "additionalProperties": true,
+      "properties": {
+        "host": {
+          "type": "string",
+          "description": "Registry hostname on an OrcidIdentifier block (e.g. 'orcid.org' or 'sandbox.orcid.org')."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "uri": {
+          "type": "string",
+          "description": "Full canonical HTTPS URI of an ORCID iD or client application (e.g. 'https://orcid.org/0000-0002-1825-0097')."
+        }
+      },
+      "description": "Structured identifier triple (uri, path, host) returned in orcid-identifier, source-orcid, source-client-id, assertion-origin-orcid, and contributor-orcid."
+    },
+    "Organization": {
+      "type": "object",
+      "title": "ORCID Affiliated Organization",
+      "additionalProperties": true,
+      "properties": {
+        "address": {
+          "$ref": "#/$defs/OrganizationAddress",
+          "description": "Address entries inside person.addresses.address[] (orcid:Address) or geographic address object on organization.address (orcid:OrganizationAddress)."
+        },
+        "disambiguated-organization": {
+          "$ref": "#/$defs/DisambiguatedOrganization",
+          "description": "Registry-disambiguated identifier block nested under organization.disambiguated-organization."
+        },
+        "name": {
+          "type": "string",
+          "description": "Structured PersonName object on Person (person.name), or literal organization name string on Organization (organization.name)."
+        }
+      },
+      "description": "Organization block nested inside an affiliation, funding, peer-review, or research-resource summary, carrying name, address, and optional disambiguated-organization."
+    },
+    "OrganizationAddress": {
+      "type": "object",
+      "title": "ORCID Organization Address",
+      "additionalProperties": true,
+      "properties": {
+        "city": {
+          "type": "string",
+          "description": "City locality name on OrganizationAddress."
+        },
+        "country": {
+          "type": "string",
+          "description": "ISO 3166-1 alpha-2 country code: wrapped as StringValue on person Address and WorkSummary, or plain two-letter string on OrganizationAddress."
+        },
+        "region": {
+          "type": "string",
+          "description": "State, province, or canton code/name on OrganizationAddress."
+        }
+      },
+      "description": "Geographic address block (city, region, country) nested under organization.address."
+    },
+    "OtherName": {
+      "type": "object",
+      "title": "ORCID Other Name",
+      "additionalProperties": true,
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "Text payload on Biography, OtherName, and Keyword items."
+        },
+        "created-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the assertion was created."
+        },
+        "display-index": {
+          "description": "User-ordered display priority index (emitted as integer on person items and string on activity summaries in ORCID v3.0 JSON)."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "put-code": {
+          "description": "Record-scoped numeric identifier of an individual ORCID profile item or activity summary."
+        },
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "Assertion provenance Source block identifying the client or ORCID user who wrote the item."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "limited",
+            "private",
+            "registered-only"
+          ],
+          "description": "ORCID item-level privacy tier ('public', 'limited', 'private', 'registered-only')."
+        }
+      },
+      "description": "Individual alternate or former name entry inside other-names.other-name[]."
+    },
+    "OtherNames": {
+      "type": "object",
+      "title": "ORCID Other Names Section",
+      "additionalProperties": true,
+      "properties": {
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "other-name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OtherName"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/OtherName"
+              }
+            }
+          ],
+          "description": "Array of OtherName entries under other-names (or array of alternate name strings on ExpandedSearchHit)."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        }
+      },
+      "description": "Container object returned by GET /v3.0/{orcid}/other-names and person.other-names."
+    },
+    "PeerReviewSummary": {
+      "type": "object",
+      "title": "ORCID Peer Review Summary",
+      "additionalProperties": true,
+      "properties": {
+        "convening-organization": {
+          "$ref": "#/$defs/Organization",
+          "description": "Publisher, journal, or funding agency Organization that convened the peer review."
+        },
+        "created-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the assertion was created."
+        },
+        "display-index": {
+          "description": "User-ordered display priority index (emitted as integer on person items and string on activity summaries in ORCID v3.0 JSON)."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "put-code": {
+          "description": "Record-scoped numeric identifier of an individual ORCID profile item or activity summary."
+        },
+        "review-completion-date": {
+          "$ref": "#/$defs/FuzzyDate",
+          "description": "FuzzyDate when the peer review was completed."
+        },
+        "review-group-id": {
+          "type": "string",
+          "description": "Grouping identifier of a peer review venue (e.g. 'issn:0167-6369')."
+        },
+        "review-identifiers": {
+          "$ref": "#/$defs/ExternalIdentifiers",
+          "description": "ExternalIdentifiers block of a PeerReviewSummary."
+        },
+        "review-type": {
+          "type": "string",
+          "description": "Peer review activity kind ('review' or 'evaluation')."
+        },
+        "review-url": {
+          "$ref": "#/$defs/StringValue",
+          "description": "URL StringValue wrapper of an open peer review report."
+        },
+        "reviewer-role": {
+          "type": "string",
+          "description": "Role in a PeerReviewSummary ('reviewer', 'editor', 'member', 'chair', 'organizer')."
+        },
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "Assertion provenance Source block identifying the client or ORCID user who wrote the item."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "limited",
+            "private",
+            "registered-only"
+          ],
+          "description": "ORCID item-level privacy tier ('public', 'limited', 'private', 'registered-only')."
+        }
+      },
+      "description": "Peer-review activity summary returned under peer-review-summary."
+    },
+    "PeerReviewsSection": {
+      "type": "object",
+      "title": "ORCID Peer Reviews Section",
+      "additionalProperties": true,
+      "properties": {
+        "group": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Array of deduplicated activity groups (WorkGroup, FundingGroup, PeerReview group, or ResearchResource group) inside a section."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        }
+      },
+      "description": "Section wrapper returned by GET /v3.0/{orcid}/peer-reviews and activities-summary.peer-reviews."
+    },
+    "Person": {
+      "type": "object",
+      "title": "ORCID Person Profile",
+      "additionalProperties": true,
+      "properties": {
+        "addresses": {
+          "$ref": "#/$defs/Addresses",
+          "description": "Addresses section container under person.addresses."
+        },
+        "biography": {
+          "$ref": "#/$defs/Biography",
+          "description": "Biography container block under person.biography (biography.content maps to pulse:biography)."
+        },
+        "emails": {
+          "$ref": "#/$defs/Emails",
+          "description": "Emails section container under person.emails."
+        },
+        "external-identifiers": {
+          "$ref": "#/$defs/ExternalIdentifiers",
+          "description": "ExternalIdentifiers container under person.external-identifiers."
+        },
+        "keywords": {
+          "$ref": "#/$defs/Keywords",
+          "description": "Keywords section container under person.keywords."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "name": {
+          "$ref": "#/$defs/PersonName",
+          "description": "Structured PersonName object on Person (person.name), or literal organization name string on Organization (organization.name)."
+        },
+        "other-names": {
+          "$ref": "#/$defs/OtherNames",
+          "description": "OtherNames section container on Person."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "researcher-urls": {
+          "$ref": "#/$defs/ResearcherUrls",
+          "description": "ResearcherUrls container block under person.researcher-urls."
+        }
+      },
+      "description": "Personal profile resource returned by GET /v3.0/{orcid}/person and nested under record.person."
+    },
+    "PersonName": {
+      "type": "object",
+      "title": "ORCID Person Name",
+      "additionalProperties": true,
+      "properties": {
+        "created-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the assertion was created."
+        },
+        "credit-name": {
+          "$ref": "#/$defs/StringValue",
+          "description": "Published/display credit name StringValue wrapper on PersonName and WorkContributor (or literal string on ExpandedSearchHit)."
+        },
+        "family-name": {
+          "$ref": "#/$defs/StringValue",
+          "description": "Family/last name StringValue wrapper on PersonName."
+        },
+        "given-names": {
+          "$ref": "#/$defs/StringValue",
+          "description": "Given/first names StringValue wrapper on PersonName (or literal string on ExpandedSearchHit)."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "Assertion provenance Source block identifying the client or ORCID user who wrote the item."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "limited",
+            "private",
+            "registered-only"
+          ],
+          "description": "ORCID item-level privacy tier ('public', 'limited', 'private', 'registered-only')."
+        }
+      },
+      "description": "Structured personal name block (given-names, family-name, credit-name) under person.name."
+    },
+    "Preferences": {
+      "type": "object",
+      "title": "ORCID Record Preferences",
+      "additionalProperties": true,
+      "properties": {
+        "locale": {
+          "type": "string",
+          "description": "Preferred UI/display locale code configured by the researcher (e.g. 'EN')."
+        }
+      },
+      "description": "User locale preferences object returned under record.preferences."
+    },
+    "QualificationSummary": {
+      "type": "object",
+      "title": "ORCID Qualification Summary",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Professional or academic qualification summary returned under qualification-summary."
+    },
+    "Record": {
+      "type": "object",
+      "title": "ORCID Record",
+      "additionalProperties": true,
+      "properties": {
+        "activities-summary": {
+          "$ref": "#/$defs/ActivitiesSummary",
+          "description": "Nested ActivitiesSummary block on an ORCID Record."
+        },
+        "history": {
+          "$ref": "#/$defs/History",
+          "description": "Nested account lifecycle History block on an ORCID Record."
+        },
+        "orcid-identifier": {
+          "$ref": "#/$defs/OrcidIdentifier",
+          "description": "Structured ORCID iD block (uri, path, host) identifying the researcher record."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "person": {
+          "$ref": "#/$defs/Person",
+          "description": "Nested Person profile block on an ORCID Record."
+        },
+        "preferences": {
+          "$ref": "#/$defs/Preferences",
+          "description": "Nested Preferences block on an ORCID Record."
+        }
+      },
+      "description": "Root researcher record returned by GET /v3.0/{orcid}/record combining identifier, preferences, history, person profile, and activities-summary."
+    },
+    "ResearchResourceSummary": {
+      "type": "object",
+      "title": "ORCID Research Resource Summary",
+      "additionalProperties": true,
+      "properties": {
+        "created-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the assertion was created."
+        },
+        "display-index": {
+          "description": "User-ordered display priority index (emitted as integer on person items and string on activity summaries in ORCID v3.0 JSON)."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "proposal": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Proposal descriptor block on a ResearchResourceSummary."
+        },
+        "put-code": {
+          "description": "Record-scoped numeric identifier of an individual ORCID profile item or activity summary."
+        },
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "Assertion provenance Source block identifying the client or ORCID user who wrote the item."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "limited",
+            "private",
+            "registered-only"
+          ],
+          "description": "ORCID item-level privacy tier ('public', 'limited', 'private', 'registered-only')."
+        }
+      },
+      "description": "Infrastructure or facility usage summary returned under research-resource-summary."
+    },
+    "ResearchResourcesSection": {
+      "type": "object",
+      "title": "ORCID Research Resources Section",
+      "additionalProperties": true,
+      "properties": {
+        "group": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Array of deduplicated activity groups (WorkGroup, FundingGroup, PeerReview group, or ResearchResource group) inside a section."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        }
+      },
+      "description": "Section wrapper returned by GET /v3.0/{orcid}/research-resources and activities-summary.research-resources."
+    },
+    "ResearcherUrl": {
+      "type": "object",
+      "title": "ORCID Researcher URL",
+      "additionalProperties": true,
+      "properties": {
+        "created-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the assertion was created."
+        },
+        "display-index": {
+          "description": "User-ordered display priority index (emitted as integer on person items and string on activity summaries in ORCID v3.0 JSON)."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "put-code": {
+          "description": "Record-scoped numeric identifier of an individual ORCID profile item or activity summary."
+        },
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "Assertion provenance Source block identifying the client or ORCID user who wrote the item."
+        },
+        "url": {
+          "$ref": "#/$defs/StringValue",
+          "description": "StringValue URL wrapper on ResearcherUrl, AffiliationSummary, FundingSummary, and WorkSummary."
+        },
+        "url-name": {
+          "type": "string",
+          "description": "User-supplied label for a ResearcherUrl (e.g. 'Personal Website', 'GitHub', 'Wikipedia Entry')."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "limited",
+            "private",
+            "registered-only"
+          ],
+          "description": "ORCID item-level privacy tier ('public', 'limited', 'private', 'registered-only')."
+        }
+      },
+      "description": "Named external web or social link entry inside researcher-urls.researcher-url[]."
+    },
+    "ResearcherUrls": {
+      "type": "object",
+      "title": "ORCID Researcher URLs Section",
+      "additionalProperties": true,
+      "properties": {
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "researcher-url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResearcherUrl"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ResearcherUrl"
+              }
+            }
+          ],
+          "description": "Individual ResearcherUrl item inside researcher-urls.researcher-url[] (url.value maps to pulse:socialLink / schema:url)."
+        }
+      },
+      "description": "Container object returned by GET /v3.0/{orcid}/researcher-urls and person.researcher-urls."
+    },
+    "ServiceSummary": {
+      "type": "object",
+      "title": "ORCID Service Summary",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Professional service or committee work summary returned under service-summary."
+    },
+    "Source": {
+      "type": "object",
+      "title": "ORCID Assertion Source",
+      "additionalProperties": true,
+      "properties": {
+        "assertion-origin-client-id": {
+          "$ref": "#/$defs/OrcidIdentifier",
+          "description": "OrcidIdentifier of the upstream client system where the assertion originated."
+        },
+        "assertion-origin-name": {
+          "$ref": "#/$defs/StringValue",
+          "description": "Display name wrapper of the assertion origin."
+        },
+        "assertion-origin-orcid": {
+          "$ref": "#/$defs/OrcidIdentifier",
+          "description": "OrcidIdentifier of the original user on whose behalf a client integration wrote an assertion."
+        },
+        "source-client-id": {
+          "$ref": "#/$defs/OrcidIdentifier",
+          "description": "OrcidIdentifier of the ORCID member client integration that asserted the item (e.g. Crossref, Scopus, DataCite)."
+        },
+        "source-name": {
+          "$ref": "#/$defs/StringValue",
+          "description": "Human-readable name wrapper of the asserting user or member integration."
+        },
+        "source-orcid": {
+          "$ref": "#/$defs/OrcidIdentifier",
+          "description": "OrcidIdentifier of the individual user when self-asserted."
+        }
+      },
+      "description": "Provenance block recording which ORCID user or member client created an assertion and its assertion-origin."
+    },
+    "StringValue": {
+      "type": "object",
+      "title": "ORCID String Value Wrapper",
+      "additionalProperties": true,
+      "properties": {
+        "transient": {
+          "type": "boolean",
+          "description": "Internal serialization flag occasionally emitted on ORCID v3.0 JSON value wrappers."
+        },
+        "value": {
+          "type": "string",
+          "description": "Wrapped primitive value inside ORCID v3.0 JSON wrapper objects: xsd:string on StringValue/TranslatedTitle/Amount, or Unix epoch milliseconds (xsd:integer) on EpochTimestamp."
+        }
+      },
+      "description": "Standard ORCID v3.0 JSON wrapper object carrying a string in its 'value' key (used for given-names, family-name, credit-name, url, external-id-url, source-name, year/month/day, etc.)."
+    },
+    "TranslatedTitle": {
+      "type": "object",
+      "title": "ORCID Translated Title",
+      "additionalProperties": true,
+      "properties": {
+        "language-code": {
+          "type": "string",
+          "description": "ISO language code on WorkSummary or TranslatedTitle."
+        },
+        "value": {
+          "type": "string",
+          "description": "Wrapped primitive value inside ORCID v3.0 JSON wrapper objects: xsd:string on StringValue/TranslatedTitle/Amount, or Unix epoch milliseconds (xsd:integer) on EpochTimestamp."
+        }
+      },
+      "description": "Translated work or funding title wrapper carrying string 'value' and 'language-code'."
+    },
+    "WorkCitation": {
+      "type": "object",
+      "title": "ORCID Work Citation",
+      "additionalProperties": true,
+      "properties": {
+        "citation-type": {
+          "type": "string",
+          "description": "Citation serialization format ('bibtex', 'formatted-unspecified', 'formatted-apa', 'ris', etc.) on WorkCitation."
+        },
+        "citation-value": {
+          "type": "string",
+          "description": "Raw formatted citation or BibTeX string on WorkCitation."
+        }
+      },
+      "description": "Formatted citation payload (citation-type such as bibtex, citation-value) on a full ORCID Work record."
+    },
+    "WorkContributor": {
+      "type": "object",
+      "title": "ORCID Work Contributor",
+      "additionalProperties": true,
+      "properties": {
+        "contributor-attributes": {
+          "$ref": "#/$defs/ContributorAttributes",
+          "description": "ContributorAttributes role and sequence block on WorkContributor."
+        },
+        "contributor-email": {
+          "$ref": "#/$defs/StringValue",
+          "description": "Contributor email StringValue wrapper on WorkContributor (almost always null/redacted in public API)."
+        },
+        "contributor-orcid": {
+          "$ref": "#/$defs/OrcidIdentifier",
+          "description": "OrcidIdentifier of a co-author or contributor on an ORCID Work."
+        },
+        "credit-name": {
+          "$ref": "#/$defs/StringValue",
+          "description": "Published/display credit name StringValue wrapper on PersonName and WorkContributor (or literal string on ExpandedSearchHit)."
+        }
+      },
+      "description": "Individual contributor participation record on an ORCID Work (contributor-orcid, credit-name, contributor-attributes)."
+    },
+    "WorkContributors": {
+      "type": "object",
+      "title": "ORCID Work Contributors Container",
+      "additionalProperties": true,
+      "properties": {
+        "contributor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorkContributor"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/WorkContributor"
+              }
+            }
+          ],
+          "description": "Array of WorkContributor entries inside WorkContributors."
+        }
+      },
+      "description": "Container holding ordered contributor[] entries on a full ORCID Work record."
+    },
+    "WorkGroup": {
+      "type": "object",
+      "title": "ORCID Work Group",
+      "additionalProperties": true,
+      "properties": {
+        "external-ids": {
+          "$ref": "#/$defs/ExternalIdentifiers",
+          "description": "ExternalIdentifiers container on affiliation groups/summaries, funding groups/summaries, and work groups/summaries."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "work-summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorkSummary"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/WorkSummary"
+              }
+            }
+          ],
+          "description": "Array of WorkSummary items inside a WorkGroup."
+        }
+      },
+      "description": "Deduplicated work group inside works.group[] containing external-ids and work-summary[]."
+    },
+    "WorkSummary": {
+      "type": "object",
+      "title": "ORCID Work Summary",
+      "additionalProperties": true,
+      "properties": {
+        "citation": {
+          "$ref": "#/$defs/WorkCitation",
+          "description": "Structured WorkCitation block (citation-type, citation-value) on a full ORCID Work record."
+        },
+        "contributors": {
+          "$ref": "#/$defs/WorkContributors",
+          "description": "WorkContributors container on a full ORCID Work record."
+        },
+        "country": {
+          "$ref": "#/$defs/StringValue",
+          "description": "ISO 3166-1 alpha-2 country code: wrapped as StringValue on person Address and WorkSummary, or plain two-letter string on OrganizationAddress."
+        },
+        "created-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the assertion was created."
+        },
+        "display-index": {
+          "description": "User-ordered display priority index (emitted as integer on person items and string on activity summaries in ORCID v3.0 JSON)."
+        },
+        "external-ids": {
+          "$ref": "#/$defs/ExternalIdentifiers",
+          "description": "ExternalIdentifiers container on affiliation groups/summaries, funding groups/summaries, and work groups/summaries."
+        },
+        "journal-title": {
+          "$ref": "#/$defs/StringValue",
+          "description": "Container journal or venue title StringValue wrapper on a WorkSummary."
+        },
+        "language-code": {
+          "type": "string",
+          "description": "ISO language code on WorkSummary or TranslatedTitle."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        },
+        "publication-date": {
+          "$ref": "#/$defs/FuzzyDate",
+          "description": "FuzzyDate publication date on a WorkSummary."
+        },
+        "put-code": {
+          "description": "Record-scoped numeric identifier of an individual ORCID profile item or activity summary."
+        },
+        "short-description": {
+          "type": "string",
+          "description": "Abstract or short description text on a full ORCID Work or Funding record."
+        },
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "Assertion provenance Source block identifying the client or ORCID user who wrote the item."
+        },
+        "title": {
+          "$ref": "#/$defs/WorkTitle",
+          "description": "WorkTitle/FundingTitle container on WorkSummary/FundingSummary, or inner StringValue primary title inside WorkTitle/FundingTitle."
+        },
+        "type": {
+          "type": "string",
+          "description": "ORCID v3.0 JSON work type string on WorkSummary (e.g. 'journal-article', 'conference-paper', 'software', 'data-set') or funding type string on FundingSummary ('grant', 'contract', 'award', 'salary-award')."
+        },
+        "url": {
+          "$ref": "#/$defs/StringValue",
+          "description": "StringValue URL wrapper on ResearcherUrl, AffiliationSummary, FundingSummary, and WorkSummary."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "limited",
+            "private",
+            "registered-only"
+          ],
+          "description": "ORCID item-level privacy tier ('public', 'limited', 'private', 'registered-only')."
+        },
+        "work-type": {
+          "type": "string",
+          "description": "Work type discriminator key in ORCID XML / summary schemas (equivalent to WorkSummary.type in v3.0 JSON)."
+        }
+      },
+      "description": "Research output summary (journal-article, conference-paper, dataset, software, preprint, etc.) returned inside work-summary[] or GET /v3.0/{orcid}/work/{put-code}."
+    },
+    "WorkTitle": {
+      "type": "object",
+      "title": "ORCID Work Title",
+      "additionalProperties": true,
+      "properties": {
+        "subtitle": {
+          "$ref": "#/$defs/StringValue",
+          "description": "StringValue subtitle wrapper inside WorkTitle."
+        },
+        "title": {
+          "$ref": "#/$defs/StringValue",
+          "description": "WorkTitle/FundingTitle container on WorkSummary/FundingSummary, or inner StringValue primary title inside WorkTitle/FundingTitle."
+        },
+        "translated-title": {
+          "$ref": "#/$defs/TranslatedTitle",
+          "description": "TranslatedTitle wrapper inside WorkTitle or FundingTitle."
+        }
+      },
+      "description": "Structured title block (title, subtitle, translated-title) on a WorkSummary."
+    },
+    "WorksSection": {
+      "type": "object",
+      "title": "ORCID Works Section",
+      "additionalProperties": true,
+      "properties": {
+        "group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorkGroup"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/WorkGroup"
+              }
+            }
+          ],
+          "description": "Array of deduplicated activity groups (WorkGroup, FundingGroup, PeerReview group, or ResearchResource group) inside a section."
+        },
+        "last-modified-date": {
+          "$ref": "#/$defs/EpochTimestamp",
+          "description": "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."
+        },
+        "path": {
+          "type": "string",
+          "description": "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."
+        }
+      },
+      "description": "Section wrapper returned by GET /v3.0/{orcid}/works and activities-summary.works."
+    }
+  }
+}

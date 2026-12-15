@@ -1,0 +1,740 @@
+@prefix zenodo: <https://openpulse.science/ontology/platforms/zenodo#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Zenodo InvenioRDM REST API
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/zenodo#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Zenodo API" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim Zenodo REST API JSON wire payloads (/api/records/{id} and /api/communities/{slug}) for versioned deposits, DataCite-backed record metadata, creators, contributors, resource types, related identifiers, funding grants, attached bitstream files, usage statistics, and curated communities, aligned with Rete Zenodo and the Open Pulse raw and canonical ontologies." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://developers.zenodo.org/>, <https://zenodo.org/>, <https://w3id.org/rete/zenodo#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (PascalCase per API wire object; no internal DB tables)
+# ---------------------------------------------------------
+
+zenodo:Record a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Record"@en ;
+    skos:definition "Published deposit version resource returned by GET /api/records/{id} and items in GET /api/records hits.hits[]."@en ;
+    rdfs:subClassOf schema:CreativeWork, pulse:Deposit ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#Record> .
+
+zenodo:RecordMetadata a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Record Metadata"@en ;
+    skos:definition "Nested descriptive metadata block returned under record.metadata on GET /api/records/{id}."@en .
+
+zenodo:Creator a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Creator"@en ;
+    skos:definition "Primary author/creator entry returned in record.metadata.creators[]."@en ;
+    rdfs:subClassOf schema:Person .
+
+zenodo:Contributor a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Contributor"@en ;
+    skos:definition "Secondary contributor entry with DataCite role returned in record.metadata.contributors[]."@en ;
+    rdfs:subClassOf schema:Person .
+
+zenodo:ResourceType a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Resource Type"@en ;
+    skos:definition "Structured upload type and publication/image subtype descriptor returned under record.metadata.resource_type."@en ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#ResourceType> .
+
+zenodo:LicenseRef a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo License Reference"@en ;
+    skos:definition "Nested license identifier object (e.g. {'id': 'cc-by-4.0'}) returned under record.metadata.license."@en ;
+    rdfs:subClassOf schema:CreativeWork .
+
+zenodo:RelatedIdentifier a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Related Identifier"@en ;
+    skos:definition "Typed DataCite relation link (identifier, relation, scheme, resource_type) returned in record.metadata.related_identifiers[]."@en ;
+    rdfs:subClassOf pulse:ExternalIdentifier .
+
+zenodo:AlternateIdentifier a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Alternate Identifier"@en ;
+    skos:definition "Alternate external identifier entry (identifier, scheme) returned in record.metadata.alternate_identifiers[]."@en ;
+    rdfs:subClassOf pulse:ExternalIdentifier .
+
+zenodo:Grant a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Grant"@en ;
+    skos:definition "OpenAIRE-backed funding grant reference returned in record.metadata.grants[]."@en ;
+    rdfs:subClassOf pulse:Funding .
+
+zenodo:Funder a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Funder"@en ;
+    skos:definition "Funding organization descriptor nested under grant.funder in record.metadata.grants[]."@en ;
+    rdfs:subClassOf org:Organization .
+
+zenodo:CommunityRef a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Community Reference"@en ;
+    skos:definition "Lightweight community membership object ({'id': '<slug>'}) returned in record.metadata.communities[]."@en ;
+    rdfs:subClassOf pulse:Community .
+
+zenodo:RecordFile a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Record File"@en ;
+    skos:definition "Attached downloadable file descriptor returned in record.files[] on GET /api/records/{id}."@en ;
+    rdfs:subClassOf schema:MediaObject ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#File> .
+
+zenodo:RecordStats a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Record Usage Statistics"@en ;
+    skos:definition "Aggregated concept-wide and version-specific view and download counters returned under record.stats."@en .
+
+zenodo:Community a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Community"@en ;
+    skos:definition "Curated community collection resource returned by GET /api/communities/{slug} and GET /api/communities hits.hits[]."@en ;
+    rdfs:subClassOf pulse:Community ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#Community> .
+
+zenodo:CommunityMetadata a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Community Metadata"@en ;
+    skos:definition "Nested descriptive metadata block returned under community.metadata on GET /api/communities/{slug}."@en .
+
+zenodo:CommunityAccess a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Community Access Policy"@en ;
+    skos:definition "Visibility and membership/record review policy block returned under community.access on InvenioRDM communities."@en .
+
+zenodo:OrganizationRef a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Affiliated Organization Reference"@en ;
+    skos:definition "Organization entry (ROR/OpenAIRE ID and name) returned in community.metadata.organizations[]."@en ;
+    rdfs:subClassOf org:Organization .
+
+zenodo:Links a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo Hypermedia Links"@en ;
+    skos:definition "Hypermedia link dictionary returned under links on Record, RecordFile, and Community payloads."@en .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Zenodo REST API Wire Field Names
+# ---------------------------------------------------------
+
+# --- Top-Level Record & Shared Identity Properties ---
+
+zenodo:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Numeric Zenodo version-record identifier (recid) on Record, UUID/slug string on Community, CommunityRef, RecordFile, LicenseRef, Grant, or OrganizationRef."@en ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#recordId> ;
+    skos:closeMatch pulse:platformInternalId ;
+    skos:editorialNote "Cast integer recid on Record to xsd:string when projecting to pulse:platformInternalId; landing page is https://zenodo.org/records/{id}."@en .
+
+zenodo:recid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "recid"@en ;
+    skos:definition "Stringified Zenodo version-record identifier returned alongside integer id on REST record payloads."@en ;
+    rdfs:domain zenodo:Record ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#recordId>, pulse:platformInternalId .
+
+zenodo:conceptrecid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "conceptrecid"@en ;
+    skos:definition "Parent concept record identifier grouping all published versions of a Zenodo deposit."@en ;
+    rdfs:domain zenodo:Record ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#conceptRecordId> ;
+    skos:editorialNote "TRAP: conceptrecid resolves via HTTP redirect to the latest version; never overwrite version-specific recid with conceptrecid."@en .
+
+zenodo:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Version-specific DataCite DOI string on Record and RecordMetadata (e.g. '10.5281/zenodo.3909400'), Funder DOI on Funder, or DOI resolver link in Links."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:doi .
+
+zenodo:conceptdoi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "conceptdoi"@en ;
+    skos:definition "Version-independent parent concept DOI resolving to the latest version of the deposit."@en ;
+    rdfs:domain zenodo:Record ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#conceptDoi>, pulse:conceptDoi ;
+    skos:editorialNote "TRAP: Map conceptdoi to pulse:conceptDoi, NEVER to version-specific pulse:doi."@en .
+
+zenodo:doi_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi_url"@en ;
+    skos:definition "Full HTTPS https://doi.org/... resolver URL for the record's version DOI."@en ;
+    rdfs:domain zenodo:Record ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+zenodo:created a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the record or community was first created on Zenodo."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateCreated .
+
+zenodo:modified a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "modified"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the record was last modified (legacy Invenio v1 alias of updated)."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+zenodo:updated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated"@en ;
+    skos:definition "ISO-8601 UTC timestamp of the most recent metadata or file revision on the record or community."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+zenodo:revision a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "revision"@en ;
+    skos:definition "Monotonically increasing integer revision counter of the record or community document."@en ;
+    rdfs:range xsd:integer .
+
+zenodo:owners a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "owners"@en ;
+    skos:definition "Internal integer Zenodo user IDs of accounts owning the deposit (or nested owner objects on InvenioRDM endpoints)."@en ;
+    rdfs:domain zenodo:Record ;
+    rdfs:range xsd:integer .
+
+zenodo:status a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "status"@en ;
+    skos:definition "Publication lifecycle status string on a Zenodo Record (e.g. 'published')."@en ;
+    rdfs:domain zenodo:Record ;
+    rdfs:range xsd:string .
+
+zenodo:state a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "state"@en ;
+    skos:definition "Deposit submission state on Zenodo ('done', 'inprogress', 'unsubmitted', or 'error')."@en ;
+    rdfs:domain zenodo:Record ;
+    rdfs:range xsd:string .
+
+zenodo:submitted a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "submitted"@en ;
+    skos:definition "Whether the deposit has been formally submitted and published on Zenodo."@en ;
+    rdfs:domain zenodo:Record ;
+    rdfs:range xsd:boolean .
+
+zenodo:metadata a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "metadata"@en ;
+    skos:definition "Nested RecordMetadata block on a Record or CommunityMetadata block on a Community."@en .
+
+zenodo:files a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "files"@en ;
+    skos:definition "Array of attached RecordFile objects on a published open-access Record."@en ;
+    rdfs:domain zenodo:Record ;
+    rdfs:range zenodo:RecordFile ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#hasFile> ;
+    skos:editorialNote "Array cardinality len(record.files) maps to pulse:fileCount."@en .
+
+zenodo:stats a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "stats"@en ;
+    skos:definition "Nested RecordStats usage counters object on a Zenodo Record."@en ;
+    rdfs:domain zenodo:Record ;
+    rdfs:range zenodo:RecordStats .
+
+zenodo:links a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "links"@en ;
+    skos:definition "Hypermedia Links dictionary on Record, RecordFile, Funder, or Community."@en ;
+    rdfs:range zenodo:Links .
+
+# --- RecordMetadata Descriptive Properties ---
+
+zenodo:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Primary human-readable title of a RecordMetadata, ResourceType, Grant, CommunityRef, or CommunityMetadata."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name, schema:headline ;
+    skos:closeMatch <https://w3id.org/rete/zenodo#communityTitle> .
+
+zenodo:publication_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication_date"@en ;
+    skos:definition "Human-assigned ISO date (YYYY-MM-DD, YYYY-MM, or YYYY) of publication in record.metadata."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf schema:datePublished ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#publicationDate> .
+
+zenodo:embargo_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embargo_date"@en ;
+    skos:definition "ISO date (YYYY-MM-DD) when an embargoed Zenodo record automatically becomes open access."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:date .
+
+zenodo:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "HTML-formatted abstract or description on RecordMetadata or CommunityMetadata."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:editorialNote "Contains sanitized HTML markup (often double-escaped inner tags); strip HTML tags when projecting plain-text abstracts."@en .
+
+zenodo:access_right a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "access_right"@en ;
+    skos:definition "OpenAIRE-aligned access status wire token ('open', 'embargoed', 'restricted', or 'closed') on RecordMetadata."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#accessStatus> ;
+    skos:closeMatch pulse:accessRight ;
+    skos:editorialNote "Map via AccessRightEnumeration: 'open' -> pulse:OpenAccess, 'embargoed' -> pulse:EmbargoedAccess, 'restricted' -> pulse:RestrictedAccess, 'closed' -> pulse:ClosedAccess."@en .
+
+zenodo:access_right_category a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "access_right_category"@en ;
+    skos:definition "UI badge color category string for access_right (e.g. 'success', 'warning', 'danger')."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string .
+
+zenodo:access_conditions a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "access_conditions"@en ;
+    skos:definition "HTML statement of conditions required to request access to a restricted Zenodo record."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string .
+
+zenodo:license a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "Nested LicenseRef object ({'id': 'cc-by-4.0'}) on RecordMetadata specifying the deposit's SPDX/Invenio license."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range zenodo:LicenseRef ;
+    skos:closeMatch schema:license .
+
+zenodo:creators a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "creators"@en ;
+    skos:definition "Ordered list of primary Creator objects on RecordMetadata."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range zenodo:Creator ;
+    rdfs:subPropertyOf schema:author .
+
+zenodo:contributors a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contributors"@en ;
+    skos:definition "List of secondary Contributor objects with DataCite roles on RecordMetadata."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range zenodo:Contributor ;
+    rdfs:subPropertyOf pulse:contributor .
+
+zenodo:resource_type a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "resource_type"@en ;
+    skos:definition "Nested ResourceType object (type, subtype, title) on RecordMetadata (or target resource type string on RelatedIdentifier)."@en ;
+    skos:closeMatch pulse:publicationType .
+
+zenodo:keywords a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keywords"@en ;
+    skos:definition "Free-text subject keywords array attached to RecordMetadata."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:keyword .
+
+zenodo:notes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "notes"@en ;
+    skos:definition "Additional free-text or HTML notes supplied by the depositor on RecordMetadata."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string .
+
+zenodo:references a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "references"@en ;
+    skos:definition "Raw cited bibliographic reference strings in record.metadata.references[]."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:citation, pulse:references .
+
+zenodo:related_identifiers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "related_identifiers"@en ;
+    skos:definition "Typed DataCite relation links (e.g. GitHub release URL via isSupplementTo, cited DOIs, parent versions) on RecordMetadata."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range zenodo:RelatedIdentifier ;
+    skos:closeMatch pulse:references, pulse:relatedRepository, pulse:hasExternalIdentifier .
+
+zenodo:alternate_identifiers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "alternate_identifiers"@en ;
+    skos:definition "Alternate external identifiers for the same work (e.g. arXiv ID, Plazi treatment URL) on RecordMetadata."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range zenodo:AlternateIdentifier ;
+    skos:closeMatch pulse:hasExternalIdentifier .
+
+zenodo:communities a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "communities"@en ;
+    skos:definition "Curated Zenodo CommunityRef objects to which the record belongs."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range zenodo:CommunityRef ;
+    rdfs:subPropertyOf pulse:memberOfCommunity ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#inCommunity> .
+
+zenodo:grants a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "grants"@en ;
+    skos:definition "Funding Grant awards linked to the deposit on RecordMetadata."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range zenodo:Grant ;
+    skos:closeMatch pulse:hasFunding .
+
+zenodo:version a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version"@en ;
+    skos:definition "User-supplied version string (e.g. '1.2.0' or 'v3.0') of the deposit in RecordMetadata."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:version .
+
+zenodo:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "ISO 639-2/639-3 primary natural language code of the deposit (e.g. 'eng', 'fra')."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:language .
+
+# --- Journal, Conference, Book/Imprint & Thesis Properties on RecordMetadata ---
+
+zenodo:journal_title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal_title"@en ;
+    skos:definition "Title of the journal in which the deposited article was published."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#journalTitle> .
+
+zenodo:journal_volume a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal_volume"@en ;
+    skos:definition "Journal volume string on RecordMetadata."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string .
+
+zenodo:journal_issue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal_issue"@en ;
+    skos:definition "Journal issue string on RecordMetadata."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string .
+
+zenodo:journal_pages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal_pages"@en ;
+    skos:definition "Page range string within the journal issue on RecordMetadata."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string .
+
+zenodo:conference_title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "conference_title"@en ;
+    skos:definition "Full name of the conference at which the paper, poster, or presentation was delivered."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string .
+
+zenodo:conference_acronym a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "conference_acronym"@en ;
+    skos:definition "Short acronym of the conference (e.g. 'NeurIPS 2025', 'ISWC 2025')."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string .
+
+zenodo:conference_dates a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "conference_dates"@en ;
+    skos:definition "Free-text conference date range string on RecordMetadata."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string .
+
+zenodo:conference_place a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "conference_place"@en ;
+    skos:definition "City and country where the conference took place."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string .
+
+zenodo:conference_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "conference_url"@en ;
+    skos:definition "Conference website URL on RecordMetadata."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string .
+
+zenodo:imprint_publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "imprint_publisher"@en ;
+    skos:definition "Book, report, or original publisher name in record.metadata.imprint_publisher."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:publisher .
+
+zenodo:imprint_isbn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "imprint_isbn"@en ;
+    skos:definition "ISBN of the book or monograph in record.metadata.imprint_isbn."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string .
+
+zenodo:imprint_place a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "imprint_place"@en ;
+    skos:definition "Place of publication for an imprint on RecordMetadata."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string .
+
+zenodo:partof_title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "partof_title"@en ;
+    skos:definition "Title of the parent book or proceedings volume containing a book section."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string .
+
+zenodo:partof_pages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "partof_pages"@en ;
+    skos:definition "Page range within the parent book or proceedings volume."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string .
+
+zenodo:thesis_university a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "thesis_university"@en ;
+    skos:definition "Degree-granting university name for thesis/dissertation deposits."@en ;
+    rdfs:domain zenodo:RecordMetadata ;
+    rdfs:range xsd:string .
+
+# --- Creator, Contributor, ResourceType, RelatedIdentifier & Grant Properties ---
+
+zenodo:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Person name (typically 'Family, Given') on Creator or Contributor, funder name on Funder, or organization name on OrganizationRef."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+zenodo:affiliation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliation"@en ;
+    skos:definition "Free-text institutional affiliation string on a Creator or Contributor."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:company .
+
+zenodo:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcid"@en ;
+    skos:definition "Bare 16-character ORCID iD (e.g. '0000-0002-1825-0097') on Creator or Contributor."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:orcidIdentifier .
+
+zenodo:gnd a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "gnd"@en ;
+    skos:definition "German National Library GND authority identifier on Creator or Contributor."@en ;
+    rdfs:range xsd:string .
+
+zenodo:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Top-level upload category on ResourceType (e.g. 'publication', 'dataset', 'software'), DataCite role on Contributor (e.g. 'Supervisor'), or file extension on RecordFile."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:publicationType .
+
+zenodo:subtype a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subtype"@en ;
+    skos:definition "Granular publication or image subtype code on ResourceType (e.g. 'article', 'preprint', 'conferencepaper', 'thesis', 'figure')."@en ;
+    rdfs:domain zenodo:ResourceType ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:publicationType .
+
+zenodo:identifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "identifier"@en ;
+    skos:definition "External persistent identifier value on RelatedIdentifier, AlternateIdentifier, or LicenseRef."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier, schema:identifier .
+
+zenodo:relation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relation"@en ;
+    skos:definition "DataCite relation predicate token on RelatedIdentifier (e.g. 'isSupplementTo', 'cites', 'isPartOf', 'isVersionOf', 'isIdenticalTo')."@en ;
+    rdfs:domain zenodo:RelatedIdentifier ;
+    rdfs:range xsd:string .
+
+zenodo:scheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "scheme"@en ;
+    skos:definition "Persistent identifier registry scheme token on RelatedIdentifier or AlternateIdentifier (e.g. 'doi', 'url', 'arxiv', 'pmid', 'isbn', 'issn', 'swh')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:identifierScheme .
+
+zenodo:code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code"@en ;
+    skos:definition "Grant award code/number on Grant (e.g. '101060684' or '200021_188501')."@en ;
+    rdfs:domain zenodo:Grant ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+zenodo:internal_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "internal_id"@en ;
+    skos:definition "Zenodo/OpenAIRE composite funder-and-award identifier string on Grant (e.g. '10.13039/501100000780::101060684')."@en ;
+    rdfs:domain zenodo:Grant ;
+    rdfs:range xsd:string .
+
+zenodo:acronym a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "acronym"@en ;
+    skos:definition "Funded project acronym on Grant."@en ;
+    rdfs:domain zenodo:Grant ;
+    rdfs:range xsd:string .
+
+zenodo:program a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "program"@en ;
+    skos:definition "Funding framework programme label on Grant (e.g. 'H2020', 'HORIZON', 'FP7')."@en ;
+    rdfs:domain zenodo:Grant ;
+    rdfs:range xsd:string .
+
+zenodo:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "External grant landing URL on Grant."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+zenodo:funder a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "funder"@en ;
+    skos:definition "Nested Funder organization object on Grant."@en ;
+    rdfs:domain zenodo:Grant ;
+    rdfs:range zenodo:Funder ;
+    rdfs:subPropertyOf schema:funder .
+
+zenodo:acronyms a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "acronyms"@en ;
+    skos:definition "Funder acronym strings array on Funder (e.g. ['EC'], ['SNSF'])."@en ;
+    rdfs:domain zenodo:Funder ;
+    rdfs:range xsd:string .
+
+# --- RecordFile & RecordStats Properties ---
+
+zenodo:key a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "key"@en ;
+    skos:definition "Filename key of an attached file in record.files[] (e.g. 'dataset_v1.parquet')."@en ;
+    rdfs:domain zenodo:RecordFile ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#fileName> .
+
+zenodo:size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "size"@en ;
+    skos:definition "File size in bytes on RecordFile, or total member record count on CommunityMetadata."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#byteSize> .
+
+zenodo:checksum a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "checksum"@en ;
+    skos:definition "Algorithm-prefixed integrity digest of a RecordFile (e.g. 'md5:d41d8cd98f00b204e9800998ecf8427e')."@en ;
+    rdfs:domain zenodo:RecordFile ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#checksum> .
+
+zenodo:bucket a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "bucket"@en ;
+    skos:definition "Invenio Files-REST storage bucket UUID on RecordFile or bucket API URL on Links."@en ;
+    rdfs:range xsd:string .
+
+zenodo:downloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "downloads"@en ;
+    skos:definition "Total file downloads aggregated across all versions of the concept record in RecordStats."@en ;
+    rdfs:domain zenodo:RecordStats ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:downloadCount ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#downloads> .
+
+zenodo:unique_downloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unique_downloads"@en ;
+    skos:definition "Unique session downloads aggregated across all versions of the concept record in RecordStats."@en ;
+    rdfs:domain zenodo:RecordStats ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#uniqueDownloads> .
+
+zenodo:views a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "views"@en ;
+    skos:definition "Total landing-page views aggregated across all versions of the concept record in RecordStats."@en ;
+    rdfs:domain zenodo:RecordStats ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#views> .
+
+zenodo:unique_views a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unique_views"@en ;
+    skos:definition "Unique landing-page session views aggregated across all versions in RecordStats."@en ;
+    rdfs:domain zenodo:RecordStats ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#uniqueViews> .
+
+zenodo:version_downloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version_downloads"@en ;
+    skos:definition "Total file downloads for this specific record version only in RecordStats."@en ;
+    rdfs:domain zenodo:RecordStats ;
+    rdfs:range xsd:integer ;
+    skos:closeMatch pulse:downloadCount .
+
+zenodo:version_unique_downloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version_unique_downloads"@en ;
+    skos:definition "Unique session file downloads for this specific record version only in RecordStats."@en ;
+    rdfs:domain zenodo:RecordStats ;
+    rdfs:range xsd:integer .
+
+zenodo:version_views a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version_views"@en ;
+    skos:definition "Landing-page views for this specific record version only in RecordStats."@en ;
+    rdfs:domain zenodo:RecordStats ;
+    rdfs:range xsd:integer .
+
+zenodo:version_unique_views a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version_unique_views"@en ;
+    skos:definition "Unique session landing-page views for this specific record version only in RecordStats."@en ;
+    rdfs:domain zenodo:RecordStats ;
+    rdfs:range xsd:integer .
+
+zenodo:volume a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "volume"@en ;
+    skos:definition "Total data transfer volume in bytes downloaded across all versions in RecordStats."@en ;
+    rdfs:domain zenodo:RecordStats ;
+    rdfs:range xsd:decimal .
+
+zenodo:version_volume a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version_volume"@en ;
+    skos:definition "Total data transfer volume in bytes downloaded for this specific version in RecordStats."@en ;
+    rdfs:domain zenodo:RecordStats ;
+    rdfs:range xsd:decimal .
+
+# --- Community & CommunityMetadata Properties ---
+
+zenodo:slug a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "slug"@en ;
+    skos:definition "URL-safe short slug identifying a Zenodo Community on GET /api/communities/{slug} (e.g. 'epfl', 'biosyslit', 'cernopenlab')."@en ;
+    rdfs:domain zenodo:Community ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#communitySlug> ;
+    skos:closeMatch pulse:organizationHandle .
+
+zenodo:curation_policy a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "curation_policy"@en ;
+    skos:definition "HTML-formatted editorial and curation policy text of a Zenodo Community (frequently naming curators)."@en ;
+    rdfs:domain zenodo:CommunityMetadata ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:curator .
+
+zenodo:page a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "page"@en ;
+    skos:definition "Extended HTML information/about page content on CommunityMetadata."@en ;
+    rdfs:domain zenodo:CommunityMetadata ;
+    rdfs:range xsd:string .
+
+zenodo:website a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "website"@en ;
+    skos:definition "External institutional or project website URL configured on CommunityMetadata."@en ;
+    rdfs:domain zenodo:CommunityMetadata ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+zenodo:organizations a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "organizations"@en ;
+    skos:definition "Affiliated OrganizationRef entries listed on CommunityMetadata."@en ;
+    rdfs:domain zenodo:CommunityMetadata ;
+    rdfs:range zenodo:OrganizationRef ;
+    skos:closeMatch schema:sourceOrganization .
+
+zenodo:access a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "access"@en ;
+    skos:definition "Nested CommunityAccess policy object on a Zenodo Community."@en ;
+    rdfs:domain zenodo:Community ;
+    rdfs:range zenodo:CommunityAccess .
+
+zenodo:visibility a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "visibility"@en ;
+    skos:definition "Visibility level of a Zenodo Community under community.access.visibility ('public' or 'restricted')."@en ;
+    rdfs:domain zenodo:CommunityAccess ;
+    rdfs:range xsd:string .
+
+zenodo:member_policy a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "member_policy"@en ;
+    skos:definition "Community membership admission policy ('open' or 'closed') under community.access."@en ;
+    rdfs:domain zenodo:CommunityAccess ;
+    rdfs:range xsd:string .
+
+zenodo:record_policy a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "record_policy"@en ;
+    skos:definition "Community record submission policy ('open', 'closed', or 'restricted') under community.access."@en ;
+    rdfs:domain zenodo:CommunityAccess ;
+    rdfs:range xsd:string .
+
+# --- Hypermedia Links Keys ---
+
+zenodo:self a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "self"@en ; skos:definition "API self-URL of the resource in links.self."@en ; rdfs:domain zenodo:Links ; rdfs:range xsd:string .
+zenodo:self_html a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "self_html"@en ; skos:definition "Browser-facing HTML URL of the record or community in links.self_html."@en ; rdfs:domain zenodo:Links ; rdfs:range xsd:string ; rdfs:subPropertyOf schema:url .
+zenodo:html a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "html"@en ; skos:definition "Browser-facing HTML landing page URL in links.html."@en ; rdfs:domain zenodo:Links ; rdfs:range xsd:string ; rdfs:subPropertyOf schema:url .
+zenodo:parent a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "parent"@en ; skos:definition "Concept-record parent API URL in links.parent."@en ; rdfs:domain zenodo:Links ; rdfs:range xsd:string .
+zenodo:parent_html a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "parent_html"@en ; skos:definition "Concept-record parent HTML URL in links.parent_html."@en ; rdfs:domain zenodo:Links ; rdfs:range xsd:string .
+zenodo:parent_doi a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "parent_doi"@en ; skos:definition "Concept DOI resolver URL in links.parent_doi."@en ; rdfs:domain zenodo:Links ; rdfs:range xsd:string .
+zenodo:latest a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "latest"@en ; skos:definition "API URL of the latest published version in links.latest."@en ; rdfs:domain zenodo:Links ; rdfs:range xsd:string .
+zenodo:latest_html a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "latest_html"@en ; skos:definition "HTML URL of the latest published version in links.latest_html."@en ; rdfs:domain zenodo:Links ; rdfs:range xsd:string .
+zenodo:versions a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "versions"@en ; skos:definition "API endpoint URL listing all versions of the record in links.versions."@en ; rdfs:domain zenodo:Links ; rdfs:range xsd:string .
+zenodo:archive a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "archive"@en ; skos:definition "ZIP archive download URL for all files in links.archive."@en ; rdfs:domain zenodo:Links ; rdfs:range xsd:string .
+zenodo:badge a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "badge"@en ; skos:definition "SVG DOI badge URL in links.badge."@en ; rdfs:domain zenodo:Links ; rdfs:range xsd:string .
+zenodo:download a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "download"@en ; skos:definition "Direct bitstream download URL on RecordFile links.download."@en ; rdfs:domain zenodo:Links ; rdfs:range xsd:string .
+zenodo:iiif_manifest a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "iiif_manifest"@en ; skos:definition "IIIF Presentation manifest URL for image records in links.iiif_manifest."@en ; rdfs:domain zenodo:Links ; rdfs:range xsd:string ; skos:exactMatch <https://w3id.org/rete/zenodo#iiifManifest> .
+zenodo:iiif_api a rdf:Property, owl:DatatypeProperty ; skos:prefLabel "iiif_api"@en ; skos:definition "IIIF Image API base endpoint URL in links.iiif_api."@en ; rdfs:domain zenodo:Links ; rdfs:range xsd:string .

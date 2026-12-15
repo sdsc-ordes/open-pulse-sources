@@ -1,0 +1,156 @@
+@prefix epfl:    <https://w3id.org/rete/epflgraph#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix schema:  <https://schema.org/> .
+
+#################################################################
+#  Ontology
+#################################################################
+
+epfl: a owl:Ontology ;
+    dcterms:title "EPFL GraphOntology (rete)"@en ;
+    rdfs:comment """A domain ontology for the EPFL GraphOntology: a Wikipedia-derived
+        concept graph of concepts, categories, concept clusters and curated areas,
+        linked by hierarchical, semantic and embedding-similarity edges, with
+        multilingual page content and vector embeddings.
+
+        Being a concept graph, it is modelled on SKOS — the W3C standard for concept
+        schemes — so it is interoperable by construction: nodes are skos:Concepts in a
+        skos:ConceptScheme, hierarchy uses skos:broader/narrower, association uses
+        skos:related, and cross-scheme alignment (to OpenAlex topics) uses
+        skos:relatedMatch. Labels/content map to SKOS/Dublin Core/schema.org.
+
+        Kept within OWL 2 QL (domain/range, subClass/subProperty, inverseOf, symmetric
+        properties and existential superclass restrictions only) so rete's reasoner can
+        use it. Edge weights (score/normalised_score) live on the Parquet edge rows and
+        can be attached to the corresponding triples with RDF-star when built."""@en ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    rdfs:seeAlso <https://www.epfl.ch/about/data/epfl-graph/> ;
+    owl:versionInfo "1.0.0 (2026-07-17)" .
+
+epfl:scheme a skos:ConceptScheme ;
+    dcterms:title "EPFL GraphOntology concept scheme"@en ;
+    rdfs:comment "The concept scheme that all EPFL GraphOntology nodes belong to."@en .
+
+#################################################################
+#  Node classes
+#################################################################
+
+epfl:Concept a owl:Class ;
+    rdfs:label "Concept"@en ;
+    rdfs:comment "A concept node (a Wikipedia page / topic). 6.2M nodes."@en ;
+    rdfs:subClassOf skos:Concept .
+
+epfl:Category a owl:Class ;
+    rdfs:label "Category"@en ;
+    rdfs:comment "A Wikipedia-style category grouping concepts."@en ;
+    rdfs:subClassOf skos:Concept .
+
+epfl:ConceptsCluster a owl:Class ;
+    rdfs:label "Concepts cluster"@en ;
+    rdfs:comment "A cluster grouping related concepts."@en ;
+    rdfs:subClassOf skos:Collection .
+
+epfl:CuratedArea a owl:Class ;
+    rdfs:label "Curated area"@en ;
+    rdfs:comment "A human-curated area of the graph."@en ;
+    rdfs:subClassOf skos:Concept .
+
+#################################################################
+#  Semantic relations  (all subproperties of skos:semanticRelation)
+#################################################################
+
+epfl:broader a owl:ObjectProperty ;
+    rdfs:label "has broader"@en ;
+    rdfs:comment "Points to a parent in the hierarchy (Category→Category, CuratedArea→CuratedArea child-to-parent edges)."@en ;
+    rdfs:subPropertyOf skos:broader ; owl:inverseOf epfl:narrower .
+
+epfl:narrower a owl:ObjectProperty ;
+    rdfs:label "has narrower"@en ;
+    rdfs:comment "Points to a child in the hierarchy (Category/ConceptsCluster parent-to-child edges)."@en ;
+    rdfs:subPropertyOf skos:narrower .
+
+epfl:related a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label "related"@en ;
+    rdfs:comment "Undirected / symmetric concept-concept association."@en ;
+    rdfs:domain epfl:Concept ; rdfs:range epfl:Concept ;
+    rdfs:subPropertyOf skos:related .
+
+epfl:relatedDirected a owl:ObjectProperty ;
+    rdfs:label "related (directed)"@en ;
+    rdfs:comment "Directed concept-concept semantic link."@en ;
+    rdfs:domain epfl:Concept ; rdfs:range epfl:Concept ;
+    rdfs:subPropertyOf skos:semanticRelation .
+
+epfl:similarTo a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label "similar to"@en ;
+    rdfs:comment "Concept-concept embedding similarity (the 192.6M-edge similarity graph). The similarity score is an edge attribute in the Parquet (attach with RDF-star)."@en ;
+    rdfs:domain epfl:Concept ; rdfs:range epfl:Concept ;
+    rdfs:subPropertyOf skos:related .
+
+epfl:anchorPage a owl:ObjectProperty ;
+    rdfs:label "anchor page"@en ;
+    rdfs:comment "The representative concept (page) of a category."@en ;
+    rdfs:domain epfl:Category ; rdfs:range epfl:Concept ;
+    rdfs:subPropertyOf skos:related .
+
+epfl:memberOfCluster a owl:ObjectProperty ;
+    rdfs:label "member of cluster"@en ;
+    rdfs:comment "A concept belongs to a concepts cluster."@en ;
+    rdfs:domain epfl:Concept ; rdfs:range epfl:ConceptsCluster ;
+    rdfs:subPropertyOf skos:member ; owl:inverseOf epfl:hasMember .
+
+epfl:hasMember a owl:ObjectProperty ;
+    rdfs:label "has member"@en ;
+    rdfs:domain epfl:ConceptsCluster ; rdfs:range epfl:Concept ;
+    rdfs:subPropertyOf skos:member .
+
+epfl:alignedTopic a owl:ObjectProperty ;
+    rdfs:label "aligned OpenAlex topic"@en ;
+    rdfs:comment "Cross-scheme alignment from a category to an OpenAlex topic (with embedding/wikipedia scores on the edge)."@en ;
+    rdfs:domain epfl:Category ;
+    rdfs:subPropertyOf skos:relatedMatch .
+
+epfl:inScheme a owl:ObjectProperty ;
+    rdfs:label "in scheme"@en ;
+    rdfs:domain skos:Concept ; rdfs:range skos:ConceptScheme ;
+    owl:equivalentProperty skos:inScheme .
+
+#################################################################
+#  Datatype properties
+#################################################################
+
+epfl:nodeId a owl:DatatypeProperty ; rdfs:label "node id"@en ;
+    rdfs:comment "Identifier of the node within the graph."@en ;
+    rdfs:range xsd:string .
+
+epfl:name a owl:DatatypeProperty ; rdfs:label "name"@en ;
+    rdfs:comment "Display name / preferred label of the node."@en ;
+    rdfs:range xsd:string ; rdfs:subPropertyOf skos:prefLabel .
+
+epfl:fullContent a owl:DatatypeProperty ; rdfs:label "full content"@en ;
+    rdfs:comment "Full page text of a concept (multilingual; the language is the literal's language tag)."@en ;
+    rdfs:domain epfl:Concept ; rdfs:range rdfs:Literal ; rdfs:subPropertyOf schema:text .
+
+epfl:embedding a owl:DatatypeProperty ; rdfs:label "embedding"@en ;
+    rdfs:comment "Serialized vector embedding of the node."@en ;
+    rdfs:range xsd:string .
+
+epfl:depth a owl:DatatypeProperty ; rdfs:label "depth"@en ;
+    rdfs:range xsd:integer .
+
+epfl:referencePageUrl a owl:DatatypeProperty ; rdfs:label "reference page URL"@en ;
+    rdfs:domain epfl:Category ; rdfs:range xsd:anyURI ; rdfs:subPropertyOf foaf:page .
+
+epfl:score a owl:DatatypeProperty ; rdfs:label "score"@en ;
+    rdfs:comment "Edge weight / similarity score (an attribute of a similarity/relation edge; use with RDF-star qualification)."@en ;
+    rdfs:range xsd:double .
+
+epfl:isOntologyConcept a owl:DatatypeProperty ; rdfs:label "is ontology concept"@en ; rdfs:domain epfl:Concept ; rdfs:range xsd:boolean .
+epfl:isOntologyCategory a owl:DatatypeProperty ; rdfs:label "is ontology category"@en ; rdfs:domain epfl:Concept ; rdfs:range xsd:boolean .
+epfl:isNoise a owl:DatatypeProperty ; rdfs:label "is noise"@en ; rdfs:domain epfl:Concept ; rdfs:range xsd:boolean .

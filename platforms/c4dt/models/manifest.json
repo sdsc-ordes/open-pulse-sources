@@ -1,0 +1,107 @@
+{
+  "platform": "c4dt",
+  "prefix": "c4dt",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/c4dt#",
+  "primary_schema_strategy": "json_schema_rdf",
+  "generated_ttl_files": [
+    {
+      "file": "../c4dt-definitions.ttl",
+      "role": "definitions",
+      "bytes": 24923,
+      "sha256": "4ccc01bdbaf5bdb03f2e8a05865bd77c19985004827b636d0e3b713a7e6d5223"
+    },
+    {
+      "file": "../c4dt-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 16271,
+      "sha256": "f9b8ffefebe6c2eeb8989b3c301bc2bcdf0a14823e00a8b7a1f6d39d6d8d4430"
+    },
+    {
+      "file": "../c4dt-shapes.ttl",
+      "role": "shapes",
+      "bytes": 12771,
+      "sha256": "ba82ab982ff434918f32e77eb643c5f3dfe09ecde44195c322ec76b71b5ef588"
+    },
+    {
+      "file": "../c4dt-combined.ttl",
+      "role": "combined",
+      "bytes": 53344,
+      "sha256": "6de46c86a7e0ada6cba9bd57e1f54c9c8bee5e4b9a8bcdaa97c3d5313c050366"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "c4dt-combined.ttl",
+      "bytes": 25646,
+      "sha256": "8fd887cba31272e34b2c7f37a00311fc23025e94280b95cefaa699c4e7ef7b83",
+      "sliced": false
+    },
+    {
+      "file": "01_project.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (upstream YAML validator schema)",
+      "source_url": "https://raw.githubusercontent.com/c4dt/showcase_v2/main/utils/schemas/project.json",
+      "bytes": 5313,
+      "sha256": "3fcb51ad018422d22260a4387426f017f25b64c1ad01fbf2e755a2f7b3b38c57",
+      "sliced": false
+    },
+    {
+      "file": "02_projects.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (upstream projects map schema)",
+      "source_url": "https://raw.githubusercontent.com/c4dt/showcase_v2/main/utils/schemas/projects.json",
+      "bytes": 234,
+      "sha256": "d7021bded6495b665d695965c98d287bd2eab85249456508634cfbde342ebd80",
+      "sliced": false
+    },
+    {
+      "file": "03_lab.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (upstream lab validator schema)",
+      "source_url": "https://raw.githubusercontent.com/c4dt/showcase_v2/main/utils/schemas/lab.json",
+      "bytes": 1362,
+      "sha256": "78c8147458362e4bcf0be5ce9383253bbd49cb1dc78335a6637cdbf2dcc77cbd",
+      "sliced": false
+    },
+    {
+      "file": "04_labs.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (upstream labs map schema)",
+      "source_url": "https://raw.githubusercontent.com/c4dt/showcase_v2/main/utils/schemas/labs.json",
+      "bytes": 222,
+      "sha256": "9b838d8febf2f566e65f9b0f4439ceb1987ad2c2c71b4329717d65506edd4e4b",
+      "sliced": false
+    },
+    {
+      "file": "05_project.d.ts",
+      "kind": "typescript-types",
+      "format": "application/typescript (`json-schema-to-typescript` generated)",
+      "source_url": "https://raw.githubusercontent.com/c4dt/showcase_v2/main/types/project.d.ts",
+      "bytes": 2936,
+      "sha256": "53e2d89a230223a06d3e232a6a504ac570267af13888627c159357822b93444a",
+      "sliced": false
+    },
+    {
+      "file": "06_c4dt.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle (OWL 2 QL)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/c4dt/c4dt.ttl",
+      "bytes": 36453,
+      "sha256": "639efd7e0e2d618660bfd9e074e7b9ad11e553f1726b839f3cca7e483b4ac4a8",
+      "sliced": false
+    },
+    {
+      "file": "07_schema.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/c4dt/schema.json",
+      "bytes": 7520,
+      "sha256": "ef7331681d59507fc65f29c41632d548c973b0cd3daa0e2b4dc272db575e13d6",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

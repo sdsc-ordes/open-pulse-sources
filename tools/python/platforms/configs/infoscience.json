@@ -1,0 +1,66 @@
+{
+  "platform": "infoscience",
+  "brand": "Infoscience",
+  "prefix": "infoScience",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/infoscience#",
+  "title": "Open Pulse Platform Ontology - EPFL Infoscience (DSpace-CRIS 7.6)",
+  "abstract": "Source-faithful ontology mirroring EPFL Infoscience DSpace-CRIS 7.6 HAL+JSON wire envelopes and metadata value structures alongside EPFL scholarly entities.",
+  "see_also": [
+    "https://infoscience.epfl.ch",
+    "https://raw.githubusercontent.com/4Science/Rest7Contract/main-cris/items.md"
+  ],
+  "rdf_schemas": [
+    {
+      "source": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/epfl-infoscience/epfl-infoscience.ttl",
+      "source_namespace": "https://w3id.org/rete/infoscience#",
+      "default_domain_class": "Item"
+    }
+  ],
+  "json_schemas": [
+    {
+      "source": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/epfl-infoscience/schema.json",
+      "def_key": "item",
+      "target_class": "ParquetItem",
+      "label": "Rete epfl-infoscience/schema.json ($defs.item)"
+    },
+    {
+      "source": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/epfl-infoscience/schema.json",
+      "def_key": "fulltext",
+      "target_class": "ParquetFulltext",
+      "label": "Rete epfl-infoscience/schema.json ($defs.fulltext)"
+    }
+  ],
+  "inline_class_aliases": {
+    "DiscoverResponse._embedded": "DiscoverEmbedded",
+    "DiscoverEmbedded.searchResult": "SearchResult",
+    "SearchResult._embedded": "SearchResultEmbedded",
+    "SearchResultEmbedded.objects": "SearchObject",
+    "SearchResult.page": "PageInfo",
+    "SearchObject._embedded": "SearchObjectEmbedded",
+    "SearchObjectEmbedded.indexableObject": "Item",
+    "Item.metadata": "MetadataMap"
+  },
+  "map_container_value_classes": {
+    "Item.metadata": "MetadataValue"
+  },
+  "probe_calls": [
+    {
+      "name": "discover_orgunit_epfl",
+      "url": "https://infoscience.epfl.ch/server/api/discover/search/objects?configuration=orgunit&size=1",
+      "file": "fixtures/infoscience/discover_sample.json",
+      "target_class": "DiscoverResponse"
+    },
+    {
+      "name": "orgunit_items",
+      "url": "https://infoscience.epfl.ch/server/api/discover/search/objects?configuration=orgunit&size=5",
+      "file": "fixtures/infoscience/orgunit_items_sample.json",
+      "target_class": "Item"
+    },
+    {
+      "name": "publication_items",
+      "url": "https://infoscience.epfl.ch/server/api/discover/search/objects?configuration=researchoutputs&size=5",
+      "file": "fixtures/infoscience/publication_items_sample.json",
+      "target_class": "Item"
+    }
+  ]
+}

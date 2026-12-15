@@ -1,0 +1,830 @@
+@prefix ror: <https://openpulse.science/ontology/platforms/ror#> .
+@prefix reteRor: <https://w3id.org/rete/ror#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — ROR REST API v2 & Schema v2
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/ror#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - ROR REST API v2" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim Research Organization Registry (ROR) REST API v2 and data-dump Schema v2 JSON payloads for research organizations, multilingual names/acronyms/aliases, GeoNames locations, links, external identifiers (FundRef, GRID, ISNI, Wikidata), inter-organizational hierarchy/predecessor relationships, admin provenance, and search facet envelopes, aligned to Open Pulse and https://w3id.org/rete/ror#." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://ror.readme.io/docs/api-overview>, <https://github.com/ror-community/ror-schema/blob/master/ror_schema_v2_1.json>, <https://w3id.org/rete/ror#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (PascalCase per ROR v2 API object type)
+# ---------------------------------------------------------
+
+ror:Organization a rdfs:Class, owl:Class ;
+    skos:prefLabel "ROR Organization"@en ;
+    skos:definition "Research organization record returned by GET /v2/organizations/{id} and inside GET /v2/organizations items[]."@en ;
+    rdfs:subClassOf org:Organization ;
+    skos:exactMatch reteRor:Organization .
+
+ror:NameEntry a rdfs:Class, owl:Class ;
+    skos:prefLabel "ROR Name Entry"@en ;
+    skos:definition "Typed name, label, alias, or acronym entry inside organization.names[] ({value, types, lang})."@en .
+
+ror:Location a rdfs:Class, owl:Class ;
+    skos:prefLabel "ROR Location"@en ;
+    skos:definition "Geographic location entry inside organization.locations[] pairing a GeoNames identifier with resolved geonames_details."@en .
+
+ror:GeonamesDetails a rdfs:Class, owl:Class ;
+    skos:prefLabel "ROR GeoNames Details"@en ;
+    skos:definition "Resolved GeoNames administrative and WGS84 coordinate details nested under location.geonames_details."@en .
+
+ror:Link a rdfs:Class, owl:Class ;
+    skos:prefLabel "ROR Link"@en ;
+    skos:definition "Typed external URL entry ({type, value} for website or wikipedia) inside organization.links[]."@en .
+
+ror:ExternalId a rdfs:Class, owl:Class ;
+    skos:prefLabel "ROR External Identifier"@en ;
+    skos:definition "Cross-registry identifier block ({type, all, preferred} for fundref, grid, isni, or wikidata) inside organization.external_ids[]."@en ;
+    rdfs:subClassOf pulse:ExternalIdentifier .
+
+ror:Relationship a rdfs:Class, owl:Class ;
+    skos:prefLabel "ROR Organization Relationship"@en ;
+    skos:definition "Directed or symmetric organizational link ({type, id, label} for parent, child, related, predecessor, or successor) inside organization.relationships[]."@en .
+
+ror:AdminMetadata a rdfs:Class, owl:Class ;
+    skos:prefLabel "ROR Admin Metadata"@en ;
+    skos:definition "Administrative provenance object nested under organization.admin containing created and last_modified events."@en .
+
+ror:AdminEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "ROR Admin Lifecycle Event"@en ;
+    skos:definition "Creation or modification timestamp and schema version block ({date, schema_version}) inside admin.created and admin.last_modified."@en .
+
+ror:SearchResponse a rdfs:Class, owl:Class ;
+    skos:prefLabel "ROR Search Response"@en ;
+    skos:definition "Search response envelope returned by GET /v2/organizations?query=... (number_of_results, time_taken, items, meta)."@en .
+
+ror:SearchMeta a rdfs:Class, owl:Class ;
+    skos:prefLabel "ROR Search Facet Metadata"@en ;
+    skos:definition "Facet aggregation summary object nested under search response meta (types, countries, continents, statuses)."@en .
+
+ror:FacetBucket a rdfs:Class, owl:Class ;
+    skos:prefLabel "ROR Search Facet Bucket"@en ;
+    skos:definition "Single facet count bucket ({id, title, count}) inside SearchMeta arrays."@en .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim ROR REST API v2 JSON Wire Keys
+# ---------------------------------------------------------
+
+# --- Organization Core & Identity Properties ---
+
+ror:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Canonical ROR HTTPS URL (e.g. 'https://ror.org/02s376052') on Organization and Relationship (or lowercase facet code string on FacetBucket)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch pulse:ror ;
+    skos:closeMatch reteRor:rorId ;
+    skos:editorialNote "ROR v2 id is always the full canonical URL https://ror.org/[0-9a-z]{9} matching pulse:ror's SHACL pattern; reteRor:rorId stores the bare 9-character suffix."@en .
+
+ror:status a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "status"@en ;
+    skos:definition "Registry lifecycle status of the organization ('active', 'inactive', or 'withdrawn')."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteRor:status .
+
+ror:established a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "established"@en ;
+    skos:definition "Four-digit founding year of the organization (integer, nullable)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:integer ;
+    skos:closeMatch reteRor:established .
+
+ror:types a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "types"@en ;
+    skos:definition "Organization classification strings on Organization ('education', 'funder', 'healthcare', 'company', 'archive', 'nonprofit', 'government', 'facility', 'other'), name role strings on NameEntry ('ror_display', 'label', 'alias', 'acronym'), or FacetBucket objects on SearchMeta."@en ;
+    skos:closeMatch pulse:organizationType .
+
+ror:domains a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "domains"@en ;
+    skos:definition "Registered internet domain names associated with the organization (e.g. 'epfl.ch')."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+# --- Names ---
+
+ror:names a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "names"@en ;
+    skos:definition "Array of multilingual and typed NameEntry objects on an Organization (replaces v1 name/aliases/acronyms/labels)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range ror:NameEntry .
+
+ror:value a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "value"@en ;
+    skos:definition "Name text on NameEntry (where types containing 'ror_display' selects the primary display name) or URL string on Link."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:name, schema:url, reteRor:name, reteRor:website, reteRor:wikipedia ;
+    skos:editorialNote "Select the NameEntry whose types[] includes 'ror_display' when projecting to canonical schema:name."@en .
+
+ror:lang a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lang"@en ;
+    skos:definition "ISO 639 two-letter language code of a NameEntry (nullable, e.g. missing on language-neutral acronyms)."@en ;
+    rdfs:domain ror:NameEntry ;
+    rdfs:range xsd:string .
+
+# --- Locations & GeoNames ---
+
+ror:locations a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "locations"@en ;
+    skos:definition "Array of Location entries where the organization is sited."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range ror:Location ;
+    skos:closeMatch reteRor:locatedIn .
+
+ror:geonames_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "geonames_id"@en ;
+    skos:definition "Numeric GeoNames feature identifier of a Location."@en ;
+    rdfs:domain ror:Location ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteRor:geonamesId .
+
+ror:geonames_details a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "geonames_details"@en ;
+    skos:definition "Nested GeonamesDetails object carrying country, subdivision, continent, locality name, and coordinates."@en ;
+    rdfs:domain ror:Location ;
+    rdfs:range ror:GeonamesDetails .
+
+ror:continent_code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "continent_code"@en ;
+    skos:definition "Two-letter GeoNames continent code (e.g. 'EU', 'NA', 'AS')."@en ;
+    rdfs:domain ror:GeonamesDetails ;
+    rdfs:range xsd:string .
+
+ror:continent_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "continent_name"@en ;
+    skos:definition "English continent name on GeonamesDetails (e.g. 'Europe')."@en ;
+    rdfs:domain ror:GeonamesDetails ;
+    rdfs:range xsd:string .
+
+ror:country_code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country_code"@en ;
+    skos:definition "ISO 3166-1 alpha-2 country code on GeonamesDetails (e.g. 'CH')."@en ;
+    rdfs:domain ror:GeonamesDetails ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteRor:countryCode .
+
+ror:country_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country_name"@en ;
+    skos:definition "English country name on GeonamesDetails (e.g. 'Switzerland')."@en ;
+    rdfs:domain ror:GeonamesDetails ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteRor:countryName ;
+    skos:closeMatch pulse:location .
+
+ror:country_subdivision_code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country_subdivision_code"@en ;
+    skos:definition "First-level administrative subdivision code (e.g. Swiss canton 'VD' or US state 'CA')."@en ;
+    rdfs:domain ror:GeonamesDetails ;
+    rdfs:range xsd:string .
+
+ror:country_subdivision_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country_subdivision_name"@en ;
+    skos:definition "First-level administrative subdivision name (e.g. 'Vaud')."@en ;
+    rdfs:domain ror:GeonamesDetails ;
+    rdfs:range xsd:string .
+
+ror:lat a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lat"@en ;
+    skos:definition "WGS84 decimal latitude of the GeoNames feature."@en ;
+    rdfs:domain ror:GeonamesDetails ;
+    skos:exactMatch reteRor:lat, geo:lat .
+
+ror:lng a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lng"@en ;
+    skos:definition "WGS84 decimal longitude of the GeoNames feature."@en ;
+    rdfs:domain ror:GeonamesDetails ;
+    skos:exactMatch reteRor:long, geo:long .
+
+ror:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "City or locality name on GeonamesDetails (e.g. 'Lausanne')."@en ;
+    rdfs:domain ror:GeonamesDetails ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteRor:locationName ;
+    skos:closeMatch pulse:location ;
+    skos:editorialNote "TRAP: In ROR Schema v2, top-level organization.name was removed in favor of organization.names[]; ror:name appears strictly inside location.geonames_details as the city/locality name!"@en .
+
+# --- Links, External IDs & Relationships ---
+
+ror:links a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "links"@en ;
+    skos:definition "Array of typed Link objects (website, wikipedia) on an Organization."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range ror:Link ;
+    skos:closeMatch schema:url .
+
+ror:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Discriminator string on Link ('website' | 'wikipedia'), ExternalId ('fundref' | 'grid' | 'isni' | 'wikidata'), or Relationship ('parent' | 'child' | 'related' | 'predecessor' | 'successor')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:identifierScheme .
+
+ror:external_ids a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "external_ids"@en ;
+    skos:definition "Array of ExternalId cross-reference blocks on an Organization."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range ror:ExternalId ;
+    skos:closeMatch pulse:hasExternalIdentifier .
+
+ror:all a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "all"@en ;
+    skos:definition "Array of all known identifier strings for a given ExternalId scheme on an Organization."@en ;
+    rdfs:domain ror:ExternalId ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier ;
+    skos:closeMatch reteRor:fundref, reteRor:grid, reteRor:isni, reteRor:wikidata .
+
+ror:preferred a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "preferred"@en ;
+    skos:definition "Preferred identifier string for an ExternalId scheme (nullable; falls back to all[0] when null)."@en ;
+    rdfs:domain ror:ExternalId ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier ;
+    skos:closeMatch reteRor:fundref, reteRor:grid, reteRor:isni, reteRor:wikidata ;
+    skos:editorialNote "TRAP: preferred is frequently null on ISNI and Wikidata entries in ROR v2 even when all[] is non-empty (e.g. EPFL https://ror.org/02s376052); fall back to all[0] when preferred is null."@en .
+
+ror:relationships a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relationships"@en ;
+    skos:definition "Array of inter-organizational Relationship entries (parent, child, related, predecessor, successor)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range ror:Relationship ;
+    skos:closeMatch org:unitOf, org:hasUnit, reteRor:hasParent, reteRor:hasChild, reteRor:relatedOrganization, reteRor:predecessor, reteRor:successor .
+
+ror:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "label"@en ;
+    skos:definition "Display name of the target organization on a Relationship entry."@en ;
+    rdfs:domain ror:Relationship ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+# --- Admin Metadata ---
+
+ror:admin a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "admin"@en ;
+    skos:definition "Nested AdminMetadata record tracking creation and last modification of the ROR entry."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range ror:AdminMetadata .
+
+ror:created a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "created"@en ;
+    skos:definition "AdminEvent recording when the ROR record was created and under which schema version."@en ;
+    rdfs:domain ror:AdminMetadata ;
+    rdfs:range ror:AdminEvent .
+
+ror:last_modified a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "last_modified"@en ;
+    skos:definition "AdminEvent recording when the ROR record was most recently modified and under which schema version."@en ;
+    rdfs:domain ror:AdminMetadata ;
+    rdfs:range ror:AdminEvent .
+
+ror:date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date"@en ;
+    skos:definition "ISO-8601 calendar date string (YYYY-MM-DD) on an AdminEvent."@en ;
+    rdfs:domain ror:AdminEvent ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:dateCreated, schema:dateModified .
+
+ror:schema_version a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "schema_version"@en ;
+    skos:definition "ROR JSON schema version string active during an AdminEvent (e.g. '1.0', '2.0', '2.1')."@en ;
+    rdfs:domain ror:AdminEvent ;
+    rdfs:range xsd:string .
+
+# --- Search Envelope Properties (GET /v2/organizations?query=...) ---
+
+ror:number_of_results a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "number_of_results"@en ;
+    skos:definition "Total number of matching ROR organizations in a SearchResponse."@en ;
+    rdfs:domain ror:SearchResponse ;
+    rdfs:range xsd:integer .
+
+ror:time_taken a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "time_taken"@en ;
+    skos:definition "Server query execution time in milliseconds on a SearchResponse."@en ;
+    rdfs:domain ror:SearchResponse ;
+    rdfs:range xsd:integer .
+
+ror:items a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "items"@en ;
+    skos:definition "Page of matching Organization records returned in a SearchResponse."@en ;
+    rdfs:domain ror:SearchResponse ;
+    rdfs:range ror:Organization .
+
+ror:meta a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "meta"@en ;
+    skos:definition "Nested SearchMeta facet aggregations on a SearchResponse."@en ;
+    rdfs:domain ror:SearchResponse ;
+    rdfs:range ror:SearchMeta .
+
+ror:continents a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "continents"@en ;
+    skos:definition "Continent FacetBucket aggregation array on SearchMeta."@en ;
+    rdfs:domain ror:SearchMeta ;
+    rdfs:range ror:FacetBucket .
+
+ror:countries a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "countries"@en ;
+    skos:definition "Country FacetBucket aggregation array on SearchMeta."@en ;
+    rdfs:domain ror:SearchMeta ;
+    rdfs:range ror:FacetBucket .
+
+ror:statuses a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "statuses"@en ;
+    skos:definition "Status FacetBucket aggregation array on SearchMeta."@en ;
+    rdfs:domain ror:SearchMeta ;
+    rdfs:range ror:FacetBucket .
+
+ror:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Human-readable facet label on a SearchMeta FacetBucket."@en ;
+    rdfs:domain ror:FacetBucket ;
+    rdfs:range xsd:string .
+
+ror:count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "count"@en ;
+    skos:definition "Matching organization count on a SearchMeta FacetBucket."@en ;
+    rdfs:domain ror:FacetBucket ;
+    rdfs:range xsd:integer .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — ROR REST API v2 Controlled Vocabularies
+# ---------------------------------------------------------
+
+# --- 1. Organization Types (9 closed ROR v2 values) ---
+
+ror:OrganizationTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ROR Organization Type Enumeration"@en ;
+    skos:definition "Wire values of ror:types on ROR Schema v2 Organization records."@en ;
+    skos:exactMatch pulse:OrganizationTypeEnumeration .
+
+ror:org_type_education a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "education"@en ;
+    skos:notation "education" ;
+    skos:definition "A university or similar institution involved in providing education and educating/employing researchers."@en ;
+    skos:exactMatch pulse:University, reteRor:Education .
+
+ror:org_type_funder a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "funder"@en ;
+    skos:notation "funder" ;
+    skos:definition "An organization that awards research grants and funding (introduced in ROR Schema v2)."@en ;
+    skos:exactMatch reteRor:Funder ;
+    skos:closeMatch pulse:OtherOrganizationType .
+
+ror:org_type_healthcare a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "healthcare"@en ;
+    skos:notation "healthcare" ;
+    skos:definition "A medical care facility such as a hospital or medical clinic where research is conducted."@en ;
+    skos:exactMatch reteRor:Healthcare ;
+    skos:closeMatch pulse:OtherOrganizationType .
+
+ror:org_type_company a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "company"@en ;
+    skos:notation "company" ;
+    skos:definition "A private for-profit corporate entity involved in conducting or sponsoring research."@en ;
+    skos:exactMatch pulse:PrivateCompany, reteRor:Company .
+
+ror:org_type_archive a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "archive"@en ;
+    skos:notation "archive" ;
+    skos:definition "An organization involved in stewarding research and cultural heritage materials (libraries, museums, zoos, repositories)."@en ;
+    skos:exactMatch reteRor:Archive ;
+    skos:closeMatch pulse:Publisher .
+
+ror:org_type_nonprofit a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "nonprofit"@en ;
+    skos:notation "nonprofit" ;
+    skos:definition "A non-profit and non-governmental organization involved in conducting or funding research."@en ;
+    skos:exactMatch pulse:NonProfitOrganization, reteRor:Nonprofit .
+
+ror:org_type_government a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "government"@en ;
+    skos:notation "government" ;
+    skos:definition "An organization that is part of or operated by a national, regional, or local government and conducts or supports research."@en ;
+    skos:exactMatch pulse:GovernmentAgency, reteRor:Government .
+
+ror:org_type_facility a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "facility"@en ;
+    skos:notation "facility" ;
+    skos:definition "A specialized institute, laboratory, observatory, or research center dedicated primarily to research."@en ;
+    skos:exactMatch pulse:ResearchInstitution, reteRor:Facility .
+
+ror:org_type_other a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:definition "Any research organization that does not fit the eight specific ROR categories."@en ;
+    skos:exactMatch pulse:OtherOrganizationType, reteRor:OtherOrganization .
+
+# --- 2. Name Types ---
+
+ror:NameTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ROR Name Type Enumeration"@en ;
+    skos:definition "Wire values of ror:types on ROR v2 NameEntry objects."@en .
+
+ror:name_type_ror_display a ror:NameTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ror_display"@en ;
+    skos:notation "ror_display" ;
+    skos:definition "The single canonical display name designated for the ROR record (exactly one NameEntry per organization)."@en .
+
+ror:name_type_label a ror:NameTypeEnumeration, skos:Concept ;
+    skos:prefLabel "label"@en ;
+    skos:notation "label" ;
+    skos:definition "Official name of the organization in a specific language."@en .
+
+ror:name_type_alias a ror:NameTypeEnumeration, skos:Concept ;
+    skos:prefLabel "alias"@en ;
+    skos:notation "alias" ;
+    skos:definition "Alternative, colloquial, or former name by which the organization is known."@en .
+
+ror:name_type_acronym a ror:NameTypeEnumeration, skos:Concept ;
+    skos:prefLabel "acronym"@en ;
+    skos:notation "acronym" ;
+    skos:definition "Short acronym or initialism for the organization (e.g. 'EPFL', 'CERN')."@en .
+
+# --- 3. Link Types ---
+
+ror:LinkTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ROR Link Type Enumeration"@en ;
+    skos:definition "Wire values of ror:type on ROR v2 Link objects."@en .
+
+ror:link_type_website a ror:LinkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "website"@en ;
+    skos:notation "website" ;
+    skos:definition "Official institutional homepage URL."@en .
+
+ror:link_type_wikipedia a ror:LinkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "wikipedia"@en ;
+    skos:notation "wikipedia" ;
+    skos:definition "Wikipedia article URL describing the organization."@en .
+
+# --- 4. Relationship Types ---
+
+ror:RelationshipTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ROR Relationship Type Enumeration"@en ;
+    skos:definition "Wire values of ror:type on ROR v2 Relationship objects."@en .
+
+ror:rel_parent a ror:RelationshipTypeEnumeration, skos:Concept ;
+    skos:prefLabel "parent"@en ;
+    skos:notation "parent" ;
+    skos:definition "Parent governing or umbrella organization (projects to org:unitOf)."@en ;
+    skos:closeMatch org:unitOf, reteRor:hasParent .
+
+ror:rel_child a ror:RelationshipTypeEnumeration, skos:Concept ;
+    skos:prefLabel "child"@en ;
+    skos:notation "child" ;
+    skos:definition "Subsidiary institute, laboratory, center, or unit (projects to org:hasUnit)."@en ;
+    skos:closeMatch org:hasUnit, reteRor:hasChild .
+
+ror:rel_related a ror:RelationshipTypeEnumeration, skos:Concept ;
+    skos:prefLabel "related"@en ;
+    skos:notation "related" ;
+    skos:definition "Affiliated or partner organization without strict parent/child subordination."@en ;
+    skos:closeMatch reteRor:relatedOrganization .
+
+ror:rel_predecessor a ror:RelationshipTypeEnumeration, skos:Concept ;
+    skos:prefLabel "predecessor"@en ;
+    skos:notation "predecessor" ;
+    skos:definition "Historical organization from which this organization was formed by merger, split, or rename."@en ;
+    skos:closeMatch reteRor:predecessor .
+
+ror:rel_successor a ror:RelationshipTypeEnumeration, skos:Concept ;
+    skos:prefLabel "successor"@en ;
+    skos:notation "successor" ;
+    skos:definition "Organization that succeeded an inactive or merged ROR organization."@en ;
+    skos:closeMatch reteRor:successor .
+
+# --- 5. Record Lifecycle Statuses ---
+
+ror:StatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ROR Record Status Enumeration"@en ;
+    skos:definition "Wire values of ror:status on ROR v2 Organization records."@en .
+
+ror:status_active a ror:StatusEnumeration, skos:Concept ;
+    skos:prefLabel "active"@en ;
+    skos:notation "active" ;
+    skos:definition "Currently operating organization actively maintained in ROR."@en .
+
+ror:status_inactive a ror:StatusEnumeration, skos:Concept ;
+    skos:prefLabel "inactive"@en ;
+    skos:notation "inactive" ;
+    skos:definition "Ceased, merged, or dissolved organization retained for historical provenance."@en .
+
+ror:status_withdrawn a ror:StatusEnumeration, skos:Concept ;
+    skos:prefLabel "withdrawn"@en ;
+    skos:notation "withdrawn" ;
+    skos:definition "Record withdrawn from ROR due to duplication or out-of-scope creation."@en .
+
+# --- 6. External Identifier Schemes ---
+
+ror:ExternalIdTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ROR External Identifier Type Enumeration"@en ;
+    skos:definition "Wire values of ror:type on ROR v2 ExternalId objects."@en ;
+    skos:closeMatch pulse:IdentifierSchemeEnumeration .
+
+ror:extid_fundref a ror:ExternalIdTypeEnumeration, skos:Concept ;
+    skos:prefLabel "fundref"@en ;
+    skos:notation "fundref" ;
+    skos:definition "Crossref Funder Registry identifier (Open Funder Registry)."@en ;
+    skos:closeMatch pulse:OtherIdentifierScheme .
+
+ror:extid_grid a ror:ExternalIdTypeEnumeration, skos:Concept ;
+    skos:prefLabel "grid"@en ;
+    skos:notation "grid" ;
+    skos:definition "Global Research Identifier Database identifier (e.g. 'grid.5333.6')."@en ;
+    skos:exactMatch pulse:GRID .
+
+ror:extid_isni a ror:ExternalIdTypeEnumeration, skos:Concept ;
+    skos:prefLabel "isni"@en ;
+    skos:notation "isni" ;
+    skos:definition "International Standard Name Identifier (16-digit ISNI)."@en ;
+    skos:exactMatch pulse:ISNI .
+
+ror:extid_wikidata a ror:ExternalIdTypeEnumeration, skos:Concept ;
+    skos:prefLabel "wikidata"@en ;
+    skos:notation "wikidata" ;
+    skos:definition "Wikidata item Q-identifier (e.g. 'Q262760')."@en ;
+    skos:closeMatch pulse:OtherIdentifierScheme .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — ROR REST API v2 & Schema v2
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating raw
+# ROR REST API v2 JSON payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/ror#"}}
+
+ror:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Organization ;
+    sh:closed false ;
+    rdfs:label "ROR Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /v2/organizations/{id} and search item payloads."@en ;
+    sh:property [
+        sh:path ror:id ;
+        sh:name "id" ;
+        sh:datatype xsd:string ;
+        sh:pattern "^https://ror\\.org/0[a-hj-km-np-tv-z0-9]{6}[0-9]{2}$" ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:names ;
+        sh:name "names" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:NameEntryShape
+    ] ;
+    sh:property [
+        sh:path ror:types ;
+        sh:name "types" ;
+        sh:datatype xsd:string ;
+        sh:in ( "education" "funder" "healthcare" "company" "archive" "nonprofit" "government" "facility" "other" )
+    ] ;
+    sh:property [
+        sh:path ror:status ;
+        sh:name "status" ;
+        sh:datatype xsd:string ;
+        sh:in ( "active" "inactive" "withdrawn" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:established ;
+        sh:name "established" ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:domains ;
+        sh:name "domains" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ror:locations ;
+        sh:name "locations" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:LocationShape
+    ] ;
+    sh:property [
+        sh:path ror:links ;
+        sh:name "links" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:LinkShape
+    ] ;
+    sh:property [
+        sh:path ror:external_ids ;
+        sh:name "external_ids" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:ExternalIdShape
+    ] ;
+    sh:property [
+        sh:path ror:relationships ;
+        sh:name "relationships" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:RelationshipShape
+    ] ;
+    sh:property [
+        sh:path ror:admin ;
+        sh:name "admin" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:AdminMetadataShape ;
+        sh:maxCount 1
+    ] .
+
+ror:NameEntryShape
+    a sh:NodeShape ;
+    sh:targetClass ror:NameEntry ;
+    sh:closed false ;
+    rdfs:label "ROR NameEntry Shape"@en ;
+    rdfs:comment "Open SHACL shape validating organization.names[] entries."@en ;
+    sh:property [ sh:path ror:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ror:types ;
+        sh:name "types" ;
+        sh:datatype xsd:string ;
+        sh:in ( "ror_display" "label" "alias" "acronym" )
+    ] ;
+    sh:property [ sh:path ror:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ror:LocationShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Location ;
+    sh:closed false ;
+    rdfs:label "ROR Location Shape"@en ;
+    rdfs:comment "Open SHACL shape validating organization.locations[] entries."@en ;
+    sh:property [ sh:path ror:geonames_id ; sh:name "geonames_id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ror:geonames_details ;
+        sh:name "geonames_details" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:GeonamesDetailsShape ;
+        sh:maxCount 1
+    ] .
+
+ror:GeonamesDetailsShape
+    a sh:NodeShape ;
+    sh:targetClass ror:GeonamesDetails ;
+    sh:closed false ;
+    rdfs:label "ROR GeonamesDetails Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested location.geonames_details objects."@en ;
+    sh:property [ sh:path ror:continent_code ; sh:name "continent_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:continent_name ; sh:name "continent_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:country_code ; sh:name "country_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:country_name ; sh:name "country_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:country_subdivision_code ; sh:name "country_subdivision_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:country_subdivision_name ; sh:name "country_subdivision_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ror:lat ;
+        sh:name "lat" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lng ;
+        sh:name "lng" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ror:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ror:LinkShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Link ;
+    sh:closed false ;
+    rdfs:label "ROR Link Shape"@en ;
+    rdfs:comment "Open SHACL shape validating organization.links[] entries."@en ;
+    sh:property [
+        sh:path ror:type ;
+        sh:name "type" ;
+        sh:datatype xsd:string ;
+        sh:in ( "website" "wikipedia" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ror:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ror:ExternalIdShape
+    a sh:NodeShape ;
+    sh:targetClass ror:ExternalId ;
+    sh:closed false ;
+    rdfs:label "ROR ExternalId Shape"@en ;
+    rdfs:comment "Open SHACL shape validating organization.external_ids[] entries."@en ;
+    sh:property [
+        sh:path ror:type ;
+        sh:name "type" ;
+        sh:datatype xsd:string ;
+        sh:in ( "fundref" "grid" "isni" "wikidata" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ror:all ; sh:name "all" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ror:preferred ; sh:name "preferred" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ror:RelationshipShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Relationship ;
+    sh:closed false ;
+    rdfs:label "ROR Relationship Shape"@en ;
+    rdfs:comment "Open SHACL shape validating organization.relationships[] entries."@en ;
+    sh:property [
+        sh:path ror:type ;
+        sh:name "type" ;
+        sh:datatype xsd:string ;
+        sh:in ( "parent" "child" "related" "predecessor" "successor" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:id ;
+        sh:name "id" ;
+        sh:datatype xsd:string ;
+        sh:pattern "^https://ror\\.org/0[a-hj-km-np-tv-z0-9]{6}[0-9]{2}$" ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ror:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ror:AdminMetadataShape
+    a sh:NodeShape ;
+    sh:targetClass ror:AdminMetadata ;
+    sh:closed false ;
+    rdfs:label "ROR AdminMetadata Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested organization.admin objects."@en ;
+    sh:property [
+        sh:path ror:created ;
+        sh:name "created" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:AdminEventShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:last_modified ;
+        sh:name "last_modified" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ror:AdminEventShape ;
+        sh:maxCount 1
+    ] .
+
+ror:AdminEventShape
+    a sh:NodeShape ;
+    sh:targetClass ror:AdminEvent ;
+    sh:closed false ;
+    rdfs:label "ROR AdminEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape validating admin.created and admin.last_modified objects."@en ;
+    sh:property [
+        sh:path ror:date ;
+        sh:name "date" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}$" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ror:schema_version ; sh:name "schema_version" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ror:SearchResponseShape
+    a sh:NodeShape ;
+    sh:targetClass ror:SearchResponse ;
+    sh:closed false ;
+    rdfs:label "ROR SearchResponse Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /v2/organizations?query=... envelopes."@en ;
+    sh:property [ sh:path ror:number_of_results ; sh:name "number_of_results" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:time_taken ; sh:name "time_taken" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:items ; sh:name "items" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ror:OrganizationShape ] ;
+    sh:property [ sh:path ror:meta ; sh:name "meta" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ror:SearchMetaShape ; sh:maxCount 1 ] .
+
+ror:SearchMetaShape
+    a sh:NodeShape ;
+    sh:targetClass ror:SearchMeta ;
+    sh:closed false ;
+    rdfs:label "ROR SearchMeta Shape"@en ;
+    rdfs:comment "Open SHACL shape validating search response facet metadata."@en ;
+    sh:property [ sh:path ror:types ; sh:name "types" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ror:FacetBucketShape ] ;
+    sh:property [ sh:path ror:countries ; sh:name "countries" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ror:FacetBucketShape ] ;
+    sh:property [ sh:path ror:continents ; sh:name "continents" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ror:FacetBucketShape ] ;
+    sh:property [ sh:path ror:statuses ; sh:name "statuses" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ror:FacetBucketShape ] .
+
+ror:FacetBucketShape
+    a sh:NodeShape ;
+    sh:targetClass ror:FacetBucket ;
+    sh:closed false ;
+    rdfs:label "ROR FacetBucket Shape"@en ;
+    rdfs:comment "Open SHACL shape validating search facet count buckets."@en ;
+    sh:property [ sh:path ror:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ror:count ; sh:name "count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .

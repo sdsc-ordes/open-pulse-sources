@@ -1,0 +1,89 @@
+{
+  "platform": "swissubase",
+  "prefix": "swissUbase",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/swissubase#",
+  "primary_schema_strategy": "json_schema_xsd",
+  "generated_ttl_files": [
+    {
+      "file": "../swissubase-definitions.ttl",
+      "role": "definitions",
+      "bytes": 40984,
+      "sha256": "eb53b4c477b92635b3b22461f45bb6a2fb7cb1e109b5dd7440a3630117af65d2"
+    },
+    {
+      "file": "../swissubase-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 8315,
+      "sha256": "ebedabaacb2c8e0f4e4f79be3f0d53da7d1113c834ecca6b5fdc33d59a150b16"
+    },
+    {
+      "file": "../swissubase-shapes.ttl",
+      "role": "shapes",
+      "bytes": 23567,
+      "sha256": "0be46fb9221d75dfe507f4fa58f997212890344e4dadaa75b164d86c62d22883"
+    },
+    {
+      "file": "../swissubase-combined.ttl",
+      "role": "combined",
+      "bytes": 72167,
+      "sha256": "84845cfe6ab926fe7fc6d72a4baf3d9cab8a5550a1d297d6b8bc82682218b855"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "swissubase-combined.ttl",
+      "bytes": 34875,
+      "sha256": "ec50874df37d3e9a31e4c4dbbff5b3067f9d4680e76f82321791bdc6af7d0d19",
+      "sliced": false
+    },
+    {
+      "file": "01_codebook.xsd",
+      "kind": "xsd",
+      "format": "application/xml (DDI Codebook 2.5 XML Schema)",
+      "source_url": "https://ddialliance.org/Specification/DDI-Codebook/2.5/XMLSchema/codebook.xsd",
+      "bytes": 450111,
+      "sha256": "482190ee3fb1d6eabf998f12032076e2dcccc559d017d03a1fa355c53e6a835d",
+      "sliced": false
+    },
+    {
+      "file": "02_xsd.xsd",
+      "kind": "xsd",
+      "format": "application/xml (CLARIN CMDI 1.2 XML Schema)",
+      "source_url": "https://catalog.clarin.eu/ds/ComponentRegistry/rest/registry/profiles/clarin.eu:cr1:p_1696338267562/xsd",
+      "bytes": 31542,
+      "sha256": "1631282e136ae1e69645090229c767e6502284e82acb6fc58dfe56a2e99ff428",
+      "sliced": false
+    },
+    {
+      "file": "03_schema.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/swissubase/schema.json",
+      "bytes": 11676,
+      "sha256": "9efa38a8948464b56a142384c676d5d45c45d0253016a23417f3379e3ee3ef4a",
+      "sliced": false
+    },
+    {
+      "file": "04_swissubase.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/swissubase/swissubase.ttl",
+      "bytes": 19650,
+      "sha256": "8fe299de7c8aa4283117f4e89db790d1c218b3f9cfd776b702d52eac50f447eb",
+      "sliced": false
+    },
+    {
+      "file": "05_social-sciences.json",
+      "kind": "domain-schema-config",
+      "format": "application/json (SWISSUbase entityConfigVersion)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/swissubase/schemas/social-sciences.json",
+      "bytes": 1854,
+      "sha256": "652f2fd32db181c0287e1e86074cdb6c2aa6fe62fcfa2efffddb221eba1395eb",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

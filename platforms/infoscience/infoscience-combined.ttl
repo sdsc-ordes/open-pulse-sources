@@ -1,0 +1,1430 @@
+@prefix infoScience: <https://openpulse.science/ontology/platforms/infoscience#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — EPFL Infoscience (DSpace 7.6 REST & CRIS)
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/infoscience#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - EPFL Infoscience API" ;
+    dct:abstract "Source-faithful platform ontology modeling EPFL Infoscience DSpace 7.6 / DSpace-CRIS REST wire payloads (/server/api/discover/search/objects, /server/api/core/items/{uuid}, bundles, bitstreams, and MetadataValue entries) alongside flattened DSpace-CRIS entity descriptors (publications, theses, researcher profiles, EPFL organizational units, journals, events, patents, products, and funding), aligned with rete/infoscience# and Open Pulse." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://infoscience.epfl.ch/server/api>, <https://w3id.org/rete/infoscience#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES
+# ---------------------------------------------------------
+
+infoScience:Item a rdfs:Class, owl:Class ;
+    skos:prefLabel "Infoscience DSpace Item"@en ;
+    skos:definition "Base DSpace 7.6 item wire object returned by GET /server/api/core/items/{uuid} and embedded as _embedded.indexableObject in GET /server/api/discover/search/objects."@en ;
+    rdfs:subClassOf schema:CreativeWork .
+
+infoScience:PublicationEntity a rdfs:Class, owl:Class ;
+    skos:prefLabel "Infoscience Publication Entity"@en ;
+    skos:definition "Scholarly work item in EPFL Infoscience with entityType 'Publication' (articles, conference papers, preprints, reports, book chapters, theses)."@en ;
+    rdfs:subClassOf infoScience:Item, schema:ScholarlyArticle, pulse:Deposit ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#Publication> .
+
+infoScience:ThesisEntity a rdfs:Class, owl:Class ;
+    skos:prefLabel "Infoscience Thesis Entity"@en ;
+    skos:definition "EPFL doctoral or master thesis item in Infoscience (dc.type thesis::...), carrying EPFL doctoral school, thesis number, jury, and defense year metadata."@en ;
+    rdfs:subClassOf infoScience:PublicationEntity ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#Thesis> .
+
+infoScience:PersonEntity a rdfs:Class, owl:Class ;
+    skos:prefLabel "Infoscience Person Entity"@en ;
+    skos:definition "Researcher authority profile item in EPFL Infoscience with entityType 'Person', keyed by DSpace UUID, EPFL SCIPER ID, and ORCID."@en ;
+    rdfs:subClassOf infoScience:Item, schema:Person, pulse:PlatformProfile ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#Person> .
+
+infoScience:OrgUnitEntity a rdfs:Class, owl:Class ;
+    skos:prefLabel "Infoscience Organizational Unit Entity"@en ;
+    skos:definition "EPFL school, institute, section, center, or research laboratory item in Infoscience with entityType 'OrgUnit'."@en ;
+    rdfs:subClassOf infoScience:Item, org:Organization, org:OrganizationalUnit, pulse:OrganizationProfile ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#OrgUnit> .
+
+infoScience:JournalEntity a rdfs:Class, owl:Class ;
+    skos:prefLabel "Infoscience Journal Entity"@en ;
+    skos:definition "Academic journal or serial authority item in Infoscience with entityType 'Journal'."@en ;
+    rdfs:subClassOf infoScience:Item, schema:Periodical ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#Journal> .
+
+infoScience:EventEntity a rdfs:Class, owl:Class ;
+    skos:prefLabel "Infoscience Event Entity"@en ;
+    skos:definition "Conference, workshop, or symposium authority item in Infoscience with entityType 'Event'."@en ;
+    rdfs:subClassOf infoScience:Item, schema:Event ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#Event> .
+
+infoScience:PatentEntity a rdfs:Class, owl:Class ;
+    skos:prefLabel "Infoscience Patent Entity"@en ;
+    skos:definition "Patent record item in EPFL Infoscience with entityType 'Patent'."@en ;
+    rdfs:subClassOf infoScience:Item, schema:CreativeWork ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#Patent> .
+
+infoScience:ProductEntity a rdfs:Class, owl:Class ;
+    skos:prefLabel "Infoscience Research Product Entity"@en ;
+    skos:definition "Research dataset, software, or multimedia output item in EPFL Infoscience with entityType 'Product'."@en ;
+    rdfs:subClassOf infoScience:Item, schema:CreativeWork, pulse:Deposit ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#Product> .
+
+infoScience:FundingEntity a rdfs:Class, owl:Class ;
+    skos:prefLabel "Infoscience Funding Entity"@en ;
+    skos:definition "Research grant or funding award item in EPFL Infoscience with entityType 'Funding'."@en ;
+    rdfs:subClassOf infoScience:Item, pulse:Funding ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#Funding> .
+
+infoScience:MetadataValue a rdfs:Class, owl:Class ;
+    skos:prefLabel "DSpace Metadata Value Entry"@en ;
+    skos:definition "Element of a DSpace 7.6 metadata.<field>[] array carrying the string value, language tag, authority-controlled target UUID, authority confidence score, and ordering place."@en ;
+    skos:editorialNote "Models DSpace dotted metadata field entries (e.g. dc.title, dc.contributor.author, epfl.sciperId) cleanly without invalid dotted bare Turtle PN_LOCAL identifiers."@en .
+
+infoScience:Bundle a rdfs:Class, owl:Class ;
+    skos:prefLabel "DSpace Item Bundle"@en ;
+    skos:definition "Container bundle attached to an Infoscience Item via GET /server/api/core/items/{uuid}/bundles (e.g. ORIGINAL, TEXT, LICENSE, THUMBNAIL)."@en .
+
+infoScience:Bitstream a rdfs:Class, owl:Class ;
+    skos:prefLabel "DSpace Bitstream"@en ;
+    skos:definition "Deposited file or extracted full-text stream inside a Bundle returned by GET /server/api/core/bundles/{uuid}/bitstreams."@en ;
+    rdfs:subClassOf schema:MediaObject .
+
+infoScience:BitstreamChecksum a rdfs:Class, owl:Class ;
+    skos:prefLabel "DSpace Bitstream Checksum"@en ;
+    skos:definition "Nested checkSum object on a DSpace Bitstream specifying checkSumAlgorithm (e.g. MD5) and hex digest value."@en .
+
+infoScience:DiscoverResponse a rdfs:Class, owl:Class ;
+    skos:prefLabel "DSpace Discover Search Response"@en ;
+    skos:definition "Top-level HAL JSON response returned by GET /server/api/discover/search/objects."@en .
+
+infoScience:SearchResult a rdfs:Class, owl:Class ;
+    skos:prefLabel "DSpace Embedded SearchResult"@en ;
+    skos:definition "Embedded _embedded.searchResult payload inside a DSpace DiscoverResponse containing page metadata and result objects."@en .
+
+infoScience:SearchObject a rdfs:Class, owl:Class ;
+    skos:prefLabel "DSpace Discover Search Object Hit"@en ;
+    skos:definition "Single search hit entry inside searchResult._embedded.objects[], wrapping hitHighlights and _embedded.indexableObject."@en .
+
+infoScience:PageInfo a rdfs:Class, owl:Class ;
+    skos:prefLabel "DSpace HAL Page Metadata"@en ;
+    skos:definition "HAL pagination descriptor (number, size, totalElements, totalPages) on DSpace search, bundle, and bitstream listings."@en .
+
+infoScience:FulltextRecord a rdfs:Class, owl:Class ;
+    skos:prefLabel "Infoscience Extracted Fulltext Record"@en ;
+    skos:definition "Open-access extracted full-text companion record from infoscience/schema.json ($defs.fulltext), aggregating DSpace TEXT bundle bitstreams."@en .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Upstream Wire & Schema Field Names
+# ---------------------------------------------------------
+
+infoScience:uuid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "uuid"@en ;
+    skos:definition "Immutable DSpace 7.6 UUIDv4 identifier of an Item, Bundle, or Bitstream."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#uuid> ;
+    skos:closeMatch pulse:platformInternalId .
+
+infoScience:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "DSpace REST resource identifier (UUID string on Item/Bundle/Bitstream, or nullable identifier on DiscoverResponse)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+infoScience:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Primary display name of the DSpace Item (dc.title), Bundle name (e.g. 'ORIGINAL', 'TEXT'), or Bitstream filename."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:editorialNote "TRAP: Infoscience stores person names (`dc.title` on PersonEntity and `dc.contributor.author` on PublicationEntity) in 'Last, First' order (22,653 of 22,662 person records in the 2026-07-18 export). Live DSpace Solr search matches either word order, whereas substring/exact snapshot search MUST query both 'First Last' and 'Last, First' (see GME SnapshotInfoscienceProvider.search_person)."@en .
+
+infoScience:handle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "handle"@en ;
+    skos:definition "Persistent Handle.Net identifier in Infoscience (e.g. '20.500.14299/53470')."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#handle> .
+
+infoScience:metadata a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "metadata"@en ;
+    skos:definition "DSpace 7.6 metadata dictionary mapping dotted schema.element[.qualifier] field names (e.g. 'dc.title', 'dc.contributor.author', 'epfl.sciperId') to arrays of MetadataValue objects."@en ;
+    skos:editorialNote "Literal dots in DSpace metadata keys (such as dc.title) are invalid in bare Turtle PN_LOCAL names; each field entry array contains infoScience:MetadataValue objects while canonicalized field values map to verbatim underscore/rete properties declared in this ontology."@en .
+
+infoScience:inArchive a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "inArchive"@en ;
+    skos:definition "DSpace REST boolean flag indicating whether the item is archived in the repository."@en ;
+    rdfs:range xsd:boolean .
+
+infoScience:in_archive a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "in_archive"@en ;
+    skos:definition "Verbatim infoscience/schema.json boolean column corresponding to DSpace Item.inArchive."@en ;
+    rdfs:range xsd:boolean .
+
+infoScience:discoverable a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "discoverable"@en ;
+    skos:definition "Whether the DSpace item is publicly discoverable in search results."@en ;
+    rdfs:range xsd:boolean .
+
+infoScience:withdrawn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "withdrawn"@en ;
+    skos:definition "Whether the DSpace item has been withdrawn from public circulation."@en ;
+    rdfs:range xsd:boolean .
+
+infoScience:lastModified a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lastModified"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the DSpace item was last modified."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+infoScience:last_modified a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last_modified"@en ;
+    skos:definition "Verbatim infoscience/schema.json ISO-8601 timestamp corresponding to DSpace Item.lastModified."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateModified .
+
+infoScience:entityType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entityType"@en ;
+    skos:definition "DSpace-CRIS entity type discriminator on wire Item payloads ('Publication', 'Person', 'OrgUnit', 'Journal', 'Event', 'Patent', 'Product', 'Funding')."@en ;
+    rdfs:range xsd:string .
+
+infoScience:entity_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity_type"@en ;
+    skos:definition "Verbatim infoscience/schema.json entity type column corresponding to DSpace Item.entityType."@en ;
+    rdfs:range xsd:string .
+
+infoScience:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "HAL resource type string on DSpace REST payloads ('item', 'bundle', 'bitstream', 'discover')."@en ;
+    rdfs:range xsd:string .
+
+infoScience:uniqueType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "uniqueType"@en ;
+    skos:definition "Qualified DSpace HAL resource discriminator (e.g. 'item', 'discover.discover')."@en ;
+    rdfs:range xsd:string .
+
+infoScience:_links a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "_links"@en ;
+    skos:definition "HAL hypermedia links map (_links.self, _links.bundles, _links.content, _links.thumbnail, etc.) on DSpace REST responses."@en .
+
+infoScience:_embedded a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "_embedded"@en ;
+    skos:definition "HAL embedded resources container (_embedded.searchResult, _embedded.objects, _embedded.indexableObject, _embedded.bundles, _embedded.bitstreams)."@en .
+
+infoScience:value a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "value"@en ;
+    skos:definition "String value inside a DSpace MetadataValue entry or BitstreamChecksum hex digest."@en ;
+    rdfs:range xsd:string .
+
+infoScience:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "ISO language code on a DSpace MetadataValue entry (e.g. 'en', 'fr') or publication language."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#language> ;
+    skos:closeMatch pulse:language .
+
+infoScience:authority a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "authority"@en ;
+    skos:definition "Authority-controlled target entity UUID (e.g. Infoscience PersonEntity or OrgUnitEntity UUID) on a DSpace MetadataValue entry."@en ;
+    rdfs:range xsd:string ;
+    skos:editorialNote "When confidence >= 500 (typically 600), authority holds the Infoscience entity UUID of the linked Person, OrgUnit, or Journal; confidence -1 indicates an uncontrolled string."@en .
+
+infoScience:confidence a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "confidence"@en ;
+    skos:definition "DSpace authority confidence score on a MetadataValue entry (600 = accepted authority match, -1 = uncontrolled)."@en ;
+    rdfs:range xsd:integer .
+
+infoScience:place a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "place"@en ;
+    skos:definition "Zero-based position index of a MetadataValue within its multi-valued DSpace metadata field array (preserves author order)."@en ;
+    rdfs:range xsd:integer .
+
+infoScience:sizeBytes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sizeBytes"@en ;
+    skos:definition "Size of a DSpace Bitstream file in bytes."@en ;
+    rdfs:range xsd:integer .
+
+infoScience:sequenceId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sequenceId"@en ;
+    skos:definition "Internal sequence number of a Bitstream within an Item."@en ;
+    rdfs:range xsd:integer .
+
+infoScience:bundleName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "bundleName"@en ;
+    skos:definition "Name of the parent DSpace Bundle ('ORIGINAL', 'TEXT', 'LICENSE', 'THUMBNAIL') reported on a Bitstream."@en ;
+    rdfs:range xsd:string .
+
+infoScience:checkSum a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "checkSum"@en ;
+    skos:definition "Nested BitstreamChecksum object carrying checkSumAlgorithm and digest value."@en ;
+    rdfs:range infoScience:BitstreamChecksum .
+
+infoScience:checkSumAlgorithm a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "checkSumAlgorithm"@en ;
+    skos:definition "Cryptographic hash algorithm name on BitstreamChecksum (typically 'MD5' or 'SHA-256')."@en ;
+    rdfs:range xsd:string .
+
+infoScience:query a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "query"@en ;
+    skos:definition "Solr query string echoed on a DSpace DiscoverResponse."@en ;
+    rdfs:range xsd:string .
+
+infoScience:configuration a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "configuration"@en ;
+    skos:definition "DSpace discovery search configuration name ('researchoutputs', 'person', 'orgunit', 'journal', 'event')."@en ;
+    rdfs:range xsd:string .
+
+infoScience:scope a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "scope"@en ;
+    skos:definition "Optional community/collection UUID scope echoed on a DSpace DiscoverResponse."@en ;
+    rdfs:range xsd:string .
+
+infoScience:sort a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "sort"@en ;
+    skos:definition "Sort descriptor object echoed on a DSpace DiscoverResponse."@en .
+
+infoScience:appliedFilters a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "appliedFilters"@en ;
+    skos:definition "Applied discovery filter descriptors echoed on a DSpace DiscoverResponse."@en .
+
+infoScience:hitHighlights a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hitHighlights"@en ;
+    skos:definition "Matched snippet highlights map on a DSpace SearchObject hit."@en .
+
+infoScience:page a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "page"@en ;
+    skos:definition "HAL PageInfo pagination object on DSpace search and collection endpoints."@en ;
+    rdfs:range infoScience:PageInfo .
+
+infoScience:searchResult a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "searchResult"@en ;
+    skos:definition "Embedded SearchResult node inside DiscoverResponse._embedded."@en ;
+    rdfs:range infoScience:SearchResult .
+
+infoScience:objects a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "objects"@en ;
+    skos:definition "Array of SearchObject hits inside SearchResult._embedded."@en ;
+    rdfs:range infoScience:SearchObject .
+
+infoScience:indexableObject a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "indexableObject"@en ;
+    skos:definition "Embedded DSpace Item inside SearchObject._embedded."@en ;
+    rdfs:range infoScience:Item .
+
+infoScience:bundles a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "bundles"@en ;
+    skos:definition "Embedded Bundle objects inside Item._embedded."@en ;
+    rdfs:range infoScience:Bundle .
+
+infoScience:bitstreams a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "bitstreams"@en ;
+    skos:definition "Embedded Bitstream objects inside Bundle._embedded."@en ;
+    rdfs:range infoScience:Bitstream .
+
+infoScience:number a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "number"@en ;
+    skos:definition "Zero-based current page number in DSpace HAL PageInfo."@en ;
+    rdfs:range xsd:integer .
+
+infoScience:size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "size"@en ;
+    skos:definition "Page size in DSpace HAL PageInfo (or dc.size extent string on publications)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/infoscience#size> .
+
+infoScience:totalElements a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "totalElements"@en ;
+    skos:definition "Total number of matching records in DSpace HAL PageInfo."@en ;
+    rdfs:range xsd:integer .
+
+infoScience:totalPages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "totalPages"@en ;
+    skos:definition "Total number of pages in DSpace HAL PageInfo."@en ;
+    rdfs:range xsd:integer .
+
+infoScience:metadata_json a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "metadata_json"@en ;
+    skos:definition "Serialized JSON string of the complete DSpace-CRIS metadata map in infoscience/schema.json."@en ;
+    rdfs:range xsd:string .
+
+infoScience:n_text_bitstreams a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n_text_bitstreams"@en ;
+    skos:definition "Count of DSpace TEXT bundle bitstreams concatenated into a FulltextRecord."@en ;
+    rdfs:range xsd:integer .
+
+infoScience:n_chars a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n_chars"@en ;
+    skos:definition "Character count of the extracted open-access text in a FulltextRecord."@en ;
+    rdfs:range xsd:integer .
+
+infoScience:text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "text"@en ;
+    skos:definition "Extracted open-access full text from the DSpace TEXT bundle (~100k chars cap per file)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#fullText> .
+
+infoScience:sciper a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sciper"@en ;
+    skos:definition "6-digit EPFL SCIPER person identifier (epfl.sciperId) in infoscience/schema.json."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#sciper> ;
+    skos:closeMatch pulse:platformUsername .
+
+infoScience:sciper_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sciper_id"@en ;
+    skos:definition "EPFL SCIPER person identifier extracted from epfl.sciperId / cris.virtual.sciperId."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#sciper> ;
+    skos:closeMatch pulse:platformUsername .
+
+infoScience:sciper_active a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sciper_active"@en ;
+    skos:definition "Whether the researcher's EPFL SCIPER accreditation is currently active (epfl.sciper.active)."@en ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#sciperActive> .
+
+infoScience:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcid"@en ;
+    skos:definition "Researcher ORCID iD from person.identifier.orcid (bare 0000-0000-0000-000X or https://orcid.org/...)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#orcid>, pulse:orcidIdentifier .
+
+infoScience:orcid_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcid_id"@en ;
+    skos:definition "Normalized researcher ORCID identifier from person.identifier.orcid."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#orcid>, pulse:orcidIdentifier .
+
+infoScience:scopus_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "scopus_id"@en ;
+    skos:definition "Scopus Author ID from person.identifier.scopus-author-id."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#scopusAuthorId> .
+
+infoScience:researcher_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "researcher_id"@en ;
+    skos:definition "Web of Science ResearcherID from person.identifier.rid."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#researcherId> .
+
+infoScience:openalex_author_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openalex_author_id"@en ;
+    skos:definition "OpenAlex Author identifier from person.identifier.openalex."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#openalexAuthorId> .
+
+infoScience:given_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "given_name"@en ;
+    skos:definition "Person given/first name from person.givenName or eperson.firstname."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:givenName ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#givenName> .
+
+infoScience:family_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "family_name"@en ;
+    skos:definition "Person family/last name from person.familyName or eperson.lastname."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:familyName ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#familyName> .
+
+infoScience:full_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "full_name"@en ;
+    skos:definition "Full display name of a PersonEntity (dc.title)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#fullName> ;
+    skos:editorialNote "TRAP: Infoscience stores person names (`dc.title` on PersonEntity and `dc.contributor.author` on PublicationEntity) in 'Last, First' order (22,653 of 22,662 person records in the 2026-07-18 export). Live DSpace Solr search matches either word order, whereas substring/exact snapshot search MUST query both 'First Last' and 'Last, First' (see GME SnapshotInfoscienceProvider.search_person)."@en .
+
+infoScience:name_variant a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name_variant"@en ;
+    skos:definition "Alternative or variant name spelling on a PersonEntity (crisrp.name.variant)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#nameVariant> .
+
+infoScience:email a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "email"@en ;
+    skos:definition "Contact email address on a PersonEntity (person.email / eperson.email)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:email ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#email> .
+
+infoScience:homepage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "homepage"@en ;
+    skos:definition "Personal or lab website URL on a PersonEntity (oairecerif.identifier.url)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#homepage> .
+
+infoScience:position a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "position"@en ;
+    skos:definition "Academic or staff position title (oairecerif.person.position / person.jobTitle)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf org:role ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#jobTitle> .
+
+infoScience:employment_status a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "employment_status"@en ;
+    skos:definition "EPFL employment/accreditation status mapped by GME infoscience/person.yaml."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/infoscience#sciperActive> .
+
+infoScience:biography a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "biography"@en ;
+    skos:definition "Researcher biography from person.biography or dc.description."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:biography ;
+    skos:closeMatch <https://w3id.org/rete/infoscience#abstract> .
+
+infoScience:research_interests a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "research_interests"@en ;
+    skos:definition "Research interest keywords on a PersonEntity (person.researchInterests)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:keyword .
+
+infoScience:primary_affiliation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "primary_affiliation"@en ;
+    skos:definition "Primary EPFL organizational unit name on a PersonEntity (person.affiliation.name)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#affiliationName> ;
+    skos:closeMatch pulse:department .
+
+infoScience:affiliation_role a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliation_role"@en ;
+    skos:definition "Role held within an affiliated EPFL unit (oairecerif.affiliation.role)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf org:role ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#affiliationRole> .
+
+infoScience:affiliation_start_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliation_start_date"@en ;
+    skos:definition "Start date of an EPFL unit affiliation (oairecerif.affiliation.startDate)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#affiliationStartDate> .
+
+infoScience:affiliation_end_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliation_end_date"@en ;
+    skos:definition "End date of an EPFL unit affiliation (oairecerif.affiliation.endDate)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#affiliationEndDate> .
+
+infoScience:synchronization_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "synchronization_date"@en ;
+    skos:definition "Last EPFL directory synchronization timestamp (epfl.synchronization.date)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#synchronizationDate> .
+
+infoScience:profile_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "profile_url"@en ;
+    skos:definition "Canonical Infoscience person profile URL (https://infoscience.epfl.ch/entities/person/{uuid})."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:editorialNote "MAPPING DRIFT NOTE: GME RealInfoscienceProvider.search_person emits 'profileUrl' (camelCase, derived from InfoscienceAuthor.profile_url -> https://infoscience.epfl.ch/entities/person/{uuid}), whereas open-pulse-sources PersonRecord emits 'profile_url' and ArticleRecord/OrganizationRecord emit 'infoscience_url'. GME mapping/config/infoscience/person.yaml currently reads sources: [infoscience_url], missing 'profileUrl' on live search_person payloads."@en .
+
+infoScience:profileUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "profileUrl"@en ;
+    skos:definition "CamelCase Infoscience person profile URL emitted by GME RealInfoscienceProvider.search_person."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:editorialNote "MAPPING DRIFT NOTE: GME RealInfoscienceProvider.search_person emits 'profileUrl' (camelCase, derived from InfoscienceAuthor.profile_url -> https://infoscience.epfl.ch/entities/person/{uuid}), whereas open-pulse-sources PersonRecord emits 'profile_url' and ArticleRecord/OrganizationRecord emit 'infoscience_url'. GME mapping/config/infoscience/person.yaml currently reads sources: [infoscience_url], missing 'profileUrl' on live search_person payloads."@en .
+
+infoScience:infoscience_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "infoscience_url"@en ;
+    skos:definition "Canonical Infoscience entity URL (https://infoscience.epfl.ch/entities/{kind}/{uuid}) emitted by open-pulse-sources and read by GME mapping/config/infoscience/*.yaml."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:editorialNote "MAPPING DRIFT NOTE: GME RealInfoscienceProvider.search_person emits 'profileUrl' (camelCase, derived from InfoscienceAuthor.profile_url -> https://infoscience.epfl.ch/entities/person/{uuid}), whereas open-pulse-sources PersonRecord emits 'profile_url' and ArticleRecord/OrganizationRecord emit 'infoscience_url'. GME mapping/config/infoscience/person.yaml currently reads sources: [infoscience_url], missing 'profileUrl' on live search_person payloads."@en .
+
+infoScience:acronym a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "acronym"@en ;
+    skos:definition "EPFL organizational unit acronym from oairecerif.acronym (e.g. 'SDSC', 'ENAC-LMS', 'LTS2')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#acronym> ;
+    skos:closeMatch pulse:organizationHandle .
+
+infoScience:infoscience_code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "infoscience_code"@en ;
+    skos:definition "U-prefixed Infoscience unit identifier from epfl.unit.infoscienceCode (e.g. 'U13781')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#unitInfoscienceCode> .
+
+infoScience:unit_code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unit_code"@en ;
+    skos:definition "Numeric EPFL unit/CF code from epfl.unit.code."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#unitCode> .
+
+infoScience:sciper_unit_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sciper_unit_id"@en ;
+    skos:definition "EPFL directory unit identifier from cris.virtual.unitId / epfl.unitId / epfl.unit.code."@en ;
+    rdfs:range xsd:string .
+
+infoScience:parent_acronym a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent_acronym"@en ;
+    skos:definition "Parent EPFL school or institute acronym from organization.parentOrganization (e.g. 'IC', 'ENAC', 'SB', 'STI', 'SV')."@en ;
+    rdfs:range xsd:string .
+
+infoScience:parent_organization a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent_organization"@en ;
+    skos:definition "Parent organization name or acronym from organization.parentOrganization."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/infoscience#parentOrg> .
+
+infoScience:director_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "director_name"@en ;
+    skos:definition "Name of the unit director / head of lab from crisou.director."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/infoscience#director> .
+
+infoScience:unit_manager_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unit_manager_name"@en ;
+    skos:definition "Name of the unit manager from cris.virtual.unitManager."@en ;
+    rdfs:range xsd:string .
+
+infoScience:org_type_dspace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "org_type_dspace"@en ;
+    skos:definition "Organizational unit classification in DSpace dc.type ('school', 'institute', 'lab', 'section', 'center', 'group')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:organizationType .
+
+infoScience:org_unit_level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "org_unit_level"@en ;
+    skos:definition "Hierarchy level label of an EPFL organizational unit (epfl.orgUnit.level)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#orgUnitLevel> .
+
+infoScience:org_unit_active a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "org_unit_active"@en ;
+    skos:definition "Whether the EPFL organizational unit is currently active (epfl.orgUnit.active)."@en ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#orgUnitActive> .
+
+infoScience:founding_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "founding_date"@en ;
+    skos:definition "Unit founding date from organization.foundingDate."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#foundingDate> .
+
+infoScience:ror_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ror_id"@en ;
+    skos:definition "Research Organization Registry (ROR) identifier when present on an OrgUnit."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:ror .
+
+infoScience:aliases a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "aliases"@en ;
+    skos:definition "Alternative unit names from organization.alternateName."@en ;
+    rdfs:range xsd:string .
+
+infoScience:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Text description of an organizational unit or item (dc.description)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+infoScience:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Primary publication or item title (dc.title)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name, schema:headline ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#title> .
+
+infoScience:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Digital Object Identifier from dc.identifier.doi (bare lowercased DOI string)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#doi>, pulse:doi .
+
+infoScience:uri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "uri"@en ;
+    skos:definition "Persistent handle or external URI from dc.identifier.uri."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#uri> .
+
+infoScience:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Normalized Infoscience entity landing page URL (https://infoscience.epfl.ch/entities/publication/{uuid})."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+infoScience:repository_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "repository_url"@en ;
+    skos:definition "Linked GitHub or GitLab source-code repository URL extracted from dc.relation.uri."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:codeRepository ;
+    skos:closeMatch pulse:relatedRepository .
+
+infoScience:publication_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication_type"@en ;
+    skos:definition "Publication or resource type from dc.type (e.g. 'journal article', 'conference paper', 'thesis')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#type> ;
+    skos:closeMatch pulse:publicationType .
+
+infoScience:open_access_status a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "open_access_status"@en ;
+    skos:definition "Access rights code from datacite.rights ('openaccess', 'embargo', 'restricted', 'metadata-only', 'closed')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#rights> ;
+    skos:closeMatch pulse:accessRight .
+
+infoScience:peer_reviewed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "peer_reviewed"@en ;
+    skos:definition "Whether the publication underwent peer review (epfl.peerReviewed / REVIEWED status)."@en ;
+    rdfs:range xsd:boolean .
+
+infoScience:publication_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication_date"@en ;
+    skos:definition "Publication issue date from dc.date.issued (YYYY-MM-DD or YYYY)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:datePublished ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#dateIssued> .
+
+infoScience:year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "year"@en ;
+    skos:definition "Four-digit publication year parsed from dc.date.issued."@en ;
+    rdfs:range xsd:integer .
+
+infoScience:date_created a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date_created"@en ;
+    skos:definition "Creation date from dc.date.created."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateCreated ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#dateCreated> .
+
+infoScience:date_accepted a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date_accepted"@en ;
+    skos:definition "Manuscript acceptance date from dc.date.accepted."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#dateAccepted> .
+
+infoScience:date_accessioned a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date_accessioned"@en ;
+    skos:definition "Repository accession timestamp from dc.date.accessioned."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#dateAccessioned> .
+
+infoScience:date_available a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date_available"@en ;
+    skos:definition "Public availability date (post-embargo) from dc.date.available."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#dateAvailable> .
+
+infoScience:journal_title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal_title"@en ;
+    skos:definition "Journal or proceedings title from dc.relation.journal / dc.source."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/infoscience#source> .
+
+infoScience:issn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issn"@en ;
+    skos:definition "Print or linking ISSN of a journal from dc.identifier.issn."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#issn> .
+
+infoScience:eissn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "eissn"@en ;
+    skos:definition "Electronic ISSN of a journal from dc.identifier.eissn."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#eissn> .
+
+infoScience:isbn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isbn"@en ;
+    skos:definition "ISBN of a book, monograph, or proceedings volume from dc.identifier.isbn."@en ;
+    rdfs:range xsd:string .
+
+infoScience:abstract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "abstract"@en ;
+    skos:definition "Publication abstract from dc.description.abstract."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#abstract> .
+
+infoScience:keywords a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keywords"@en ;
+    skos:definition "Author or controlled subject keywords from dc.subject."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#subject>, pulse:keyword .
+
+infoScience:subjects a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subjects"@en ;
+    skos:definition "Subject classifications from dc.subject."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#subject>, pulse:keyword .
+
+infoScience:authors a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "authors"@en ;
+    skos:definition "Ordered list of author display names from dc.contributor.author."@en ;
+    rdfs:range xsd:string ;
+    skos:editorialNote "TRAP: Infoscience stores person names (`dc.title` on PersonEntity and `dc.contributor.author` on PublicationEntity) in 'Last, First' order (22,653 of 22,662 person records in the 2026-07-18 export). Live DSpace Solr search matches either word order, whereas substring/exact snapshot search MUST query both 'First Last' and 'Last, First' (see GME SnapshotInfoscienceProvider.search_person)."@en .
+
+infoScience:author_authorities a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "author_authorities"@en ;
+    skos:definition "Parallel list of DSpace authority UUIDs for dc.contributor.author entries (UUID for EPFL authors, null for external authors)."@en ;
+    rdfs:range xsd:string .
+
+infoScience:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Publisher name from dc.publisher."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/infoscience#publisher> .
+
+infoScience:publisher_place a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher_place"@en ;
+    skos:definition "Place of publication from dc.publisher.place."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#publisherPlace> .
+
+infoScience:source a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "Source container string from dc.source."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#source> .
+
+infoScience:lab a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lab"@en ;
+    skos:definition "Affiliated EPFL laboratory name from cris.virtual.department or dc.contributor.affiliation."@en ;
+    rdfs:range xsd:string .
+
+infoScience:sponsorship a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sponsorship"@en ;
+    skos:definition "Funding acknowledgement statement from dc.description.sponsorship."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#sponsorship> .
+
+infoScience:written_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "written_at"@en ;
+    skos:definition "Institution where the work was written (epfl.writtenAt)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#writtenAt> .
+
+infoScience:doctoral_school a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doctoral_school"@en ;
+    skos:definition "EPFL doctoral program name on a ThesisEntity (epfl.thesis.doctoralSchool)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#doctoralSchool> .
+
+infoScience:faculty a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "faculty"@en ;
+    skos:definition "EPFL school/faculty on a ThesisEntity (epfl.thesis.faculty)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#faculty> .
+
+infoScience:institute a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institute"@en ;
+    skos:definition "EPFL institute on a ThesisEntity (epfl.thesis.institute)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#institute> .
+
+infoScience:thesis_number a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "thesis_number"@en ;
+    skos:definition "Official EPFL thesis number on a ThesisEntity (epfl.thesis.number)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#thesisNumber> .
+
+infoScience:jury a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "jury"@en ;
+    skos:definition "Thesis examination jury members on a ThesisEntity (epfl.thesis.jury)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#jury> .
+
+infoScience:public_defense_year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "public_defense_year"@en ;
+    skos:definition "Public thesis defense date/year (epfl.thesis.publicDefenseYear)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#publicDefenseYear> .
+
+infoScience:event_place a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "event_place"@en ;
+    skos:definition "Conference or event location (oairecerif.event.place)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#eventPlace> .
+
+infoScience:conference_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "conference_date"@en ;
+    skos:definition "Conference date range string (oaire.citation.conferenceDate)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#conferenceDate> .
+
+infoScience:event_acronym a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "event_acronym"@en ;
+    skos:definition "Conference series acronym (oairecerif.acronym on EventEntity)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#eventAcronym> .
+
+infoScience:patent_number a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "patent_number"@en ;
+    skos:definition "Patent publication/application number (dc.identifier.patentno)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#patentNumber> .
+
+infoScience:patent_country a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "patent_country"@en ;
+    skos:definition "Patent jurisdiction country code (oairecerif.patent.country)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#patentCountry> .
+
+infoScience:patent_kind_code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "patent_kind_code"@en ;
+    skos:definition "WIPO patent kind code (epfl.patent.kindcode)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#patentKindCode> .
+
+infoScience:patent_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "patent_date"@en ;
+    skos:definition "Patent publication/filing date (epfl.patent.date)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#patentDate> .
+
+infoScience:award_number a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "award_number"@en ;
+    skos:definition "Grant or award number on a FundingEntity."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#awardNumber> .
+
+infoScience:funder_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funder_name"@en ;
+    skos:definition "Funding agency name on a FundingEntity."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#funderName> .
+
+infoScience:hasAuthor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasAuthor"@en ;
+    skos:definition "Authority-resolved link from a PublicationEntity to an Infoscience PersonEntity (dc.contributor.author)."@en ;
+    rdfs:range infoScience:PersonEntity ;
+    rdfs:subPropertyOf schema:author ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#hasAuthor> .
+
+infoScience:hasAdvisor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasAdvisor"@en ;
+    skos:definition "Authority-resolved link from a ThesisEntity/PublicationEntity to a thesis supervisor PersonEntity (dc.contributor.advisor)."@en ;
+    rdfs:range infoScience:PersonEntity ;
+    rdfs:subPropertyOf pulse:contributor ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#hasAdvisor> .
+
+infoScience:inJournal a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "inJournal"@en ;
+    skos:definition "Authority-resolved link from a PublicationEntity to a JournalEntity."@en ;
+    rdfs:range infoScience:JournalEntity ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#inJournal> .
+
+infoScience:presentedAt a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "presentedAt"@en ;
+    skos:definition "Authority-resolved link from a PublicationEntity to an EventEntity."@en ;
+    rdfs:range infoScience:EventEntity ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#presentedAt> .
+
+infoScience:affiliatedWith a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "affiliatedWith"@en ;
+    skos:definition "Authority-resolved link from a PersonEntity or PublicationEntity to an EPFL OrgUnitEntity."@en ;
+    rdfs:range infoScience:OrgUnitEntity ;
+    rdfs:subPropertyOf schema:sourceOrganization ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#affiliatedWith> .
+
+infoScience:parentOrg a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "parentOrg"@en ;
+    skos:definition "Authority-resolved link from an OrgUnitEntity to its parent EPFL OrgUnitEntity."@en ;
+    rdfs:range infoScience:OrgUnitEntity ;
+    rdfs:subPropertyOf org:unitOf ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#parentOrg> .
+
+infoScience:director a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "director"@en ;
+    skos:definition "Authority-resolved link from an OrgUnitEntity to its director PersonEntity (crisou.director)."@en ;
+    rdfs:range infoScience:PersonEntity ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#director> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Open Pulse Platform Ontology - EPFL Infoscience API
+# ---------------------------------------------------------
+
+infoScience:EntityTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Infoscience DSpace-CRIS Entity Type Enumeration"@en ;
+    skos:definition "Wire values of entityType / entity_type across EPFL Infoscience DSpace-CRIS items."@en .
+
+infoScience:entityType_Publication a infoScience:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Publication"@en ;
+    skos:notation "Publication" ;
+    skos:definition "Scholarly publication item (article, conference paper, preprint, thesis, book chapter, report)."@en .
+
+infoScience:entityType_Person a infoScience:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Person"@en ;
+    skos:notation "Person" ;
+    skos:definition "Researcher / author authority profile."@en .
+
+infoScience:entityType_OrgUnit a infoScience:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "OrgUnit"@en ;
+    skos:notation "OrgUnit" ;
+    skos:definition "EPFL school, institute, section, center, or laboratory."@en .
+
+infoScience:entityType_Journal a infoScience:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Journal"@en ;
+    skos:notation "Journal" ;
+    skos:definition "Academic journal or serial."@en .
+
+infoScience:entityType_Event a infoScience:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Event"@en ;
+    skos:notation "Event" ;
+    skos:definition "Conference, workshop, or academic event."@en .
+
+infoScience:entityType_Patent a infoScience:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Patent"@en ;
+    skos:notation "Patent" ;
+    skos:definition "Patent filing or grant."@en .
+
+infoScience:entityType_Product a infoScience:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Product"@en ;
+    skos:notation "Product" ;
+    skos:definition "Research dataset, software, or media product."@en .
+
+infoScience:entityType_Funding a infoScience:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Funding"@en ;
+    skos:notation "Funding" ;
+    skos:definition "Research grant or funding award."@en .
+
+infoScience:OpenAccessStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Infoscience Access Rights Enumeration"@en ;
+    skos:definition "Wire values of datacite.rights / open_access_status in EPFL Infoscience."@en ;
+    skos:exactMatch pulse:AccessRightEnumeration .
+
+infoScience:oa_openaccess a infoScience:OpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "openaccess"@en ;
+    skos:notation "openaccess" ;
+    skos:definition "Freely accessible open-access deposit."@en ;
+    skos:exactMatch pulse:OpenAccess .
+
+infoScience:oa_embargo a infoScience:OpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "embargo"@en ;
+    skos:notation "embargo" ;
+    skos:definition "Deposit under temporary publisher embargo."@en ;
+    skos:exactMatch pulse:EmbargoedAccess .
+
+infoScience:oa_restricted a infoScience:OpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "restricted"@en ;
+    skos:notation "restricted" ;
+    skos:definition "Deposit restricted to authenticated EPFL or authorized users."@en ;
+    skos:exactMatch pulse:RestrictedAccess .
+
+infoScience:oa_metadata_only a infoScience:OpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "metadata-only"@en ;
+    skos:notation "metadata-only" ;
+    skos:definition "Bibliographic record without deposited full-text bitstream."@en ;
+    skos:exactMatch pulse:ClosedAccess .
+
+infoScience:oa_closed a infoScience:OpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "closed"@en ;
+    skos:notation "closed" ;
+    skos:definition "Closed-access deposit."@en ;
+    skos:exactMatch pulse:ClosedAccess .
+
+infoScience:OrgUnitTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Infoscience Organizational Unit Type Enumeration"@en ;
+    skos:definition "Wire values of dc.type / org_type_dspace on EPFL Infoscience OrgUnitEntity records."@en .
+
+infoScience:orgType_school a infoScience:OrgUnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "school"@en ;
+    skos:notation "school" ;
+    skos:definition "EPFL faculty / school (e.g. IC, ENAC, SB, STI, SV, CDM, CDH)."@en .
+
+infoScience:orgType_institute a infoScience:OrgUnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "institute"@en ;
+    skos:notation "institute" ;
+    skos:definition "EPFL research institute within a school."@en .
+
+infoScience:orgType_lab a infoScience:OrgUnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "lab"@en ;
+    skos:notation "lab" ;
+    skos:definition "EPFL research laboratory or chair."@en .
+
+infoScience:orgType_section a infoScience:OrgUnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "section"@en ;
+    skos:notation "section" ;
+    skos:definition "EPFL teaching section."@en .
+
+infoScience:orgType_center a infoScience:OrgUnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "center"@en ;
+    skos:notation "center" ;
+    skos:definition "EPFL interdisciplinary center (e.g. SDSC, C4DT)."@en .
+
+infoScience:orgType_group a infoScience:OrgUnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "group"@en ;
+    skos:notation "group" ;
+    skos:definition "Research group or platform."@en .
+
+infoScience:orgType_central_service a infoScience:OrgUnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "central service"@en ;
+    skos:notation "central service" ;
+    skos:definition "EPFL central administrative or technical service."@en .
+
+infoScience:DiscoverConfigurationEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Infoscience Discover Configuration Enumeration"@en ;
+    skos:definition "Search configuration parameter values accepted by GET /server/api/discover/search/objects."@en .
+
+infoScience:cfg_researchoutputs a infoScience:DiscoverConfigurationEnumeration, skos:Concept ;
+    skos:prefLabel "researchoutputs"@en ;
+    skos:notation "researchoutputs" ;
+    skos:definition "Discovery index covering Publications, Patents, and Products."@en .
+
+infoScience:cfg_person a infoScience:DiscoverConfigurationEnumeration, skos:Concept ;
+    skos:prefLabel "person"@en ;
+    skos:notation "person" ;
+    skos:definition "Discovery index for PersonEntity profiles."@en .
+
+infoScience:cfg_orgunit a infoScience:DiscoverConfigurationEnumeration, skos:Concept ;
+    skos:prefLabel "orgunit"@en ;
+    skos:notation "orgunit" ;
+    skos:definition "Discovery index for OrgUnitEntity records."@en .
+
+infoScience:cfg_journal a infoScience:DiscoverConfigurationEnumeration, skos:Concept ;
+    skos:prefLabel "journal"@en ;
+    skos:notation "journal" ;
+    skos:definition "Discovery index for JournalEntity records."@en .
+
+infoScience:cfg_event a infoScience:DiscoverConfigurationEnumeration, skos:Concept ;
+    skos:prefLabel "event"@en ;
+    skos:notation "event" ;
+    skos:definition "Discovery index for EventEntity records."@en .
+
+infoScience:cfg_funding a infoScience:DiscoverConfigurationEnumeration, skos:Concept ;
+    skos:prefLabel "funding"@en ;
+    skos:notation "funding" ;
+    skos:definition "Discovery index for FundingEntity records."@en .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Open Pulse Platform Ontology - EPFL Infoscience API
+# ---------------------------------------------------------
+# Open shapes (sh:closed false, zero sh:minCount) validating verbatim
+# upstream payloads wrapped with @vocab = <https://openpulse.science/ontology/platforms/infoscience#>.
+
+infoScience:ItemShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:Item ;
+    sh:closed false ;
+    rdfs:label "Infoscience DSpace Item Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim DSpace 7.6 /server/api/core/items/{uuid} and infoscience/schema.json item payloads."@en ;
+    sh:property [ sh:path infoScience:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:handle ; sh:name "handle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:entityType ; sh:name "entityType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:entity_type ; sh:name "entity_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:uniqueType ; sh:name "uniqueType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:inArchive ; sh:name "inArchive" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:in_archive ; sh:name "in_archive" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:discoverable ; sh:name "discoverable" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:withdrawn ; sh:name "withdrawn" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:lastModified ; sh:name "lastModified" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:date ] [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:last_modified ; sh:name "last_modified" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:date ] [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:metadata ; sh:name "metadata" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:metadata_json ; sh:name "metadata_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_links ; sh:name "_links" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_embedded ; sh:name "_embedded" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:infoscience_url ; sh:name "infoscience_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:uri ; sh:name "uri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:sciper ; sh:name "sciper" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+infoScience:MetadataValueShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:MetadataValue ;
+    sh:closed false ;
+    rdfs:label "DSpace MetadataValue Shape"@en ;
+    rdfs:comment "Open SHACL shape validating elements of DSpace 7.6 metadata.<field>[] arrays."@en ;
+    sh:property [ sh:path infoScience:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:authority ; sh:name "authority" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:confidence ; sh:name "confidence" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:place ; sh:name "place" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+infoScience:PublicationEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:PublicationEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience PublicationEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Infoscience publication wire items and flattened publication records."@en ;
+    sh:node infoScience:ItemShape ;
+    sh:property [ sh:path infoScience:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:abstract ; sh:name "abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:publication_type ; sh:name "publication_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:open_access_status ; sh:name "open_access_status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:peer_reviewed ; sh:name "peer_reviewed" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:publication_date ; sh:name "publication_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:year ; sh:name "year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:date_created ; sh:name "date_created" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:date_accepted ; sh:name "date_accepted" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:date_accessioned ; sh:name "date_accessioned" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:date_available ; sh:name "date_available" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:journal_title ; sh:name "journal_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:issn ; sh:name "issn" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:eissn ; sh:name "eissn" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:isbn ; sh:name "isbn" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:publisher_place ; sh:name "publisher_place" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:size ; sh:name "size" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:lab ; sh:name "lab" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:repository_url ; sh:name "repository_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:sponsorship ; sh:name "sponsorship" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:written_at ; sh:name "written_at" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:subjects ; sh:name "subjects" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:authors ; sh:name "authors" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:author_authorities ; sh:name "author_authorities" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:hasAuthor ; sh:name "hasAuthor" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:PersonEntityShape ] ;
+    sh:property [ sh:path infoScience:hasAdvisor ; sh:name "hasAdvisor" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:PersonEntityShape ] ;
+    sh:property [ sh:path infoScience:inJournal ; sh:name "inJournal" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:JournalEntityShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:presentedAt ; sh:name "presentedAt" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:EventEntityShape ] ;
+    sh:property [ sh:path infoScience:affiliatedWith ; sh:name "affiliatedWith" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:OrgUnitEntityShape ] .
+
+infoScience:ThesisEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:ThesisEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience ThesisEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EPFL thesis items in Infoscience."@en ;
+    sh:node infoScience:PublicationEntityShape ;
+    sh:property [ sh:path infoScience:doctoral_school ; sh:name "doctoral_school" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:faculty ; sh:name "faculty" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:institute ; sh:name "institute" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:thesis_number ; sh:name "thesis_number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:jury ; sh:name "jury" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:public_defense_year ; sh:name "public_defense_year" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+infoScience:PersonEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:PersonEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience PersonEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Infoscience researcher profiles across live DSpace REST, open-pulse-sources, and GME providers."@en ;
+    sh:node infoScience:ItemShape ;
+    sh:property [ sh:path infoScience:full_name ; sh:name "full_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:given_name ; sh:name "given_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:family_name ; sh:name "family_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:name_variant ; sh:name "name_variant" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:sciper ; sh:name "sciper" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:sciper_id ; sh:name "sciper_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:sciper_active ; sh:name "sciper_active" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:orcid_id ; sh:name "orcid_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:scopus_id ; sh:name "scopus_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:researcher_id ; sh:name "researcher_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:openalex_author_id ; sh:name "openalex_author_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:position ; sh:name "position" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:employment_status ; sh:name "employment_status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:biography ; sh:name "biography" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:research_interests ; sh:name "research_interests" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:primary_affiliation ; sh:name "primary_affiliation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:affiliation_role ; sh:name "affiliation_role" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:affiliation_start_date ; sh:name "affiliation_start_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:affiliation_end_date ; sh:name "affiliation_end_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:synchronization_date ; sh:name "synchronization_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:profile_url ; sh:name "profile_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:profileUrl ; sh:name "profileUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:affiliatedWith ; sh:name "affiliatedWith" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:OrgUnitEntityShape ] .
+
+infoScience:OrgUnitEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:OrgUnitEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience OrgUnitEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EPFL organizational unit items in Infoscience."@en ;
+    sh:node infoScience:ItemShape ;
+    sh:property [ sh:path infoScience:acronym ; sh:name "acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:infoscience_code ; sh:name "infoscience_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:unit_code ; sh:name "unit_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:sciper_unit_id ; sh:name "sciper_unit_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:parent_acronym ; sh:name "parent_acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:parent_organization ; sh:name "parent_organization" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:director_name ; sh:name "director_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:unit_manager_name ; sh:name "unit_manager_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:org_type_dspace ; sh:name "org_type_dspace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:org_unit_level ; sh:name "org_unit_level" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:org_unit_active ; sh:name "org_unit_active" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:founding_date ; sh:name "founding_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:ror_id ; sh:name "ror_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:aliases ; sh:name "aliases" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:parentOrg ; sh:name "parentOrg" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:OrgUnitEntityShape ] ;
+    sh:property [ sh:path infoScience:director ; sh:name "director" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:PersonEntityShape ] .
+
+infoScience:JournalEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:JournalEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience JournalEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Infoscience journal authority items."@en ;
+    sh:node infoScience:ItemShape ;
+    sh:property [ sh:path infoScience:journal_title ; sh:name "journal_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:eissn ; sh:name "eissn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+infoScience:EventEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:EventEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience EventEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Infoscience conference/event items."@en ;
+    sh:node infoScience:ItemShape ;
+    sh:property [ sh:path infoScience:event_place ; sh:name "event_place" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:conference_date ; sh:name "conference_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:event_acronym ; sh:name "event_acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+infoScience:PatentEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:PatentEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience PatentEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Infoscience patent items."@en ;
+    sh:node infoScience:ItemShape ;
+    sh:property [ sh:path infoScience:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:patent_number ; sh:name "patent_number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:patent_country ; sh:name "patent_country" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:patent_kind_code ; sh:name "patent_kind_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:patent_date ; sh:name "patent_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+infoScience:ProductEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:ProductEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience ProductEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Infoscience research dataset/software product items."@en ;
+    sh:node infoScience:ItemShape ;
+    sh:property [ sh:path infoScience:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:abstract ; sh:name "abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:repository_url ; sh:name "repository_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:open_access_status ; sh:name "open_access_status" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+infoScience:FundingEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:FundingEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience FundingEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Infoscience funding/grant items."@en ;
+    sh:node infoScience:ItemShape ;
+    sh:property [ sh:path infoScience:award_number ; sh:name "award_number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:funder_name ; sh:name "funder_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+infoScience:BundleShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:Bundle ;
+    sh:closed false ;
+    rdfs:label "DSpace Bundle Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DSpace 7.6 /server/api/core/items/{uuid}/bundles items."@en ;
+    sh:property [ sh:path infoScience:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:metadata ; sh:name "metadata" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_links ; sh:name "_links" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_embedded ; sh:name "_embedded" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+infoScience:BitstreamShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:Bitstream ;
+    sh:closed false ;
+    rdfs:label "DSpace Bitstream Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DSpace 7.6 /server/api/core/bundles/{uuid}/bitstreams items."@en ;
+    sh:property [ sh:path infoScience:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:bundleName ; sh:name "bundleName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:sizeBytes ; sh:name "sizeBytes" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:sequenceId ; sh:name "sequenceId" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:checkSum ; sh:name "checkSum" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:BitstreamChecksumShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:metadata ; sh:name "metadata" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_links ; sh:name "_links" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+infoScience:BitstreamChecksumShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:BitstreamChecksum ;
+    sh:closed false ;
+    rdfs:label "DSpace BitstreamChecksum Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Bitstream.checkSum objects."@en ;
+    sh:property [ sh:path infoScience:checkSumAlgorithm ; sh:name "checkSumAlgorithm" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+infoScience:DiscoverResponseShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:DiscoverResponse ;
+    sh:closed false ;
+    rdfs:label "DSpace DiscoverResponse Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /server/api/discover/search/objects responses."@en ;
+    sh:property [ sh:path infoScience:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:query ; sh:name "query" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:scope ; sh:name "scope" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:configuration ; sh:name "configuration" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:uniqueType ; sh:name "uniqueType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:sort ; sh:name "sort" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:appliedFilters ; sh:name "appliedFilters" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path infoScience:_embedded ; sh:name "_embedded" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_links ; sh:name "_links" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+infoScience:SearchResultShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:SearchResult ;
+    sh:closed false ;
+    rdfs:label "DSpace SearchResult Shape"@en ;
+    rdfs:comment "Open SHACL shape validating _embedded.searchResult payloads."@en ;
+    sh:property [ sh:path infoScience:page ; sh:name "page" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:PageInfoShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_embedded ; sh:name "_embedded" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_links ; sh:name "_links" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+infoScience:SearchObjectShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:SearchObject ;
+    sh:closed false ;
+    rdfs:label "DSpace SearchObject Shape"@en ;
+    rdfs:comment "Open SHACL shape validating searchResult._embedded.objects[] items."@en ;
+    sh:property [ sh:path infoScience:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:uniqueType ; sh:name "uniqueType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:hitHighlights ; sh:name "hitHighlights" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_embedded ; sh:name "_embedded" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_links ; sh:name "_links" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+infoScience:PageInfoShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:PageInfo ;
+    sh:closed false ;
+    rdfs:label "DSpace PageInfo Shape"@en ;
+    rdfs:comment "Open SHACL shape validating HAL page objects."@en ;
+    sh:property [ sh:path infoScience:number ; sh:name "number" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:size ; sh:name "size" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:totalElements ; sh:name "totalElements" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:totalPages ; sh:name "totalPages" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+infoScience:FulltextRecordShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:FulltextRecord ;
+    sh:closed false ;
+    rdfs:label "Infoscience FulltextRecord Shape"@en ;
+    rdfs:comment "Open SHACL shape validating infoscience/schema.json fulltext rows."@en ;
+    sh:property [ sh:path infoScience:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:handle ; sh:name "handle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:n_text_bitstreams ; sh:name "n_text_bitstreams" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:n_chars ; sh:name "n_chars" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:text ; sh:name "text" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

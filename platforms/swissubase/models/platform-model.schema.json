@@ -1,0 +1,942 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/swissubase/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - SWISSUbase Catalogue API",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/swissubase#.",
+  "x-platform": "swissubase",
+  "x-ontology-prefix": "swissUbase",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/swissubase#",
+  "$defs": {
+    "CatalogueFacetEnumeration": {
+      "type": "string",
+      "title": "SWISSUbase Catalogue Facet Enumeration",
+      "description": "Wire values of swissUbase:facetName on VocabularyConcept.",
+      "enum": [
+        "country",
+        "discipline",
+        "dsu",
+        "financedBy",
+        "licenseType",
+        "metadataLanguage",
+        "nccr",
+        "nrp",
+        "schema"
+      ]
+    },
+    "DataServiceUnitEnumeration": {
+      "type": "string",
+      "title": "SWISSUbase Data Service Unit Enumeration",
+      "description": "Partner Data Service Units operating SWISSUbase.",
+      "enum": [
+        "DaSCH",
+        "FORS",
+        "LaRS",
+        "UNINE"
+      ]
+    },
+    "DepositPolicyEnumeration": {
+      "type": "string",
+      "title": "SWISSUbase Deposit Policy Enumeration",
+      "description": "Wire values of swissUbase:datasetDepositPolicyCode on DatasetVersion.",
+      "enum": [
+        "data-metadata",
+        "metadata"
+      ]
+    },
+    "LicenseAccessLevelEnumeration": {
+      "type": "string",
+      "title": "SWISSUbase License Access Level Enumeration",
+      "description": "Wire values of swissUbase:licenseAccessLevelCode, swissUbase:licenseTypes, and swissUbase:availability.",
+      "enum": [
+        "embargoed",
+        "mixed",
+        "open",
+        "restricted"
+      ]
+    },
+    "LicensePermissionEnumeration": {
+      "type": "string",
+      "title": "SWISSUbase License Permission Enumeration",
+      "description": "Wire values of swissUbase:licensePermissionCode on DatasetVersion.",
+      "enum": [
+        "none",
+        "with-agreement-author"
+      ]
+    },
+    "MetadataSchemaCodeEnumeration": {
+      "type": "string",
+      "title": "SWISSUbase Metadata Schema Code Enumeration",
+      "description": "Domain metadata schema codes of swissUbase:schemaCode.",
+      "enum": [
+        "humanities",
+        "linguistics",
+        "other",
+        "social-sciences"
+      ]
+    },
+    "Address": {
+      "type": "object",
+      "title": "SWISSUbase Institution Address",
+      "additionalProperties": true,
+      "properties": {
+        "address1": {
+          "type": "string",
+          "description": "Primary street address line on Address."
+        },
+        "address2": {
+          "type": "string",
+          "description": "Secondary street/building address line on Address."
+        },
+        "city": {
+          "type": "string",
+          "description": "City/locality name on Address."
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name or ISO code on Address or Study geographic coverage."
+        },
+        "postalNumber": {
+          "type": "string",
+          "description": "Postal/ZIP code string on Address."
+        }
+      },
+      "description": "Nested postal address object returned under institution.mainAddress."
+    },
+    "Author": {
+      "type": "object",
+      "title": "SWISSUbase Author / Researcher",
+      "additionalProperties": true,
+      "properties": {
+        "active": {
+          "type": "boolean",
+          "description": "Boolean flag indicating current active participation (false = former collaborator) on Study overview-block."
+        },
+        "affiliation": {
+          "type": "string",
+          "description": "Free-text affiliation string on an Author entry."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Formatted full display name of an Author."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "Given name of an Author in overview-block persons[]."
+        },
+        "institutions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Institution"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Institution"
+              }
+            }
+          ],
+          "description": "Affiliated partner Institution objects listed in Study overview-block institutions[]."
+        },
+        "isPI": {
+          "type": "boolean",
+          "description": "Boolean flag indicating whether the Author is a Principal Investigator on the Study."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Family name of an Author in overview-block persons[]."
+        },
+        "orcid": {
+          "type": "string",
+          "description": "ORCID iD of an Author when present."
+        },
+        "personId": {
+          "type": "integer",
+          "description": "Numeric SWISSUbase person identifier on Author entries in overview-block persons[]."
+        },
+        "refNumber": {
+          "type": "integer",
+          "description": "Public reference number assigned to an Author or Institution in SWISSUbase."
+        },
+        "role": {
+          "type": "string",
+          "description": "Explicit contributor role label on an Author entry."
+        },
+        "sort": {
+          "type": "integer",
+          "description": "Zero- or one-based display sort order integer on Author or schema blocks."
+        }
+      },
+      "description": "Researcher entry (principal investigator, author, or former collaborator) returned in study overview-block persons[] / authors[]."
+    },
+    "DataFile": {
+      "type": "object",
+      "title": "SWISSUbase Data File",
+      "additionalProperties": true,
+      "properties": {
+        "datasetReferenceNumber": {
+          "type": "integer",
+          "description": "Stable public reference number of the Dataset across versions."
+        },
+        "datasetVersionId": {
+          "type": "integer",
+          "description": "Immutable numeric identifier of a specific DatasetVersion."
+        },
+        "fileRef": {
+          "type": "integer",
+          "description": "Numeric file reference identifier in the SWISSUbase hierarchy."
+        },
+        "fileVer": {
+          "type": "integer",
+          "description": "Numeric file version identifier in the SWISSUbase hierarchy."
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "IANA media type string of a DataFile when exposed."
+        },
+        "name": {
+          "type": "string",
+          "description": "Filename of a DataFile, institution short name on Institution, or agency name on FundingAgency."
+        },
+        "path": {
+          "type": "string",
+          "description": "Relative archive directory path of a DataFile inside a DatasetVersion."
+        },
+        "size": {
+          "type": "integer",
+          "description": "File size in bytes on DataFile when exposed."
+        }
+      },
+      "description": "File entry attached inside a SWISSUbase DatasetVersion file structure."
+    },
+    "DataServiceUnit": {
+      "type": "object",
+      "title": "SWISSUbase Data Service Unit",
+      "additionalProperties": true,
+      "properties": {
+        "dataServiceUnit": {
+          "type": "string",
+          "description": "Responsible SWISSUbase Data Service Unit code or name ('FORS', 'DaSCH', 'UNINE', 'LaRS') on a Study."
+        },
+        "name": {
+          "type": "string",
+          "description": "Filename of a DataFile, institution short name on Institution, or agency name on FundingAgency."
+        }
+      },
+      "description": "National or institutional Data Service Unit curating a SWISSUbase study (FORS, DaSCH, UNINE, or UZH/LaRS)."
+    },
+    "Dataset": {
+      "type": "object",
+      "title": "SWISSUbase Citable Dataset",
+      "additionalProperties": true,
+      "properties": {
+        "canonicalDoi": {
+          "type": "string",
+          "description": "Version-independent SWISSUbase DataCite concept DOI (prefix 10.48573) shared across versions of a Dataset. | TRAP: SWISSUbase canonicalDoi (10.48573/*) is a version-independent concept DOI — map to pulse:conceptDoi when version-specific forsDoi is also present."
+        },
+        "canonicalDoiBare": {
+          "type": "string",
+          "description": "Normalized bare lowercase concept DOI string."
+        },
+        "datasetRef": {
+          "type": "integer",
+          "description": "Short alias of datasetReferenceNumber in SWISSUbase hierarchy payloads."
+        },
+        "datasetReferenceNumber": {
+          "type": "integer",
+          "description": "Stable public reference number of the Dataset across versions."
+        },
+        "description": {
+          "type": "string",
+          "description": "Descriptive abstract or summary of a Dataset or DatasetVersion."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Version-specific or primary DataCite DOI (e.g. '10.48573/...' or legacy FORS '10.23662/...') on Dataset or DatasetVersion."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Numeric dataset version record identifier on SWISSUbase dataset payloads."
+        },
+        "mainTitle": {
+          "type": "string",
+          "description": "Primary resolved display title on a Study or DatasetVersion."
+        },
+        "schemaCode": {
+          "type": "string",
+          "description": "Domain metadata schema code ('social-sciences', 'linguistics', 'humanities', 'other')."
+        },
+        "studyRef": {
+          "type": "integer",
+          "description": "Study reference number linking a Study, DatasetVersion, or DataFile in the catalogue hierarchy."
+        }
+      },
+      "description": "Version-independent citable dataset produced by a SWISSUbase Study, identified by its DataCite concept DOI (prefix 10.48573)."
+    },
+    "DatasetVersion": {
+      "type": "object",
+      "title": "SWISSUbase Dataset Version",
+      "additionalProperties": true,
+      "properties": {
+        "authors": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Author"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Author"
+              }
+            }
+          ],
+          "description": "Creators / principal investigators (Author objects) attached to a Study or DatasetVersion."
+        },
+        "availability": {
+          "type": "string",
+          "description": "Availability status or statement of a Study or DatasetVersion (e.g. 'open', 'restricted', 'embargoed')."
+        },
+        "bibliographicalCitation": {
+          "type": "string",
+          "description": "Recommended formatted bibliographic citation string for the DatasetVersion (including author names, year, title, version, publisher, and DOI)."
+        },
+        "canonicalDoi": {
+          "type": "string",
+          "description": "Version-independent SWISSUbase DataCite concept DOI (prefix 10.48573) shared across versions of a Dataset. | TRAP: SWISSUbase canonicalDoi (10.48573/*) is a version-independent concept DOI — map to pulse:conceptDoi when version-specific forsDoi is also present."
+        },
+        "canonicalDoiBare": {
+          "type": "string",
+          "description": "Normalized bare lowercase concept DOI string."
+        },
+        "dataAvailability": {
+          "type": "string",
+          "description": "Free-text data availability statement on a DatasetVersion."
+        },
+        "dataUrl": {
+          "type": "string",
+          "description": "External URL where dataset files are hosted when SWISSUbase stores metadata only."
+        },
+        "dataVisualization": {
+          "type": "string",
+          "description": "External interactive data visualization URL for a DatasetVersion."
+        },
+        "datasetDepositPolicyCode": {
+          "type": "string",
+          "description": "Deposit policy code ('data-metadata' or 'metadata') on a DatasetVersion."
+        },
+        "datasetRef": {
+          "type": "integer",
+          "description": "Short alias of datasetReferenceNumber in SWISSUbase hierarchy payloads."
+        },
+        "datasetReferenceNumber": {
+          "type": "integer",
+          "description": "Stable public reference number of the Dataset across versions."
+        },
+        "datasetVer": {
+          "type": "integer",
+          "description": "Numeric dataset version identifier in SWISSUbase hierarchy payloads."
+        },
+        "datasetVersionId": {
+          "type": "integer",
+          "description": "Immutable numeric identifier of a specific DatasetVersion."
+        },
+        "datasetVersionNumber": {
+          "type": "string",
+          "description": "Formatted semantic version label (e.g. '1.0', '2.1') of a DatasetVersion."
+        },
+        "datasetVersionUUID": {
+          "type": "string",
+          "description": "UUID string identifying a published DatasetVersion."
+        },
+        "depositPolicyId": {
+          "type": "integer",
+          "description": "Internal numeric identifier of the deposit policy."
+        },
+        "description": {
+          "type": "string",
+          "description": "Descriptive abstract or summary of a Dataset or DatasetVersion."
+        },
+        "disciplines": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Hierarchical discipline labels array (top-level domain to leaf SNSF discipline) on Study overview-block."
+        },
+        "documentationRemarks": {
+          "type": "string",
+          "description": "Additional technical documentation notes on a DatasetVersion."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Version-specific or primary DataCite DOI (e.g. '10.48573/...' or legacy FORS '10.23662/...') on Dataset or DatasetVersion."
+        },
+        "doiBare": {
+          "type": "string",
+          "description": "Normalized bare lowercase DOI string without resolver prefix."
+        },
+        "domainSpecificMetadata": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DomainMetadata"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DomainMetadata"
+              }
+            }
+          ],
+          "description": "Nested DomainMetadata DDI blocks on a DatasetVersion."
+        },
+        "embargoEndDate": {
+          "description": "ISO date (YYYY-MM-DD) when the DatasetVersion embargo expires."
+        },
+        "errata": {
+          "type": "string",
+          "description": "Documented errata notes on a published DatasetVersion."
+        },
+        "files": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DataFile"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DataFile"
+              }
+            }
+          ],
+          "description": "Attached DataFile entries contained in a DatasetVersion."
+        },
+        "forsDoi": {
+          "type": "string",
+          "description": "Legacy version-specific FORS DataCite DOI (prefix 10.23662, e.g. '10.23662/fors-ds-101-1')."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Numeric dataset version record identifier on SWISSUbase dataset payloads."
+        },
+        "isLatestInOwnStatus": {
+          "type": "boolean",
+          "description": "Whether this DatasetVersion is the latest version within its own statusCode."
+        },
+        "isLatestOverall": {
+          "type": "boolean",
+          "description": "Whether this DatasetVersion is the latest version across all lifecycle statuses."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Subject keywords array attached to a Study, DatasetVersion, or DomainMetadata block."
+        },
+        "languageCode": {
+          "type": "string",
+          "description": "ISO 639-1 language code of the DatasetVersion descriptive metadata."
+        },
+        "latestPublishedDoi": {
+          "type": "string",
+          "description": "DOI of the most recent published version of the Dataset."
+        },
+        "licenseAccessLevelCode": {
+          "type": "string",
+          "description": "Access level code of the DatasetVersion usage license ('open' or 'restricted')."
+        },
+        "licenseIconCode": {
+          "type": "string",
+          "description": "License icon code ('by', 'by-sa', 'by-nc', 'by-nc-sa', 'by-nc-nd', 'by-nd', 'public', 'public-domain', or 'restricted')."
+        },
+        "licenseLink": {
+          "type": "string",
+          "description": "Canonical Creative Commons or SWISSUbase license URL."
+        },
+        "licensePermissionCode": {
+          "type": "string",
+          "description": "Download contract requirement code ('none' for direct open download, 'with-agreement-author' for bilateral contract)."
+        },
+        "mainTitle": {
+          "type": "string",
+          "description": "Primary resolved display title on a Study or DatasetVersion."
+        },
+        "md5": {
+          "type": "string",
+          "description": "MD5 checksum digest of the DatasetVersion archive package."
+        },
+        "publicationDate": {
+          "description": "ISO publication date (YYYY-MM-DD) of the DatasetVersion."
+        },
+        "resourceLanguage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Natural language(s) of the underlying dataset content (ISO 639 code or label)."
+        },
+        "schemaCode": {
+          "type": "string",
+          "description": "Domain metadata schema code ('social-sciences', 'linguistics', 'humanities', 'other')."
+        },
+        "statusCode": {
+          "type": "string",
+          "description": "Publication status code on Study main or DatasetVersion (e.g. 'published')."
+        },
+        "studyRef": {
+          "type": "integer",
+          "description": "Study reference number linking a Study, DatasetVersion, or DataFile in the catalogue hierarchy."
+        },
+        "studyVer": {
+          "type": "integer",
+          "description": "Numeric study version identifier in the SWISSUbase study-dataset-file hierarchy."
+        },
+        "studyVersionNumber": {
+          "type": "string",
+          "description": "Version number of the SWISSUbase Study."
+        },
+        "title": {
+          "description": "Study or dataset title string (or localized language map {'en': ..., 'de': ..., 'fr': ...} in raw API responses)."
+        },
+        "usageLicense": {
+          "type": "string",
+          "description": "Usage license label or identifier governing reuse of the DatasetVersion."
+        },
+        "versionLabel": {
+          "type": "string",
+          "description": "Human-readable version label string (e.g. '1.0', '2.0.1') on a DatasetVersion."
+        },
+        "versionLegacyPatch": {
+          "type": "integer",
+          "description": "Legacy FORS patch version integer on migrated DatasetVersion records."
+        },
+        "versionMajor": {
+          "type": "integer",
+          "description": "Major integer version number of a DatasetVersion."
+        },
+        "versionMinor": {
+          "type": "integer",
+          "description": "Minor integer version number of a DatasetVersion."
+        },
+        "versionNotes": {
+          "type": "string",
+          "description": "Release changelog / version notes describing updates in this DatasetVersion."
+        },
+        "withdrawalDate": {
+          "description": "ISO date (YYYY-MM-DD) on which a withdrawn DatasetVersion was removed from distribution."
+        },
+        "withdrawalReasonCode": {
+          "type": "string",
+          "description": "Reason code for withdrawal of a DatasetVersion."
+        }
+      },
+      "description": "Concrete published version of a SWISSUbase Dataset carrying its own version number, publication/embargo dates, usage license, DDI domain metadata, and data files."
+    },
+    "DomainMetadata": {
+      "type": "object",
+      "title": "SWISSUbase Domain Metadata Block",
+      "additionalProperties": true,
+      "properties": {
+        "configBlockId": {
+          "type": "integer",
+          "description": "Numeric configuration block identifier of a DomainMetadata entry."
+        },
+        "consentOfRespondents": {
+          "type": "boolean",
+          "description": "Whether informed consent of human respondents was obtained."
+        },
+        "dataCollector": {
+          "type": "integer",
+          "description": "Coded DDI data collector category integer on DomainMetadata."
+        },
+        "dataType": {
+          "type": "integer",
+          "description": "Coded DDI data type integer on DomainMetadata."
+        },
+        "datasetVersionId": {
+          "type": "integer",
+          "description": "Immutable numeric identifier of a specific DatasetVersion."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Subject keywords array attached to a Study, DatasetVersion, or DomainMetadata block."
+        },
+        "otherDataCollectorFreeText": {
+          "type": "string",
+          "description": "Free-text specification of an 'other' data collector on DomainMetadata."
+        },
+        "resourceType": {
+          "type": "integer",
+          "description": "Coded resource type integer on DomainMetadata."
+        },
+        "schemaVersion": {
+          "type": "string",
+          "description": "Domain metadata schema version string (e.g. '1.0')."
+        },
+        "timeMethod": {
+          "type": "integer",
+          "description": "Coded DDI temporal collection method integer on DomainMetadata."
+        }
+      },
+      "description": "DDI-style domain-specific metadata block attached to a DatasetVersion (collection method, data type, consent, collector codes)."
+    },
+    "FundingAgency": {
+      "type": "object",
+      "title": "SWISSUbase Funding Agency Reference",
+      "additionalProperties": true,
+      "properties": {
+        "agencyId": {
+          "type": "string",
+          "description": "Identifier or controlled code of a FundingAgency."
+        },
+        "grantNumber": {
+          "type": "string",
+          "description": "Grant award identifier (e.g. SNSF GrantNumber) on a FundingAgency reference."
+        },
+        "grantTitle": {
+          "type": "string",
+          "description": "Funded grant title on a FundingAgency reference."
+        },
+        "name": {
+          "type": "string",
+          "description": "Filename of a DataFile, institution short name on Institution, or agency name on FundingAgency."
+        }
+      },
+      "description": "Funding agency and grant reference attached to a SWISSUbase Study in fundingAgencies[]."
+    },
+    "Institution": {
+      "type": "object",
+      "title": "SWISSUbase Affiliated Institution",
+      "additionalProperties": true,
+      "properties": {
+        "fullName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Full official name string (or array of localized name strings) on an Institution."
+        },
+        "institutionId": {
+          "type": "integer",
+          "description": "Numeric SWISSUbase institution identifier."
+        },
+        "mainAddress": {
+          "$ref": "#/$defs/Address",
+          "description": "Nested primary postal Address object on an Institution."
+        },
+        "name": {
+          "type": "string",
+          "description": "Filename of a DataFile, institution short name on Institution, or agency name on FundingAgency."
+        },
+        "refNumber": {
+          "type": "integer",
+          "description": "Public reference number assigned to an Author or Institution in SWISSUbase."
+        }
+      },
+      "description": "Partner university or research organization entry returned in study overview-block institutions[]."
+    },
+    "Study": {
+      "type": "object",
+      "title": "SWISSUbase Study",
+      "additionalProperties": true,
+      "properties": {
+        "abstract": {
+          "description": "Study abstract text (or localized language map) on SWISSUbase main and search-studies endpoints."
+        },
+        "authors": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Author"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Author"
+              }
+            }
+          ],
+          "description": "Creators / principal investigators (Author objects) attached to a Study or DatasetVersion."
+        },
+        "availability": {
+          "type": "string",
+          "description": "Availability status or statement of a Study or DatasetVersion (e.g. 'open', 'restricted', 'embargoed')."
+        },
+        "country": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Country name or ISO code on Address or Study geographic coverage."
+        },
+        "dataAccessInformation": {
+          "description": "Data access conditions text or structured block returned on study overview-block."
+        },
+        "dataServiceUnit": {
+          "type": "string",
+          "description": "Responsible SWISSUbase Data Service Unit code or name ('FORS', 'DaSCH', 'UNINE', 'LaRS') on a Study."
+        },
+        "datasets": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DatasetVersion"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DatasetVersion"
+              }
+            }
+          ],
+          "description": "Child Dataset / DatasetVersion objects produced by the Study."
+        },
+        "datasetsCount": {
+          "type": "integer",
+          "description": "Number of published datasets linked to the Study in catalogue search results."
+        },
+        "disciplines": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Hierarchical discipline labels array (top-level domain to leaf SNSF discipline) on Study overview-block."
+        },
+        "endDate": {
+          "description": "ISO end date (YYYY-MM-DD) of the research study on overview-block and search-studies."
+        },
+        "fundingAgencies": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FundingAgency"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FundingAgency"
+              }
+            }
+          ],
+          "description": "FundingAgency grant awards financing the Study."
+        },
+        "institutions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Institution"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Institution"
+              }
+            }
+          ],
+          "description": "Affiliated partner Institution objects listed in Study overview-block institutions[]."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Subject keywords array attached to a Study, DatasetVersion, or DomainMetadata block."
+        },
+        "licenseTypes": {
+          "type": "string",
+          "description": "Aggregated license tier code on a Study ('open', 'restricted', or 'mixed')."
+        },
+        "licenseTypesText": {
+          "type": "string",
+          "description": "Human-readable label for licenseTypes on a Study."
+        },
+        "mainTitle": {
+          "type": "string",
+          "description": "Primary resolved display title on a Study or DatasetVersion."
+        },
+        "metadataLanguageCode": {
+          "type": "string",
+          "description": "ISO 639-1 language code ('en', 'de', 'fr', 'it') of the study's primary metadata on the main endpoint."
+        },
+        "persons": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Author"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Author"
+              }
+            }
+          ],
+          "description": "Involved researchers (Author objects) listed in Study overview-block persons[]."
+        },
+        "progressString": {
+          "type": "string",
+          "description": "Human-readable project execution status on overview-block (e.g. 'Finished', 'In progress')."
+        },
+        "referenceNumber": {
+          "type": "integer",
+          "description": "Stable public catalogue study reference number ('Ref.') displayed in the SWISSUbase UI."
+        },
+        "startDate": {
+          "description": "ISO start date (YYYY-MM-DD) of the research study on overview-block."
+        },
+        "statusCode": {
+          "type": "string",
+          "description": "Publication status code on Study main or DatasetVersion (e.g. 'published')."
+        },
+        "studyAbstract": {
+          "type": "string",
+          "description": "Resolved plain-text study abstract on SWISSUbase catalogue study records."
+        },
+        "studyId": {
+          "type": "integer",
+          "description": "Internal numeric study entity identifier on SWISSUbase catalogue payloads."
+        },
+        "studyRef": {
+          "type": "integer",
+          "description": "Study reference number linking a Study, DatasetVersion, or DataFile in the catalogue hierarchy."
+        },
+        "studyTitle": {
+          "type": "string",
+          "description": "Primary study title string on SWISSUbase catalogue export/search records."
+        },
+        "studyVer": {
+          "type": "integer",
+          "description": "Numeric study version identifier in the SWISSUbase study-dataset-file hierarchy."
+        },
+        "studyVersionId": {
+          "type": "integer",
+          "description": "Numeric study-version identifier used in SWISSUbase catalogue URLs (/catalogue/studies/{studyVersionId})."
+        },
+        "studyVersionMainTitle": {
+          "type": "string",
+          "description": "Main title field emitted on search-studies catalogue list items."
+        },
+        "studyVersionNumber": {
+          "type": "string",
+          "description": "Version number of the SWISSUbase Study."
+        },
+        "studyVersionTitle": {
+          "description": "Localized study version title block emitted on search-studies catalogue list items."
+        },
+        "title": {
+          "description": "Study or dataset title string (or localized language map {'en': ..., 'de': ..., 'fr': ...} in raw API responses)."
+        },
+        "versionNumber": {
+          "$ref": "#/$defs/VersionNumber",
+          "description": "Nested VersionNumber object (majorVersion, minorVersion) on Study overview-block."
+        }
+      },
+      "description": "Research study resource (UI label 'Project') returned by SWISSUbase catalogue search-studies, overview-block, and main endpoints."
+    },
+    "VersionNumber": {
+      "type": "object",
+      "title": "SWISSUbase Version Number",
+      "additionalProperties": true,
+      "properties": {
+        "majorVersion": {
+          "type": "integer",
+          "description": "Major integer version component inside VersionNumber."
+        },
+        "minorVersion": {
+          "type": "integer",
+          "description": "Minor integer version component inside VersionNumber."
+        }
+      },
+      "description": "Structured major/minor version object returned under study overview-block versionNumber."
+    },
+    "VocabularyConcept": {
+      "type": "object",
+      "title": "SWISSUbase Vocabulary Concept",
+      "additionalProperties": true,
+      "properties": {
+        "docCount": {
+          "type": "integer",
+          "description": "Catalogue document count matching the VocabularyConcept facet value."
+        },
+        "facetName": {
+          "type": "string",
+          "description": "Catalogue facet dimension name ('discipline', 'country', 'financedBy', 'nccr', 'nrp', 'licenseType', 'schema', 'dsu', 'metadataLanguage')."
+        },
+        "filterId": {
+          "type": "string",
+          "description": "Facet filter identifier key within facetName on a VocabularyConcept."
+        },
+        "lang": {
+          "type": "string",
+          "description": "ISO 639-1 translation language code ('en', 'de', 'fr', 'it') of a VocabularyConcept entry."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Hierarchy depth level (0-based or 1-based integer) of a VocabularyConcept."
+        },
+        "parentFilterId": {
+          "type": "string",
+          "description": "Parent facet filter identifier for hierarchical vocabularies (e.g. SNSF discipline tree)."
+        },
+        "translation": {
+          "type": "string",
+          "description": "Localized human-readable label of the VocabularyConcept in lang."
+        }
+      },
+      "description": "Multilingual controlled-vocabulary facet term returned by the SWISSUbase catalogue facets API (disciplines, geographic coverage, funding sources, license types, metadata schemas)."
+    }
+  }
+}

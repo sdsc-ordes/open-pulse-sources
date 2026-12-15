@@ -1,0 +1,885 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/gharchive/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - GH Archive Event Stream",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/gharchive#.",
+  "x-platform": "gharchive",
+  "x-ontology-prefix": "ghArchive",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/gharchive#",
+  "$defs": {
+    "EventTypeEnumeration": {
+      "type": "string",
+      "title": "GH Archive Event Type Enumeration",
+      "description": "Wire values of ghArchive:type discriminating the 16 public GitHub timeline event classes in GH Archive.",
+      "enum": [
+        "CommitCommentEvent",
+        "CreateEvent",
+        "DeleteEvent",
+        "DiscussionEvent",
+        "ForkEvent",
+        "GollumEvent",
+        "IssueCommentEvent",
+        "IssuesEvent",
+        "MemberEvent",
+        "PublicEvent",
+        "PullRequestEvent",
+        "PullRequestReviewCommentEvent",
+        "PullRequestReviewEvent",
+        "PushEvent",
+        "ReleaseEvent",
+        "WatchEvent"
+      ]
+    },
+    "PayloadActionEnumeration": {
+      "type": "string",
+      "title": "GH Archive Payload Action Enumeration",
+      "description": "Common wire values of ghArchive:action across GH Archive event payloads.",
+      "enum": [
+        "added",
+        "closed",
+        "created",
+        "opened",
+        "published",
+        "reopened",
+        "started",
+        "submitted"
+      ]
+    },
+    "RefTypeEnumeration": {
+      "type": "string",
+      "title": "GH Archive Ref Type Enumeration",
+      "description": "Wire values of ghArchive:ref_type inside CreateEvent and DeleteEvent payloads.",
+      "enum": [
+        "branch",
+        "repository",
+        "tag"
+      ]
+    },
+    "Actor": {
+      "type": "object",
+      "title": "GH Archive Actor",
+      "additionalProperties": true,
+      "properties": {
+        "avatar_url": {
+          "type": "string",
+          "description": "Avatar image URL on Actor or OrgRef."
+        },
+        "display_login": {
+          "type": "string",
+          "description": "UI display handle on Actor (omits trailing '[bot]' suffix on GitHub App actors)."
+        },
+        "gravatar_id": {
+          "type": "string",
+          "description": "Legacy Gravatar hash string on Actor or OrgRef (typically empty string '')."
+        },
+        "html_url": {
+          "type": "string",
+          "description": "Browser-facing https://github.com/... URL of a PR, Issue, Comment, Release, or Forkee."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Globally unique numeric event ID string on Event (e.g. '50123456789'), or numeric integer ID on Actor, RepoRef, OrgRef, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, and ForkeePayload."
+        },
+        "login": {
+          "type": "string",
+          "description": "GitHub username handle on Actor or organization handle on OrgRef."
+        },
+        "type": {
+          "type": "string",
+          "description": "GitHub event class name on Event (e.g. 'PushEvent', 'PullRequestEvent', 'WatchEvent') or account type on embedded users."
+        },
+        "url": {
+          "type": "string",
+          "description": "GitHub REST API URL ('https://api.github.com/...') on Actor, RepoRef, OrgRef, CommitPayload, or nested objects."
+        }
+      },
+      "description": "Embedded account summary ({id, login, display_login, gravatar_id, url, avatar_url}) under event.actor or payload.member."
+    },
+    "CommentPayload": {
+      "type": "object",
+      "title": "GH Archive Comment Payload",
+      "additionalProperties": true,
+      "properties": {
+        "body": {
+          "type": "string",
+          "description": "Markdown body text of a PullRequestPayload, IssuePayload, CommentPayload, or ReleasePayload."
+        },
+        "commit_id": {
+          "type": "string",
+          "description": "Target commit SHA on a CommitCommentEvent or PullRequestReviewCommentEvent CommentPayload."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Event, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, or ForkeePayload was created."
+        },
+        "html_url": {
+          "type": "string",
+          "description": "Browser-facing https://github.com/... URL of a PR, Issue, Comment, Release, or Forkee."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Globally unique numeric event ID string on Event (e.g. '50123456789'), or numeric integer ID on Actor, RepoRef, OrgRef, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, and ForkeePayload."
+        },
+        "path": {
+          "type": "string",
+          "description": "Repository-relative file path commented on in a CommentPayload."
+        },
+        "position": {
+          "type": "integer",
+          "description": "Diff line index on a CommentPayload (nullable)."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC modification timestamp on nested PR, Issue, Comment, or Forkee payloads."
+        },
+        "url": {
+          "type": "string",
+          "description": "GitHub REST API URL ('https://api.github.com/...') on Actor, RepoRef, OrgRef, CommitPayload, or nested objects."
+        },
+        "user": {
+          "$ref": "#/$defs/Actor",
+          "description": "Creator Actor object on a PullRequestPayload, IssuePayload, or CommentPayload."
+        }
+      },
+      "description": "Embedded comment object returned under payload.comment on IssueCommentEvent, CommitCommentEvent, and PullRequestReviewCommentEvent."
+    },
+    "CommitAuthor": {
+      "type": "object",
+      "title": "GH Archive Commit Author",
+      "additionalProperties": true,
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Raw Git commit author email on CommitAuthor."
+        },
+        "name": {
+          "type": "string",
+          "description": "Owner-qualified repository slug '<owner>/<repo>' on RepoRef, author name on CommitAuthor, release title on ReleasePayload, or short repo name on ForkeePayload."
+        }
+      },
+      "description": "Git commit author signature ({name, email}) nested inside CommitPayload.author."
+    },
+    "CommitCommentEvent": {
+      "type": "object",
+      "title": "GH Archive CommitCommentEvent",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Activity event emitted when a comment is posted directly on a Git commit."
+    },
+    "CommitPayload": {
+      "type": "object",
+      "title": "GH Archive Push Commit",
+      "additionalProperties": true,
+      "properties": {
+        "author": {
+          "$ref": "#/$defs/CommitAuthor",
+          "description": "Nested CommitAuthor ({name, email}) on CommitPayload, or release author Actor on ReleasePayload."
+        },
+        "distinct": {
+          "type": "boolean",
+          "description": "Whether a CommitPayload introduces a new commit not previously seen in the repository."
+        },
+        "message": {
+          "type": "string",
+          "description": "Git commit message text on a CommitPayload."
+        },
+        "sha": {
+          "type": "string",
+          "description": "40-character hexadecimal Git commit SHA-1 on a CommitPayload."
+        },
+        "url": {
+          "type": "string",
+          "description": "GitHub REST API URL ('https://api.github.com/...') on Actor, RepoRef, OrgRef, CommitPayload, or nested objects."
+        }
+      },
+      "description": "Commit descriptor ({sha, author, message, distinct, url}) inside payload.commits[] on pre-Aug-2025 PushEvents."
+    },
+    "CreateEvent": {
+      "type": "object",
+      "title": "GH Archive CreateEvent",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Activity event emitted when a Git repository, branch, or tag is created."
+    },
+    "DeleteEvent": {
+      "type": "object",
+      "title": "GH Archive DeleteEvent",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Activity event emitted when a Git branch or tag is deleted."
+    },
+    "DiscussionEvent": {
+      "type": "object",
+      "title": "GH Archive DiscussionEvent",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Activity event emitted for GitHub Discussions timeline actions."
+    },
+    "Event": {
+      "type": "object",
+      "title": "GH Archive Timeline Event",
+      "additionalProperties": true,
+      "properties": {
+        "actor": {
+          "$ref": "#/$defs/Actor",
+          "description": "Embedded Actor account that triggered the Event."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Event, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, or ForkeePayload was created."
+        },
+        "id": {
+          "description": "Globally unique numeric event ID string on Event (e.g. '50123456789'), or numeric integer ID on Actor, RepoRef, OrgRef, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, and ForkeePayload."
+        },
+        "org": {
+          "$ref": "#/$defs/OrgRef",
+          "description": "Embedded OrgRef present when the target repository belongs to a GitHub organization."
+        },
+        "payload": {
+          "$ref": "#/$defs/Payload",
+          "description": "Nested Payload object containing event-type-specific activity details."
+        },
+        "public": {
+          "type": "boolean",
+          "description": "Whether the timeline event is public (always true in GH Archive streams)."
+        },
+        "repo": {
+          "$ref": "#/$defs/RepoRef",
+          "description": "Embedded RepoRef identifying the repository where the Event occurred."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "PushEvent",
+            "PullRequestEvent",
+            "IssuesEvent",
+            "IssueCommentEvent",
+            "WatchEvent",
+            "ForkEvent",
+            "CreateEvent",
+            "DeleteEvent",
+            "ReleaseEvent",
+            "MemberEvent",
+            "PublicEvent",
+            "CommitCommentEvent",
+            "PullRequestReviewEvent",
+            "PullRequestReviewCommentEvent",
+            "GollumEvent",
+            "DiscussionEvent"
+          ],
+          "description": "GitHub event class name on Event (e.g. 'PushEvent', 'PullRequestEvent', 'WatchEvent') or account type on embedded users."
+        }
+      },
+      "description": "Root GitHub public timeline event envelope recorded in GH Archive hourly NDJSON streams."
+    },
+    "ForkEvent": {
+      "type": "object",
+      "title": "GH Archive ForkEvent",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Activity event emitted when an actor forks a repository, carrying the newly created forkee repository snapshot."
+    },
+    "ForkeePayload": {
+      "type": "object",
+      "title": "GH Archive Forkee Repository Snapshot",
+      "additionalProperties": true,
+      "properties": {
+        "archived": {
+          "type": "boolean",
+          "description": "Whether the embedded ForkeePayload repository is archived."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Event, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, or ForkeePayload was created."
+        },
+        "default_branch": {
+          "type": "string",
+          "description": "Default Git branch on ForkeePayload."
+        },
+        "description": {
+          "type": "string",
+          "description": "Repository description on CreateEvent Payload or ForkeePayload."
+        },
+        "fork": {
+          "type": "boolean",
+          "description": "Whether the embedded ForkeePayload repository is a fork."
+        },
+        "forks_count": {
+          "type": "integer",
+          "description": "Point-in-time observed fork count on an embedded repository snapshot."
+        },
+        "full_name": {
+          "type": "string",
+          "description": "Owner-qualified repository slug '<owner>/<repo>' on ForkeePayload."
+        },
+        "homepage": {
+          "type": "string",
+          "description": "Homepage URL string on ForkeePayload."
+        },
+        "html_url": {
+          "type": "string",
+          "description": "Browser-facing https://github.com/... URL of a PR, Issue, Comment, Release, or Forkee."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Globally unique numeric event ID string on Event (e.g. '50123456789'), or numeric integer ID on Actor, RepoRef, OrgRef, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, and ForkeePayload."
+        },
+        "language": {
+          "type": "string",
+          "description": "Primary programming language on ForkeePayload."
+        },
+        "name": {
+          "type": "string",
+          "description": "Owner-qualified repository slug '<owner>/<repo>' on RepoRef, author name on CommitAuthor, release title on ReleasePayload, or short repo name on ForkeePayload."
+        },
+        "open_issues_count": {
+          "type": "integer",
+          "description": "Point-in-time observed open issue count on an embedded repository snapshot."
+        },
+        "owner": {
+          "$ref": "#/$defs/Actor",
+          "description": "Owning Actor account on ForkeePayload."
+        },
+        "pushed_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Point-in-time observed last-push timestamp on an embedded repository snapshot."
+        },
+        "size": {
+          "type": "integer",
+          "description": "Number of commits in a PushEvent payload (pre-Aug-2025 era), or repository object-store size in KiB on ForkeePayload."
+        },
+        "stargazers_count": {
+          "type": "integer",
+          "description": "Point-in-time observed stargazer count on an embedded repository snapshot."
+        },
+        "topics": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Repository topic strings on ForkeePayload."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC modification timestamp on nested PR, Issue, Comment, or Forkee payloads."
+        },
+        "url": {
+          "type": "string",
+          "description": "GitHub REST API URL ('https://api.github.com/...') on Actor, RepoRef, OrgRef, CommitPayload, or nested objects."
+        }
+      },
+      "description": "Embedded newly created fork repository snapshot returned under payload.forkee on ForkEvent."
+    },
+    "GollumEvent": {
+      "type": "object",
+      "title": "GH Archive GollumEvent",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Activity event emitted when one or more repository Wiki pages are created or updated."
+    },
+    "IssueCommentEvent": {
+      "type": "object",
+      "title": "GH Archive IssueCommentEvent",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Activity event emitted when a comment on an issue or pull request conversation is created, edited, or deleted."
+    },
+    "IssuePayload": {
+      "type": "object",
+      "title": "GH Archive Issue Payload",
+      "additionalProperties": true,
+      "properties": {
+        "body": {
+          "type": "string",
+          "description": "Markdown body text of a PullRequestPayload, IssuePayload, CommentPayload, or ReleasePayload."
+        },
+        "closed_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC closure timestamp on a PullRequestPayload or IssuePayload (nullable)."
+        },
+        "comments": {
+          "type": "integer",
+          "description": "Conversation comment count on a PullRequestPayload or IssuePayload."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Event, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, or ForkeePayload was created."
+        },
+        "html_url": {
+          "type": "string",
+          "description": "Browser-facing https://github.com/... URL of a PR, Issue, Comment, Release, or Forkee."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Globally unique numeric event ID string on Event (e.g. '50123456789'), or numeric integer ID on Actor, RepoRef, OrgRef, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, and ForkeePayload."
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Issue/PR label objects ({id, name, color, description}) attached to an IssuePayload or PullRequestPayload."
+        },
+        "number": {
+          "type": "integer",
+          "description": "Sequential pull request or issue number on Payload, PullRequestPayload, or IssuePayload."
+        },
+        "state": {
+          "type": "string",
+          "description": "Lifecycle state of a PullRequestPayload or IssuePayload ('open' or 'closed')."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of a PullRequestPayload or IssuePayload."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC modification timestamp on nested PR, Issue, Comment, or Forkee payloads."
+        },
+        "url": {
+          "type": "string",
+          "description": "GitHub REST API URL ('https://api.github.com/...') on Actor, RepoRef, OrgRef, CommitPayload, or nested objects."
+        },
+        "user": {
+          "$ref": "#/$defs/Actor",
+          "description": "Creator Actor object on a PullRequestPayload, IssuePayload, or CommentPayload."
+        }
+      },
+      "description": "Embedded issue object returned under payload.issue on IssuesEvent and IssueCommentEvent."
+    },
+    "IssuesEvent": {
+      "type": "object",
+      "title": "GH Archive IssuesEvent",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Activity event emitted when an issue is opened, closed, reopened, edited, assigned, or labeled."
+    },
+    "MemberEvent": {
+      "type": "object",
+      "title": "GH Archive MemberEvent",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Activity event emitted when a user is added as a collaborator to a repository."
+    },
+    "OrgRef": {
+      "type": "object",
+      "title": "GH Archive Organization Reference",
+      "additionalProperties": true,
+      "properties": {
+        "avatar_url": {
+          "type": "string",
+          "description": "Avatar image URL on Actor or OrgRef."
+        },
+        "gravatar_id": {
+          "type": "string",
+          "description": "Legacy Gravatar hash string on Actor or OrgRef (typically empty string '')."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Globally unique numeric event ID string on Event (e.g. '50123456789'), or numeric integer ID on Actor, RepoRef, OrgRef, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, and ForkeePayload."
+        },
+        "login": {
+          "type": "string",
+          "description": "GitHub username handle on Actor or organization handle on OrgRef."
+        },
+        "url": {
+          "type": "string",
+          "description": "GitHub REST API URL ('https://api.github.com/...') on Actor, RepoRef, OrgRef, CommitPayload, or nested objects."
+        }
+      },
+      "description": "Embedded owning organization reference ({id, login, gravatar_id, url, avatar_url}) under event.org."
+    },
+    "Payload": {
+      "type": "object",
+      "title": "GH Archive Event Payload",
+      "additionalProperties": true,
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "Lifecycle verb performed by the event (e.g. 'opened', 'closed', 'reopened', 'created', 'published', 'started', 'added', 'submitted')."
+        },
+        "before": {
+          "type": "string",
+          "description": "40-character hexadecimal Git commit SHA of the ref tip prior to a PushEvent."
+        },
+        "comment": {
+          "$ref": "#/$defs/CommentPayload",
+          "description": "Embedded CommentPayload object on IssueCommentEvent, CommitCommentEvent, and PullRequestReviewCommentEvent."
+        },
+        "commits": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CommitPayload"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CommitPayload"
+              }
+            }
+          ],
+          "description": "Up to 20 CommitPayload objects included in a pre-Aug-2025 PushEvent payload (or integer commit count on PullRequestPayload)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Repository description on CreateEvent Payload or ForkeePayload."
+        },
+        "distinct_size": {
+          "type": "integer",
+          "description": "Count of distinct new commits in a pre-Aug-2025 PushEvent payload."
+        },
+        "forkee": {
+          "$ref": "#/$defs/ForkeePayload",
+          "description": "Embedded ForkeePayload repository snapshot created by a ForkEvent."
+        },
+        "head": {
+          "type": "string",
+          "description": "40-character hexadecimal Git commit SHA of the ref tip after a PushEvent (or head ref branch object on PullRequestPayload)."
+        },
+        "issue": {
+          "$ref": "#/$defs/IssuePayload",
+          "description": "Embedded IssuePayload object on IssuesEvent and IssueCommentEvent."
+        },
+        "master_branch": {
+          "type": "string",
+          "description": "Repository default branch name emitted inside CreateEvent payloads."
+        },
+        "member": {
+          "$ref": "#/$defs/Actor",
+          "description": "Embedded Actor account added or modified on a MemberEvent."
+        },
+        "number": {
+          "type": "integer",
+          "description": "Sequential pull request or issue number on Payload, PullRequestPayload, or IssuePayload."
+        },
+        "pages": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Array of wiki page change descriptors ({page_name, title, action, sha, html_url}) on a GollumEvent."
+        },
+        "pull_request": {
+          "$ref": "#/$defs/PullRequestPayload",
+          "description": "Embedded PullRequestPayload object on PullRequestEvent, PullRequestReviewEvent, and PullRequestReviewCommentEvent."
+        },
+        "push_id": {
+          "type": "integer",
+          "description": "Unique numeric identifier of a Git push operation in PushEvent payloads."
+        },
+        "pusher_type": {
+          "type": "string",
+          "description": "Actor credential kind on CreateEvent / DeleteEvent ('user' or 'deploy_key')."
+        },
+        "ref": {
+          "type": "string",
+          "description": "Full Git ref (e.g. 'refs/heads/main') on PushEvent, or branch/tag name on CreateEvent and DeleteEvent (null when ref_type is 'repository')."
+        },
+        "ref_type": {
+          "type": "string",
+          "enum": [
+            "branch",
+            "tag",
+            "repository"
+          ],
+          "description": "Kind of Git object created or deleted on CreateEvent / DeleteEvent ('branch', 'tag', or 'repository')."
+        },
+        "release": {
+          "$ref": "#/$defs/ReleasePayload",
+          "description": "Embedded ReleasePayload object on ReleaseEvent."
+        },
+        "repository_id": {
+          "type": "integer",
+          "description": "Numeric GitHub repository ID included inside PushEvent payloads."
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Embedded review object ({id, user, body, state, html_url, submitted_at}) on PullRequestReviewEvent."
+        },
+        "size": {
+          "type": "integer",
+          "description": "Number of commits in a PushEvent payload (pre-Aug-2025 era), or repository object-store size in KiB on ForkeePayload."
+        }
+      },
+      "description": "Polymorphic per-event-type detail object returned under event.payload."
+    },
+    "PublicEvent": {
+      "type": "object",
+      "title": "GH Archive PublicEvent",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Activity event emitted when a previously private repository is made open-source/public."
+    },
+    "PullRequestEvent": {
+      "type": "object",
+      "title": "GH Archive PullRequestEvent",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Activity event emitted when a pull request is opened, closed, merged, reopened, synchronized, or labeled."
+    },
+    "PullRequestPayload": {
+      "type": "object",
+      "title": "GH Archive Pull Request Payload",
+      "additionalProperties": true,
+      "properties": {
+        "additions": {
+          "type": "integer",
+          "description": "Number of added lines in a PullRequestPayload."
+        },
+        "body": {
+          "type": "string",
+          "description": "Markdown body text of a PullRequestPayload, IssuePayload, CommentPayload, or ReleasePayload."
+        },
+        "changed_files": {
+          "type": "integer",
+          "description": "Number of modified files in a PullRequestPayload."
+        },
+        "closed_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC closure timestamp on a PullRequestPayload or IssuePayload (nullable)."
+        },
+        "comments": {
+          "type": "integer",
+          "description": "Conversation comment count on a PullRequestPayload or IssuePayload."
+        },
+        "commits": {
+          "type": "integer",
+          "description": "Up to 20 CommitPayload objects included in a pre-Aug-2025 PushEvent payload (or integer commit count on PullRequestPayload)."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Event, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, or ForkeePayload was created."
+        },
+        "deletions": {
+          "type": "integer",
+          "description": "Number of deleted lines in a PullRequestPayload."
+        },
+        "draft": {
+          "type": "boolean",
+          "description": "Whether a PullRequestPayload or ReleasePayload is a draft."
+        },
+        "html_url": {
+          "type": "string",
+          "description": "Browser-facing https://github.com/... URL of a PR, Issue, Comment, Release, or Forkee."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Globally unique numeric event ID string on Event (e.g. '50123456789'), or numeric integer ID on Actor, RepoRef, OrgRef, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, and ForkeePayload."
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Issue/PR label objects ({id, name, color, description}) attached to an IssuePayload or PullRequestPayload."
+        },
+        "merge_commit_sha": {
+          "type": "string",
+          "description": "Commit SHA of the merge commit on a PullRequestPayload."
+        },
+        "merged": {
+          "type": "boolean",
+          "description": "Whether a PullRequestPayload has been merged."
+        },
+        "merged_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when a PullRequestPayload was merged (nullable)."
+        },
+        "merged_by": {
+          "$ref": "#/$defs/Actor",
+          "description": "Actor account that merged a PullRequestPayload (nullable)."
+        },
+        "number": {
+          "type": "integer",
+          "description": "Sequential pull request or issue number on Payload, PullRequestPayload, or IssuePayload."
+        },
+        "review_comments": {
+          "type": "integer",
+          "description": "Inline diff review comment count on a PullRequestPayload."
+        },
+        "state": {
+          "type": "string",
+          "description": "Lifecycle state of a PullRequestPayload or IssuePayload ('open' or 'closed')."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of a PullRequestPayload or IssuePayload."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC modification timestamp on nested PR, Issue, Comment, or Forkee payloads."
+        },
+        "url": {
+          "type": "string",
+          "description": "GitHub REST API URL ('https://api.github.com/...') on Actor, RepoRef, OrgRef, CommitPayload, or nested objects."
+        },
+        "user": {
+          "$ref": "#/$defs/Actor",
+          "description": "Creator Actor object on a PullRequestPayload, IssuePayload, or CommentPayload."
+        }
+      },
+      "description": "Embedded pull request object returned under payload.pull_request on PullRequestEvent, PullRequestReviewEvent, and PullRequestReviewCommentEvent."
+    },
+    "PullRequestReviewCommentEvent": {
+      "type": "object",
+      "title": "GH Archive PullRequestReviewCommentEvent",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Activity event emitted when an inline diff comment on a pull request review is created or edited."
+    },
+    "PullRequestReviewEvent": {
+      "type": "object",
+      "title": "GH Archive PullRequestReviewEvent",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Activity event emitted when a pull request review is submitted, edited, or dismissed."
+    },
+    "PushEvent": {
+      "type": "object",
+      "title": "GH Archive PushEvent",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Git push activity event emitted when one or more commits are pushed to a repository branch or tag."
+    },
+    "ReleaseEvent": {
+      "type": "object",
+      "title": "GH Archive ReleaseEvent",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Activity event emitted when a GitHub Release is published, edited, or created."
+    },
+    "ReleasePayload": {
+      "type": "object",
+      "title": "GH Archive Release Payload",
+      "additionalProperties": true,
+      "properties": {
+        "author": {
+          "$ref": "#/$defs/Actor",
+          "description": "Nested CommitAuthor ({name, email}) on CommitPayload, or release author Actor on ReleasePayload."
+        },
+        "body": {
+          "type": "string",
+          "description": "Markdown body text of a PullRequestPayload, IssuePayload, CommentPayload, or ReleasePayload."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Event, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, or ForkeePayload was created."
+        },
+        "draft": {
+          "type": "boolean",
+          "description": "Whether a PullRequestPayload or ReleasePayload is a draft."
+        },
+        "html_url": {
+          "type": "string",
+          "description": "Browser-facing https://github.com/... URL of a PR, Issue, Comment, Release, or Forkee."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Globally unique numeric event ID string on Event (e.g. '50123456789'), or numeric integer ID on Actor, RepoRef, OrgRef, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, and ForkeePayload."
+        },
+        "name": {
+          "type": "string",
+          "description": "Owner-qualified repository slug '<owner>/<repo>' on RepoRef, author name on CommitAuthor, release title on ReleasePayload, or short repo name on ForkeePayload."
+        },
+        "prerelease": {
+          "type": "boolean",
+          "description": "Whether a ReleasePayload is marked as a pre-release."
+        },
+        "published_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC publication timestamp on a ReleasePayload."
+        },
+        "tag_name": {
+          "type": "string",
+          "description": "Git tag name of a ReleasePayload (e.g. 'v3.1.0')."
+        },
+        "target_commitish": {
+          "type": "string",
+          "description": "Target branch or commit SHA pointed to by a ReleasePayload."
+        },
+        "url": {
+          "type": "string",
+          "description": "GitHub REST API URL ('https://api.github.com/...') on Actor, RepoRef, OrgRef, CommitPayload, or nested objects."
+        }
+      },
+      "description": "Embedded release object returned under payload.release on ReleaseEvent."
+    },
+    "RepoRef": {
+      "type": "object",
+      "title": "GH Archive Repository Reference",
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "Globally unique numeric event ID string on Event (e.g. '50123456789'), or numeric integer ID on Actor, RepoRef, OrgRef, PullRequestPayload, IssuePayload, CommentPayload, ReleasePayload, and ForkeePayload."
+        },
+        "name": {
+          "type": "string",
+          "description": "Owner-qualified repository slug '<owner>/<repo>' on RepoRef, author name on CommitAuthor, release title on ReleasePayload, or short repo name on ForkeePayload."
+        },
+        "url": {
+          "type": "string",
+          "description": "GitHub REST API URL ('https://api.github.com/...') on Actor, RepoRef, OrgRef, CommitPayload, or nested objects."
+        }
+      },
+      "description": "Embedded target repository reference ({id, name, url}) under event.repo where name is '<owner>/<repo>'."
+    },
+    "WatchEvent": {
+      "type": "object",
+      "title": "GH Archive WatchEvent",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Activity event emitted with action='started' when an actor stars a GitHub repository."
+    }
+  }
+}

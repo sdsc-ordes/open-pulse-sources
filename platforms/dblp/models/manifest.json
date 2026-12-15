@@ -1,0 +1,80 @@
+{
+  "platform": "dblp",
+  "prefix": "dblp",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/dblp#",
+  "primary_schema_strategy": "xsd",
+  "generated_ttl_files": [
+    {
+      "file": "../dblp-definitions.ttl",
+      "role": "definitions",
+      "bytes": 22370,
+      "sha256": "fa5a0d7e25154ccd3e6c225a53c5f070433d3f21e39a048c103d76d354652ea2"
+    },
+    {
+      "file": "../dblp-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 6740,
+      "sha256": "b2169e92200b1c1e6895ebf6f036f010b32febdb4974b71a3432203bc44f3e93"
+    },
+    {
+      "file": "../dblp-shapes.ttl",
+      "role": "shapes",
+      "bytes": 13337,
+      "sha256": "5ddf4ed7f7f6d96cfdd102f13253d2cd8cc2684f2e9342d7b89e4b96bb701abc"
+    },
+    {
+      "file": "../dblp-combined.ttl",
+      "role": "combined",
+      "bytes": 41779,
+      "sha256": "8ea808e3788b01096e77e86b4e9fbb1dedd6c0c97345082d153b055a07521f40"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "dblp-combined.ttl",
+      "bytes": 26087,
+      "sha256": "49b7ea98dc3a29b557312607b220b366f4a4c7d10e3c1abacafb203838fb9c3f",
+      "sliced": false
+    },
+    {
+      "file": "01_schema.ttl",
+      "kind": "owl_ontology",
+      "format": "turtle",
+      "source_url": "https://dblp.org/rdf/schema.ttl",
+      "bytes": 38030,
+      "sha256": "7d1dada3b031697c924f698eab874fa8004db840f87543fa237b00dbb6941232",
+      "sliced": false
+    },
+    {
+      "file": "02_schema.rdf",
+      "kind": "owl_ontology",
+      "format": "rdf+xml",
+      "source_url": "https://dblp.org/rdf/schema.rdf",
+      "bytes": 61125,
+      "sha256": "39d6bb956810614a1067b14bdea9740610e7b38785dfc98ad7051709d6b71d9b",
+      "sliced": false
+    },
+    {
+      "file": "03_schema.nt",
+      "kind": "owl_ontology",
+      "format": "n-triples",
+      "source_url": "https://dblp.org/rdf/schema.nt",
+      "bytes": 121694,
+      "sha256": "21084957e0ae2275bb847afc1770147818d835972e1aff04bc0aaaa0c820a69c",
+      "sliced": false
+    },
+    {
+      "file": "04_dblp.dtd",
+      "kind": "xml_dtd",
+      "format": "xml-dtd",
+      "source_url": "https://dblp.org/xml/dblp.dtd",
+      "bytes": 13134,
+      "sha256": "2d864498f9eef9298662df11e3874171ff24cd4a21ab5974f1369c90acdb1ef6",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

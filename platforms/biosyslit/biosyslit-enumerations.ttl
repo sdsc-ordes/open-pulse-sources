@@ -1,0 +1,187 @@
+@prefix biosyslit: <https://openpulse.science/ontology/platforms/biosyslit#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix zen: <https://w3id.org/rete/zenodo#> .
+@prefix dcite: <https://w3id.org/rete/datacite#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — BioSysLit (BLR / Plazi / Zenodo biosyslit)
+# ---------------------------------------------------------
+
+# --- Zenodo BioSysLit Resource Type Enumeration ---
+
+biosyslit:ResourceTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "BioSysLit Resource Type Enumeration"@en ;
+    skos:definition "Wire values of biosyslit:resource_type_id in Biodiversity Literature Repository (Zenodo biosyslit) records."@en ;
+    skos:closeMatch pulse:PublicationTypeEnumeration .
+
+biosyslit:type_publication_taxonomictreatment a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Taxonomic treatment"@en ;
+    skos:notation "publication-taxonomictreatment" ;
+    skos:definition "Delimited taxonomic treatment extracted from a biodiversity publication."@en ;
+    skos:exactMatch zen:type-publication-taxonomictreatment ;
+    skos:closeMatch zen:TaxonomicTreatment, pulse:OtherPublicationType .
+
+biosyslit:type_publication_article a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Journal article"@en ;
+    skos:notation "publication-article" ;
+    skos:definition "Peer-reviewed biodiversity journal article."@en ;
+    skos:exactMatch pulse:JournalArticle, zen:type-publication-article .
+
+biosyslit:type_publication_book a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Book"@en ;
+    skos:notation "publication-book" ;
+    skos:definition "Biodiversity monograph or taxonomic book."@en ;
+    skos:exactMatch zen:type-publication-book ;
+    skos:closeMatch pulse:OtherPublicationType, dcite:Book .
+
+biosyslit:type_publication_section a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Book section"@en ;
+    skos:notation "publication-section" ;
+    skos:definition "Chapter or section in an edited biodiversity volume."@en ;
+    skos:exactMatch pulse:BookChapter ;
+    skos:closeMatch dcite:BookChapter .
+
+biosyslit:type_publication_conferencepaper a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Conference paper"@en ;
+    skos:notation "publication-conferencepaper" ;
+    skos:definition "Biodiversity symposium or conference paper."@en ;
+    skos:exactMatch pulse:ConferencePaper, zen:type-publication-conferencepaper .
+
+biosyslit:type_publication_preprint a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Preprint"@en ;
+    skos:notation "publication-preprint" ;
+    skos:definition "Biodiversity preprint manuscript."@en ;
+    skos:exactMatch pulse:Preprint, zen:type-publication-preprint .
+
+biosyslit:type_publication_thesis a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Thesis"@en ;
+    skos:notation "publication-thesis" ;
+    skos:definition "Academic dissertation or thesis in systematics/biodiversity."@en ;
+    skos:exactMatch pulse:Dissertation, zen:type-publication-thesis .
+
+biosyslit:type_publication_report a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Report"@en ;
+    skos:notation "publication-report" ;
+    skos:definition "Biodiversity survey or technical report."@en ;
+    skos:exactMatch pulse:Report, zen:type-publication-report .
+
+biosyslit:type_image_figure a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Figure"@en ;
+    skos:notation "image-figure" ;
+    skos:definition "Extracted taxonomic plate, diagnostic figure, or map."@en ;
+    skos:exactMatch pulse:Image, zen:type-image-figure .
+
+biosyslit:type_image_photo a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Photo"@en ;
+    skos:notation "image-photo" ;
+    skos:definition "Specimen or habitat photograph."@en ;
+    skos:exactMatch pulse:Image .
+
+biosyslit:type_image_drawing a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Drawing"@en ;
+    skos:notation "image-drawing" ;
+    skos:definition "Line drawing or anatomical taxonomic illustration."@en ;
+    skos:exactMatch pulse:Image .
+
+biosyslit:type_dataset a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Dataset"@en ;
+    skos:notation "dataset" ;
+    skos:definition "Darwin Core Archive, occurrence table, or phylogenetic matrix."@en ;
+    skos:exactMatch pulse:DatasetPublication, zen:type-dataset .
+
+biosyslit:type_other a biosyslit:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ;
+    skos:notation "other" ;
+    skos:definition "Other biodiversity resource deposit."@en ;
+    skos:exactMatch pulse:OtherPublicationType, zen:type-other .
+
+# --- Access Status Enumeration ---
+
+biosyslit:AccessStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "BioSysLit Access Status Enumeration"@en ;
+    skos:definition "Wire values of biosyslit:access_status in Zenodo biosyslit records."@en ;
+    skos:exactMatch pulse:AccessRightEnumeration .
+
+biosyslit:access_open a biosyslit:AccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "open"@en ;
+    skos:notation "open" ;
+    skos:definition "Openly accessible record and files."@en ;
+    skos:exactMatch pulse:OpenAccess .
+
+biosyslit:access_embargoed a biosyslit:AccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "embargoed"@en ;
+    skos:notation "embargoed" ;
+    skos:definition "Files under embargo until publication release date."@en ;
+    skos:exactMatch pulse:EmbargoedAccess .
+
+biosyslit:access_restricted a biosyslit:AccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "restricted"@en ;
+    skos:notation "restricted" ;
+    skos:definition "Files accessible upon approved access request."@en ;
+    skos:exactMatch pulse:RestrictedAccess .
+
+biosyslit:access_closed a biosyslit:AccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "closed"@en ;
+    skos:notation "closed" ;
+    skos:definition "Closed-access files."@en ;
+    skos:exactMatch pulse:ClosedAccess .
+
+# --- Darwin Core Taxon Rank Enumeration ---
+
+biosyslit:TaxonRankEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "BioSysLit Darwin Core Taxon Rank Enumeration"@en ;
+    skos:definition "Wire values of biosyslit:rank (dwc:taxonRank) on TaxonomicTreatment and TaxonName."@en .
+
+biosyslit:rank_kingdom a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "kingdom"@en ; skos:notation "kingdom" ; skos:definition "Kingdom rank."@en .
+biosyslit:rank_phylum a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "phylum"@en ; skos:notation "phylum" ; skos:definition "Phylum / division rank."@en .
+biosyslit:rank_class a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "class"@en ; skos:notation "class" ; skos:definition "Class rank."@en .
+biosyslit:rank_order a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "order"@en ; skos:notation "order" ; skos:definition "Order rank."@en .
+biosyslit:rank_family a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "family"@en ; skos:notation "family" ; skos:definition "Family rank."@en .
+biosyslit:rank_subfamily a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "subfamily"@en ; skos:notation "subfamily" ; skos:definition "Subfamily rank."@en .
+biosyslit:rank_tribe a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "tribe"@en ; skos:notation "tribe" ; skos:definition "Tribe rank."@en .
+biosyslit:rank_genus a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "genus"@en ; skos:notation "genus" ; skos:definition "Genus rank."@en .
+biosyslit:rank_subgenus a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "subgenus"@en ; skos:notation "subgenus" ; skos:definition "Subgenus rank."@en .
+biosyslit:rank_species a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "species"@en ; skos:notation "species" ; skos:definition "Species rank."@en .
+biosyslit:rank_subspecies a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "subspecies"@en ; skos:notation "subspecies" ; skos:definition "Subspecies rank."@en .
+biosyslit:rank_variety a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "variety"@en ; skos:notation "variety" ; skos:definition "Botanical variety rank."@en .
+biosyslit:rank_form a biosyslit:TaxonRankEnumeration, skos:Concept ; skos:prefLabel "form"@en ; skos:notation "form" ; skos:definition "Botanical form rank."@en .
+
+# --- Specimen Type Status Enumeration ---
+
+biosyslit:TypeStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "BioSysLit Specimen Type Status Enumeration"@en ;
+    skos:definition "Wire values of biosyslit:typeStatus (dwc:typeStatus) on MaterialCitation and Specimen."@en .
+
+biosyslit:typestatus_holotype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "holotype"@en ; skos:notation "holotype" ; skos:definition "Single primary name-bearing specimen designated in the original description."@en .
+biosyslit:typestatus_paratype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "paratype"@en ; skos:notation "paratype" ; skos:definition "Additional specimen of the type series other than the holotype."@en .
+biosyslit:typestatus_lectotype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "lectotype"@en ; skos:notation "lectotype" ; skos:definition "Syntype subsequently designated as the sole name-bearing type."@en .
+biosyslit:typestatus_paralectotype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "paralectotype"@en ; skos:notation "paralectotype" ; skos:definition "Remaining specimen from a syntype series after lectotype designation."@en .
+biosyslit:typestatus_neotype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "neotype"@en ; skos:notation "neotype" ; skos:definition "Replacement name-bearing specimen designated when all original type material is lost."@en .
+biosyslit:typestatus_syntype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "syntype"@en ; skos:notation "syntype" ; skos:definition "One of multiple specimens collectively bearing the name when no holotype was fixed."@en .
+biosyslit:typestatus_allotype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "allotype"@en ; skos:notation "allotype" ; skos:definition "Paratype of opposite sex to the holotype."@en .
+biosyslit:typestatus_epitype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "epitype"@en ; skos:notation "epitype" ; skos:definition "Interpretative supplementary type specimen under ICN."@en .
+biosyslit:typestatus_isotype a biosyslit:TypeStatusEnumeration, skos:Concept ; skos:prefLabel "isotype"@en ; skos:notation "isotype" ; skos:definition "Duplicate specimen of the botanical holotype."@en .
+
+# --- Nomenclatural Status Enumeration ---
+
+biosyslit:NomenclaturalStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "BioSysLit Nomenclatural Status Enumeration"@en ;
+    skos:definition "Common Plazi/BLR nomenclatural act wire strings on biosyslit:status."@en .
+
+biosyslit:nom_sp_nov a biosyslit:NomenclaturalStatusEnumeration, skos:Concept ; skos:prefLabel "sp. nov."@en ; skos:notation "sp. nov." ; skos:definition "Species nova (new species description)."@en .
+biosyslit:nom_gen_nov a biosyslit:NomenclaturalStatusEnumeration, skos:Concept ; skos:prefLabel "gen. nov."@en ; skos:notation "gen. nov." ; skos:definition "Genus novum (new genus description)."@en .
+biosyslit:nom_comb_nov a biosyslit:NomenclaturalStatusEnumeration, skos:Concept ; skos:prefLabel "comb. nov."@en ; skos:notation "comb. nov." ; skos:definition "Combinatio nova (new taxonomic combination)."@en .
+biosyslit:nom_syn_nov a biosyslit:NomenclaturalStatusEnumeration, skos:Concept ; skos:prefLabel "syn. nov."@en ; skos:notation "syn. nov." ; skos:definition "Synonymum novum (newly established synonymy)."@en .
+biosyslit:nom_nom_nov a biosyslit:NomenclaturalStatusEnumeration, skos:Concept ; skos:prefLabel "nom. nov."@en ; skos:notation "nom. nov." ; skos:definition "Nomen novum (replacement name)."@en .
+biosyslit:nom_stat_nov a biosyslit:NomenclaturalStatusEnumeration, skos:Concept ; skos:prefLabel "stat. nov."@en ; skos:notation "stat. nov." ; skos:definition "Status novus (change in taxonomic rank)."@en .
+biosyslit:nom_subsp_nov a biosyslit:NomenclaturalStatusEnumeration, skos:Concept ; skos:prefLabel "subsp. nov."@en ; skos:notation "subsp. nov." ; skos:definition "Subspecies nova (new subspecies description)."@en .

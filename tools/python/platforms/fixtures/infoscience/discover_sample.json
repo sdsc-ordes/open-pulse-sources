@@ -1,0 +1,263 @@
+{
+  "_embedded": {
+    "searchResult": {
+      "_embedded": {
+        "objects": [
+          {
+            "_embedded": {
+              "indexableObject": {
+                "_links": {
+                  "accessStatus": {
+                    "href": "https://infoscience.epfl.ch/server/api/core/items/937f0b8f-dd0b-4e51-9cae-a53d1375f248/accessStatus"
+                  },
+                  "bundles": {
+                    "href": "https://infoscience.epfl.ch/server/api/core/items/937f0b8f-dd0b-4e51-9cae-a53d1375f248/bundles"
+                  },
+                  "identifiers": {
+                    "href": "https://infoscience.epfl.ch/server/api/core/items/937f0b8f-dd0b-4e51-9cae-a53d1375f248/identifiers"
+                  },
+                  "mappedCollections": {
+                    "href": "https://infoscience.epfl.ch/server/api/core/items/937f0b8f-dd0b-4e51-9cae-a53d1375f248/mappedCollections"
+                  },
+                  "metrics": {
+                    "href": "https://infoscience.epfl.ch/server/api/core/items/937f0b8f-dd0b-4e51-9cae-a53d1375f248/metrics"
+                  },
+                  "owningCollection": {
+                    "href": "https://infoscience.epfl.ch/server/api/core/items/937f0b8f-dd0b-4e51-9cae-a53d1375f248/owningCollection"
+                  },
+                  "relationships": {
+                    "href": "https://infoscience.epfl.ch/server/api/core/items/937f0b8f-dd0b-4e51-9cae-a53d1375f248/relationships"
+                  },
+                  "self": {
+                    "href": "https://infoscience.epfl.ch/server/api/core/items/937f0b8f-dd0b-4e51-9cae-a53d1375f248"
+                  },
+                  "submitter": {
+                    "href": "https://infoscience.epfl.ch/server/api/core/items/937f0b8f-dd0b-4e51-9cae-a53d1375f248/submitter"
+                  },
+                  "templateItemOf": {
+                    "href": "https://infoscience.epfl.ch/server/api/core/items/937f0b8f-dd0b-4e51-9cae-a53d1375f248/templateItemOf"
+                  },
+                  "thumbnail": {
+                    "href": "https://infoscience.epfl.ch/server/api/core/items/937f0b8f-dd0b-4e51-9cae-a53d1375f248/thumbnail"
+                  },
+                  "version": {
+                    "href": "https://infoscience.epfl.ch/server/api/core/items/937f0b8f-dd0b-4e51-9cae-a53d1375f248/version"
+                  }
+                },
+                "discoverable": true,
+                "entityType": "OrgUnit",
+                "handle": "20.500.14299/240616",
+                "id": "937f0b8f-dd0b-4e51-9cae-a53d1375f248",
+                "inArchive": true,
+                "lastModified": "2026-02-23T19:43:27.593+00:00",
+                "metadata": {
+                  "cris.virtual.parent-organization": [
+                    {
+                      "authority": "41674f42-ba15-4612-9817-2a6f60985c01",
+                      "confidence": 600,
+                      "language": null,
+                      "place": 0,
+                      "value": "EPFL"
+                    },
+                    {
+                      "authority": null,
+                      "confidence": -1,
+                      "language": null,
+                      "place": 1,
+                      "value": "#PLACEHOLDER_PARENT_METADATA_VALUE#"
+                    }
+                  ],
+                  "cris.virtualsource.parent-organization": [
+                    {
+                      "authority": null,
+                      "confidence": -1,
+                      "language": null,
+                      "place": 0,
+                      "value": "40346af7-a1eb-4e00-8572-d05eea5f95a2"
+                    },
+                    {
+                      "authority": null,
+                      "confidence": -1,
+                      "language": null,
+                      "place": 1,
+                      "value": "40346af7-a1eb-4e00-8572-d05eea5f95a2"
+                    }
+                  ],
+                  "datacite.rights": [
+                    {
+                      "authority": null,
+                      "confidence": -1,
+                      "language": null,
+                      "place": 0,
+                      "value": "metadata-only"
+                    }
+                  ],
+                  "dc.date.accessioned": [
+                    {
+                      "authority": null,
+                      "confidence": -1,
+                      "language": null,
+                      "place": 0,
+                      "value": "2024-08-06T14:16:24Z"
+                    }
+                  ],
+                  "dc.date.available": [
+                    {
+                      "authority": null,
+                      "confidence": -1,
+                      "language": null,
+                      "place": 0,
+                      "value": "2024-08-06T14:16:24Z"
+                    }
+                  ],
+                  "dc.date.created": [
+                    {
+                      "authority": null,
+                      "confidence": -1,
+                      "language": null,
+                      "place": 0,
+                      "value": "2024-08-06"
+                    }
+                  ],
+                  "dc.date.modified": [
+                    {
+                      "authority": null,
+                      "confidence": -1,
+                      "language": null,
+                      "place": 0,
+                      "value": "2026-02-23T19:43:27.593746Z"
+                    }
+                  ],
+                  "dc.identifier.uri": [
+                    {
+                      "authority": null,
+                      "confidence": -1,
+                      "language": null,
+                      "place": 0,
+                      "value": "https://infoscience.epfl.ch/handle/20.500.14299/240616"
+                    }
+                  ],
+                  "dc.title": [
+                    {
+                      "authority": null,
+                      "confidence": -1,
+                      "language": "en",
+                      "place": 1,
+                      "value": "Middle East EPFL Section"
+                    }
+                  ],
+                  "dc.type": [
+                    {
+                      "authority": null,
+                      "confidence": -1,
+                      "language": null,
+                      "place": 0,
+                      "value": "SECTION"
+                    }
+                  ],
+                  "dspace.entity.type": [
+                    {
+                      "authority": null,
+                      "confidence": -1,
+                      "language": null,
+                      "place": 0,
+                      "value": "OrgUnit"
+                    }
+                  ],
+                  "epfl.orgUnit.level": [
+                    {
+                      "authority": null,
+                      "confidence": -1,
+                      "language": null,
+                      "place": 0,
+                      "value": "3"
+                    }
+                  ],
+                  "epfl.synchronization.date": [
+                    {
+                      "authority": null,
+                      "confidence": -1,
+                      "language": null,
+                      "place": 0,
+                      "value": "2026-02-23T19:43:27Z"
+                    }
+                  ],
+                  "epfl.unit.code": [
+                    {
+                      "authority": null,
+                      "confidence": -1,
+                      "language": null,
+                      "place": 0,
+                      "value": "50344"
+                    }
+                  ],
+                  "oairecerif.acronym": [
+                    {
+                      "authority": null,
+                      "confidence": -1,
+                      "language": "en",
+                      "place": 1,
+                      "value": "EME-S"
+                    }
+                  ],
+                  "organization.parentOrganization": [
+                    {
+                      "authority": "40346af7-a1eb-4e00-8572-d05eea5f95a2",
+                      "confidence": 600,
+                      "language": null,
+                      "place": 0,
+                      "value": "ETU"
+                    }
+                  ]
+                },
+                "name": "Section EPFL Middle EAST",
+                "type": "item",
+                "uniqueType": "core.item",
+                "uuid": "937f0b8f-dd0b-4e51-9cae-a53d1375f248",
+                "withdrawn": false
+              }
+            },
+            "_links": {
+              "indexableObject": {
+                "href": "https://infoscience.epfl.ch/server/api/core/items/937f0b8f-dd0b-4e51-9cae-a53d1375f248"
+              }
+            },
+            "hitHighlights": null,
+            "type": "discover",
+            "uniqueType": "discover.discover"
+          }
+        ]
+      },
+      "_links": {
+        "last": {
+          "href": "https://infoscience.epfl.ch/server/api/discover/search/objects?query=EPFL&configuration=orgunit&page=141&size=10"
+        },
+        "next": {
+          "href": "https://infoscience.epfl.ch/server/api/discover/search/objects?query=EPFL&configuration=orgunit&page=1&size=10"
+        },
+        "self": {
+          "href": "https://infoscience.epfl.ch/server/api/discover/search/objects?query=EPFL&configuration=orgunit&size=10"
+        }
+      },
+      "page": {
+        "number": 0,
+        "size": 10,
+        "totalElements": 1412,
+        "totalPages": 142
+      }
+    }
+  },
+  "_links": {
+    "self": {
+      "href": "https://infoscience.epfl.ch/server/api/discover/search/objects?query=EPFL&configuration=orgunit"
+    }
+  },
+  "appliedFilters": null,
+  "configuration": "orgunit",
+  "id": null,
+  "query": "EPFL",
+  "scope": null,
+  "sort": null,
+  "type": "discover",
+  "uniqueType": "discover.discover"
+}

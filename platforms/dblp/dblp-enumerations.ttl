@@ -1,0 +1,156 @@
+@prefix dblp: <https://openpulse.science/ontology/platforms/dblp#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — DBLP XML DTD, Official DBLP RDF Schema & Search API
+# ---------------------------------------------------------
+# Each member carries skos:notation with the exact wire string emitted by the
+# upstream platform and skos:exactMatch / skos:closeMatch to Open Pulse and
+# community vocabularies where applicable.
+
+dblp:EntryTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DBLP Entry Type Enumeration"@en ;
+    skos:definition "Top-level XML element / record type tokens in the DBLP DTD."@en ;
+    skos:closeMatch pulse:PublicationTypeEnumeration .
+
+dblp:entry_article a dblp:EntryTypeEnumeration, skos:Concept ;
+    skos:prefLabel "article"@en ;
+    skos:notation "article" ;
+    skos:definition "Journal article or informal repository article (<article>)."@en ;
+    skos:exactMatch pulse:JournalArticle .
+
+dblp:entry_inproceedings a dblp:EntryTypeEnumeration, skos:Concept ;
+    skos:prefLabel "inproceedings"@en ;
+    skos:notation "inproceedings" ;
+    skos:definition "Conference or workshop proceedings paper (<inproceedings>)."@en ;
+    skos:exactMatch pulse:ConferencePaper .
+
+dblp:entry_proceedings a dblp:EntryTypeEnumeration, skos:Concept ;
+    skos:prefLabel "proceedings"@en ;
+    skos:notation "proceedings" ;
+    skos:definition "Edited conference or workshop proceedings volume (<proceedings>)."@en ;
+    skos:closeMatch fabio:AcademicProceedings .
+
+dblp:entry_book a dblp:EntryTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book"@en ;
+    skos:notation "book" ;
+    skos:definition "Monograph or edited book (<book>)."@en ;
+    skos:closeMatch fabio:Book .
+
+dblp:entry_incollection a dblp:EntryTypeEnumeration, skos:Concept ;
+    skos:prefLabel "incollection"@en ;
+    skos:notation "incollection" ;
+    skos:definition "Chapter or paper in an edited collection (<incollection>)."@en ;
+    skos:exactMatch pulse:BookChapter .
+
+dblp:entry_phdthesis a dblp:EntryTypeEnumeration, skos:Concept ;
+    skos:prefLabel "phdthesis"@en ;
+    skos:notation "phdthesis" ;
+    skos:definition "Doctoral dissertation (<phdthesis>)."@en ;
+    skos:exactMatch pulse:Dissertation .
+
+dblp:entry_mastersthesis a dblp:EntryTypeEnumeration, skos:Concept ;
+    skos:prefLabel "mastersthesis"@en ;
+    skos:notation "mastersthesis" ;
+    skos:definition "Master's or diploma thesis (<mastersthesis>)."@en ;
+    skos:closeMatch pulse:Dissertation .
+
+dblp:entry_data a dblp:EntryTypeEnumeration, skos:Concept ;
+    skos:prefLabel "data"@en ;
+    skos:notation "data" ;
+    skos:definition "Research dataset or software artifact record (<data>)."@en ;
+    skos:exactMatch pulse:DatasetPublication .
+
+dblp:entry_www a dblp:EntryTypeEnumeration, skos:Concept ;
+    skos:prefLabel "www"@en ;
+    skos:notation "www" ;
+    skos:definition "Disambiguated person profile or external web resource (<www>)."@en .
+
+dblp:PublTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DBLP publtype Attribute Enumeration"@en ;
+    skos:definition "Wire values of the DBLP XML publtype qualifier attribute."@en .
+
+dblp:publtype_informal a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "informal"@en ;
+    skos:notation "informal" ;
+    skos:definition "Informal publication, preprint (e.g. arXiv/CoRR), or non-peer-reviewed technical report."@en ;
+    skos:exactMatch pulse:Preprint .
+
+dblp:publtype_withdrawn a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "withdrawn"@en ;
+    skos:notation "withdrawn" ;
+    skos:definition "Retracted or withdrawn publication."@en .
+
+dblp:publtype_encyclopedia a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "encyclopedia"@en ;
+    skos:notation "encyclopedia" ;
+    skos:definition "Encyclopedia or reference article."@en .
+
+dblp:publtype_edited a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "edited"@en ;
+    skos:notation "edited" ;
+    skos:definition "Edited volume rather than single-work monograph."@en .
+
+dblp:publtype_software a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "software"@en ;
+    skos:notation "software" ;
+    skos:definition "Software artifact record."@en ;
+    skos:exactMatch pulse:SoftwarePublication .
+
+dblp:publtype_survey a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "survey"@en ;
+    skos:notation "survey" ;
+    skos:definition "Survey or review article."@en .
+
+dblp:publtype_data a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "data"@en ;
+    skos:notation "data" ;
+    skos:definition "Dataset artifact qualifier."@en ;
+    skos:exactMatch pulse:DatasetPublication .
+
+dblp:publtype_habil a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "habil"@en ;
+    skos:notation "habil" ;
+    skos:definition "Habilitation thesis."@en ;
+    skos:closeMatch pulse:Dissertation .
+
+dblp:publtype_noshow a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "noshow"@en ;
+    skos:notation "noshow" ;
+    skos:definition "Accepted paper not presented at venue."@en .
+
+dblp:publtype_disambiguation a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "disambiguation"@en ;
+    skos:notation "disambiguation" ;
+    skos:definition "Person disambiguation page on <www>."@en .
+
+dblp:publtype_group a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "group"@en ;
+    skos:notation "group" ;
+    skos:definition "Organization or research group profile on <www>."@en .
+
+dblp:AccessEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DBLP Access Status Enumeration"@en ;
+    skos:definition "Wire values of dblp:access on DBLP Publication API responses."@en ;
+    skos:closeMatch pulse:AccessRightEnumeration .
+
+dblp:access_open a dblp:AccessEnumeration, skos:Concept ;
+    skos:prefLabel "open"@en ;
+    skos:notation "open" ;
+    skos:definition "Electronic edition is openly readable without subscription."@en ;
+    skos:exactMatch pulse:OpenAccess .
+
+dblp:access_closed a dblp:AccessEnumeration, skos:Concept ;
+    skos:prefLabel "closed"@en ;
+    skos:notation "closed" ;
+    skos:definition "Electronic edition requires subscription or purchase."@en ;
+    skos:exactMatch pulse:ClosedAccess .

@@ -1,0 +1,168 @@
+@prefix infoScience: <https://openpulse.science/ontology/platforms/infoscience#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Open Pulse Platform Ontology - EPFL Infoscience API
+# ---------------------------------------------------------
+
+infoScience:EntityTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Infoscience DSpace-CRIS Entity Type Enumeration"@en ;
+    skos:definition "Wire values of entityType / entity_type across EPFL Infoscience DSpace-CRIS items."@en .
+
+infoScience:entityType_Publication a infoScience:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Publication"@en ;
+    skos:notation "Publication" ;
+    skos:definition "Scholarly publication item (article, conference paper, preprint, thesis, book chapter, report)."@en .
+
+infoScience:entityType_Person a infoScience:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Person"@en ;
+    skos:notation "Person" ;
+    skos:definition "Researcher / author authority profile."@en .
+
+infoScience:entityType_OrgUnit a infoScience:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "OrgUnit"@en ;
+    skos:notation "OrgUnit" ;
+    skos:definition "EPFL school, institute, section, center, or laboratory."@en .
+
+infoScience:entityType_Journal a infoScience:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Journal"@en ;
+    skos:notation "Journal" ;
+    skos:definition "Academic journal or serial."@en .
+
+infoScience:entityType_Event a infoScience:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Event"@en ;
+    skos:notation "Event" ;
+    skos:definition "Conference, workshop, or academic event."@en .
+
+infoScience:entityType_Patent a infoScience:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Patent"@en ;
+    skos:notation "Patent" ;
+    skos:definition "Patent filing or grant."@en .
+
+infoScience:entityType_Product a infoScience:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Product"@en ;
+    skos:notation "Product" ;
+    skos:definition "Research dataset, software, or media product."@en .
+
+infoScience:entityType_Funding a infoScience:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Funding"@en ;
+    skos:notation "Funding" ;
+    skos:definition "Research grant or funding award."@en .
+
+infoScience:OpenAccessStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Infoscience Access Rights Enumeration"@en ;
+    skos:definition "Wire values of datacite.rights / open_access_status in EPFL Infoscience."@en ;
+    skos:exactMatch pulse:AccessRightEnumeration .
+
+infoScience:oa_openaccess a infoScience:OpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "openaccess"@en ;
+    skos:notation "openaccess" ;
+    skos:definition "Freely accessible open-access deposit."@en ;
+    skos:exactMatch pulse:OpenAccess .
+
+infoScience:oa_embargo a infoScience:OpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "embargo"@en ;
+    skos:notation "embargo" ;
+    skos:definition "Deposit under temporary publisher embargo."@en ;
+    skos:exactMatch pulse:EmbargoedAccess .
+
+infoScience:oa_restricted a infoScience:OpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "restricted"@en ;
+    skos:notation "restricted" ;
+    skos:definition "Deposit restricted to authenticated EPFL or authorized users."@en ;
+    skos:exactMatch pulse:RestrictedAccess .
+
+infoScience:oa_metadata_only a infoScience:OpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "metadata-only"@en ;
+    skos:notation "metadata-only" ;
+    skos:definition "Bibliographic record without deposited full-text bitstream."@en ;
+    skos:exactMatch pulse:ClosedAccess .
+
+infoScience:oa_closed a infoScience:OpenAccessStatusEnumeration, skos:Concept ;
+    skos:prefLabel "closed"@en ;
+    skos:notation "closed" ;
+    skos:definition "Closed-access deposit."@en ;
+    skos:exactMatch pulse:ClosedAccess .
+
+infoScience:OrgUnitTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Infoscience Organizational Unit Type Enumeration"@en ;
+    skos:definition "Wire values of dc.type / org_type_dspace on EPFL Infoscience OrgUnitEntity records."@en .
+
+infoScience:orgType_school a infoScience:OrgUnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "school"@en ;
+    skos:notation "school" ;
+    skos:definition "EPFL faculty / school (e.g. IC, ENAC, SB, STI, SV, CDM, CDH)."@en .
+
+infoScience:orgType_institute a infoScience:OrgUnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "institute"@en ;
+    skos:notation "institute" ;
+    skos:definition "EPFL research institute within a school."@en .
+
+infoScience:orgType_lab a infoScience:OrgUnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "lab"@en ;
+    skos:notation "lab" ;
+    skos:definition "EPFL research laboratory or chair."@en .
+
+infoScience:orgType_section a infoScience:OrgUnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "section"@en ;
+    skos:notation "section" ;
+    skos:definition "EPFL teaching section."@en .
+
+infoScience:orgType_center a infoScience:OrgUnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "center"@en ;
+    skos:notation "center" ;
+    skos:definition "EPFL interdisciplinary center (e.g. SDSC, C4DT)."@en .
+
+infoScience:orgType_group a infoScience:OrgUnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "group"@en ;
+    skos:notation "group" ;
+    skos:definition "Research group or platform."@en .
+
+infoScience:orgType_central_service a infoScience:OrgUnitTypeEnumeration, skos:Concept ;
+    skos:prefLabel "central service"@en ;
+    skos:notation "central service" ;
+    skos:definition "EPFL central administrative or technical service."@en .
+
+infoScience:DiscoverConfigurationEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Infoscience Discover Configuration Enumeration"@en ;
+    skos:definition "Search configuration parameter values accepted by GET /server/api/discover/search/objects."@en .
+
+infoScience:cfg_researchoutputs a infoScience:DiscoverConfigurationEnumeration, skos:Concept ;
+    skos:prefLabel "researchoutputs"@en ;
+    skos:notation "researchoutputs" ;
+    skos:definition "Discovery index covering Publications, Patents, and Products."@en .
+
+infoScience:cfg_person a infoScience:DiscoverConfigurationEnumeration, skos:Concept ;
+    skos:prefLabel "person"@en ;
+    skos:notation "person" ;
+    skos:definition "Discovery index for PersonEntity profiles."@en .
+
+infoScience:cfg_orgunit a infoScience:DiscoverConfigurationEnumeration, skos:Concept ;
+    skos:prefLabel "orgunit"@en ;
+    skos:notation "orgunit" ;
+    skos:definition "Discovery index for OrgUnitEntity records."@en .
+
+infoScience:cfg_journal a infoScience:DiscoverConfigurationEnumeration, skos:Concept ;
+    skos:prefLabel "journal"@en ;
+    skos:notation "journal" ;
+    skos:definition "Discovery index for JournalEntity records."@en .
+
+infoScience:cfg_event a infoScience:DiscoverConfigurationEnumeration, skos:Concept ;
+    skos:prefLabel "event"@en ;
+    skos:notation "event" ;
+    skos:definition "Discovery index for EventEntity records."@en .
+
+infoScience:cfg_funding a infoScience:DiscoverConfigurationEnumeration, skos:Concept ;
+    skos:prefLabel "funding"@en ;
+    skos:notation "funding" ;
+    skos:definition "Discovery index for FundingEntity records."@en .

@@ -1,0 +1,392 @@
+@prefix c4dt: <https://openpulse.science/ontology/platforms/c4dt#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Open Pulse Platform Ontology - EPFL C4DT Showcase
+# ---------------------------------------------------------
+
+c4dt:CategoryEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Research Category Enumeration"@en ;
+    skos:definition "Closed vocabulary of C4DT research pillars ($defs.projects.categories)."@en .
+
+c4dt:cat_Privacy a c4dt:CategoryEnumeration, skos:Concept ;
+    skos:prefLabel "Privacy"@en ;
+    skos:notation "Privacy" ;
+    skos:definition "Privacy-enhancing technologies and data protection."@en .
+
+c4dt:cat_Blockchain a c4dt:CategoryEnumeration, skos:Concept ;
+    skos:prefLabel "Blockchain"@en ;
+    skos:notation "Blockchain" ;
+    skos:definition "Distributed ledgers, consensus, and smart contracts."@en .
+
+c4dt:cat_Verification a c4dt:CategoryEnumeration, skos:Concept ;
+    skos:prefLabel "Verification"@en ;
+    skos:notation "Verification" ;
+    skos:definition "Formal verification, program analysis, and correctness."@en .
+
+c4dt:cat_Security a c4dt:CategoryEnumeration, skos:Concept ;
+    skos:prefLabel "Security"@en ;
+    skos:notation "Security" ;
+    skos:definition "Systems, network, and cryptographic security."@en .
+
+c4dt:cat_Learning a c4dt:CategoryEnumeration, skos:Concept ;
+    skos:prefLabel "Learning"@en ;
+    skos:notation "Learning" ;
+    skos:definition "Trustworthy machine learning and AI."@en .
+
+c4dt:cat_Other a c4dt:CategoryEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ;
+    skos:notation "Other" ;
+    skos:definition "Other digital trust research pillar."@en .
+
+c4dt:ApplicationDomainEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Application Domain Enumeration"@en ;
+    skos:definition "Closed vocabulary of application verticals targeted by C4DT projects ($defs.projects.applications)."@en .
+
+c4dt:app_Finance a c4dt:ApplicationDomainEnumeration, skos:Concept ;
+    skos:prefLabel "Finance"@en ;
+    skos:notation "Finance" ;
+    skos:definition "Financial services and decentralized finance."@en .
+
+c4dt:app_Health a c4dt:ApplicationDomainEnumeration, skos:Concept ;
+    skos:prefLabel "Health"@en ;
+    skos:notation "Health" ;
+    skos:definition "Healthcare, biomedical data, and clinical privacy."@en .
+
+c4dt:app_Gov a c4dt:ApplicationDomainEnumeration, skos:Concept ;
+    skos:prefLabel "Government"@en ;
+    skos:notation "Gov" ;
+    skos:definition "E-government, civic tech, and public administration."@en .
+
+c4dt:app_Infra a c4dt:ApplicationDomainEnumeration, skos:Concept ;
+    skos:prefLabel "Infrastructure"@en ;
+    skos:notation "Infra" ;
+    skos:definition "Critical infrastructure, cloud, and communications."@en .
+
+c4dt:app_Info a c4dt:ApplicationDomainEnumeration, skos:Concept ;
+    skos:prefLabel "Information"@en ;
+    skos:notation "Info" ;
+    skos:definition "Media authenticity, misinformation defense, and information systems."@en .
+
+c4dt:app_Other a c4dt:ApplicationDomainEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ;
+    skos:notation "Other" ;
+    skos:definition "Other application vertical."@en .
+
+c4dt:ProjectTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Project Type Enumeration"@en ;
+    skos:definition "Artefact types delivered by C4DT showcase projects ($defs.projects.types)."@en ;
+    skos:closeMatch pulse:RepositoryTypeEnumeration .
+
+c4dt:ptype_Application a c4dt:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Application"@en ;
+    skos:notation "Application" ;
+    skos:definition "End-user or deployable software application."@en ;
+    skos:closeMatch pulse:Software .
+
+c4dt:ptype_Library a c4dt:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Library"@en ;
+    skos:notation "Library" ;
+    skos:definition "Reusable software library or SDK."@en ;
+    skos:closeMatch pulse:Software .
+
+c4dt:ptype_Framework a c4dt:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Framework"@en ;
+    skos:notation "Framework" ;
+    skos:definition "Software framework."@en ;
+    skos:closeMatch pulse:Software .
+
+c4dt:ptype_Toolset a c4dt:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Toolset"@en ;
+    skos:notation "Toolset" ;
+    skos:definition "Suite of command-line or developer tools."@en ;
+    skos:closeMatch pulse:Software .
+
+c4dt:ptype_Simulation a c4dt:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Simulation"@en ;
+    skos:notation "Simulation" ;
+    skos:definition "Simulation software or benchmark suite."@en ;
+    skos:closeMatch pulse:Software .
+
+c4dt:ptype_Experiments a c4dt:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Experiments"@en ;
+    skos:notation "Experiments" ;
+    skos:definition "Research evaluation scripts and experimental artifacts."@en ;
+    skos:closeMatch pulse:Software .
+
+c4dt:ptype_Grant a c4dt:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Grant"@en ;
+    skos:notation "Grant" ;
+    skos:definition "Funded research grant entry without standalone code."@en .
+
+c4dt:ptype_Hands_on a c4dt:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Hands-on"@en ;
+    skos:notation "Hands-on" ;
+    skos:definition "Interactive educational or training workshop material."@en ;
+    skos:closeMatch pulse:EducationalResource .
+
+c4dt:ResourceTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Related Resource Type Enumeration"@en ;
+    skos:definition "Normalized resource types in $defs.resources.type."@en .
+
+c4dt:res_Paper a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Paper"@en ;
+    skos:notation "Paper" ;
+    skos:definition "Peer-reviewed scholarly paper or preprint."@en ;
+    skos:closeMatch pulse:JournalArticle .
+
+c4dt:res_Video a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Video"@en ;
+    skos:notation "Video" ;
+    skos:definition "Recorded talk or demonstration video."@en ;
+    skos:exactMatch pulse:Video .
+
+c4dt:res_BlogPost a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Blog post"@en ;
+    skos:notation "BlogPost" ;
+    skos:definition "Technical or outreach blog post."@en .
+
+c4dt:res_Tutorial a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Tutorial"@en ;
+    skos:notation "Tutorial" ;
+    skos:definition "Step-by-step tutorial."@en .
+
+c4dt:res_Article a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Article"@en ;
+    skos:notation "Article" ;
+    skos:definition "News or magazine article."@en .
+
+c4dt:res_Application a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Application"@en ;
+    skos:notation "Application" ;
+    skos:definition "Live or mobile application."@en .
+
+c4dt:res_WebPage a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Web page"@en ;
+    skos:notation "WebPage" ;
+    skos:definition "Project or lab web page."@en .
+
+c4dt:res_Demo a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Demo"@en ;
+    skos:notation "Demo" ;
+    skos:definition "Interactive demonstration."@en .
+
+c4dt:res_Report a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Report"@en ;
+    skos:notation "Report" ;
+    skos:definition "Technical report."@en ;
+    skos:exactMatch pulse:Report .
+
+c4dt:res_Library a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Library"@en ;
+    skos:notation "Library" ;
+    skos:definition "Companion software library."@en .
+
+c4dt:res_Presentation a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Presentation"@en ;
+    skos:notation "Presentation" ;
+    skos:definition "Slide deck or talk."@en ;
+    skos:exactMatch pulse:Presentation .
+
+c4dt:res_SourceCode a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Source code"@en ;
+    skos:notation "SourceCode" ;
+    skos:definition "Secondary source-code repository."@en ;
+    skos:exactMatch pulse:SoftwarePublication .
+
+c4dt:res_Documentation a c4dt:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Documentation"@en ;
+    skos:notation "Documentation" ;
+    skos:definition "Technical documentation site."@en ;
+    skos:closeMatch pulse:Documentation .
+
+c4dt:ProductTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Incubation Product Type Enumeration"@en ;
+    skos:definition "Deliverable types produced by C4DT incubations ($defs.products.type)."@en .
+
+c4dt:prod_Demo a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Demo"@en ;
+    skos:notation "Demo" ;
+    skos:definition "Interactive demonstrator built by C4DT."@en .
+
+c4dt:prod_Hands_on a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Hands-on"@en ;
+    skos:notation "Hands-on" ;
+    skos:definition "Hands-on partner training workshop."@en .
+
+c4dt:prod_Pilot a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Pilot"@en ;
+    skos:notation "Pilot" ;
+    skos:definition "Industry or public-sector pilot deployment."@en .
+
+c4dt:prod_App a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "App"@en ;
+    skos:notation "App" ;
+    skos:definition "Application prototype."@en .
+
+c4dt:prod_Library a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Library"@en ;
+    skos:notation "Library" ;
+    skos:definition "Hardened software library."@en .
+
+c4dt:prod_OSS_participation a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "OSS participation"@en ;
+    skos:notation "OSS-participation" ;
+    skos:definition "Upstream open-source contribution."@en .
+
+c4dt:prod_Archive a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Archive"@en ;
+    skos:notation "Archive" ;
+    skos:definition "Archived incubation deliverable."@en .
+
+c4dt:prod_Project a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Project"@en ;
+    skos:notation "Project" ;
+    skos:definition "Follow-on collaborative project."@en .
+
+c4dt:prod_Blog a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Blog"@en ;
+    skos:notation "Blog" ;
+    skos:definition "Technical blog series."@en .
+
+c4dt:prod_White_paper a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "White paper"@en ;
+    skos:notation "White-paper" ;
+    skos:definition "C4DT white paper."@en .
+
+c4dt:prod_Report a c4dt:ProductTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Report"@en ;
+    skos:notation "Report" ;
+    skos:definition "Technical assessment report."@en ;
+    skos:closeMatch pulse:Report .
+
+c4dt:IncubationStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Incubation Status Enumeration"@en ;
+    skos:definition "Lifecycle states in $defs.projects.incubator_status."@en .
+
+c4dt:inc_incubated a c4dt:IncubationStatusEnumeration, skos:Concept ;
+    skos:prefLabel "Incubated"@en ;
+    skos:notation "incubated" ;
+    skos:definition "Currently being incubated by C4DT."@en .
+
+c4dt:inc_incubated_market a c4dt:IncubationStatusEnumeration, skos:Concept ;
+    skos:prefLabel "Incubated, on the market"@en ;
+    skos:notation "incubated_market" ;
+    skos:definition "Incubated by C4DT and transitioned to market deployment."@en .
+
+c4dt:inc_retired a c4dt:IncubationStatusEnumeration, skos:Concept ;
+    skos:prefLabel "Retired"@en ;
+    skos:notation "retired" ;
+    skos:definition "Incubation completed or retired."@en .
+
+c4dt:inc_retired_archived a c4dt:IncubationStatusEnumeration, skos:Concept ;
+    skos:prefLabel "Retired and archived"@en ;
+    skos:notation "retired_archived" ;
+    skos:definition "Incubation ended and artefacts archived."@en .
+
+c4dt:MaturityLevelEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Code Maturity Level Enumeration"@en ;
+    skos:definition "0..3 code maturity scale in $defs.projects.maturity."@en .
+
+c4dt:mat_0 a c4dt:MaturityLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Prototype"@en ;
+    skos:notation "0" ;
+    skos:definition "Early proof-of-concept prototype (maturity = 0)."@en .
+
+c4dt:mat_1 a c4dt:MaturityLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Research code"@en ;
+    skos:notation "1" ;
+    skos:definition "Academic research prototype code (maturity = 1)."@en .
+
+c4dt:mat_2 a c4dt:MaturityLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Usable"@en ;
+    skos:notation "2" ;
+    skos:definition "Documented, usable software package (maturity = 2)."@en .
+
+c4dt:mat_3 a c4dt:MaturityLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Production-ready"@en ;
+    skos:notation "3" ;
+    skos:definition "Hardened production-ready software (maturity = 3)."@en .
+
+c4dt:CodePlatformEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Code Hosting Platform Enumeration"@en ;
+    skos:definition "Normalized hosting platforms in $defs.projects.code_platform."@en ;
+    skos:closeMatch pulse:PlatformEnumeration .
+
+c4dt:cplat_GitHub a c4dt:CodePlatformEnumeration, skos:Concept ;
+    skos:prefLabel "GitHub"@en ;
+    skos:notation "GitHub" ;
+    skos:definition "Hosted on GitHub (github.com)."@en ;
+    skos:exactMatch pulse:GitHub .
+
+c4dt:cplat_GitLab a c4dt:CodePlatformEnumeration, skos:Concept ;
+    skos:prefLabel "GitLab"@en ;
+    skos:notation "GitLab" ;
+    skos:definition "Hosted on GitLab (gitlab.com or gitlab.epfl.ch)."@en ;
+    skos:exactMatch pulse:GitLab .
+
+c4dt:cplat_Zenodo a c4dt:CodePlatformEnumeration, skos:Concept ;
+    skos:prefLabel "Zenodo"@en ;
+    skos:notation "Zenodo" ;
+    skos:definition "Archived on Zenodo."@en ;
+    skos:exactMatch pulse:Zenodo .
+
+c4dt:cplat_Download a c4dt:CodePlatformEnumeration, skos:Concept ;
+    skos:prefLabel "Direct download"@en ;
+    skos:notation "Download" ;
+    skos:definition "Direct archive/tarball download URL."@en .
+
+c4dt:CodeOwnershipEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "C4DT Code Ownership Enumeration"@en ;
+    skos:definition "Repository account ownership tiers in $defs.projects.code_ownership."@en .
+
+c4dt:cown_Lab a c4dt:CodeOwnershipEnumeration, skos:Concept ;
+    skos:prefLabel "Lab account"@en ;
+    skos:notation "Lab" ;
+    skos:definition "Hosted under the EPFL laboratory's official account."@en .
+
+c4dt:cown_Personal a c4dt:CodeOwnershipEnumeration, skos:Concept ;
+    skos:prefLabel "Personal account"@en ;
+    skos:notation "Personal" ;
+    skos:definition "Hosted under an individual researcher's personal account."@en .
+
+c4dt:cown_Project a c4dt:CodeOwnershipEnumeration, skos:Concept ;
+    skos:prefLabel "Dedicated project org"@en ;
+    skos:notation "Project" ;
+    skos:definition "Hosted under a dedicated project organization."@en .
+
+c4dt:cown_NonLab a c4dt:CodeOwnershipEnumeration, skos:Concept ;
+    skos:prefLabel "Third-party account"@en ;
+    skos:notation "NonLab" ;
+    skos:definition "Hosted under an external collaborator or third-party organization."@en .
+
+c4dt:cown_Private a c4dt:CodeOwnershipEnumeration, skos:Concept ;
+    skos:prefLabel "Private repository"@en ;
+    skos:notation "Private" ;
+    skos:definition "Hosted in a non-public repository."@en ;
+    skos:closeMatch pulse:PrivateVisibility .
+
+c4dt:cown_Public a c4dt:CodeOwnershipEnumeration, skos:Concept ;
+    skos:prefLabel "Public account"@en ;
+    skos:notation "Public" ;
+    skos:definition "Hosted in a public repository."@en ;
+    skos:closeMatch pulse:PublicVisibility .
+
+c4dt:cown_C4DT a c4dt:CodeOwnershipEnumeration, skos:Concept ;
+    skos:prefLabel "C4DT account"@en ;
+    skos:notation "C4DT" ;
+    skos:definition "Hosted under the C4DT GitHub organization (github.com/c4dt)."@en .

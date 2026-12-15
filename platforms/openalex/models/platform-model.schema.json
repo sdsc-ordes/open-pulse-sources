@@ -1,0 +1,1978 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/openalex/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - OpenAlex API",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/openalex#.",
+  "x-platform": "openalex",
+  "x-ontology-prefix": "openAlex",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/openalex#",
+  "$defs": {
+    "AuthorPositionEnumeration": {
+      "type": "string",
+      "title": "OpenAlex Author Position Enumeration",
+      "description": "Wire values of openAlex:author_position on Authorship entries.",
+      "enum": [
+        "first",
+        "last",
+        "middle"
+      ]
+    },
+    "InstitutionTypeEnumeration": {
+      "type": "string",
+      "title": "OpenAlex Institution Type Enumeration",
+      "description": "Wire values of openAlex:type on Institution entities (aligned with ROR organization types).",
+      "enum": [
+        "archive",
+        "company",
+        "education",
+        "facility",
+        "funder",
+        "government",
+        "healthcare",
+        "nonprofit",
+        "other"
+      ]
+    },
+    "OaStatusEnumeration": {
+      "type": "string",
+      "title": "OpenAlex Open-Access Status Enumeration",
+      "description": "Wire values of openAlex:oa_status inside work.open_access.",
+      "enum": [
+        "bronze",
+        "closed",
+        "diamond",
+        "gold",
+        "green",
+        "hybrid"
+      ]
+    },
+    "SourceTypeEnumeration": {
+      "type": "string",
+      "title": "OpenAlex Source Type Enumeration",
+      "description": "Wire values of openAlex:type on Source (venue) entities.",
+      "enum": [
+        "book series",
+        "conference",
+        "ebook platform",
+        "journal",
+        "metadata",
+        "repository"
+      ]
+    },
+    "WorkTypeEnumeration": {
+      "type": "string",
+      "title": "OpenAlex Work Type Enumeration",
+      "description": "Wire values of openAlex:type on OpenAlex Work entities.",
+      "enum": [
+        "article",
+        "book",
+        "book-chapter",
+        "dataset",
+        "dissertation",
+        "editorial",
+        "erratum",
+        "grant",
+        "letter",
+        "libguides",
+        "other",
+        "paratext",
+        "peer-review",
+        "preprint",
+        "reference-entry",
+        "report",
+        "retraction",
+        "standard",
+        "supplementary-materials"
+      ]
+    },
+    "APC": {
+      "type": "object",
+      "title": "OpenAlex Article Processing Charge",
+      "additionalProperties": true,
+      "properties": {
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 3-letter currency code on an APC object (e.g. 'USD', 'EUR', 'CHF')."
+        },
+        "provenance": {
+          "type": "string",
+          "description": "Data source provenance tag on an APC object (e.g. 'doaj', 'openapc')."
+        },
+        "value": {
+          "type": "number",
+          "description": "Numeric value on an APC object (integer amount in local currency) or normalized percentile value (0.0-1.0) on CitationNormalizedPercentile."
+        },
+        "value_usd": {
+          "type": "integer",
+          "description": "APC amount converted to US dollars."
+        }
+      },
+      "description": "Nested price descriptor on work.apc_list and work.apc_paid carrying value, currency, provenance, and USD-normalized value_usd."
+    },
+    "Affiliation": {
+      "type": "object",
+      "title": "OpenAlex Affiliation",
+      "additionalProperties": true,
+      "properties": {
+        "institution": {
+          "$ref": "#/$defs/Institution",
+          "description": "Embedded Institution summary inside an Author's historical affiliations[] entry."
+        },
+        "institution_ids": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Resolved OpenAlex Institution URIs matched to a raw_affiliation_string."
+        },
+        "raw_affiliation_string": {
+          "type": "string",
+          "description": "Single verbatim affiliation string inside an Authorship.affiliations[] object."
+        },
+        "years": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          ],
+          "description": "Calendar years in which an Author published while affiliated with an Institution."
+        }
+      },
+      "description": "Structured affiliation entry in authorship.affiliations[] ({raw_affiliation_string, institution_ids}) or historical affiliation entry in author.affiliations[] ({institution, years})."
+    },
+    "AssociatedInstitution": {
+      "type": "object",
+      "title": "OpenAlex Associated Institution",
+      "additionalProperties": true,
+      "properties": {
+        "country_code": {
+          "type": "string",
+          "description": "ISO 3166-1 alpha-2 country code of an Institution, Source, Funder, or Geo block (e.g. 'CH', 'US')."
+        },
+        "display_name": {
+          "type": "string",
+          "description": "Human-readable display name of a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, Keyword, or SDG."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical OpenAlex HTTPS entity URI (e.g. 'https://openalex.org/W2741809807', 'https://openalex.org/A5023888391', 'https://openalex.org/I5124864')."
+        },
+        "relationship": {
+          "type": "string",
+          "description": "Organizational relationship kind ('parent', 'child', 'related', 'successor', 'predecessor') on AssociatedInstitution."
+        },
+        "ror": {
+          "type": "string",
+          "description": "Canonical Research Organization Registry URL ('https://ror.org/02s376052') on an Institution, AssociatedInstitution, or Ids object."
+        },
+        "type": {
+          "type": "string",
+          "description": "Entity type token: OpenAlex simplified work type on Work (e.g. 'article', 'book-chapter', 'dataset', 'preprint', 'dissertation'), venue type on Source ('journal', 'repository', 'conference'), or ROR-aligned category on Institution ('education', 'company', 'government', 'facility')."
+        }
+      },
+      "description": "Related institution summary in institution.associated_institutions[] carrying relationship ('parent', 'child', 'related', 'successor', 'predecessor')."
+    },
+    "Author": {
+      "type": "object",
+      "title": "OpenAlex Author",
+      "additionalProperties": true,
+      "properties": {
+        "affiliations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Affiliation"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Affiliation"
+              }
+            }
+          ],
+          "description": "Structured Affiliation objects on an Authorship or historical institution-year affiliations on an Author."
+        },
+        "cited_by_count": {
+          "type": "integer",
+          "description": "Total inbound citation count received by a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, or CountsByYear entry."
+        },
+        "counts_by_year": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CountsByYear"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CountsByYear"
+              }
+            }
+          ],
+          "description": "Annual publication and citation count breakdown over the last decade."
+        },
+        "created_date": {
+          "type": "string",
+          "description": "ISO-8601 date ('YYYY-MM-DD') when OpenAlex first minted this entity record."
+        },
+        "display_name": {
+          "type": "string",
+          "description": "Human-readable display name of a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, Keyword, or SDG."
+        },
+        "display_name_alternatives": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Alternate name spellings or aliases recorded for an Author, Institution, Source, Publisher, or Funder."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical OpenAlex HTTPS entity URI (e.g. 'https://openalex.org/W2741809807', 'https://openalex.org/A5023888391', 'https://openalex.org/I5124864')."
+        },
+        "ids": {
+          "$ref": "#/$defs/Ids",
+          "description": "Nested Ids dictionary containing external persistent identifiers for the entity."
+        },
+        "last_known_institutions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Institution"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Institution"
+              }
+            }
+          ],
+          "description": "Most recent affiliated Institution summary objects recorded on an Author profile."
+        },
+        "orcid": {
+          "type": "string",
+          "description": "Canonical ORCID URL ('https://orcid.org/0000-0000-0000-000X') on an Author or Ids object. | TRAP: OpenAlex formats orcid as a full 'https://orcid.org/...' URL; strip the URL prefix when projecting to bare 19-char pulse:orcidIdentifier."
+        },
+        "summary_stats": {
+          "$ref": "#/$defs/SummaryStats",
+          "description": "Nested SummaryStats bibliometric indicators (2yr_mean_citedness, h_index, i10_index)."
+        },
+        "topics": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Topic"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Topic"
+              }
+            }
+          ],
+          "description": "Ranked OpenAlex Topic classifications assigned to a Work, Author, Source, or Institution."
+        },
+        "updated_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when OpenAlex most recently updated this entity record."
+        },
+        "works_api_url": {
+          "type": "string",
+          "description": "OpenAlex REST API URL listing Works matching this Author, Source, Institution, Concept, or Publisher."
+        },
+        "works_count": {
+          "type": "integer",
+          "description": "Total authored/hosted/affiliated/classified Works count on an Author, Source, Institution, Topic, Concept, Publisher, Funder, Role, or CountsByYear entry."
+        },
+        "x_concepts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Concept"
+              }
+            }
+          ],
+          "description": "Deprecated legacy concept profile array on Author, Source, and Institution entities."
+        }
+      },
+      "description": "Disambiguated researcher profile (A...) returned by GET /authors/{id} and embedded as a summary object on authorship entries."
+    },
+    "Authorship": {
+      "type": "object",
+      "title": "OpenAlex Authorship",
+      "additionalProperties": true,
+      "properties": {
+        "affiliations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Affiliation"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Affiliation"
+              }
+            }
+          ],
+          "description": "Structured Affiliation objects on an Authorship or historical institution-year affiliations on an Author."
+        },
+        "author": {
+          "$ref": "#/$defs/Author",
+          "description": "Embedded Author summary ({id, display_name, orcid}) inside an Authorship."
+        },
+        "author_position": {
+          "type": "string",
+          "enum": [
+            "first",
+            "middle",
+            "last"
+          ],
+          "description": "Categorical position of the author on the Work ('first', 'middle', 'last')."
+        },
+        "countries": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "ISO 3166-1 alpha-2 country codes deduced for an Authorship's institutions."
+        },
+        "institutions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Institution"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Institution"
+              }
+            }
+          ],
+          "description": "Embedded Institution summaries ({id, display_name, ror, country_code, type, lineage}) affiliated with an Authorship."
+        },
+        "is_corresponding": {
+          "type": "boolean",
+          "description": "Whether this Authorship is marked as a corresponding author on the Work."
+        },
+        "raw_affiliation_strings": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Verbatim affiliation strings attached to this Authorship on the source document."
+        },
+        "raw_author_name": {
+          "type": "string",
+          "description": "Verbatim author name string as printed on the Work prior to disambiguation."
+        }
+      },
+      "description": "Nested authorship entry in work.authorships[] pairing an author summary with author_position ('first', 'middle', 'last'), affiliated institutions, countries, raw author/affiliation strings, and corresponding-author flag."
+    },
+    "Biblio": {
+      "type": "object",
+      "title": "OpenAlex Bibliographic Pagination",
+      "additionalProperties": true,
+      "properties": {
+        "first_page": {
+          "type": "string",
+          "description": "Starting page string inside work.biblio."
+        },
+        "issue": {
+          "type": "string",
+          "description": "Issue identifier inside work.biblio."
+        },
+        "last_page": {
+          "type": "string",
+          "description": "Ending page string inside work.biblio."
+        },
+        "volume": {
+          "type": "string",
+          "description": "Volume string inside work.biblio."
+        }
+      },
+      "description": "Nested work.biblio object carrying volume, issue, first_page, and last_page strings."
+    },
+    "CitationNormalizedPercentile": {
+      "type": "object",
+      "title": "OpenAlex Citation Normalized Percentile",
+      "additionalProperties": true,
+      "properties": {
+        "is_in_top_10_percent": {
+          "type": "boolean",
+          "description": "Whether the Work ranks in the top 10% by normalized citation percentile."
+        },
+        "is_in_top_1_percent": {
+          "type": "boolean",
+          "description": "Whether the Work ranks in the top 1% by normalized citation percentile."
+        },
+        "value": {
+          "type": "number",
+          "description": "Numeric value on an APC object (integer amount in local currency) or normalized percentile value (0.0-1.0) on CitationNormalizedPercentile."
+        }
+      },
+      "description": "Nested work.citation_normalized_percentile object reporting field- and year-normalized citation percentile value and top-1% / top-10% flags."
+    },
+    "Concept": {
+      "type": "object",
+      "title": "OpenAlex Concept",
+      "additionalProperties": true,
+      "properties": {
+        "ancestors": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Concept"
+              }
+            }
+          ],
+          "description": "Broader ancestor Concept summaries on a Concept."
+        },
+        "cited_by_count": {
+          "type": "integer",
+          "description": "Total inbound citation count received by a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, or CountsByYear entry."
+        },
+        "counts_by_year": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CountsByYear"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CountsByYear"
+              }
+            }
+          ],
+          "description": "Annual publication and citation count breakdown over the last decade."
+        },
+        "created_date": {
+          "type": "string",
+          "description": "ISO-8601 date ('YYYY-MM-DD') when OpenAlex first minted this entity record."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short summary description on a Topic, Concept, or Funder."
+        },
+        "display_name": {
+          "type": "string",
+          "description": "Human-readable display name of a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, Keyword, or SDG."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical OpenAlex HTTPS entity URI (e.g. 'https://openalex.org/W2741809807', 'https://openalex.org/A5023888391', 'https://openalex.org/I5124864')."
+        },
+        "ids": {
+          "$ref": "#/$defs/Ids",
+          "description": "Nested Ids dictionary containing external persistent identifiers for the entity."
+        },
+        "image_thumbnail_url": {
+          "type": "string",
+          "description": "Thumbnail image URL of an Institution, Concept, Publisher, or Funder."
+        },
+        "image_url": {
+          "type": "string",
+          "description": "Logo or emblem image URL of an Institution, Concept, Publisher, or Funder."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Hierarchy depth (0 = root discipline, up to 5 = specific sub-concept) on an OpenAlex Concept."
+        },
+        "related_concepts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Concept"
+              }
+            }
+          ],
+          "description": "Co-occurring Concept summaries on a Concept."
+        },
+        "score": {
+          "type": "number",
+          "description": "Classifier confidence or relevance score (0.0-1.0) on embedded Topic, Concept, Keyword, or SustainableDevelopmentGoal objects."
+        },
+        "updated_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when OpenAlex most recently updated this entity record."
+        },
+        "wikidata": {
+          "type": "string",
+          "description": "Wikidata entity URL ('https://www.wikidata.org/wiki/Q...') on Concept, Institution, Publisher, Funder, or Ids."
+        },
+        "works_api_url": {
+          "type": "string",
+          "description": "OpenAlex REST API URL listing Works matching this Author, Source, Institution, Concept, or Publisher."
+        },
+        "works_count": {
+          "type": "integer",
+          "description": "Total authored/hosted/affiliated/classified Works count on an Author, Source, Institution, Topic, Concept, Publisher, Funder, Role, or CountsByYear entry."
+        }
+      },
+      "description": "Legacy Wikidata-aligned hierarchical subject concept (C..., levels 0-5) returned by GET /concepts/{id} and attached via work.concepts[]."
+    },
+    "CountsByYear": {
+      "type": "object",
+      "title": "OpenAlex Counts By Year",
+      "additionalProperties": true,
+      "properties": {
+        "cited_by_count": {
+          "type": "integer",
+          "description": "Total inbound citation count received by a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, or CountsByYear entry."
+        },
+        "oa_works_count": {
+          "type": "integer",
+          "description": "Count of open-access Works in a CountsByYear bucket."
+        },
+        "works_count": {
+          "type": "integer",
+          "description": "Total authored/hosted/affiliated/classified Works count on an Author, Source, Institution, Topic, Concept, Publisher, Funder, Role, or CountsByYear entry."
+        },
+        "year": {
+          "type": "integer",
+          "description": "Four-digit year on a CountsByYear bucket."
+        }
+      },
+      "description": "Annual publication and citation time-series bucket in counts_by_year[] across Works, Authors, Sources, Institutions, Topics, Concepts, Publishers, and Funders."
+    },
+    "Funder": {
+      "type": "object",
+      "title": "OpenAlex Funder",
+      "additionalProperties": true,
+      "properties": {
+        "cited_by_count": {
+          "type": "integer",
+          "description": "Total inbound citation count received by a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, or CountsByYear entry."
+        },
+        "country_code": {
+          "type": "string",
+          "description": "ISO 3166-1 alpha-2 country code of an Institution, Source, Funder, or Geo block (e.g. 'CH', 'US')."
+        },
+        "counts_by_year": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CountsByYear"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CountsByYear"
+              }
+            }
+          ],
+          "description": "Annual publication and citation count breakdown over the last decade."
+        },
+        "created_date": {
+          "type": "string",
+          "description": "ISO-8601 date ('YYYY-MM-DD') when OpenAlex first minted this entity record."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short summary description on a Topic, Concept, or Funder."
+        },
+        "display_name": {
+          "type": "string",
+          "description": "Human-readable display name of a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, Keyword, or SDG."
+        },
+        "display_name_alternatives": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Alternate name spellings or aliases recorded for an Author, Institution, Source, Publisher, or Funder."
+        },
+        "grants_count": {
+          "type": "integer",
+          "description": "Total number of funded grants indexed for a Funder."
+        },
+        "homepage_url": {
+          "type": "string",
+          "description": "Official homepage URL of a Source, Institution, Publisher, or Funder."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical OpenAlex HTTPS entity URI (e.g. 'https://openalex.org/W2741809807', 'https://openalex.org/A5023888391', 'https://openalex.org/I5124864')."
+        },
+        "ids": {
+          "$ref": "#/$defs/Ids",
+          "description": "Nested Ids dictionary containing external persistent identifiers for the entity."
+        },
+        "image_thumbnail_url": {
+          "type": "string",
+          "description": "Thumbnail image URL of an Institution, Concept, Publisher, or Funder."
+        },
+        "image_url": {
+          "type": "string",
+          "description": "Logo or emblem image URL of an Institution, Concept, Publisher, or Funder."
+        },
+        "roles": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Role"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Role"
+              }
+            }
+          ],
+          "description": "Cross-entity Role entries ({role, id, works_count}) linking an organization across Institution, Publisher, and Funder roles."
+        },
+        "summary_stats": {
+          "$ref": "#/$defs/SummaryStats",
+          "description": "Nested SummaryStats bibliometric indicators (2yr_mean_citedness, h_index, i10_index)."
+        },
+        "updated_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when OpenAlex most recently updated this entity record."
+        },
+        "works_count": {
+          "type": "integer",
+          "description": "Total authored/hosted/affiliated/classified Works count on an Author, Source, Institution, Topic, Concept, Publisher, Funder, Role, or CountsByYear entry."
+        }
+      },
+      "description": "Research funding organization resource (F...) returned by GET /funders/{id}, cross-linked to ROR, Crossref Funder Registry, and Wikidata."
+    },
+    "Geo": {
+      "type": "object",
+      "title": "OpenAlex Institution Geo",
+      "additionalProperties": true,
+      "properties": {
+        "city": {
+          "type": "string",
+          "description": "City name inside institution.geo."
+        },
+        "country": {
+          "type": "string",
+          "description": "Full English country name inside institution.geo."
+        },
+        "country_code": {
+          "type": "string",
+          "description": "ISO 3166-1 alpha-2 country code of an Institution, Source, Funder, or Geo block (e.g. 'CH', 'US')."
+        },
+        "geonames_city_id": {
+          "type": "string",
+          "description": "GeoNames city identifier inside institution.geo."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "WGS84 latitude coordinate inside institution.geo."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "WGS84 longitude coordinate inside institution.geo."
+        },
+        "region": {
+          "type": "string",
+          "description": "Administrative state/region/canton name inside institution.geo."
+        }
+      },
+      "description": "Nested institution.geo geographic coordinates and city/region/country metadata."
+    },
+    "Grant": {
+      "type": "object",
+      "title": "OpenAlex Grant",
+      "additionalProperties": true,
+      "properties": {
+        "award_id": {
+          "type": "string",
+          "description": "Grant or award number string inside work.grants[] (nullable)."
+        },
+        "funder": {
+          "type": "string",
+          "description": "OpenAlex Funder URI ('https://openalex.org/F...') inside work.grants[]."
+        },
+        "funder_display_name": {
+          "type": "string",
+          "description": "Display name of the funding agency inside work.grants[]."
+        }
+      },
+      "description": "Nested funding award entry in work.grants[] recording funder IRI, funder_display_name, and award_id."
+    },
+    "Ids": {
+      "type": "object",
+      "title": "OpenAlex External IDs Dictionary",
+      "additionalProperties": true,
+      "properties": {
+        "doi": {
+          "type": "string",
+          "description": "Canonical DOI URL of a Work ('https://doi.org/10.xxxx/...') when registered, else null. | TRAP: OpenAlex returns doi with the 'https://doi.org/' prefix rather than a bare '10.xxxx/...' string; strip 'https://doi.org/' when projecting to pulse:doi."
+        },
+        "fatcat": {
+          "type": "string",
+          "description": "Internet Archive Fatcat identifier URL inside Source ids.fatcat."
+        },
+        "grid": {
+          "type": "string",
+          "description": "Legacy GRID identifier ('grid.5333.6') inside Institution ids.grid."
+        },
+        "issn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "All ISSNs ('XXXX-XXXX') registered for a Source or inside Source.ids."
+        },
+        "issn_l": {
+          "type": "string",
+          "description": "Linking ISSN (ISSN-L, 'XXXX-XXXX') grouping print and electronic editions of a Source."
+        },
+        "mag": {
+          "type": "string",
+          "description": "Legacy Microsoft Academic Graph integer/string ID inside ids.mag."
+        },
+        "openalex": {
+          "type": "string",
+          "description": "Self OpenAlex URI inside ids.openalex."
+        },
+        "orcid": {
+          "type": "string",
+          "description": "Canonical ORCID URL ('https://orcid.org/0000-0000-0000-000X') on an Author or Ids object. | TRAP: OpenAlex formats orcid as a full 'https://orcid.org/...' URL; strip the URL prefix when projecting to bare 19-char pulse:orcidIdentifier."
+        },
+        "pmcid": {
+          "type": "string",
+          "description": "PubMed Central URL ('https://www.ncbi.nlm.nih.gov/pmc/articles/PMC...') inside ids.pmcid."
+        },
+        "pmid": {
+          "type": "string",
+          "description": "PubMed URL ('https://pubmed.ncbi.nlm.nih.gov/...') inside ids.pmid."
+        },
+        "ror": {
+          "type": "string",
+          "description": "Canonical Research Organization Registry URL ('https://ror.org/02s376052') on an Institution, AssociatedInstitution, or Ids object."
+        },
+        "scopus": {
+          "type": "string",
+          "description": "Scopus Author ID URL inside Author ids.scopus."
+        },
+        "twitter": {
+          "type": "string",
+          "description": "Twitter/X profile URL or handle inside ids.twitter."
+        },
+        "wikidata": {
+          "type": "string",
+          "description": "Wikidata entity URL ('https://www.wikidata.org/wiki/Q...') on Concept, Institution, Publisher, Funder, or Ids."
+        },
+        "wikipedia": {
+          "type": "string",
+          "description": "English Wikipedia article URL inside ids.wikipedia."
+        }
+      },
+      "description": "Nested ids dictionary cross-walking an OpenAlex entity to external persistent identifiers (openalex, doi, mag, pmid, pmcid, orcid, scopus, ror, grid, wikidata, issn_l, issn, wikipedia, fatcat)."
+    },
+    "Institution": {
+      "type": "object",
+      "title": "OpenAlex Institution",
+      "additionalProperties": true,
+      "properties": {
+        "associated_institutions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssociatedInstitution"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AssociatedInstitution"
+              }
+            }
+          ],
+          "description": "Related institutions (parents, child units, hospitals, predecessors) on an Institution."
+        },
+        "cited_by_count": {
+          "type": "integer",
+          "description": "Total inbound citation count received by a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, or CountsByYear entry."
+        },
+        "country_code": {
+          "type": "string",
+          "description": "ISO 3166-1 alpha-2 country code of an Institution, Source, Funder, or Geo block (e.g. 'CH', 'US')."
+        },
+        "counts_by_year": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CountsByYear"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CountsByYear"
+              }
+            }
+          ],
+          "description": "Annual publication and citation count breakdown over the last decade."
+        },
+        "created_date": {
+          "type": "string",
+          "description": "ISO-8601 date ('YYYY-MM-DD') when OpenAlex first minted this entity record."
+        },
+        "display_name": {
+          "type": "string",
+          "description": "Human-readable display name of a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, Keyword, or SDG."
+        },
+        "display_name_acronyms": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Acronym strings recorded for an Institution or Source (e.g. 'EPFL')."
+        },
+        "display_name_alternatives": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Alternate name spellings or aliases recorded for an Author, Institution, Source, Publisher, or Funder."
+        },
+        "geo": {
+          "$ref": "#/$defs/Geo",
+          "description": "Nested Geo coordinates and city/region/country block on an Institution."
+        },
+        "homepage_url": {
+          "type": "string",
+          "description": "Official homepage URL of a Source, Institution, Publisher, or Funder."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical OpenAlex HTTPS entity URI (e.g. 'https://openalex.org/W2741809807', 'https://openalex.org/A5023888391', 'https://openalex.org/I5124864')."
+        },
+        "ids": {
+          "$ref": "#/$defs/Ids",
+          "description": "Nested Ids dictionary containing external persistent identifiers for the entity."
+        },
+        "image_thumbnail_url": {
+          "type": "string",
+          "description": "Thumbnail image URL of an Institution, Concept, Publisher, or Funder."
+        },
+        "image_url": {
+          "type": "string",
+          "description": "Logo or emblem image URL of an Institution, Concept, Publisher, or Funder."
+        },
+        "international": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Multilingual display_name and description map keyed by language code."
+        },
+        "lineage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "OpenAlex Institution or Publisher hierarchy URIs from self up to root parent organization."
+        },
+        "repositories": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Source"
+              }
+            }
+          ],
+          "description": "Repository Source summaries hosted by an Institution."
+        },
+        "roles": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Role"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Role"
+              }
+            }
+          ],
+          "description": "Cross-entity Role entries ({role, id, works_count}) linking an organization across Institution, Publisher, and Funder roles."
+        },
+        "ror": {
+          "type": "string",
+          "description": "Canonical Research Organization Registry URL ('https://ror.org/02s376052') on an Institution, AssociatedInstitution, or Ids object."
+        },
+        "summary_stats": {
+          "$ref": "#/$defs/SummaryStats",
+          "description": "Nested SummaryStats bibliometric indicators (2yr_mean_citedness, h_index, i10_index)."
+        },
+        "topics": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Topic"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Topic"
+              }
+            }
+          ],
+          "description": "Ranked OpenAlex Topic classifications assigned to a Work, Author, Source, or Institution."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "education",
+            "healthcare",
+            "company",
+            "archive",
+            "nonprofit",
+            "government",
+            "facility",
+            "funder",
+            "other"
+          ],
+          "description": "Entity type token: OpenAlex simplified work type on Work (e.g. 'article', 'book-chapter', 'dataset', 'preprint', 'dissertation'), venue type on Source ('journal', 'repository', 'conference'), or ROR-aligned category on Institution ('education', 'company', 'government', 'facility')."
+        },
+        "updated_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when OpenAlex most recently updated this entity record."
+        },
+        "works_api_url": {
+          "type": "string",
+          "description": "OpenAlex REST API URL listing Works matching this Author, Source, Institution, Concept, or Publisher."
+        },
+        "works_count": {
+          "type": "integer",
+          "description": "Total authored/hosted/affiliated/classified Works count on an Author, Source, Institution, Topic, Concept, Publisher, Funder, Role, or CountsByYear entry."
+        }
+      },
+      "description": "Research organization resource (I...) returned by GET /institutions/{id} and embedded on authorships and author affiliations, anchored to ROR where available."
+    },
+    "Keyword": {
+      "type": "object",
+      "title": "OpenAlex Keyword",
+      "additionalProperties": true,
+      "properties": {
+        "display_name": {
+          "type": "string",
+          "description": "Human-readable display name of a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, Keyword, or SDG."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical OpenAlex HTTPS entity URI (e.g. 'https://openalex.org/W2741809807', 'https://openalex.org/A5023888391', 'https://openalex.org/I5124864')."
+        },
+        "score": {
+          "type": "number",
+          "description": "Classifier confidence or relevance score (0.0-1.0) on embedded Topic, Concept, Keyword, or SustainableDevelopmentGoal objects."
+        }
+      },
+      "description": "Keyword descriptor returned by GET /keywords/{id} and embedded with relevance score in work.keywords[]."
+    },
+    "Location": {
+      "type": "object",
+      "title": "OpenAlex Location",
+      "additionalProperties": true,
+      "properties": {
+        "is_accepted": {
+          "type": "boolean",
+          "description": "Whether a Location represents a peer-reviewed accepted manuscript or later stage."
+        },
+        "is_oa": {
+          "type": "boolean",
+          "description": "Whether full text is freely readable without subscription/paywall (on OpenAccess, Location, or Source)."
+        },
+        "is_published": {
+          "type": "boolean",
+          "description": "Whether a Location represents the final published version of record."
+        },
+        "landing_page_url": {
+          "type": "string",
+          "description": "HTML landing-page URL of a Location manifestation."
+        },
+        "license": {
+          "type": "string",
+          "description": "Short license slug on a Location (e.g. 'cc-by', 'cc0', 'mit', or null)."
+        },
+        "license_id": {
+          "type": "string",
+          "description": "OpenAlex license entity URI ('https://openalex.org/licenses/cc-by') on a Location."
+        },
+        "pdf_url": {
+          "type": "string",
+          "description": "Direct PDF download URL of a Location manifestation when available."
+        },
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "Embedded hosting Source summary object inside a Location."
+        },
+        "version": {
+          "type": "string",
+          "description": "Publication stage on a Location ('publishedVersion', 'acceptedVersion', 'submittedVersion')."
+        }
+      },
+      "description": "Hosting manifestation object appearing in work.primary_location, work.best_oa_location, and work.locations[], recording landing page URL, direct PDF URL, hosting Source, license, version stage, and OA status."
+    },
+    "MeshTag": {
+      "type": "object",
+      "title": "OpenAlex MeSH Tag",
+      "additionalProperties": true,
+      "properties": {
+        "descriptor_name": {
+          "type": "string",
+          "description": "NLM MeSH descriptor preferred term."
+        },
+        "descriptor_ui": {
+          "type": "string",
+          "description": "NLM MeSH descriptor UI code (e.g. 'D001943')."
+        },
+        "is_major_topic": {
+          "type": "boolean",
+          "description": "Whether this MeSH descriptor is a major focus of the Work."
+        },
+        "qualifier_name": {
+          "type": "string",
+          "description": "NLM MeSH subheading qualifier name (nullable)."
+        },
+        "qualifier_ui": {
+          "type": "string",
+          "description": "NLM MeSH subheading qualifier UI code (nullable)."
+        }
+      },
+      "description": "PubMed Medical Subject Headings (MeSH) descriptor/qualifier entry in work.mesh[]."
+    },
+    "OpenAccess": {
+      "type": "object",
+      "title": "OpenAlex OpenAccess Summary",
+      "additionalProperties": true,
+      "properties": {
+        "any_repository_has_fulltext": {
+          "type": "boolean",
+          "description": "Whether at least one green-OA repository Location hosts full text for the Work."
+        },
+        "is_oa": {
+          "type": "boolean",
+          "description": "Whether full text is freely readable without subscription/paywall (on OpenAccess, Location, or Source)."
+        },
+        "oa_status": {
+          "type": "string",
+          "enum": [
+            "diamond",
+            "gold",
+            "green",
+            "hybrid",
+            "bronze",
+            "closed"
+          ],
+          "description": "Work open-access colour tier ('diamond', 'gold', 'green', 'hybrid', 'bronze', 'closed') on OpenAccess."
+        },
+        "oa_url": {
+          "type": "string",
+          "description": "Best open-access full-text or landing-page URL for the Work on OpenAccess."
+        }
+      },
+      "description": "Nested work.open_access block summarizing work-level open-access availability (is_oa, oa_status, oa_url, any_repository_has_fulltext)."
+    },
+    "Publisher": {
+      "type": "object",
+      "title": "OpenAlex Publisher",
+      "additionalProperties": true,
+      "properties": {
+        "cited_by_count": {
+          "type": "integer",
+          "description": "Total inbound citation count received by a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, or CountsByYear entry."
+        },
+        "country_codes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "ISO 3166-1 alpha-2 country codes array on a Publisher."
+        },
+        "counts_by_year": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CountsByYear"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CountsByYear"
+              }
+            }
+          ],
+          "description": "Annual publication and citation count breakdown over the last decade."
+        },
+        "created_date": {
+          "type": "string",
+          "description": "ISO-8601 date ('YYYY-MM-DD') when OpenAlex first minted this entity record."
+        },
+        "display_name": {
+          "type": "string",
+          "description": "Human-readable display name of a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, Keyword, or SDG."
+        },
+        "display_name_alternatives": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Alternate name spellings or aliases recorded for an Author, Institution, Source, Publisher, or Funder."
+        },
+        "hierarchy_level": {
+          "type": "integer",
+          "description": "Depth in corporate publisher hierarchy (0 = root parent)."
+        },
+        "homepage_url": {
+          "type": "string",
+          "description": "Official homepage URL of a Source, Institution, Publisher, or Funder."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical OpenAlex HTTPS entity URI (e.g. 'https://openalex.org/W2741809807', 'https://openalex.org/A5023888391', 'https://openalex.org/I5124864')."
+        },
+        "ids": {
+          "$ref": "#/$defs/Ids",
+          "description": "Nested Ids dictionary containing external persistent identifiers for the entity."
+        },
+        "image_thumbnail_url": {
+          "type": "string",
+          "description": "Thumbnail image URL of an Institution, Concept, Publisher, or Funder."
+        },
+        "image_url": {
+          "type": "string",
+          "description": "Logo or emblem image URL of an Institution, Concept, Publisher, or Funder."
+        },
+        "lineage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "OpenAlex Institution or Publisher hierarchy URIs from self up to root parent organization."
+        },
+        "parent_publisher": {
+          "$ref": "#/$defs/Publisher",
+          "description": "Parent Publisher summary object when a Publisher is a subsidiary imprint."
+        },
+        "roles": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Role"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Role"
+              }
+            }
+          ],
+          "description": "Cross-entity Role entries ({role, id, works_count}) linking an organization across Institution, Publisher, and Funder roles."
+        },
+        "summary_stats": {
+          "$ref": "#/$defs/SummaryStats",
+          "description": "Nested SummaryStats bibliometric indicators (2yr_mean_citedness, h_index, i10_index)."
+        },
+        "updated_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when OpenAlex most recently updated this entity record."
+        },
+        "works_count": {
+          "type": "integer",
+          "description": "Total authored/hosted/affiliated/classified Works count on an Author, Source, Institution, Topic, Concept, Publisher, Funder, Role, or CountsByYear entry."
+        }
+      },
+      "description": "Publishing organization resource (P...) returned by GET /publishers/{id}, with parent/child publisher lineage and linked ROR/Wikidata identifiers."
+    },
+    "Role": {
+      "type": "object",
+      "title": "OpenAlex Organization Role",
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Canonical OpenAlex HTTPS entity URI (e.g. 'https://openalex.org/W2741809807', 'https://openalex.org/A5023888391', 'https://openalex.org/I5124864')."
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "institution",
+            "publisher",
+            "funder"
+          ],
+          "description": "Role token ('institution', 'publisher', 'funder') inside roles[]."
+        },
+        "works_count": {
+          "type": "integer",
+          "description": "Total authored/hosted/affiliated/classified Works count on an Author, Source, Institution, Topic, Concept, Publisher, Funder, Role, or CountsByYear entry."
+        }
+      },
+      "description": "Cross-entity role entry in roles[] linking an Institution, Publisher, or Funder to its counterpart role ('institution', 'publisher', 'funder') and works_count."
+    },
+    "Source": {
+      "type": "object",
+      "title": "OpenAlex Source",
+      "additionalProperties": true,
+      "properties": {
+        "apc_usd": {
+          "type": "integer",
+          "description": "USD-converted list APC integer reported on an OpenAlex Source."
+        },
+        "cited_by_count": {
+          "type": "integer",
+          "description": "Total inbound citation count received by a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, or CountsByYear entry."
+        },
+        "country_code": {
+          "type": "string",
+          "description": "ISO 3166-1 alpha-2 country code of an Institution, Source, Funder, or Geo block (e.g. 'CH', 'US')."
+        },
+        "counts_by_year": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CountsByYear"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CountsByYear"
+              }
+            }
+          ],
+          "description": "Annual publication and citation count breakdown over the last decade."
+        },
+        "created_date": {
+          "type": "string",
+          "description": "ISO-8601 date ('YYYY-MM-DD') when OpenAlex first minted this entity record."
+        },
+        "display_name": {
+          "type": "string",
+          "description": "Human-readable display name of a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, Keyword, or SDG."
+        },
+        "display_name_alternatives": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Alternate name spellings or aliases recorded for an Author, Institution, Source, Publisher, or Funder."
+        },
+        "homepage_url": {
+          "type": "string",
+          "description": "Official homepage URL of a Source, Institution, Publisher, or Funder."
+        },
+        "host_organization": {
+          "type": "string",
+          "description": "OpenAlex Publisher or Institution URI ('https://openalex.org/P...' or 'I...') operating a Source."
+        },
+        "host_organization_lineage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Ancestor Publisher/Institution OpenAlex URIs for a Source's host organization."
+        },
+        "host_organization_name": {
+          "type": "string",
+          "description": "Display name of the Publisher or Institution operating a Source."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical OpenAlex HTTPS entity URI (e.g. 'https://openalex.org/W2741809807', 'https://openalex.org/A5023888391', 'https://openalex.org/I5124864')."
+        },
+        "ids": {
+          "$ref": "#/$defs/Ids",
+          "description": "Nested Ids dictionary containing external persistent identifiers for the entity."
+        },
+        "is_core": {
+          "type": "boolean",
+          "description": "Whether the Source meets CWTS Leiden Ranking core-journal criteria."
+        },
+        "is_in_doaj": {
+          "type": "boolean",
+          "description": "Whether the Source is indexed in the Directory of Open Access Journals (DOAJ)."
+        },
+        "is_oa": {
+          "type": "boolean",
+          "description": "Whether full text is freely readable without subscription/paywall (on OpenAccess, Location, or Source)."
+        },
+        "issn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "All ISSNs ('XXXX-XXXX') registered for a Source or inside Source.ids."
+        },
+        "issn_l": {
+          "type": "string",
+          "description": "Linking ISSN (ISSN-L, 'XXXX-XXXX') grouping print and electronic editions of a Source."
+        },
+        "summary_stats": {
+          "$ref": "#/$defs/SummaryStats",
+          "description": "Nested SummaryStats bibliometric indicators (2yr_mean_citedness, h_index, i10_index)."
+        },
+        "topics": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Topic"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Topic"
+              }
+            }
+          ],
+          "description": "Ranked OpenAlex Topic classifications assigned to a Work, Author, Source, or Institution."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "journal",
+            "repository",
+            "conference",
+            "ebook platform",
+            "book series",
+            "metadata"
+          ],
+          "description": "Entity type token: OpenAlex simplified work type on Work (e.g. 'article', 'book-chapter', 'dataset', 'preprint', 'dissertation'), venue type on Source ('journal', 'repository', 'conference'), or ROR-aligned category on Institution ('education', 'company', 'government', 'facility')."
+        },
+        "updated_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when OpenAlex most recently updated this entity record."
+        },
+        "works_api_url": {
+          "type": "string",
+          "description": "OpenAlex REST API URL listing Works matching this Author, Source, Institution, Concept, or Publisher."
+        },
+        "works_count": {
+          "type": "integer",
+          "description": "Total authored/hosted/affiliated/classified Works count on an Author, Source, Institution, Topic, Concept, Publisher, Funder, Role, or CountsByYear entry."
+        }
+      },
+      "description": "Hosting venue resource (S...) returned by GET /sources/{id} and embedded in Location.source: journals, institutional/subject repositories, conferences, ebook platforms, and book series."
+    },
+    "SummaryStats": {
+      "type": "object",
+      "title": "OpenAlex Summary Stats",
+      "additionalProperties": true,
+      "properties": {
+        "2yr_mean_citedness": {
+          "type": "number",
+          "description": "Two-year mean citedness (journal impact factor analogue) on SummaryStats."
+        },
+        "h_index": {
+          "type": "integer",
+          "description": "Hirsch h-index reported on SummaryStats."
+        },
+        "i10_index": {
+          "type": "integer",
+          "description": "Count of works with at least 10 citations on SummaryStats."
+        },
+        "oa_percent": {
+          "type": "number",
+          "description": "Percentage (0-100) of open-access works on SummaryStats."
+        }
+      },
+      "description": "Nested summary_stats impact metrics object (2yr_mean_citedness, h_index, i10_index, oa_percent) returned on Author, Source, Institution, Publisher, and Funder resources."
+    },
+    "SustainableDevelopmentGoal": {
+      "type": "object",
+      "title": "OpenAlex Sustainable Development Goal",
+      "additionalProperties": true,
+      "properties": {
+        "display_name": {
+          "type": "string",
+          "description": "Human-readable display name of a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, Keyword, or SDG."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical OpenAlex HTTPS entity URI (e.g. 'https://openalex.org/W2741809807', 'https://openalex.org/A5023888391', 'https://openalex.org/I5124864')."
+        },
+        "score": {
+          "type": "number",
+          "description": "Classifier confidence or relevance score (0.0-1.0) on embedded Topic, Concept, Keyword, or SustainableDevelopmentGoal objects."
+        }
+      },
+      "description": "UN Sustainable Development Goal classification entry in work.sustainable_development_goals[] with confidence score."
+    },
+    "Topic": {
+      "type": "object",
+      "title": "OpenAlex Topic",
+      "additionalProperties": true,
+      "properties": {
+        "cited_by_count": {
+          "type": "integer",
+          "description": "Total inbound citation count received by a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, or CountsByYear entry."
+        },
+        "created_date": {
+          "type": "string",
+          "description": "ISO-8601 date ('YYYY-MM-DD') when OpenAlex first minted this entity record."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short summary description on a Topic, Concept, or Funder."
+        },
+        "display_name": {
+          "type": "string",
+          "description": "Human-readable display name of a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, Keyword, or SDG."
+        },
+        "domain": {
+          "$ref": "#/$defs/TopicHierarchyNode",
+          "description": "Top-level domain node (1 of 4 domains) of a Topic."
+        },
+        "field": {
+          "$ref": "#/$defs/TopicHierarchyNode",
+          "description": "Academic field node (1 of 26 fields) of a Topic."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical OpenAlex HTTPS entity URI (e.g. 'https://openalex.org/W2741809807', 'https://openalex.org/A5023888391', 'https://openalex.org/I5124864')."
+        },
+        "ids": {
+          "$ref": "#/$defs/Ids",
+          "description": "Nested Ids dictionary containing external persistent identifiers for the entity."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Extracted Keyword descriptors ({id, display_name, score}) on a Work or keyword strings on a Topic."
+        },
+        "score": {
+          "type": "number",
+          "description": "Classifier confidence or relevance score (0.0-1.0) on embedded Topic, Concept, Keyword, or SustainableDevelopmentGoal objects."
+        },
+        "siblings": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TopicHierarchyNode"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TopicHierarchyNode"
+              }
+            }
+          ],
+          "description": "Sibling Topic summaries sharing the same subfield."
+        },
+        "subfield": {
+          "$ref": "#/$defs/TopicHierarchyNode",
+          "description": "Academic subfield node (1 of 252 subfields) of a Topic."
+        },
+        "updated_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when OpenAlex most recently updated this entity record."
+        },
+        "works_count": {
+          "type": "integer",
+          "description": "Total authored/hosted/affiliated/classified Works count on an Author, Source, Institution, Topic, Concept, Publisher, Funder, Role, or CountsByYear entry."
+        }
+      },
+      "description": "Fine-grained 4-level subject classification node (T...) returned by GET /topics/{id} and attached to works via primary_topic and topics[] (domain -> field -> subfield -> topic)."
+    },
+    "TopicHierarchyNode": {
+      "type": "object",
+      "title": "OpenAlex Topic Hierarchy Node",
+      "additionalProperties": true,
+      "properties": {
+        "display_name": {
+          "type": "string",
+          "description": "Human-readable display name of a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, Keyword, or SDG."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical OpenAlex HTTPS entity URI (e.g. 'https://openalex.org/W2741809807', 'https://openalex.org/A5023888391', 'https://openalex.org/I5124864')."
+        }
+      },
+      "description": "Embedded {id, display_name} descriptor representing a domain, field, or subfield parent tier on an OpenAlex Topic."
+    },
+    "Work": {
+      "type": "object",
+      "title": "OpenAlex Work",
+      "additionalProperties": true,
+      "properties": {
+        "abstract_inverted_index": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Inverted-index JSON map {token: [word_positions...]} encoding the Work's abstract due to publisher redistribution terms."
+        },
+        "apc_list": {
+          "$ref": "#/$defs/APC",
+          "description": "Publisher list-price Article Processing Charge (APC) object on a Work or list prices on a Source."
+        },
+        "apc_paid": {
+          "$ref": "#/$defs/APC",
+          "description": "Actual paid or estimated Article Processing Charge (APC) object for an open-access Work."
+        },
+        "authorships": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Authorship"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Authorship"
+              }
+            }
+          ],
+          "description": "Ordered list of Authorship entries linking the Work to its authors and their institutional affiliations."
+        },
+        "best_oa_location": {
+          "$ref": "#/$defs/Location",
+          "description": "Highest-ranked open-access Location object available for the Work (preferring published version over accepted/submitted)."
+        },
+        "biblio": {
+          "$ref": "#/$defs/Biblio",
+          "description": "Nested Biblio pagination object (volume, issue, first_page, last_page) on a Work."
+        },
+        "citation_normalized_percentile": {
+          "$ref": "#/$defs/CitationNormalizedPercentile",
+          "description": "Nested CitationNormalizedPercentile object on a Work."
+        },
+        "cited_by_api_url": {
+          "type": "string",
+          "description": "OpenAlex REST API URL listing Works citing this Work."
+        },
+        "cited_by_count": {
+          "type": "integer",
+          "description": "Total inbound citation count received by a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, or CountsByYear entry."
+        },
+        "concepts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Concept"
+              }
+            }
+          ],
+          "description": "Legacy Wikidata-backed Concept tags ({id, wikidata, display_name, level, score}) attached to a Work."
+        },
+        "corresponding_author_ids": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "OpenAlex Author URIs designated as corresponding authors of the Work."
+        },
+        "corresponding_institution_ids": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "OpenAlex Institution URIs affiliated with the corresponding authors of the Work."
+        },
+        "countries_distinct_count": {
+          "type": "integer",
+          "description": "Count of distinct author-affiliation countries on the Work."
+        },
+        "counts_by_year": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CountsByYear"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CountsByYear"
+              }
+            }
+          ],
+          "description": "Annual publication and citation count breakdown over the last decade."
+        },
+        "created_date": {
+          "type": "string",
+          "description": "ISO-8601 date ('YYYY-MM-DD') when OpenAlex first minted this entity record."
+        },
+        "datasets": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "OpenAlex Work URIs of datasets linked to or deposited alongside the Work."
+        },
+        "display_name": {
+          "type": "string",
+          "description": "Human-readable display name of a Work, Author, Source, Institution, Topic, Concept, Publisher, Funder, Keyword, or SDG."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Canonical DOI URL of a Work ('https://doi.org/10.xxxx/...') when registered, else null. | TRAP: OpenAlex returns doi with the 'https://doi.org/' prefix rather than a bare '10.xxxx/...' string; strip 'https://doi.org/' when projecting to pulse:doi."
+        },
+        "fulltext_origin": {
+          "type": "string",
+          "description": "Source pipeline from which OpenAlex obtained full text ('pdf' or 'ngrams')."
+        },
+        "fwci": {
+          "type": "number",
+          "description": "Field-Weighted Citation Impact of the Work (ratio of received citations to expected citations for same year, type, and subfield)."
+        },
+        "grants": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Grant"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Grant"
+              }
+            }
+          ],
+          "description": "Funding Grant entries ({funder, funder_display_name, award_id}) acknowledged by the Work."
+        },
+        "has_fulltext": {
+          "type": "boolean",
+          "description": "Whether OpenAlex indexes searchable full text for this Work (searchable via fulltext.search)."
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical OpenAlex HTTPS entity URI (e.g. 'https://openalex.org/W2741809807', 'https://openalex.org/A5023888391', 'https://openalex.org/I5124864')."
+        },
+        "ids": {
+          "$ref": "#/$defs/Ids",
+          "description": "Nested Ids dictionary containing external persistent identifiers for the entity."
+        },
+        "indexed_in": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Upstream registries from which the Work was indexed ('arxiv', 'crossref', 'datacite', 'doaj', 'pubmed')."
+        },
+        "institutions_distinct_count": {
+          "type": "integer",
+          "description": "Count of distinct author-affiliation institutions on the Work."
+        },
+        "is_paratext": {
+          "type": "boolean",
+          "description": "Whether the Work represents journal front/back matter, table of contents, or issue cover rather than a scholarly article."
+        },
+        "is_retracted": {
+          "type": "boolean",
+          "description": "Whether the Work has been formally retracted."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Keyword"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Keyword"
+              }
+            }
+          ],
+          "description": "Extracted Keyword descriptors ({id, display_name, score}) on a Work or keyword strings on a Topic."
+        },
+        "language": {
+          "type": "string",
+          "description": "ISO 639-1 two-letter language code detected for the Work (e.g. 'en', 'fr')."
+        },
+        "locations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Location"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Location"
+              }
+            }
+          ],
+          "description": "All known hosting Location manifestations (publisher landing pages, preprints, institutional repositories) of the Work."
+        },
+        "locations_count": {
+          "type": "integer",
+          "description": "Total number of hosting Location entries on the Work."
+        },
+        "mesh": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeshTag"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/MeshTag"
+              }
+            }
+          ],
+          "description": "PubMed MeSH heading descriptors attached to biomedical Works."
+        },
+        "ngrams_url": {
+          "type": "string",
+          "description": "OpenAlex REST API URL returning full-text n-grams for a Work."
+        },
+        "open_access": {
+          "$ref": "#/$defs/OpenAccess",
+          "description": "Nested OpenAccess summary object on the Work."
+        },
+        "primary_location": {
+          "$ref": "#/$defs/Location",
+          "description": "Canonical primary hosting Location object of the Work (typically publisher version of record)."
+        },
+        "primary_topic": {
+          "$ref": "#/$defs/Topic",
+          "description": "Top-ranked OpenAlex Topic classification object assigned to the Work."
+        },
+        "publication_date": {
+          "type": "string",
+          "description": "ISO-8601 publication date ('YYYY-MM-DD') of the Work."
+        },
+        "publication_year": {
+          "type": "integer",
+          "description": "Four-digit calendar year in which the Work was published."
+        },
+        "referenced_works": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Outgoing citation list of OpenAlex Work URIs ('https://openalex.org/W...') cited in this Work's bibliography."
+        },
+        "referenced_works_count": {
+          "type": "integer",
+          "description": "Count of outgoing cited OpenAlex Works in referenced_works."
+        },
+        "related_works": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Conceptually related OpenAlex Work URIs computed from shared concept/topic profiles."
+        },
+        "sustainable_development_goals": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SustainableDevelopmentGoal"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SustainableDevelopmentGoal"
+              }
+            }
+          ],
+          "description": "UN Sustainable Development Goal tags ({id, display_name, score}) classified on the Work."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary title of an OpenAlex Work."
+        },
+        "topics": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Topic"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Topic"
+              }
+            }
+          ],
+          "description": "Ranked OpenAlex Topic classifications assigned to a Work, Author, Source, or Institution."
+        },
+        "type": {
+          "type": "string",
+          "description": "Entity type token: OpenAlex simplified work type on Work (e.g. 'article', 'book-chapter', 'dataset', 'preprint', 'dissertation'), venue type on Source ('journal', 'repository', 'conference'), or ROR-aligned category on Institution ('education', 'company', 'government', 'facility')."
+        },
+        "type_crossref": {
+          "type": "string",
+          "description": "Legacy Crossref work-type string preserved on an OpenAlex Work (e.g. 'journal-article', 'proceedings-article', 'posted-content')."
+        },
+        "updated_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when OpenAlex most recently updated this entity record."
+        },
+        "versions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "OpenAlex Work URIs representing related versions (preprints, published versions) of the Work."
+        }
+      },
+      "description": "Scholarly output resource (W...) returned by GET /works/{id} and OpenAlex snapshot JSONL/Parquet dumps: articles, preprints, datasets, books, chapters, dissertations, reports, peer reviews, and grants."
+    }
+  }
+}

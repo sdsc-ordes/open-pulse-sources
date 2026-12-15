@@ -1,0 +1,1096 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/ethz-research-collection/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - ETH Research Collection",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/ethz-research-collection#.",
+  "x-platform": "ethz-research-collection",
+  "x-ontology-prefix": "ethzResearchCollection",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/ethz-research-collection#",
+  "$defs": {
+    "AvailabilityEnumeration": {
+      "type": "string",
+      "title": "ETH Research Collection Availability Enumeration",
+      "description": "Access availability values emitted on ETH Research Collection items (availability / rights).",
+      "enum": [
+        "Closed access",
+        "ETHZ users",
+        "Embargoed",
+        "Metadata only",
+        "Open access",
+        "Restricted"
+      ]
+    },
+    "BundleTypeEnumeration": {
+      "type": "string",
+      "title": "ETH DSpace Bundle Type Enumeration",
+      "description": "Standard DSpace 7.6 bitstream bundle names in ETH Research Collection.",
+      "enum": [
+        "LICENSE",
+        "ORIGINAL",
+        "TEXT",
+        "THUMBNAIL"
+      ]
+    },
+    "ResourceTypeEnumeration": {
+      "type": "string",
+      "title": "ETH Research Collection Resource Type Enumeration",
+      "description": "Resource and publication type values (dc.type / resource_type / publicationType) in ETH Research Collection.",
+      "enum": [
+        "Book Chapter",
+        "Conference Paper",
+        "Dataset",
+        "Doctoral Thesis",
+        "Journal Article",
+        "Master Thesis",
+        "Monograph",
+        "Other Publication",
+        "Presentation",
+        "Report",
+        "Review Article",
+        "Software",
+        "Working Paper"
+      ]
+    },
+    "BookChapter": {
+      "type": "object",
+      "title": "ETH Book Chapter",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Edited volume book chapter in ETH Research Collection."
+    },
+    "ConferencePaper": {
+      "type": "object",
+      "title": "ETH Conference Paper",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Conference proceedings paper in ETH Research Collection."
+    },
+    "Dataset": {
+      "type": "object",
+      "title": "ETH Dataset",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Deposited dataset under ETH ResearchData."
+    },
+    "DoctoralThesis": {
+      "type": "object",
+      "title": "ETH Doctoral Thesis",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "ETH Zurich doctoral dissertation."
+    },
+    "Entity": {
+      "type": "object",
+      "title": "ETH DSpace Related Entity",
+      "additionalProperties": true,
+      "properties": {
+        "entity": {
+          "type": "string",
+          "description": "Canonical entity IRI in ethz-research-collection/schema.json ($defs.persons, units, journals, grants, files)."
+        },
+        "uuid": {
+          "type": "string",
+          "description": "DSpace 7.6 UUIDv4 identifier of the ETH Research Collection item, person, org unit, or bitstream."
+        }
+      },
+      "description": "Target DSpace entity node referenced in the ETH Research Collection entity-relationship graph by UUID."
+    },
+    "File": {
+      "type": "object",
+      "title": "ETH Research Collection File (Bitstream)",
+      "additionalProperties": true,
+      "properties": {
+        "bundle": {
+          "type": "string",
+          "description": "DSpace bundle name containing the File bitstream (e.g. 'ORIGINAL', 'TEXT', 'LICENSE')."
+        },
+        "checksum": {
+          "type": "string",
+          "description": "Hex digest checksum (typically MD5) of a deposited File bitstream."
+        },
+        "checksumAlgorithm": {
+          "type": "string",
+          "description": "Hash algorithm name (e.g. 'MD5') from rete/ethz#checksumAlgorithm."
+        },
+        "checksum_algorithm": {
+          "type": "string",
+          "description": "Verbatim ethz-research-collection/schema.json ($defs.files.checksum_algorithm) hash algorithm name."
+        },
+        "downloadURL": {
+          "type": "string",
+          "format": "uri",
+          "description": "Direct bitstream download URL from rete/ethz#downloadURL."
+        },
+        "download_url": {
+          "type": "string",
+          "description": "Direct download URL of a deposited File bitstream in ethz-research-collection/schema.json."
+        },
+        "entity": {
+          "type": "string",
+          "description": "Canonical entity IRI in ethz-research-collection/schema.json ($defs.persons, units, journals, grants, files)."
+        },
+        "mime": {
+          "type": "string",
+          "description": "Verbatim ethz-research-collection/schema.json ($defs.files.mime) MIME media type."
+        },
+        "mime_type": {
+          "type": "string",
+          "description": "IANA MIME media type of a deposited File bitstream (e.g. 'application/pdf', 'application/zip')."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of a Person, OrgUnit, Grant, File bitstream, or DSpace Item."
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "description": "File size in bytes from rete/ethz#sizeBytes."
+        },
+        "size_bytes": {
+          "type": "integer",
+          "description": "Size of a deposited File bitstream in bytes (string in Parquet schema.json, integer in REST/RDF)."
+        },
+        "uuid": {
+          "type": "string",
+          "description": "DSpace 7.6 UUIDv4 identifier of the ETH Research Collection item, person, org unit, or bitstream."
+        }
+      },
+      "description": "Deposited bitstream manifest entry in the ORIGINAL DSpace bundle (filename, MIME type, size in bytes, MD5 checksum, download URL)."
+    },
+    "Grant": {
+      "type": "object",
+      "title": "ETH Research Collection Grant",
+      "additionalProperties": true,
+      "properties": {
+        "entity": {
+          "type": "string",
+          "description": "Canonical entity IRI in ethz-research-collection/schema.json ($defs.persons, units, journals, grants, files)."
+        },
+        "funder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Funding organization name or linked Funder resource."
+        },
+        "funding_grant_id": {
+          "type": "string",
+          "description": "Grant or award identifier funding the deposited work (e.g. SNSF or Horizon Europe grant number)."
+        },
+        "identifier": {
+          "type": "string",
+          "description": "Verbatim grant identifier in ethz-research-collection/schema.json ($defs.grants.identifier)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of a Person, OrgUnit, Grant, File bitstream, or DSpace Item."
+        },
+        "program": {
+          "type": "string",
+          "description": "Funding programme name in ethz-research-collection/schema.json ($defs.grants.program)."
+        }
+      },
+      "description": "Research grant or funding award acknowledged on an ETH Research Collection item."
+    },
+    "Item": {
+      "type": "object",
+      "title": "ETH Research Collection Item",
+      "additionalProperties": true,
+      "properties": {
+        "abstract": {
+          "type": "string",
+          "description": "Abstract or summary of the work from dc.description.abstract."
+        },
+        "affiliation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OrgUnit"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/OrgUnit"
+              }
+            }
+          ],
+          "description": "Affiliated ETH OrgUnit linked to an ETH Item."
+        },
+        "arxiv": {
+          "type": "string",
+          "description": "arXiv preprint identifier linked to the ETH deposit."
+        },
+        "authors": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Ordered author names (dc.contributor.author, typically 'Last, First') or author IRIs in schema.json works.authors. | TRAP: In ETH Research Collection DSpace 7.6 JSON, dc.contributor.author[*].authority holds virtual slot markers ('virtual::N') rather than person UUIDs; real person UUIDs live in relation.isAuthorOfPublication[*].value."
+        },
+        "availability": {
+          "type": "string",
+          "description": "Verbatim ethz-research-collection/schema.json ($defs.works.availability) access status."
+        },
+        "cites": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Entity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Entity"
+              }
+            }
+          ],
+          "description": "Indicates that this Item cites the target Entity."
+        },
+        "creator": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Person"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Person"
+              }
+            }
+          ],
+          "description": "Author Person linked to an ETH Item."
+        },
+        "date_issued": {
+          "type": "string",
+          "description": "Publication issue date from dc.date.issued (YYYY-MM-DD, YYYY-MM, or YYYY)."
+        },
+        "ddc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Dewey Decimal Classification code on an ETH Research Collection work."
+        },
+        "discoverable": {
+          "type": "boolean",
+          "description": "Whether the DSpace 7.6 item is publicly discoverable."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Digital Object Identifier (bare lowercased DOI string, e.g. '10.3929/ethz-b-...')."
+        },
+        "editor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Person"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Person"
+              }
+            }
+          ],
+          "description": "Editor Person linked to an ETH Item."
+        },
+        "entityType": {
+          "type": "string",
+          "description": "DSpace-CRIS entityType discriminator ('Publication', 'ResearchData', 'Person', 'OrgUnit', 'Journal')."
+        },
+        "ethz_leitzahl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "5-digit ETH Zurich Leitzahl organizational unit code identifying the affiliated department, institute, or chair."
+        },
+        "files": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/File"
+              }
+            }
+          ],
+          "description": "Attached File bitstream manifest entries for an Item."
+        },
+        "funder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Funding organization name or linked Funder resource."
+        },
+        "funding": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Grant"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Grant"
+              }
+            }
+          ],
+          "description": "Grant funding an ETH Item."
+        },
+        "funding_grant_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Grant or award identifier funding the deposited work (e.g. SNSF or Horizon Europe grant number)."
+        },
+        "handle": {
+          "type": "string",
+          "description": "Persistent Handle.Net identifier (e.g. '20.500.11850/123456') in ETH Research Collection."
+        },
+        "handle_uri": {
+          "type": "string",
+          "description": "Full Handle URI from dc.identifier.uri (https://hdl.handle.net/20.500.11850/...)."
+        },
+        "hasFile": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/File"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/File"
+              }
+            }
+          ],
+          "description": "Links an ETH Item to a deposited File bitstream."
+        },
+        "hasPart": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Entity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Entity"
+              }
+            }
+          ],
+          "description": "Indicates that this Item includes the target Entity as a part."
+        },
+        "id": {
+          "type": "string",
+          "description": "DSpace 7.6 REST item identifier string."
+        },
+        "inArchive": {
+          "type": "boolean",
+          "description": "Whether the DSpace 7.6 item is archived."
+        },
+        "isCitedBy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Entity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Entity"
+              }
+            }
+          ],
+          "description": "Indicates that this Item is cited by the target Entity."
+        },
+        "isNewVersionOf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Entity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Entity"
+              }
+            }
+          ],
+          "description": "Indicates that this Item is a newer version of the target Entity."
+        },
+        "isPartOf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Entity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Entity"
+              }
+            }
+          ],
+          "description": "Indicates that this Item is part of the target Entity."
+        },
+        "isPreviousVersionOf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Entity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Entity"
+              }
+            }
+          ],
+          "description": "Indicates that this Item is an older version of the target Entity."
+        },
+        "isReferencedBy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Entity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Entity"
+              }
+            }
+          ],
+          "description": "Indicates that this Item is referenced by the target Entity."
+        },
+        "isSupplementTo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Entity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Entity"
+              }
+            }
+          ],
+          "description": "Indicates that this Item (e.g. ResearchData) supplements the target publication Entity."
+        },
+        "isSupplementedBy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Entity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Entity"
+              }
+            }
+          ],
+          "description": "Indicates that this Item is supplemented by the target dataset/code Entity."
+        },
+        "isbn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Book or proceedings ISBN from dc.identifier.isbn."
+        },
+        "issn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Journal ISSN from dc.identifier.issn."
+        },
+        "issued": {
+          "type": "string",
+          "description": "Verbatim ethz-research-collection/schema.json ($defs.works.issued) publication date."
+        },
+        "jel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Journal of Economic Literature (JEL) classification code."
+        },
+        "journal": {
+          "type": "string",
+          "description": "Journal title (ethz.journal.title / dc.relation.journal) or linked Journal entity."
+        },
+        "journal_abbreviated": {
+          "type": "string",
+          "description": "Abbreviated journal title from ethz.journal.abbreviated."
+        },
+        "journal_issue": {
+          "type": "string",
+          "description": "Journal issue number from ethz.journal.issue."
+        },
+        "journal_volume": {
+          "type": "string",
+          "description": "Journal volume number from ethz.journal.volume."
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Author keywords from dc.subject."
+        },
+        "lab": {
+          "type": "string",
+          "description": "Affiliated laboratory or department name from cris.virtual.department."
+        },
+        "language": {
+          "type": "string",
+          "description": "ISO 639 language code of the work (dc.language.iso) or MetadataValue language tag."
+        },
+        "lastModified": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when the DSpace 7.6 item was last modified."
+        },
+        "license": {
+          "type": "string",
+          "description": "Verbatim ethz-research-collection/schema.json ($defs.works.license) license string or URI."
+        },
+        "license_uri": {
+          "type": "string",
+          "description": "SPDX or Creative Commons license URI governing the deposited work or dataset."
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "DSpace 7.6 dotted metadata field map on REST item payloads."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of a Person, OrgUnit, Grant, File bitstream, or DSpace Item."
+        },
+        "nebis": {
+          "type": "string",
+          "description": "NEBIS Swiss library network catalog identifier."
+        },
+        "orcid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Author ORCID iD (0000-0000-0000-000X) on Person or Item author metadata."
+        },
+        "org_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Affiliated ETH Zurich organizational unit name or Leitzahl descriptor."
+        },
+        "pages_start": {
+          "type": "string",
+          "description": "Starting page number from ethz.pages.start."
+        },
+        "pmid": {
+          "type": "string",
+          "description": "PubMed identifier (PMID) linked to the ETH deposit."
+        },
+        "publicationType": {
+          "type": "string",
+          "description": "Publication type literal from rete/ethz#publicationType."
+        },
+        "publication_date": {
+          "type": "string",
+          "description": "Publication issue date extracted from dc.date.issued."
+        },
+        "publication_type": {
+          "type": "string",
+          "description": "Publication type from dc.type in ETH Research Collection."
+        },
+        "publication_year": {
+          "type": "integer",
+          "description": "Four-digit publication year of the deposited work."
+        },
+        "publisher": {
+          "type": "string",
+          "description": "Publisher name from dc.publisher."
+        },
+        "references": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Entity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Entity"
+              }
+            }
+          ],
+          "description": "Indicates that this Item references the target Entity."
+        },
+        "relatedEntity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Entity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Entity"
+              }
+            }
+          ],
+          "description": "Generic DSpace entity-relationship link from an Item to a target Entity UUID."
+        },
+        "relations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Entity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Entity"
+              }
+            }
+          ],
+          "description": "Related entity references or relation URIs attached to an ETH Research Collection item."
+        },
+        "research_collection_url": {
+          "type": "string",
+          "description": "Canonical ETH Research Collection entity landing page URL (https://www.research-collection.ethz.ch/entities/{kind}/{uuid})."
+        },
+        "resource_type": {
+          "type": "string",
+          "description": "Resource or publication type label from dc.type (e.g. 'Journal Article', 'Dataset', 'Doctoral Thesis')."
+        },
+        "rights": {
+          "type": "string",
+          "description": "Access rights / availability statement on the item (e.g. 'Open access', 'Embargoed', 'ETHZ users', 'Metadata only', 'Closed access')."
+        },
+        "scopus": {
+          "type": "string",
+          "description": "Scopus EID / identifier (ethz.identifier.scopus)."
+        },
+        "scopus_id": {
+          "type": "string",
+          "description": "Scopus identifier from ethz.identifier.scopus (on works) or person.identifier.scopus-author-id (on persons)."
+        },
+        "subjects": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Subject classifications and keywords from dc.subject."
+        },
+        "supervisor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Person"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Person"
+              }
+            }
+          ],
+          "description": "Thesis supervisor Person linked to an ETH Item."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the ETH Research Collection work or journal (dc.title / ethz.journal.title)."
+        },
+        "type": {
+          "type": "string",
+          "description": "Verbatim ethz-research-collection/schema.json ($defs.works.type) or DSpace HAL resource type."
+        },
+        "uuid": {
+          "type": "string",
+          "description": "DSpace 7.6 UUIDv4 identifier of the ETH Research Collection item, person, org unit, or bitstream."
+        },
+        "withdrawn": {
+          "type": "boolean",
+          "description": "Whether the DSpace 7.6 item has been withdrawn."
+        },
+        "work": {
+          "type": "string",
+          "description": "Canonical work IRI in ethz-research-collection/schema.json ($defs.works.work: https://doi.org/{doi} or https://hdl.handle.net/{handle})."
+        },
+        "wos": {
+          "type": "string",
+          "description": "Web of Science accession number (ethz.identifier.wos)."
+        },
+        "wos_id": {
+          "type": "string",
+          "description": "Web of Science identifier extracted from ethz.identifier.wos."
+        },
+        "year": {
+          "type": "integer",
+          "description": "Four-digit publication year parsed from dc.date.issued."
+        }
+      },
+      "description": "Any deposited item in ETH Zurich's Research Collection (DSpace 7.6 REST & OAI-PMH xoai)."
+    },
+    "Journal": {
+      "type": "object",
+      "title": "ETH Research Collection Journal",
+      "additionalProperties": true,
+      "properties": {
+        "entity": {
+          "type": "string",
+          "description": "Canonical entity IRI in ethz-research-collection/schema.json ($defs.persons, units, journals, grants, files)."
+        },
+        "issn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Journal ISSN from dc.identifier.issn."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the ETH Research Collection work or journal (dc.title / ethz.journal.title)."
+        },
+        "uuid": {
+          "type": "string",
+          "description": "DSpace 7.6 UUIDv4 identifier of the ETH Research Collection item, person, org unit, or bitstream."
+        }
+      },
+      "description": "Journal or serial container in ETH Research Collection, identified by ISSN where available."
+    },
+    "JournalArticle": {
+      "type": "object",
+      "title": "ETH Journal Article",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Peer-reviewed journal article in ETH Research Collection."
+    },
+    "MasterThesis": {
+      "type": "object",
+      "title": "ETH Master Thesis",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "ETH Zurich master's thesis."
+    },
+    "MetadataValue": {
+      "type": "object",
+      "title": "ETH DSpace Metadata Value Entry",
+      "additionalProperties": true,
+      "properties": {
+        "authority": {
+          "type": "string",
+          "description": "Authority key or target UUID inside a DSpace MetadataValue entry."
+        },
+        "confidence": {
+          "type": "integer",
+          "description": "Authority confidence integer inside a DSpace MetadataValue entry."
+        },
+        "language": {
+          "type": "string",
+          "description": "ISO 639 language code of the work (dc.language.iso) or MetadataValue language tag."
+        },
+        "place": {
+          "type": "integer",
+          "description": "Zero-based ordering index inside a DSpace MetadataValue entry."
+        },
+        "value": {
+          "type": "string",
+          "description": "Literal string value inside a DSpace MetadataValue entry."
+        }
+      },
+      "description": "Element of an ETH Research Collection DSpace 7.6 metadata.<field>[] array carrying value, language, authority, confidence, and place."
+    },
+    "Monograph": {
+      "type": "object",
+      "title": "ETH Monograph",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Authored book or monograph in ETH Research Collection."
+    },
+    "OrgUnit": {
+      "type": "object",
+      "title": "ETH Organisational Unit (Leitzahl)",
+      "additionalProperties": true,
+      "properties": {
+        "acronym": {
+          "type": "string",
+          "description": "Organizational unit acronym from organization.identifier.acronym."
+        },
+        "aliases": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Alternative unit names from organization.alternateName."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of an ETH OrgUnit or item from dc.description."
+        },
+        "entity": {
+          "type": "string",
+          "description": "Canonical entity IRI in ethz-research-collection/schema.json ($defs.persons, units, journals, grants, files)."
+        },
+        "ethz_leitzahl": {
+          "type": "string",
+          "description": "5-digit ETH Zurich Leitzahl organizational unit code identifying the affiliated department, institute, or chair."
+        },
+        "leitzahlCode": {
+          "type": "string",
+          "description": "ETH Leitzahl organizational unit code from rete/ethz#leitzahlCode."
+        },
+        "leitzahl_code": {
+          "type": "string",
+          "description": "Verbatim ethz-research-collection/schema.json ($defs.units.leitzahl_code) ETH Leitzahl organizational code."
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "DSpace 7.6 dotted metadata field map on REST item payloads."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of a Person, OrgUnit, Grant, File bitstream, or DSpace Item."
+        },
+        "research_collection_url": {
+          "type": "string",
+          "description": "Canonical ETH Research Collection entity landing page URL (https://www.research-collection.ethz.ch/entities/{kind}/{uuid})."
+        },
+        "ror_id": {
+          "type": "string",
+          "description": "Research Organization Registry (ROR) identifier (ETH Zurich is https://ror.org/05a28rw58)."
+        },
+        "unit_manager_name": {
+          "type": "string",
+          "description": "Organizational unit head/manager name from cris.virtual.unitManager."
+        },
+        "uuid": {
+          "type": "string",
+          "description": "DSpace 7.6 UUIDv4 identifier of the ETH Research Collection item, person, org unit, or bitstream."
+        }
+      },
+      "description": "Node in the ETH Zurich Leitzahl organizational unit hierarchy (department, institute, chair/group)."
+    },
+    "OtherPublication": {
+      "type": "object",
+      "title": "ETH Other Publication",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Publication of another dc.type in ETH Research Collection."
+    },
+    "Person": {
+      "type": "object",
+      "title": "ETH Research Collection Person",
+      "additionalProperties": true,
+      "properties": {
+        "biography": {
+          "type": "string",
+          "description": "Researcher biography from person.biography or dc.description."
+        },
+        "entity": {
+          "type": "string",
+          "description": "Canonical entity IRI in ethz-research-collection/schema.json ($defs.persons, units, journals, grants, files)."
+        },
+        "family_name": {
+          "type": "string",
+          "description": "Person family name from person.familyName or eperson.lastname."
+        },
+        "given_name": {
+          "type": "string",
+          "description": "Person given name from person.givenName or eperson.firstname."
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "DSpace 7.6 dotted metadata field map on REST item payloads."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of a Person, OrgUnit, Grant, File bitstream, or DSpace Item."
+        },
+        "orcid": {
+          "type": "string",
+          "description": "Author ORCID iD (0000-0000-0000-000X) on Person or Item author metadata."
+        },
+        "position": {
+          "type": "string",
+          "description": "Academic role or eduPerson affiliation from oairecerif.person.position or person.edu.affiliation."
+        },
+        "primary_affiliation": {
+          "type": "string",
+          "description": "Primary affiliation or ETH chair string from person.affiliation.name or person.department."
+        },
+        "profile_url": {
+          "type": "string",
+          "description": "ETH Research Collection person profile URL (https://www.research-collection.ethz.ch/entities/person/{uuid})."
+        },
+        "research_interests": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Research interest keywords from person.researchInterests."
+        },
+        "scopus_id": {
+          "type": "string",
+          "description": "Scopus identifier from ethz.identifier.scopus (on works) or person.identifier.scopus-author-id (on persons)."
+        },
+        "uuid": {
+          "type": "string",
+          "description": "DSpace 7.6 UUIDv4 identifier of the ETH Research Collection item, person, org unit, or bitstream."
+        }
+      },
+      "description": "Author, editor, or thesis supervisor profile in ETH Research Collection."
+    },
+    "Presentation": {
+      "type": "object",
+      "title": "ETH Presentation",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Conference talk or slide presentation in ETH Research Collection."
+    },
+    "Publication": {
+      "type": "object",
+      "title": "ETH Research Collection Publication",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Scholarly publication item in ETH Research Collection (journal article, conference paper, thesis, book chapter, report, working paper, monograph)."
+    },
+    "Report": {
+      "type": "object",
+      "title": "ETH Technical Report",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Technical or research report in ETH Research Collection."
+    },
+    "ResearchData": {
+      "type": "object",
+      "title": "ETH Research Collection Research Data",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Research data or software deposit item in ETH Research Collection (dspace.entity.type = ResearchData)."
+    },
+    "ReviewArticle": {
+      "type": "object",
+      "title": "ETH Review Article",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Scholarly review article in ETH Research Collection."
+    },
+    "WorkingPaper": {
+      "type": "object",
+      "title": "ETH Working Paper",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Preprint or working paper in ETH Research Collection."
+    }
+  }
+}

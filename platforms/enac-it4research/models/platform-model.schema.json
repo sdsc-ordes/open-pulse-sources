@@ -1,0 +1,857 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/enac-it4research/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - EPFL ENAC-IT4Research",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/enac-it4research#.",
+  "x-platform": "enac-it4research",
+  "x-ontology-prefix": "enacIt4research",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/enac-it4research#",
+  "$defs": {
+    "CampusEnumeration": {
+      "type": "string",
+      "title": "EPFL ENAC Campus Enumeration",
+      "description": "EPFL campuses hosting ENAC laboratories.",
+      "enum": [
+        "Fribourg",
+        "Geneva",
+        "Lausanne",
+        "Sion"
+      ]
+    },
+    "CategoryEnumeration": {
+      "type": "string",
+      "title": "ENAC Website Category Enumeration",
+      "description": "Categories under which EPFL ENAC files open-science showcase projects.",
+      "enum": [
+        "ENAC-IT4Research",
+        "Open Data",
+        "Open Science",
+        "Open Software"
+      ]
+    },
+    "CodePlatformEnumeration": {
+      "type": "string",
+      "title": "ENAC Code Hosting Platform Enumeration",
+      "description": "Platform identifiers in $defs.repositories.platform, software.platform, and links.platform.",
+      "enum": [
+        "c4science",
+        "cran",
+        "food4rhino",
+        "github",
+        "gitlab.com",
+        "gitlab.epfl.ch",
+        "zenodo"
+      ]
+    },
+    "InferenceConfidenceEnumeration": {
+      "type": "string",
+      "title": "ENAC Lab Inference Confidence Enumeration",
+      "description": "Confidence levels recorded on enacIt4research:LabInference.",
+      "enum": [
+        "high",
+        "medium"
+      ]
+    },
+    "InferenceMethodEnumeration": {
+      "type": "string",
+      "title": "ENAC Lab Inference Method Enumeration",
+      "description": "Evidence heuristics recorded on enacIt4research:LabInference.",
+      "enum": [
+        "acronym",
+        "code-org",
+        "full-name",
+        "head-professor",
+        "lab-site-link"
+      ]
+    },
+    "UnitTypeEnumeration": {
+      "type": "string",
+      "title": "ENAC Organizational Unit Type Enumeration",
+      "description": "Organizational unit tiers in $defs.labs.unit_type.",
+      "enum": [
+        "institute",
+        "laboratory",
+        "school",
+        "section"
+      ]
+    },
+    "Category": {
+      "type": "object",
+      "title": "ENAC Website Category Concept",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Website category concept under which ENAC files projects (ENAC-IT4Research, Open Software, Open Data, Open Science)."
+    },
+    "CodeOrganization": {
+      "type": "object",
+      "title": "ENAC Code Hosting Organization",
+      "additionalProperties": true,
+      "properties": {
+        "inOpenPulse": {
+          "type": "boolean",
+          "description": "True when a repository or organization IRI is shared with the Open Pulse graph."
+        },
+        "iri": {
+          "type": "string",
+          "description": "Canonical resource IRI in schema.json (code_orgs, datasets, people, publications, repositories)."
+        },
+        "labels": {
+          "type": "string",
+          "description": "Aggregated link anchor labels referencing a repository, code_org, dataset, or publication in schema.json."
+        },
+        "owner": {
+          "type": "string",
+          "description": "Repository or code-organization owner handle on GitHub/GitLab ($defs.code_orgs.owner, $defs.repositories.owner, $defs.links.owner)."
+        },
+        "platform": {
+          "type": "string",
+          "description": "Hosting platform slug ('github', 'gitlab.com', 'gitlab.epfl.ch', 'c4science', 'zenodo', 'cran', 'food4rhino') in schema.json."
+        },
+        "referenced_by": {
+          "type": "string",
+          "description": "Source ENAC projects, labs, or software entries referencing a repository, code_org, dataset, or publication."
+        }
+      },
+      "description": "GitHub organization or GitLab group under which an ENAC lab publishes software ($defs.code_orgs, 25 rows)."
+    },
+    "CodePlatform": {
+      "type": "object",
+      "title": "ENAC Code Hosting Platform Concept",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Hosting platform where an ENAC repository, package, or deposit lives."
+    },
+    "Dataset": {
+      "type": "object",
+      "title": "ENAC Linked Research Dataset",
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Platform-scoped record identifier (e.g. Zenodo record ID or Infoscience UUID) in schema.json (datasets, links, publications)."
+        },
+        "iri": {
+          "type": "string",
+          "description": "Canonical resource IRI in schema.json (code_orgs, datasets, people, publications, repositories)."
+        },
+        "kind": {
+          "type": "string",
+          "description": "Resource link classification ('repo', 'code_org', 'dataset', 'publication', 'package', 'web') in $defs.datasets, software, and links."
+        },
+        "labels": {
+          "type": "string",
+          "description": "Aggregated link anchor labels referencing a repository, code_org, dataset, or publication in schema.json."
+        },
+        "platform": {
+          "type": "string",
+          "description": "Hosting platform slug ('github', 'gitlab.com', 'gitlab.epfl.ch', 'c4science', 'zenodo', 'cran', 'food4rhino') in schema.json."
+        },
+        "referenced_by": {
+          "type": "string",
+          "description": "Source ENAC projects, labs, or software entries referencing a repository, code_org, dataset, or publication."
+        }
+      },
+      "description": "Open research dataset deposit (e.g. Zenodo DOI) released by an ENAC project ($defs.datasets, 12 rows)."
+    },
+    "IT4ResearchProject": {
+      "type": "object",
+      "title": "ENAC-IT4Research Project",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Project built or directly supported by the ENAC-IT4Research (ENAC-IT4R) engineering team."
+    },
+    "Institute": {
+      "type": "object",
+      "title": "ENAC Institute",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "One of ENAC's three research institutes (IA, IIC, IIE)."
+    },
+    "LabInference": {
+      "type": "object",
+      "title": "ENAC Lab Attribution Inference",
+      "additionalProperties": true,
+      "properties": {
+        "aboutProject": {
+          "$ref": "#/$defs/Project",
+          "description": "Links a LabInference evidence node to the Project it attributes."
+        },
+        "evidence": {
+          "type": "string",
+          "description": "Verbatim text or URL from which a LabInference was derived."
+        },
+        "inferenceConfidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium"
+          ],
+          "description": "Confidence tier of a LabInference ('high' or 'medium')."
+        },
+        "inferenceMethod": {
+          "type": "string",
+          "enum": [
+            "lab-site-link",
+            "code-org",
+            "head-professor",
+            "full-name",
+            "acronym"
+          ],
+          "description": "Heuristic method used by a LabInference ('lab-site-link', 'code-org', 'head-professor', 'full-name', 'acronym')."
+        },
+        "inferredUnit": {
+          "$ref": "#/$defs/Unit",
+          "description": "Links a LabInference evidence node to the inferred ENAC Unit."
+        }
+      },
+      "description": "Auditable evidence record linking a project page to an inferred ENAC Unit via method, confidence, and verbatim evidence."
+    },
+    "Laboratory": {
+      "type": "object",
+      "title": "ENAC Research Laboratory",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Research laboratory or chair within EPFL ENAC identified by short code (e.g. LESO-PB, VITA, IBOIS)."
+    },
+    "OpenDataProject": {
+      "type": "object",
+      "title": "ENAC Open Data Project",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "ENAC showcase project whose primary output is openly published research data."
+    },
+    "OpenSoftwareProject": {
+      "type": "object",
+      "title": "ENAC Open Software Project",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "ENAC showcase project that ships open research software."
+    },
+    "Person": {
+      "type": "object",
+      "title": "ENAC Contact / Researcher",
+      "additionalProperties": true,
+      "properties": {
+        "epfl_id": {
+          "type": "string",
+          "description": "EPFL people.epfl.ch person slug or SCIPER identifier in $defs.people.epfl_id."
+        },
+        "institute": {
+          "type": "string",
+          "description": "Parent ENAC institute code ('IA', 'IIC', 'IIE') on labs, people, projects, and software."
+        },
+        "iri": {
+          "type": "string",
+          "description": "Canonical resource IRI in schema.json (code_orgs, datasets, people, publications, repositories)."
+        },
+        "lab": {
+          "type": "string",
+          "description": "Affiliated ENAC laboratory code on a project, software, student_project, or person record."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of an ENAC lab/unit, person, software entry, or repository ($defs.labs, people, software, repositories, links)."
+        },
+        "projects": {
+          "type": "string",
+          "description": "Project slugs associated with a Person in $defs.people.projects."
+        }
+      },
+      "description": "EPFL ENAC researcher, lab head, or project contact ($defs.people, 25 rows, keyed by people.epfl.ch IRI)."
+    },
+    "Project": {
+      "type": "object",
+      "title": "ENAC Open Science Project",
+      "additionalProperties": true,
+      "properties": {
+        "body": {
+          "type": "string",
+          "description": "Full extracted prose body of an ENAC Project page ($defs.projects.body)."
+        },
+        "categories": {
+          "type": "string",
+          "description": "Website categories attached to an ENAC Project ($defs.projects.categories)."
+        },
+        "category": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Category"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Category"
+              }
+            }
+          ],
+          "description": "Links a project to an ENAC website Category concept."
+        },
+        "contact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Named project contact person in $defs.projects.contact (and enac:contact link to schema:Person)."
+        },
+        "date": {
+          "type": "string",
+          "description": "Publication date of an ENAC Project showcase page ($defs.projects.date)."
+        },
+        "developedBy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Unit"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Unit"
+              }
+            }
+          ],
+          "description": "Links an ENAC project, software entry, or student project to the ENAC Unit that developed it."
+        },
+        "enacit4r_contribution": {
+          "type": "string",
+          "description": "Verbatim description of ENAC-IT4Research's engineering contribution to a project ($defs.projects.enacit4r_contribution)."
+        },
+        "excerpt": {
+          "type": "string",
+          "description": "Short lead summary/excerpt on an ENAC Project page ($defs.projects.excerpt)."
+        },
+        "fields": {
+          "type": "string",
+          "description": "Structured metadata sidebar key-value pairs extracted from an ENAC Project page ($defs.projects.fields)."
+        },
+        "hasRepository": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Repository"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Repository"
+              }
+            }
+          ],
+          "description": "Links a project, software entry, or unit to a source-code Repository."
+        },
+        "image": {
+          "type": "string",
+          "description": "Featured illustration URL on an ENAC Project page ($defs.projects.image)."
+        },
+        "inferredLab": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Unit"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Unit"
+              }
+            }
+          ],
+          "description": "Links a project to an ENAC Unit attributed via an auditable LabInference record rather than explicit page metadata."
+        },
+        "institute": {
+          "type": "string",
+          "description": "Parent ENAC institute code ('IA', 'IIC', 'IIE') on labs, people, projects, and software."
+        },
+        "it4rContribution": {
+          "type": "string",
+          "description": "RDF datatype property describing ENAC-IT4Research's contribution to an IT4ResearchProject."
+        },
+        "lab": {
+          "type": "string",
+          "description": "Affiliated ENAC laboratory code on a project, software, student_project, or person record."
+        },
+        "labs_mentioned": {
+          "type": "string",
+          "description": "ENAC laboratory codes mentioned or inferred in a project page ($defs.projects.labs_mentioned)."
+        },
+        "links": {
+          "type": "string",
+          "description": "Outbound URLs attached to a Project or StudentProject ($defs.projects.links, $defs.student_projects.links)."
+        },
+        "mentions": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Links a page to a third-party repository, paper, or site mentioned in prose."
+        },
+        "quote": {
+          "type": "string",
+          "description": "Opening pull quote on an ENAC Project showcase page ($defs.projects.quote)."
+        },
+        "quote_author": {
+          "type": "string",
+          "description": "Attribution of the opening pull quote on an ENAC Project page ($defs.projects.quote_author)."
+        },
+        "releasesDataset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Dataset"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Dataset"
+              }
+            }
+          ],
+          "description": "Links a project or software entry to an open Dataset it releases."
+        },
+        "sections": {
+          "type": "string",
+          "description": "Serialized section headings/blocks of an ENAC Project page ($defs.projects.sections)."
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL slug identifying an ENAC Project or StudentProject entry ($defs.projects.slug, $defs.student_projects.slug)."
+        },
+        "sourcePage": {
+          "type": "string",
+          "description": "URL of the epfl.ch page from which a record was extracted."
+        },
+        "source_lists": {
+          "type": "string",
+          "description": "ENAC directory/listing pages on which the project appears ($defs.projects.source_lists)."
+        },
+        "technologies": {
+          "type": "string",
+          "description": "Technologies, languages, and frameworks listed on an ENAC Project ($defs.projects.technologies)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of an ENAC Project or StudentProject ($defs.projects.title, $defs.student_projects.title)."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web URL of a project page, lab homepage, software entry, or extracted link ($defs.projects, labs, software, links)."
+        },
+        "usesTechnology": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Technology"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Technology"
+              }
+            }
+          ],
+          "description": "Links a project to a Technology concept used to build it."
+        }
+      },
+      "description": "Project presented on EPFL ENAC's open-science and ENAC-IT4Research showcase pages ($defs.projects, 52 rows)."
+    },
+    "Publication": {
+      "type": "object",
+      "title": "ENAC Linked Publication",
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Platform-scoped record identifier (e.g. Zenodo record ID or Infoscience UUID) in schema.json (datasets, links, publications)."
+        },
+        "iri": {
+          "type": "string",
+          "description": "Canonical resource IRI in schema.json (code_orgs, datasets, people, publications, repositories)."
+        },
+        "labels": {
+          "type": "string",
+          "description": "Aggregated link anchor labels referencing a repository, code_org, dataset, or publication in schema.json."
+        },
+        "openAccessPdf": {
+          "type": "string",
+          "description": "Open-access full-text PDF URL held by EPFL Infoscience for a linked publication."
+        },
+        "peerReviewed": {
+          "type": "boolean",
+          "description": "Whether Infoscience records a linked publication as peer-reviewed."
+        },
+        "platform": {
+          "type": "string",
+          "description": "Hosting platform slug ('github', 'gitlab.com', 'gitlab.epfl.ch', 'c4science', 'zenodo', 'cran', 'food4rhino') in schema.json."
+        },
+        "referenced_by": {
+          "type": "string",
+          "description": "Source ENAC projects, labs, or software entries referencing a repository, code_org, dataset, or publication."
+        }
+      },
+      "description": "Scholarly article or Infoscience publication referenced by an ENAC project ($defs.publications, 20 rows)."
+    },
+    "Repository": {
+      "type": "object",
+      "title": "ENAC Linked Code Repository",
+      "additionalProperties": true,
+      "properties": {
+        "codePlatform": {
+          "$ref": "#/$defs/CodePlatform",
+          "description": "Links a repository, software package, or deposit to its CodePlatform concept."
+        },
+        "inOpenPulse": {
+          "type": "boolean",
+          "description": "True when a repository or organization IRI is shared with the Open Pulse graph."
+        },
+        "iri": {
+          "type": "string",
+          "description": "Canonical resource IRI in schema.json (code_orgs, datasets, people, publications, repositories)."
+        },
+        "labels": {
+          "type": "string",
+          "description": "Aggregated link anchor labels referencing a repository, code_org, dataset, or publication in schema.json."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of an ENAC lab/unit, person, software entry, or repository ($defs.labs, people, software, repositories, links)."
+        },
+        "owner": {
+          "type": "string",
+          "description": "Repository or code-organization owner handle on GitHub/GitLab ($defs.code_orgs.owner, $defs.repositories.owner, $defs.links.owner)."
+        },
+        "platform": {
+          "type": "string",
+          "description": "Hosting platform slug ('github', 'gitlab.com', 'gitlab.epfl.ch', 'c4science', 'zenodo', 'cran', 'food4rhino') in schema.json."
+        },
+        "referenced_by": {
+          "type": "string",
+          "description": "Source ENAC projects, labs, or software entries referencing a repository, code_org, dataset, or publication."
+        }
+      },
+      "description": "GitHub, GitLab, or c4science code repository linked from ENAC projects, labs, or software ($defs.repositories, 38 rows)."
+    },
+    "ResearchSoftware": {
+      "type": "object",
+      "title": "ENAC Research Software",
+      "additionalProperties": true,
+      "properties": {
+        "canonical": {
+          "type": "string",
+          "description": "Canonicalized target URL (e.g. normalized https://github.com/{owner}/{repo}) in $defs.software.canonical and $defs.links.canonical."
+        },
+        "codePlatform": {
+          "$ref": "#/$defs/CodePlatform",
+          "description": "Links a repository, software package, or deposit to its CodePlatform concept."
+        },
+        "description": {
+          "type": "string",
+          "description": "Text description of an ENAC ResearchSoftware entry or StudentProject ($defs.software, $defs.student_projects)."
+        },
+        "developedBy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Unit"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Unit"
+              }
+            }
+          ],
+          "description": "Links an ENAC project, software entry, or student project to the ENAC Unit that developed it."
+        },
+        "hasRepository": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Repository"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Repository"
+              }
+            }
+          ],
+          "description": "Links a project, software entry, or unit to a source-code Repository."
+        },
+        "institute": {
+          "type": "string",
+          "description": "Parent ENAC institute code ('IA', 'IIC', 'IIE') on labs, people, projects, and software."
+        },
+        "kind": {
+          "type": "string",
+          "description": "Resource link classification ('repo', 'code_org', 'dataset', 'publication', 'package', 'web') in $defs.datasets, software, and links."
+        },
+        "lab": {
+          "type": "string",
+          "description": "Affiliated ENAC laboratory code on a project, software, student_project, or person record."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of an ENAC lab/unit, person, software entry, or repository ($defs.labs, people, software, repositories, links)."
+        },
+        "platform": {
+          "type": "string",
+          "description": "Hosting platform slug ('github', 'gitlab.com', 'gitlab.epfl.ch', 'c4science', 'zenodo', 'cran', 'food4rhino') in schema.json."
+        },
+        "source": {
+          "type": "string",
+          "description": "Source epfl.ch directory URL from which a lab or software entry was harvested ($defs.labs.source, $defs.software.source)."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web URL of a project page, lab homepage, software entry, or extracted link ($defs.projects, labs, software, links)."
+        }
+      },
+      "description": "Research software or script catalogued in ENAC's 'Open Research Scripts & Software' directory ($defs.software, 40 rows)."
+    },
+    "ResourceLink": {
+      "type": "object",
+      "title": "ENAC Extracted Resource Link",
+      "additionalProperties": true,
+      "properties": {
+        "canonical": {
+          "type": "string",
+          "description": "Canonicalized target URL (e.g. normalized https://github.com/{owner}/{repo}) in $defs.software.canonical and $defs.links.canonical."
+        },
+        "id": {
+          "type": "string",
+          "description": "Platform-scoped record identifier (e.g. Zenodo record ID or Infoscience UUID) in schema.json (datasets, links, publications)."
+        },
+        "kind": {
+          "type": "string",
+          "description": "Resource link classification ('repo', 'code_org', 'dataset', 'publication', 'package', 'web') in $defs.datasets, software, and links."
+        },
+        "label": {
+          "type": "string",
+          "description": "Anchor text label of an extracted outbound link in $defs.links.label."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of an ENAC lab/unit, person, software entry, or repository ($defs.labs, people, software, repositories, links)."
+        },
+        "owner": {
+          "type": "string",
+          "description": "Repository or code-organization owner handle on GitHub/GitLab ($defs.code_orgs.owner, $defs.repositories.owner, $defs.links.owner)."
+        },
+        "platform": {
+          "type": "string",
+          "description": "Hosting platform slug ('github', 'gitlab.com', 'gitlab.epfl.ch', 'c4science', 'zenodo', 'cran', 'food4rhino') in schema.json."
+        },
+        "source_id": {
+          "type": "string",
+          "description": "Identifier/slug of the source record from which an outbound link was extracted ($defs.links.source_id)."
+        },
+        "source_type": {
+          "type": "string",
+          "description": "Source record table kind ('project', 'software', 'student_project', 'lab') in $defs.links.source_type."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web URL of a project page, lab homepage, software entry, or extracted link ($defs.projects, labs, software, links)."
+        }
+      },
+      "description": "Classified outbound resource URL extracted from an ENAC project, software, or student-project page ($defs.links, 282 rows)."
+    },
+    "School": {
+      "type": "object",
+      "title": "ENAC School",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "EPFL School of Architecture, Civil and Environmental Engineering (ENAC)."
+    },
+    "Section": {
+      "type": "object",
+      "title": "ENAC Teaching Section",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Teaching section within EPFL ENAC."
+    },
+    "StudentProject": {
+      "type": "object",
+      "title": "ENAC Student Data Project",
+      "additionalProperties": true,
+      "properties": {
+        "contacts": {
+          "type": "string",
+          "description": "Contact person names or URLs on a StudentProject offer ($defs.student_projects.contacts)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Text description of an ENAC ResearchSoftware entry or StudentProject ($defs.software, $defs.student_projects)."
+        },
+        "developedBy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Unit"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Unit"
+              }
+            }
+          ],
+          "description": "Links an ENAC project, software entry, or student project to the ENAC Unit that developed it."
+        },
+        "lab": {
+          "type": "string",
+          "description": "Affiliated ENAC laboratory code on a project, software, student_project, or person record."
+        },
+        "links": {
+          "type": "string",
+          "description": "Outbound URLs attached to a Project or StudentProject ($defs.projects.links, $defs.student_projects.links)."
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL slug identifying an ENAC Project or StudentProject entry ($defs.projects.slug, $defs.student_projects.slug)."
+        },
+        "theme": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Thematic category of an ENAC StudentProject ($defs.student_projects.theme and enac:theme)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of an ENAC Project or StudentProject ($defs.projects.title, $defs.student_projects.title)."
+        }
+      },
+      "description": "Semester or master's data-project offer advertised by an ENAC laboratory ($defs.student_projects, 54 rows)."
+    },
+    "Technology": {
+      "type": "object",
+      "title": "ENAC Technology Concept",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Software framework, library, or language listed in a project's Technologies field."
+    },
+    "Theme": {
+      "type": "object",
+      "title": "ENAC Student Project Theme Concept",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "Thematic section grouping student data projects (e.g. Machine Learning, Earth Observations)."
+    },
+    "Unit": {
+      "type": "object",
+      "title": "ENAC Organizational Unit",
+      "additionalProperties": true,
+      "properties": {
+        "campus": {
+          "type": "string",
+          "description": "EPFL campus hosting an ENAC unit ('Lausanne', 'Sion', 'Fribourg', 'Geneva') in $defs.labs.campus."
+        },
+        "code": {
+          "type": "string",
+          "description": "Short uppercase ENAC unit acronym/code in $defs.labs.code (e.g. 'VITA', 'LESO-PB', 'IIE')."
+        },
+        "code_repositories": {
+          "type": "string",
+          "description": "Code repository or organization URLs listed for a lab in $defs.labs.code_repositories."
+        },
+        "develops": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Inverse of developedBy: links an ENAC Unit to work it develops."
+        },
+        "hasCodeOrganization": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CodeOrganization"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CodeOrganization"
+              }
+            }
+          ],
+          "description": "Links an ENAC Unit to a GitHub organization or GitLab group it publishes code under."
+        },
+        "hasRepository": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Repository"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Repository"
+              }
+            }
+          ],
+          "description": "Links a project, software entry, or unit to a source-code Repository."
+        },
+        "head": {
+          "type": "string",
+          "description": "Name of the professor heading an ENAC laboratory in $defs.labs.head."
+        },
+        "headOfLab": {
+          "type": "string",
+          "description": "Name of the professor heading an ENAC Unit."
+        },
+        "in_directory": {
+          "type": "boolean",
+          "description": "Whether the unit appears in the current official ENAC laboratory directory ($defs.labs.in_directory)."
+        },
+        "institute": {
+          "type": "string",
+          "description": "Parent ENAC institute code ('IA', 'IIC', 'IIE') on labs, people, projects, and software."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of an ENAC lab/unit, person, software entry, or repository ($defs.labs, people, software, repositories, links)."
+        },
+        "source": {
+          "type": "string",
+          "description": "Source epfl.ch directory URL from which a lab or software entry was harvested ($defs.labs.source, $defs.software.source)."
+        },
+        "unitCode": {
+          "type": "string",
+          "description": "Uppercase short code of an ENAC Unit (e.g. 'ENAC', 'IIE', 'VITA', 'LESO-PB')."
+        },
+        "unit_type": {
+          "type": "string",
+          "description": "ENAC organizational unit tier ('school', 'institute', 'section', 'laboratory') in $defs.labs.unit_type."
+        },
+        "url": {
+          "type": "string",
+          "description": "Web URL of a project page, lab homepage, software entry, or extracted link ($defs.projects, labs, software, links)."
+        }
+      },
+      "description": "Organizational unit of EPFL's ENAC school ($defs.labs, 90 rows): the school itself, one of its institutes, a teaching section, or a laboratory."
+    }
+  }
+}

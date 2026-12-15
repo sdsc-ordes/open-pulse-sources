@@ -1,0 +1,331 @@
+@prefix infoScience: <https://openpulse.science/ontology/platforms/infoscience#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Open Pulse Platform Ontology - EPFL Infoscience API
+# ---------------------------------------------------------
+# Open shapes (sh:closed false, zero sh:minCount) validating verbatim
+# upstream payloads wrapped with @vocab = <https://openpulse.science/ontology/platforms/infoscience#>.
+
+infoScience:ItemShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:Item ;
+    sh:closed false ;
+    rdfs:label "Infoscience DSpace Item Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim DSpace 7.6 /server/api/core/items/{uuid} and infoscience/schema.json item payloads."@en ;
+    sh:property [ sh:path infoScience:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:handle ; sh:name "handle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:entityType ; sh:name "entityType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:entity_type ; sh:name "entity_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:uniqueType ; sh:name "uniqueType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:inArchive ; sh:name "inArchive" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:in_archive ; sh:name "in_archive" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:discoverable ; sh:name "discoverable" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:withdrawn ; sh:name "withdrawn" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:lastModified ; sh:name "lastModified" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:date ] [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:last_modified ; sh:name "last_modified" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:date ] [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:metadata ; sh:name "metadata" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:metadata_json ; sh:name "metadata_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_links ; sh:name "_links" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_embedded ; sh:name "_embedded" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:infoscience_url ; sh:name "infoscience_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:uri ; sh:name "uri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:sciper ; sh:name "sciper" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+infoScience:MetadataValueShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:MetadataValue ;
+    sh:closed false ;
+    rdfs:label "DSpace MetadataValue Shape"@en ;
+    rdfs:comment "Open SHACL shape validating elements of DSpace 7.6 metadata.<field>[] arrays."@en ;
+    sh:property [ sh:path infoScience:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:authority ; sh:name "authority" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:confidence ; sh:name "confidence" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:place ; sh:name "place" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+infoScience:PublicationEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:PublicationEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience PublicationEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Infoscience publication wire items and flattened publication records."@en ;
+    sh:node infoScience:ItemShape ;
+    sh:property [ sh:path infoScience:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:abstract ; sh:name "abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:publication_type ; sh:name "publication_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:open_access_status ; sh:name "open_access_status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:peer_reviewed ; sh:name "peer_reviewed" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:publication_date ; sh:name "publication_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:year ; sh:name "year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:date_created ; sh:name "date_created" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:date_accepted ; sh:name "date_accepted" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:date_accessioned ; sh:name "date_accessioned" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:date_available ; sh:name "date_available" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:journal_title ; sh:name "journal_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:issn ; sh:name "issn" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:eissn ; sh:name "eissn" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:isbn ; sh:name "isbn" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:publisher_place ; sh:name "publisher_place" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:size ; sh:name "size" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:lab ; sh:name "lab" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:repository_url ; sh:name "repository_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:sponsorship ; sh:name "sponsorship" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:written_at ; sh:name "written_at" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:subjects ; sh:name "subjects" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:authors ; sh:name "authors" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:author_authorities ; sh:name "author_authorities" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:hasAuthor ; sh:name "hasAuthor" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:PersonEntityShape ] ;
+    sh:property [ sh:path infoScience:hasAdvisor ; sh:name "hasAdvisor" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:PersonEntityShape ] ;
+    sh:property [ sh:path infoScience:inJournal ; sh:name "inJournal" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:JournalEntityShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:presentedAt ; sh:name "presentedAt" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:EventEntityShape ] ;
+    sh:property [ sh:path infoScience:affiliatedWith ; sh:name "affiliatedWith" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:OrgUnitEntityShape ] .
+
+infoScience:ThesisEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:ThesisEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience ThesisEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EPFL thesis items in Infoscience."@en ;
+    sh:node infoScience:PublicationEntityShape ;
+    sh:property [ sh:path infoScience:doctoral_school ; sh:name "doctoral_school" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:faculty ; sh:name "faculty" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:institute ; sh:name "institute" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:thesis_number ; sh:name "thesis_number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:jury ; sh:name "jury" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:public_defense_year ; sh:name "public_defense_year" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+infoScience:PersonEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:PersonEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience PersonEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Infoscience researcher profiles across live DSpace REST, open-pulse-sources, and GME providers."@en ;
+    sh:node infoScience:ItemShape ;
+    sh:property [ sh:path infoScience:full_name ; sh:name "full_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:given_name ; sh:name "given_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:family_name ; sh:name "family_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:name_variant ; sh:name "name_variant" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:sciper ; sh:name "sciper" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:sciper_id ; sh:name "sciper_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:sciper_active ; sh:name "sciper_active" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:orcid_id ; sh:name "orcid_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:scopus_id ; sh:name "scopus_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:researcher_id ; sh:name "researcher_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:openalex_author_id ; sh:name "openalex_author_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:position ; sh:name "position" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:employment_status ; sh:name "employment_status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:biography ; sh:name "biography" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:research_interests ; sh:name "research_interests" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:primary_affiliation ; sh:name "primary_affiliation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:affiliation_role ; sh:name "affiliation_role" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:affiliation_start_date ; sh:name "affiliation_start_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:affiliation_end_date ; sh:name "affiliation_end_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:synchronization_date ; sh:name "synchronization_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:profile_url ; sh:name "profile_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:profileUrl ; sh:name "profileUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:affiliatedWith ; sh:name "affiliatedWith" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:OrgUnitEntityShape ] .
+
+infoScience:OrgUnitEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:OrgUnitEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience OrgUnitEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EPFL organizational unit items in Infoscience."@en ;
+    sh:node infoScience:ItemShape ;
+    sh:property [ sh:path infoScience:acronym ; sh:name "acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:infoscience_code ; sh:name "infoscience_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:unit_code ; sh:name "unit_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:sciper_unit_id ; sh:name "sciper_unit_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:parent_acronym ; sh:name "parent_acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:parent_organization ; sh:name "parent_organization" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:director_name ; sh:name "director_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:unit_manager_name ; sh:name "unit_manager_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:org_type_dspace ; sh:name "org_type_dspace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:org_unit_level ; sh:name "org_unit_level" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:org_unit_active ; sh:name "org_unit_active" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:founding_date ; sh:name "founding_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:ror_id ; sh:name "ror_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:aliases ; sh:name "aliases" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:parentOrg ; sh:name "parentOrg" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:OrgUnitEntityShape ] ;
+    sh:property [ sh:path infoScience:director ; sh:name "director" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:PersonEntityShape ] .
+
+infoScience:JournalEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:JournalEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience JournalEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Infoscience journal authority items."@en ;
+    sh:node infoScience:ItemShape ;
+    sh:property [ sh:path infoScience:journal_title ; sh:name "journal_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:eissn ; sh:name "eissn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path infoScience:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+infoScience:EventEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:EventEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience EventEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Infoscience conference/event items."@en ;
+    sh:node infoScience:ItemShape ;
+    sh:property [ sh:path infoScience:event_place ; sh:name "event_place" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:conference_date ; sh:name "conference_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:event_acronym ; sh:name "event_acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+infoScience:PatentEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:PatentEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience PatentEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Infoscience patent items."@en ;
+    sh:node infoScience:ItemShape ;
+    sh:property [ sh:path infoScience:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:patent_number ; sh:name "patent_number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:patent_country ; sh:name "patent_country" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:patent_kind_code ; sh:name "patent_kind_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:patent_date ; sh:name "patent_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+infoScience:ProductEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:ProductEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience ProductEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Infoscience research dataset/software product items."@en ;
+    sh:node infoScience:ItemShape ;
+    sh:property [ sh:path infoScience:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:abstract ; sh:name "abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:repository_url ; sh:name "repository_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:open_access_status ; sh:name "open_access_status" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+infoScience:FundingEntityShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:FundingEntity ;
+    sh:closed false ;
+    rdfs:label "Infoscience FundingEntity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Infoscience funding/grant items."@en ;
+    sh:node infoScience:ItemShape ;
+    sh:property [ sh:path infoScience:award_number ; sh:name "award_number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:funder_name ; sh:name "funder_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+infoScience:BundleShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:Bundle ;
+    sh:closed false ;
+    rdfs:label "DSpace Bundle Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DSpace 7.6 /server/api/core/items/{uuid}/bundles items."@en ;
+    sh:property [ sh:path infoScience:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:metadata ; sh:name "metadata" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_links ; sh:name "_links" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_embedded ; sh:name "_embedded" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+infoScience:BitstreamShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:Bitstream ;
+    sh:closed false ;
+    rdfs:label "DSpace Bitstream Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DSpace 7.6 /server/api/core/bundles/{uuid}/bitstreams items."@en ;
+    sh:property [ sh:path infoScience:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:bundleName ; sh:name "bundleName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:sizeBytes ; sh:name "sizeBytes" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:sequenceId ; sh:name "sequenceId" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:checkSum ; sh:name "checkSum" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:BitstreamChecksumShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:metadata ; sh:name "metadata" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_links ; sh:name "_links" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+infoScience:BitstreamChecksumShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:BitstreamChecksum ;
+    sh:closed false ;
+    rdfs:label "DSpace BitstreamChecksum Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Bitstream.checkSum objects."@en ;
+    sh:property [ sh:path infoScience:checkSumAlgorithm ; sh:name "checkSumAlgorithm" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+infoScience:DiscoverResponseShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:DiscoverResponse ;
+    sh:closed false ;
+    rdfs:label "DSpace DiscoverResponse Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /server/api/discover/search/objects responses."@en ;
+    sh:property [ sh:path infoScience:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:query ; sh:name "query" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:scope ; sh:name "scope" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:configuration ; sh:name "configuration" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:uniqueType ; sh:name "uniqueType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:sort ; sh:name "sort" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:appliedFilters ; sh:name "appliedFilters" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path infoScience:_embedded ; sh:name "_embedded" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_links ; sh:name "_links" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+infoScience:SearchResultShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:SearchResult ;
+    sh:closed false ;
+    rdfs:label "DSpace SearchResult Shape"@en ;
+    rdfs:comment "Open SHACL shape validating _embedded.searchResult payloads."@en ;
+    sh:property [ sh:path infoScience:page ; sh:name "page" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node infoScience:PageInfoShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_embedded ; sh:name "_embedded" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_links ; sh:name "_links" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+infoScience:SearchObjectShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:SearchObject ;
+    sh:closed false ;
+    rdfs:label "DSpace SearchObject Shape"@en ;
+    rdfs:comment "Open SHACL shape validating searchResult._embedded.objects[] items."@en ;
+    sh:property [ sh:path infoScience:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:uniqueType ; sh:name "uniqueType" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:hitHighlights ; sh:name "hitHighlights" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_embedded ; sh:name "_embedded" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:_links ; sh:name "_links" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+infoScience:PageInfoShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:PageInfo ;
+    sh:closed false ;
+    rdfs:label "DSpace PageInfo Shape"@en ;
+    rdfs:comment "Open SHACL shape validating HAL page objects."@en ;
+    sh:property [ sh:path infoScience:number ; sh:name "number" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:size ; sh:name "size" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:totalElements ; sh:name "totalElements" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:totalPages ; sh:name "totalPages" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+infoScience:FulltextRecordShape
+    a sh:NodeShape ;
+    sh:targetClass infoScience:FulltextRecord ;
+    sh:closed false ;
+    rdfs:label "Infoscience FulltextRecord Shape"@en ;
+    rdfs:comment "Open SHACL shape validating infoscience/schema.json fulltext rows."@en ;
+    sh:property [ sh:path infoScience:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:handle ; sh:name "handle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:n_text_bitstreams ; sh:name "n_text_bitstreams" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:n_chars ; sh:name "n_chars" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path infoScience:text ; sh:name "text" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

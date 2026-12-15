@@ -1,0 +1,955 @@
+@prefix openCitations: <https://openpulse.science/ontology/platforms/opencitations#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix cito: <http://purl.org/spar/cito/> .
+@prefix pro: <http://purl.org/spar/pro/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix prism: <http://prismstandard.org/namespaces/basic/2.1/> .
+@prefix frbr: <http://purl.org/vocab/frbr/core#> .
+@prefix reteOc: <https://w3id.org/rete/opencitations#> .
+@prefix ocdm: <https://w3id.org/oc/ontology/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — OpenCitations Index API v2, Meta API v1 & OCDM Wire Schema
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/opencitations#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - OpenCitations Index & Meta (OCDM)" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim JSON and CSV wire fields of OpenCitations Index (oci, citing, cited, creation, timespan, journal_sc, author_sc) and OpenCitations Meta (omid, id, title, author, editor, pub_date, venue, volume, issue, page, type, publisher), together with the OpenCitations Data Model (OCDM / SPAR CiTO, FaBiO, PRO, FRBR, DataCite) entities and alignments to Rete OpenCitations and Open Pulse." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://opencitations.net/index/api/v2>, <https://opencitations.net/meta/api/v1>, <https://opencitations.net/model>, <https://w3id.org/rete/opencitations#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (Source-faithful API / dump entities)
+# ---------------------------------------------------------
+
+openCitations:Citation a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenCitations Citation"@en ;
+    skos:definition "First-class reified citation record returned by OpenCitations Index API v2 (/citations/{id}, /references/{id}, /citation/{oci}) and Index CSV dumps, carrying oci, citing, cited, creation, timespan, journal_sc, and author_sc."@en ;
+    rdfs:subClassOf cito:Citation ;
+    skos:exactMatch cito:Citation .
+
+openCitations:BibliographicResource a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenCitations Bibliographic Resource"@en ;
+    skos:definition "Bibliographic work or venue resource (OMID prefix 'br/...') returned by OpenCitations Meta API v1 (/metadata/{ids}) and Meta CSV/RDF dumps: articles, chapters, proceedings, books, journals, volumes, issues, preprints, and datasets."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle, fabio:Expression, fabio:Work ;
+    skos:exactMatch reteOc:BibliographicResource .
+
+openCitations:ResponsibleAgent a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenCitations Responsible Agent"@en ;
+    skos:definition "Person or organization agent (OMID prefix 'ra/...') acting as author, editor, or publisher of a BibliographicResource in OpenCitations Meta and the OpenCitations Data Model (OCDM)."@en ;
+    rdfs:subClassOf foaf:Agent, prov:Agent ;
+    skos:exactMatch reteOc:Agent .
+
+openCitations:AgentRole a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenCitations Agent Role-in-Time"@en ;
+    skos:definition "Reified OCDM/PRO role-in-time node (OMID prefix 'ar/...') preserving author/editor/publisher role and linked-list ordering (hasNext / agentOrder) on a BibliographicResource."@en ;
+    rdfs:subClassOf pro:RoleInTime ;
+    skos:exactMatch reteOc:AgentRole .
+
+openCitations:ResourceEmbodiment a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenCitations Resource Embodiment"@en ;
+    skos:definition "OCDM print or digital manifestation node (OMID prefix 're/...') recording startingPage, endingPage, MIME format, and web access URL of a BibliographicResource."@en ;
+    rdfs:subClassOf fabio:Manifestation .
+
+openCitations:Identifier a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenCitations Persistent Identifier"@en ;
+    skos:definition "Reified OCDM/SPAR DataCite identifier node (OMID prefix 'id/...') pairing usesIdentifierScheme (doi, omid, pmid, pmcid, openalex, orcid, issn, isbn, ror, wikidata, arxiv, jid) with hasLiteralValue."@en ;
+    rdfs:subClassOf datacite:Identifier, pulse:ExternalIdentifier ;
+    skos:exactMatch reteOc:Identifier .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Upstream Wire Field Names
+# ---------------------------------------------------------
+
+# --- OpenCitations Index Verbatim Wire Fields (Citation Graph) ---
+
+openCitations:oci a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "oci"@en ;
+    skos:definition "OpenCitations Citation Identifier uniquely identifying a directed citation edge (e.g. '06101801781-06180334099')."@en ;
+    rdfs:domain openCitations:Citation ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch pulse:platformInternalId .
+
+openCitations:citing a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citing"@en ;
+    skos:definition "Identifier string (space-separated 'omid:br/... doi:10....' in API v2, or bare DOI/OMID) of the citing BibliographicResource."@en ;
+    rdfs:domain openCitations:Citation ;
+    rdfs:range xsd:string ;
+    skos:closeMatch cito:hasCitingEntity .
+
+openCitations:cited a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cited"@en ;
+    skos:definition "Identifier string (space-separated 'omid:br/... doi:10....' in API v2, or bare DOI/OMID) of the cited BibliographicResource."@en ;
+    rdfs:domain openCitations:Citation ;
+    rdfs:range xsd:string ;
+    skos:closeMatch cito:hasCitedEntity, pulse:references .
+
+openCitations:creation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "creation"@en ;
+    skos:definition "Publication date ('YYYY', 'YYYY-MM', or 'YYYY-MM-DD') of the citing resource establishing when the citation was created."@en ;
+    rdfs:domain openCitations:Citation ;
+    rdfs:range xsd:string ;
+    skos:closeMatch cito:hasCitationCreationDate .
+
+openCitations:timespan a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "timespan"@en ;
+    skos:definition "ISO-8601 / XSD duration string ('P2Y4M11D' or negative '-P1M' when preprints/online-first invert dates) between citing creation date and cited publication date."@en ;
+    rdfs:domain openCitations:Citation ;
+    rdfs:range xsd:string ;
+    skos:closeMatch cito:hasCitationTimeSpan .
+
+openCitations:journal_sc a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal_sc"@en ;
+    skos:definition "Journal self-citation indicator ('yes' or 'no'): 'yes' when citing and cited works belong to the same venue."@en ;
+    rdfs:domain openCitations:Citation ;
+    rdfs:range xsd:string .
+
+openCitations:author_sc a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "author_sc"@en ;
+    skos:definition "Author self-citation indicator ('yes' or 'no'): 'yes' when citing and cited works share at least one author."@en ;
+    rdfs:domain openCitations:Citation ;
+    rdfs:range xsd:string .
+
+# --- OpenCitations Meta Verbatim Wire Fields (Bibliographic Metadata) ---
+
+openCitations:omid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "omid"@en ;
+    skos:definition "OpenCitations Meta Identifier (e.g. 'br/0612345', 'ra/069876', 'ar/065432', 're/061111', 'id/062222')."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteOc:omid ;
+    skos:closeMatch pulse:platformInternalId .
+
+openCitations:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Verbatim space-separated list of all known scheme:value PIDs of the BibliographicResource (e.g. 'doi:10.1007/... omid:br/0612345 openalex:W2741809807 pmid:123456')."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+openCitations:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Title of the BibliographicResource (empty string '' when unrecorded in Meta CSV/API)."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name, schema:headline ;
+    skos:exactMatch reteOc:title .
+
+openCitations:author a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "author"@en ;
+    skos:definition "Semicolon-separated formatted author list in Meta API/CSV: 'Family, Given [omid:ra/... orcid:0000-0000-0000-000X]; ...'."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOc:creator, schema:author .
+
+openCitations:editor a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "editor"@en ;
+    skos:definition "Semicolon-separated formatted editor list in Meta API/CSV: 'Family, Given [omid:ra/... orcid:...]'."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:contributor .
+
+openCitations:pub_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pub_date"@en ;
+    skos:definition "Publication date string ('YYYY', 'YYYY-MM', or 'YYYY-MM-DD') in OpenCitations Meta."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOc:publicationDate, prism:publicationDate, schema:datePublished .
+
+openCitations:venue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "venue"@en ;
+    skos:definition "Formatted containing venue string in Meta API/CSV: 'Venue Title [omid:br/... issn:XXXX-XXXX isbn:...]'."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOc:partOf, dct:isPartOf .
+
+openCitations:volume a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "volume"@en ;
+    skos:definition "Volume designation string in OpenCitations Meta."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOc:volume, prism:volume .
+
+openCitations:issue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issue"@en ;
+    skos:definition "Issue designation string in OpenCitations Meta."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOc:issue, prism:number .
+
+openCitations:page a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "page"@en ;
+    skos:definition "Hyphenated starting-ending page range string (e.g. '101-118') in OpenCitations Meta."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOc:pageRange, prism:pageRange .
+
+openCitations:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Space-separated lowercase resource type label in OpenCitations Meta (e.g. 'journal article', 'book chapter', 'proceedings article', 'dataset', 'preprint')."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOc:resourceType ;
+    skos:closeMatch pulse:publicationType .
+
+openCitations:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Formatted publisher string in OpenCitations Meta: 'Publisher Name [omid:ra/... crossref:...]'."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOc:publishedBy, schema:publisher, dct:publisher .
+
+# --- OCDM / SPAR Graph Terms & Direct PID Join Properties ---
+
+openCitations:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Lowercased bare Digital Object Identifier extracted from id on BibliographicResource."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOc:doi, pulse:doi, datacite:doi .
+
+openCitations:pmid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pmid"@en ;
+    skos:definition "PubMed identifier extracted from id on BibliographicResource."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOc:pmid .
+
+openCitations:pmcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pmcid"@en ;
+    skos:definition "PubMed Central identifier (PMC...) on BibliographicResource."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string .
+
+openCitations:openalex a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openalex"@en ;
+    skos:definition "OpenAlex Work identifier ('W...') extracted from id on BibliographicResource."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOc:openalex .
+
+openCitations:issn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issn"@en ;
+    skos:definition "ISSN ('XXXX-XXXX') of the serial or containing venue."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOc:issn, prism:issn, datacite:issn .
+
+openCitations:isbn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isbn"@en ;
+    skos:definition "ISBN of a book, chapter container, or proceedings volume."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOc:isbn, prism:isbn, datacite:isbn .
+
+openCitations:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcid"@en ;
+    skos:definition "19-character ORCID iD ('0000-0000-0000-000X') on a ResponsibleAgent."@en ;
+    rdfs:domain openCitations:ResponsibleAgent ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOc:orcidId, pulse:orcidIdentifier, datacite:orcid .
+
+openCitations:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Full agent or organization name on a ResponsibleAgent (foaf:name in OCDM)."@en ;
+    rdfs:domain openCitations:ResponsibleAgent ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:name, schema:name ;
+    skos:exactMatch reteOc:agentName .
+
+openCitations:givenName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "givenName"@en ;
+    skos:definition "Given name of a person ResponsibleAgent (foaf:givenName in OCDM)."@en ;
+    rdfs:domain openCitations:ResponsibleAgent ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:givenName .
+
+openCitations:familyName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "familyName"@en ;
+    skos:definition "Family name of a person ResponsibleAgent (foaf:familyName in OCDM)."@en ;
+    rdfs:domain openCitations:ResponsibleAgent ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:familyName .
+
+openCitations:hasCitingEntity a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasCitingEntity"@en ;
+    skos:definition "OCDM/CiTO link from a Citation to its citing BibliographicResource."@en ;
+    rdfs:domain openCitations:Citation ;
+    rdfs:range openCitations:BibliographicResource ;
+    skos:exactMatch cito:hasCitingEntity .
+
+openCitations:hasCitedEntity a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasCitedEntity"@en ;
+    skos:definition "OCDM/CiTO link from a Citation to its cited BibliographicResource."@en ;
+    rdfs:domain openCitations:Citation ;
+    rdfs:range openCitations:BibliographicResource ;
+    skos:exactMatch cito:hasCitedEntity .
+
+openCitations:hasCitationCreationDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "hasCitationCreationDate"@en ;
+    skos:definition "OCDM/CiTO typed creation date (xsd:date / xsd:gYearMonth / xsd:gYear) on Citation."@en ;
+    rdfs:domain openCitations:Citation ;
+    rdfs:range xsd:string ;
+    skos:exactMatch cito:hasCitationCreationDate .
+
+openCitations:hasCitationTimeSpan a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "hasCitationTimeSpan"@en ;
+    skos:definition "OCDM/CiTO xsd:duration timespan on Citation."@en ;
+    rdfs:domain openCitations:Citation ;
+    rdfs:range xsd:duration ;
+    skos:exactMatch cito:hasCitationTimeSpan .
+
+openCitations:cites a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "cites"@en ;
+    skos:definition "Direct BibliographicResource -> BibliographicResource citation edge (cito:cites)."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range openCitations:BibliographicResource ;
+    skos:exactMatch reteOc:cites, cito:cites, pulse:references .
+
+openCitations:isDocumentContextFor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isDocumentContextFor"@en ;
+    skos:definition "OCDM/PRO link from a BibliographicResource to an AgentRole."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range openCitations:AgentRole ;
+    skos:exactMatch reteOc:hasContributor, pro:isDocumentContextFor .
+
+openCitations:isHeldBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isHeldBy"@en ;
+    skos:definition "OCDM/PRO link from an AgentRole to the ResponsibleAgent holding it."@en ;
+    rdfs:domain openCitations:AgentRole ;
+    rdfs:range openCitations:ResponsibleAgent ;
+    skos:exactMatch reteOc:isHeldBy, pro:isHeldBy .
+
+openCitations:withRole a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "withRole"@en ;
+    skos:definition "Role URI or role token ('author', 'editor', 'publisher') on an AgentRole."@en ;
+    rdfs:domain openCitations:AgentRole ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOc:withRole, pro:withRole .
+
+openCitations:hasNext a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasNext"@en ;
+    skos:definition "OCDM linked-list successor pointer ordering consecutive AgentRole nodes on a resource."@en ;
+    rdfs:domain openCitations:AgentRole ;
+    rdfs:range openCitations:AgentRole ;
+    skos:exactMatch ocdm:hasNext .
+
+openCitations:agentOrder a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "agentOrder"@en ;
+    skos:definition "1-based integer position of an AgentRole in the contributor list."@en ;
+    rdfs:domain openCitations:AgentRole ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOc:agentOrder .
+
+openCitations:partOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "partOf"@en ;
+    skos:definition "OCDM/FRBR containment hierarchy edge (article -> issue -> volume -> journal, or chapter -> book)."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range openCitations:BibliographicResource ;
+    rdfs:subPropertyOf dct:isPartOf ;
+    skos:exactMatch reteOc:partOf, frbr:partOf .
+
+openCitations:embodiment a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "embodiment"@en ;
+    skos:definition "OCDM/FaBiO link from a BibliographicResource to its ResourceEmbodiment."@en ;
+    rdfs:domain openCitations:BibliographicResource ;
+    rdfs:range openCitations:ResourceEmbodiment ;
+    skos:exactMatch fabio:embodiment .
+
+openCitations:startingPage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "startingPage"@en ;
+    skos:definition "Starting page literal on a ResourceEmbodiment (prism:startingPage)."@en ;
+    rdfs:domain openCitations:ResourceEmbodiment ;
+    rdfs:range xsd:string ;
+    skos:exactMatch prism:startingPage .
+
+openCitations:endingPage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "endingPage"@en ;
+    skos:definition "Ending page literal on a ResourceEmbodiment (prism:endingPage)."@en ;
+    rdfs:domain openCitations:ResourceEmbodiment ;
+    rdfs:range xsd:string ;
+    skos:exactMatch prism:endingPage .
+
+openCitations:format a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "format"@en ;
+    skos:definition "MIME media type on a ResourceEmbodiment (dcterms:format)."@en ;
+    rdfs:domain openCitations:ResourceEmbodiment ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:format .
+
+openCitations:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Access URL on a ResourceEmbodiment (frbr:exemplar / schema:url)."@en ;
+    rdfs:domain openCitations:ResourceEmbodiment ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+openCitations:hasIdentifier a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasIdentifier"@en ;
+    skos:definition "OCDM/SPAR DataCite link attaching an Identifier node to a BibliographicResource or ResponsibleAgent."@en ;
+    rdfs:range openCitations:Identifier ;
+    skos:exactMatch reteOc:hasIdentifier, datacite:hasIdentifier .
+
+openCitations:usesIdentifierScheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "usesIdentifierScheme"@en ;
+    skos:definition "Identifier scheme token or SPAR DataCite scheme URI on an Identifier."@en ;
+    rdfs:domain openCitations:Identifier ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOc:usesScheme, datacite:usesIdentifierScheme, pulse:identifierScheme .
+
+openCitations:hasLiteralValue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "hasLiteralValue"@en ;
+    skos:definition "Literal identifier string value on an OCDM Identifier (ito literal:hasLiteralValue)."@en ;
+    rdfs:domain openCitations:Identifier ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier ;
+    skos:exactMatch reteOc:identifierValue .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — OpenCitations Index API v2, Meta API v1 & OCDM Wire Schema
+# ---------------------------------------------------------
+# Each member carries skos:notation with the exact wire string emitted by the
+# upstream platform and skos:exactMatch / skos:closeMatch to Open Pulse and
+# community vocabularies where applicable.
+
+openCitations:ResourceTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenCitations Meta Resource Type Enumeration"@en ;
+    skos:definition "Space-separated lowercase wire values of openCitations:type in OpenCitations Meta API and CSV dumps."@en ;
+    skos:exactMatch pulse:PublicationTypeEnumeration .
+
+openCitations:type_journal_article a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal article"@en ;
+    skos:notation "journal article" ;
+    skos:definition "Peer-reviewed or serial journal article."@en ;
+    skos:exactMatch pulse:JournalArticle, reteOc:JournalArticle ;
+    skos:closeMatch fabio:JournalArticle .
+
+openCitations:type_book_chapter a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book chapter"@en ;
+    skos:notation "book chapter" ;
+    skos:definition "Chapter published within a book."@en ;
+    skos:exactMatch pulse:BookChapter, reteOc:BookChapter ;
+    skos:closeMatch fabio:BookChapter .
+
+openCitations:type_proceedings_article a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "proceedings article"@en ;
+    skos:notation "proceedings article" ;
+    skos:definition "Paper published in conference or workshop proceedings."@en ;
+    skos:exactMatch pulse:ConferencePaper, reteOc:ProceedingsArticle ;
+    skos:closeMatch fabio:ProceedingsPaper .
+
+openCitations:type_dataset a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dataset"@en ;
+    skos:notation "dataset" ;
+    skos:definition "Research dataset or data deposit."@en ;
+    skos:exactMatch pulse:DatasetPublication, reteOc:Dataset ;
+    skos:closeMatch fabio:Dataset .
+
+openCitations:type_data_file a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "data file"@en ;
+    skos:notation "data file" ;
+    skos:definition "Data file resource."@en ;
+    skos:closeMatch pulse:DatasetPublication .
+
+openCitations:type_preprint a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "preprint"@en ;
+    skos:notation "preprint" ;
+    skos:definition "Preprint manuscript."@en ;
+    skos:exactMatch pulse:Preprint, reteOc:Preprint ;
+    skos:closeMatch fabio:Preprint .
+
+openCitations:type_posted_content a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "posted content"@en ;
+    skos:notation "posted content" ;
+    skos:definition "Posted web or preprint manuscript."@en ;
+    skos:closeMatch pulse:Preprint .
+
+openCitations:type_dissertation a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dissertation"@en ;
+    skos:notation "dissertation" ;
+    skos:definition "Academic dissertation or thesis."@en ;
+    skos:exactMatch pulse:Dissertation, reteOc:Dissertation ;
+    skos:closeMatch fabio:Thesis .
+
+openCitations:type_report a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "report"@en ;
+    skos:notation "report" ;
+    skos:definition "Technical or institutional report."@en ;
+    skos:exactMatch pulse:Report, reteOc:Report ;
+    skos:closeMatch fabio:ReportDocument .
+
+openCitations:type_report_series a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "report series"@en ;
+    skos:notation "report series" ;
+    skos:definition "Technical report series."@en .
+
+openCitations:type_book a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book"@en ;
+    skos:notation "book" ;
+    skos:definition "Complete book resource."@en ;
+    skos:exactMatch reteOc:Book ;
+    skos:closeMatch fabio:Book .
+
+openCitations:type_edited_book a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "edited book"@en ;
+    skos:notation "edited book" ;
+    skos:definition "Edited multi-author book."@en ;
+    skos:closeMatch fabio:Book .
+
+openCitations:type_monograph a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "monograph"@en ;
+    skos:notation "monograph" ;
+    skos:definition "Scholarly monograph."@en ;
+    skos:closeMatch fabio:Book .
+
+openCitations:type_reference_book a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "reference book"@en ;
+    skos:notation "reference book" ;
+    skos:definition "Reference handbook, dictionary, or encyclopedia."@en ;
+    skos:exactMatch reteOc:ReferenceBook ;
+    skos:closeMatch fabio:ReferenceBook .
+
+openCitations:type_reference_entry a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "reference entry"@en ;
+    skos:notation "reference entry" ;
+    skos:definition "Entry within a reference book."@en ;
+    skos:exactMatch reteOc:ReferenceEntry ;
+    skos:closeMatch fabio:ReferenceEntry .
+
+openCitations:type_book_series a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book series"@en ;
+    skos:notation "book series" ;
+    skos:definition "Book series container."@en ;
+    skos:exactMatch reteOc:BookSeries ;
+    skos:closeMatch fabio:BookSeries .
+
+openCitations:type_book_set a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book set"@en ;
+    skos:notation "book set" ;
+    skos:definition "Multi-volume book set."@en .
+
+openCitations:type_book_part a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book part"@en ;
+    skos:notation "book part" ;
+    skos:definition "Part division of a book."@en .
+
+openCitations:type_book_section a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book section"@en ;
+    skos:notation "book section" ;
+    skos:definition "Section division of a book."@en .
+
+openCitations:type_book_track a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book track"@en ;
+    skos:notation "book track" ;
+    skos:definition "Track component of a book."@en .
+
+openCitations:type_journal a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal"@en ;
+    skos:notation "journal" ;
+    skos:definition "Serial journal container."@en ;
+    skos:exactMatch reteOc:Journal ;
+    skos:closeMatch fabio:Journal .
+
+openCitations:type_journal_volume a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal volume"@en ;
+    skos:notation "journal volume" ;
+    skos:definition "Volume of a serial journal."@en ;
+    skos:closeMatch fabio:JournalVolume .
+
+openCitations:type_journal_issue a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal issue"@en ;
+    skos:notation "journal issue" ;
+    skos:definition "Issue of a serial journal."@en ;
+    skos:closeMatch fabio:JournalIssue .
+
+openCitations:type_proceedings a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "proceedings"@en ;
+    skos:notation "proceedings" ;
+    skos:definition "Conference proceedings container."@en ;
+    skos:exactMatch reteOc:Proceedings ;
+    skos:closeMatch fabio:AcademicProceedings .
+
+openCitations:type_proceedings_series a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "proceedings series"@en ;
+    skos:notation "proceedings series" ;
+    skos:definition "Conference proceedings series."@en .
+
+openCitations:type_peer_review a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "peer review"@en ;
+    skos:notation "peer review" ;
+    skos:definition "Peer-review report."@en ;
+    skos:closeMatch fabio:Review .
+
+openCitations:type_standard a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "standard"@en ;
+    skos:notation "standard" ;
+    skos:definition "Technical standard document."@en ;
+    skos:closeMatch fabio:TechnicalStandard .
+
+openCitations:type_standard_series a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "standard series"@en ;
+    skos:notation "standard series" ;
+    skos:definition "Technical standard series."@en .
+
+openCitations:type_component a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "component"@en ;
+    skos:notation "component" ;
+    skos:definition "Supplementary figure, table, or component."@en .
+
+openCitations:type_web_content a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "web content"@en ;
+    skos:notation "web content" ;
+    skos:definition "Web document or online resource."@en ;
+    skos:exactMatch reteOc:WebContent ;
+    skos:closeMatch fabio:WebContent .
+
+openCitations:type_other a openCitations:ResourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:definition "Bibliographic resource outside standard OCDM subtypes."@en ;
+    skos:exactMatch pulse:OtherPublicationType .
+
+openCitations:SelfCitationFlagEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenCitations Self-Citation Flag Enumeration"@en ;
+    skos:definition "Wire values ('yes' / 'no') of openCitations:journal_sc and openCitations:author_sc in OpenCitations Index."@en .
+
+openCitations:sc_yes a openCitations:SelfCitationFlagEnumeration, skos:Concept ;
+    skos:prefLabel "yes"@en ;
+    skos:notation "yes" ;
+    skos:definition "Citing and cited works share a journal venue (journal_sc) or at least one author (author_sc)."@en .
+
+openCitations:sc_no a openCitations:SelfCitationFlagEnumeration, skos:Concept ;
+    skos:prefLabel "no"@en ;
+    skos:notation "no" ;
+    skos:definition "No shared journal venue (journal_sc) or shared author (author_sc) detected."@en .
+
+openCitations:RoleEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenCitations Agent Role Enumeration"@en ;
+    skos:definition "OCDM/PRO contributor roles represented by AgentRole nodes."@en ;
+    skos:exactMatch reteOc:ResourceRole .
+
+openCitations:role_author a openCitations:RoleEnumeration, skos:Concept ;
+    skos:prefLabel "author"@en ;
+    skos:notation "author" ;
+    skos:definition "Author of the bibliographic resource."@en ;
+    skos:exactMatch reteOc:role-author ;
+    skos:closeMatch pro:author .
+
+openCitations:role_editor a openCitations:RoleEnumeration, skos:Concept ;
+    skos:prefLabel "editor"@en ;
+    skos:notation "editor" ;
+    skos:definition "Editor of the bibliographic resource."@en ;
+    skos:exactMatch reteOc:role-editor ;
+    skos:closeMatch pro:editor .
+
+openCitations:role_publisher a openCitations:RoleEnumeration, skos:Concept ;
+    skos:prefLabel "publisher"@en ;
+    skos:notation "publisher" ;
+    skos:definition "Publisher of the bibliographic resource."@en ;
+    skos:exactMatch reteOc:role-publisher ;
+    skos:closeMatch pro:publisher .
+
+openCitations:IdentifierSchemeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenCitations Identifier Scheme Enumeration"@en ;
+    skos:definition "Persistent identifier prefix tokens used in OpenCitations id strings and Identifier nodes."@en ;
+    skos:exactMatch reteOc:IdentifierScheme ;
+    skos:closeMatch pulse:IdentifierSchemeEnumeration .
+
+openCitations:scheme_omid a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "omid"@en ;
+    skos:notation "omid" ;
+    skos:definition "OpenCitations Meta Identifier."@en ;
+    skos:exactMatch reteOc:scheme-omid .
+
+openCitations:scheme_doi a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "doi"@en ;
+    skos:notation "doi" ;
+    skos:definition "Digital Object Identifier."@en ;
+    skos:exactMatch reteOc:scheme-doi ;
+    skos:closeMatch datacite:doi .
+
+openCitations:scheme_pmid a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "pmid"@en ;
+    skos:notation "pmid" ;
+    skos:definition "PubMed identifier."@en ;
+    skos:exactMatch reteOc:scheme-pmid, pulse:PMID ;
+    skos:closeMatch datacite:pmid .
+
+openCitations:scheme_pmcid a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "pmcid"@en ;
+    skos:notation "pmcid" ;
+    skos:definition "PubMed Central identifier."@en ;
+    skos:closeMatch datacite:pmcid .
+
+openCitations:scheme_openalex a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "openalex"@en ;
+    skos:notation "openalex" ;
+    skos:definition "OpenAlex identifier."@en ;
+    skos:exactMatch reteOc:scheme-openalex .
+
+openCitations:scheme_orcid a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "orcid"@en ;
+    skos:notation "orcid" ;
+    skos:definition "ORCID researcher identifier."@en ;
+    skos:closeMatch datacite:orcid .
+
+openCitations:scheme_issn a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "issn"@en ;
+    skos:notation "issn" ;
+    skos:definition "International Standard Serial Number."@en ;
+    skos:exactMatch reteOc:scheme-issn, pulse:ISSN ;
+    skos:closeMatch datacite:issn .
+
+openCitations:scheme_isbn a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "isbn"@en ;
+    skos:notation "isbn" ;
+    skos:definition "International Standard Book Number."@en ;
+    skos:exactMatch reteOc:scheme-isbn, pulse:ISBN ;
+    skos:closeMatch datacite:isbn .
+
+openCitations:scheme_arxiv a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "arxiv"@en ;
+    skos:notation "arxiv" ;
+    skos:definition "arXiv preprint identifier."@en ;
+    skos:exactMatch pulse:arXiv ;
+    skos:closeMatch datacite:arxiv .
+
+openCitations:scheme_wikidata a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "wikidata"@en ;
+    skos:notation "wikidata" ;
+    skos:definition "Wikidata entity Q-identifier."@en ;
+    skos:closeMatch datacite:wikidata .
+
+openCitations:scheme_ror a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "ror"@en ;
+    skos:notation "ror" ;
+    skos:definition "Research Organization Registry identifier."@en .
+
+openCitations:scheme_crossref a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "crossref"@en ;
+    skos:notation "crossref" ;
+    skos:definition "Crossref member identifier."@en .
+
+openCitations:scheme_jid a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "jid"@en ;
+    skos:notation "jid" ;
+    skos:definition "Japanese Science and Technology Agency (J-STAGE) journal identifier."@en .
+
+openCitations:scheme_viaf a openCitations:IdentifierSchemeEnumeration, skos:Concept ;
+    skos:prefLabel "viaf"@en ;
+    skos:notation "viaf" ;
+    skos:definition "Virtual International Authority File identifier."@en ;
+    skos:closeMatch datacite:viaf .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — OpenCitations Index API v2, Meta API v1 & OCDM Wire Schema
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, devoid of sh:minCount) so raw
+# upstream payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/opencitations#"}}
+# validate directly with zero key renaming.
+
+openCitations:CitationShape
+    a sh:NodeShape ;
+    sh:targetClass openCitations:Citation ;
+    sh:closed false ;
+    rdfs:label "OpenCitations Index Citation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim OpenCitations Index API v2 (/citations, /references, /citation) and CSV citation records, plus OCDM Citation triples."@en ;
+    sh:property [ sh:path openCitations:oci ; sh:name "oci" ; sh:datatype xsd:string ; sh:pattern "^(|[0-9]+-[0-9]+)$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:citing ; sh:name "citing" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:cited ; sh:name "cited" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openCitations:creation ;
+        sh:name "creation" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openCitations:timespan ; sh:name "timespan" ; sh:datatype xsd:string ; sh:pattern "^(|-?P.*)$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:journal_sc ; sh:name "journal_sc" ; sh:datatype xsd:string ; sh:in ( "yes" "no" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:author_sc ; sh:name "author_sc" ; sh:datatype xsd:string ; sh:in ( "yes" "no" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openCitations:hasCitingEntity ;
+        sh:name "hasCitingEntity" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:BibliographicResourceShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openCitations:hasCitedEntity ;
+        sh:name "hasCitedEntity" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:BibliographicResourceShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openCitations:hasCitationCreationDate ;
+        sh:name "hasCitationCreationDate" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openCitations:hasCitationTimeSpan ;
+        sh:name "hasCitationTimeSpan" ;
+        sh:or (
+            [ sh:datatype xsd:duration ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+openCitations:BibliographicResourceShape
+    a sh:NodeShape ;
+    sh:targetClass openCitations:BibliographicResource ;
+    sh:closed false ;
+    rdfs:label "OpenCitations Meta BibliographicResource Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim OpenCitations Meta API v1 (/metadata) and CSV/Parquet records, plus OCDM BibliographicResource nodes."@en ;
+    sh:property [ sh:path openCitations:omid ; sh:name "omid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:author ; sh:name "author" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:editor ; sh:name "editor" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openCitations:pub_date ;
+        sh:name "pub_date" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openCitations:venue ; sh:name "venue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:volume ; sh:name "volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:issue ; sh:name "issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:page ; sh:name "page" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:pmid ; sh:name "pmid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:pmcid ; sh:name "pmcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:openalex ; sh:name "openalex" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openCitations:isbn ; sh:name "isbn" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openCitations:cites ;
+        sh:name "cites" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:BibliographicResourceShape
+    ] ;
+    sh:property [
+        sh:path openCitations:isDocumentContextFor ;
+        sh:name "isDocumentContextFor" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:AgentRoleShape
+    ] ;
+    sh:property [
+        sh:path openCitations:partOf ;
+        sh:name "partOf" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:BibliographicResourceShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openCitations:embodiment ;
+        sh:name "embodiment" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:ResourceEmbodimentShape
+    ] ;
+    sh:property [
+        sh:path openCitations:hasIdentifier ;
+        sh:name "hasIdentifier" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:IdentifierShape
+    ] .
+
+openCitations:ResponsibleAgentShape
+    a sh:NodeShape ;
+    sh:targetClass openCitations:ResponsibleAgent ;
+    sh:closed false ;
+    rdfs:label "OpenCitations ResponsibleAgent Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OCDM ResponsibleAgent (omid:ra/...) nodes."@en ;
+    sh:property [ sh:path openCitations:omid ; sh:name "omid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:givenName ; sh:name "givenName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:familyName ; sh:name "familyName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openCitations:hasIdentifier ;
+        sh:name "hasIdentifier" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:IdentifierShape
+    ] .
+
+openCitations:AgentRoleShape
+    a sh:NodeShape ;
+    sh:targetClass openCitations:AgentRole ;
+    sh:closed false ;
+    rdfs:label "OpenCitations AgentRole Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OCDM/PRO AgentRole (omid:ar/...) role-in-time nodes."@en ;
+    sh:property [ sh:path openCitations:omid ; sh:name "omid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openCitations:isHeldBy ;
+        sh:name "isHeldBy" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:ResponsibleAgentShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openCitations:withRole ; sh:name "withRole" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openCitations:hasNext ;
+        sh:name "hasNext" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:AgentRoleShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openCitations:agentOrder ; sh:name "agentOrder" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxCount 1 ] .
+
+openCitations:ResourceEmbodimentShape
+    a sh:NodeShape ;
+    sh:targetClass openCitations:ResourceEmbodiment ;
+    sh:closed false ;
+    rdfs:label "OpenCitations ResourceEmbodiment Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OCDM ResourceEmbodiment (omid:re/...) manifestation nodes."@en ;
+    sh:property [ sh:path openCitations:omid ; sh:name "omid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:startingPage ; sh:name "startingPage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:endingPage ; sh:name "endingPage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:format ; sh:name "format" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:url ; sh:name "url" ; sh:datatype xsd:string ] .
+
+openCitations:IdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass openCitations:Identifier ;
+    sh:closed false ;
+    rdfs:label "OpenCitations Identifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OCDM/SPAR DataCite Identifier (omid:id/...) nodes."@en ;
+    sh:property [ sh:path openCitations:omid ; sh:name "omid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:usesIdentifierScheme ; sh:name "usesIdentifierScheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:hasLiteralValue ; sh:name "hasLiteralValue" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

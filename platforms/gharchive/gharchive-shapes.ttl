@@ -1,0 +1,603 @@
+@prefix ghArchive: <https://openpulse.science/ontology/platforms/gharchive#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — GH Archive Public Event Stream
+# ---------------------------------------------------------
+
+ghArchive:EventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:Event ;
+    sh:closed false ;
+    rdfs:label "GH Archive Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GH Archive hourly NDJSON event envelopes."@en ;
+    sh:property [
+        sh:path ghArchive:id ;
+        sh:name "id" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:type ;
+        sh:name "type" ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "PushEvent" "PullRequestEvent" "IssuesEvent" "IssueCommentEvent"
+            "WatchEvent" "ForkEvent" "CreateEvent" "DeleteEvent" "ReleaseEvent"
+            "MemberEvent" "PublicEvent" "CommitCommentEvent"
+            "PullRequestReviewEvent" "PullRequestReviewCommentEvent"
+            "GollumEvent" "DiscussionEvent"
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ghArchive:public ; sh:name "public" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:actor ;
+        sh:name "actor" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ActorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:repo ;
+        sh:name "repo" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:RepoRefShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:org ;
+        sh:name "org" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:OrgRefShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:payload ;
+        sh:name "payload" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:PayloadShape ;
+        sh:maxCount 1
+    ] .
+
+# --- Concrete prov:Activity Event Subclass Shapes ---
+
+ghArchive:PushEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:PushEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive PushEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for PushEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:PullRequestEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:PullRequestEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive PullRequestEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for PullRequestEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:IssuesEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:IssuesEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive IssuesEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for IssuesEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:IssueCommentEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:IssueCommentEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive IssueCommentEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for IssueCommentEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:WatchEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:WatchEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive WatchEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for WatchEvent (star) activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:ForkEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:ForkEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive ForkEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for ForkEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:CreateEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:CreateEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive CreateEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for CreateEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:DeleteEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:DeleteEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive DeleteEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for DeleteEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:ReleaseEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:ReleaseEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive ReleaseEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for ReleaseEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:MemberEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:MemberEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive MemberEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for MemberEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:PublicEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:PublicEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive PublicEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for PublicEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:CommitCommentEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:CommitCommentEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive CommitCommentEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for CommitCommentEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:PullRequestReviewEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:PullRequestReviewEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive PullRequestReviewEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for PullRequestReviewEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:PullRequestReviewCommentEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:PullRequestReviewCommentEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive PullRequestReviewCommentEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for PullRequestReviewCommentEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:GollumEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:GollumEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive GollumEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for GollumEvent wiki activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+ghArchive:DiscussionEventShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:DiscussionEvent ;
+    sh:closed false ;
+    rdfs:label "GH Archive DiscussionEvent Shape"@en ;
+    rdfs:comment "Open SHACL shape for DiscussionEvent activity nodes."@en ;
+    sh:node ghArchive:EventShape .
+
+# --- Embedded Envelope & Payload Shapes ---
+
+ghArchive:ActorShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:Actor ;
+    sh:closed false ;
+    rdfs:label "GH Archive Actor Shape"@en ;
+    rdfs:comment "Open SHACL shape validating embedded event.actor and payload user/member objects."@en ;
+    sh:property [ sh:path ghArchive:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:login ; sh:name "login" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:display_login ; sh:name "display_login" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:gravatar_id ; sh:name "gravatar_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ghArchive:RepoRefShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:RepoRef ;
+    sh:closed false ;
+    rdfs:label "GH Archive RepoRef Shape"@en ;
+    rdfs:comment "Open SHACL shape validating embedded event.repo references ({id, name, url})."@en ;
+    sh:property [ sh:path ghArchive:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:name ; sh:name "name" ; sh:datatype xsd:string ; sh:pattern "^[^/\\s]+/[^/\\s]+$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ghArchive:OrgRefShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:OrgRef ;
+    sh:closed false ;
+    rdfs:label "GH Archive OrgRef Shape"@en ;
+    rdfs:comment "Open SHACL shape validating embedded event.org references ({id, login, gravatar_id, url, avatar_url})."@en ;
+    sh:property [ sh:path ghArchive:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:login ; sh:name "login" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:gravatar_id ; sh:name "gravatar_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ghArchive:PayloadShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:Payload ;
+    sh:closed false ;
+    rdfs:label "GH Archive Payload Shape"@en ;
+    rdfs:comment "Open SHACL shape validating polymorphic event.payload objects across all GH Archive event types."@en ;
+    sh:property [ sh:path ghArchive:action ; sh:name "action" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:push_id ; sh:name "push_id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:repository_id ; sh:name "repository_id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:distinct_size ; sh:name "distinct_size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:ref ; sh:name "ref" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:ref_type ; sh:name "ref_type" ; sh:datatype xsd:string ; sh:in ( "branch" "tag" "repository" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:master_branch ; sh:name "master_branch" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:pusher_type ; sh:name "pusher_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:head ; sh:name "head" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:before ; sh:name "before" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:number ; sh:name "number" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:commits ;
+        sh:name "commits" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:CommitPayloadShape
+    ] ;
+    sh:property [
+        sh:path ghArchive:pull_request ;
+        sh:name "pull_request" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:PullRequestPayloadShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:issue ;
+        sh:name "issue" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:IssuePayloadShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:comment ;
+        sh:name "comment" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:CommentPayloadShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ghArchive:review ; sh:name "review" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:release ;
+        sh:name "release" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ReleasePayloadShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:forkee ;
+        sh:name "forkee" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ForkeePayloadShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:member ;
+        sh:name "member" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ActorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ghArchive:pages ; sh:name "pages" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+ghArchive:CommitPayloadShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:CommitPayload ;
+    sh:closed false ;
+    rdfs:label "GH Archive CommitPayload Shape"@en ;
+    rdfs:comment "Open SHACL shape validating payload.commits[] items."@en ;
+    sh:property [ sh:path ghArchive:sha ; sh:name "sha" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:message ; sh:name "message" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:distinct ; sh:name "distinct" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:author ;
+        sh:name "author" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:CommitAuthorShape ;
+        sh:maxCount 1
+    ] .
+
+ghArchive:CommitAuthorShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:CommitAuthor ;
+    sh:closed false ;
+    rdfs:label "GH Archive CommitAuthor Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CommitPayload.author ({name, email})."@en ;
+    sh:property [ sh:path ghArchive:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ghArchive:PullRequestPayloadShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:PullRequestPayload ;
+    sh:closed false ;
+    rdfs:label "GH Archive PullRequestPayload Shape"@en ;
+    rdfs:comment "Open SHACL shape validating payload.pull_request objects."@en ;
+    sh:property [ sh:path ghArchive:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:number ; sh:name "number" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:state ; sh:name "state" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:body ; sh:name "body" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:draft ; sh:name "draft" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:merged ; sh:name "merged" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:merge_commit_sha ; sh:name "merge_commit_sha" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:commits ; sh:name "commits" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:additions ; sh:name "additions" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:deletions ; sh:name "deletions" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:changed_files ; sh:name "changed_files" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:comments ; sh:name "comments" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:review_comments ; sh:name "review_comments" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:user ;
+        sh:name "user" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ActorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:merged_by ;
+        sh:name "merged_by" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ActorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ghArchive:labels ; sh:name "labels" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [
+        sh:path ghArchive:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:updated_at ;
+        sh:name "updated_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:closed_at ;
+        sh:name "closed_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:merged_at ;
+        sh:name "merged_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+ghArchive:IssuePayloadShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:IssuePayload ;
+    sh:closed false ;
+    rdfs:label "GH Archive IssuePayload Shape"@en ;
+    rdfs:comment "Open SHACL shape validating payload.issue objects."@en ;
+    sh:property [ sh:path ghArchive:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:number ; sh:name "number" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:state ; sh:name "state" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:body ; sh:name "body" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:comments ; sh:name "comments" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:user ;
+        sh:name "user" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ActorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ghArchive:labels ; sh:name "labels" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [
+        sh:path ghArchive:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:updated_at ;
+        sh:name "updated_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:closed_at ;
+        sh:name "closed_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+ghArchive:CommentPayloadShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:CommentPayload ;
+    sh:closed false ;
+    rdfs:label "GH Archive CommentPayload Shape"@en ;
+    rdfs:comment "Open SHACL shape validating payload.comment objects."@en ;
+    sh:property [ sh:path ghArchive:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:body ; sh:name "body" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:commit_id ; sh:name "commit_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:path ; sh:name "path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:position ; sh:name "position" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:user ;
+        sh:name "user" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ActorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:updated_at ;
+        sh:name "updated_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+ghArchive:ReleasePayloadShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:ReleasePayload ;
+    sh:closed false ;
+    rdfs:label "GH Archive ReleasePayload Shape"@en ;
+    rdfs:comment "Open SHACL shape validating payload.release objects."@en ;
+    sh:property [ sh:path ghArchive:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:tag_name ; sh:name "tag_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:target_commitish ; sh:name "target_commitish" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:body ; sh:name "body" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:draft ; sh:name "draft" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:prerelease ; sh:name "prerelease" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:author ;
+        sh:name "author" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ActorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:published_at ;
+        sh:name "published_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+ghArchive:ForkeePayloadShape
+    a sh:NodeShape ;
+    sh:targetClass ghArchive:ForkeePayload ;
+    sh:closed false ;
+    rdfs:label "GH Archive ForkeePayload Shape"@en ;
+    rdfs:comment "Open SHACL shape validating payload.forkee embedded repository snapshots."@en ;
+    sh:property [ sh:path ghArchive:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:full_name ; sh:name "full_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:default_branch ; sh:name "default_branch" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:topics ; sh:name "topics" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ghArchive:fork ; sh:name "fork" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:archived ; sh:name "archived" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:stargazers_count ; sh:name "stargazers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:forks_count ; sh:name "forks_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:open_issues_count ; sh:name "open_issues_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ghArchive:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ghArchive:owner ;
+        sh:name "owner" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node ghArchive:ActorShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:created_at ;
+        sh:name "created_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:updated_at ;
+        sh:name "updated_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ghArchive:pushed_at ;
+        sh:name "pushed_at" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] .

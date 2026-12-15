@@ -1,0 +1,95 @@
+@prefix renkuLab: <https://openpulse.science/ontology/platforms/renkulab#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — RenkuLab Data Services Wire Vocabularies
+# ---------------------------------------------------------
+
+renkuLab:VisibilityEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "RenkuLab Visibility Enumeration"@en ;
+    skos:definition "Wire values of renkuLab:visibility on Project and DataConnector payloads."@en ;
+    skos:exactMatch pulse:VisibilityEnumeration .
+
+renkuLab:visibility_public a renkuLab:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "public"@en ;
+    skos:notation "public" ;
+    skos:definition "Publicly visible to all visitors on RenkuLab."@en ;
+    skos:exactMatch pulse:PublicVisibility .
+
+renkuLab:visibility_private a renkuLab:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "private"@en ;
+    skos:notation "private" ;
+    skos:definition "Visible only to explicit Project or Group members."@en ;
+    skos:exactMatch pulse:PrivateVisibility .
+
+renkuLab:visibility_internal a renkuLab:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "internal"@en ;
+    skos:notation "internal" ;
+    skos:definition "Visible to authenticated users of the RenkuLab deployment."@en ;
+    skos:exactMatch pulse:InternalVisibility .
+
+renkuLab:MemberRoleEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "RenkuLab Member Role Enumeration"@en ;
+    skos:definition "Wire values of renkuLab:role on project and group Member entries."@en .
+
+renkuLab:role_owner a renkuLab:MemberRoleEnumeration, skos:Concept ;
+    skos:prefLabel "owner"@en ;
+    skos:notation "owner" ;
+    skos:definition "Full administrative control over the Project or Group."@en .
+
+renkuLab:role_editor a renkuLab:MemberRoleEnumeration, skos:Concept ;
+    skos:prefLabel "editor"@en ;
+    skos:notation "editor" ;
+    skos:definition "Read/write access to modify Project or Group resources."@en .
+
+renkuLab:role_viewer a renkuLab:MemberRoleEnumeration, skos:Concept ;
+    skos:prefLabel "viewer"@en ;
+    skos:notation "viewer" ;
+    skos:definition "Read-only access to the Project or Group."@en .
+
+renkuLab:NamespaceKindEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "RenkuLab Namespace Kind Enumeration"@en ;
+    skos:definition "Wire values of renkuLab:namespace_kind on Namespace payloads."@en .
+
+renkuLab:ns_user a renkuLab:NamespaceKindEnumeration, skos:Concept ;
+    skos:prefLabel "user"@en ;
+    skos:notation "user" ;
+    skos:definition "Personal user namespace."@en .
+
+renkuLab:ns_group a renkuLab:NamespaceKindEnumeration, skos:Concept ;
+    skos:prefLabel "group"@en ;
+    skos:notation "group" ;
+    skos:definition "Collaborative group namespace."@en .
+
+renkuLab:SearchEntityTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "RenkuLab Search Entity Type Enumeration"@en ;
+    skos:definition "Wire values of renkuLab:type on /api/data/search/query results."@en .
+
+renkuLab:type_Project a renkuLab:SearchEntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Project"@en ;
+    skos:notation "Project" ;
+    skos:definition "RenkuLab Project search hit."@en .
+
+renkuLab:type_User a renkuLab:SearchEntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "User"@en ;
+    skos:notation "User" ;
+    skos:definition "RenkuLab User search hit."@en .
+
+renkuLab:type_Group a renkuLab:SearchEntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Group"@en ;
+    skos:notation "Group" ;
+    skos:definition "RenkuLab Group search hit."@en .
+
+renkuLab:type_DataConnector a renkuLab:SearchEntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "DataConnector"@en ;
+    skos:notation "DataConnector" ;
+    skos:definition "RenkuLab DataConnector search hit."@en .

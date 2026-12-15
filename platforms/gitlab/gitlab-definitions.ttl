@@ -1,0 +1,686 @@
+@prefix gitLab: <https://openpulse.science/ontology/platforms/gitlab#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — GitLab REST API v4
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/gitlab#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - GitLab REST API v4" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim GitLab REST API v4 JSON wire payloads across gitlab.com and self-hosted GitLab deployments (such as gitlab.epfl.ch, gitlab.ethz.ch, and gitlab.renkulab.io) for projects, groups, subgroups, users, namespaces, repository statistics, licenses, and permissions, with direct alignments to the Open Pulse raw and canonical ontologies." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://docs.gitlab.com/ee/api/rest/>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (PascalCase per GitLab REST v4 object type)
+# ---------------------------------------------------------
+
+gitLab:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitLab Project"@en ;
+    skos:definition "Git repository project resource returned by GET /api/v4/projects/{id}, GET /api/v4/projects, and nested forked_from_project summaries."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode .
+
+gitLab:Group a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitLab Group"@en ;
+    skos:definition "Organizational group or nested subgroup resource returned by GET /api/v4/groups/{id} and GET /api/v4/groups."@en ;
+    rdfs:subClassOf org:Organization, pulse:OrganizationProfile .
+
+gitLab:User a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitLab User"@en ;
+    skos:definition "User account resource returned by GET /api/v4/users/{id}, embedded project.owner objects, and GET /api/v4/projects/{id}/members/all."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile .
+
+gitLab:Namespace a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitLab Namespace"@en ;
+    skos:definition "Embedded namespace summary object (kind 'user' or 'group') returned under project.namespace on GET /api/v4/projects/{id}."@en ;
+    rdfs:subClassOf pulse:PlatformProfile .
+
+gitLab:ProjectStatistics a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitLab Project Statistics"@en ;
+    skos:definition "Nested repository storage and commit statistics object returned under project.statistics when statistics=true."@en .
+
+gitLab:Permissions a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitLab Project Permissions"@en ;
+    skos:definition "Nested caller permission envelope (project_access, group_access) returned under project.permissions."@en .
+
+gitLab:AccessGrant a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitLab Access Grant"@en ;
+    skos:definition "Numeric access_level and notification_level grant descriptor nested under project_access or group_access in Permissions."@en .
+
+gitLab:ProjectLicense a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitLab Project License"@en ;
+    skos:definition "Detected license summary object returned under project.license when license=true on GET /api/v4/projects/{id}."@en ;
+    rdfs:subClassOf schema:CreativeWork .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim GitLab REST API v4 Wire Keys
+# ---------------------------------------------------------
+
+# --- Shared Identity, Paths & URLs ---
+
+gitLab:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Immutable per-instance numeric GitLab database identifier (integer) on Project, Group, User, or Namespace."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId ;
+    skos:editorialNote "Cast integer to xsd:string for pulse:platformInternalId, and always pair self-hosted GitLab profiles with pulse:platformInstance (e.g. https://gitlab.epfl.ch) because numeric IDs collide across independent GitLab deployments."@en .
+
+gitLab:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Display name of a Project, Group, User, Namespace, or ProjectLicense."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+gitLab:name_with_namespace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name_with_namespace"@en ;
+    skos:definition "Human-readable project name prefixed by its group/user hierarchy (e.g. 'Swiss Data Science Center / GIMIE')."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string .
+
+gitLab:path a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "path"@en ;
+    skos:definition "Single-segment URL path slug of a Project, Group, or Namespace (without parent group prefix)."@en ;
+    rdfs:range xsd:string .
+
+gitLab:path_with_namespace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "path_with_namespace"@en ;
+    skos:definition "Full slash-delimited namespace + project slug (e.g. 'group/subgroup/project')."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:repositoryHandle .
+
+gitLab:full_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "full_name"@en ;
+    skos:definition "Hierarchical display name of a Group including ancestor groups (e.g. 'EPFL / ENAC / IIE')."@en ;
+    rdfs:domain gitLab:Group ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+gitLab:full_path a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "full_path"@en ;
+    skos:definition "Hierarchical URL slug of a Group or Namespace including ancestor groups (e.g. 'epfl/enac/iie')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:organizationHandle .
+
+gitLab:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Free-text description of a Project or Group."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+gitLab:web_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "web_url"@en ;
+    skos:definition "Browser-facing HTTPS URL of a Project, Group, User, or Namespace on its GitLab instance."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url, schema:codeRepository ;
+    skos:editorialNote "Use transform: web_iri when projecting to sh:IRI properties (schema:url, schema:codeRepository). Also determines pulse:platformInstance for self-hosted GitLab hosts."@en .
+
+gitLab:avatar_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "avatar_url"@en ;
+    skos:definition "Avatar image URL for a Project, Group, User, or Namespace (nullable)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image ;
+    skos:editorialNote "Requires transform: web_iri when mapping to schema:image."@en .
+
+# --- Project Git URLs, Visibility, Metrics & Feature Flags ---
+
+gitLab:http_url_to_repo a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "http_url_to_repo"@en ;
+    skos:definition "HTTPS Git clone URL of the Project (e.g. 'https://gitlab.epfl.ch/group/project.git')."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string .
+
+gitLab:ssh_url_to_repo a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ssh_url_to_repo"@en ;
+    skos:definition "SSH Git clone address of the Project (e.g. 'git@gitlab.epfl.ch:group/project.git')."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string .
+
+gitLab:readme_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "readme_url"@en ;
+    skos:definition "Browser URL to the default-branch README file of a Project (nullable)."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:readme ;
+    skos:editorialNote "Apply transform: web_iri when projecting to pulse:readme."@en .
+
+gitLab:license_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license_url"@en ;
+    skos:definition "Browser URL to the LICENSE file in the Project repository (returned when license=true)."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:license .
+
+gitLab:visibility a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "visibility"@en ;
+    skos:definition "Access visibility tier of a Project or Group ('public', 'internal', or 'private')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:visibility ;
+    skos:editorialNote "Map 'public' -> pulse:PublicVisibility, 'internal' -> pulse:InternalVisibility, 'private' -> pulse:PrivateVisibility."@en .
+
+gitLab:default_branch a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "default_branch"@en ;
+    skos:definition "Default Git branch name of the Project (e.g. 'main' or 'master'; null on empty_repo)."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:defaultBranch .
+
+gitLab:topics a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "topics"@en ;
+    skos:definition "Categorization topic strings attached to a Project (GitLab 14.5+ replacement for tag_list)."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:tag .
+
+gitLab:tag_list a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tag_list"@en ;
+    skos:definition "Deprecated GitLab REST v4 alias of topics (still emitted alongside topics as a JSON string array)."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:tag ;
+    skos:editorialNote "TRAP: tag_list is free-text categorization topics (pulse:tag), NEVER Git version tags (pulse:gitTagCount)!"@en .
+
+gitLab:star_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "star_count"@en ;
+    skos:definition "Number of users who have starred the Project."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:repositoryStars .
+
+gitLab:forks_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "forks_count"@en ;
+    skos:definition "Number of forks created from the Project."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:repositoryForks .
+
+gitLab:open_issues_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "open_issues_count"@en ;
+    skos:definition "Number of currently open issues on the Project (present when issues are enabled and readable)."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:openIssueCount .
+
+gitLab:archived a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "archived"@en ;
+    skos:definition "Whether the Project is archived and read-only."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch pulse:archived .
+
+gitLab:empty_repo a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "empty_repo"@en ;
+    skos:definition "Whether the Project's Git repository contains zero commits."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:boolean .
+
+gitLab:mirror a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mirror"@en ;
+    skos:definition "Whether pull mirroring from an upstream repository is configured on the Project."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:boolean .
+
+gitLab:issues_enabled a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issues_enabled"@en ;
+    skos:definition "Whether the GitLab issue tracker is enabled on the Project."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:boolean .
+
+gitLab:merge_requests_enabled a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "merge_requests_enabled"@en ;
+    skos:definition "Whether merge requests are enabled on the Project."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:boolean .
+
+gitLab:wiki_enabled a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wiki_enabled"@en ;
+    skos:definition "Whether the Project wiki is enabled."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch pulse:hasWiki .
+
+gitLab:jobs_enabled a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "jobs_enabled"@en ;
+    skos:definition "Whether GitLab CI/CD jobs are enabled on the Project."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:boolean .
+
+gitLab:snippets_enabled a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "snippets_enabled"@en ;
+    skos:definition "Whether code snippets are enabled on the Project."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:boolean .
+
+gitLab:container_registry_enabled a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "container_registry_enabled"@en ;
+    skos:definition "Whether the GitLab Container Registry is enabled on the Project."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:boolean .
+
+gitLab:packages_enabled a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "packages_enabled"@en ;
+    skos:definition "Whether the GitLab Package Registry is enabled on the Project."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:boolean .
+
+gitLab:service_desk_enabled a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "service_desk_enabled"@en ;
+    skos:definition "Whether email Service Desk issues are enabled on the Project."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:boolean .
+
+gitLab:issues_access_level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issues_access_level"@en ;
+    skos:definition "Feature access level for Project issues ('disabled', 'private', or 'enabled')."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string .
+
+gitLab:repository_access_level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "repository_access_level"@en ;
+    skos:definition "Feature access level for Project Git repository contents ('disabled', 'private', or 'enabled')."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string .
+
+gitLab:merge_requests_access_level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "merge_requests_access_level"@en ;
+    skos:definition "Feature access level for Project merge requests ('disabled', 'private', or 'enabled')."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string .
+
+gitLab:forking_access_level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "forking_access_level"@en ;
+    skos:definition "Feature access level for Project forking ('disabled', 'private', or 'enabled')."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string .
+
+gitLab:wiki_access_level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wiki_access_level"@en ;
+    skos:definition "Feature access level for Project wiki ('disabled', 'private', or 'enabled')."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string .
+
+gitLab:builds_access_level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "builds_access_level"@en ;
+    skos:definition "Feature access level for Project CI/CD pipelines ('disabled', 'private', or 'enabled')."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string .
+
+gitLab:snippets_access_level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "snippets_access_level"@en ;
+    skos:definition "Feature access level for Project snippets ('disabled', 'private', or 'enabled')."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string .
+
+gitLab:pages_access_level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pages_access_level"@en ;
+    skos:definition "Access control level for GitLab Pages ('disabled', 'private', 'enabled', or 'public')."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:hasPages .
+
+# --- Timestamps & Creator ---
+
+gitLab:created_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created_at"@en ;
+    skos:definition "ISO-8601 UTC creation timestamp of a Project, Group, or User."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateCreated .
+
+gitLab:updated_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated_at"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the Project metadata was last updated."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+gitLab:last_activity_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last_activity_at"@en ;
+    skos:definition "ISO-8601 UTC timestamp of the most recent push, issue, or merge-request activity on a Project."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified ;
+    skos:closeMatch pulse:pushedDate .
+
+gitLab:creator_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "creator_id"@en ;
+    skos:definition "Numeric user ID of the account that originally created the Project."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:integer .
+
+gitLab:import_status a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "import_status"@en ;
+    skos:definition "Repository import state ('none', 'scheduled', 'started', 'finished', 'failed')."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range xsd:string .
+
+# --- Nested Project & Group Relations ---
+
+gitLab:namespace a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "namespace"@en ;
+    skos:definition "Nested Namespace object (Group or personal User namespace) hosting the Project."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range gitLab:Namespace ;
+    skos:closeMatch pulse:ownedBy .
+
+gitLab:owner a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "owner"@en ;
+    skos:definition "Nested User object present when a Project lives directly under a personal user namespace."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range gitLab:User ;
+    rdfs:subPropertyOf pulse:ownedBy .
+
+gitLab:forked_from_project a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "forked_from_project"@en ;
+    skos:definition "Nested upstream Project summary present when the Project was forked from another Project on the same GitLab instance."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range gitLab:Project ;
+    rdfs:subPropertyOf pulse:isForkOf .
+
+gitLab:license a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "Nested ProjectLicense object returned when license=true is passed on GET /api/v4/projects/{id}."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range gitLab:ProjectLicense ;
+    skos:closeMatch schema:license .
+
+gitLab:statistics a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "statistics"@en ;
+    skos:definition "Nested ProjectStatistics object returned when statistics=true is passed on GET /api/v4/projects/{id}."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range gitLab:ProjectStatistics .
+
+gitLab:permissions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "permissions"@en ;
+    skos:definition "Nested Permissions object containing project_access and group_access grants for the caller."@en ;
+    rdfs:domain gitLab:Project ;
+    rdfs:range gitLab:Permissions .
+
+gitLab:_links a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "_links"@en ;
+    skos:definition "Hypermedia REST endpoint links map (self, issues, merge_requests, repo_branches, labels, events, members) on a Project."@en ;
+    rdfs:domain gitLab:Project .
+
+# --- Group & Namespace Properties ---
+
+gitLab:kind a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "kind"@en ;
+    skos:definition "Namespace discriminator on a GitLab Namespace object ('group' or 'user')."@en ;
+    rdfs:domain gitLab:Namespace ;
+    rdfs:range xsd:string .
+
+gitLab:parent_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent_id"@en ;
+    skos:definition "Numeric ID of the parent Group for a nested subgroup or Namespace (null for top-level groups)."@en ;
+    rdfs:range xsd:integer ;
+    skos:closeMatch org:unitOf .
+
+gitLab:request_access_enabled a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "request_access_enabled"@en ;
+    skos:definition "Whether non-members can request membership in the Group or Project."@en ;
+    rdfs:range xsd:boolean .
+
+gitLab:project_creation_level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "project_creation_level"@en ;
+    skos:definition "Minimum role permitted to create projects inside the Group ('noone', 'maintainer', 'developer')."@en ;
+    rdfs:domain gitLab:Group ;
+    rdfs:range xsd:string .
+
+gitLab:subgroup_creation_level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subgroup_creation_level"@en ;
+    skos:definition "Minimum role permitted to create subgroups inside the Group ('owner', 'maintainer')."@en ;
+    rdfs:domain gitLab:Group ;
+    rdfs:range xsd:string .
+
+# --- User & Project/Group Member Properties ---
+
+gitLab:username a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "username"@en ;
+    skos:definition "Bare GitLab account login handle on a User or member record."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:platformUsername .
+
+gitLab:state a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "state"@en ;
+    skos:definition "Lifecycle status of a GitLab User account ('active', 'blocked', 'deactivated', 'banned', 'ldap_blocked')."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:string .
+
+gitLab:locked a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "locked"@en ;
+    skos:definition "Whether the GitLab User account is currently locked."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:boolean .
+
+gitLab:bio a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "bio"@en ;
+    skos:definition "Free-text biography on a GitLab User profile."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:biography .
+
+gitLab:location a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "location"@en ;
+    skos:definition "Free-text geographic location on a GitLab User profile."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:location .
+
+gitLab:public_email a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "public_email"@en ;
+    skos:definition "Publicly visible contact email address configured on a GitLab User profile."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:email ;
+    skos:editorialNote "PRIVACY: Personal emails on Person/PlatformProfile nodes must pass through Open Pulse email anonymization policies where required."@en .
+
+gitLab:skype a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "skype"@en ;
+    skos:definition "Skype handle configured on a GitLab User profile."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:socialLink .
+
+gitLab:linkedin a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "linkedin"@en ;
+    skos:definition "LinkedIn profile handle or URL configured on a GitLab User profile."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:socialLink .
+
+gitLab:twitter a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "twitter"@en ;
+    skos:definition "X/Twitter handle or URL configured on a GitLab User profile."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:socialLink .
+
+gitLab:discord a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "discord"@en ;
+    skos:definition "Discord user ID or handle configured on a GitLab User profile."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:socialLink .
+
+gitLab:website_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "website_url"@en ;
+    skos:definition "Personal or academic website URL configured on a GitLab User profile."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:editorialNote "Requires transform: web_iri when mapping to schema:url."@en .
+
+gitLab:organization a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "organization"@en ;
+    skos:definition "Free-text affiliation/company string on a GitLab User profile (equivalent to GitHub's company field)."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:company ;
+    skos:editorialNote "TRAP: Despite its name, gitLab:organization on User is an unstructured free-text string (map to pulse:company), NOT an org:Organization object reference."@en .
+
+gitLab:job_title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "job_title"@en ;
+    skos:definition "Job title or academic role string on a GitLab User profile."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:string ;
+    skos:closeMatch org:role .
+
+gitLab:pronouns a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pronouns"@en ;
+    skos:definition "Personal pronouns string on a GitLab User profile."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:string .
+
+gitLab:bot a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "bot"@en ;
+    skos:definition "Whether the GitLab User is a project/group access-token bot or service account."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:boolean .
+
+gitLab:work_information a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "work_information"@en ;
+    skos:definition "Combined job_title and organization display string on a GitLab User profile."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:company .
+
+gitLab:followers a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "followers"@en ;
+    skos:definition "Number of accounts following the GitLab User."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:followerCount .
+
+gitLab:following a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "following"@en ;
+    skos:definition "Number of accounts followed by the GitLab User."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch pulse:followingCount .
+
+gitLab:access_level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "access_level"@en ;
+    skos:definition "Numeric GitLab role code on member entries or AccessGrant objects (10=Guest, 20=Reporter, 30=Developer, 40=Maintainer, 50=Owner)."@en ;
+    rdfs:range xsd:integer ;
+    skos:closeMatch org:role .
+
+gitLab:expires_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "expires_at"@en ;
+    skos:definition "ISO-8601 date ('YYYY-MM-DD') when a project or group membership expires (nullable)."@en ;
+    rdfs:domain gitLab:User ;
+    rdfs:range xsd:string .
+
+# --- ProjectStatistics, Permissions & ProjectLicense Properties ---
+
+gitLab:commit_count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "commit_count"@en ;
+    skos:definition "Total commit count on the default branch in ProjectStatistics."@en ;
+    rdfs:domain gitLab:ProjectStatistics ;
+    rdfs:range xsd:integer .
+
+gitLab:storage_size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "storage_size"@en ;
+    skos:definition "Total project storage consumption in bytes in ProjectStatistics."@en ;
+    rdfs:domain gitLab:ProjectStatistics ;
+    rdfs:range xsd:integer .
+
+gitLab:repository_size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "repository_size"@en ;
+    skos:definition "Git repository size in bytes in ProjectStatistics."@en ;
+    rdfs:domain gitLab:ProjectStatistics ;
+    rdfs:range xsd:integer .
+
+gitLab:wiki_size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wiki_size"@en ;
+    skos:definition "Wiki Git repository size in bytes in ProjectStatistics."@en ;
+    rdfs:domain gitLab:ProjectStatistics ;
+    rdfs:range xsd:integer .
+
+gitLab:lfs_objects_size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lfs_objects_size"@en ;
+    skos:definition "Git LFS objects storage size in bytes in ProjectStatistics."@en ;
+    rdfs:domain gitLab:ProjectStatistics ;
+    rdfs:range xsd:integer .
+
+gitLab:job_artifacts_size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "job_artifacts_size"@en ;
+    skos:definition "CI/CD job artifacts storage size in bytes in ProjectStatistics."@en ;
+    rdfs:domain gitLab:ProjectStatistics ;
+    rdfs:range xsd:integer .
+
+gitLab:pipeline_artifacts_size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pipeline_artifacts_size"@en ;
+    skos:definition "CI/CD pipeline artifacts storage size in bytes in ProjectStatistics."@en ;
+    rdfs:domain gitLab:ProjectStatistics ;
+    rdfs:range xsd:integer .
+
+gitLab:packages_size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "packages_size"@en ;
+    skos:definition "Package Registry storage size in bytes in ProjectStatistics."@en ;
+    rdfs:domain gitLab:ProjectStatistics ;
+    rdfs:range xsd:integer .
+
+gitLab:snippets_size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "snippets_size"@en ;
+    skos:definition "Repository snippets storage size in bytes in ProjectStatistics."@en ;
+    rdfs:domain gitLab:ProjectStatistics ;
+    rdfs:range xsd:integer .
+
+gitLab:uploads_size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "uploads_size"@en ;
+    skos:definition "Uploaded attachments storage size in bytes in ProjectStatistics."@en ;
+    rdfs:domain gitLab:ProjectStatistics ;
+    rdfs:range xsd:integer .
+
+gitLab:project_access a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "project_access"@en ;
+    skos:definition "Direct project-level AccessGrant object inside Permissions (nullable)."@en ;
+    rdfs:domain gitLab:Permissions ;
+    rdfs:range gitLab:AccessGrant .
+
+gitLab:group_access a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "group_access"@en ;
+    skos:definition "Inherited group-level AccessGrant object inside Permissions (nullable)."@en ;
+    rdfs:domain gitLab:Permissions ;
+    rdfs:range gitLab:AccessGrant .
+
+gitLab:notification_level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "notification_level"@en ;
+    skos:definition "Numeric notification level code inside an AccessGrant."@en ;
+    rdfs:domain gitLab:AccessGrant ;
+    rdfs:range xsd:integer .
+
+gitLab:key a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "key"@en ;
+    skos:definition "Lowercase license identifier key on a ProjectLicense (e.g. 'apache-2.0', 'mit', 'gpl-3.0')."@en ;
+    rdfs:domain gitLab:ProjectLicense ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:license .
+
+gitLab:nickname a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "nickname"@en ;
+    skos:definition "Short colloquial license nickname on a ProjectLicense (nullable)."@en ;
+    rdfs:domain gitLab:ProjectLicense ;
+    rdfs:range xsd:string .
+
+gitLab:html_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "html_url"@en ;
+    skos:definition "ChooseALicense reference webpage URL on a ProjectLicense."@en ;
+    rdfs:domain gitLab:ProjectLicense ;
+    rdfs:range xsd:string .
+
+gitLab:source_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source_url"@en ;
+    skos:definition "Canonical upstream license specification URL on a ProjectLicense."@en ;
+    rdfs:domain gitLab:ProjectLicense ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:license .

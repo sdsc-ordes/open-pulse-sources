@@ -1,0 +1,108 @@
+@prefix gitHub: <https://openpulse.science/ontology/platforms/github#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — GitHub Wire Value Vocabularies
+# ---------------------------------------------------------
+# Each member carries skos:notation with the exact wire string emitted by the
+# GitHub REST/GraphQL API and skos:exactMatch to its pulse:*Enumeration target
+# where applicable, enabling deterministic enum-table generation & checking.
+
+gitHub:VisibilityEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitHub Repository Visibility Enumeration"@en ;
+    skos:definition "Wire values of gitHub:visibility on GET /repos/{owner}/{repo}."@en ;
+    skos:exactMatch pulse:VisibilityEnumeration .
+
+gitHub:visibility_public a gitHub:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "public"@en ;
+    skos:notation "public" ;
+    skos:definition "Publicly readable repository."@en ;
+    skos:exactMatch pulse:PublicVisibility .
+
+gitHub:visibility_private a gitHub:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "private"@en ;
+    skos:notation "private" ;
+    skos:definition "Private repository visible only to authorized collaborators."@en ;
+    skos:exactMatch pulse:PrivateVisibility .
+
+gitHub:visibility_internal a gitHub:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "internal"@en ;
+    skos:notation "internal" ;
+    skos:definition "Enterprise-internal repository visible to enterprise members."@en ;
+    skos:exactMatch pulse:InternalVisibility .
+
+gitHub:AccountTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitHub Account Type Enumeration"@en ;
+    skos:definition "Wire values of gitHub:type on User, Organization, SimpleUser, and Contributor objects."@en .
+
+gitHub:type_User a gitHub:AccountTypeEnumeration, skos:Concept ;
+    skos:prefLabel "User"@en ;
+    skos:notation "User" ;
+    skos:definition "Standard human user account."@en .
+
+gitHub:type_Organization a gitHub:AccountTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Organization"@en ;
+    skos:notation "Organization" ;
+    skos:definition "GitHub organization account."@en .
+
+gitHub:type_Bot a gitHub:AccountTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Bot"@en ;
+    skos:notation "Bot" ;
+    skos:definition "GitHub App or automated bot account (e.g. dependabot[bot])."@en .
+
+gitHub:type_Mannequin a gitHub:AccountTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Mannequin"@en ;
+    skos:notation "Mannequin" ;
+    skos:definition "Placeholder account created during an enterprise migration import."@en .
+
+gitHub:PullRequestCreationPolicyEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitHub Pull Request Creation Policy Enumeration"@en ;
+    skos:definition "Wire values of gitHub:pull_request_creation_policy on Repository."@en .
+
+gitHub:pr_policy_all a gitHub:PullRequestCreationPolicyEnumeration, skos:Concept ;
+    skos:prefLabel "all"@en ;
+    skos:notation "all" ;
+    skos:definition "Any authenticated GitHub user may open a pull request."@en .
+
+gitHub:pr_policy_collaborators_only a gitHub:PullRequestCreationPolicyEnumeration, skos:Concept ;
+    skos:prefLabel "collaborators_only"@en ;
+    skos:notation "collaborators_only" ;
+    skos:definition "Only repository collaborators may open pull requests."@en .
+
+gitHub:SocialProviderEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitHub GraphQL SocialAccountProvider Enumeration"@en ;
+    skos:definition "Wire values of gitHub:provider on GraphQL v4 SocialAccount nodes."@en .
+
+gitHub:social_BLUESKY a gitHub:SocialProviderEnumeration, skos:Concept ;
+    skos:prefLabel "BLUESKY"@en ; skos:notation "BLUESKY" ; skos:definition "Bluesky profile link."@en .
+gitHub:social_FACEBOOK a gitHub:SocialProviderEnumeration, skos:Concept ;
+    skos:prefLabel "FACEBOOK"@en ; skos:notation "FACEBOOK" ; skos:definition "Facebook profile link."@en .
+gitHub:social_GENERIC a gitHub:SocialProviderEnumeration, skos:Concept ;
+    skos:prefLabel "GENERIC"@en ; skos:notation "GENERIC" ; skos:definition "Unclassified external profile or website URL (frequently ORCID)."@en .
+gitHub:social_HOMETOWN a gitHub:SocialProviderEnumeration, skos:Concept ;
+    skos:prefLabel "HOMETOWN"@en ; skos:notation "HOMETOWN" ; skos:definition "Hometown/Fediverse profile link."@en .
+gitHub:social_INSTAGRAM a gitHub:SocialProviderEnumeration, skos:Concept ;
+    skos:prefLabel "INSTAGRAM"@en ; skos:notation "INSTAGRAM" ; skos:definition "Instagram profile link."@en .
+gitHub:social_LINKEDIN a gitHub:SocialProviderEnumeration, skos:Concept ;
+    skos:prefLabel "LINKEDIN"@en ; skos:notation "LINKEDIN" ; skos:definition "LinkedIn profile link."@en .
+gitHub:social_MASTODON a gitHub:SocialProviderEnumeration, skos:Concept ;
+    skos:prefLabel "MASTODON"@en ; skos:notation "MASTODON" ; skos:definition "Mastodon profile link."@en .
+gitHub:social_NPM a gitHub:SocialProviderEnumeration, skos:Concept ;
+    skos:prefLabel "NPM"@en ; skos:notation "NPM" ; skos:definition "npm user/org profile link."@en .
+gitHub:social_REDDIT a gitHub:SocialProviderEnumeration, skos:Concept ;
+    skos:prefLabel "REDDIT"@en ; skos:notation "REDDIT" ; skos:definition "Reddit profile link."@en .
+gitHub:social_TWITCH a gitHub:SocialProviderEnumeration, skos:Concept ;
+    skos:prefLabel "TWITCH"@en ; skos:notation "TWITCH" ; skos:definition "Twitch channel link."@en .
+gitHub:social_TWITTER a gitHub:SocialProviderEnumeration, skos:Concept ;
+    skos:prefLabel "TWITTER"@en ; skos:notation "TWITTER" ; skos:definition "X/Twitter profile link."@en .
+gitHub:social_YOUTUBE a gitHub:SocialProviderEnumeration, skos:Concept ;
+    skos:prefLabel "YOUTUBE"@en ; skos:notation "YOUTUBE" ; skos:definition "YouTube channel link."@en .

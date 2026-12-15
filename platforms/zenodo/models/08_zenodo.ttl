@@ -1,0 +1,212 @@
+@prefix zen:     <https://w3id.org/rete/zenodo#> .
+@prefix dcite:   <https://w3id.org/rete/datacite#> .
+@prefix scholar: <https://w3id.org/rete/scholar#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+@prefix schema:  <https://schema.org/> .
+@prefix fabio:   <http://purl.org/spar/fabio/> .
+@prefix dwc:     <http://rs.tdwg.org/dwc/terms/> .
+
+#################################################################
+#  Ontology
+#################################################################
+
+zen: a owl:Ontology ;
+    dcterms:title "Zenodo Ontology (rete)"@en ;
+    rdfs:comment """A domain ontology for the Zenodo exporter data files
+        (https://zenodo.org/api/exporter). A Zenodo record is DataCite kernel-4.5
+        metadata — CERN.ZENODO is a DataCite client and Zenodo DOIs are DataCite
+        DOIs — so this ontology is a thin layer ON TOP OF the rete DataCite
+        ontology: zen:Record is a dcite:Resource, and Zenodo records REUSE the
+        DataCite relation vocabulary directly (dcite:isVersionOf, dcite:isPartOf,
+        dcite:cites, dcite:references, dcite:isSupplementTo, …) rather than
+        redefining it. Under the canonical-IRI policy a Zenodo record and its
+        DataCite counterpart mint to the same https://doi.org/{doi} node and
+        merge for free.
+
+        What this ontology ADDS is what is specific to Zenodo and dropped by the
+        bare DataCite metadata: community membership (zen:Community, e.g. the
+        Biodiversity Literature Repository), the concept (all-versions) DOI,
+        files, IIIF manifests, usage statistics, and — for the biosyslit slice —
+        taxonomic treatments carrying Darwin Core taxonomy (dwc:*).
+
+        Aligns to the rete scholarly hub: zen:Record is a scholar:Work (directly
+        and via dcite:Resource), so it is queryable alongside DataCite, OpenAIRE,
+        OpenCitations, ORCID, DBLP and ROR, and joins them on the shared DOI /
+        ORCID / ROR keys. See data/scholar/scholar.ttl.
+
+        Kept within OWL 2 QL (domain/range, subClass/subProperty, inverseOf and
+        existential superclass restrictions only) so rete's lazy query-rewriting
+        reasoner can use it."""@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:seeAlso dcite: , scholar: , <https://zenodo.org/> ;
+    owl:versionInfo "1.0.0 (2026-07-17)" .
+
+#################################################################
+#  Core classes
+#################################################################
+
+zen:Record a owl:Class ;
+    rdfs:label "Zenodo record"@en ;
+    rdfs:comment "One published Zenodo record version, identified by a recid and a DataCite DOI. Described with DataCite kernel-4.5 metadata plus a Zenodo landing page, community memberships, files and usage statistics. Every version of a deposit is its own record; they share a concept (parent) DOI."@en ;
+    rdfs:subClassOf dcite:Resource , scholar:Work .
+
+zen:Community a owl:Class ;
+    rdfs:label "Zenodo community"@en ;
+    rdfs:comment "A curated Zenodo community (collection of records), e.g. 'biosyslit' = the Biodiversity Literature Repository."@en ;
+    rdfs:subClassOf foaf:Group , dcat:Catalog .
+
+zen:File a owl:Class ;
+    rdfs:label "File"@en ;
+    rdfs:comment "A file attached to a Zenodo record."@en ;
+    rdfs:subClassOf schema:MediaObject .
+
+zen:TaxonomicTreatment a owl:Class ;
+    rdfs:label "Taxonomic treatment"@en ;
+    rdfs:comment "A taxonomic treatment (Biodiversity Literature Repository / Plazi): a text resource describing a taxon, carrying Darwin Core taxonomy (dwc:kingdom … dwc:genus, dwc:taxonRank, dwc:scientificNameAuthorship)."@en ;
+    rdfs:subClassOf dcite:Text ;
+    rdfs:seeAlso <http://plazi.org/> .
+
+#################################################################
+#  Object properties — Zenodo-specific
+#  (the relation network — versions, parts, citations — is REUSED
+#   from the DataCite ontology: dcite:isVersionOf, dcite:isPartOf,
+#   dcite:cites, dcite:references, dcite:isSupplementTo, …)
+#################################################################
+
+zen:inCommunity a owl:ObjectProperty ;
+    rdfs:label "in community"@en ;
+    rdfs:comment "The record belongs to a Zenodo community."@en ;
+    rdfs:domain zen:Record ; rdfs:range zen:Community ;
+    owl:inverseOf zen:hasRecord ; rdfs:subPropertyOf dcterms:isPartOf .
+
+zen:hasRecord a owl:ObjectProperty ;
+    rdfs:label "has record"@en ;
+    rdfs:domain zen:Community ; rdfs:range zen:Record ;
+    rdfs:subPropertyOf dcat:dataset .
+
+zen:hasFile a owl:ObjectProperty ;
+    rdfs:label "has file"@en ;
+    rdfs:comment "A file attached to the record."@en ;
+    rdfs:domain zen:Record ; rdfs:range zen:File ;
+    rdfs:subPropertyOf schema:associatedMedia .
+
+#################################################################
+#  Datatype properties — record
+#  (doi, title, publisherName, publicationYear, landingPage, orcid, …
+#   are inherited from dcite: since zen:Record ⊑ dcite:Resource)
+#################################################################
+
+zen:recordId a owl:DatatypeProperty ;
+    rdfs:label "record id"@en ;
+    rdfs:comment "Zenodo record id (recid). Landing page: https://zenodo.org/records/{recordId}."@en ;
+    rdfs:domain zen:Record ; rdfs:range xsd:string .
+
+zen:conceptDoi a owl:DatatypeProperty ;
+    rdfs:label "concept DOI"@en ;
+    rdfs:comment "The concept (all-versions) DOI shared by every version of the deposit. NOT a scholar:doi subproperty — that key is the version DOI (dcite:doi); a version dcite:isVersionOf the concept."@en ;
+    rdfs:domain zen:Record ; rdfs:range xsd:string .
+
+zen:conceptRecordId a owl:DatatypeProperty ;
+    rdfs:label "concept record id"@en ;
+    rdfs:comment "The parent (concept) record id shared across versions."@en ;
+    rdfs:domain zen:Record ; rdfs:range xsd:string .
+
+zen:publicationDate a owl:DatatypeProperty ;
+    rdfs:label "publication date"@en ;
+    rdfs:comment "Full publication date (Zenodo gives a date, not only the DataCite gYear)."@en ;
+    rdfs:domain zen:Record ; rdfs:range xsd:date ; rdfs:subPropertyOf dcterms:issued .
+
+zen:iiifManifest a owl:DatatypeProperty ;
+    rdfs:label "IIIF manifest"@en ;
+    rdfs:comment "URL of the IIIF Presentation manifest for the record's images."@en ;
+    rdfs:domain zen:Record ; rdfs:range xsd:anyURI ; rdfs:subPropertyOf foaf:page .
+
+zen:accessStatus a owl:DatatypeProperty ;
+    rdfs:label "access status"@en ;
+    rdfs:comment "Access status: open, embargoed, restricted or closed."@en ;
+    rdfs:domain zen:Record ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:accessRights .
+
+zen:views a owl:DatatypeProperty ;
+    rdfs:label "views"@en ;
+    rdfs:comment "Total views across all versions."@en ;
+    rdfs:domain zen:Record ; rdfs:range xsd:integer ; rdfs:subPropertyOf dcite:viewCount .
+
+zen:uniqueViews a owl:DatatypeProperty ;
+    rdfs:label "unique views"@en ;
+    rdfs:domain zen:Record ; rdfs:range xsd:integer .
+
+zen:downloads a owl:DatatypeProperty ;
+    rdfs:label "downloads"@en ;
+    rdfs:comment "Total downloads across all versions."@en ;
+    rdfs:domain zen:Record ; rdfs:range xsd:integer ; rdfs:subPropertyOf dcite:downloadCount .
+
+zen:uniqueDownloads a owl:DatatypeProperty ;
+    rdfs:label "unique downloads"@en ;
+    rdfs:domain zen:Record ; rdfs:range xsd:integer .
+
+#  --- community ---
+zen:communitySlug a owl:DatatypeProperty ;
+    rdfs:label "community slug"@en ;
+    rdfs:comment "Short identifier of the community (e.g. 'biosyslit')."@en ;
+    rdfs:domain zen:Community ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:identifier .
+
+zen:communityTitle a owl:DatatypeProperty ;
+    rdfs:label "community title"@en ;
+    rdfs:domain zen:Community ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:title .
+
+#  --- file ---
+zen:fileName a owl:DatatypeProperty ;
+    rdfs:label "file name"@en ;
+    rdfs:domain zen:File ; rdfs:range xsd:string ; rdfs:subPropertyOf schema:name .
+zen:mediaType a owl:DatatypeProperty ;
+    rdfs:label "media type"@en ;
+    rdfs:domain zen:File ; rdfs:range xsd:string ; rdfs:subPropertyOf schema:encodingFormat .
+zen:byteSize a owl:DatatypeProperty ;
+    rdfs:label "byte size"@en ;
+    rdfs:domain zen:File ; rdfs:range xsd:integer ; rdfs:subPropertyOf schema:contentSize .
+zen:checksum a owl:DatatypeProperty ;
+    rdfs:label "checksum"@en ;
+    rdfs:comment "File checksum, e.g. 'md5:…'."@en ;
+    rdfs:domain zen:File ; rdfs:range xsd:string .
+
+#  --- biosyslit taxonomic treatment ---
+#  Darwin Core taxonomy is carried directly in the dwc: namespace
+#  (dwc:kingdom, dwc:phylum, dwc:class, dwc:order, dwc:family, dwc:genus,
+#   dwc:taxonRank, dwc:scientificNameAuthorship). The publishing journal
+#  is a literal below.
+zen:journalTitle a owl:DatatypeProperty ;
+    rdfs:label "journal title"@en ;
+    rdfs:comment "Title of the journal the treatment was published in (biosyslit 'journal:journal' custom field)."@en ;
+    rdfs:domain zen:TaxonomicTreatment ; rdfs:range xsd:string ; rdfs:subPropertyOf dcterms:isPartOf .
+
+#################################################################
+#  SKOS: Zenodo resource-type vocabulary  ->  DataCite classes
+#  (Zenodo resource_type ids like 'publication-article', mapped so a
+#   Zenodo type resolves to the shared DataCite/FaBiO type.)
+#################################################################
+
+zen:ResourceType a owl:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Zenodo resource type"@en .
+
+zen:type-publication-article a zen:ResourceType ; skos:prefLabel "Journal article"@en ; skos:closeMatch dcite:JournalArticle .
+zen:type-publication-preprint a zen:ResourceType ; skos:prefLabel "Preprint"@en ; skos:closeMatch dcite:Preprint .
+zen:type-publication-conferencepaper a zen:ResourceType ; skos:prefLabel "Conference paper"@en ; skos:closeMatch dcite:ConferencePaper .
+zen:type-publication-book a zen:ResourceType ; skos:prefLabel "Book"@en ; skos:closeMatch dcite:Book .
+zen:type-publication-thesis a zen:ResourceType ; skos:prefLabel "Thesis"@en ; skos:closeMatch dcite:Dissertation .
+zen:type-publication-report a zen:ResourceType ; skos:prefLabel "Report"@en ; skos:closeMatch dcite:Report .
+zen:type-publication-taxonomictreatment a zen:ResourceType ; skos:prefLabel "Taxonomic treatment"@en ; skos:closeMatch zen:TaxonomicTreatment .
+zen:type-dataset a zen:ResourceType ; skos:prefLabel "Dataset"@en ; skos:closeMatch dcite:Dataset .
+zen:type-software a zen:ResourceType ; skos:prefLabel "Software"@en ; skos:closeMatch dcite:Software .
+zen:type-image a zen:ResourceType ; skos:prefLabel "Image"@en ; skos:closeMatch dcite:Image .
+zen:type-image-figure a zen:ResourceType ; skos:prefLabel "Figure"@en ; skos:closeMatch dcite:Image .
+zen:type-presentation a zen:ResourceType ; skos:prefLabel "Presentation"@en ; skos:closeMatch dcite:Text .
+zen:type-poster a zen:ResourceType ; skos:prefLabel "Poster"@en ; skos:closeMatch dcite:Text .
+zen:type-video a zen:ResourceType ; skos:prefLabel "Video/Audio"@en ; skos:closeMatch dcite:Audiovisual .
+zen:type-other a zen:ResourceType ; skos:prefLabel "Other"@en ; skos:closeMatch dcite:OtherResource .

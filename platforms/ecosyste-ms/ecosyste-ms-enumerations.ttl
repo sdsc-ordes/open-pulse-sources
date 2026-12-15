@@ -1,0 +1,151 @@
+@prefix ecosysteMs: <https://openpulse.science/ontology/platforms/ecosyste-ms#> .
+@prefix reteEco: <https://w3id.org/rete/ecosystems#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Ecosyste.ms Wire Vocabularies
+# ---------------------------------------------------------
+
+# --- 1. Account / Agent Kinds ---
+
+ecosysteMs:AgentKindEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Ecosyste.ms Agent Kind Enumeration"@en ;
+    skos:definition "Wire values of ecosysteMs:kind on Owner and SponsorAccount resources."@en .
+
+ecosysteMs:kind_user a ecosysteMs:AgentKindEnumeration, skos:Concept ;
+    skos:prefLabel "user"@en ; skos:notation "user" ;
+    skos:definition "Individual developer user account."@en .
+
+ecosysteMs:kind_organization a ecosysteMs:AgentKindEnumeration, skos:Concept ;
+    skos:prefLabel "organization"@en ; skos:notation "organization" ;
+    skos:definition "Organization, institution, or project group account."@en .
+
+# --- 2. Package Registry Ecosystems ---
+
+ecosysteMs:EcosystemRegistryEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Ecosyste.ms Package Ecosystem Enumeration"@en ;
+    skos:definition "Major package registry names returned in ecosysteMs:ecosystem."@en .
+
+ecosysteMs:eco_pypi a ecosysteMs:EcosystemRegistryEnumeration, skos:Concept ;
+    skos:prefLabel "pypi"@en ; skos:notation "pypi" ; skos:definition "Python Package Index (PyPI)."@en .
+
+ecosysteMs:eco_npm a ecosysteMs:EcosystemRegistryEnumeration, skos:Concept ;
+    skos:prefLabel "npm"@en ; skos:notation "npm" ; skos:definition "Node.js npm registry."@en .
+
+ecosysteMs:eco_cargo a ecosysteMs:EcosystemRegistryEnumeration, skos:Concept ;
+    skos:prefLabel "cargo"@en ; skos:notation "cargo" ; skos:definition "Rust crates.io Cargo registry."@en .
+
+ecosysteMs:eco_maven a ecosysteMs:EcosystemRegistryEnumeration, skos:Concept ;
+    skos:prefLabel "maven"@en ; skos:notation "maven" ; skos:definition "Java Maven Central repository."@en .
+
+ecosysteMs:eco_go a ecosysteMs:EcosystemRegistryEnumeration, skos:Concept ;
+    skos:prefLabel "go"@en ; skos:notation "go" ; skos:definition "Go module proxy."@en .
+
+ecosysteMs:eco_rubygems a ecosysteMs:EcosystemRegistryEnumeration, skos:Concept ;
+    skos:prefLabel "rubygems"@en ; skos:notation "rubygems" ; skos:definition "RubyGems package registry."@en .
+
+ecosysteMs:eco_nuget a ecosysteMs:EcosystemRegistryEnumeration, skos:Concept ;
+    skos:prefLabel "nuget"@en ; skos:notation "nuget" ; skos:definition ".NET NuGet gallery."@en .
+
+ecosysteMs:eco_cran a ecosysteMs:EcosystemRegistryEnumeration, skos:Concept ;
+    skos:prefLabel "cran"@en ; skos:notation "cran" ; skos:definition "Comprehensive R Archive Network (CRAN)."@en .
+
+ecosysteMs:eco_bioconductor a ecosysteMs:EcosystemRegistryEnumeration, skos:Concept ;
+    skos:prefLabel "bioconductor"@en ; skos:notation "bioconductor" ; skos:definition "Bioconductor R bioinformatics package repository."@en .
+
+ecosysteMs:eco_packagist a ecosysteMs:EcosystemRegistryEnumeration, skos:Concept ;
+    skos:prefLabel "packagist"@en ; skos:notation "packagist" ; skos:definition "PHP Composer Packagist registry."@en .
+
+ecosysteMs:eco_conda a ecosysteMs:EcosystemRegistryEnumeration, skos:Concept ;
+    skos:prefLabel "conda"@en ; skos:notation "conda" ; skos:definition "Conda / conda-forge scientific package ecosystem."@en .
+
+ecosysteMs:eco_julia a ecosysteMs:EcosystemRegistryEnumeration, skos:Concept ;
+    skos:prefLabel "julia"@en ; skos:notation "julia" ; skos:definition "Julia General package registry."@en .
+
+# --- 3. Downloads Aggregation Periods ---
+
+ecosysteMs:DownloadsPeriodEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Ecosyste.ms Downloads Period Enumeration"@en ;
+    skos:definition "Wire values of ecosysteMs:downloads_period on Package records."@en .
+
+ecosysteMs:period_last_month a ecosysteMs:DownloadsPeriodEnumeration, skos:Concept ;
+    skos:prefLabel "last-month"@en ; skos:notation "last-month" ;
+    skos:definition "Trailing 30-day download count."@en .
+
+ecosysteMs:period_last_week a ecosysteMs:DownloadsPeriodEnumeration, skos:Concept ;
+    skos:prefLabel "last-week"@en ; skos:notation "last-week" ;
+    skos:definition "Trailing 7-day download count."@en .
+
+ecosysteMs:period_last_day a ecosysteMs:DownloadsPeriodEnumeration, skos:Concept ;
+    skos:prefLabel "last-day"@en ; skos:notation "last-day" ;
+    skos:definition "Trailing 24-hour download count."@en .
+
+ecosysteMs:period_total a ecosysteMs:DownloadsPeriodEnumeration, skos:Concept ;
+    skos:prefLabel "total"@en ; skos:notation "total" ;
+    skos:definition "All-time cumulative download count."@en .
+
+# --- 4. Advisory Severity Levels ---
+
+ecosysteMs:AdvisorySeverityEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Ecosyste.ms Advisory Severity Enumeration"@en ;
+    skos:definition "Wire values of ecosysteMs:severity on advisories.ecosyste.ms payloads."@en .
+
+ecosysteMs:sev_LOW a ecosysteMs:AdvisorySeverityEnumeration, skos:Concept ;
+    skos:prefLabel "LOW"@en ; skos:notation "LOW" ; skos:definition "Low severity vulnerability."@en .
+
+ecosysteMs:sev_MODERATE a ecosysteMs:AdvisorySeverityEnumeration, skos:Concept ;
+    skos:prefLabel "MODERATE"@en ; skos:notation "MODERATE" ; skos:definition "Moderate severity vulnerability (GHSA vocabulary)."@en .
+
+ecosysteMs:sev_MEDIUM a ecosysteMs:AdvisorySeverityEnumeration, skos:Concept ;
+    skos:prefLabel "MEDIUM"@en ; skos:notation "MEDIUM" ; skos:definition "Medium severity vulnerability (CVSS vocabulary)."@en .
+
+ecosysteMs:sev_HIGH a ecosysteMs:AdvisorySeverityEnumeration, skos:Concept ;
+    skos:prefLabel "HIGH"@en ; skos:notation "HIGH" ; skos:definition "High severity vulnerability."@en .
+
+ecosysteMs:sev_CRITICAL a ecosysteMs:AdvisorySeverityEnumeration, skos:Concept ;
+    skos:prefLabel "CRITICAL"@en ; skos:notation "CRITICAL" ; skos:definition "Critical severity vulnerability."@en .
+
+ecosysteMs:sev_UNKNOWN a ecosysteMs:AdvisorySeverityEnumeration, skos:Concept ;
+    skos:prefLabel "UNKNOWN"@en ; skos:notation "UNKNOWN" ; skos:definition "Unspecified or unscored severity."@en .
+
+# --- 5. Science Score Rubric Indicators ---
+
+ecosysteMs:ScienceIndicatorEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Ecosyste.ms Science Rubric Indicator Enumeration"@en ;
+    skos:definition "Rubric criteria values in ecosysteMs:indicators driving science_score."@en ;
+    skos:closeMatch reteEco:ScoreIndicator .
+
+ecosysteMs:ind_citation_cff a ecosysteMs:ScienceIndicatorEnumeration, skos:Concept ;
+    skos:prefLabel "citation_cff"@en ; skos:notation "citation_cff" ;
+    skos:definition "Repository ships a machine-readable CITATION.cff file."@en ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems/indicator/citation_cff> .
+
+ecosysteMs:ind_citation_bib a ecosysteMs:ScienceIndicatorEnumeration, skos:Concept ;
+    skos:prefLabel "citation_bib"@en ; skos:notation "citation_bib" ;
+    skos:definition "Repository ships a CITATION.bib or BibTeX citation file."@en .
+
+ecosysteMs:ind_zenodo_doi a ecosysteMs:ScienceIndicatorEnumeration, skos:Concept ;
+    skos:prefLabel "zenodo_doi"@en ; skos:notation "zenodo_doi" ;
+    skos:definition "Repository or README badges a Zenodo software archive DOI."@en .
+
+ecosysteMs:ind_joss_paper a ecosysteMs:ScienceIndicatorEnumeration, skos:Concept ;
+    skos:prefLabel "joss_paper"@en ; skos:notation "joss_paper" ;
+    skos:definition "Project has a published Journal of Open Source Software (JOSS) paper."@en .
+
+ecosysteMs:ind_research_paper_mention a ecosysteMs:ScienceIndicatorEnumeration, skos:Concept ;
+    skos:prefLabel "research_paper_mention"@en ; skos:notation "research_paper_mention" ;
+    skos:definition "Package or repository is mentioned in peer-reviewed literature indexed by papers.ecosyste.ms."@en .
+
+ecosysteMs:ind_academic_owner a ecosysteMs:ScienceIndicatorEnumeration, skos:Concept ;
+    skos:prefLabel "academic_owner"@en ; skos:notation "academic_owner" ;
+    skos:definition "Owning user or organization is affiliated with a research institution or academic domain."@en .

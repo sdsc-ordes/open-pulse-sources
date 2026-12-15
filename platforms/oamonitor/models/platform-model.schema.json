@@ -1,0 +1,601 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/oamonitor/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - Swiss Open Access Monitor (OAM-CH) API",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/oamonitor#.",
+  "x-platform": "oamonitor",
+  "x-ontology-prefix": "oaMonitor",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/oamonitor#",
+  "$defs": {
+    "CostTypeEnumeration": {
+      "type": "string",
+      "title": "OAM-CH Cost Type Enumeration",
+      "description": "Wire values of oaMonitor:cost_type on CostData.",
+      "enum": [
+        "apc",
+        "bpc",
+        "hybrid-oa",
+        "other",
+        "read-and-publish"
+      ]
+    },
+    "OaColorEnumeration": {
+      "type": "string",
+      "title": "OAM-CH Open Access Color Enumeration",
+      "description": "Open Access route classifications in the Swiss Open Access Monitor (oa_status tokens and oa_color integer codes 0..7).",
+      "enum": [
+        "bronze",
+        "closed",
+        "diamond",
+        "gold",
+        "green",
+        "hybrid",
+        "subscribe-to-open",
+        "transformative"
+      ]
+    },
+    "OrganizationTypeEnumeration": {
+      "type": "string",
+      "title": "OAM-CH Organization Type Enumeration",
+      "description": "GRID/ROR institutional sector wire values of oaMonitor:type on Organization.",
+      "enum": [
+        "Archive",
+        "Company",
+        "Education",
+        "Facility",
+        "Government",
+        "Healthcare",
+        "Nonprofit",
+        "Other"
+      ]
+    },
+    "Address": {
+      "type": "object",
+      "title": "OAM-CH Organization Address",
+      "additionalProperties": true,
+      "properties": {
+        "city": {
+          "type": "string",
+          "description": "City name inside Organization Address."
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name inside Organization Address."
+        },
+        "country_code": {
+          "type": "string",
+          "description": "ISO 3166-1 alpha-2 country code (e.g. 'CH') on Address or Organization."
+        }
+      },
+      "description": "Nested geographic address object (city, country, country_code) returned under organisation.address."
+    },
+    "Contract": {
+      "type": "object",
+      "title": "OAM-CH Read-and-Publish Contract",
+      "additionalProperties": true,
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "Primary document key across OAM-CH Mongo collections (e.g. ROR IRI 'https://ror.org/02s376052' on Organization, or opaque OAM ID on Publication, Journal, Publisher, Contract)."
+        },
+        "consortium": {
+          "type": "string",
+          "description": "Negotiating library consortium name on Contract (e.g. 'CSAL')."
+        },
+        "contract_type": {
+          "type": "string",
+          "description": "Agreement model classification on Contract (e.g. 'read-and-publish', 'publish-only', 'gold-discount')."
+        },
+        "cost_data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CostData"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CostData"
+              }
+            }
+          ],
+          "description": "Nested CostData expenditure record attached to a Publication or Contract."
+        },
+        "end_date": {
+          "description": "Effective expiration date of a Contract."
+        },
+        "identifier": {
+          "type": "string",
+          "description": "External agreement registry identifier (such as an ESAC Transformative Agreement ID) on Contract."
+        },
+        "journals": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Journal"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Journal"
+              }
+            }
+          ],
+          "description": "Eligible Journal entries covered under a Contract."
+        },
+        "name": {
+          "type": "string",
+          "description": "Canonical display name of an Organization, Publisher, or Contract."
+        },
+        "organisations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Organization"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Organization"
+              }
+            }
+          ],
+          "description": "Array of affiliated Organization summary objects ({'_id': 'https://ror.org/...', 'name': '...'}) on a Publication or Contract."
+        },
+        "publisher": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Embedded Publisher summary ({'_id': '...', 'name': '...'}) or publisher name on Publication, Journal, or Contract."
+        },
+        "start_date": {
+          "description": "Effective start date of a Contract."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of a Publication, Journal (including embedded publication.source.title), or Contract."
+        },
+        "type": {
+          "type": "string",
+          "description": "GRID/ROR institutional sector type on Organization (e.g. 'Education', 'Facility', 'Company'), document genre on Publication, or agreement type on Contract."
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the OAM-CH document was last refreshed upstream."
+        }
+      },
+      "description": "Consortial (CSAL/swissuniversities) or institutional transformative / read-and-publish agreement modeled in the Swiss Open Access Monitor."
+    },
+    "CostData": {
+      "type": "object",
+      "title": "OAM-CH Publication Cost Data",
+      "additionalProperties": true,
+      "properties": {
+        "amount": {
+          "type": "number",
+          "description": "Monetary payment value on CostData."
+        },
+        "contract_id": {
+          "type": "string",
+          "description": "Identifier referencing an OAM-CH Contract on CostData or Publication."
+        },
+        "cost_type": {
+          "type": "string",
+          "description": "Expenditure category on CostData ('apc', 'bpc', 'hybrid-oa', 'read-and-publish', 'other')."
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 three-letter currency code (e.g. 'CHF', 'EUR', 'USD') on CostData."
+        },
+        "invoice_year": {
+          "type": "integer",
+          "description": "Four-digit fiscal invoice year on CostData."
+        },
+        "is_estimated": {
+          "type": "boolean",
+          "description": "Whether the CostData amount is a list-price estimate rather than an audited institutional invoice."
+        },
+        "year": {
+          "type": "integer",
+          "description": "Four-digit publication or reporting year integer on Publication, PublishedDate, or CostData."
+        }
+      },
+      "description": "Article or book processing charge (APC/BPC) and transformative-agreement expenditure record associated with an OAM-CH Publication or Contract."
+    },
+    "Journal": {
+      "type": "object",
+      "title": "OAM-CH Journal",
+      "additionalProperties": true,
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "Primary document key across OAM-CH Mongo collections (e.g. ROR IRI 'https://ror.org/02s376052' on Organization, or opaque OAM ID on Publication, Journal, Publisher, Contract)."
+        },
+        "doaj_id": {
+          "type": "string",
+          "description": "Directory of Open Access Journals (DOAJ) identifier on an OAM-CH Journal."
+        },
+        "issn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Primary ISSN string (print or electronic, e.g. '2041-1723') of a Journal or Publication venue."
+        },
+        "issns": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Array of all print and electronic ISSN strings attached to an OAM-CH Journal."
+        },
+        "oa_color": {
+          "description": "OAM-CH Open Access route code on Publication, Journal, or Publisher: integer enum 0..7 in raw Mongo documents (0=closed, 1=gold, 2=green, 3=hybrid, 4=bronze, 5=diamond, 6=subscribe-to-open, 7=transformative) or lowercase color token. | TRAP: Raw Mongo cursor payloads encode oa_color as integer 0..7 (0='closed' -> pulse:ClosedAccess; 1..7 -> pulse:OpenAccess). Always map both integer code and lowercase color string."
+        },
+        "oa_status": {
+          "type": "string",
+          "description": "Normalized textual Open Access status string ('gold', 'green', 'hybrid', 'bronze', 'closed', 'diamond', 'subscribe-to-open', 'transformative')."
+        },
+        "publisher": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Embedded Publisher summary ({'_id': '...', 'name': '...'}) or publisher name on Publication, Journal, or Contract."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of a Publication, Journal (including embedded publication.source.title), or Contract."
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the OAM-CH document was last refreshed upstream."
+        }
+      },
+      "description": "Serial venue / journal document returned from the OAM-CH 'Journals' collection (and embedded under publication.source / publication.journal)."
+    },
+    "LocalizedLabel": {
+      "type": "object",
+      "title": "OAM-CH Localized Organization Label",
+      "additionalProperties": true,
+      "properties": {
+        "iso639": {
+          "type": "string",
+          "description": "ISO 639-1 two-letter language code ('fr', 'de', 'it', 'en') inside LocalizedLabel."
+        },
+        "label": {
+          "type": "string",
+          "description": "Translated organization name string inside LocalizedLabel."
+        }
+      },
+      "description": "Language-tagged name entry ({'label': '...', 'iso639': '...'}) returned in organisation.labels[]."
+    },
+    "Organization": {
+      "type": "object",
+      "title": "OAM-CH Organization",
+      "additionalProperties": true,
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "Primary document key across OAM-CH Mongo collections (e.g. ROR IRI 'https://ror.org/02s376052' on Organization, or opaque OAM ID on Publication, Journal, Publisher, Contract)."
+        },
+        "acronyms": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Institutional acronym strings array (e.g. ['EPFL']) on Organization."
+        },
+        "address": {
+          "$ref": "#/$defs/Address",
+          "description": "Nested Address object on Organization."
+        },
+        "aliases": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Alternate name strings array on Organization or Publisher."
+        },
+        "country_code": {
+          "type": "string",
+          "description": "ISO 3166-1 alpha-2 country code (e.g. 'CH') on Address or Organization."
+        },
+        "grid_id": {
+          "type": "string",
+          "description": "Legacy Global Research Identifier Database (GRID) code (e.g. 'grid.5333.6') on Organization."
+        },
+        "is_epfl": {
+          "type": "boolean",
+          "description": "Boolean flag indicating whether the Publication or Organization is affiliated with EPFL (https://ror.org/02s376052)."
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LocalizedLabel"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/LocalizedLabel"
+              }
+            }
+          ],
+          "description": "Language-tagged LocalizedLabel entries on Organization."
+        },
+        "name": {
+          "type": "string",
+          "description": "Canonical display name of an Organization, Publisher, or Contract."
+        },
+        "ror_id": {
+          "type": "string",
+          "description": "Research Organization Registry (ROR) identifier URL or code on Organization or Publication."
+        },
+        "type": {
+          "type": "string",
+          "description": "GRID/ROR institutional sector type on Organization (e.g. 'Education', 'Facility', 'Company'), document genre on Publication, or agreement type on Contract."
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the OAM-CH document was last refreshed upstream."
+        }
+      },
+      "description": "Swiss or partner research organization document returned from the OAM-CH 'Organisations' collection (keyed by canonical ROR IRI in _id) and embedded in publication.organisations[]."
+    },
+    "Publication": {
+      "type": "object",
+      "title": "OAM-CH Publication",
+      "additionalProperties": true,
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "Primary document key across OAM-CH Mongo collections (e.g. ROR IRI 'https://ror.org/02s376052' on Organization, or opaque OAM ID on Publication, Journal, Publisher, Contract)."
+        },
+        "contracts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Contract"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Contract"
+              }
+            }
+          ],
+          "description": "Consortial or institutional Contract records covering a Publication or Journal."
+        },
+        "cost_data": {
+          "$ref": "#/$defs/CostData",
+          "description": "Nested CostData expenditure record attached to a Publication or Contract."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Digital Object Identifier string of an OAM-CH Publication."
+        },
+        "is_epfl": {
+          "type": "boolean",
+          "description": "Boolean flag indicating whether the Publication or Organization is affiliated with EPFL (https://ror.org/02s376052)."
+        },
+        "issn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Primary ISSN string (print or electronic, e.g. '2041-1723') of a Journal or Publication venue."
+        },
+        "issns": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Array of all print and electronic ISSN strings attached to an OAM-CH Journal."
+        },
+        "journal": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Journal reference or title associated with a Publication or Contract."
+        },
+        "license": {
+          "type": "string",
+          "description": "Content license identifier or URL detected on an OAM-CH Publication (e.g. 'cc-by', 'cc-by-nc-nd')."
+        },
+        "oa_color": {
+          "description": "OAM-CH Open Access route code on Publication, Journal, or Publisher: integer enum 0..7 in raw Mongo documents (0=closed, 1=gold, 2=green, 3=hybrid, 4=bronze, 5=diamond, 6=subscribe-to-open, 7=transformative) or lowercase color token. | TRAP: Raw Mongo cursor payloads encode oa_color as integer 0..7 (0='closed' -> pulse:ClosedAccess; 1..7 -> pulse:OpenAccess). Always map both integer code and lowercase color string."
+        },
+        "oa_status": {
+          "type": "string",
+          "enum": [
+            "closed",
+            "gold",
+            "green",
+            "hybrid",
+            "bronze",
+            "diamond",
+            "subscribe-to-open",
+            "transformative"
+          ],
+          "description": "Normalized textual Open Access status string ('gold', 'green', 'hybrid', 'bronze', 'closed', 'diamond', 'subscribe-to-open', 'transformative')."
+        },
+        "organisations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Organization"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Organization"
+              }
+            }
+          ],
+          "description": "Array of affiliated Organization summary objects ({'_id': 'https://ror.org/...', 'name': '...'}) on a Publication or Contract."
+        },
+        "published_date": {
+          "$ref": "#/$defs/PublishedDate",
+          "description": "Nested PublishedDate object ({'year': YYYY, 'month': MM, 'day': DD}) on an OAM-CH Publication."
+        },
+        "publisher": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Embedded Publisher summary ({'_id': '...', 'name': '...'}) or publisher name on Publication, Journal, or Contract."
+        },
+        "ror_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Research Organization Registry (ROR) identifier URL or code on Organization or Publication."
+        },
+        "source": {
+          "$ref": "#/$defs/Journal",
+          "description": "Embedded container Journal object ({'_id': '...', 'title': '...', 'issns': [...]}) on an OAM-CH Publication."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of a Publication, Journal (including embedded publication.source.title), or Contract."
+        },
+        "type": {
+          "type": "string",
+          "description": "GRID/ROR institutional sector type on Organization (e.g. 'Education', 'Facility', 'Company'), document genre on Publication, or agreement type on Contract."
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the OAM-CH document was last refreshed upstream."
+        },
+        "url": {
+          "type": "string",
+          "description": "Landing page or best Open Access location URL on an OAM-CH Publication."
+        },
+        "year": {
+          "type": "integer",
+          "description": "Four-digit publication or reporting year integer on Publication, PublishedDate, or CostData."
+        }
+      },
+      "description": "Scholarly publication document returned from the OAM-CH 'Publications' collection via GET /api/data/public."
+    },
+    "PublishedDate": {
+      "type": "object",
+      "title": "OAM-CH Published Date Parts",
+      "additionalProperties": true,
+      "properties": {
+        "day": {
+          "type": "integer",
+          "description": "Calendar day integer (1-31) inside PublishedDate."
+        },
+        "month": {
+          "type": "integer",
+          "description": "Calendar month integer (1-12) inside PublishedDate."
+        },
+        "year": {
+          "type": "integer",
+          "description": "Four-digit publication or reporting year integer on Publication, PublishedDate, or CostData."
+        }
+      },
+      "description": "Nested date-parts object ({'year': YYYY, 'month': MM, 'day': DD}) returned under publication.published_date."
+    },
+    "Publisher": {
+      "type": "object",
+      "title": "OAM-CH Publisher",
+      "additionalProperties": true,
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "Primary document key across OAM-CH Mongo collections (e.g. ROR IRI 'https://ror.org/02s376052' on Organization, or opaque OAM ID on Publication, Journal, Publisher, Contract)."
+        },
+        "aliases": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Alternate name strings array on Organization or Publisher."
+        },
+        "name": {
+          "type": "string",
+          "description": "Canonical display name of an Organization, Publisher, or Contract."
+        },
+        "oa_color": {
+          "description": "OAM-CH Open Access route code on Publication, Journal, or Publisher: integer enum 0..7 in raw Mongo documents (0=closed, 1=gold, 2=green, 3=hybrid, 4=bronze, 5=diamond, 6=subscribe-to-open, 7=transformative) or lowercase color token. | TRAP: Raw Mongo cursor payloads encode oa_color as integer 0..7 (0='closed' -> pulse:ClosedAccess; 1..7 -> pulse:OpenAccess). Always map both integer code and lowercase color string."
+        },
+        "oa_status": {
+          "type": "string",
+          "description": "Normalized textual Open Access status string ('gold', 'green', 'hybrid', 'bronze', 'closed', 'diamond', 'subscribe-to-open', 'transformative')."
+        },
+        "prefixes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Crossref/DataCite DOI registrant prefixes owned by a Publisher (e.g. ['10.1038', '10.1007'])."
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the OAM-CH document was last refreshed upstream."
+        }
+      },
+      "description": "Academic publisher document returned from the OAM-CH 'Publishers' collection and embedded under publication.publisher."
+    }
+  }
+}

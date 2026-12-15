@@ -1,0 +1,114 @@
+@prefix oaMonitor: <https://openpulse.science/ontology/platforms/oamonitor#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix coar-access: <http://purl.org/coar/access_right/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — OAM-CH Open Access & Institutional Vocabularies
+# ---------------------------------------------------------
+
+oaMonitor:OaColorEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OAM-CH Open Access Color Enumeration"@en ;
+    skos:definition "Open Access route classifications in the Swiss Open Access Monitor (oa_status tokens and oa_color integer codes 0..7)."@en ;
+    skos:closeMatch pulse:AccessRightEnumeration .
+
+oaMonitor:oa_closed a oaMonitor:OaColorEnumeration, skos:Concept ;
+    skos:prefLabel "closed"@en ;
+    skos:notation "closed" ;
+    skos:definition "Toll-access / closed publication without a legal free-to-read copy (OAM wire integer oa_color = 0)."@en ;
+    skos:exactMatch pulse:ClosedAccess ;
+    skos:closeMatch coar-access:c_14cb .
+
+oaMonitor:oa_gold a oaMonitor:OaColorEnumeration, skos:Concept ;
+    skos:prefLabel "gold"@en ;
+    skos:notation "gold" ;
+    skos:definition "Published in a fully Open Access journal (APC-funded or subsidized; OAM wire integer oa_color = 1)."@en ;
+    skos:closeMatch pulse:OpenAccess, coar-access:c_abf2 .
+
+oaMonitor:oa_green a oaMonitor:OaColorEnumeration, skos:Concept ;
+    skos:prefLabel "green"@en ;
+    skos:notation "green" ;
+    skos:definition "Toll-access journal article self-archived in an institutional or disciplinary repository (OAM wire integer oa_color = 2)."@en ;
+    skos:closeMatch pulse:OpenAccess, coar-access:c_abf2 .
+
+oaMonitor:oa_hybrid a oaMonitor:OaColorEnumeration, skos:Concept ;
+    skos:prefLabel "hybrid"@en ;
+    skos:notation "hybrid" ;
+    skos:definition "Open Access article under an open license in a subscription journal (individual APC or transformative agreement; OAM wire integer oa_color = 3)."@en ;
+    skos:closeMatch pulse:OpenAccess, coar-access:c_abf2 .
+
+oaMonitor:oa_bronze a oaMonitor:OaColorEnumeration, skos:Concept ;
+    skos:prefLabel "bronze"@en ;
+    skos:notation "bronze" ;
+    skos:definition "Free to read on the publisher website without an explicit open reuse license (OAM wire integer oa_color = 4)."@en ;
+    skos:closeMatch pulse:OpenAccess, coar-access:c_abf2 .
+
+oaMonitor:oa_diamond a oaMonitor:OaColorEnumeration, skos:Concept ;
+    skos:prefLabel "diamond"@en ;
+    skos:notation "diamond" ;
+    skos:definition "Published in a pure Open Access venue charging zero fees to either authors or readers (OAM wire integer oa_color = 5)."@en ;
+    skos:closeMatch pulse:OpenAccess, coar-access:c_abf2 .
+
+oaMonitor:oa_subscribe_to_open a oaMonitor:OaColorEnumeration, skos:Concept ;
+    skos:prefLabel "subscribe-to-open"@en ;
+    skos:notation "subscribe-to-open" ;
+    skos:definition "Open Access unlocked for the volume year via library Subscribe-to-Open (S2O) renewals (OAM wire integer oa_color = 6)."@en ;
+    skos:closeMatch pulse:OpenAccess, coar-access:c_abf2 .
+
+oaMonitor:oa_transformative a oaMonitor:OaColorEnumeration, skos:Concept ;
+    skos:prefLabel "transformative"@en ;
+    skos:notation "transformative" ;
+    skos:definition "Open Access published under a consortial transformative / read-and-publish agreement (OAM wire integer oa_color = 7)."@en ;
+    skos:closeMatch pulse:OpenAccess, coar-access:c_abf2 .
+
+oaMonitor:CostTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OAM-CH Cost Type Enumeration"@en ;
+    skos:definition "Wire values of oaMonitor:cost_type on CostData."@en .
+
+oaMonitor:cost_apc a oaMonitor:CostTypeEnumeration, skos:Concept ;
+    skos:prefLabel "apc"@en ; skos:notation "apc" ; skos:definition "Gold Open Access article processing charge."@en .
+oaMonitor:cost_bpc a oaMonitor:CostTypeEnumeration, skos:Concept ;
+    skos:prefLabel "bpc"@en ; skos:notation "bpc" ; skos:definition "Open Access book processing charge."@en .
+oaMonitor:cost_hybrid_oa a oaMonitor:CostTypeEnumeration, skos:Concept ;
+    skos:prefLabel "hybrid-oa"@en ; skos:notation "hybrid-oa" ; skos:definition "Hybrid journal Open Access fee outside a consortial bundle."@en .
+oaMonitor:cost_read_and_publish a oaMonitor:CostTypeEnumeration, skos:Concept ;
+    skos:prefLabel "read-and-publish"@en ; skos:notation "read-and-publish" ; skos:definition "Transformative read-and-publish agreement allocation."@en .
+oaMonitor:cost_other a oaMonitor:CostTypeEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ; skos:notation "other" ; skos:definition "Other publication charge (page, color, or submission fee)."@en .
+
+oaMonitor:OrganizationTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OAM-CH Organization Type Enumeration"@en ;
+    skos:definition "GRID/ROR institutional sector wire values of oaMonitor:type on Organization."@en ;
+    skos:closeMatch pulse:OrganizationTypeEnumeration .
+
+oaMonitor:org_Education a oaMonitor:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Education"@en ; skos:notation "Education" ; skos:definition "University or higher-education institution."@en ;
+    skos:exactMatch pulse:University .
+oaMonitor:org_Facility a oaMonitor:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Facility"@en ; skos:notation "Facility" ; skos:definition "Dedicated research institute or national laboratory facility."@en ;
+    skos:exactMatch pulse:ResearchInstitution .
+oaMonitor:org_Healthcare a oaMonitor:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Healthcare"@en ; skos:notation "Healthcare" ; skos:definition "University hospital or clinical center."@en ;
+    skos:closeMatch pulse:ResearchInstitution .
+oaMonitor:org_Company a oaMonitor:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Company"@en ; skos:notation "Company" ; skos:definition "Commercial enterprise."@en ;
+    skos:exactMatch pulse:PrivateCompany .
+oaMonitor:org_Government a oaMonitor:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Government"@en ; skos:notation "Government" ; skos:definition "Federal, cantonal, or municipal government agency."@en ;
+    skos:exactMatch pulse:GovernmentAgency .
+oaMonitor:org_Nonprofit a oaMonitor:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Nonprofit"@en ; skos:notation "Nonprofit" ; skos:definition "Non-profit association or foundation."@en ;
+    skos:exactMatch pulse:NonProfitOrganization .
+oaMonitor:org_Archive a oaMonitor:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Archive"@en ; skos:notation "Archive" ; skos:definition "Library, museum, or archive institution."@en ;
+    skos:closeMatch pulse:ResearchInstitution .
+oaMonitor:org_Other a oaMonitor:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ; skos:notation "Other" ; skos:definition "Other organization category."@en ;
+    skos:exactMatch pulse:OtherOrganizationType .

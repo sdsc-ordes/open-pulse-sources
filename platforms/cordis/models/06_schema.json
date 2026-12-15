@@ -1,0 +1,2668 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/rete/cordis/schema.json",
+  "title": "CORDIS (EURIO) — per-class Parquet row schemas",
+  "description": "Row schemas for the CORDIS EURIO Knowledge Graph flattened to one Parquet table per EURIO class. One $def per class; object-property columns hold target IRIs. Source: EU Open Data Portal (CC-BY 4.0).",
+  "$defs": {
+    "Acronym": {
+      "type": "object",
+      "title": "Acronym",
+      "description": "132,239 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "isAcronymOf": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'isAcronymOf'."
+        },
+        "hasShaclError": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasShaclError'."
+        },
+        "shortForm": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'shortForm'."
+        },
+        "definition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'definition'."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "AdministrativeArea": {
+      "type": "object",
+      "title": "AdministrativeArea",
+      "description": "2,064 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "hasEUCountryCode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasEUCountryCode'."
+        },
+        "hasNUTS0code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasNUTS0code'."
+        },
+        "hasNUTS_2code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasNUTS_2code'."
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'name'."
+        },
+        "hasNUTS1code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasNUTS1code'."
+        },
+        "hasNUTS3code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasNUTS3code'."
+        },
+        "hasISOCountryCode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasISOCountryCode'."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "hasNUTS2code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasNUTS2code'."
+        },
+        "hasShaclError": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasShaclError'."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "Book": {
+      "type": "object",
+      "title": "Book",
+      "description": "3,728 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'language'."
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Author list (literal)."
+        },
+        "journalNumber": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'journalNumber'."
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Publisher."
+        },
+        "publishedPages": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'publishedPages'."
+        },
+        "journalTitle": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Journal title."
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "DOI of the result. Cross-dataset join key (DataCite/OpenAIRE/OpenCitations/DBLP)."
+        },
+        "isbn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISBN."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Title."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "isResultOf": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the project this result came from."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        },
+        "issn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISSN."
+        },
+        "publishedYear": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Publication year."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "BookChapter": {
+      "type": "object",
+      "title": "BookChapter",
+      "description": "161 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Publisher."
+        },
+        "publishedPages": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'publishedPages'."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        },
+        "publishedYear": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Publication year."
+        },
+        "issn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISSN."
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Author list (literal)."
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'language'."
+        },
+        "journalTitle": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Journal title."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        },
+        "isbn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISBN."
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "DOI of the result. Cross-dataset join key (DataCite/OpenAIRE/OpenCitations/DBLP)."
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Title."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "isResultOf": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the project this result came from."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "Concept": {
+      "type": "object",
+      "title": "Concept",
+      "description": "206,553 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "prefLabel": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'prefLabel'."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "Coordinates": {
+      "type": "object",
+      "title": "Coordinates",
+      "description": "54,540 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "latitude": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'latitude'."
+        },
+        "longitude": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'longitude'."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "ForProfitOrganisation": {
+      "type": "object",
+      "title": "ForProfitOrganisation",
+      "description": "27,854 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "URL."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        },
+        "vatNumber": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'vatNumber'."
+        },
+        "hasSite": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasSite'."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "hasRole": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasRole'."
+        },
+        "hasShaclError": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasShaclError'."
+        },
+        "legalName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'legalName'."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        },
+        "hasAcronym": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasAcronym'."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "FundingAgency": {
+      "type": "object",
+      "title": "FundingAgency",
+      "description": "1 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "implements": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'implements'."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "legalName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'legalName'."
+        },
+        "disburses": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'disburses'."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "FundingScheme": {
+      "type": "object",
+      "title": "FundingScheme",
+      "description": "13,278 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        },
+        "isImplementedBy": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'isImplementedBy'."
+        },
+        "startDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Start date."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "isSubSchemeOf": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'isSubSchemeOf'."
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Title."
+        },
+        "hasRelatedScheme": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasRelatedScheme'."
+        },
+        "keyword": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Keyword(s)."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        },
+        "hasFundingAmount": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasFundingAmount'."
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'description'."
+        },
+        "endDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "End date."
+        },
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'code'."
+        },
+        "hasFundingSchemeCategory": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasFundingSchemeCategory'."
+        },
+        "hasGrant": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasGrant'."
+        },
+        "duration": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'duration'."
+        },
+        "hasSubScheme": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasSubScheme'."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "Grant": {
+      "type": "object",
+      "title": "Grant",
+      "description": "80,222 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "duration": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'duration'."
+        },
+        "funds": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'funds'."
+        },
+        "hasFundingSchemeType": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasFundingSchemeType'."
+        },
+        "hasShaclError": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasShaclError'."
+        },
+        "startDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Start date."
+        },
+        "hasFundingSchemeProgramme": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasFundingSchemeProgramme'."
+        },
+        "hasFundingSchemeCall": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasFundingSchemeCall'."
+        },
+        "hasBeneficiary": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasBeneficiary'."
+        },
+        "hasPayment": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasPayment'."
+        },
+        "isDisbursedBy": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'isDisbursedBy'."
+        },
+        "endDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "End date."
+        },
+        "hasFundingSchemeTopic": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasFundingSchemeTopic'."
+        },
+        "hasFundingAmount": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasFundingAmount'."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "GrantPayment": {
+      "type": "object",
+      "title": "GrantPayment",
+      "description": "422,006 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "isPaymentOf": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'isPaymentOf'."
+        },
+        "hasPaymentAmount": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasPaymentAmount'."
+        },
+        "hasRecipient": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasRecipient'."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "HigherOrSecondaryEducation": {
+      "type": "object",
+      "title": "HigherOrSecondaryEducation",
+      "description": "3,768 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "URL."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "vatNumber": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'vatNumber'."
+        },
+        "hasSite": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasSite'."
+        },
+        "hasAcronym": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasAcronym'."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        },
+        "legalName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'legalName'."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        },
+        "hasRole": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasRole'."
+        },
+        "hasShaclError": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasShaclError'."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "JournalPaper": {
+      "type": "object",
+      "title": "JournalPaper",
+      "description": "283,136 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Title."
+        },
+        "isResultOf": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the project this result came from."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Publisher."
+        },
+        "journalNumber": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'journalNumber'."
+        },
+        "publishedPages": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'publishedPages'."
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Author list (literal)."
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'language'."
+        },
+        "journalTitle": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Journal title."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "DOI of the result. Cross-dataset join key (DataCite/OpenAIRE/OpenCitations/DBLP)."
+        },
+        "isbn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISBN."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        },
+        "issn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISSN."
+        },
+        "publishedYear": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Publication year."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "MonetaryAmount": {
+      "type": "object",
+      "title": "MonetaryAmount",
+      "description": "536,703 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'currency'."
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'value'."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "Organisation": {
+      "type": "object",
+      "title": "Organisation",
+      "description": "8,441 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "hasRole": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasRole'."
+        },
+        "hasShaclError": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasShaclError'."
+        },
+        "legalName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'legalName'."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "URL."
+        },
+        "hasSite": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasSite'."
+        },
+        "vatNumber": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'vatNumber'."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        },
+        "hasAcronym": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasAcronym'."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "OrganisationRole": {
+      "type": "object",
+      "title": "OrganisationRole",
+      "description": "398,584 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "isInvolvedIn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'isInvolvedIn'."
+        },
+        "isRecipientOf": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'isRecipientOf'."
+        },
+        "hasShaclError": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasShaclError'."
+        },
+        "isRoleOf": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'isRoleOf'."
+        },
+        "endDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "End date."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "isBeneficiaryOf": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'isBeneficiaryOf'."
+        },
+        "order": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'order'."
+        },
+        "roleLabel": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'roleLabel'."
+        },
+        "startDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Start date."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "PostalAddress": {
+      "type": "object",
+      "title": "PostalAddress",
+      "description": "72,769 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "postalCode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'postalCode'."
+        },
+        "addressCountry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'addressCountry'."
+        },
+        "addressLocality": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'addressLocality'."
+        },
+        "streetAddress": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'streetAddress'."
+        },
+        "postOfficeBoxNumber": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'postOfficeBoxNumber'."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "fullAddress": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'fullAddress'."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "ProceedingsPaper": {
+      "type": "object",
+      "title": "ProceedingsPaper",
+      "description": "92,479 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Title."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "isResultOf": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the project this result came from."
+        },
+        "journalTitle": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Journal title."
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "DOI of the result. Cross-dataset join key (DataCite/OpenAIRE/OpenCitations/DBLP)."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        },
+        "isbn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISBN."
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Publisher."
+        },
+        "publishedPages": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'publishedPages'."
+        },
+        "journalNumber": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'journalNumber'."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        },
+        "issn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISSN."
+        },
+        "publishedYear": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Publication year."
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Author list (literal)."
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'language'."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "Project": {
+      "type": "object",
+      "title": "Project",
+      "description": "80,208 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "hasResult": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRIs of the project's results."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        },
+        "startDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Start date."
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "DOI of the result. Cross-dataset join key (DataCite/OpenAIRE/OpenCitations/DBLP)."
+        },
+        "hasInvolvedParty": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRIs of the organisation roles involved in the project."
+        },
+        "hasEuroSciVocClassification": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasEuroSciVocClassification'."
+        },
+        "hasShaclError": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasShaclError'."
+        },
+        "keyword": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Keyword(s)."
+        },
+        "hasTotalCost": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the total-cost MonetaryAmount."
+        },
+        "terminationDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'terminationDate'."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        },
+        "endDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "End date."
+        },
+        "projectStatus": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Project status (e.g. CLOSED, SIGNED)."
+        },
+        "hasAcronym": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasAcronym'."
+        },
+        "signatureDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'signatureDate'."
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Title."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "abstract": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Abstract."
+        },
+        "isFundedBy": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the funding scheme/grant."
+        },
+        "duration": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'duration'."
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "URL."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "ProjectDeliverable": {
+      "type": "object",
+      "title": "ProjectDeliverable",
+      "description": "211,188 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "isResultOf": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the project this result came from."
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Title."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "URL."
+        },
+        "hasResultType": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasResultType'."
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'description'."
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'language'."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "ProjectPublication": {
+      "type": "object",
+      "title": "ProjectPublication",
+      "description": "34,536 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Title."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "isResultOf": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the project this result came from."
+        },
+        "journalTitle": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Journal title."
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "DOI of the result. Cross-dataset join key (DataCite/OpenAIRE/OpenCitations/DBLP)."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        },
+        "isbn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISBN."
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'language'."
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Author list (literal)."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        },
+        "publishedYear": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Publication year."
+        },
+        "issn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISSN."
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Publisher."
+        },
+        "publishedPages": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'publishedPages'."
+        },
+        "journalNumber": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'journalNumber'."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "ProjectReportSummary": {
+      "type": "object",
+      "title": "ProjectReportSummary",
+      "description": "59,393 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "workPerformed": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'workPerformed'."
+        },
+        "periodNumber": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'periodNumber'."
+        },
+        "periodTo": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'periodTo'."
+        },
+        "abstract": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Abstract."
+        },
+        "periodFrom": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'periodFrom'."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Title."
+        },
+        "isResultOf": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the project this result came from."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "finalResults": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'finalResults'."
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'description'."
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'language'."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "PublicBody": {
+      "type": "object",
+      "title": "PublicBody",
+      "description": "4,741 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        },
+        "legalName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'legalName'."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        },
+        "hasSite": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasSite'."
+        },
+        "vatNumber": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'vatNumber'."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "hasShaclError": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasShaclError'."
+        },
+        "hasRole": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasRole'."
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "URL."
+        },
+        "hasAcronym": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasAcronym'."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "ResearchOrganisation": {
+      "type": "object",
+      "title": "ResearchOrganisation",
+      "description": "5,231 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        },
+        "hasRole": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasRole'."
+        },
+        "hasShaclError": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasShaclError'."
+        },
+        "hasSite": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasSite'."
+        },
+        "vatNumber": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'vatNumber'."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        },
+        "legalName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'legalName'."
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "URL."
+        },
+        "hasAcronym": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasAcronym'."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "Result": {
+      "type": "object",
+      "title": "Result",
+      "description": "5,834 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Title."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "SME": {
+      "type": "object",
+      "title": "SME",
+      "description": "22,499 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "URL."
+        },
+        "vatNumber": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'vatNumber'."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "hasSite": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasSite'."
+        },
+        "hasRole": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasRole'."
+        },
+        "hasShaclError": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasShaclError'."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        },
+        "legalName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'legalName'."
+        },
+        "hasAcronym": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasAcronym'."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "Site": {
+      "type": "object",
+      "title": "Site",
+      "description": "72,644 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "hasShaclError": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasShaclError'."
+        },
+        "isSiteOf": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'isSiteOf'."
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'name'."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "hasAddress": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasAddress'."
+        },
+        "hasGeographicalLocation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasGeographicalLocation'."
+        },
+        "hasCoordinates": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'hasCoordinates'."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "ThesisDissertation": {
+      "type": "object",
+      "title": "ThesisDissertation",
+      "description": "5,701 entities.",
+      "properties": {
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the entity (EURIO s66: resource URL)."
+        },
+        "rdf_types": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON array of all rdf:type IRIs of the entity (multi-typed)."
+        },
+        "journalTitle": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Journal title."
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "DOI of the result. Cross-dataset join key (DataCite/OpenAIRE/OpenCitations/DBLP)."
+        },
+        "rcn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CORDIS record control number."
+        },
+        "isbn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISBN."
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Publisher."
+        },
+        "publishedPages": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'publishedPages'."
+        },
+        "journalNumber": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'journalNumber'."
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "EURIO property 'language'."
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Author list (literal)."
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Title."
+        },
+        "isResultOf": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IRI of the project this result came from."
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rdfs:label."
+        },
+        "issn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISSN."
+        },
+        "publishedYear": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Publication year."
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source identifier."
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

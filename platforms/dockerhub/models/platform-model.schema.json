@@ -1,0 +1,395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/dockerhub/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - Docker Hub REST API v2",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/dockerhub#.",
+  "x-platform": "dockerhub",
+  "x-ontology-prefix": "dockerHub",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/dockerhub#",
+  "$defs": {
+    "AffiliationEnumeration": {
+      "type": "string",
+      "title": "Docker Hub Publisher Affiliation Enumeration",
+      "description": "Wire values of dockerHub:affiliation on Repository objects.",
+      "enum": [
+        "official",
+        "sponsored_oss",
+        "verified_publisher"
+      ]
+    },
+    "ImageArchitectureEnumeration": {
+      "type": "string",
+      "title": "Docker Hub OCI Image Architecture Enumeration",
+      "description": "Standard GOARCH wire values of dockerHub:architecture on TagImage manifests.",
+      "enum": [
+        "386",
+        "amd64",
+        "arm",
+        "arm64",
+        "ppc64le",
+        "riscv64",
+        "s390x",
+        "unknown"
+      ]
+    },
+    "ImageOsEnumeration": {
+      "type": "string",
+      "title": "Docker Hub OCI Image OS Enumeration",
+      "description": "Standard GOOS wire values of dockerHub:os on TagImage manifests.",
+      "enum": [
+        "linux",
+        "unknown",
+        "windows"
+      ]
+    },
+    "RepositoryTypeEnumeration": {
+      "type": "string",
+      "title": "Docker Hub Repository Type Enumeration",
+      "description": "Wire values of dockerHub:repository_type and dockerHub:content_types on Repository payloads.",
+      "enum": [
+        "helm",
+        "image",
+        "wasm"
+      ]
+    },
+    "TagStatusEnumeration": {
+      "type": "string",
+      "title": "Docker Hub Tag Status Enumeration",
+      "description": "Wire values of dockerHub:tag_status on Tag and dockerHub:status on TagImage.",
+      "enum": [
+        "active",
+        "inactive",
+        "stale"
+      ]
+    },
+    "Category": {
+      "type": "object",
+      "title": "Docker Hub Category",
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Bare repository name on Repository (e.g. 'pytorch'), tag label on Tag (e.g. 'latest' or '2.4.0-cuda12.4'), or category display name on Category."
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL-safe lowercase category identifier on a Category object (e.g. 'machine-learning-and-ai')."
+        }
+      },
+      "description": "Topic category descriptor ({name, slug}) nested under categories[] on a Docker Hub Repository."
+    },
+    "Repository": {
+      "type": "object",
+      "title": "Docker Hub Repository",
+      "additionalProperties": true,
+      "properties": {
+        "affiliation": {
+          "type": "string",
+          "description": "Publisher trust/verification badge string on Docker Hub (e.g. 'verified_publisher', 'official', or empty)."
+        },
+        "can_edit": {
+          "type": "boolean",
+          "description": "Whether the API caller has write permission to edit Repository settings."
+        },
+        "categories": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Category"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Category"
+              }
+            }
+          ],
+          "description": "Assigned Docker Hub marketplace Category objects ({name, slug}) on a Repository."
+        },
+        "collaborator_count": {
+          "type": "integer",
+          "description": "Number of collaborator accounts granted access to the Repository."
+        },
+        "content_types": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Artifact content categories stored in the Repository (e.g. 'image', 'helm')."
+        },
+        "date_registered": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Repository was first created on Docker Hub."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short repository summary tagline (up to 100 characters) on GET /v2/repositories/{namespace}/{name}."
+        },
+        "full_description": {
+          "type": "string",
+          "description": "Full Markdown README document rendered on the Docker Hub repository overview tab."
+        },
+        "has_starred": {
+          "type": "boolean",
+          "description": "Whether the authenticated API caller has starred the Repository."
+        },
+        "hub_user": {
+          "type": "string",
+          "description": "Docker Hub account handle associated with the repository."
+        },
+        "is_automated": {
+          "type": "boolean",
+          "description": "Whether Docker Hub automated builds from an external Git source are configured."
+        },
+        "is_private": {
+          "type": "boolean",
+          "description": "Whether the Docker Hub Repository is private."
+        },
+        "last_modified": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when Repository metadata was most recently modified."
+        },
+        "last_updated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Repository or Tag was most recently pushed or updated."
+        },
+        "media_types": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "OCI and Docker manifest MIME media types present across tags in the Repository."
+        },
+        "name": {
+          "type": "string",
+          "description": "Bare repository name on Repository (e.g. 'pytorch'), tag label on Tag (e.g. 'latest' or '2.4.0-cuda12.4'), or category display name on Category."
+        },
+        "namespace": {
+          "type": "string",
+          "description": "Owning Docker Hub user or organization namespace slug (or 'library' for Docker Official Images)."
+        },
+        "permissions": {
+          "$ref": "#/$defs/RepositoryPermissions",
+          "description": "Nested RepositoryPermissions object ({read, write, admin}) for the caller."
+        },
+        "pull_count": {
+          "type": "integer",
+          "description": "Cumulative container image pull count recorded by Docker Hub."
+        },
+        "repository_type": {
+          "type": "string",
+          "description": "Docker Hub repository artifact kind (typically 'image' or null)."
+        },
+        "star_count": {
+          "type": "integer",
+          "description": "Number of Docker Hub users who have starred the Repository."
+        },
+        "status": {
+          "description": "Repository activation status code on Repository (integer 1=active, 0=inactive) or image status string ('active', 'inactive') on TagImage."
+        },
+        "status_description": {
+          "type": "string",
+          "description": "Human-readable repository status label (e.g. 'active') on Repository."
+        },
+        "storage_size": {
+          "type": "integer",
+          "description": "Total compressed blob storage footprint of the Repository in bytes."
+        },
+        "user": {
+          "type": "string",
+          "description": "Legacy alias of namespace returned alongside namespace on GET /v2/repositories/{namespace}/{name}."
+        }
+      },
+      "description": "Container image or OCI artifact repository resource returned by GET /v2/repositories/{namespace}/{name}."
+    },
+    "RepositoryPermissions": {
+      "type": "object",
+      "title": "Docker Hub Repository Permissions",
+      "additionalProperties": true,
+      "properties": {
+        "admin": {
+          "type": "boolean",
+          "description": "Whether the caller has administrative permission on the Repository."
+        },
+        "read": {
+          "type": "boolean",
+          "description": "Whether the caller has read permission on the Repository."
+        },
+        "write": {
+          "type": "boolean",
+          "description": "Whether the caller has write permission on the Repository."
+        }
+      },
+      "description": "Caller permission flags ({read, write, admin}) nested under permissions on a Docker Hub Repository."
+    },
+    "Tag": {
+      "type": "object",
+      "title": "Docker Hub Tag",
+      "additionalProperties": true,
+      "properties": {
+        "content_type": {
+          "type": "string",
+          "description": "Artifact content category of the Tag (e.g. 'image')."
+        },
+        "creator": {
+          "type": "integer",
+          "description": "Numeric Docker Hub user ID that initially created the Tag."
+        },
+        "digest": {
+          "type": "string",
+          "description": "Content-addressable cryptographic manifest digest ('sha256:...') on a Tag or TagImage."
+        },
+        "full_size": {
+          "type": "integer",
+          "description": "Compressed total size in bytes of the Tag."
+        },
+        "id": {
+          "type": "integer",
+          "description": "Numeric internal identifier of a Docker Hub Tag."
+        },
+        "image_id": {
+          "type": "string",
+          "description": "Legacy Docker image identifier on a Tag (normally null for V2 manifests)."
+        },
+        "images": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TagImage"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TagImage"
+              }
+            }
+          ],
+          "description": "Per-architecture TagImage manifest entries belonging to a multi-platform Tag."
+        },
+        "last_updated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Repository or Tag was most recently pushed or updated."
+        },
+        "last_updater": {
+          "type": "integer",
+          "description": "Numeric Docker Hub user ID that most recently pushed the Tag."
+        },
+        "last_updater_username": {
+          "type": "string",
+          "description": "Docker Hub username of the account that most recently pushed the Tag."
+        },
+        "media_type": {
+          "type": "string",
+          "description": "Top-level OCI/Docker manifest MIME media type of the Tag."
+        },
+        "name": {
+          "type": "string",
+          "description": "Bare repository name on Repository (e.g. 'pytorch'), tag label on Tag (e.g. 'latest' or '2.4.0-cuda12.4'), or category display name on Category."
+        },
+        "repository": {
+          "type": "integer",
+          "description": "Numeric internal identifier of the parent Repository on a Tag payload."
+        },
+        "tag_last_pulled": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Tag was most recently pulled (nullable)."
+        },
+        "tag_last_pushed": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the Tag was most recently pushed."
+        },
+        "tag_status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "inactive",
+            "stale"
+          ],
+          "description": "Lifecycle status of the Tag ('active', 'inactive', or 'stale')."
+        },
+        "v2": {
+          "type": "boolean",
+          "description": "Whether the Tag uses the Docker Registry HTTP API V2 manifest specification."
+        }
+      },
+      "description": "Container image tag resource returned under results[] by GET /v2/repositories/{namespace}/{name}/tags."
+    },
+    "TagImage": {
+      "type": "object",
+      "title": "Docker Hub Tag Image",
+      "additionalProperties": true,
+      "properties": {
+        "architecture": {
+          "type": "string",
+          "description": "Target CPU instruction-set architecture of a TagImage (e.g. 'amd64', 'arm64', 'arm', 'ppc64le', 's390x', 'riscv64')."
+        },
+        "digest": {
+          "type": "string",
+          "description": "Content-addressable cryptographic manifest digest ('sha256:...') on a Tag or TagImage."
+        },
+        "features": {
+          "type": "string",
+          "description": "CPU feature requirement string on a TagImage (nullable)."
+        },
+        "last_pulled": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when a specific TagImage manifest was last pulled."
+        },
+        "last_pushed": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when a specific TagImage manifest was last pushed."
+        },
+        "os": {
+          "type": "string",
+          "description": "Target operating system of a TagImage (e.g. 'linux', 'windows')."
+        },
+        "os_features": {
+          "type": "string",
+          "description": "Optional OS feature requirement flags on a TagImage."
+        },
+        "os_version": {
+          "type": "string",
+          "description": "Target OS build/kernel version constraint of a TagImage (nullable, primarily used for Windows containers)."
+        },
+        "size": {
+          "type": "integer",
+          "description": "Compressed layer size total in bytes of a TagImage."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "inactive",
+            "stale"
+          ],
+          "description": "Repository activation status code on Repository (integer 1=active, 0=inactive) or image status string ('active', 'inactive') on TagImage."
+        },
+        "variant": {
+          "type": "string",
+          "description": "CPU architecture sub-variant of a TagImage (e.g. 'v8' for arm64, 'v7' for 32-bit ARM; nullable)."
+        }
+      },
+      "description": "Platform-specific OCI/Docker image manifest descriptor nested under images[] on a Docker Hub Tag."
+    }
+  }
+}

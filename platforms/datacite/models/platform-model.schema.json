@@ -1,0 +1,1546 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/datacite/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - DataCite API & PID Graph",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/datacite#.",
+  "x-platform": "datacite",
+  "x-ontology-prefix": "dataCite",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/datacite#",
+  "$defs": {
+    "ContributorTypeEnumeration": {
+      "type": "string",
+      "title": "DataCite ContributorType Enumeration",
+      "description": "Controlled DataCite Metadata Schema 4.5/4.6 contributorType vocabulary.",
+      "enum": [
+        "ContactPerson",
+        "DataCollector",
+        "DataCurator",
+        "DataManager",
+        "Distributor",
+        "Editor",
+        "HostingInstitution",
+        "Other",
+        "Producer",
+        "ProjectLeader",
+        "ProjectManager",
+        "ProjectMember",
+        "RegistrationAgency",
+        "RegistrationAuthority",
+        "RelatedPerson",
+        "ResearchGroup",
+        "Researcher",
+        "RightsHolder",
+        "Sponsor",
+        "Supervisor",
+        "Translator",
+        "WorkPackageLeader"
+      ]
+    },
+    "DateTypeEnumeration": {
+      "type": "string",
+      "title": "DataCite DateType Enumeration",
+      "description": "Controlled DataCite Metadata Schema 4.5/4.6 dateType vocabulary.",
+      "enum": [
+        "Accepted",
+        "Available",
+        "Collected",
+        "Copyrighted",
+        "Coverage",
+        "Created",
+        "Issued",
+        "Other",
+        "Submitted",
+        "Updated",
+        "Valid",
+        "Withdrawn"
+      ]
+    },
+    "RelationTypeEnumeration": {
+      "type": "string",
+      "title": "DataCite RelationType Enumeration",
+      "description": "Controlled 38-value DataCite Metadata Schema 4.5/4.6 relationType vocabulary used on RelatedIdentifier and RelatedItem.",
+      "enum": [
+        "Cites",
+        "Collects",
+        "Compiles",
+        "Continues",
+        "Describes",
+        "Documents",
+        "HasMetadata",
+        "HasPart",
+        "HasTranslation",
+        "HasVersion",
+        "IsCitedBy",
+        "IsCollectedBy",
+        "IsCompiledBy",
+        "IsContinuedBy",
+        "IsDerivedFrom",
+        "IsDescribedBy",
+        "IsDocumentedBy",
+        "IsIdenticalTo",
+        "IsMetadataFor",
+        "IsNewVersionOf",
+        "IsObsoletedBy",
+        "IsOriginalFormOf",
+        "IsPartOf",
+        "IsPreviousVersionOf",
+        "IsPublishedIn",
+        "IsReferencedBy",
+        "IsRequiredBy",
+        "IsReviewedBy",
+        "IsSourceOf",
+        "IsSupplementTo",
+        "IsSupplementedBy",
+        "IsTranslationOf",
+        "IsVariantFormOf",
+        "IsVersionOf",
+        "Obsoletes",
+        "References",
+        "Requires",
+        "Reviews"
+      ]
+    },
+    "ResourceTypeGeneralEnumeration": {
+      "type": "string",
+      "title": "DataCite ResourceTypeGeneral Enumeration",
+      "description": "Controlled 32-value DataCite Metadata Schema 4.5/4.6 resourceTypeGeneral vocabulary.",
+      "enum": [
+        "Audiovisual",
+        "Award",
+        "Book",
+        "BookChapter",
+        "Collection",
+        "ComputationalNotebook",
+        "ConferencePaper",
+        "ConferenceProceeding",
+        "DataPaper",
+        "Dataset",
+        "Dissertation",
+        "Event",
+        "Image",
+        "Instrument",
+        "InteractiveResource",
+        "Journal",
+        "JournalArticle",
+        "Model",
+        "Other",
+        "OutputManagementPlan",
+        "PeerReview",
+        "PhysicalObject",
+        "Preprint",
+        "Project",
+        "Report",
+        "Service",
+        "Software",
+        "Sound",
+        "Standard",
+        "StudyRegistration",
+        "Text",
+        "Workflow"
+      ]
+    },
+    "StateEnumeration": {
+      "type": "string",
+      "title": "DataCite DOI State Enumeration",
+      "description": "Wire values of dataCite:state on DataCite DOI records.",
+      "enum": [
+        "draft",
+        "findable",
+        "registered"
+      ]
+    },
+    "Affiliation": {
+      "type": "object",
+      "title": "DataCite Affiliation",
+      "additionalProperties": true,
+      "properties": {
+        "affiliationIdentifier": {
+          "type": "string",
+          "description": "Organization persistent identifier (typically 'https://ror.org/02...') on an Affiliation."
+        },
+        "affiliationIdentifierScheme": {
+          "type": "string",
+          "description": "Organization identifier scheme ('ROR', 'ISNI', 'GRID', 'Crossref Funder ID') on an Affiliation."
+        },
+        "name": {
+          "type": "string",
+          "description": "Formatted name string ('Family, Given' or organization name) on Creator, Contributor, Affiliation, or PublisherObject."
+        },
+        "schemeUri": {
+          "type": "string",
+          "description": "Canonical namespace URI of an identifier, subject, or rights scheme."
+        }
+      },
+      "description": "Institutional affiliation entry ({name, affiliationIdentifier, affiliationIdentifierScheme, schemeUri}) inside creator.affiliation[] or contributor.affiliation[]."
+    },
+    "Container": {
+      "type": "object",
+      "title": "DataCite Container",
+      "additionalProperties": true,
+      "properties": {
+        "firstPage": {
+          "type": "string",
+          "description": "Starting page on Container or RelatedItem."
+        },
+        "identifier": {
+          "type": "string",
+          "description": "Identifier value string on IdentifierEntry or Container."
+        },
+        "identifierType": {
+          "type": "string",
+          "description": "Identifier scheme token ('DOI', 'URL', 'ISSN', 'ISBN', 'ARK', 'arXiv', 'Handle', etc.) on IdentifierEntry or Container."
+        },
+        "issue": {
+          "type": "string",
+          "description": "Issue designation on Container or RelatedItem."
+        },
+        "lastPage": {
+          "type": "string",
+          "description": "Ending page on Container or RelatedItem."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title text string inside Title or Container."
+        },
+        "type": {
+          "type": "string",
+          "description": "JSON:API resource type ('dois' or 'events') or Container type ('Series', 'DataRepository', 'Journal')."
+        },
+        "volume": {
+          "type": "string",
+          "description": "Volume designation on Container or RelatedItem."
+        }
+      },
+      "description": "Hosting serial, book, or repository container summary object in resource.container."
+    },
+    "Contributor": {
+      "type": "object",
+      "title": "DataCite Contributor",
+      "additionalProperties": true,
+      "properties": {
+        "contributorType": {
+          "type": "string",
+          "enum": [
+            "ContactPerson",
+            "DataCollector",
+            "DataCurator",
+            "DataManager",
+            "Distributor",
+            "Editor",
+            "HostingInstitution",
+            "Producer",
+            "ProjectLeader",
+            "ProjectManager",
+            "ProjectMember",
+            "RegistrationAgency",
+            "RegistrationAuthority",
+            "RelatedPerson",
+            "Researcher",
+            "ResearchGroup",
+            "RightsHolder",
+            "Sponsor",
+            "Supervisor",
+            "Translator",
+            "WorkPackageLeader",
+            "Other"
+          ],
+          "description": "DataCite controlled contributor role (e.g. 'DataCurator', 'Editor', 'Researcher', 'HostingInstitution', 'Supervisor')."
+        }
+      },
+      "description": "Secondary contributor entry in resource.contributors[] extending Creator structure with DataCite contributorType ('DataCurator', 'Editor', 'HostingInstitution', 'Researcher', 'Sponsor', etc.)."
+    },
+    "Creator": {
+      "type": "object",
+      "title": "DataCite Creator",
+      "additionalProperties": true,
+      "properties": {
+        "affiliation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Affiliation"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Affiliation"
+              }
+            }
+          ],
+          "description": "Institutional Affiliation objects (or plain strings in legacy records) attached to a Creator or Contributor."
+        },
+        "familyName": {
+          "type": "string",
+          "description": "Family (last) name of a Personal Creator or Contributor."
+        },
+        "givenName": {
+          "type": "string",
+          "description": "Given (first) name of a Personal Creator or Contributor."
+        },
+        "lang": {
+          "type": "string",
+          "description": "BCP-47 / ISO-639 language tag on Title, Description, Subject, Rights, Creator, Contributor, or PublisherObject."
+        },
+        "name": {
+          "type": "string",
+          "description": "Formatted name string ('Family, Given' or organization name) on Creator, Contributor, Affiliation, or PublisherObject."
+        },
+        "nameIdentifiers": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NameIdentifier"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/NameIdentifier"
+              }
+            }
+          ],
+          "description": "Persistent NameIdentifier entries (ORCID, ROR, ISNI) for a Creator or Contributor."
+        },
+        "nameType": {
+          "type": "string",
+          "enum": [
+            "Personal",
+            "Organizational"
+          ],
+          "description": "Agent nature discriminator ('Personal' or 'Organizational') on Creator or Contributor."
+        }
+      },
+      "description": "Primary researcher or organization entry in resource.creators[] carrying name, nameType, givenName, familyName, nameIdentifiers[] (ORCID/ROR), and affiliation[]."
+    },
+    "DateEntry": {
+      "type": "object",
+      "title": "DataCite Date Entry",
+      "additionalProperties": true,
+      "properties": {
+        "date": {
+          "type": "string",
+          "description": "ISO-8601 date, datetime, year, or RKMS-ISO8601 date interval string inside DateEntry."
+        },
+        "dateInformation": {
+          "type": "string",
+          "description": "Clarifying free-text note accompanying a DateEntry."
+        },
+        "dateType": {
+          "type": "string",
+          "enum": [
+            "Accepted",
+            "Available",
+            "Copyrighted",
+            "Collected",
+            "Coverage",
+            "Created",
+            "Issued",
+            "Submitted",
+            "Updated",
+            "Valid",
+            "Withdrawn",
+            "Other"
+          ],
+          "description": "DataCite controlled dateType ('Issued', 'Created', 'Accepted', 'Available', 'Submitted', 'Updated', 'Collected', 'Valid', 'Withdrawn', etc.)."
+        }
+      },
+      "description": "Typed lifecycle date or date-range entry ({date, dateType, dateInformation}) in resource.dates[]."
+    },
+    "Description": {
+      "type": "object",
+      "title": "DataCite Description",
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Description text inside a Description object."
+        },
+        "descriptionType": {
+          "type": "string",
+          "enum": [
+            "Abstract",
+            "Methods",
+            "SeriesInformation",
+            "TableOfContents",
+            "TechnicalInfo",
+            "Other"
+          ],
+          "description": "DataCite controlled descriptionType ('Abstract', 'Methods', 'SeriesInformation', 'TableOfContents', 'TechnicalInfo', 'Other')."
+        },
+        "lang": {
+          "type": "string",
+          "description": "BCP-47 / ISO-639 language tag on Title, Description, Subject, Rights, Creator, Contributor, or PublisherObject."
+        }
+      },
+      "description": "Structured text description entry ({description, descriptionType, lang}) in resource.descriptions[] ('Abstract', 'Methods', 'SeriesInformation', 'TableOfContents', 'TechnicalInfo', 'Other')."
+    },
+    "FundingReference": {
+      "type": "object",
+      "title": "DataCite Funding Reference",
+      "additionalProperties": true,
+      "properties": {
+        "awardNumber": {
+          "type": "string",
+          "description": "Grant code or award number assigned by the funder."
+        },
+        "awardTitle": {
+          "type": "string",
+          "description": "Title of the funded project or grant award."
+        },
+        "awardUri": {
+          "type": "string",
+          "description": "Landing-page URI or grant DOI for the funding award."
+        },
+        "funderIdentifier": {
+          "type": "string",
+          "description": "Persistent identifier (ROR or Crossref Funder ID URI) of the funding agency."
+        },
+        "funderIdentifierType": {
+          "type": "string",
+          "description": "Scheme of funderIdentifier ('ROR', 'Crossref Funder ID', 'ISNI', 'GRID', 'Other')."
+        },
+        "funderName": {
+          "type": "string",
+          "description": "Name of the funding provider on FundingReference."
+        },
+        "schemeUri": {
+          "type": "string",
+          "description": "Canonical namespace URI of an identifier, subject, or rights scheme."
+        }
+      },
+      "description": "Grant or sponsor acknowledgement entry in resource.fundingReferences[] carrying funderName, funderIdentifier (ROR or Crossref Funder ID), funderIdentifierType, awardNumber, awardUri, and awardTitle."
+    },
+    "GeoBox": {
+      "type": "object",
+      "title": "DataCite GeoBox",
+      "additionalProperties": true,
+      "properties": {
+        "eastBoundLongitude": {
+          "type": "number",
+          "description": "Eastern longitude bound on GeoBox."
+        },
+        "northBoundLatitude": {
+          "type": "number",
+          "description": "Northern latitude bound on GeoBox."
+        },
+        "southBoundLatitude": {
+          "type": "number",
+          "description": "Southern latitude bound on GeoBox."
+        },
+        "westBoundLongitude": {
+          "type": "number",
+          "description": "Western longitude bound on GeoBox."
+        }
+      },
+      "description": "Geographic bounding box ({westBoundLongitude, eastBoundLongitude, southBoundLatitude, northBoundLatitude}) on GeoLocation."
+    },
+    "GeoLocation": {
+      "type": "object",
+      "title": "DataCite GeoLocation",
+      "additionalProperties": true,
+      "properties": {
+        "geoLocationBox": {
+          "$ref": "#/$defs/GeoBox",
+          "description": "Bounding box on GeoLocation."
+        },
+        "geoLocationPlace": {
+          "type": "string",
+          "description": "Free-text geographic place description on GeoLocation."
+        },
+        "geoLocationPoint": {
+          "$ref": "#/$defs/GeoPoint",
+          "description": "Point coordinate on GeoLocation."
+        },
+        "geoLocationPolygon": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Polygon ring object(s) on GeoLocation."
+        }
+      },
+      "description": "Spatial coverage entry in resource.geoLocations[] combining place name, point coordinates, bounding box, or polygon."
+    },
+    "GeoPoint": {
+      "type": "object",
+      "title": "DataCite GeoPoint",
+      "additionalProperties": true,
+      "properties": {
+        "pointLatitude": {
+          "type": "number",
+          "description": "WGS84 latitude (-90 to 90) on GeoPoint."
+        },
+        "pointLongitude": {
+          "type": "number",
+          "description": "WGS84 longitude (-180 to 180) on GeoPoint."
+        }
+      },
+      "description": "Point coordinate object ({pointLongitude, pointLatitude}) on GeoLocation."
+    },
+    "IdentifierEntry": {
+      "type": "object",
+      "title": "DataCite Alternate Identifier Entry",
+      "additionalProperties": true,
+      "properties": {
+        "alternateIdentifier": {
+          "type": "string",
+          "description": "Alternate identifier value string inside alternateIdentifiers[]."
+        },
+        "alternateIdentifierType": {
+          "type": "string",
+          "description": "Scheme/type label of an alternateIdentifier."
+        },
+        "identifier": {
+          "type": "string",
+          "description": "Identifier value string on IdentifierEntry or Container."
+        },
+        "identifierType": {
+          "type": "string",
+          "description": "Identifier scheme token ('DOI', 'URL', 'ISSN', 'ISBN', 'ARK', 'arXiv', 'Handle', etc.) on IdentifierEntry or Container."
+        }
+      },
+      "description": "Secondary or local identifier entry in resource.identifiers[] ({identifier, identifierType}) or resource.alternateIdentifiers[] ({alternateIdentifier, alternateIdentifierType})."
+    },
+    "NameIdentifier": {
+      "type": "object",
+      "title": "DataCite Name Identifier",
+      "additionalProperties": true,
+      "properties": {
+        "nameIdentifier": {
+          "type": "string",
+          "description": "Identifier value or URI on a NameIdentifier (e.g. 'https://orcid.org/0000-...')."
+        },
+        "nameIdentifierScheme": {
+          "type": "string",
+          "description": "Identifier scheme name ('ORCID', 'ROR', 'ISNI', 'GRID') on NameIdentifier."
+        },
+        "schemeUri": {
+          "type": "string",
+          "description": "Canonical namespace URI of an identifier, subject, or rights scheme."
+        }
+      },
+      "description": "Disambiguated person or organization PID entry ({nameIdentifier, nameIdentifierScheme, schemeUri}) inside creator.nameIdentifiers[] or contributor.nameIdentifiers[]."
+    },
+    "OverTimeBucket": {
+      "type": "object",
+      "title": "DataCite Usage/Citation Over-Time Bucket",
+      "additionalProperties": true,
+      "properties": {
+        "total": {
+          "type": "integer",
+          "description": "Event count on an OverTimeBucket or occurrence total on a PidLink event."
+        },
+        "year": {
+          "type": "string",
+          "description": "'YYYY' bucket key in citationsOverTime[]."
+        },
+        "yearMonth": {
+          "type": "string",
+          "description": "'YYYY-MM' bucket key in viewsOverTime[] and downloadsOverTime[]."
+        }
+      },
+      "description": "Monthly or annual counter bucket ({yearMonth, year, total}) in viewsOverTime[], downloadsOverTime[], and citationsOverTime[]."
+    },
+    "PidLink": {
+      "type": "object",
+      "title": "DataCite PID Graph Relationship Event",
+      "additionalProperties": true,
+      "properties": {
+        "citation_type": {
+          "type": "string",
+          "description": "Hyphenated Schema.org endpoint type pair on pid_link (e.g. 'ScholarlyArticle-Dataset', 'Dataset-SoftwareSourceCode')."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when the PID Link event was recorded."
+        },
+        "id": {
+          "type": "string",
+          "description": "JSON:API resource identifier (lowercased DOI on /dois/{id} or event UUID on /events)."
+        },
+        "license": {
+          "type": "string",
+          "description": "Event Data record license URL (normally CC0-1.0)."
+        },
+        "message_action": {
+          "type": "string",
+          "description": "Event lifecycle action ('create' or 'delete') in DataCite Event Data."
+        },
+        "obj_id": {
+          "type": "string",
+          "description": "Object PID (DOI or full HTTPS URL) in a DataCite PID Graph / Event Data pid_link record."
+        },
+        "obj_published": {
+          "type": "string",
+          "description": "Publication date string of the object endpoint on pid_link."
+        },
+        "obj_type": {
+          "type": "string",
+          "description": "Schema.org @type of the object endpoint on pid_link."
+        },
+        "obj_year": {
+          "type": "integer",
+          "description": "Publication year of the object endpoint on pid_link."
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when the PID relationship event occurred."
+        },
+        "relation_type": {
+          "type": "string",
+          "description": "Relation type slug in DataCite Public Data File pid_link rows (synonym of relation_type_id)."
+        },
+        "relation_type_id": {
+          "type": "string",
+          "description": "Kebab-case relation type slug in DataCite Event Data /events API (e.g. 'cites', 'references', 'is-supplement-to', 'is-version-of', 'is-authored-by')."
+        },
+        "source_id": {
+          "type": "string",
+          "description": "Asserting Event Data agent slug ('datacite-related', 'crossref', 'datacite-crossref', 'datacite-orcid-auto-update', 'datacite-ror-auto-update')."
+        },
+        "subj_id": {
+          "type": "string",
+          "description": "Subject PID (DOI or full HTTPS URL) in a DataCite PID Graph / Event Data pid_link record."
+        },
+        "subj_published": {
+          "type": "string",
+          "description": "Publication date string of the subject endpoint on pid_link."
+        },
+        "subj_type": {
+          "type": "string",
+          "description": "Schema.org @type of the subject endpoint on pid_link."
+        },
+        "subj_year": {
+          "type": "integer",
+          "description": "Publication year of the subject endpoint on pid_link."
+        },
+        "total": {
+          "type": "integer",
+          "description": "Event count on an OverTimeBucket or occurrence total on a PidLink event."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when the PID Link event was last updated."
+        },
+        "uuid": {
+          "type": "string",
+          "description": "Unique event UUID of a DataCite PID Link record."
+        }
+      },
+      "description": "Provenance-bearing PID-to-PID relationship event from DataCite Event Data (/events) and the DataCite Public Data File pid_link tables, linking subj_id and obj_id with relation_type_id/relation_type, source_id, and occurred_at."
+    },
+    "PublisherObject": {
+      "type": "object",
+      "title": "DataCite Structured Publisher",
+      "additionalProperties": true,
+      "properties": {
+        "lang": {
+          "type": "string",
+          "description": "BCP-47 / ISO-639 language tag on Title, Description, Subject, Rights, Creator, Contributor, or PublisherObject."
+        },
+        "name": {
+          "type": "string",
+          "description": "Formatted name string ('Family, Given' or organization name) on Creator, Contributor, Affiliation, or PublisherObject."
+        },
+        "publisherIdentifier": {
+          "type": "string",
+          "description": "Persistent identifier URI (e.g. ROR or Crossref Funder ID) on a DataCite 4.5 PublisherObject."
+        },
+        "publisherIdentifierScheme": {
+          "type": "string",
+          "description": "Identifier scheme ('ROR', 'ISNI', 'Crossref Funder ID') on PublisherObject."
+        },
+        "schemeUri": {
+          "type": "string",
+          "description": "Canonical namespace URI of an identifier, subject, or rights scheme."
+        }
+      },
+      "description": "DataCite Schema 4.5 structured publisher object ({name, publisherIdentifier, publisherIdentifierScheme, schemeUri, lang}) returned when ?publisher=true."
+    },
+    "RelatedIdentifier": {
+      "type": "object",
+      "title": "DataCite Related Identifier",
+      "additionalProperties": true,
+      "properties": {
+        "relatedIdentifier": {
+          "type": "string",
+          "description": "Target identifier value or URL inside RelatedIdentifier."
+        },
+        "relatedIdentifierType": {
+          "type": "string",
+          "description": "DataCite controlled scheme of relatedIdentifier ('DOI', 'URL', 'arXiv', 'PMID', 'ISBN', 'ISSN', 'IGSN', 'Handle', 'PURL', 'URN', 'w3id')."
+        },
+        "relatedMetadataScheme": {
+          "type": "string",
+          "description": "Metadata standard scheme name for HasMetadata/IsMetadataFor links."
+        },
+        "relationType": {
+          "type": "string",
+          "enum": [
+            "IsCitedBy",
+            "Cites",
+            "IsSupplementTo",
+            "IsSupplementedBy",
+            "IsContinuedBy",
+            "Continues",
+            "IsDescribedBy",
+            "Describes",
+            "HasMetadata",
+            "IsMetadataFor",
+            "HasVersion",
+            "IsVersionOf",
+            "IsNewVersionOf",
+            "IsPreviousVersionOf",
+            "IsPartOf",
+            "HasPart",
+            "IsPublishedIn",
+            "IsReferencedBy",
+            "References",
+            "IsDocumentedBy",
+            "Documents",
+            "IsCompiledBy",
+            "Compiles",
+            "IsVariantFormOf",
+            "IsOriginalFormOf",
+            "IsIdenticalTo",
+            "IsReviewedBy",
+            "Reviews",
+            "IsDerivedFrom",
+            "IsSourceOf",
+            "IsRequiredBy",
+            "Requires",
+            "IsObsoletedBy",
+            "Obsoletes",
+            "IsCollectedBy",
+            "Collects",
+            "IsTranslationOf",
+            "HasTranslation"
+          ],
+          "description": "DataCite 38-term PascalCase relation predicate ('Cites', 'IsCitedBy', 'References', 'IsSupplementTo', 'IsVersionOf', 'IsDerivedFrom', 'IsPartOf', etc.) on RelatedIdentifier or RelatedItem."
+        },
+        "resourceTypeGeneral": {
+          "type": "string",
+          "enum": [
+            "Audiovisual",
+            "Award",
+            "Book",
+            "BookChapter",
+            "Collection",
+            "ComputationalNotebook",
+            "ConferencePaper",
+            "ConferenceProceeding",
+            "DataPaper",
+            "Dataset",
+            "Dissertation",
+            "Event",
+            "Image",
+            "Instrument",
+            "InteractiveResource",
+            "Journal",
+            "JournalArticle",
+            "Model",
+            "OutputManagementPlan",
+            "PeerReview",
+            "PhysicalObject",
+            "Preprint",
+            "Project",
+            "Report",
+            "Service",
+            "Software",
+            "Sound",
+            "Standard",
+            "StudyRegistration",
+            "Text",
+            "Workflow",
+            "Other"
+          ],
+          "description": "DataCite 4.5/4.6 32-value controlled general resource type ('Dataset', 'Software', 'Preprint', 'JournalArticle', 'Text', 'Workflow', 'Model', etc.) on Types or RelatedIdentifier."
+        },
+        "schemeType": {
+          "type": "string",
+          "description": "Schema format type (e.g. 'XSD', 'JSON', 'Turtle') for HasMetadata/IsMetadataFor links."
+        },
+        "schemeUri": {
+          "type": "string",
+          "description": "Canonical namespace URI of an identifier, subject, or rights scheme."
+        }
+      },
+      "description": "Typed PID-to-PID relationship entry in resource.relatedIdentifiers[] carrying relatedIdentifier, relatedIdentifierType, DataCite relationType, and optional target resourceTypeGeneral."
+    },
+    "RelatedItem": {
+      "type": "object",
+      "title": "DataCite Related Item",
+      "additionalProperties": true,
+      "properties": {
+        "contributors": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Contributor"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Contributor"
+              }
+            }
+          ],
+          "description": "Contributor entries with typed roles on a Resource or RelatedItem."
+        },
+        "creators": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Creator"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Creator"
+              }
+            }
+          ],
+          "description": "Ordered Creator entries responsible for producing the Resource (on Resource or RelatedItem)."
+        },
+        "edition": {
+          "type": "string",
+          "description": "Edition string on RelatedItem."
+        },
+        "firstPage": {
+          "type": "string",
+          "description": "Starting page on Container or RelatedItem."
+        },
+        "issue": {
+          "type": "string",
+          "description": "Issue designation on Container or RelatedItem."
+        },
+        "lastPage": {
+          "type": "string",
+          "description": "Ending page on Container or RelatedItem."
+        },
+        "number": {
+          "type": "string",
+          "description": "Report, chapter, or article number on RelatedItem."
+        },
+        "numberType": {
+          "type": "string",
+          "description": "Qualifier of RelatedItem.number ('Article', 'Chapter', 'Report', 'Other')."
+        },
+        "publicationYear": {
+          "type": "integer",
+          "description": "Four-digit year when the Resource or RelatedItem was or will be made publicly available."
+        },
+        "publisher": {
+          "type": "string",
+          "description": "Publisher name string (DataCite 4.4 default) or nested PublisherObject (DataCite 4.5 with ?publisher=true) on Resource or RelatedItem."
+        },
+        "relatedItemIdentifier": {
+          "$ref": "#/$defs/RelatedItemIdentifier",
+          "description": "Optional RelatedItemIdentifier object (or identifier value string inside it)."
+        },
+        "relatedItemType": {
+          "type": "string",
+          "enum": [
+            "Audiovisual",
+            "Award",
+            "Book",
+            "BookChapter",
+            "Collection",
+            "ComputationalNotebook",
+            "ConferencePaper",
+            "ConferenceProceeding",
+            "DataPaper",
+            "Dataset",
+            "Dissertation",
+            "Event",
+            "Image",
+            "Instrument",
+            "InteractiveResource",
+            "Journal",
+            "JournalArticle",
+            "Model",
+            "OutputManagementPlan",
+            "PeerReview",
+            "PhysicalObject",
+            "Preprint",
+            "Project",
+            "Report",
+            "Service",
+            "Software",
+            "Sound",
+            "Standard",
+            "StudyRegistration",
+            "Text",
+            "Workflow",
+            "Other"
+          ],
+          "description": "DataCite resourceTypeGeneral of a RelatedItem."
+        },
+        "relationType": {
+          "type": "string",
+          "enum": [
+            "IsCitedBy",
+            "Cites",
+            "IsSupplementTo",
+            "IsSupplementedBy",
+            "IsContinuedBy",
+            "Continues",
+            "IsDescribedBy",
+            "Describes",
+            "HasMetadata",
+            "IsMetadataFor",
+            "HasVersion",
+            "IsVersionOf",
+            "IsNewVersionOf",
+            "IsPreviousVersionOf",
+            "IsPartOf",
+            "HasPart",
+            "IsPublishedIn",
+            "IsReferencedBy",
+            "References",
+            "IsDocumentedBy",
+            "Documents",
+            "IsCompiledBy",
+            "Compiles",
+            "IsVariantFormOf",
+            "IsOriginalFormOf",
+            "IsIdenticalTo",
+            "IsReviewedBy",
+            "Reviews",
+            "IsDerivedFrom",
+            "IsSourceOf",
+            "IsRequiredBy",
+            "Requires",
+            "IsObsoletedBy",
+            "Obsoletes",
+            "IsCollectedBy",
+            "Collects",
+            "IsTranslationOf",
+            "HasTranslation"
+          ],
+          "description": "DataCite 38-term PascalCase relation predicate ('Cites', 'IsCitedBy', 'References', 'IsSupplementTo', 'IsVersionOf', 'IsDerivedFrom', 'IsPartOf', etc.) on RelatedIdentifier or RelatedItem."
+        },
+        "titles": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Title"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Title"
+              }
+            }
+          ],
+          "description": "Structured Title entries ({title, titleType, lang}) on a Resource or RelatedItem."
+        },
+        "volume": {
+          "type": "string",
+          "description": "Volume designation on Container or RelatedItem."
+        }
+      },
+      "description": "Structured bibliographic citation or container descriptor in resource.relatedItems[] (DataCite 4.4+) for related works with or without persistent identifiers."
+    },
+    "RelatedItemIdentifier": {
+      "type": "object",
+      "title": "DataCite Related Item Identifier",
+      "additionalProperties": true,
+      "properties": {
+        "relatedItemIdentifier": {
+          "type": "string",
+          "description": "Optional RelatedItemIdentifier object (or identifier value string inside it)."
+        },
+        "relatedItemIdentifierType": {
+          "type": "string",
+          "description": "Scheme type of a RelatedItemIdentifier."
+        },
+        "relatedMetadataScheme": {
+          "type": "string",
+          "description": "Metadata standard scheme name for HasMetadata/IsMetadataFor links."
+        },
+        "schemeType": {
+          "type": "string",
+          "description": "Schema format type (e.g. 'XSD', 'JSON', 'Turtle') for HasMetadata/IsMetadataFor links."
+        },
+        "schemeUri": {
+          "type": "string",
+          "description": "Canonical namespace URI of an identifier, subject, or rights scheme."
+        }
+      },
+      "description": "Identifier object ({relatedItemIdentifier, relatedItemIdentifierType, relatedMetadataScheme, schemeUri, schemeType}) inside relatedItem.relatedItemIdentifier."
+    },
+    "Resource": {
+      "type": "object",
+      "title": "DataCite Resource",
+      "additionalProperties": true,
+      "properties": {
+        "agency": {
+          "type": "string",
+          "description": "DOI Registration Agency code ('datacite')."
+        },
+        "alternateIdentifiers": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IdentifierEntry"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/IdentifierEntry"
+              }
+            }
+          ],
+          "description": "DataCite Kernel 4 alternateIdentifiers[] array ({alternateIdentifier, alternateIdentifierType})."
+        },
+        "citationCount": {
+          "type": "integer",
+          "description": "Inbound citation count in DataCite PID Graph."
+        },
+        "citationsOverTime": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OverTimeBucket"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/OverTimeBucket"
+              }
+            }
+          ],
+          "description": "Time-series buckets of citation counts."
+        },
+        "clientId": {
+          "type": "string",
+          "description": "DataCite repository/client account slug (e.g. 'cern.zenodo', 'ethz.ethz')."
+        },
+        "container": {
+          "$ref": "#/$defs/Container",
+          "description": "Nested hosting Container summary ({type, identifier, identifierType, title, volume, issue, firstPage, lastPage})."
+        },
+        "contentUrl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Direct download or content stream URL(s) of the Resource."
+        },
+        "contributors": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Contributor"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Contributor"
+              }
+            }
+          ],
+          "description": "Contributor entries with typed roles on a Resource or RelatedItem."
+        },
+        "created": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the DataCite record was first created."
+        },
+        "creators": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Creator"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Creator"
+              }
+            }
+          ],
+          "description": "Ordered Creator entries responsible for producing the Resource (on Resource or RelatedItem)."
+        },
+        "dates": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DateEntry"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DateEntry"
+              }
+            }
+          ],
+          "description": "Typed lifecycle DateEntry objects ({date, dateType, dateInformation}) on the Resource."
+        },
+        "descriptions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Description"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Description"
+              }
+            }
+          ],
+          "description": "Structured Description entries (abstracts, methods, technical notes) on the Resource."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Bare Digital Object Identifier of the DataCite Resource (e.g. '10.5281/zenodo.20965426')."
+        },
+        "downloadCount": {
+          "type": "integer",
+          "description": "Counter-compliant dataset/software download count aggregated by DataCite."
+        },
+        "downloadsOverTime": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OverTimeBucket"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/OverTimeBucket"
+              }
+            }
+          ],
+          "description": "Time-series buckets of download counts."
+        },
+        "formats": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Technical file formats or MIME media types (e.g. 'application/parquet', 'text/csv') on the Resource."
+        },
+        "fundingReferences": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FundingReference"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FundingReference"
+              }
+            }
+          ],
+          "description": "Funding agency and grant entries supporting the Resource."
+        },
+        "geoLocations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GeoLocation"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/GeoLocation"
+              }
+            }
+          ],
+          "description": "Geospatial coverage entries on the Resource."
+        },
+        "id": {
+          "type": "string",
+          "description": "JSON:API resource identifier (lowercased DOI on /dois/{id} or event UUID on /events)."
+        },
+        "identifiers": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IdentifierEntry"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/IdentifierEntry"
+              }
+            }
+          ],
+          "description": "Structured IdentifierEntry objects ({identifier, identifierType}) on the Resource."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the DOI currently resolves actively in the Handle system."
+        },
+        "language": {
+          "type": "string",
+          "description": "Primary IETF BCP-47 / ISO 639-1 language tag of the Resource."
+        },
+        "metadataVersion": {
+          "type": "integer",
+          "description": "Monotonically increasing DataCite metadata revision integer."
+        },
+        "partCount": {
+          "type": "integer",
+          "description": "Count of child part DOIs linked via HasPart."
+        },
+        "partOfCount": {
+          "type": "integer",
+          "description": "Count of parent container DOIs linked via IsPartOf."
+        },
+        "prefix": {
+          "type": "string",
+          "description": "DOI registrant prefix ('10.xxxx')."
+        },
+        "publicationYear": {
+          "type": "integer",
+          "description": "Four-digit year when the Resource or RelatedItem was or will be made publicly available."
+        },
+        "published": {
+          "type": "string",
+          "description": "Publication date or year string surfaced at top level by DataCite REST API."
+        },
+        "publisher": {
+          "type": "string",
+          "description": "Publisher name string (DataCite 4.4 default) or nested PublisherObject (DataCite 4.5 with ?publisher=true) on Resource or RelatedItem."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Deactivation or non-findable reason string (normally null on findable DOIs)."
+        },
+        "referenceCount": {
+          "type": "integer",
+          "description": "Outbound reference count in DataCite PID Graph."
+        },
+        "registered": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the DOI handle was registered."
+        },
+        "relatedIdentifiers": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RelatedIdentifier"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/RelatedIdentifier"
+              }
+            }
+          ],
+          "description": "Typed PID links to cited, supplemented, versioned, or derived resources (including GitHub release URLs via IsSupplementTo)."
+        },
+        "relatedItems": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RelatedItem"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/RelatedItem"
+              }
+            }
+          ],
+          "description": "Structured bibliographic citation items on the Resource."
+        },
+        "rightsList": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rights"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Rights"
+              }
+            }
+          ],
+          "description": "License and usage rights entries on the Resource."
+        },
+        "schemaVersion": {
+          "type": "string",
+          "description": "DataCite Metadata Schema namespace URI (e.g. 'http://datacite.org/schema/kernel-4')."
+        },
+        "sizes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Free-text size strings (byte size, duration, page count) on the Resource."
+        },
+        "source": {
+          "type": "string",
+          "description": "DataCite submission channel that wrote the metadata ('mds', 'fabrica', 'fabricaForm', 'api', 'ez')."
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "registered",
+            "findable"
+          ],
+          "description": "DataCite DOI registration lifecycle state ('findable', 'registered', 'draft')."
+        },
+        "subjects": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Subject"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Subject"
+              }
+            }
+          ],
+          "description": "Subject keyword and classification entries on the Resource."
+        },
+        "suffix": {
+          "type": "string",
+          "description": "DOI suffix following the slash after prefix."
+        },
+        "titles": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Title"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Title"
+              }
+            }
+          ],
+          "description": "Structured Title entries ({title, titleType, lang}) on a Resource or RelatedItem."
+        },
+        "type": {
+          "type": "string",
+          "description": "JSON:API resource type ('dois' or 'events') or Container type ('Series', 'DataRepository', 'Journal')."
+        },
+        "types": {
+          "$ref": "#/$defs/Types",
+          "description": "Nested Types crosswalk object on the Resource."
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp of the most recent DataCite metadata update."
+        },
+        "url": {
+          "type": "string",
+          "description": "Target landing-page URL registered in the Handle system for the DOI."
+        },
+        "version": {
+          "type": "string",
+          "description": "Version string of the Resource (e.g. '1.2.0', 'v3')."
+        },
+        "versionCount": {
+          "type": "integer",
+          "description": "Count of version DOIs linked via HasVersion."
+        },
+        "versionOfCount": {
+          "type": "integer",
+          "description": "Count of concept/parent DOIs linked via IsVersionOf."
+        },
+        "viewCount": {
+          "type": "integer",
+          "description": "Counter-compliant landing-page view count aggregated by DataCite."
+        },
+        "viewsOverTime": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OverTimeBucket"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/OverTimeBucket"
+              }
+            }
+          ],
+          "description": "Time-series buckets of view counts."
+        }
+      },
+      "description": "DOI-registered research output returned under data.attributes by DataCite REST API v2 (GET /dois/{id}) and in the DataCite Public Data File: datasets, software, preprints, articles, workflows, models, instruments, and physical objects."
+    },
+    "Rights": {
+      "type": "object",
+      "title": "DataCite Rights",
+      "additionalProperties": true,
+      "properties": {
+        "lang": {
+          "type": "string",
+          "description": "BCP-47 / ISO-639 language tag on Title, Description, Subject, Rights, Creator, Contributor, or PublisherObject."
+        },
+        "rights": {
+          "type": "string",
+          "description": "Human-readable license or rights statement inside Rights."
+        },
+        "rightsIdentifier": {
+          "type": "string",
+          "description": "Short standardized license code (typically SPDX ID such as 'CC-BY-4.0' or 'MIT') inside Rights."
+        },
+        "rightsIdentifierScheme": {
+          "type": "string",
+          "description": "License identifier scheme ('SPDX') inside Rights."
+        },
+        "rightsUri": {
+          "type": "string",
+          "description": "Canonical license URL inside Rights."
+        },
+        "schemeUri": {
+          "type": "string",
+          "description": "Canonical namespace URI of an identifier, subject, or rights scheme."
+        }
+      },
+      "description": "License or access-rights statement entry in resource.rightsList[] carrying rights label, rightsUri, SPDX rightsIdentifier, and rightsIdentifierScheme."
+    },
+    "Subject": {
+      "type": "object",
+      "title": "DataCite Subject",
+      "additionalProperties": true,
+      "properties": {
+        "classificationCode": {
+          "type": "string",
+          "description": "Classification notation code inside Subject (e.g. ANZSRC/FOS code)."
+        },
+        "lang": {
+          "type": "string",
+          "description": "BCP-47 / ISO-639 language tag on Title, Description, Subject, Rights, Creator, Contributor, or PublisherObject."
+        },
+        "schemeUri": {
+          "type": "string",
+          "description": "Canonical namespace URI of an identifier, subject, or rights scheme."
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject term, keyword, or classification label on a Subject object."
+        },
+        "subjectScheme": {
+          "type": "string",
+          "description": "Name of the controlled subject vocabulary or classification scheme (e.g. 'Fields of Science and Technology (FOS)', 'DDC', 'MeSH')."
+        },
+        "valueUri": {
+          "type": "string",
+          "description": "URI of the controlled subject term inside Subject."
+        }
+      },
+      "description": "Subject keyword or controlled classification entry ({subject, subjectScheme, schemeUri, valueUri, classificationCode, lang}) in resource.subjects[]."
+    },
+    "Title": {
+      "type": "object",
+      "title": "DataCite Title",
+      "additionalProperties": true,
+      "properties": {
+        "lang": {
+          "type": "string",
+          "description": "BCP-47 / ISO-639 language tag on Title, Description, Subject, Rights, Creator, Contributor, or PublisherObject."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title text string inside Title or Container."
+        },
+        "titleType": {
+          "type": "string",
+          "enum": [
+            "AlternativeTitle",
+            "Subtitle",
+            "TranslatedTitle",
+            "Other"
+          ],
+          "description": "Optional DataCite title qualifier ('AlternativeTitle', 'Subtitle', 'TranslatedTitle', 'Other')."
+        }
+      },
+      "description": "Structured title entry ({title, titleType, lang}) in resource.titles[] or relatedItem.titles[]."
+    },
+    "Types": {
+      "type": "object",
+      "title": "DataCite Types Dictionary",
+      "additionalProperties": true,
+      "properties": {
+        "bibtex": {
+          "type": "string",
+          "description": "Mapped BibTeX entry type inside Types (e.g. 'misc', 'article', 'software')."
+        },
+        "citeproc": {
+          "type": "string",
+          "description": "Mapped CSL CiteProc type inside Types (e.g. 'dataset', 'article-journal')."
+        },
+        "resourceType": {
+          "type": "string",
+          "description": "Free-text resource subtype descriptor inside Types."
+        },
+        "resourceTypeGeneral": {
+          "type": "string",
+          "enum": [
+            "Audiovisual",
+            "Award",
+            "Book",
+            "BookChapter",
+            "Collection",
+            "ComputationalNotebook",
+            "ConferencePaper",
+            "ConferenceProceeding",
+            "DataPaper",
+            "Dataset",
+            "Dissertation",
+            "Event",
+            "Image",
+            "Instrument",
+            "InteractiveResource",
+            "Journal",
+            "JournalArticle",
+            "Model",
+            "OutputManagementPlan",
+            "PeerReview",
+            "PhysicalObject",
+            "Preprint",
+            "Project",
+            "Report",
+            "Service",
+            "Software",
+            "Sound",
+            "Standard",
+            "StudyRegistration",
+            "Text",
+            "Workflow",
+            "Other"
+          ],
+          "description": "DataCite 4.5/4.6 32-value controlled general resource type ('Dataset', 'Software', 'Preprint', 'JournalArticle', 'Text', 'Workflow', 'Model', etc.) on Types or RelatedIdentifier."
+        },
+        "ris": {
+          "type": "string",
+          "description": "Mapped RIS reference type inside Types (e.g. 'DATA', 'COMP', 'JOUR')."
+        },
+        "schemaOrg": {
+          "type": "string",
+          "description": "Mapped Schema.org class name inside Types (e.g. 'Dataset', 'SoftwareSourceCode', 'ScholarlyArticle')."
+        }
+      },
+      "description": "Nested resource.types crosswalk dictionary mapping a DataCite record across resourceTypeGeneral, free-text resourceType, schemaOrg, citeproc, bibtex, and ris."
+    }
+  }
+}

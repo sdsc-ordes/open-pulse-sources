@@ -1,0 +1,236 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "logo": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["Privacy", "Blockchain", "Verification", "Security", "Learning", "Other"]
+      }
+    },
+    "applications": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["Finance", "Health", "Gov", "Infra", "Info", "Other"]
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "2026 Proposal",
+          "Access Control",
+          "Adversarial",
+          "Anonymity",
+          "Attack",
+          "Benchmark",
+          "Binary",
+          "Bluetooth",
+          "Byzantine Resilience",
+          "Cloud",
+          "Code Analysis",
+          "Compiler",
+          "Computer Vision",
+          "Concurrency",
+          "Consensus",
+          "CrowdSource",
+          "Data Structures",
+          "Database",
+          "Debug",
+          "Decentralized",
+          "Development",
+          "Deep Neural Networks",
+          "Distributed Learning",
+          "Encryption",
+          "Exploit",
+          "Failure",
+          "Features",
+          "Federated Learning",
+          "Fingerprinting",
+          "Formal Methods",
+          "Fuzzing",
+          "Hardware",
+          "Homomorphic Encryption",
+          "Image Classification",
+          "Images",
+          "Inductive Bias",
+          "Internet of Things",
+          "Large Language Model",
+          "AI Safety",
+          "Locking",
+          "Low-Level",
+          "Machine Learning",
+          "Medical",
+          "Mobile App",
+          "Natural Language",
+          "Network",
+          "Optimization",
+          "Predictor",
+          "Protection",
+          "Protocol",
+          "PyTorch",
+          "RISC-V",
+          "Robustness",
+          "Secure Multi-Party Computation",
+          "Server",
+          "Simulator",
+          "Static Analysis",
+          "Survey",
+          "TensorFlow",
+          "Time Series",
+          "Tor",
+          "Trusted Execution Environment",
+          "Wearable",
+          "Zero-Knowledge Proofs"
+        ]
+      }
+    },
+    "date_added": {
+      "type": "string"
+    },
+    "layman_desc": {
+      "type": "string"
+    },
+    "tech_desc": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "code": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "date_last_commit": {
+          "type": "string"
+        }
+      },
+      "required": ["type"]
+    },
+    "doc": {
+      "type": "string"
+    },
+    "lines_of_code": {
+      "type": ["number", "string"]
+    },
+    "language": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "information": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": ["text"]
+            }
+          }
+        },
+        "required": ["type", "url", "title"]
+      }
+    },
+    "maturity": {
+      "type": "integer"
+    },
+    "incubator": {
+      "type": "object",
+      "properties": {
+        "work": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["incubated", "incubated_market", "retired", "retired_archived"],
+          "default": "incubated"
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "Demo",
+                  "Hands-on",
+                  "Pilot",
+                  "App",
+                  "Library",
+                  "OSS-participation",
+                  "Archive",
+                  "Project",
+                  "Blog",
+                  "White paper",
+                  "Report"
+                ]
+              },
+              "url": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              }
+            },
+            "required": ["type", "url", "title"]
+          }
+        }
+      },
+      "required": ["work"]
+    },
+    "date_updated": {
+      "type": "string"
+    }
+  },
+  "required": ["title", "description", "type", "categories", "applications", "tags", "date_added"]
+}

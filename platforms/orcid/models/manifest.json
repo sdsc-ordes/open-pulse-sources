@@ -1,0 +1,143 @@
+{
+  "platform": "orcid",
+  "prefix": "orcid",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/orcid#",
+  "primary_schema_strategy": "xsd",
+  "generated_ttl_files": [
+    {
+      "file": "../orcid-definitions.ttl",
+      "role": "definitions",
+      "bytes": 58448,
+      "sha256": "de7c5e0bc61dcd62ee15733b879fa25451683db28414b5fe0b2e047c458327c7"
+    },
+    {
+      "file": "../orcid-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 16228,
+      "sha256": "5dd48511f7e7123384b12024d159e697c3d68ea7957caf32bd6714112a700ebf"
+    },
+    {
+      "file": "../orcid-shapes.ttl",
+      "role": "shapes",
+      "bytes": 55694,
+      "sha256": "ce99aab4bfa4363a7d8a70f1a6b9821073403a00b9cffe35b16f55c5abe3dbaf"
+    },
+    {
+      "file": "../orcid-combined.ttl",
+      "role": "combined",
+      "bytes": 129693,
+      "sha256": "bcfe3bca3808bff3543dcab2cc6074389a16777271e92413166ad24baebe586d"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "orcid-combined.ttl",
+      "bytes": 81930,
+      "sha256": "349638df917804da133f5f3cf2769becbaf25f484e70e837e758578aa5403a29",
+      "sliced": false
+    },
+    {
+      "file": "01_record-3.0.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://raw.githubusercontent.com/ORCID/orcid-model/main/src/main/resources/record_3.0/record-3.0.xsd",
+      "bytes": 3951,
+      "sha256": "3943b7b2a39ab006a5721d168186f814e1689c95218d495055b94ab3af631153",
+      "sliced": false
+    },
+    {
+      "file": "02_common-3.0.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://raw.githubusercontent.com/ORCID/orcid-model/main/src/main/resources/common_3.0/common-3.0.xsd",
+      "bytes": 37063,
+      "sha256": "6541f009a9b2df244bc65ee02db22a663b5bc639c5c794e49413f673f6a495c3",
+      "sliced": false
+    },
+    {
+      "file": "03_person-3.0.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://raw.githubusercontent.com/ORCID/orcid-model/main/src/main/resources/record_3.0/person-3.0.xsd",
+      "bytes": 3593,
+      "sha256": "d1fd227f58f571ba40dd90d14912afa42ed8118429a49bf748d162622c9080a1",
+      "sliced": false
+    },
+    {
+      "file": "04_activities-3.0.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://raw.githubusercontent.com/ORCID/orcid-model/main/src/main/resources/record_3.0/activities-3.0.xsd",
+      "bytes": 16388,
+      "sha256": "32eadc32a0dbb9237a2484f130bca26ce3b9d6e55264479a3acbb2d2ffdbc750",
+      "sliced": false
+    },
+    {
+      "file": "05_work-3.0.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://raw.githubusercontent.com/ORCID/orcid-model/main/src/main/resources/record_3.0/work-3.0.xsd",
+      "bytes": 10402,
+      "sha256": "a13a38738032b32fb79f50d4c3c031e397bd352afec79313f7e20cb34a4e8fdd",
+      "sliced": false
+    },
+    {
+      "file": "06_employment-3.0.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://raw.githubusercontent.com/ORCID/orcid-model/main/src/main/resources/record_3.0/employment-3.0.xsd",
+      "bytes": 1904,
+      "sha256": "f346bc1fcc97646e634e761f5d41ef6e6766c914721baf40eaea8c55317d988d",
+      "sliced": false
+    },
+    {
+      "file": "07_education-3.0.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://raw.githubusercontent.com/ORCID/orcid-model/main/src/main/resources/record_3.0/education-3.0.xsd",
+      "bytes": 1930,
+      "sha256": "57d90a55adb29b9014d7fe6e82d27b69575ff2952ac946e6d308ead0df5483e2",
+      "sliced": false
+    },
+    {
+      "file": "08_funding-3.0.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://raw.githubusercontent.com/ORCID/orcid-model/main/src/main/resources/record_3.0/funding-3.0.xsd",
+      "bytes": 7569,
+      "sha256": "72837553a2a3cebfc99daa70360070cb642774d6ac4d05a9ba30ad0d10e2faa7",
+      "sliced": false
+    },
+    {
+      "file": "09_peer-review-3.0.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://raw.githubusercontent.com/ORCID/orcid-model/main/src/main/resources/record_3.0/peer-review-3.0.xsd",
+      "bytes": 12614,
+      "sha256": "9900c557c79286a1e84d6c179f9a2d54ed646efdad88a127977f9abb4b69f5e6",
+      "sliced": false
+    },
+    {
+      "file": "10_research-resource-3.0.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://raw.githubusercontent.com/ORCID/orcid-model/main/src/main/resources/record_3.0/research-resource-3.0.xsd",
+      "bytes": 5980,
+      "sha256": "9939d18bbf795c23536a2a07be2bc9301da8f51b174798532f2934a0459cf1f2",
+      "sliced": false
+    },
+    {
+      "file": "11_expanded-search-3.0.xsd",
+      "kind": "xsd",
+      "format": "xsd",
+      "source_url": "https://raw.githubusercontent.com/ORCID/orcid-model/main/src/main/resources/record_3.0/expanded-search-3.0.xsd",
+      "bytes": 3601,
+      "sha256": "4586efc3b135caaa32f233e9d96c3c5c58fa065b749f1d267c0f7db3c4ed7703",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

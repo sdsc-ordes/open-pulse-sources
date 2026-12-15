@@ -1,0 +1,1153 @@
+@prefix orcid: <https://openpulse.science/ontology/platforms/orcid#> .
+@prefix reteOrcid: <https://w3id.org/rete/orcid#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — ORCID Public API v3.0
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/orcid#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - ORCID Public API v3.0" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim ORCID Public API v3.0 JSON/XML kebab-case wire payloads across researcher records, personal profiles, external identifiers, seven affiliation types (employments, educations, qualifications, invited-positions, distinctions, memberships, services), fundings, works, peer reviews, research resources, and expanded-search responses, aligned with the Open Pulse raw/canonical ontologies and https://w3id.org/rete/orcid#." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://info.orcid.org/documentation/api-tutorials/>, <https://github.com/ORCID/orcid-model/tree/master/src/main/resources/record_3.0>, <https://w3id.org/rete/orcid#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (PascalCase per ORCID v3.0 API object type)
+# ---------------------------------------------------------
+
+orcid:Record a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Record"@en ;
+    skos:definition "Root researcher record returned by GET /v3.0/{orcid}/record combining identifier, preferences, history, person profile, and activities-summary."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile ;
+    skos:exactMatch reteOrcid:Researcher .
+
+orcid:OrcidIdentifier a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Identifier Object"@en ;
+    skos:definition "Structured identifier triple (uri, path, host) returned in orcid-identifier, source-orcid, source-client-id, assertion-origin-orcid, and contributor-orcid."@en .
+
+orcid:Preferences a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Record Preferences"@en ;
+    skos:definition "User locale preferences object returned under record.preferences."@en .
+
+orcid:History a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Record History"@en ;
+    skos:definition "Account lifecycle metadata object returned under record.history (creation-method, submission-date, claimed, verified-email)."@en .
+
+orcid:Person a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Person Profile"@en ;
+    skos:definition "Personal profile resource returned by GET /v3.0/{orcid}/person and nested under record.person."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile ;
+    skos:closeMatch reteOrcid:Researcher .
+
+orcid:PersonName a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Person Name"@en ;
+    skos:definition "Structured personal name block (given-names, family-name, credit-name) under person.name."@en .
+
+orcid:Biography a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Biography"@en ;
+    skos:definition "Biography text block returned under person.biography."@en .
+
+orcid:OtherNames a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Other Names Section"@en ;
+    skos:definition "Container object returned by GET /v3.0/{orcid}/other-names and person.other-names."@en .
+
+orcid:OtherName a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Other Name"@en ;
+    skos:definition "Individual alternate or former name entry inside other-names.other-name[]."@en .
+
+orcid:ResearcherUrls a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Researcher URLs Section"@en ;
+    skos:definition "Container object returned by GET /v3.0/{orcid}/researcher-urls and person.researcher-urls."@en .
+
+orcid:ResearcherUrl a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Researcher URL"@en ;
+    skos:definition "Named external web or social link entry inside researcher-urls.researcher-url[]."@en .
+
+orcid:Emails a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Emails Section"@en ;
+    skos:definition "Container object returned by GET /v3.0/{orcid}/email and person.emails."@en .
+
+orcid:Email a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Email Entry"@en ;
+    skos:definition "Email address record with visibility, primary, and verified flags inside emails.email[]."@en .
+
+orcid:Addresses a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Addresses Section"@en ;
+    skos:definition "Container object returned by GET /v3.0/{orcid}/address and person.addresses."@en .
+
+orcid:Address a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Person Address Entry"@en ;
+    skos:definition "Country residence entry inside person.addresses.address[]."@en .
+
+orcid:Keywords a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Keywords Section"@en ;
+    skos:definition "Container object returned by GET /v3.0/{orcid}/keywords and person.keywords."@en .
+
+orcid:Keyword a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Keyword Entry"@en ;
+    skos:definition "Research interest keyword item inside person.keywords.keyword[]."@en .
+
+orcid:ExternalIdentifiers a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID External Identifiers Container"@en ;
+    skos:definition "Container object holding external-identifier[] on Person or external-id[] on activities, works, fundings, and affiliation groups."@en .
+
+orcid:ExternalIdentifier a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID External Identifier"@en ;
+    skos:definition "External persistent identifier assertion (external-id-type, external-id-value, external-id-url, external-id-relationship) on a person or activity."@en ;
+    rdfs:subClassOf pulse:ExternalIdentifier ;
+    skos:exactMatch reteOrcid:Identifier .
+
+orcid:StringValue a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID String Value Wrapper"@en ;
+    skos:definition "Standard ORCID v3.0 JSON wrapper object carrying a string in its 'value' key (used for given-names, family-name, credit-name, url, external-id-url, source-name, year/month/day, etc.)."@en .
+
+orcid:TranslatedTitle a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Translated Title"@en ;
+    skos:definition "Translated work or funding title wrapper carrying string 'value' and 'language-code'."@en .
+
+orcid:EpochTimestamp a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Epoch Millisecond Timestamp"@en ;
+    skos:definition "ORCID v3.0 JSON timestamp wrapper carrying Unix epoch milliseconds (integer) in its 'value' key (created-date, last-modified-date, submission-date)."@en .
+
+orcid:FuzzyDate a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Fuzzy Date"@en ;
+    skos:definition "Partial or complete calendar date object composed of nested year, month, and day StringValue wrappers on start-date, end-date, and publication-date."@en .
+
+orcid:Source a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Assertion Source"@en ;
+    skos:definition "Provenance block recording which ORCID user or member client created an assertion and its assertion-origin."@en .
+
+orcid:ActivitiesSummary a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Activities Summary"@en ;
+    skos:definition "Aggregated activities container returned by GET /v3.0/{orcid}/activities and record.activities-summary."@en .
+
+orcid:AffiliationsSection a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Affiliations Section"@en ;
+    skos:definition "Section wrapper returned by GET /v3.0/{orcid}/{employments|educations|qualifications|invited-positions|distinctions|memberships|services} containing affiliation-group[]."@en .
+
+orcid:AffiliationGroup a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Affiliation Group"@en ;
+    skos:definition "Deduplicated affiliation group inside affiliation-group[] containing external-ids and summaries[]."@en .
+
+orcid:AffiliationSummaryWrapper a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Affiliation Summary Wrapper"@en ;
+    skos:definition "Single-key wrapper element inside affiliation-group[].summaries[] holding employment-summary, education-summary, or one of the five sibling affiliation summaries."@en .
+
+orcid:AffiliationSummary a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Affiliation Summary"@en ;
+    skos:definition "Abstract superclass of all seven ORCID v3.0 affiliation summary payloads linking a researcher to an organization with role, department, and date span."@en ;
+    rdfs:subClassOf org:Membership ;
+    skos:exactMatch reteOrcid:Affiliation .
+
+orcid:EmploymentSummary a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Employment Summary"@en ;
+    skos:definition "Employment affiliation summary returned under employment-summary."@en ;
+    rdfs:subClassOf orcid:AffiliationSummary, org:Membership ;
+    skos:exactMatch reteOrcid:Employment .
+
+orcid:EducationSummary a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Education Summary"@en ;
+    skos:definition "Education affiliation summary returned under education-summary."@en ;
+    rdfs:subClassOf orcid:AffiliationSummary, org:Membership ;
+    skos:exactMatch reteOrcid:Education .
+
+orcid:QualificationSummary a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Qualification Summary"@en ;
+    skos:definition "Professional or academic qualification summary returned under qualification-summary."@en ;
+    rdfs:subClassOf orcid:AffiliationSummary, org:Membership ;
+    skos:exactMatch reteOrcid:Qualification .
+
+orcid:InvitedPositionSummary a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Invited Position Summary"@en ;
+    skos:definition "Invited position or visiting fellowship summary returned under invited-position-summary."@en ;
+    rdfs:subClassOf orcid:AffiliationSummary, org:Membership ;
+    skos:exactMatch reteOrcid:InvitedPosition .
+
+orcid:DistinctionSummary a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Distinction Summary"@en ;
+    skos:definition "Honor, award, or distinction affiliation summary returned under distinction-summary."@en ;
+    rdfs:subClassOf orcid:AffiliationSummary, org:Membership ;
+    skos:exactMatch reteOrcid:Distinction .
+
+orcid:MembershipSummary a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Membership Summary"@en ;
+    skos:definition "Society or association membership summary returned under membership-summary."@en ;
+    rdfs:subClassOf orcid:AffiliationSummary, org:Membership ;
+    skos:exactMatch reteOrcid:Membership .
+
+orcid:ServiceSummary a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Service Summary"@en ;
+    skos:definition "Professional service or committee work summary returned under service-summary."@en ;
+    rdfs:subClassOf orcid:AffiliationSummary, org:Membership ;
+    skos:exactMatch reteOrcid:Service .
+
+orcid:Organization a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Affiliated Organization"@en ;
+    skos:definition "Organization block nested inside an affiliation, funding, peer-review, or research-resource summary, carrying name, address, and optional disambiguated-organization."@en ;
+    rdfs:subClassOf org:Organization ;
+    skos:exactMatch reteOrcid:Organization .
+
+orcid:OrganizationAddress a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Organization Address"@en ;
+    skos:definition "Geographic address block (city, region, country) nested under organization.address."@en .
+
+orcid:DisambiguatedOrganization a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Disambiguated Organization"@en ;
+    skos:definition "Registry-resolved organization identifier block (disambiguated-organization-identifier and disambiguation-source such as ROR, RINGGOLD, GRID, or FUNDREF)."@en .
+
+orcid:FundingsSection a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Fundings Section"@en ;
+    skos:definition "Section wrapper returned by GET /v3.0/{orcid}/fundings and activities-summary.fundings."@en .
+
+orcid:FundingGroup a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Funding Group"@en ;
+    skos:definition "Deduplicated funding group inside fundings.group[] containing external-ids and funding-summary[]."@en .
+
+orcid:FundingSummary a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Funding Summary"@en ;
+    skos:definition "Grant, contract, or award summary returned inside funding-summary[] or GET /v3.0/{orcid}/funding/{put-code}."@en ;
+    rdfs:subClassOf pulse:Funding ;
+    skos:exactMatch reteOrcid:Funding .
+
+orcid:FundingTitle a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Funding Title"@en ;
+    skos:definition "Structured title block (title, translated-title) on a FundingSummary."@en .
+
+orcid:Amount a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Monetary Amount"@en ;
+    skos:definition "Monetary award amount pairing string value and ISO 4217 currency-code on a Funding record."@en .
+
+orcid:WorksSection a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Works Section"@en ;
+    skos:definition "Section wrapper returned by GET /v3.0/{orcid}/works and activities-summary.works."@en .
+
+orcid:WorkGroup a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Work Group"@en ;
+    skos:definition "Deduplicated work group inside works.group[] containing external-ids and work-summary[]."@en .
+
+orcid:WorkSummary a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Work Summary"@en ;
+    skos:definition "Research output summary (journal-article, conference-paper, dataset, software, preprint, etc.) returned inside work-summary[] or GET /v3.0/{orcid}/work/{put-code}."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle ;
+    skos:exactMatch reteOrcid:Work .
+
+orcid:WorkTitle a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Work Title"@en ;
+    skos:definition "Structured title block (title, subtitle, translated-title) on a WorkSummary."@en .
+
+orcid:WorkCitation a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Work Citation"@en ;
+    skos:definition "Formatted citation payload (citation-type such as bibtex, citation-value) on a full ORCID Work record."@en .
+
+orcid:WorkContributors a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Work Contributors Container"@en ;
+    skos:definition "Container holding ordered contributor[] entries on a full ORCID Work record."@en .
+
+orcid:WorkContributor a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Work Contributor"@en ;
+    skos:definition "Individual contributor participation record on an ORCID Work (contributor-orcid, credit-name, contributor-attributes)."@en ;
+    skos:exactMatch reteOrcid:Contribution .
+
+orcid:ContributorAttributes a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Contributor Attributes"@en ;
+    skos:definition "Role and sequence metadata (contributor-sequence, contributor-role) on a WorkContributor."@en .
+
+orcid:PeerReviewsSection a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Peer Reviews Section"@en ;
+    skos:definition "Section wrapper returned by GET /v3.0/{orcid}/peer-reviews and activities-summary.peer-reviews."@en .
+
+orcid:PeerReviewSummary a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Peer Review Summary"@en ;
+    skos:definition "Peer-review activity summary returned under peer-review-summary."@en ;
+    skos:exactMatch reteOrcid:PeerReview .
+
+orcid:ResearchResourcesSection a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Research Resources Section"@en ;
+    skos:definition "Section wrapper returned by GET /v3.0/{orcid}/research-resources and activities-summary.research-resources."@en .
+
+orcid:ResearchResourceSummary a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Research Resource Summary"@en ;
+    skos:definition "Infrastructure or facility usage summary returned under research-resource-summary."@en ;
+    skos:exactMatch reteOrcid:ResearchResource .
+
+orcid:ExpandedSearchResponse a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Expanded Search Response"@en ;
+    skos:definition "Search result envelope returned by GET /v3.0/expanded-search/ (num-found, expanded-result[])."@en .
+
+orcid:ExpandedSearchHit a rdfs:Class, owl:Class ;
+    skos:prefLabel "ORCID Expanded Search Hit"@en ;
+    skos:definition "Flattened person summary item inside expanded-search expanded-result[] (orcid-id, given-names, family-names, credit-name, other-name, email, institution-name)."@en ;
+    rdfs:subClassOf pulse:PlatformProfile .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim ORCID Public API v3.0 Wire Keys
+# ---------------------------------------------------------
+
+# --- Identifier & Record Envelope Keys ---
+
+orcid:orcid-identifier a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "orcid-identifier"@en ;
+    skos:definition "Structured ORCID iD block (uri, path, host) identifying the researcher record."@en ;
+    rdfs:domain orcid:Record ;
+    rdfs:range orcid:OrcidIdentifier ;
+    skos:closeMatch pulse:orcidIdentifier, reteOrcid:orcidId .
+
+orcid:uri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "uri"@en ;
+    skos:definition "Full canonical HTTPS URI of an ORCID iD or client application (e.g. 'https://orcid.org/0000-0002-1825-0097')."@en ;
+    rdfs:domain orcid:OrcidIdentifier ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+orcid:path a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "path"@en ;
+    skos:definition "Bare 19-character ORCID iD (e.g. '0000-0002-1825-0097') on OrcidIdentifier, or relative API resource path (e.g. '/0000-0002-1825-0097/person') on section/item payloads."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:orcidIdentifier, reteOrcid:orcidId ;
+    skos:editorialNote "On OrcidIdentifier, path is the bare 19-char ORCID iD matching ^\\d{4}-\\d{4}-\\d{4}-\\d{3}[0-9X]$; on section and summary nodes, path is an API endpoint path starting with '/'."@en .
+
+orcid:host a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "host"@en ;
+    skos:definition "Registry hostname on an OrcidIdentifier block (e.g. 'orcid.org' or 'sandbox.orcid.org')."@en ;
+    rdfs:domain orcid:OrcidIdentifier ;
+    rdfs:range xsd:string .
+
+orcid:preferences a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "preferences"@en ;
+    skos:definition "Nested Preferences block on an ORCID Record."@en ;
+    rdfs:domain orcid:Record ;
+    rdfs:range orcid:Preferences .
+
+orcid:locale a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "locale"@en ;
+    skos:definition "Preferred UI/display locale code configured by the researcher (e.g. 'EN')."@en ;
+    rdfs:domain orcid:Preferences ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOrcid:locale .
+
+orcid:history a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "history"@en ;
+    skos:definition "Nested account lifecycle History block on an ORCID Record."@en ;
+    rdfs:domain orcid:Record ;
+    rdfs:range orcid:History .
+
+orcid:creation-method a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "creation-method"@en ;
+    skos:definition "How the ORCID record was created (e.g. 'Direct', 'Member-referred', 'API', 'website')."@en ;
+    rdfs:domain orcid:History ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOrcid:creationMethod .
+
+orcid:completion-date a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "completion-date"@en ;
+    skos:definition "Epoch timestamp when registration was completed on History."@en ;
+    rdfs:domain orcid:History ;
+    rdfs:range orcid:EpochTimestamp .
+
+orcid:submission-date a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "submission-date"@en ;
+    skos:definition "Epoch timestamp when the ORCID record was originally submitted."@en ;
+    rdfs:domain orcid:History ;
+    rdfs:range orcid:EpochTimestamp ;
+    skos:closeMatch schema:dateCreated, reteOrcid:submissionDate .
+
+orcid:deactivation-date a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "deactivation-date"@en ;
+    skos:definition "Epoch timestamp if the ORCID record has been deactivated (nullable)."@en ;
+    rdfs:domain orcid:History ;
+    rdfs:range orcid:EpochTimestamp .
+
+orcid:claimed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "claimed"@en ;
+    skos:definition "Whether the researcher has claimed the ORCID account."@en ;
+    rdfs:domain orcid:History ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOrcid:claimed .
+
+orcid:verified-email a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "verified-email"@en ;
+    skos:definition "Whether the account has at least one verified email address."@en ;
+    rdfs:domain orcid:History ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOrcid:verifiedEmail .
+
+orcid:verified-primary-email a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "verified-primary-email"@en ;
+    skos:definition "Whether the account's primary email address is verified."@en ;
+    rdfs:domain orcid:History ;
+    rdfs:range xsd:boolean .
+
+orcid:person a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "person"@en ;
+    skos:definition "Nested Person profile block on an ORCID Record."@en ;
+    rdfs:domain orcid:Record ;
+    rdfs:range orcid:Person .
+
+orcid:activities-summary a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "activities-summary"@en ;
+    skos:definition "Nested ActivitiesSummary block on an ORCID Record."@en ;
+    rdfs:domain orcid:Record ;
+    rdfs:range orcid:ActivitiesSummary .
+
+# --- Shared Metadata, Wrapper & Provenance Keys ---
+
+orcid:value a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "value"@en ;
+    skos:definition "Wrapped primitive value inside ORCID v3.0 JSON wrapper objects: xsd:string on StringValue/TranslatedTitle/Amount, or Unix epoch milliseconds (xsd:integer) on EpochTimestamp."@en ;
+    skos:editorialNote "Polymorphic across wrapper classes: EpochTimestamp.value is integer milliseconds since 1970-01-01T00:00:00Z, whereas StringValue.value is xsd:string."@en .
+
+orcid:transient a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "transient"@en ;
+    skos:definition "Internal serialization flag occasionally emitted on ORCID v3.0 JSON value wrappers."@en ;
+    rdfs:range xsd:boolean .
+
+orcid:content a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "content"@en ;
+    skos:definition "Text payload on Biography, OtherName, and Keyword items."@en ;
+    rdfs:range xsd:string .
+
+orcid:visibility a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "visibility"@en ;
+    skos:definition "ORCID item-level privacy tier ('public', 'limited', 'private', 'registered-only')."@en ;
+    rdfs:range xsd:string .
+
+orcid:put-code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "put-code"@en ;
+    skos:definition "Record-scoped numeric identifier of an individual ORCID profile item or activity summary."@en ;
+    skos:exactMatch reteOrcid:putCode ;
+    skos:closeMatch pulse:platformInternalId .
+
+orcid:display-index a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "display-index"@en ;
+    skos:definition "User-ordered display priority index (emitted as integer on person items and string on activity summaries in ORCID v3.0 JSON)."@en .
+
+orcid:created-date a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "created-date"@en ;
+    skos:definition "Epoch millisecond timestamp wrapper recording when the assertion was created."@en ;
+    rdfs:range orcid:EpochTimestamp ;
+    skos:closeMatch schema:dateCreated .
+
+orcid:last-modified-date a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "last-modified-date"@en ;
+    skos:definition "Epoch millisecond timestamp wrapper recording when the section or assertion was last modified."@en ;
+    rdfs:range orcid:EpochTimestamp ;
+    skos:closeMatch schema:dateModified, reteOrcid:lastModifiedDate .
+
+orcid:source a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "Assertion provenance Source block identifying the client or ORCID user who wrote the item."@en ;
+    rdfs:range orcid:Source ;
+    skos:closeMatch reteOrcid:assertedBy .
+
+orcid:source-orcid a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "source-orcid"@en ;
+    skos:definition "OrcidIdentifier of the individual user when self-asserted."@en ;
+    rdfs:domain orcid:Source ;
+    rdfs:range orcid:OrcidIdentifier .
+
+orcid:source-client-id a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "source-client-id"@en ;
+    skos:definition "OrcidIdentifier of the ORCID member client integration that asserted the item (e.g. Crossref, Scopus, DataCite)."@en ;
+    rdfs:domain orcid:Source ;
+    rdfs:range orcid:OrcidIdentifier .
+
+orcid:source-name a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "source-name"@en ;
+    skos:definition "Human-readable name wrapper of the asserting user or member integration."@en ;
+    rdfs:domain orcid:Source ;
+    rdfs:range orcid:StringValue ;
+    skos:closeMatch reteOrcid:sourceName .
+
+orcid:assertion-origin-orcid a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "assertion-origin-orcid"@en ;
+    skos:definition "OrcidIdentifier of the original user on whose behalf a client integration wrote an assertion."@en ;
+    rdfs:domain orcid:Source ;
+    rdfs:range orcid:OrcidIdentifier .
+
+orcid:assertion-origin-client-id a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "assertion-origin-client-id"@en ;
+    skos:definition "OrcidIdentifier of the upstream client system where the assertion originated."@en ;
+    rdfs:domain orcid:Source ;
+    rdfs:range orcid:OrcidIdentifier .
+
+orcid:assertion-origin-name a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "assertion-origin-name"@en ;
+    skos:definition "Display name wrapper of the assertion origin."@en ;
+    rdfs:domain orcid:Source ;
+    rdfs:range orcid:StringValue .
+
+# --- Person Profile Keys ---
+
+orcid:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Structured PersonName object on Person (person.name), or literal organization name string on Organization (organization.name)."@en ;
+    skos:closeMatch schema:name, reteOrcid:organizationName ;
+    skos:editorialNote "Polymorphic wire key in ORCID v3.0 JSON: object (orcid:PersonName) on orcid:Person, literal xsd:string on orcid:Organization."@en .
+
+orcid:given-names a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "given-names"@en ;
+    skos:definition "Given/first names StringValue wrapper on PersonName (or literal string on ExpandedSearchHit)."@en ;
+    skos:closeMatch schema:name, reteOrcid:givenNames .
+
+orcid:family-name a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "family-name"@en ;
+    skos:definition "Family/last name StringValue wrapper on PersonName."@en ;
+    rdfs:domain orcid:PersonName ;
+    rdfs:range orcid:StringValue ;
+    skos:closeMatch schema:name, reteOrcid:familyName .
+
+orcid:credit-name a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "credit-name"@en ;
+    skos:definition "Published/display credit name StringValue wrapper on PersonName and WorkContributor (or literal string on ExpandedSearchHit)."@en ;
+    skos:closeMatch schema:name, reteOrcid:creditName .
+
+orcid:other-names a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "other-names"@en ;
+    skos:definition "OtherNames section container on Person."@en ;
+    rdfs:domain orcid:Person ;
+    rdfs:range orcid:OtherNames .
+
+orcid:other-name a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "other-name"@en ;
+    skos:definition "Array of OtherName entries under other-names (or array of alternate name strings on ExpandedSearchHit)."@en ;
+    skos:closeMatch reteOrcid:otherName .
+
+orcid:biography a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "biography"@en ;
+    skos:definition "Biography container block under person.biography (biography.content maps to pulse:biography)."@en ;
+    rdfs:domain orcid:Person ;
+    rdfs:range orcid:Biography ;
+    skos:closeMatch pulse:biography, reteOrcid:biography .
+
+orcid:researcher-urls a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "researcher-urls"@en ;
+    skos:definition "ResearcherUrls container block under person.researcher-urls."@en ;
+    rdfs:domain orcid:Person ;
+    rdfs:range orcid:ResearcherUrls .
+
+orcid:researcher-url a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "researcher-url"@en ;
+    skos:definition "Individual ResearcherUrl item inside researcher-urls.researcher-url[] (url.value maps to pulse:socialLink / schema:url)."@en ;
+    rdfs:domain orcid:ResearcherUrls ;
+    rdfs:range orcid:ResearcherUrl ;
+    skos:closeMatch pulse:socialLink, schema:url, reteOrcid:researcherUrl .
+
+orcid:url-name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url-name"@en ;
+    skos:definition "User-supplied label for a ResearcherUrl (e.g. 'Personal Website', 'GitHub', 'Wikipedia Entry')."@en ;
+    rdfs:domain orcid:ResearcherUrl ;
+    rdfs:range xsd:string .
+
+orcid:url a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "StringValue URL wrapper on ResearcherUrl, AffiliationSummary, FundingSummary, and WorkSummary."@en ;
+    rdfs:range orcid:StringValue ;
+    skos:closeMatch schema:url, reteOrcid:url .
+
+orcid:emails a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "emails"@en ;
+    skos:definition "Emails section container under person.emails."@en ;
+    rdfs:domain orcid:Person ;
+    rdfs:range orcid:Emails .
+
+orcid:email a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "email"@en ;
+    skos:definition "Array of Email objects under Emails, literal email address string inside an Email object, or array of public email strings on ExpandedSearchHit."@en ;
+    skos:closeMatch schema:email ;
+    skos:editorialNote "PRIVACY: Personal email addresses on ORCID profiles must be anonymized via SHA-256 in GME privacy stages."@en .
+
+orcid:verified a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "verified"@en ;
+    skos:definition "Whether an individual Email entry has been verified by ORCID."@en ;
+    rdfs:domain orcid:Email ;
+    rdfs:range xsd:boolean .
+
+orcid:primary a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "primary"@en ;
+    skos:definition "Whether an individual Email entry is the researcher's primary address."@en ;
+    rdfs:domain orcid:Email ;
+    rdfs:range xsd:boolean .
+
+orcid:addresses a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "addresses"@en ;
+    skos:definition "Addresses section container under person.addresses."@en ;
+    rdfs:domain orcid:Person ;
+    rdfs:range orcid:Addresses .
+
+orcid:address a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "address"@en ;
+    skos:definition "Address entries inside person.addresses.address[] (orcid:Address) or geographic address object on organization.address (orcid:OrganizationAddress)."@en .
+
+orcid:country a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country"@en ;
+    skos:definition "ISO 3166-1 alpha-2 country code: wrapped as StringValue on person Address and WorkSummary, or plain two-letter string on OrganizationAddress."@en ;
+    skos:closeMatch pulse:country, reteOrcid:countryCode, reteOrcid:orgCountry .
+
+orcid:city a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "city"@en ;
+    skos:definition "City locality name on OrganizationAddress."@en ;
+    rdfs:domain orcid:OrganizationAddress ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOrcid:orgCity .
+
+orcid:region a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "region"@en ;
+    skos:definition "State, province, or canton code/name on OrganizationAddress."@en ;
+    rdfs:domain orcid:OrganizationAddress ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOrcid:orgRegion .
+
+orcid:keywords a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "keywords"@en ;
+    skos:definition "Keywords section container under person.keywords."@en ;
+    rdfs:domain orcid:Person ;
+    rdfs:range orcid:Keywords .
+
+orcid:keyword a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "keyword"@en ;
+    skos:definition "Keyword item inside person.keywords.keyword[] (keyword.content maps to pulse:keyword)."@en ;
+    rdfs:domain orcid:Keywords ;
+    rdfs:range orcid:Keyword ;
+    skos:closeMatch pulse:keyword, reteOrcid:keyword .
+
+# --- External Identifier Keys ---
+
+orcid:external-identifiers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "external-identifiers"@en ;
+    skos:definition "ExternalIdentifiers container under person.external-identifiers."@en ;
+    rdfs:domain orcid:Person ;
+    rdfs:range orcid:ExternalIdentifiers ;
+    skos:closeMatch pulse:hasExternalIdentifier, reteOrcid:hasIdentifier .
+
+orcid:external-identifier a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "external-identifier"@en ;
+    skos:definition "Person-level ExternalIdentifier item inside external-identifiers.external-identifier[]."@en ;
+    rdfs:domain orcid:ExternalIdentifiers ;
+    rdfs:range orcid:ExternalIdentifier .
+
+orcid:external-ids a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "external-ids"@en ;
+    skos:definition "ExternalIdentifiers container on affiliation groups/summaries, funding groups/summaries, and work groups/summaries."@en ;
+    rdfs:range orcid:ExternalIdentifiers ;
+    skos:closeMatch pulse:hasExternalIdentifier, reteOrcid:hasIdentifier .
+
+orcid:external-id a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "external-id"@en ;
+    skos:definition "Activity-level ExternalIdentifier item inside external-ids.external-id[]."@en ;
+    rdfs:domain orcid:ExternalIdentifiers ;
+    rdfs:range orcid:ExternalIdentifier .
+
+orcid:external-id-type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "external-id-type"@en ;
+    skos:definition "Identifier scheme code on an ExternalIdentifier (e.g. 'doi', 'arxiv', 'isbn', 'issn', 'pmid', 'eid', 'Scopus Author ID', 'ResearcherID', 'grant_number')."@en ;
+    rdfs:domain orcid:ExternalIdentifier ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:identifierScheme, reteOrcid:usesScheme .
+
+orcid:external-id-value a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "external-id-value"@en ;
+    skos:definition "Raw identifier string value on an ExternalIdentifier."@en ;
+    rdfs:domain orcid:ExternalIdentifier ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier ;
+    skos:exactMatch reteOrcid:identifierValue .
+
+orcid:external-id-normalized a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "external-id-normalized"@en ;
+    skos:definition "ORCID-normalized identifier value wrapper (e.g. lowercased bare DOI)."@en ;
+    rdfs:domain orcid:ExternalIdentifier ;
+    rdfs:range orcid:StringValue .
+
+orcid:external-id-normalized-error a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "external-id-normalized-error"@en ;
+    skos:definition "Error descriptor when ORCID could not normalize an external-id-value (nullable)."@en ;
+    rdfs:domain orcid:ExternalIdentifier .
+
+orcid:external-id-url a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "external-id-url"@en ;
+    skos:definition "Resolved landing-page URL StringValue wrapper for an ExternalIdentifier."@en ;
+    rdfs:domain orcid:ExternalIdentifier ;
+    rdfs:range orcid:StringValue ;
+    skos:closeMatch reteOrcid:identifierUrl .
+
+orcid:external-id-relationship a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "external-id-relationship"@en ;
+    skos:definition "Relationship of the identifier to the item ('self', 'part-of', 'version-of', 'funded-by')."@en ;
+    rdfs:domain orcid:ExternalIdentifier ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOrcid:identifierRelationship ;
+    skos:editorialNote "TRAP: Only 'self' identifiers on WorkSummary identify the work itself (e.g. pulse:doi); 'part-of' frequently carries the journal ISSN or book ISBN and MUST NOT be promoted to the work's own DOI!"@en .
+
+# --- Fuzzy Date Keys ---
+
+orcid:start-date a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "start-date"@en ;
+    skos:definition "FuzzyDate start date of an affiliation, funding, or research resource."@en ;
+    rdfs:range orcid:FuzzyDate ;
+    skos:closeMatch time:hasBeginning, reteOrcid:startYear ;
+    skos:editorialNote "TRAP: ORCID accepts unvalidated calendar days (e.g. 1930-02-29 on Josiah Carberry's live record 0000-0002-1825-0097); clamp overflowing days to calendar.monthrange(year, month)[1] when projecting to xsd:date."@en .
+
+orcid:end-date a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "end-date"@en ;
+    skos:definition "FuzzyDate end date of an affiliation, funding, or research resource (null when ongoing)."@en ;
+    rdfs:range orcid:FuzzyDate ;
+    skos:closeMatch time:hasEnd, reteOrcid:endYear .
+
+orcid:publication-date a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "publication-date"@en ;
+    skos:definition "FuzzyDate publication date on a WorkSummary."@en ;
+    rdfs:domain orcid:WorkSummary ;
+    rdfs:range orcid:FuzzyDate ;
+    skos:closeMatch schema:datePublished, reteOrcid:publicationDate, reteOrcid:publicationYear .
+
+orcid:year a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "year"@en ;
+    skos:definition "Four-digit year StringValue wrapper inside FuzzyDate."@en ;
+    rdfs:domain orcid:FuzzyDate ;
+    rdfs:range orcid:StringValue .
+
+orcid:month a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "month"@en ;
+    skos:definition "Two-digit month StringValue wrapper ('01'-'12') inside FuzzyDate (nullable)."@en ;
+    rdfs:domain orcid:FuzzyDate ;
+    rdfs:range orcid:StringValue .
+
+orcid:day a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "day"@en ;
+    skos:definition "Two-digit day StringValue wrapper ('01'-'31') inside FuzzyDate (nullable)."@en ;
+    rdfs:domain orcid:FuzzyDate ;
+    rdfs:range orcid:StringValue .
+
+orcid:media-type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "media-type"@en ;
+    skos:definition "Optional media context ('print', 'online', 'other') on publication-date FuzzyDate."@en ;
+    rdfs:domain orcid:FuzzyDate ;
+    rdfs:range xsd:string .
+
+# --- Activities Summary & Affiliations Keys ---
+
+orcid:employments a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "employments"@en ;
+    skos:definition "Employments AffiliationsSection under activities-summary.employments."@en ;
+    rdfs:domain orcid:ActivitiesSummary ;
+    rdfs:range orcid:AffiliationsSection ;
+    skos:closeMatch org:hasMembership, reteOrcid:hasAffiliation .
+
+orcid:educations a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "educations"@en ;
+    skos:definition "Educations AffiliationsSection under activities-summary.educations."@en ;
+    rdfs:domain orcid:ActivitiesSummary ;
+    rdfs:range orcid:AffiliationsSection ;
+    skos:closeMatch org:hasMembership, reteOrcid:hasAffiliation .
+
+orcid:qualifications a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "qualifications"@en ;
+    skos:definition "Qualifications AffiliationsSection under activities-summary.qualifications."@en ;
+    rdfs:domain orcid:ActivitiesSummary ;
+    rdfs:range orcid:AffiliationsSection ;
+    skos:closeMatch org:hasMembership, reteOrcid:hasAffiliation .
+
+orcid:invited-positions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "invited-positions"@en ;
+    skos:definition "Invited positions AffiliationsSection under activities-summary.invited-positions."@en ;
+    rdfs:domain orcid:ActivitiesSummary ;
+    rdfs:range orcid:AffiliationsSection ;
+    skos:closeMatch org:hasMembership, reteOrcid:hasAffiliation .
+
+orcid:distinctions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "distinctions"@en ;
+    skos:definition "Distinctions AffiliationsSection under activities-summary.distinctions."@en ;
+    rdfs:domain orcid:ActivitiesSummary ;
+    rdfs:range orcid:AffiliationsSection ;
+    skos:closeMatch org:hasMembership, reteOrcid:hasAffiliation .
+
+orcid:memberships a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "memberships"@en ;
+    skos:definition "Society memberships AffiliationsSection under activities-summary.memberships."@en ;
+    rdfs:domain orcid:ActivitiesSummary ;
+    rdfs:range orcid:AffiliationsSection ;
+    skos:closeMatch org:hasMembership, reteOrcid:hasAffiliation .
+
+orcid:services a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "services"@en ;
+    skos:definition "Professional services AffiliationsSection under activities-summary.services."@en ;
+    rdfs:domain orcid:ActivitiesSummary ;
+    rdfs:range orcid:AffiliationsSection ;
+    skos:closeMatch org:hasMembership, reteOrcid:hasAffiliation .
+
+orcid:fundings a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "fundings"@en ;
+    skos:definition "FundingsSection under activities-summary.fundings."@en ;
+    rdfs:domain orcid:ActivitiesSummary ;
+    rdfs:range orcid:FundingsSection ;
+    skos:closeMatch pulse:hasFunding, reteOrcid:hasFunding .
+
+orcid:works a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "works"@en ;
+    skos:definition "WorksSection under activities-summary.works."@en ;
+    rdfs:domain orcid:ActivitiesSummary ;
+    rdfs:range orcid:WorksSection ;
+    skos:closeMatch pulse:hasAuthoredArticle, reteOrcid:authorOf .
+
+orcid:peer-reviews a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "peer-reviews"@en ;
+    skos:definition "PeerReviewsSection under activities-summary.peer-reviews."@en ;
+    rdfs:domain orcid:ActivitiesSummary ;
+    rdfs:range orcid:PeerReviewsSection ;
+    skos:closeMatch reteOrcid:performedReview .
+
+orcid:research-resources a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "research-resources"@en ;
+    skos:definition "ResearchResourcesSection under activities-summary.research-resources."@en ;
+    rdfs:domain orcid:ActivitiesSummary ;
+    rdfs:range orcid:ResearchResourcesSection .
+
+orcid:affiliation-group a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "affiliation-group"@en ;
+    skos:definition "Array of AffiliationGroup objects inside an AffiliationsSection."@en ;
+    rdfs:domain orcid:AffiliationsSection ;
+    rdfs:range orcid:AffiliationGroup .
+
+orcid:summaries a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "summaries"@en ;
+    skos:definition "Array of AffiliationSummaryWrapper items inside an AffiliationGroup."@en ;
+    rdfs:domain orcid:AffiliationGroup ;
+    rdfs:range orcid:AffiliationSummaryWrapper .
+
+orcid:employment-summary a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "employment-summary"@en ;
+    skos:definition "EmploymentSummary object inside an AffiliationSummaryWrapper."@en ;
+    rdfs:domain orcid:AffiliationSummaryWrapper ;
+    rdfs:range orcid:EmploymentSummary .
+
+orcid:education-summary a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "education-summary"@en ;
+    skos:definition "EducationSummary object inside an AffiliationSummaryWrapper."@en ;
+    rdfs:domain orcid:AffiliationSummaryWrapper ;
+    rdfs:range orcid:EducationSummary .
+
+orcid:qualification-summary a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "qualification-summary"@en ;
+    skos:definition "QualificationSummary object inside an AffiliationSummaryWrapper."@en ;
+    rdfs:domain orcid:AffiliationSummaryWrapper ;
+    rdfs:range orcid:QualificationSummary .
+
+orcid:invited-position-summary a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "invited-position-summary"@en ;
+    skos:definition "InvitedPositionSummary object inside an AffiliationSummaryWrapper."@en ;
+    rdfs:domain orcid:AffiliationSummaryWrapper ;
+    rdfs:range orcid:InvitedPositionSummary .
+
+orcid:distinction-summary a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "distinction-summary"@en ;
+    skos:definition "DistinctionSummary object inside an AffiliationSummaryWrapper."@en ;
+    rdfs:domain orcid:AffiliationSummaryWrapper ;
+    rdfs:range orcid:DistinctionSummary .
+
+orcid:membership-summary a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "membership-summary"@en ;
+    skos:definition "MembershipSummary object inside an AffiliationSummaryWrapper."@en ;
+    rdfs:domain orcid:AffiliationSummaryWrapper ;
+    rdfs:range orcid:MembershipSummary .
+
+orcid:service-summary a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "service-summary"@en ;
+    skos:definition "ServiceSummary object inside an AffiliationSummaryWrapper."@en ;
+    rdfs:domain orcid:AffiliationSummaryWrapper ;
+    rdfs:range orcid:ServiceSummary .
+
+orcid:role-title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "role-title"@en ;
+    skos:definition "Position title on Employment/InvitedPosition/Membership/Service (maps to org:role) or degree/certificate title on Education/Qualification (maps to pulse:qualification / org:role)."@en ;
+    rdfs:domain orcid:AffiliationSummary ;
+    rdfs:range xsd:string ;
+    skos:exactMatch org:role, reteOrcid:roleTitle ;
+    skos:closeMatch pulse:qualification .
+
+orcid:department-name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "department-name"@en ;
+    skos:definition "Department, faculty, or laboratory name within the organization on an AffiliationSummary."@en ;
+    rdfs:domain orcid:AffiliationSummary ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:department, reteOrcid:department .
+
+orcid:organization a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "organization"@en ;
+    skos:definition "Affiliated or funding Organization block on an AffiliationSummary or FundingSummary."@en ;
+    rdfs:range orcid:Organization ;
+    skos:closeMatch org:organization, schema:funder, reteOrcid:affiliationWith, reteOrcid:fundedBy .
+
+orcid:disambiguated-organization a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "disambiguated-organization"@en ;
+    skos:definition "Registry-disambiguated identifier block nested under organization.disambiguated-organization."@en ;
+    rdfs:domain orcid:Organization ;
+    rdfs:range orcid:DisambiguatedOrganization .
+
+orcid:disambiguated-organization-identifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "disambiguated-organization-identifier"@en ;
+    skos:definition "External organization identifier value (e.g. 'https://ror.org/02s376052', 'grid.5333.6', Ringgold numeric ID '5468', or FundRef URI)."@en ;
+    rdfs:domain orcid:DisambiguatedOrganization ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOrcid:organizationId ;
+    skos:closeMatch pulse:ror ;
+    skos:editorialNote "TRAP: Only project directly to pulse:ror when disambiguation-source is 'ROR' (normalizing bare 9-char IDs to https://ror.org/<id>); RINGGOLD, GRID, and FUNDREF IDs must map via pulse:ExternalIdentifier or be resolved through ROR."@en .
+
+orcid:disambiguation-source a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "disambiguation-source"@en ;
+    skos:definition "Authority registry of disambiguated-organization-identifier ('ROR', 'RINGGOLD', 'GRID', 'FUNDREF', 'LEI')."@en ;
+    rdfs:domain orcid:DisambiguatedOrganization ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOrcid:disambiguationSource .
+
+# --- Fundings, Works, Peer Reviews & Search Keys ---
+
+orcid:group a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "group"@en ;
+    skos:definition "Array of deduplicated activity groups (WorkGroup, FundingGroup, PeerReview group, or ResearchResource group) inside a section."@en .
+
+orcid:funding-summary a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "funding-summary"@en ;
+    skos:definition "Array of FundingSummary items inside a FundingGroup."@en ;
+    rdfs:domain orcid:FundingGroup ;
+    rdfs:range orcid:FundingSummary .
+
+orcid:work-summary a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "work-summary"@en ;
+    skos:definition "Array of WorkSummary items inside a WorkGroup."@en ;
+    rdfs:domain orcid:WorkGroup ;
+    rdfs:range orcid:WorkSummary .
+
+orcid:title a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "WorkTitle/FundingTitle container on WorkSummary/FundingSummary, or inner StringValue primary title inside WorkTitle/FundingTitle."@en ;
+    skos:closeMatch schema:name, reteOrcid:title .
+
+orcid:subtitle a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "subtitle"@en ;
+    skos:definition "StringValue subtitle wrapper inside WorkTitle."@en ;
+    rdfs:domain orcid:WorkTitle ;
+    rdfs:range orcid:StringValue ;
+    skos:closeMatch reteOrcid:subtitle .
+
+orcid:translated-title a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "translated-title"@en ;
+    skos:definition "TranslatedTitle wrapper inside WorkTitle or FundingTitle."@en ;
+    rdfs:range orcid:TranslatedTitle ;
+    skos:closeMatch reteOrcid:translatedTitle .
+
+orcid:language-code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language-code"@en ;
+    skos:definition "ISO language code on WorkSummary or TranslatedTitle."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOrcid:languageCode .
+
+orcid:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "ORCID v3.0 JSON work type string on WorkSummary (e.g. 'journal-article', 'conference-paper', 'software', 'data-set') or funding type string on FundingSummary ('grant', 'contract', 'award', 'salary-award')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:publicationType, reteOrcid:workType, reteOrcid:fundingType .
+
+orcid:work-type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "work-type"@en ;
+    skos:definition "Work type discriminator key in ORCID XML / summary schemas (equivalent to WorkSummary.type in v3.0 JSON)."@en ;
+    rdfs:domain orcid:WorkSummary ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOrcid:workType ;
+    skos:closeMatch pulse:publicationType .
+
+orcid:journal-title a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "journal-title"@en ;
+    skos:definition "Container journal or venue title StringValue wrapper on a WorkSummary."@en ;
+    rdfs:domain orcid:WorkSummary ;
+    rdfs:range orcid:StringValue ;
+    skos:closeMatch reteOrcid:journalTitle .
+
+orcid:short-description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "short-description"@en ;
+    skos:definition "Abstract or short description text on a full ORCID Work or Funding record."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:exactMatch reteOrcid:abstract .
+
+orcid:organization-defined-type a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "organization-defined-type"@en ;
+    skos:definition "Funder-specific award category StringValue wrapper on FundingSummary."@en ;
+    rdfs:domain orcid:FundingSummary ;
+    rdfs:range orcid:StringValue ;
+    skos:closeMatch reteOrcid:orgDefinedType .
+
+orcid:amount a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "amount"@en ;
+    skos:definition "Monetary Amount wrapper (value, currency-code) on a full ORCID Funding record."@en ;
+    rdfs:domain orcid:FundingSummary ;
+    rdfs:range orcid:Amount ;
+    skos:closeMatch reteOrcid:amount .
+
+orcid:currency-code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "currency-code"@en ;
+    skos:definition "ISO 4217 3-letter currency code (e.g. 'CHF', 'EUR', 'USD') on Amount."@en ;
+    rdfs:domain orcid:Amount ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOrcid:currency .
+
+orcid:citation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "citation"@en ;
+    skos:definition "Structured WorkCitation block (citation-type, citation-value) on a full ORCID Work record."@en ;
+    rdfs:domain orcid:WorkSummary ;
+    rdfs:range orcid:WorkCitation .
+
+orcid:citation-type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citation-type"@en ;
+    skos:definition "Citation serialization format ('bibtex', 'formatted-unspecified', 'formatted-apa', 'ris', etc.) on WorkCitation."@en ;
+    rdfs:domain orcid:WorkCitation ;
+    rdfs:range xsd:string .
+
+orcid:citation-value a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citation-value"@en ;
+    skos:definition "Raw formatted citation or BibTeX string on WorkCitation."@en ;
+    rdfs:domain orcid:WorkCitation ;
+    rdfs:range xsd:string .
+
+orcid:contributors a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contributors"@en ;
+    skos:definition "WorkContributors container on a full ORCID Work record."@en ;
+    rdfs:domain orcid:WorkSummary ;
+    rdfs:range orcid:WorkContributors .
+
+orcid:contributor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contributor"@en ;
+    skos:definition "Array of WorkContributor entries inside WorkContributors."@en ;
+    rdfs:domain orcid:WorkContributors ;
+    rdfs:range orcid:WorkContributor ;
+    skos:closeMatch schema:author, pulse:contributor .
+
+orcid:contributor-orcid a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contributor-orcid"@en ;
+    skos:definition "OrcidIdentifier of a co-author or contributor on an ORCID Work."@en ;
+    rdfs:domain orcid:WorkContributor ;
+    rdfs:range orcid:OrcidIdentifier .
+
+orcid:contributor-email a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contributor-email"@en ;
+    skos:definition "Contributor email StringValue wrapper on WorkContributor (almost always null/redacted in public API)."@en ;
+    rdfs:domain orcid:WorkContributor ;
+    rdfs:range orcid:StringValue .
+
+orcid:contributor-attributes a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contributor-attributes"@en ;
+    skos:definition "ContributorAttributes role and sequence block on WorkContributor."@en ;
+    rdfs:domain orcid:WorkContributor ;
+    rdfs:range orcid:ContributorAttributes .
+
+orcid:contributor-sequence a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contributor-sequence"@en ;
+    skos:definition "Ordering tier of a WorkContributor ('first' or 'additional')."@en ;
+    rdfs:domain orcid:ContributorAttributes ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOrcid:contributionOrder .
+
+orcid:contributor-role a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contributor-role"@en ;
+    skos:definition "Role played by a WorkContributor (e.g. 'author', 'assignee', 'editor', 'chair-or-translator', or CRediT role URI)."@en ;
+    rdfs:domain orcid:ContributorAttributes ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOrcid:withRole .
+
+orcid:reviewer-role a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "reviewer-role"@en ;
+    skos:definition "Role in a PeerReviewSummary ('reviewer', 'editor', 'member', 'chair', 'organizer')."@en ;
+    rdfs:domain orcid:PeerReviewSummary ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOrcid:reviewerRole .
+
+orcid:review-type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "review-type"@en ;
+    skos:definition "Peer review activity kind ('review' or 'evaluation')."@en ;
+    rdfs:domain orcid:PeerReviewSummary ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOrcid:reviewType .
+
+orcid:review-group-id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "review-group-id"@en ;
+    skos:definition "Grouping identifier of a peer review venue (e.g. 'issn:0167-6369')."@en ;
+    rdfs:domain orcid:PeerReviewSummary ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOrcid:reviewGroupId .
+
+orcid:review-identifiers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "review-identifiers"@en ;
+    skos:definition "ExternalIdentifiers block of a PeerReviewSummary."@en ;
+    rdfs:domain orcid:PeerReviewSummary ;
+    rdfs:range orcid:ExternalIdentifiers .
+
+orcid:review-url a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "review-url"@en ;
+    skos:definition "URL StringValue wrapper of an open peer review report."@en ;
+    rdfs:domain orcid:PeerReviewSummary ;
+    rdfs:range orcid:StringValue .
+
+orcid:review-completion-date a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "review-completion-date"@en ;
+    skos:definition "FuzzyDate when the peer review was completed."@en ;
+    rdfs:domain orcid:PeerReviewSummary ;
+    rdfs:range orcid:FuzzyDate ;
+    skos:closeMatch reteOrcid:completionYear .
+
+orcid:convening-organization a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "convening-organization"@en ;
+    skos:definition "Publisher, journal, or funding agency Organization that convened the peer review."@en ;
+    rdfs:domain orcid:PeerReviewSummary ;
+    rdfs:range orcid:Organization ;
+    skos:exactMatch reteOrcid:conveningOrganization .
+
+orcid:proposal a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "proposal"@en ;
+    skos:definition "Proposal descriptor block on a ResearchResourceSummary."@en ;
+    rdfs:domain orcid:ResearchResourceSummary .
+
+# --- Expanded Search Endpoint Keys (/v3.0/expanded-search/) ---
+
+orcid:num-found a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "num-found"@en ;
+    skos:definition "Total hit count returned by GET /v3.0/expanded-search/."@en ;
+    rdfs:domain orcid:ExpandedSearchResponse ;
+    rdfs:range xsd:integer .
+
+orcid:expanded-result a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "expanded-result"@en ;
+    skos:definition "Array of ExpandedSearchHit items returned by GET /v3.0/expanded-search/."@en ;
+    rdfs:domain orcid:ExpandedSearchResponse ;
+    rdfs:range orcid:ExpandedSearchHit .
+
+orcid:orcid-id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcid-id"@en ;
+    skos:definition "Bare 19-character ORCID identifier string on an ExpandedSearchHit."@en ;
+    rdfs:domain orcid:ExpandedSearchHit ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:orcidIdentifier, reteOrcid:orcidId .
+
+orcid:family-names a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "family-names"@en ;
+    skos:definition "Family name string returned on an ExpandedSearchHit (note plural 'family-names' in expanded-search vs singular 'family-name' on PersonName)."@en ;
+    rdfs:domain orcid:ExpandedSearchHit ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:name, reteOrcid:familyName .
+
+orcid:institution-name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institution-name"@en ;
+    skos:definition "Array of current and past affiliated organization name strings on an ExpandedSearchHit."@en ;
+    rdfs:domain orcid:ExpandedSearchHit ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:company .

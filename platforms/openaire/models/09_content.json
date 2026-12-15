@@ -1,0 +1,61 @@
+{
+  "$schema" : "http://json-schema.org/draft-07/schema#",
+  "type" : "object",
+  "properties" : {
+    "alternativeNames" : {
+      "type" : "array",
+      "items" : {
+        "type" : "string"
+      }
+    },
+    "biography" : {
+      "type" : "string"
+    },
+    "consent" : {
+      "type" : "boolean"
+    },
+    "familyName" : {
+      "type" : "string"
+    },
+    "givenName" : {
+      "type" : "string"
+    },
+    "id" : {
+      "type" : "string"
+    },
+    "pids" : {
+      "type" : "array",
+      "items" : {
+        "type" : "object",
+        "properties" : {
+          "scheme" : {
+            "type" : "string"
+          },
+          "value" : {
+            "type" : "string"
+          }
+        }
+      }
+    },
+    "subject" : {
+      "type" : "array",
+      "items" : {
+        "type" : "object",
+        "properties" : {
+          "fromYear" : {
+            "type" : "string"
+          },
+          "schema" : {
+            "type" : "string"
+          },
+          "toYear" : {
+            "type" : "string"
+          },
+          "value" : {
+            "type" : "string"
+          }
+        }
+      }
+    }
+  }
+}

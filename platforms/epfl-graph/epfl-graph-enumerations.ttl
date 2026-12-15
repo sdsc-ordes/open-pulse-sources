@@ -1,0 +1,112 @@
+@prefix epflGraph: <https://openpulse.science/ontology/platforms/epfl-graph#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Open Pulse Platform Ontology - EPFL Graph
+# ---------------------------------------------------------
+
+epflGraph:NodeKindEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "EPFL GraphOntology Node Kind Enumeration"@en ;
+    skos:definition "Ontology node classes in EPFL GraphOntology v1.0.1."@en .
+
+epflGraph:kind_Concept a epflGraph:NodeKindEnumeration, skos:Concept ;
+    skos:prefLabel "Concept"@en ;
+    skos:notation "Concept" ;
+    skos:definition "Wikipedia-backed concept node."@en .
+
+epflGraph:kind_Category a epflGraph:NodeKindEnumeration, skos:Concept ;
+    skos:prefLabel "Category"@en ;
+    skos:notation "Category" ;
+    skos:definition "Hierarchical academic discipline category."@en .
+
+epflGraph:kind_ConceptsCluster a epflGraph:NodeKindEnumeration, skos:Concept ;
+    skos:prefLabel "ConceptsCluster"@en ;
+    skos:notation "ConceptsCluster" ;
+    skos:definition "Cluster of semantically related concepts."@en .
+
+epflGraph:kind_CuratedArea a epflGraph:NodeKindEnumeration, skos:Concept ;
+    skos:prefLabel "CuratedArea"@en ;
+    skos:notation "CuratedArea" ;
+    skos:definition "Human-curated domain area."@en .
+
+epflGraph:EntityTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "EPFL GraphSearch Institutional Entity Type Enumeration"@en ;
+    skos:definition "Institutional entity kinds indexed in EPFL GraphSearch."@en .
+
+epflGraph:entity_Person a epflGraph:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Person"@en ;
+    skos:notation "Person" ;
+    skos:definition "EPFL person record keyed by SCIPER."@en .
+
+epflGraph:entity_Unit a epflGraph:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Unit"@en ;
+    skos:notation "Unit" ;
+    skos:definition "EPFL organizational unit (school, institute, laboratory, center, section)."@en .
+
+epflGraph:entity_Course a epflGraph:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Course"@en ;
+    skos:notation "Course" ;
+    skos:definition "EPFL academic course."@en .
+
+epflGraph:entity_Publication a epflGraph:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Publication"@en ;
+    skos:notation "Publication" ;
+    skos:definition "Scholarly publication linked to EPFL authors/units."@en .
+
+epflGraph:entity_Software a epflGraph:EntityTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Software"@en ;
+    skos:notation "Software" ;
+    skos:definition "Research software repository."@en .
+
+epflGraph:UnitLevelEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "EPFL Organizational Unit Level Enumeration"@en ;
+    skos:definition "Organizational hierarchy tiers for EPFL Graph Unit records."@en .
+
+epflGraph:unitLevel_School a epflGraph:UnitLevelEnumeration, skos:Concept ;
+    skos:prefLabel "School"@en ;
+    skos:notation "School" ;
+    skos:definition "EPFL school / faculty (IC, ENAC, SB, STI, SV, CDM, CDH)."@en ;
+    skos:closeMatch pulse:University .
+
+epflGraph:unitLevel_College a epflGraph:UnitLevelEnumeration, skos:Concept ;
+    skos:prefLabel "College"@en ;
+    skos:notation "College" ;
+    skos:definition "EPFL college (e.g. College of Humanities, College of Management)."@en .
+
+epflGraph:unitLevel_Institute a epflGraph:UnitLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Institute"@en ;
+    skos:notation "Institute" ;
+    skos:definition "Research institute within an EPFL school."@en ;
+    skos:closeMatch pulse:ResearchInstitution .
+
+epflGraph:unitLevel_Section a epflGraph:UnitLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Section"@en ;
+    skos:notation "Section" ;
+    skos:definition "Teaching section within an EPFL school."@en .
+
+epflGraph:unitLevel_Laboratory a epflGraph:UnitLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Laboratory"@en ;
+    skos:notation "Laboratory" ;
+    skos:definition "EPFL research laboratory or chair."@en ;
+    skos:closeMatch pulse:ResearchInstitution .
+
+epflGraph:unitLevel_Center a epflGraph:UnitLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Center"@en ;
+    skos:notation "Center" ;
+    skos:definition "Interdisciplinary center."@en ;
+    skos:closeMatch pulse:ResearchInstitution .
+
+epflGraph:unitLevel_Group a epflGraph:UnitLevelEnumeration, skos:Concept ;
+    skos:prefLabel "Group"@en ;
+    skos:notation "Group" ;
+    skos:definition "Research or technical group."@en .

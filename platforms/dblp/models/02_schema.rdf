@@ -1,0 +1,1124 @@
+<?xml version="1.0"?>
+<rdf:RDF
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xmlns:bf="http://id.loc.gov/ontologies/bibframe/"
+         xmlns:bibo="http://purl.org/ontology/bibo/"
+         xmlns:bibtex="http://purl.org/net/nknouf/ns/bibtex#"
+         xmlns:cito="http://purl.org/spar/cito/"
+         xmlns:datacite="http://purl.org/spar/datacite/"
+         xmlns:dbo="http://dbpedia.org/ontology/"
+         xmlns:dc="http://purl.org/dc/elements/1.1/"
+         xmlns:dct="http://purl.org/dc/terms/"
+         xmlns:foaf="http://xmlns.com/foaf/0.1/"
+         xmlns:geo="http://www.opengis.net/ont/geosparql#"
+         xmlns:litre="http://purl.org/spar/literal/"
+         xmlns:locid="http://id.loc.gov/vocabulary/identifiers/"
+         xmlns:locrel="http://id.loc.gov/vocabulary/relators/"
+         xmlns:schema="https://schema.org/"
+         xmlns:time="http://www.w3.org/2006/time#"
+         xmlns:wd="http://www.wikidata.org/entity/"
+         xmlns:wdt="http://www.wikidata.org/prop/direct/"
+         xmlns:dblp="https://dblp.org/rdf/schema#">
+
+<owl:Ontology rdf:about="">
+  <dct:title>dblp RDF schema</dct:title>
+  <dct:description xml:lang="en">This ontology describes the RDF representation of the contents of the dblp computer science bibliography.</dct:description>
+  <dct:creator rdf:resource="https://dblp.org"/>
+  <dct:abstract xml:lang="en">The dblp RDF schema is an ontology that models the semantic contents of the dblp computer science bibliography.</dct:abstract>
+  <owl:versionIRI rdf:resource="https://dblp.org/rdf/schema-2026-09-07" />
+  <owl:versionInfo>Mon 07 Sep 2026</owl:versionInfo>
+  <owl:priorVersion rdf:resource="https://dblp.org/rdf/schema-2024-06-14" />
+</owl:Ontology>
+
+<!-- = Identifiable entities  -->
+
+<owl:Class rdf:ID="Entity">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Entity</rdfs:label>
+  <rdfs:comment xml:lang="en">An abstract, identifiable entity in dblp.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="https://schema.org/Thing"/>
+  <rdfs:subClassOf rdf:resource="http://www.wikidata.org/entity/Q35120"/>
+</owl:Class>
+
+<rdf:Property rdf:ID="identifier">
+  <rdfs:label xml:lang="en">identifier</rdfs:label>
+  <rdfs:comment xml:lang="en">An abstract identifier.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Entity"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyUri"/>
+  <owl:equivalentProperty rdf:resource="http://id.loc.gov/vocabulary/identifiers/id"/>
+</rdf:Property>
+<rdf:Property rdf:ID="wikidata">
+  <rdfs:label xml:lang="en">wikidata</rdfs:label>
+  <rdfs:comment xml:lang="en">A wikidata item.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Entity"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyUri"/>
+  <rdfs:subPropertyOf rdf:resource="#identifier"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/spar/datacite/wikidata"/>
+  <owl:equivalentProperty rdf:resource="http://id.loc.gov/vocabulary/identifiers/wikidata"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="webpage">
+  <rdfs:label xml:lang="en">webpage</rdfs:label>
+  <rdfs:comment xml:lang="en">The URL of a web page about this item.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Entity"/>
+  <rdfs:range rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+  <rdfs:subPropertyOf rdf:resource="https://schema.org/url"/>
+  <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/entity/P2699"/>
+  <owl:equivalentProperty rdf:resource="http://xmlns.com/foaf/0.1/page"/>
+</rdf:Property>
+<rdf:Property rdf:ID="archivedWebpage">
+  <rdfs:label xml:lang="en">archivedWebpage</rdfs:label>
+  <rdfs:comment xml:lang="en">The URL of an archived web page about this item, which may no longer be available in the web.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Entity"/>
+  <rdfs:range rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+  <rdfs:subPropertyOf rdf:resource="#webpage"/>
+</rdf:Property>
+<rdf:Property rdf:ID="wikipedia">
+  <rdfs:label xml:lang="en">wikipedia</rdfs:label>
+  <rdfs:comment xml:lang="en">The URL of an (English) Wikipedia article about this item.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Entity"/>
+  <rdfs:range rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+  <rdfs:subPropertyOf rdf:resource="#webpage"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="hasLocation">
+  <rdfs:label xml:lang="en">hasLocation</rdfs:label>
+  <rdfs:comment xml:lang="en">A location of the entity.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Entity"/>
+  <rdfs:range rdf:resource="#Location"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="note">
+  <rdfs:label xml:lang="en">note</rdfs:label>
+  <rdfs:comment xml:lang="en">An additional note about the entity.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Entity"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</rdf:Property>
+
+<!-- = Creator entities  -->
+
+<owl:Class rdf:ID="Creator">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Creator</rdfs:label>
+  <rdfs:comment xml:lang="en">A creator of a publication.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Entity"/>
+  <rdfs:subClassOf rdf:resource="http://id.loc.gov/ontologies/bibframe/Agent"/>
+  <rdfs:subClassOf rdf:resource="http://dbpedia.org/ontology/Agent"/>
+  <rdfs:subClassOf rdf:resource="http://purl.org/dc/terms/Agent"/>
+  <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Agent"/>
+  <rdfs:subClassOf rdf:resource="http://www.wikidata.org/entity/Q24229398"/>
+</owl:Class>
+<owl:Class rdf:ID="AmbiguousCreator">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">AmbiguousCreator</rdfs:label>
+  <rdfs:comment xml:lang="en">Not an actual creator, but an ambiguous proxy for an unknown number of unrelated actual creators of the same name. Associated publications do not have their true creators determined yet.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Creator"/>
+  <rdfs:subClassOf rdf:resource="http://www.wikidata.org/entity/Q48522"/>
+</owl:Class>
+<owl:Class rdf:ID="Person">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Person</rdfs:label>
+  <rdfs:comment xml:lang="en">An actual person, who is a creator of a publication.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Creator"/>
+  <owl:equivalentClass rdf:resource="http://id.loc.gov/ontologies/bibframe/Person"/>
+  <owl:equivalentClass rdf:resource="http://dbpedia.org/ontology/Person"/>
+  <owl:equivalentClass rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+  <owl:equivalentClass rdf:resource="https://schema.org/Person"/>
+  <owl:equivalentClass rdf:resource="http://www.wikidata.org/entity/Q5"/>
+</owl:Class>
+<owl:Class rdf:ID="Group">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Group</rdfs:label>
+  <rdfs:comment xml:lang="en">A creator alias used by a group or consortium of persons.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Creator"/>
+  <owl:equivalentClass rdf:resource="http://id.loc.gov/ontologies/bibframe/Organisation"/>
+  <owl:equivalentClass rdf:resource="http://dbpedia.org/ontology/Organisation"/>
+  <owl:equivalentClass rdf:resource="http://xmlns.com/foaf/0.1/Group"/>
+  <owl:equivalentClass rdf:resource="https://schema.org/Organization"/>
+  <owl:equivalentClass rdf:resource="http://www.wikidata.org/entity/Q43229"/>
+</owl:Class>
+
+<rdf:Property rdf:ID="orcid">
+  <rdfs:label xml:lang="en">orcid</rdfs:label>
+  <rdfs:comment xml:lang="en">An Open Researcher and Contributor ID.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyUri"/>
+  <rdfs:subPropertyOf rdf:resource="#identifier"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/spar/datacite/orcid"/>
+  <owl:equivalentProperty rdf:resource="http://id.loc.gov/vocabulary/identifiers/orcid"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="creatorName">
+  <rdfs:label xml:lang="en">creatorName</rdfs:label>
+  <rdfs:comment xml:lang="en">The full name of the creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="http://xmlns.com/foaf/0.1/name"/>
+  <rdfs:subPropertyOf rdf:resource="https://schema.org/name"/>
+  <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/entity/P2561"/>
+</rdf:Property>
+<rdf:Property rdf:ID="primaryCreatorName">
+  <rdfs:label xml:lang="en">primaryCreatorName</rdfs:label>
+  <rdfs:comment xml:lang="en">The primary full name of the creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="#creatorName"/>
+  <rdfs:subPropertyOf rdf:resource="http://dbpedia.org/ontology/commonName"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="affiliatedWith">
+  <rdfs:label xml:lang="en">affiliatedWith</rdfs:label>
+  <rdfs:comment xml:lang="en">A (past or present) affiliation of the creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="#Institution"/>
+  <owl:equivalentProperty rdf:resource="http://dbpedia.org/ontology/affiliation"/>
+  <owl:equivalentProperty rdf:resource="https://schema.org/affiliation"/>
+  <owl:equivalentProperty rdf:resource="http://www.wikidata.org/entity/P1416"/>
+  <owl:inverseOf rdf:resource="#affiliates"/>
+</rdf:Property>
+<rdf:Property rdf:ID="hasAffiliation">
+  <rdfs:label xml:lang="en">hasAffiliation</rdfs:label>
+  <rdfs:comment xml:lang="en">A (past or present) affiliation that links this creator to an institution.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="#Affiliation"/>
+  <owl:inverseOf rdf:resource="#affiliationCreator"/>
+</rdf:Property>
+<owl:DeprecatedProperty rdf:ID="affiliation">
+  <rdfs:label xml:lang="en">affiliation</rdfs:label>
+  <rdfs:comment xml:lang="en">A (past or present) affiliation of the creator. DEPRECATED: dropped in favor of the much more expressive dblp:Affiliation entities</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="#note"/>
+  <owl:equivalentProperty rdf:resource="http://dbpedia.org/ontology/affiliation"/>
+  <owl:equivalentProperty rdf:resource="https://schema.org/affiliation"/>
+  <owl:equivalentProperty rdf:resource="http://www.wikidata.org/entity/P1416"/>
+</owl:DeprecatedProperty>
+<owl:DeprecatedProperty rdf:ID="primaryAffiliation">
+  <rdfs:label xml:lang="en">primaryAffiliation</rdfs:label>
+  <rdfs:comment xml:lang="en">The primary affiliation of the creator. DEPRECATED: dropped in favor of the much more expressive dblp:PrimaryAffiliation entities</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="#affiliation"/>
+</owl:DeprecatedProperty>
+
+<rdf:Property rdf:ID="awardWebpage">
+  <rdfs:label xml:lang="en">awardwebpage</rdfs:label>
+  <rdfs:comment xml:lang="en">The URL of a web page about an award received by this creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+  <rdfs:subPropertyOf rdf:resource="#webpage"/>
+</rdf:Property>
+<rdf:Property rdf:ID="homepage">
+  <rdfs:label xml:lang="en">homepage</rdfs:label>
+  <rdfs:comment xml:lang="en">The URL of an academic homepage of this creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+  <rdfs:subPropertyOf rdf:resource="#webpage"/>
+  <owl:equivalentProperty rdf:resource="http://xmlns.com/foaf/0.1/homepage"/>
+  <owl:equivalentProperty rdf:resource="http://www.wikidata.org/entity/P856"/>
+</rdf:Property>
+<rdf:Property rdf:ID="primaryHomepage">
+  <rdfs:label xml:lang="en">primaryHomepage</rdfs:label>
+  <rdfs:comment xml:lang="en">The primary URL of an academic homepage of this creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+  <rdfs:subPropertyOf rdf:resource="#homepage"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="creatorOf">
+  <rdfs:label xml:lang="en">creatorOf</rdfs:label>
+  <rdfs:comment xml:lang="en">The creator of the publication.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="#Publication"/>
+  <owl:inverseOf rdf:resource="#createdBy"/>
+  <rdfs:subPropertyOf rdf:resource="http://xmlns.com/foaf/0.1/made"/>
+</rdf:Property>
+<rdf:Property rdf:ID="authorOf">
+  <rdfs:label xml:lang="en">authorOf</rdfs:label>
+  <rdfs:comment xml:lang="en">The creator is the author of the publication.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="#Publication"/>
+  <rdfs:subPropertyOf rdf:resource="#creatorOf"/>
+  <owl:inverseOf rdf:resource="#authoredBy"/>
+</rdf:Property>
+<rdf:Property rdf:ID="editorOf">
+  <rdfs:label xml:lang="en">editorOf</rdfs:label>
+  <rdfs:comment xml:lang="en">The creator is the editor of the publication.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="#Publication"/>
+  <rdfs:subPropertyOf rdf:resource="#creatorOf"/>
+  <owl:inverseOf rdf:resource="#editedBy"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="coCreatorWith">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+  <rdfs:label xml:lang="en">coCreatorWith</rdfs:label>
+  <rdfs:comment xml:lang="en">The creator is co-creator with the other creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="#Creator"/>
+  <rdfs:subPropertyOf rdf:resource="http://xmlns.com/foaf/0.1/knows"/>
+</rdf:Property>
+<rdf:Property rdf:ID="coAuthorWith">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+  <rdfs:label xml:lang="en">coAuthorWith</rdfs:label>
+  <rdfs:comment xml:lang="en">The creator is co-author with the other creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="#Creator"/>
+  <rdfs:subPropertyOf rdf:resource="#coCreatorWith"/>
+</rdf:Property>
+<rdf:Property rdf:ID="coEditorWith">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+  <rdfs:label xml:lang="en">coEditorWith</rdfs:label>
+  <rdfs:comment xml:lang="en">The creator is co-editor with the other creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="#Creator"/>
+  <rdfs:subPropertyOf rdf:resource="#coCreatorWith"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="homonymousCreator">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+  <rdfs:label xml:lang="en">homonymousCreator</rdfs:label>
+  <rdfs:comment xml:lang="en">This creator shares a homonymous name with the other creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="#Creator"/>
+</rdf:Property>
+<rdf:Property rdf:ID="possibleActualCreator">
+  <rdfs:label xml:lang="en">possibleActualCreator</rdfs:label>
+  <rdfs:comment xml:lang="en">This ambiguous creator may be (or may be not) just a disambiguation proxy for the other creator. Further actual creator candidates are possible.</rdfs:comment>
+  <rdfs:domain rdf:resource="#AmbiguousCreator"/>
+  <rdfs:range rdf:resource="#Creator"/>
+  <owl:inverseOf rdf:resource="#proxyAmbiguousCreator"/>
+  <rdfs:subPropertyOf rdf:resource="#homonymousCreator"/>
+</rdf:Property>
+<rdf:Property rdf:ID="proxyAmbiguousCreator">
+  <rdfs:label xml:lang="en">proxyAmbiguousCreator</rdfs:label>
+  <rdfs:comment xml:lang="en">This creator (and any of her fellow homonymous creators) is also represented by the given ambiguous creator in cases where the authorship of a publication is undetermined.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Creator"/>
+  <rdfs:range rdf:resource="#AmbiguousCreator"/>
+  <rdfs:subPropertyOf rdf:resource="#homonymousCreator"/>
+  <owl:inverseOf rdf:resource="#possibleActualCreator"/>
+</rdf:Property>
+
+<!-- = Signature entities  -->
+
+<owl:Class rdf:ID="Signature">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Signature</rdfs:label>
+  <rdfs:comment xml:lang="en">The information that links a publication to a creator.</rdfs:comment>
+</owl:Class>
+<owl:Class rdf:ID="AuthorSignature">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">AuthorSignature</rdfs:label>
+  <rdfs:comment xml:lang="en">The information that links a publication to an author.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Signature"/>
+</owl:Class>
+<owl:Class rdf:ID="EditorSignature">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">EditorSignature</rdfs:label>
+  <rdfs:comment xml:lang="en">The information that links a publication to an editor.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Signature"/>
+</owl:Class>
+
+<rdf:Property rdf:ID="signatureCreator">
+  <rdfs:label xml:lang="en">signatureCreator</rdfs:label>
+  <rdfs:comment xml:lang="en">A linked creator of the publication.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Signature"/>
+  <rdfs:range rdf:resource="#Creator"/>
+</rdf:Property>
+<rdf:Property rdf:ID="signatureDblpName">
+  <rdfs:label xml:lang="en">signatureDblpName</rdfs:label>
+  <rdfs:comment xml:lang="en">A dblp name (including any possible trailing homonym number) that links the publication to a creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Signature"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</rdf:Property>
+<rdf:Property rdf:ID="signatureInstitution">
+  <rdfs:label xml:lang="en">signatureInstitution</rdfs:label>
+  <rdfs:comment xml:lang="en">An affiliated institution of the linked creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Signature"/>
+  <rdfs:range rdf:resource="#Institution"/>
+</rdf:Property>
+<rdf:Property rdf:ID="signatureInstitutionRawString">
+  <rdfs:label xml:lang="en">signatureInstitutionRawString</rdfs:label>
+  <rdfs:comment xml:lang="en">A raw (and not necessarily well-structured) affiliation string that describes the institution of the linked creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Signature"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</rdf:Property>
+<rdf:Property rdf:ID="signatureOrcid">
+  <rdfs:label xml:lang="en">signatureOrcid</rdfs:label>
+  <rdfs:comment xml:lang="en">An ORCID that links the publication to a creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Signature"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyUri"/>
+</rdf:Property>
+<rdf:Property rdf:ID="signatureOrdinal">
+  <rdfs:label xml:lang="en">signatureOrdinal</rdfs:label>
+  <rdfs:comment xml:lang="en">The ordinal number of this signature for the publication, starting with 1.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Signature"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</rdf:Property>
+<rdf:Property rdf:ID="signaturePublication">
+  <rdfs:label xml:lang="en">signaturePublication</rdfs:label>
+  <rdfs:comment xml:lang="en">The publication of this signature.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Signature"/>
+  <rdfs:range rdf:resource="#Publication"/>
+  <owl:inverseOf rdf:resource="#hasSignature"/>
+</rdf:Property>
+
+<!-- = Publication entities -->
+
+<owl:Class rdf:ID="Publication">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Publication</rdfs:label>
+  <rdfs:comment xml:lang="en">A publication.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Entity"/>
+  <rdfs:subClassOf rdf:resource="http://id.loc.gov/ontologies/bibframe/Work"/>
+  <rdfs:subClassOf rdf:resource="http://dbpedia.org/ontology/WrittenWork"/>
+  <rdfs:subClassOf rdf:resource="http://purl.org/dc/terms/BibliographicResource"/>
+  <rdfs:subClassOf rdf:resource="http://purl.org/ontology/bibo/Document"/>
+  <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+  <rdfs:subClassOf rdf:resource="https://schema.org/CreativeWork"/>
+  <owl:equivalentClass rdf:resource="http://www.wikidata.org/entity/Q591041"/>
+</owl:Class>
+<owl:Class rdf:ID="Book">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Book</rdfs:label>
+  <rdfs:comment xml:lang="en">A book or a thesis.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <owl:equivalentClass rdf:resource="http://dbpedia.org/ontology/Book"/>
+  <owl:equivalentClass rdf:resource="https://schema.org/Book"/>
+  <owl:equivalentClass rdf:resource="http://www.wikidata.org/entity/Q571"/>
+  <owl:equivalentClass rdf:resource="http://purl.org/ontology/bibo/Book"/>
+</owl:Class>
+<owl:Class rdf:ID="Article">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Article</rdfs:label>
+  <rdfs:comment xml:lang="en">A journal article.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <rdfs:subClassOf rdf:resource="https://schema.org/Article"/>
+  <rdfs:subClassOf rdf:resource="http://www.wikidata.org/entity/Q13442814"/>
+  <rdfs:subClassOf rdf:resource="http://purl.org/ontology/bibo/AcademicArticle"/>
+  <owl:equivalentClass rdf:resource="http://dbpedia.org/ontology/Article"/>
+</owl:Class>
+<owl:Class rdf:ID="Inproceedings">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Inproceedings</rdfs:label>
+  <rdfs:comment xml:lang="en">A conference or workshop paper.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <rdfs:subClassOf rdf:resource="https://schema.org/Chapter"/>
+  <rdfs:subClassOf rdf:resource="http://www.wikidata.org/entity/Q13442814"/>
+  <rdfs:subClassOf rdf:resource="http://purl.org/ontology/bibo/AcademicArticle"/>
+</owl:Class>
+<owl:Class rdf:ID="Incollection">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Incollection</rdfs:label>
+  <rdfs:comment xml:lang="en">A part/chapter in a book or a collection.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <rdfs:subClassOf rdf:resource="https://schema.org/Chapter"/>
+  <rdfs:subClassOf rdf:resource="http://www.wikidata.org/entity/Q13442814"/>
+  <rdfs:subClassOf rdf:resource="http://purl.org/ontology/bibo/AcademicArticle"/>
+</owl:Class>
+<owl:Class rdf:ID="Editorship">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Editorship</rdfs:label>
+  <rdfs:comment xml:lang="en">An edited publication.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+</owl:Class>
+<owl:Class rdf:ID="Reference">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Reference</rdfs:label>
+  <rdfs:comment xml:lang="en">A reference work entry.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <owl:equivalentClass rdf:resource="http://www.wikidata.org/entity/Q10389811"/>
+  <owl:equivalentClass rdf:resource="http://purl.org/ontology/bibo/ReferenceSource"/>
+</owl:Class>
+<owl:Class rdf:ID="Data">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Data</rdfs:label>
+  <rdfs:comment xml:lang="en">Research data or artifacts.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <owl:equivalentClass rdf:resource="https://schema.org/Dataset"/>
+  <owl:equivalentClass rdf:resource="http://www.wikidata.org/entity/Q17051824"/>
+</owl:Class>
+<owl:Class rdf:ID="Informal">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Informal</rdfs:label>
+  <rdfs:comment xml:lang="en">An informal or other publication.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <owl:equivalentClass rdf:resource="http://www.wikidata.org/entity/Q1148359"/>
+</owl:Class>
+<owl:Class rdf:ID="Withdrawn">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Withdrawn</rdfs:label>
+  <rdfs:comment xml:lang="en">A withdrawn publication item.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Publication"/>
+  <owl:equivalentClass rdf:resource="http://www.wikidata.org/entity/Q45182324"/>
+</owl:Class>
+
+<rdf:Property rdf:ID="doi">
+  <rdfs:label xml:lang="en">doi</rdfs:label>
+  <rdfs:comment xml:lang="en">A Digital Object Identifier.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyUri"/>
+  <rdfs:subPropertyOf rdf:resource="#identifier"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/spar/datacite/doi"/>
+  <owl:equivalentProperty rdf:resource="http://id.loc.gov/vocabulary/identifiers/doi"/>
+</rdf:Property>
+<rdf:Property rdf:ID="isbn">
+  <rdfs:label xml:lang="en">isbn</rdfs:label>
+  <rdfs:comment xml:lang="en">An International Standard Book Number.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyUri"/>
+  <rdfs:subPropertyOf rdf:resource="#identifier"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/spar/datacite/isbn"/>
+  <owl:equivalentProperty rdf:resource="http://id.loc.gov/vocabulary/identifiers/isbn"/>
+</rdf:Property>
+<rdf:Property rdf:ID="omid">
+  <rdfs:label xml:lang="en">omid</rdfs:label>
+  <rdfs:comment xml:lang="en">An OpenCitations Meta Identifier.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyUri"/>
+  <rdfs:subPropertyOf rdf:resource="#identifier"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/spar/datacite/omid"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="title">
+  <rdfs:label xml:lang="en">title</rdfs:label>
+  <rdfs:comment xml:lang="en">The title of the publication.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/elements/1.1/title"/>
+  <rdfs:subPropertyOf rdf:resource="https://schema.org/name"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/dc/terms/title"/>
+  <owl:equivalentProperty rdf:resource="http://www.wikidata.org/entity/P1476"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="bibtexType">
+  <rdfs:label xml:lang="en">bibtexType</rdfs:label>
+  <rdfs:comment xml:lang="en">The bibtex type of the publication, e.g. book, inproceedings, etc.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://purl.org/net/nknouf/ns/bibtex#Entry"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="createdBy">
+  <rdfs:label xml:lang="en">createdBy</rdfs:label>
+  <rdfs:comment xml:lang="en">The publication is created by the creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#Creator"/>
+  <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/elements/1.1/creator"/>
+  <rdfs:subPropertyOf rdf:resource="http://xmlns.com/foaf/0.1/maker"/>
+  <owl:inverseOf rdf:resource="#creatorOf"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/dc/terms/creator"/>
+  <owl:equivalentProperty rdf:resource="http://id.loc.gov/vocabulary/relators/cre"/>
+  <owl:equivalentProperty rdf:resource="https://schema.org/creator"/>
+  <owl:equivalentProperty rdf:resource="http://www.wikidata.org/entity/P170"/>
+</rdf:Property>
+<rdf:Property rdf:ID="authoredBy">
+  <rdfs:label xml:lang="en">authoredBy</rdfs:label>
+  <rdfs:comment xml:lang="en">The publication is authored by the creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#Creator"/>
+  <rdfs:subPropertyOf rdf:resource="#createdBy"/>
+  <owl:inverseOf rdf:resource="#authorOf"/>
+  <owl:equivalentProperty rdf:resource="http://dbpedia.org/ontology/author"/>
+  <owl:equivalentProperty rdf:resource="http://id.loc.gov/vocabulary/relators/aut"/>
+  <owl:equivalentProperty rdf:resource="https://schema.org/author"/>
+  <owl:equivalentProperty rdf:resource="http://www.wikidata.org/entity/P50"/>
+</rdf:Property>
+<rdf:Property rdf:ID="editedBy">
+  <rdfs:label xml:lang="en">editedBy</rdfs:label>
+  <rdfs:comment xml:lang="en">The publication is edited by the creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#Creator"/>
+  <rdfs:subPropertyOf rdf:resource="#createdBy"/>
+  <owl:inverseOf rdf:resource="#editorOf"/>
+  <owl:equivalentProperty rdf:resource="http://dbpedia.org/ontology/editor"/>
+  <owl:equivalentProperty rdf:resource="http://id.loc.gov/vocabulary/relators/edt"/>
+  <owl:equivalentProperty rdf:resource="https://schema.org/editor"/>
+  <owl:equivalentProperty rdf:resource="http://www.wikidata.org/entity/P98"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/ontology/bibo/editor"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="numberOfCreators">
+  <rdfs:label xml:lang="en">numberOfCreators</rdfs:label>
+  <rdfs:comment xml:lang="en">The number of creators who created this publication.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</rdf:Property>
+<rdf:Property rdf:ID="hasSignature">
+  <rdfs:label xml:lang="en">hasSignature</rdfs:label>
+  <rdfs:comment xml:lang="en">A signature that links this publication to an creator.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#Signature"/>
+  <owl:inverseOf rdf:resource="#signaturePublication"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="documentPage">
+  <rdfs:label xml:lang="en">documentPage</rdfs:label>
+  <rdfs:comment xml:lang="en">The URL of the electronic edition of the publication.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+  <rdfs:subPropertyOf rdf:resource="#webpage"/>
+  <owl:equivalentProperty rdf:resource="http://id.loc.gov/ontologies/bibframe/electronicLocator"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/ontology/bibo/uri"/>
+</rdf:Property>
+<rdf:Property rdf:ID="primaryDocumentPage">
+  <rdfs:label xml:lang="en">primaryDocumentPage</rdfs:label>
+  <rdfs:comment xml:lang="en">The primary URL of the electronic edition of the publication.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+  <rdfs:subPropertyOf rdf:resource="#documentPage"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="listedOnTocPage">
+  <rdfs:label xml:lang="en">listedOnTocPage</rdfs:label>
+  <rdfs:comment xml:lang="en">The url of the dblp table of contents page listing this publication.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="publishedInStream">
+  <rdfs:label xml:lang="en">publishedInStream</rdfs:label>
+  <rdfs:comment xml:lang="en">The conference series, the journal, or the repository in which the publication has been published.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#Stream"/>
+  <rdfs:subPropertyOf rdf:resource="https://schema.org/isPartOf"/>
+  <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/entity/P1433"/>
+</rdf:Property>
+
+<owl:DeprecatedProperty rdf:ID="publishedIn">
+  <rdfs:label xml:lang="en">publishedIn</rdfs:label>
+  <rdfs:comment xml:lang="en">The name of the series, the journal, or the book in which the publication has been published. DEPRECATED: dropped in favor of dblp:publishedInStream and the much more expressive dblp:Stream entities</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="https://schema.org/isPartOf"/>
+  <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/entity/P1433"/>
+</owl:DeprecatedProperty>
+
+<owl:DeprecatedProperty rdf:ID="publishedInSeries">
+  <rdfs:label xml:lang="en">publishedInSeries</rdfs:label>
+  <rdfs:comment xml:lang="en">The name of the series in which the publication has been published. DEPRECATED: dropped in favor of dblp:publishedInStream and the much more expressive dblp:Series entities</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="#publishedIn"/>
+</owl:DeprecatedProperty>
+<rdf:Property rdf:ID="publishedInSeriesVolume">
+  <rdfs:label xml:lang="en">publishedInSeriesVolume</rdfs:label>
+  <rdfs:comment xml:lang="en">The volume of the series in which the publication has been published. (Remark: This is currently an intermediate property that will be removed once table of contents are modelled as proper entities.)</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="https://schema.org/volumeNumber"/>
+  <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/entity/P478"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/ontology/bibo/volume"/>
+</rdf:Property>
+
+<owl:DeprecatedProperty rdf:ID="publishedInJournal">
+  <rdfs:label xml:lang="en">publishedInJournal</rdfs:label>
+  <rdfs:comment xml:lang="en">The name of the journal in which the publication has been published. DEPRECATED: dropped in favor of dblp:publishedInStream and the much more expressive dblp:Journal entities</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="#publishedIn"/>
+</owl:DeprecatedProperty>
+<rdf:Property rdf:ID="publishedInJournalVolume">
+  <rdfs:label xml:lang="en">publishedInJournalVolume</rdfs:label>
+  <rdfs:comment xml:lang="en">The volume of the journal in which the publication has been published. (Remark: This is currently an intermediate property that will be removed once table of contents are modelled as proper entities.)</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="https://schema.org/volumeNumber"/>
+  <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/entity/P478"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/ontology/bibo/volume"/>
+</rdf:Property>
+<rdf:Property rdf:ID="publishedInJournalVolumeIssue">
+  <rdfs:label xml:lang="en">publishedInJournalIssue</rdfs:label>
+  <rdfs:comment xml:lang="en">The issue of the journal in which the publication has been published. (Remark: This is currently an intermediate property that will be removed once table of contents are modelled as proper entities.)</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="https://schema.org/issueNumber"/>
+  <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/entity/P433"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/ontology/bibo/issue"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="publishedInBook">
+  <rdfs:label xml:lang="en">publishedInBook</rdfs:label>
+  <rdfs:comment xml:lang="en">The name of the book in which the publication has been published. (Remark: This is currently an intermediate property that will be removed once table of contents are modelled as proper entities.)</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="#publishedIn"/>
+</rdf:Property>
+<rdf:Property rdf:ID="publishedInBookChapter">
+  <rdfs:label xml:lang="en">publishedInBookChapter</rdfs:label>
+  <rdfs:comment xml:lang="en">The chapter of the book in which the publication has been published. (Remark: This is currently an intermediate property that will be removed once table of contents are modelled as proper entities.)</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="https://schema.org/position"/>
+  <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/entity/P792"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/ontology/bibo/chapter"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="publicationNumber">
+  <rdfs:label xml:lang="en">publicationNumber</rdfs:label>
+  <rdfs:comment xml:lang="en">The identifier or number of a publication within an issue or volume. This number may replace the page numbers, but this is not mandatory.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <owl:equivalentProperty rdf:resource="http://www.wikidata.org/entity/P2322"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/ontology/bibo/number"/>
+</rdf:Property>
+<rdf:Property rdf:ID="pagination">
+  <rdfs:label xml:lang="en">pagination</rdfs:label>
+  <rdfs:comment xml:lang="en">The page numbers where the publication can be found, or just the number of pages if a publication number is also present.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <owl:equivalentProperty rdf:resource="https://schema.org/pagination"/>
+  <owl:equivalentProperty rdf:resource="http://www.wikidata.org/entity/P304"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/ontology/bibo/pages"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="yearOfEvent">
+  <rdfs:label xml:lang="en">yearOfEvent</rdfs:label>
+  <rdfs:comment xml:lang="en">The year associated with the conference or workshop at which the publication was presented.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#gYear"/>
+</rdf:Property>
+<rdf:Property rdf:ID="yearOfPublication">
+  <rdfs:label xml:lang="en">yearOfPublication</rdfs:label>
+  <rdfs:comment xml:lang="en">The year the publication's issue or volume has been published.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#gYear"/>
+  <owl:equivalentProperty rdf:resource="http://dbpedia.org/ontology/publicationDate"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/dc/terms/issued"/>
+  <owl:equivalentProperty rdf:resource="https://schema.org/publication"/>
+  <owl:equivalentProperty rdf:resource="http://www.wikidata.org/entity/P577"/>
+</rdf:Property>
+<rdf:Property rdf:ID="monthOfPublication">
+  <rdfs:label xml:lang="en">monthOfPublication</rdfs:label>
+  <rdfs:comment xml:lang="en">The month the publication has been published.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#gMonth"/>
+  <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/entity/P2922"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="publishedBy">
+  <rdfs:label xml:lang="en">publishedBy</rdfs:label>
+  <rdfs:comment xml:lang="en">The publisher of the publication. (Remark: This property currently just gives literal xsd:string values until publishers are modelled as proper entities.)</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/elements/1.1/publisher"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/dc/terms/publisher"/>
+  <owl:equivalentProperty rdf:resource="https://schema.org/publisher"/>
+  <owl:equivalentProperty rdf:resource="http://www.wikidata.org/entity/P123"/>
+</rdf:Property>
+<rdf:Property rdf:ID="publishersAddress">
+  <rdfs:label xml:lang="en">publishersAddress</rdfs:label>
+  <rdfs:comment xml:lang="en">The address of the publisher. (Remark: This is currently an intermediate property that will be removed once publishers are modelled as proper entities.)</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="thesisAcceptedBy">
+  <rdfs:label xml:lang="en">thesisAcceptedBy</rdfs:label>
+  <rdfs:comment xml:lang="en">The institution where the publication (typically a thesis) has been accepted.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#Institution"/>
+</rdf:Property>
+<rdf:Property rdf:ID="thesisAcceptedBySchool">
+  <rdfs:label xml:lang="en">thesisAcceptedBySchool</rdfs:label>
+  <rdfs:comment xml:lang="en">The raw string description of the school where the publication (typically a thesis) has been accepted.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="publishedAsPartOf">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:label xml:lang="en">publishedAsPartOf</rdfs:label>
+  <rdfs:comment xml:lang="en">The publication has been published as a part of the other publication.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#Publication"/>
+  <rdfs:subPropertyOf rdf:resource="https://schema.org/isPartOf"/>
+  <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/entity/P1433"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="hasVersion">
+  <rdfs:label xml:lang="en">hasVersion</rdfs:label>
+  <rdfs:comment xml:lang="en">The publication has a different, more specific (instance) publication as its version.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#VersionRelation"/>
+  <owl:inverseOf rdf:resource="#versionConcept"/>
+</rdf:Property>
+<rdf:Property rdf:ID="isVersion">
+  <rdfs:label xml:lang="en">isVersion</rdfs:label>
+  <rdfs:comment xml:lang="en">The publication is a version of another, more general (concept) publication.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#VersionRelation"/>
+  <owl:inverseOf rdf:resource="#versionInstance"/>
+</rdf:Property>
+<rdf:Property rdf:ID="isVersionOf">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:label xml:lang="en">isVersionOf</rdfs:label>
+  <rdfs:comment xml:lang="en">The publication is a version of another, more general (concept) publication.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Publication"/>
+  <rdfs:range rdf:resource="#Publication"/>
+  <owl:equivalentProperty rdf:resource="http://www.wikidata.org/entity/P747"/>
+</rdf:Property>
+
+<!-- = Version entities  -->
+
+<owl:Class rdf:ID="VersionRelation">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">VersionRelation</rdfs:label>
+  <rdfs:comment xml:lang="en">The information that links an (instanced) publication version to its general (concept) publication.</rdfs:comment>
+</owl:Class>
+
+<rdf:Property rdf:ID="versionConcept">
+  <rdfs:label xml:lang="en">versionConcept</rdfs:label>
+  <rdfs:comment xml:lang="en">The linked general (concept) publication.</rdfs:comment>
+  <rdfs:domain rdf:resource="#VersionRelation"/>
+  <rdfs:range rdf:resource="#Publication"/>
+</rdf:Property>
+<rdf:Property rdf:ID="versionInstance">
+  <rdfs:label xml:lang="en">versionInstance</rdfs:label>
+  <rdfs:comment xml:lang="en">The linked specific (instance) publication version.</rdfs:comment>
+  <rdfs:domain rdf:resource="#VersionRelation"/>
+  <rdfs:range rdf:resource="#Publication"/>
+</rdf:Property>
+<rdf:Property rdf:ID="versionUri">
+  <rdfs:label xml:lang="en">versionUri</rdfs:label>
+  <rdfs:comment xml:lang="en">An (optional) URI of identifying the linked specific (instance) publication version.</rdfs:comment>
+  <rdfs:domain rdf:resource="#VersionRelation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyUri"/>
+</rdf:Property>
+<rdf:Property rdf:ID="versionLabel">
+  <rdfs:label xml:lang="en">versionLabel</rdfs:label>
+  <rdfs:comment xml:lang="en">The human-readable version label of the specific (instance) publication version.</rdfs:comment>
+  <rdfs:domain rdf:resource="#VersionRelation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</rdf:Property>
+<rdf:Property rdf:ID="versionOrdinal">
+  <rdfs:label xml:lang="en">versionOrdinal</rdfs:label>
+  <rdfs:comment xml:lang="en">The ordinal number of the specific (instance) publication version. This number is solely intended for sorting purposes: bigger numbers indicate later versions. Version ordinals do not need to describe a complete number range, nor is there a necessary relationship to the version labels.</rdfs:comment>
+  <rdfs:domain rdf:resource="#VersionRelation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</rdf:Property>
+
+<!-- = Stream entities -->
+
+<owl:Class rdf:ID="Stream">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Stream</rdfs:label>
+  <rdfs:comment xml:lang="en">A publication stream, i.e., a venue or source for publications.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Entity"/>
+  <rdfs:subClassOf rdf:resource="https://schema.org/CreativeWorkSeries"/>
+</owl:Class>
+<owl:Class rdf:ID="Conference">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Conference</rdfs:label>
+  <rdfs:comment xml:lang="en">A conference or workshop series.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Stream"/>
+  <owl:equivalentClass rdf:resource="http://www.wikidata.org/entity/Q47258130"/>
+</owl:Class>
+<owl:Class rdf:ID="Journal">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Journal</rdfs:label>
+  <rdfs:comment xml:lang="en">A periodically published journal.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Stream"/>
+  <rdfs:subClassOf rdf:resource="https://schema.org/Periodical"/>
+  <owl:equivalentClass rdf:resource="http://www.wikidata.org/entity/Q5633421"/>
+</owl:Class>
+<owl:Class rdf:ID="Series">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Series</rdfs:label>
+  <rdfs:comment xml:lang="en">A published series of volumes.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Stream"/>
+  <owl:equivalentClass rdf:resource="http://www.wikidata.org/entity/Q2217301"/>
+</owl:Class>
+<owl:Class rdf:ID="Repository">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Repository</rdfs:label>
+  <rdfs:comment xml:lang="en">A source of data and/or artifact publications.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Stream"/>
+  <owl:equivalentClass rdf:resource="http://www.wikidata.org/entity/Q5227240"/>
+</owl:Class>
+
+<rdf:Property rdf:ID="streamTitle">
+  <rdfs:label xml:lang="en">streamTitle</rdfs:label>
+  <rdfs:comment xml:lang="en">A title of the stream.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Stream"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="http://xmlns.com/foaf/0.1/name"/>
+  <rdfs:subPropertyOf rdf:resource="https://schema.org/name"/>
+  <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/entity/P2561"/>
+</rdf:Property>
+<rdf:Property rdf:ID="primaryStreamTitle">
+  <rdfs:label xml:lang="en">primaryStreamTitle</rdfs:label>
+  <rdfs:comment xml:lang="en">The primary title of the stream.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Stream"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="#streamTitle"/>
+  <rdfs:subPropertyOf rdf:resource="http://dbpedia.org/ontology/commonName"/>
+</rdf:Property>
+<rdf:Property rdf:ID="formerStreamTitle">
+  <rdfs:label xml:lang="en">formerStreamTitle</rdfs:label>
+  <rdfs:comment xml:lang="en">A former title of the stream.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Stream"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="#streamTitle"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="issn">
+  <rdfs:label xml:lang="en">issn</rdfs:label>
+  <rdfs:comment xml:lang="en">An International Standard Serial Number.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Stream"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyUri"/>
+  <rdfs:subPropertyOf rdf:resource="#identifier"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/spar/datacite/issn"/>
+  <owl:equivalentProperty rdf:resource="http://id.loc.gov/vocabulary/identifiers/issn"/>
+</rdf:Property>
+<rdf:Property rdf:ID="iso4">
+  <rdfs:label xml:lang="en">iso4</rdfs:label>
+  <rdfs:comment xml:lang="en">The stream's ISO4 abbreviation.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Stream"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <owl:equivalentProperty rdf:resource="http://www.wikidata.org/entity/P1160"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="indexPage">
+  <rdfs:label xml:lang="en">indexPage</rdfs:label>
+  <rdfs:comment xml:lang="en">The URL of the dblp stream index page for this stream.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Stream"/>
+  <rdfs:range rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+  <rdfs:subPropertyOf rdf:resource="#webpage"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="relatedStream">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+  <rdfs:label xml:lang="en">relatedStream</rdfs:label>
+  <rdfs:comment xml:lang="en">This stream is related to the other stream in some unspecified way.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Stream"/>
+  <rdfs:range rdf:resource="#Stream"/>
+</rdf:Property>
+<rdf:Property rdf:ID="superStream">
+  <rdfs:label xml:lang="en">superStream</rdfs:label>
+  <rdfs:comment xml:lang="en">This stream has (or had) the other stream as a part.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Stream"/>
+  <rdfs:range rdf:resource="#Stream"/>
+  <rdfs:subPropertyOf rdf:resource="#relatedStream"/>
+  <owl:inverseOf rdf:resource="#subStream"/>
+</rdf:Property>
+<rdf:Property rdf:ID="subStream">
+  <rdfs:label xml:lang="en">subStream</rdfs:label>
+  <rdfs:comment xml:lang="en">This stream is (or was) a part of the other stream.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Stream"/>
+  <rdfs:range rdf:resource="#Stream"/>
+  <rdfs:subPropertyOf rdf:resource="#relatedStream"/>
+  <owl:inverseOf rdf:resource="#superStream"/>
+</rdf:Property>
+<rdf:Property rdf:ID="predecessorStream">
+  <rdfs:label xml:lang="en">predecessorStream</rdfs:label>
+  <rdfs:comment xml:lang="en">This stream is a predecessor of the other stream.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Stream"/>
+  <rdfs:range rdf:resource="#Stream"/>
+  <rdfs:subPropertyOf rdf:resource="#relatedStream"/>
+  <owl:inverseOf rdf:resource="#successorStream"/>
+</rdf:Property>
+<rdf:Property rdf:ID="successorStream">
+  <rdfs:label xml:lang="en">successorStream</rdfs:label>
+  <rdfs:comment xml:lang="en">This stream is a successor of the other stream.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Stream"/>
+  <rdfs:range rdf:resource="#Stream"/>
+  <rdfs:subPropertyOf rdf:resource="#relatedStream"/>
+  <owl:inverseOf rdf:resource="#predecessorStream"/>
+</rdf:Property>
+
+<!-- = Affiliation entities -->
+
+<owl:Class rdf:ID="Affiliation">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Affiliation</rdfs:label>
+  <rdfs:comment xml:lang="en">The information that links a creator to a (past or present) affiliated institution.</rdfs:comment>
+</owl:Class>
+<owl:Class rdf:ID="PrimaryAffiliation">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">PrimaryAffiliation</rdfs:label>
+  <rdfs:comment xml:lang="en">The information that links a creator to their primarily affiliated institution.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Affiliation"/>
+</owl:Class>
+<owl:Class rdf:ID="FormerAffiliation">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">FormerAffiliation</rdfs:label>
+  <rdfs:comment xml:lang="en">The information that links a creator to an former affiliated institution.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Affiliation"/>
+</owl:Class>
+
+<rdf:Property rdf:ID="affiliationCreator">
+  <rdfs:label xml:lang="en">affiliationCreator</rdfs:label>
+  <rdfs:comment xml:lang="en">The creator with this affiliation.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Affiliation"/>
+  <rdfs:range rdf:resource="#Creator"/>
+</rdf:Property>
+<rdf:Property rdf:ID="affiliationInstitution">
+  <rdfs:label xml:lang="en">affiliationInstitution</rdfs:label>
+  <rdfs:comment xml:lang="en">An affiliated institution.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Affiliation"/>
+  <rdfs:range rdf:resource="#Institution"/>
+  <owl:inverseOf rdf:resource="#hasAffiliation"/>
+</rdf:Property>
+<rdf:Property rdf:ID="affiliationInstitutionRawString">
+  <rdfs:label xml:lang="en">affiliationInstitutionRawString</rdfs:label>
+  <rdfs:comment xml:lang="en">A raw (and not necessarily well-structured) string that describes the affiliated institution.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Affiliation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</rdf:Property>
+<rdf:Property rdf:ID="affiliationSpan">
+  <rdfs:label xml:lang="en">affiliationSpan</rdfs:label>
+  <rdfs:comment xml:lang="en">A period of time that the affiliation lasted.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Affiliation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2006/time#Interval"/>
+</rdf:Property>
+
+<!-- = Institution entities -->
+
+<owl:Class rdf:ID="Institution">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Institution</rdfs:label>
+  <rdfs:comment xml:lang="en">An institution where reasearch takes place.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="#Entity"/>
+  <rdfs:subClassOf rdf:resource="http://dbpedia.org/ontology/Organisation"/>
+  <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Organization"/>
+  <rdfs:subClassOf rdf:resource="https://schema.org/Organization"/>
+  <owl:equivalentClass rdf:resource="http://www.wikidata.org/entity/Q43229"/>
+</owl:Class>
+
+<rdf:Property rdf:ID="ror">
+  <rdfs:label xml:lang="en">ror</rdfs:label>
+  <rdfs:comment xml:lang="en">An Research Organization Registry ID.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Institution"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyUri"/>
+  <rdfs:subPropertyOf rdf:resource="#identifier"/>
+  <owl:equivalentProperty rdf:resource="http://purl.org/spar/datacite/ror"/>
+  <owl:equivalentProperty rdf:resource="http://id.loc.gov/vocabulary/identifiers/ror"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="institutionName">
+  <rdfs:label xml:lang="en">institutionName</rdfs:label>
+  <rdfs:comment xml:lang="en">The name of an institution.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Institution"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="http://xmlns.com/foaf/0.1/name"/>
+  <rdfs:subPropertyOf rdf:resource="https://schema.org/name"/>
+  <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/entity/P2561"/>
+</rdf:Property>
+<rdf:Property rdf:ID="primaryInstitutionName">
+  <rdfs:label xml:lang="en">primaryInstitutionName</rdfs:label>
+  <rdfs:comment xml:lang="en">The primary name of an institution.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Institution"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="#institutionName"/>
+  <rdfs:subPropertyOf rdf:resource="http://dbpedia.org/ontology/commonName"/>
+</rdf:Property>
+<rdf:Property rdf:ID="formerInstitutionName">
+  <rdfs:label xml:lang="en">formerInstitutionName</rdfs:label>
+  <rdfs:comment xml:lang="en">The former name of an institution.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Institution"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="#institutionName"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="affiliates">
+  <rdfs:label xml:lang="en">affiliates</rdfs:label>
+  <rdfs:comment xml:lang="en">A creator that has been (past or presently) affiliated with this institution.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Institution"/>
+  <rdfs:range rdf:resource="#Creator"/>
+  <owl:inverseOf rdf:resource="#affiliatedWith"/>
+</rdf:Property>
+
+<rdf:Property rdf:ID="relatedInstitution">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+  <rdfs:label xml:lang="en">relatedInstitution</rdfs:label>
+  <rdfs:comment xml:lang="en">This institution is related to the other institution in some unspecified way.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Institution"/>
+  <rdfs:range rdf:resource="#Institution"/>
+</rdf:Property>
+<rdf:Property rdf:ID="superInstitution">
+  <rdfs:label xml:lang="en">superInstitution</rdfs:label>
+  <rdfs:comment xml:lang="en">This institution has (or had) the other institution as a part.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Institution"/>
+  <rdfs:range rdf:resource="#Institution"/>
+  <rdfs:subPropertyOf rdf:resource="#relatedInstitution"/>
+  <owl:inverseOf rdf:resource="#subInstitution"/>
+</rdf:Property>
+<rdf:Property rdf:ID="subInstitution">
+  <rdfs:label xml:lang="en">subInstitution</rdfs:label>
+  <rdfs:comment xml:lang="en">This institution is (or was) a part of the other institution.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Institution"/>
+  <rdfs:range rdf:resource="#Institution"/>
+  <rdfs:subPropertyOf rdf:resource="#relatedInstitution"/>
+  <owl:inverseOf rdf:resource="#superInstitution"/>
+</rdf:Property>
+<rdf:Property rdf:ID="predecessorInstitution">
+  <rdfs:label xml:lang="en">predecessorInstitution</rdfs:label>
+  <rdfs:comment xml:lang="en">This institution is a predecessor of the other institution.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Institution"/>
+  <rdfs:range rdf:resource="#Institution"/>
+  <rdfs:subPropertyOf rdf:resource="#relatedInstitution"/>
+  <owl:inverseOf rdf:resource="#successorInstitution"/>
+</rdf:Property>
+<rdf:Property rdf:ID="successorInstitution">
+  <rdfs:label xml:lang="en">successorInstitution</rdfs:label>
+  <rdfs:comment xml:lang="en">This institution is a successor of the other institution.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Institution"/>
+  <rdfs:range rdf:resource="#Institution"/>
+  <rdfs:subPropertyOf rdf:resource="#relatedInstitution"/>
+  <owl:inverseOf rdf:resource="#predecessorInstitution"/>
+</rdf:Property>
+
+<!-- = Location entities -->
+
+<owl:Class rdf:ID="Location">
+  <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class" />
+  <rdfs:label xml:lang="en">Location</rdfs:label>
+  <rdfs:comment xml:lang="en">A location of an entity.</rdfs:comment>
+  <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+  <rdfs:subClassOf rdf:resource="http://purl.org/dc/terms/Location"/>
+  <rdfs:subClassOf rdf:resource="https://schema.org/Place"/>
+  <rdfs:subClassOf rdf:resource="http://www.wikidata.org/entity/Q2221906"/>
+</owl:Class>
+
+<rdf:Property rdf:ID="cityName">
+  <rdfs:label xml:lang="en">cityName</rdfs:label>
+  <rdfs:comment xml:lang="en">The name of the city the location is in.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Location"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="http://xmlns.com/foaf/0.1/name"/>
+  <rdfs:subPropertyOf rdf:resource="https://schema.org/name"/>
+  <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/entity/P2561"/>
+</rdf:Property>
+<rdf:Property rdf:ID="stateName">
+  <rdfs:label xml:lang="en">stateName</rdfs:label>
+  <rdfs:comment xml:lang="en">The name of the state the location is in.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Location"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="http://xmlns.com/foaf/0.1/name"/>
+  <rdfs:subPropertyOf rdf:resource="https://schema.org/name"/>
+  <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/entity/P2561"/>
+</rdf:Property>
+<rdf:Property rdf:ID="countryName">
+  <rdfs:label xml:lang="en">countryName</rdfs:label>
+  <rdfs:comment xml:lang="en">The name of the country the location is in.</rdfs:comment>
+  <rdfs:domain rdf:resource="#Location"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:subPropertyOf rdf:resource="http://xmlns.com/foaf/0.1/name"/>
+  <rdfs:subPropertyOf rdf:resource="https://schema.org/name"/>
+  <rdfs:subPropertyOf rdf:resource="http://www.wikidata.org/entity/P2561"/>
+</rdf:Property>
+
+<!-- = ToC entities -->
+<!-- to do -->
+
+<!-- = Conference Event entities -->
+<!-- to do -->
+
+<!-- = Publisher entities -->
+<!-- maybe? -->
+
+</rdf:RDF>

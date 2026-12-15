@@ -1,0 +1,2090 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:dg="https://w3id.org/dingo#"
+    xmlns:schema="http://schema.org/"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:frapo="http://purl.org/cerif/frapo/"
+    xmlns:dcterms="http://purl.org/dc/terms/"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:eurio="http://data.europa.eu/s66#"
+    xmlns:adms="http://www.w3.org/ns/adms#"
+    xmlns="http://www.semanticweb.org/owl/owlapi/turtle#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:v="http://www.w3.org/2006/vcard/ns#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:patent="http://data.epo.org/linked-data/def/patent/"
+    xmlns:fabio="http://purl.org/spar/fabio/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:org="http://www.w3.org/ns/org#"
+    xmlns:vann="http://purl.org/vocab/vann/"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+  <owl:Ontology rdf:about="http://data.europa.eu/s66#">
+    <owl:versionIRI rdf:resource="http://data.europa.eu/s66/v2.6#"/>
+    <dcterms:description xml:lang="en">The EUropean Research Information Ontology (EURIO) conceptualises, formally encodes and makes available in an open, structured and machine-readable format data about research projects funded by the EU's framework programmes for research and innovation.</dcterms:description>
+    <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+    >2025-01-16T00:00:00</dcterms:modified>
+    <vann:preferredNamespacePrefix>eurio</vann:preferredNamespacePrefix>
+    <dcat:theme rdf:resource="http://eurovoc.europa.eu/100142"/>
+    <dcterms:title xml:lang="en">EURIO: EUropean Research Information Ontology</dcterms:title>
+    <rdf:type rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
+    <dcat:keyword xml:lang="en">ontology</dcat:keyword>
+    <rdf:type rdf:resource="http://www.w3.org/ns/adms#Asset"/>
+    <dcat:distribution>
+      <dcat:Distribution>
+        <dcat:accessURL rdf:resource="https://op.europa.eu/en/web/eu-vocabularies/eurio"/>
+        <dcterms:downloadURL rdf:resource="https://op.europa.eu/s/eurio-v2.6.ttl"/>
+        <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+      </dcat:Distribution>
+    </dcat:distribution>
+    <adms:versionNotes xml:lang="en">IPR class added</adms:versionNotes>
+    <dcat:keyword xml:lang="en">research</dcat:keyword>
+    <owl:versionInfo>v2.6</owl:versionInfo>
+    <dcterms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+    >2021-12-01T00:00:00</dcterms:issued>
+    <dcat:contributor rdf:resource="https://opencorporates.com/companies/be/0634615174"/>
+    <dcterms:language>
+      <skos:Concept rdf:about="http://publications.europa.eu/resource/authority/language/ENG"/>
+    </dcterms:language>
+    <dcterms:publisher rdf:resource="http://publications.europa.eu/resource/authority/corporate-body/PUBL"/>
+    <dcterms:type rdf:resource="http://purl.org/adms/assettype/Ontology"/>
+    <dcat:keyword xml:lang="en">CORDIS</dcat:keyword>
+    <rdfs:comment xml:lang="en">CORDIS is the portal responsible for publishing the results of EU-funded research and innovation projects. EURIO (EUropean Research Information Ontology) is the conceptual data model developed by the Publications Office of the European Commission to represent and structure the CORDIS content in a semantic format improving its transparency, reusability and accessibility.</rdfs:comment>
+    <adms:status rdf:resource="http://purl.org/adms/status/UnderDevelopment"/>
+    <dcat:contactPoint>
+      <v:Kind>
+        <v:hasOrganization rdf:resource="http://publications.europa.eu/resource/authority/corporate-body/PUBL"/>
+        <v:hasEmail rdf:resource="mailto:op-info@publications.europa.eu"/>
+        <v:fn xml:lang="en">Publications Office of the European Union</v:fn>
+      </v:Kind>
+    </dcat:contactPoint>
+    <dcat:keyword xml:lang="en">EU projects</dcat:keyword>
+    <dcterms:creator rdf:resource="http://publications.europa.eu/resource/authority/corporate-body/PUBL"/>
+    <dcat:contributor rdf:resource="https://www.wikidata.org/wiki/Q58527933"/>
+    <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+  </owl:Ontology>
+  <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+  <owl:Class rdf:about="http://data.europa.eu/s66#ContactPoint">
+    <rdfs:label xml:lang="en">Contact Point</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:comment xml:lang="en">A contact point of an organisation or a person.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#SME">
+    <rdfs:subClassOf>
+      <owl:Class rdf:about="http://data.europa.eu/s66#Organisation"/>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">SME</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="http://purl.org/cerif/frapo/SME"/>
+    <rdfs:comment xml:lang="en">Small and Medium Enterprises.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#Country">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:maxCardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasEUCountryCode"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Class rdf:about="http://data.europa.eu/s66#AdministrativeArea"/>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Country</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="http://schema.org/Country"/>
+    <rdfs:comment xml:lang="en">A country</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#ProjectDeliverable">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:maxCardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#description"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasResultType"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Class rdf:about="http://data.europa.eu/s66#Result"/>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Project Deliverable</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="http://purl.org/spar/fabio/ProjectReportDocument"/>
+    <rdfs:comment xml:lang="en">A document referring to the results obtained during the development of a project.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#ProceedingsPaper">
+    <rdfs:subClassOf>
+      <owl:Class rdf:about="http://data.europa.eu/s66#ProjectPublication"/>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Procedings Paper</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="http://purl.org/spar/fabio/WorkshopPaper"/>
+    <rdfs:comment xml:lang="en">A paper, typically the realization of a research paper reporting original research findings, usually presented at a workshop and published within a workshop proceedings volume.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#AdministrativeArea">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#name"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Administrative Area</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="http://schema.org/AdministrativeArea"/>
+    <skos:broadMatch rdf:resource="http://data.europa.eu/m8g/AdminUnit"/>
+    <rdfs:comment xml:lang="en">An administrative geographical area that is typically managed by a public body. It can be a country, a region, a municipality, a province, a sub-municipality area, etc.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#Role">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#startDate"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#roleLabel"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#endDate"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isInvolvedIn"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Role</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="https://w3id.org/dingo#Role"/>
+    <rdfs:comment xml:lang="en">The function assumed by or ascribed to an entity (typically a person or organisation) in a particular project. It can be used to precise or represent additional information about a relationship or property such as participation or membership. In CORDIS, it represents the participation of a person or organisation in a research project.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#ThesisDissertation">
+    <rdfs:subClassOf>
+      <owl:Class rdf:about="http://data.europa.eu/s66#ProjectPublication"/>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Thesis Dissertation</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="http://purl.org/spar/fabio/Thesis"/>
+    <rdfs:comment xml:lang="en">A book authored by a student containing a formal presentations of research outputs submitted for examination in completion of a course of study at an institution of higher education, to fulfil the requirements for an academic degree. Also know as a dissertation.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#FundingScheme">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isImplementedBy"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasFundingSchemeCategory"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:comment xml:lang="en">Set of rules and conditions which forms the basis for public funding of European research. In CORDIS, they represent the different legal frameworks (e.g. FP6, FP7, H2020). They can also be used to represent the different calls inside each framework by using the recursive relation “partOfScheme”.</rdfs:comment>
+    <rdfs:label xml:lang="en">Funding Scheme</rdfs:label>
+    <skos:broadMatch rdf:resource="https://w3id.org/dingo#FundingScheme"/>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#title"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#duration"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:minCardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#url"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#ProjectReportSummary">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:maxCardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#endDate"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Project Report Summary</rdfs:label>
+    <rdfs:comment xml:lang="en">A document reporting on the progress of an on-going or completed project at a given period..</rdfs:comment>
+    <rdfs:subClassOf>
+      <owl:Class rdf:about="http://data.europa.eu/s66#Result"/>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#abstract"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:maxCardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#startDate"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <skos:broadMatch rdf:resource="http://purl.org/spar/fabio/ProjectReportSummary"/>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:maxCardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#workPerformed"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:maxCardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#finalResults"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#HigherOrSecondaryEducation">
+    <rdfs:subClassOf>
+      <owl:Class rdf:about="http://data.europa.eu/s66#Organisation"/>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Higher Or Secondary Education</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch>
+      <rdf:Description rdf:about="https://w3id.org/dingo#EducationOrganisation">
+        <skos:broadMatch rdf:resource="http://schema.org/EducationalOrganization"/>
+      </rdf:Description>
+    </skos:broadMatch>
+    <skos:broadMatch rdf:resource="http://schema.org/EducationalOrganization"/>
+    <rdfs:comment xml:lang="en">Institution that provides education.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#Person">
+    <skos:closeMatch rdf:resource="http://www.w3.org/ns/person#Person"/>
+    <rdfs:label xml:lang="en">Person</rdfs:label>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#givenName"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <skos:broadMatch rdf:resource="http://schema.org/Person"/>
+    <owl:disjointWith>
+      <owl:Class rdf:about="http://data.europa.eu/s66#PersonRole"/>
+    </owl:disjointWith>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:maxCardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#additionalName"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <skos:broadMatch rdf:resource="https://w3id.org/dingo#Person"/>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:allValuesFrom>
+          <owl:Class rdf:about="http://data.europa.eu/s66#PersonRole"/>
+        </owl:allValuesFrom>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasRole"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:comment xml:lang="en">A physical person. In CORDIS, it represents the different people assuming roles in research projects (e.g. PhD students, PIs, administrative contacts, etc.).</rdfs:comment>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#familyName"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#Organisation">
+    <rdfs:comment xml:lang="en">Represents a group of people, with the same purpose, organized together into a community or other social, commercial or political structure that participate in CORDIS projects.</rdfs:comment>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#legalName"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:minCardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasSite"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:FunctionalProperty rdf:about="http://data.europa.eu/s66#identifier"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:maxCardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#url"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <skos:broadMatch rdf:resource="https://w3id.org/dingo#Organisation"/>
+    <skos:broadMatch rdf:resource="http://www.w3.org/ns/org#Organization"/>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#vatNumber"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Organisation</rdfs:label>
+    <owl:disjointWith rdf:resource="http://data.europa.eu/s66#Person"/>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:FunctionalProperty rdf:about="http://data.europa.eu/s66#rcn"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:allValuesFrom>
+          <owl:Class rdf:about="http://data.europa.eu/s66#OrganisationRole"/>
+        </owl:allValuesFrom>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasRole"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#FundingAgency">
+    <rdfs:subClassOf rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <rdfs:label xml:lang="en">Funding Agency</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="https://w3id.org/dingo#FundingAgency"/>
+    <rdfs:comment xml:lang="en">An organisation that materially administrates funding schemes and disburses related grants. In the context of CORDIS, it represents the various European agencies responsible for funding research projects (e.g. ERC, EASME, REA, etc.).</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://www.w3.org/2004/02/skos/core#Concept"/>
+  <owl:Class rdf:about="http://data.europa.eu/s66#ResearchOrganisation">
+    <rdfs:subClassOf rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <rdfs:label xml:lang="en">Research Organisation</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="https://w3id.org/dingo#ResearchPerformingOrganisation"/>
+    <rdfs:comment xml:lang="en">Organisations devoted to research activities.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#ProjectPublication">
+    <rdfs:comment xml:lang="en">A scientific publication (e.g., journal article, conference paper, thesis dissertation, book, etc.) that resulted from the project activities.</rdfs:comment>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:maxCardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#publishedPages"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#journalTitle"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:subClassOf>
+      <owl:Class rdf:about="http://data.europa.eu/s66#Result"/>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Project Publication</rdfs:label>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#publishedYear"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#author"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <skos:broadMatch rdf:resource="http://purl.org/spar/fabio/Expression"/>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#publisher"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#journalNumber"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#OrganisationRole">
+    <owl:disjointWith>
+      <owl:Class rdf:about="http://data.europa.eu/s66#PersonRole"/>
+    </owl:disjointWith>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isRoleOf"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:allValuesFrom rdf:resource="http://data.europa.eu/s66#Organisation"/>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isRoleOf"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="http://data.europa.eu/s66#Role"/>
+    <rdfs:label xml:lang="en">Organisation Role</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="https://w3id.org/dingo#OrganisationRole"/>
+    <rdfs:comment xml:lang="en">Function assumed by or ascribed to an organisation that takes part in a particular project. In CORDIs, it represents roles such as coordinator, partner, consortium member, etc.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#JournalPaper">
+    <rdfs:subClassOf rdf:resource="http://data.europa.eu/s66#ProjectPublication"/>
+    <rdfs:label xml:lang="en">Journal Paper</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="http://purl.org/spar/fabio/JournalArticle"/>
+    <rdfs:comment xml:lang="en">An article, typically the realization of a research paper reporting original research findings, published in a journal issue.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#NonPeerReviewedPublication">
+    <rdfs:subClassOf rdf:resource="http://data.europa.eu/s66#ProjectPublication"/>
+    <rdfs:label xml:lang="en">Non Peer-Reviewed Publication</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:comment xml:lang="en">A work that hasn't undergone peer reviewing prior to its publication.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#Coordinates">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#longitude"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#latitude"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Coordinates</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:closeMatch rdf:resource="http://schema.org/GeoCoordinates"/>
+    <skos:broadMatch rdf:resource="http://www.w3.org/ns/locn#Geometry"/>
+    <rdfs:comment xml:lang="en">The geo coordinates for a location of entities that participate in or form part of research projects.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#TitleAcronym">
+    <rdfs:subClassOf>
+      <owl:Class rdf:about="http://data.europa.eu/s66#Acronym"/>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Title Acronym</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:comment xml:lang="en">An acronym explicitly defined as the title or name of another entity (e.g. Project, Organisation, Funding Scheme, etc.).</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#PersonRole">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:maxCardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isEmployedBy"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isRoleOf"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:allValuesFrom rdf:resource="http://data.europa.eu/s66#Person"/>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isRoleOf"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="http://data.europa.eu/s66#Role"/>
+    <rdfs:label xml:lang="en">Person Role</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="https://w3id.org/dingo#PersonRole"/>
+    <rdfs:comment xml:lang="en">Function assumed by or ascribed to a person that takes part in a particular project. In CORDIS, it represents roles such as contact person, PI, etc.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#MonetaryAmount">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#value"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:maxCardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#isNet"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Monetary Amount</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="http://schema.org/MonetaryAmount"/>
+    <rdfs:comment xml:lang="en">A monetary value or range. This type can be used to describe an amount of money such as $50 USD, or a range as in describing a bank account being suitable for a balance between £1,000 and £1,000,000 GBP, or the value of a salary, etc.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#IPR">
+    <skos:narrowMatch rdf:resource="http://data.epo.org/linked-data/def/patent/Record"/>
+    <rdfs:subClassOf>
+      <owl:Class rdf:about="http://data.europa.eu/s66#Result"/>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Intellectual Property Right</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:comment xml:lang="en">The intellectual property rights for patents, trademarks, utility models, models designs, and others</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#ForProfitOrganisation">
+    <rdfs:subClassOf rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <rdfs:label xml:lang="en">For Profit Organisation</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="https://w3id.org/dingo#ForProfitOrganisation"/>
+    <rdfs:comment xml:lang="en">A for profit entity</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#PostalAddress">
+    <skos:broadMatch rdf:resource="http://schema.org/PostalAddress"/>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#addressLocality"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#postalCode"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Postal Address</rdfs:label>
+    <skos:broadMatch rdf:resource="http://www.w3.org/ns/locn#Address"/>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#fullAddress"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#addressCountry"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#streetAddress"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:comment xml:lang="en">The postal address of entities that participate in or form part of research projects.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#GrantPayment">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasPaymentAmount"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Grant Payment</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="https://w3id.org/dingo#GrantPayment"/>
+    <rdfs:comment xml:lang="en">A single payment to a recipient or beneficiary of a Grant within a research project.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#Acronym">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#shortForm"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#definition"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Acronym</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:comment xml:lang="en">An abbreviation formed from the initial letters of other words and pronounced as a word. It can refer to any type of entities in the CORDIS conceptual framework, and may be stated explicitly or extracted automatically from text.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#Grant">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#startDate"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <skos:broadMatch rdf:resource="https://w3id.org/dingo#Grant"/>
+    <rdfs:comment xml:lang="en">A disbursed fund paid to a recipient or beneficiary within the context of a funded research project. In the context of CORDIS, it represents a grant of a specific EU programme (e.g. an H2020 grant).</rdfs:comment>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#duration"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:minCardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasBeneficiary"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:minCardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasPayment"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:minCardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasFundingScheme"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:minCardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#funds"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasFundingAmount"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#endDate"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isDisbursedBy"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Grant</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#Result">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#title"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#language"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:maxCardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#url"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Result</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:comment xml:lang="en">Any tangible or intangible output of the project (such as data, knowledge and information, whatever their form or nature, whether or not they can be protected), which are generated in the project.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#Book">
+    <rdfs:subClassOf rdf:resource="http://data.europa.eu/s66#ProjectPublication"/>
+    <rdfs:label xml:lang="en">Book</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="http://purl.org/spar/fabio/Book"/>
+    <rdfs:comment xml:lang="en">A non-serial document that is complete in one volume or a designated finite number of volumes. A book published by a publisher is usually identified by an International Standard Book Number (ISBN), and may be manifested as a physical printed publication on paper bound in a hard or soft cover, or in electronic format as an 'e-book'.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#Site">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:maxCardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasCoordinates"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="http://www.w3.org/ns/org#Site"/>
+    <rdfs:comment xml:lang="en">The physical extension of entities that participate in or form part of research projects.</rdfs:comment>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasAddress"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#name"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Site</rdfs:label>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isSiteOf"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:minCardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasGeographicalLocation"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#PublicBody">
+    <rdfs:subClassOf rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <rdfs:label xml:lang="en">Public Body</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:closeMatch rdf:resource="https://w3id.org/dingo#GovernamentalOrganisation"/>
+    <skos:closeMatch rdf:resource="http://purl.org/cerif/frapo/NotForProfitOrganization"/>
+    <rdfs:comment xml:lang="en">Organisation or agency depending on a government, State or other supranational organisation and mainly operated by the government.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#DetectedAcronym">
+    <owl:disjointWith rdf:resource="http://data.europa.eu/s66#TitleAcronym"/>
+    <rdfs:subClassOf rdf:resource="http://data.europa.eu/s66#Acronym"/>
+    <rdfs:label xml:lang="en">Detected Acronym</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:comment xml:lang="en">Any acronym that has been detected, automatically or manually, from the description of an entity or from any other form of natural language text.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#OrganisationUnit">
+    <rdfs:label xml:lang="en">Organisation Unit</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <skos:broadMatch rdf:resource="http://www.w3.org/ns/org#OrganizationalUnit"/>
+    <rdfs:comment xml:lang="en">A department or unit which is part of some larger Organization and only has full recognition within the context of that Organization. In CORDIS, it represents for instance the different departments of a university that participate in a particular project.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://data.europa.eu/s66#Project">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:maxCardinality>
+        <owl:onProperty>
+          <owl:FunctionalProperty rdf:about="http://data.europa.eu/s66#doi"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#startDate"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:maxCardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#url"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:FunctionalProperty rdf:about="http://data.europa.eu/s66#identifier"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#abstract"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:minCardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isFundedBy"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:minCardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasInvolvedParty"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#endDate"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#signatureDate"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:FunctionalProperty rdf:about="http://data.europa.eu/s66#rcn"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#duration"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#projectStatus"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#title"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <skos:broadMatch rdf:resource="https://w3id.org/dingo#Project"/>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer"
+        >1</owl:cardinality>
+        <owl:onProperty>
+          <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasTotalCost"/>
+        </owl:onProperty>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:label xml:lang="en">Project</rdfs:label>
+    <rdfs:comment xml:lang="en">A planned research work that has one or more objectives (divided or not into tasks) and is conducted by one or more organisations. In CORDIS, it represents a project funded by an EU programme.</rdfs:comment>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasResult">
+    <rdfs:label xml:lang="en">has result</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Result"/>
+    <rdfs:domain>
+      <owl:Class>
+        <owl:unionOf rdf:parseType="Collection">
+          <owl:Class rdf:about="http://data.europa.eu/s66#Project"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isResultOf"/>
+    </owl:inverseOf>
+    <rdfs:comment xml:lang="en">Relates the project with its result(s).</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasPreviousFundingScheme">
+    <rdfs:label xml:lang="en">has previous funding scheme</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:comment xml:lang="en">Relates a funding scheme with the previous funding scheme.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isResultOf">
+    <rdfs:label xml:lang="en">is result of</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range>
+      <owl:Class>
+        <owl:unionOf rdf:parseType="Collection">
+          <owl:Class rdf:about="http://data.europa.eu/s66#Project"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Result"/>
+    <rdfs:comment xml:lang="en">Relates the results with the Project(s) involved.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasNextFundingScheme">
+    <rdfs:label xml:lang="en">has next funding scheme</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:comment xml:lang="en">Relates a funding scheme with the next funding scheme.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasSubScheme">
+    <rdfs:label xml:lang="en">has subscheme</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isSubSchemeOf"/>
+    </owl:inverseOf>
+    <rdfs:comment xml:lang="en">Relates the funding scheme to its sub-schemes.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasRecipient">
+    <rdfs:label xml:lang="en">has recipient</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Role"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#GrantPayment"/>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isRecipientOf"/>
+    </owl:inverseOf>
+    <rdfs:comment xml:lang="en">Relates the grant payment to the organisation or person role(s) which have received the grant payment. Inverse property of isRecipientOf.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasAcronym">
+    <rdfs:label xml:lang="en">has acronym</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Acronym"/>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isAcronymOf"/>
+    </owl:inverseOf>
+    <rdfs:comment xml:lang="en">Relates an entity (e.g. project, grant, etc.) with its acronym(s). This includes acronyms representing the entity’s title as well as any additional acronyms extracted from other attributes of the entity.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasNUTSCode">
+    <rdfs:label xml:lang="en">has NUTS code</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#AdministrativeArea"/>
+    <rdfs:comment xml:lang="en">A value representing the NUTS code of the place or address.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasUnit">
+    <rdfs:label xml:lang="en">has unit</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#OrganisationUnit"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isUnitOf"/>
+    </owl:inverseOf>
+    <rdfs:comment xml:lang="en">Relates the organisation with a unit or department that forms part of the organisation.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasFundingSchemeCall">
+    <rdfs:subPropertyOf>
+      <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasFundingScheme"/>
+    </rdfs:subPropertyOf>
+    <rdfs:label xml:lang="en">has funding scheme call</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Grant"/>
+    <rdfs:comment xml:lang="en">Indicates the Call under which a project has been funded.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isDisbursedBy">
+    <rdfs:label xml:lang="en">is disbursed by</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#FundingAgency"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Grant"/>
+    <rdfs:comment xml:lang="en">Relates the grant to the funding agency that disburses the grant.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isSubOrganisationOf">
+    <rdfs:label xml:lang="en">is sub-organisation of</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <rdfs:comment xml:lang="en">Relates the organisation with another organisation of which it is a sub-part.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasNUTS0code">
+    <rdfs:subPropertyOf rdf:resource="http://data.europa.eu/s66#hasNUTSCode"/>
+    <rdfs:label xml:lang="en">has NUTS 0 code</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#AdministrativeArea"/>
+    <rdfs:comment xml:lang="en">A value representing the NUTS-0 code of the place or address.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasBeneficiary">
+    <rdfs:label xml:lang="en">has beneficiary</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Role"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Grant"/>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isBeneficiaryOf"/>
+    </owl:inverseOf>
+    <rdfs:comment xml:lang="en">Relates the grant to the organisation or person role(s) that are a beneficiary of the grant. </rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasTotalCost">
+    <rdfs:label xml:lang="en">has total cost</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#MonetaryAmount"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Project"/>
+    <rdfs:comment xml:lang="en">Relates the project with the amount of money expected, required, or given in payment for the project.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isFundedBy">
+    <rdfs:label xml:lang="en">is funded by</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Grant"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Project"/>
+    <rdfs:comment xml:lang="en">Relates the project with the grant(s) that completely or partially fund the project.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasPaymentAmount">
+    <rdfs:label xml:lang="en">has payment amount</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#MonetaryAmount"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#GrantPayment"/>
+    <rdfs:comment xml:lang="en">Relates the payment to the amount of money that was given to the beneficiary of the payment.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isImplementedBy">
+    <rdfs:label xml:lang="en">is implemented by</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#FundingAgency"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:comment xml:lang="en">Relates the funding scheme with the funding agency that implements and administers the scheme.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isEmployedBy">
+    <rdfs:label xml:lang="en">is employed by</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#PersonRole"/>
+    <rdfs:comment xml:lang="en">Relates the person role to the organisation in which the person holding the role is employed during the project.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasEuroSciVocClassification">
+    <rdfs:label xml:lang="en">has EuroSciVoc classification</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Project"/>
+    <rdfs:comment xml:lang="en">One or more values from the EuroSciVoc taxonomy that represent the main fields of science of the project.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasEUCountryCode">
+    <rdfs:label xml:lang="en">has EU country code</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Country"/>
+    <rdfs:comment xml:lang="en">The country code of the location or address according to the EU country codes.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasFundingSchemeTopic">
+    <rdfs:subPropertyOf>
+      <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasFundingScheme"/>
+    </rdfs:subPropertyOf>
+    <rdfs:label xml:lang="en">has funding scheme topic</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Grant"/>
+    <rdfs:comment xml:lang="en">Indicates the Topic under which a project has been funded.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#registers">
+    <rdfs:label xml:lang="en">registers</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#IPR"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <owl:inverseOf rdf:resource="http://data.europa.eu/s66#registers"/>
+    <rdfs:comment xml:lang="en">Indicates the connection between an organisation and the IPR that it owns.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasAssociatedFundingScheme">
+    <rdfs:label xml:lang="en">has associated funding scheme</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:comment xml:lang="en">Relates an entity other than funding scheme (e.g., result, etc.) with associated funding schemes.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasNUTS3code">
+    <rdfs:subPropertyOf rdf:resource="http://data.europa.eu/s66#hasNUTSCode"/>
+    <rdfs:label xml:lang="en">has NUTS 3 code</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#AdministrativeArea"/>
+    <rdfs:comment xml:lang="en">A value representing the NUTS-3 code of the place or address.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasFundingSchemeProgramme">
+    <rdfs:subPropertyOf>
+      <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasFundingScheme"/>
+    </rdfs:subPropertyOf>
+    <rdfs:label xml:lang="en">has funding scheme programme</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Grant"/>
+    <rdfs:comment xml:lang="en">Indicates the legal basis under which a project has been funded.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isRecipientOf">
+    <rdfs:label xml:lang="en">is recipient of</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#GrantPayment"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Role"/>
+    <rdfs:comment xml:lang="en">Relates the organisation or person role with the grant payment(s) which they have received. Inverse property of hasRecipient.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasFundingScheme">
+    <rdfs:label xml:lang="en">has funding scheme</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Grant"/>
+    <owl:inverseOf>
+      <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasGrant"/>
+    </owl:inverseOf>
+    <rdfs:comment xml:lang="en">Relates the grant to the funding scheme of which the grant forms a part.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasGeographicalLocation">
+    <rdfs:label xml:lang="en">has geographical location</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#AdministrativeArea"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Site"/>
+    <rdfs:comment xml:lang="en">The basic containment relation between a place and one that contains it</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isSiteOf">
+    <rdfs:label xml:lang="en">is site of</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Site"/>
+    <rdfs:comment xml:lang="en">Indicates an entity which has presence at the given site</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasCoordinates">
+    <rdfs:label xml:lang="en">has coordinates</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Coordinates"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Site"/>
+    <rdfs:comment xml:lang="en">The geo-coordinates of a place</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasAddress">
+    <rdfs:label xml:lang="en">has address</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#PostalAddress"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Site"/>
+    <rdfs:comment xml:lang="en">Relates a physical location to its registered address.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasNUTS2code">
+    <rdfs:subPropertyOf rdf:resource="http://data.europa.eu/s66#hasNUTSCode"/>
+    <rdfs:label xml:lang="en">has NUTS 2 code</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#AdministrativeArea"/>
+    <rdfs:comment xml:lang="en">A value representing the NUTS-2 code of the place or address.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isRoleOf">
+    <rdfs:label xml:lang="en">is role of</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range>
+      <owl:Class>
+        <owl:unionOf rdf:parseType="Collection">
+          <owl:Class rdf:about="http://data.europa.eu/s66#Organisation"/>
+          <owl:Class rdf:about="http://data.europa.eu/s66#Person"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Role"/>
+    <rdfs:comment xml:lang="en">Relates the person/organisation role to the person/organisation which assumes the role.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasFundingSchemeCategory">
+    <rdfs:label xml:lang="en">has funding scheme category</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:comment xml:lang="en">A list of terms specifying the different categories / types of funding schemes.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#refersTo">
+    <rdfs:label xml:lang="en">refers to</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Acronym"/>
+    <rdfs:comment xml:lang="en">The entity to which this acronym refers. This can either be an entity inside of the knowledge graph or an external entity of any type.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isAcronymOf">
+    <rdfs:label xml:lang="en">is acronym of</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Acronym"/>
+    <rdfs:comment xml:lang="en">Relates the acronym to the entity or entities to which it belongs.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasNUTS1code">
+    <rdfs:subPropertyOf rdf:resource="http://data.europa.eu/s66#hasNUTSCode"/>
+    <rdfs:label xml:lang="en">has NUTS 1 code</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#AdministrativeArea"/>
+    <rdfs:comment xml:lang="en">A value representing the NUTS-1 code of the place or address.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#implements">
+    <rdfs:label xml:lang="en">implements</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#FundingAgency"/>
+    <owl:inverseOf rdf:resource="http://data.europa.eu/s66#isImplementedBy"/>
+    <rdfs:comment xml:lang="en">Relates a funding agency to the funding schemes that it implements and administers.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasSite">
+    <rdfs:label xml:lang="en">has site</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Site"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <rdfs:comment xml:lang="en">relates an organisation to its physical site</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#employs">
+    <rdfs:label xml:lang="en">employs</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#PersonRole"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <owl:inverseOf rdf:resource="http://data.europa.eu/s66#isEmployedBy"/>
+    <rdfs:comment xml:lang="en">Relates the organisation to the role representing a person that the organisation employs during a project in which both participate. </rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isPaymentOf">
+    <rdfs:label xml:lang="en">is payment of</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Grant"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#GrantPayment"/>
+    <rdfs:comment xml:lang="en">Relates a payment to the grant of which it is a part.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isRegisteredBy">
+    <rdfs:label xml:lang="en">is registered by</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#IPR"/>
+    <owl:inverseOf rdf:resource="http://data.europa.eu/s66#registers"/>
+    <rdfs:comment xml:lang="en">Indicates the connection between an IPR with the organisation that it belongs to.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isBeneficiaryOf">
+    <rdfs:label xml:lang="en">is beneficiary of</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Grant"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Role"/>
+    <rdfs:comment xml:lang="en">Relates the role to the grant(s) of which the role is a beneficiary.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasContactDetails">
+    <rdfs:label xml:lang="en">has contact details</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#ContactPoint"/>
+    <rdfs:comment xml:lang="en">Relates the role to the contact details of the entity taking the role (person or organisation) which are valid during the project of which the role forms a part.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isUnitOf">
+    <rdfs:label xml:lang="en">is unit of</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#OrganisationUnit"/>
+    <rdfs:comment xml:lang="en">Relates the unit to the organisation of which the unit forms a part. </rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasResultType">
+    <rdfs:label xml:lang="en">has result type</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Result"/>
+    <rdfs:comment xml:lang="en">A list of terms specifying the types of results that can have a project.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isSubSchemeOf">
+    <rdfs:label xml:lang="en">is subscheme of</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:comment xml:lang="en">Relates the funding scheme to its parent scheme of which this funding scheme forms a part. </rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasSubOrganisation">
+    <rdfs:label xml:lang="en">has sub-organisation</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <owl:inverseOf rdf:resource="http://data.europa.eu/s66#isSubOrganisationOf"/>
+    <rdfs:comment xml:lang="en">Relates the organisation with another organisation which is a sub-part or child of it.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#isInvolvedIn">
+    <rdfs:label xml:lang="en">is involved in</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Project"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Role"/>
+    <rdfs:comment xml:lang="en">Relates the role to the Project in which it is involved.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasInvolvedParty">
+    <rdfs:label xml:lang="en">has involved party</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Role"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Project"/>
+    <owl:inverseOf rdf:resource="http://data.europa.eu/s66#isInvolvedIn"/>
+    <rdfs:comment xml:lang="en">Relates the Project to the roles that are involved in the project.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasISOCountryCode">
+    <rdfs:label xml:lang="en">has ISO country code</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Country"/>
+    <rdfs:comment xml:lang="en">The 2-digit ISO country code.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasPayment">
+    <rdfs:label xml:lang="en">has payment</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#GrantPayment"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Grant"/>
+    <owl:inverseOf rdf:resource="http://data.europa.eu/s66#isPaymentOf"/>
+    <rdfs:comment xml:lang="en">Relates the grant to its payment(s).</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasIPRType">
+    <rdfs:label xml:lang="en">has IPR type</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#IPR"/>
+    <rdfs:comment xml:lang="en">Relates the IPR instance with its type</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasGrant">
+    <rdfs:label xml:lang="en">has grant</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Grant"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:comment xml:lang="en">Relates a funding scheme with the grants that form part of it. </rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasFundingSchemeType">
+    <rdfs:subPropertyOf rdf:resource="http://data.europa.eu/s66#hasFundingScheme"/>
+    <rdfs:label xml:lang="en">has funding scheme type</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Grant"/>
+    <rdfs:comment xml:lang="en">Indicates the type of action under which a project has been funded.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#disburses">
+    <rdfs:label xml:lang="en">disburses</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Grant"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#FundingAgency"/>
+    <owl:inverseOf rdf:resource="http://data.europa.eu/s66#isDisbursedBy"/>
+    <rdfs:comment xml:lang="en">Relates the funding agency to the grant(s) that it disburses.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#funds">
+    <rdfs:label xml:lang="en">funds</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Project"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Grant"/>
+    <owl:inverseOf rdf:resource="http://data.europa.eu/s66#isFundedBy"/>
+    <rdfs:comment xml:lang="en">Relates the grant with the project(s) that are completely or partially funded by it.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasRole">
+    <rdfs:label xml:lang="en">has role</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Role"/>
+    <rdfs:domain>
+      <owl:Class>
+        <owl:unionOf rdf:parseType="Collection">
+          <owl:Class rdf:about="http://data.europa.eu/s66#Organisation"/>
+          <owl:Class rdf:about="http://data.europa.eu/s66#Person"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <owl:inverseOf rdf:resource="http://data.europa.eu/s66#isRoleOf"/>
+    <rdfs:comment xml:lang="en">Relates the person/organisation to the roles that the person/organisation takes.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://data.europa.eu/s66#hasFundingAmount">
+    <rdfs:label xml:lang="en">has funding amount</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#MonetaryAmount"/>
+    <rdfs:domain>
+      <owl:Class>
+        <owl:unionOf rdf:parseType="Collection">
+          <owl:Class rdf:about="http://data.europa.eu/s66#FundingScheme"/>
+          <owl:Class rdf:about="http://data.europa.eu/s66#Grant"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <rdfs:comment xml:lang="en">Relates the grant or funding scheme to the amount of money available for funding.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#projectStatus">
+    <rdfs:label xml:lang="en">project status</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range>
+      <rdfs:Datatype>
+        <owl:oneOf rdf:parseType="Resource">
+          <rdf:rest rdf:parseType="Resource">
+            <rdf:rest rdf:parseType="Resource">
+              <rdf:rest rdf:parseType="Resource">
+                <rdf:rest rdf:parseType="Resource">
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                  <rdf:first>TERMINATED</rdf:first>
+                </rdf:rest>
+                <rdf:first>SIGNED</rdf:first>
+              </rdf:rest>
+              <rdf:first>ONGOING</rdf:first>
+            </rdf:rest>
+            <rdf:first>CLOSED</rdf:first>
+          </rdf:rest>
+          <rdf:first>CANCEL</rdf:first>
+        </owl:oneOf>
+      </rdfs:Datatype>
+    </rdfs:range>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Project"/>
+    <rdfs:comment xml:lang="en">The current status (signed, ongoing, terminated, etc.) of the project.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#workPerformed">
+    <rdfs:label xml:lang="en">work performed</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#ProjectReportSummary"/>
+    <rdfs:comment xml:lang="en">A summary of the work carried out during the development of the project.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#iprDate">
+    <rdfs:label xml:lang="en">ipr date</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#IPR"/>
+    <rdfs:comment xml:lang="en">This property represents the date when the IPR was established.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#description">
+    <rdfs:label xml:lang="en">description</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">A brief summary of the entity (project, etc.).</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#legalName">
+    <rdfs:label xml:lang="en">legal name</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <rdfs:comment xml:lang="en">The official name of the organization, e.g. the registered company name.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#endDate">
+    <rdfs:subPropertyOf>
+      <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#date"/>
+    </rdfs:subPropertyOf>
+    <rdfs:label xml:lang="en">end date</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:comment xml:lang="en">The date on which an entity (e.g. project, grant, etc.) is finalized or ceases to exist.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#iprPrefix">
+    <rdfs:label xml:lang="en">ipr prefix</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#IPR"/>
+    <rdfs:comment xml:lang="en">The IPR Type value which is another prefix used in the identifier of the current IPR</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#familyName">
+    <rdfs:label xml:lang="en">family name</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Person"/>
+    <rdfs:comment xml:lang="en">The family name (last name) of the person.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#postOfficeBoxNumber">
+    <rdfs:label xml:lang="en">post office box number</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#PostalAddress"/>
+    <rdfs:comment xml:lang="en">The post office box number for PO box addresses.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#definition">
+    <rdfs:label xml:lang="en">definition</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Acronym"/>
+    <rdfs:comment xml:lang="en">The definition of the acronym.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#keyword">
+    <rdfs:label xml:lang="en">keyword</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Word or words that represent the main idea of a referred entity (e.g., project. project result, etc.)</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#latitude">
+    <rdfs:label xml:lang="en">latitude</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Coordinates"/>
+    <rdfs:comment xml:lang="en">The latitude of a location. For example 37.42242 (WGS 84).</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#streetAddress">
+    <rdfs:label xml:lang="en">street address</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#PostalAddress"/>
+    <rdfs:comment xml:lang="en">The street name and number of the place or address.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#name">
+    <rdfs:label xml:lang="en">name</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">The name of an entity</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#iprAwarded">
+    <rdfs:label xml:lang="en">ipr awarded</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#IPR"/>
+    <rdfs:comment xml:lang="en">The IPR Awarded which is a prefix used in the identifier of the current IPR</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#givenName">
+    <rdfs:label xml:lang="en">given name</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Person"/>
+    <rdfs:comment xml:lang="en">The given name (first name) of the person.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#longitude">
+    <rdfs:label xml:lang="en">longitude</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Coordinates"/>
+    <rdfs:comment xml:lang="en">The longitude of a location. For example -122.08585 (WGS 84).</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#iprNumber">
+    <rdfs:label xml:lang="en">ipr number</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#IPR"/>
+    <rdfs:comment xml:lang="en">The IPR Number which is a number used in the identifier of the current IPR</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#addressLocality">
+    <rdfs:label xml:lang="en">address locality</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#PostalAddress"/>
+    <rdfs:comment xml:lang="en">The locality, town or city of the place or address.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#email">
+    <rdfs:label xml:lang="en">email</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#ContactPoint"/>
+    <rdfs:comment xml:lang="en">Email address.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#order">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#OrganisationRole"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#isNet">
+    <rdfs:label xml:lang="en">is net</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#MonetaryAmount"/>
+    <rdfs:comment xml:lang="en">Represents whether the monetary amount has deducted taxes or not. </rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#publisher">
+    <rdfs:label xml:lang="en">publisher</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#ProjectPublication"/>
+    <rdfs:comment xml:lang="en">Represents the publishing body of a published result.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#iprIdentifier">
+    <rdfs:label xml:lang="en">ipr identifier</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#IPR"/>
+    <rdfs:comment xml:lang="en">The identifier of an ipr instance</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#additionalName">
+    <rdfs:label xml:lang="en">additional name</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Person"/>
+    <rdfs:comment xml:lang="en">An additional name for a Person, can be used for a middle name.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#journalTitle">
+    <rdfs:label xml:lang="en">journal title</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#ProjectPublication"/>
+    <rdfs:comment xml:lang="en">The title of the journal of a published result.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#title">
+    <rdfs:label xml:lang="en">title</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">The entity’s (e.g. project, work package, etc.) official name or title.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#periodTo">
+    <rdfs:label xml:lang="en">period to</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#ProjectReportSummary"/>
+    <rdfs:comment xml:lang="en">The date that the reporting period ended.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#publishedPages">
+    <rdfs:label xml:lang="en">published pages</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#ProjectPublication"/>
+    <rdfs:comment xml:lang="en">The pages of a published result.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#journalNumber">
+    <rdfs:label xml:lang="en">journal number</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#ProjectPublication"/>
+    <rdfs:comment xml:lang="en">The journal number of a published result.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#roleLabel">
+    <rdfs:label xml:lang="en">role label</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range>
+      <rdfs:Datatype>
+        <owl:oneOf rdf:parseType="Resource">
+          <rdf:rest rdf:parseType="Resource">
+            <rdf:rest rdf:parseType="Resource">
+              <rdf:rest rdf:parseType="Resource">
+                <rdf:rest rdf:parseType="Resource">
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                  <rdf:first>third party</rdf:first>
+                </rdf:rest>
+                <rdf:first>partner</rdf:first>
+              </rdf:rest>
+              <rdf:first>participant</rdf:first>
+            </rdf:rest>
+            <rdf:first>international partner</rdf:first>
+          </rdf:rest>
+          <rdf:first>coordinator</rdf:first>
+        </owl:oneOf>
+      </rdfs:Datatype>
+    </rdfs:range>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#OrganisationRole"/>
+    <rdfs:comment xml:lang="en">Title for capturing the role of an organisation.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#language">
+    <rdfs:label xml:lang="en">language</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">The language used in a project result.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#date">
+    <rdfs:label xml:lang="en">date</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:comment xml:lang="en">The date in which the grant payment took place.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#abstract">
+    <rdfs:label xml:lang="en">abstract</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">The general summary and ideas of a CORDIS entity, e.g., project, result.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#duration">
+    <rdfs:label xml:lang="en">duration</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+    <rdfs:comment xml:lang="en">The period of time an entity (e.g. project, grant, etc.) has taken, represented as number of months.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#terminationDate">
+    <rdfs:subPropertyOf rdf:resource="http://data.europa.eu/s66#date"/>
+    <rdfs:label xml:lang="en">termination date</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:comment xml:lang="en">The termination date of a project.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#faxNumber">
+    <rdfs:label xml:lang="en">fax number</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#ContactPoint"/>
+    <rdfs:comment xml:lang="en">The fax number.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#finalResults">
+    <rdfs:label xml:lang="en">final results</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#ProjectReportSummary"/>
+    <rdfs:comment xml:lang="en">A brief description of the project findings.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#url">
+    <rdfs:label xml:lang="en">URL</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    <rdfs:comment xml:lang="en">A URL that links internet resources related to a CORDIS entity.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#startDate">
+    <rdfs:subPropertyOf rdf:resource="http://data.europa.eu/s66#date"/>
+    <rdfs:label xml:lang="en">start date</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:comment xml:lang="en">The time an entity (e.g. project, grant, etc.) is initialized or starts to take effect.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#vatNumber">
+    <rdfs:label xml:lang="en">VAT number</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Organisation"/>
+    <rdfs:comment xml:lang="en">The unique number that identifies a taxable organisation or non-taxable legal entity that is registered for VAT.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#honorificTitle">
+    <rdfs:label xml:lang="en">honorific title</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Person"/>
+    <rdfs:comment xml:lang="en">An honorific prefix preceding a Person's name such as Dr, Mrs, Mr.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#postalCode">
+    <rdfs:label xml:lang="en">postal code</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#PostalAddress"/>
+    <rdfs:comment xml:lang="en">The postal code of the place or address.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#value">
+    <rdfs:label xml:lang="en">value</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:comment xml:lang="en">The value of amount being expressed.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#shortForm">
+    <rdfs:label xml:lang="en">short form</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Acronym"/>
+    <rdfs:comment xml:lang="en">The value of the acronym.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#signatureDate">
+    <rdfs:subPropertyOf rdf:resource="http://data.europa.eu/s66#date"/>
+    <rdfs:label xml:lang="en">signature date</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Project"/>
+    <rdfs:comment xml:lang="en">The day a grant agreement has been signed.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#periodFrom">
+    <rdfs:label xml:lang="en">period from</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#ProjectReportSummary"/>
+    <rdfs:comment xml:lang="en">The date that the reporting period started.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#publishedYear">
+    <rdfs:label xml:lang="en">published year</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#ProjectPublication"/>
+    <rdfs:comment xml:lang="en">The year of publication.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#fullAddress">
+    <rdfs:label xml:lang="en">full address</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#PostalAddress"/>
+    <rdfs:comment xml:lang="en">The full address of a physical location of an entity.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#addressCountry">
+    <rdfs:label xml:lang="en">address country</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#PostalAddress"/>
+    <rdfs:comment xml:lang="en">The country of the place or address. You can also provide the two-letter ISO 3166-1 alpha-2 country code.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#currency">
+    <rdfs:label xml:lang="en">currency</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#MonetaryAmount"/>
+    <rdfs:comment xml:lang="en">The currency in which the monetary amount is expressed.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#author">
+    <rdfs:label xml:lang="en">author</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">The list of authors.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#periodNumber">
+    <rdfs:label xml:lang="en">period number</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#ProjectReportSummary"/>
+    <rdfs:comment xml:lang="en">The number of the reporting period.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://data.europa.eu/s66#telephone">
+    <rdfs:label xml:lang="en">telephone</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#ContactPoint"/>
+    <rdfs:comment xml:lang="en">The telephone number.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:SymmetricProperty rdf:about="http://data.europa.eu/s66#hasRelatedProject">
+    <rdfs:label xml:lang="en">has related project</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#Project"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#Project"/>
+    <rdfs:comment xml:lang="en">Represents a generic non parent-child relation between two CORDIS projects.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </owl:SymmetricProperty>
+  <owl:SymmetricProperty rdf:about="http://data.europa.eu/s66#hasRelatedScheme">
+    <rdfs:label xml:lang="en">has related scheme</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:comment xml:lang="en">Represents a generic non parent-child relation between two funding schemes.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </owl:SymmetricProperty>
+  <owl:FunctionalProperty rdf:about="http://data.europa.eu/s66#rcn">
+    <rdfs:label xml:lang="en">rcn</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+    <rdfs:comment xml:lang="en">Internal CORDIS identifier used for the identification of the domain entities (e.g., projects, project results, organisations, funding schemes, etc.). Stands for Resource Control Number.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </owl:FunctionalProperty>
+  <owl:FunctionalProperty rdf:about="http://data.europa.eu/s66#isbn">
+    <rdfs:label xml:lang="en">isbn</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#ProjectPublication"/>
+    <rdfs:comment xml:lang="en">The international standard book number of book publications.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </owl:FunctionalProperty>
+  <owl:FunctionalProperty rdf:about="http://data.europa.eu/s66#code">
+    <rdfs:label xml:lang="en">code</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#FundingScheme"/>
+    <rdfs:comment xml:lang="en">A CORDA code.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </owl:FunctionalProperty>
+  <owl:FunctionalProperty rdf:about="http://data.europa.eu/s66#issn">
+    <rdfs:label xml:lang="en">issn</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://data.europa.eu/s66#ProjectPublication"/>
+    <rdfs:comment xml:lang="en">The international standard serial number of journal publications.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </owl:FunctionalProperty>
+  <owl:FunctionalProperty rdf:about="http://data.europa.eu/s66#identifier">
+    <rdfs:label xml:lang="en">identifier</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">The internal CORDA identifier.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </owl:FunctionalProperty>
+  <owl:FunctionalProperty rdf:about="http://data.europa.eu/s66#doi">
+    <rdfs:label xml:lang="en">doi</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.europa.eu/s66#"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    <rdfs:comment xml:lang="en">The digital object identifier of a publication.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </owl:FunctionalProperty>
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#broadMatch"/>
+  <rdf:Description>
+    <dcat:downloadURL rdf:resource="http://data.europa.eu/s66#"/>
+    <dcat:accessURL rdf:resource="http://data.europa.eu/s66#"/>
+  </rdf:Description>
+  <owl:AnnotationProperty rdf:about="http://xmlns.com/foaf/0.1/mbox"/>
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#note"/>
+  <owl:AnnotationProperty rdf:about="http://purl.org/dc/elements/1.1/description"/>
+  <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix"/>
+  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/contributor"/>
+  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/modified"/>
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/dcat#downloadURL"/>
+  <rdf:Description>
+    <foaf:mbox>cordis@publications.europa.eu</foaf:mbox>
+  </rdf:Description>
+  <owl:AnnotationProperty rdf:about="http://purl.org/dc/elements/1.1/creator"/>
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#closeMatch"/>
+  <owl:AllDisjointClasses>
+    <owl:members rdf:parseType="Collection">
+      <owl:Class rdf:about="http://data.europa.eu/s66#ProjectDeliverable"/>
+      <owl:Class rdf:about="http://data.europa.eu/s66#ProjectPublication"/>
+      <owl:Class rdf:about="http://data.europa.eu/s66#ProjectReportSummary"/>
+    </owl:members>
+  </owl:AllDisjointClasses>
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/dcat#distribution"/>
+  <owl:AnnotationProperty rdf:about="http://purl.org/dc/elements/1.1/title"/>
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#definition"/>
+  <owl:AllDisjointClasses>
+    <owl:members rdf:parseType="Collection">
+      <owl:Class rdf:about="http://data.europa.eu/s66#ForProfitOrganisation"/>
+      <owl:Class rdf:about="http://data.europa.eu/s66#FundingAgency"/>
+      <owl:Class rdf:about="http://data.europa.eu/s66#HigherOrSecondaryEducation"/>
+      <owl:Class rdf:about="http://data.europa.eu/s66#PublicBody"/>
+      <owl:Class rdf:about="http://data.europa.eu/s66#ResearchOrganisation"/>
+      <owl:Class rdf:about="http://data.europa.eu/s66#SME"/>
+    </owl:members>
+  </owl:AllDisjointClasses>
+  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
+  <owl:AnnotationProperty rdf:about="http://purl.org/dc/elements/1.1/publisher"/>
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/dcat#accessURL"/>
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#exactMatch"/>
+  <owl:AllDisjointClasses>
+    <owl:members rdf:parseType="Collection">
+      <owl:Class rdf:about="http://data.europa.eu/s66#JournalPaper"/>
+      <owl:Class rdf:about="http://data.europa.eu/s66#ProceedingsPaper"/>
+    </owl:members>
+  </owl:AllDisjointClasses>
+</rdf:RDF>

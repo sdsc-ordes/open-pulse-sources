@@ -1,0 +1,201 @@
+@prefix openCitations: <https://openpulse.science/ontology/platforms/opencitations#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — OpenCitations Index API v2, Meta API v1 & OCDM Wire Schema
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, devoid of sh:minCount) so raw
+# upstream payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/opencitations#"}}
+# validate directly with zero key renaming.
+
+openCitations:CitationShape
+    a sh:NodeShape ;
+    sh:targetClass openCitations:Citation ;
+    sh:closed false ;
+    rdfs:label "OpenCitations Index Citation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim OpenCitations Index API v2 (/citations, /references, /citation) and CSV citation records, plus OCDM Citation triples."@en ;
+    sh:property [ sh:path openCitations:oci ; sh:name "oci" ; sh:datatype xsd:string ; sh:pattern "^(|[0-9]+-[0-9]+)$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:citing ; sh:name "citing" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:cited ; sh:name "cited" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openCitations:creation ;
+        sh:name "creation" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openCitations:timespan ; sh:name "timespan" ; sh:datatype xsd:string ; sh:pattern "^(|-?P.*)$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:journal_sc ; sh:name "journal_sc" ; sh:datatype xsd:string ; sh:in ( "yes" "no" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:author_sc ; sh:name "author_sc" ; sh:datatype xsd:string ; sh:in ( "yes" "no" ) ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openCitations:hasCitingEntity ;
+        sh:name "hasCitingEntity" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:BibliographicResourceShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openCitations:hasCitedEntity ;
+        sh:name "hasCitedEntity" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:BibliographicResourceShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openCitations:hasCitationCreationDate ;
+        sh:name "hasCitationCreationDate" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openCitations:hasCitationTimeSpan ;
+        sh:name "hasCitationTimeSpan" ;
+        sh:or (
+            [ sh:datatype xsd:duration ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+openCitations:BibliographicResourceShape
+    a sh:NodeShape ;
+    sh:targetClass openCitations:BibliographicResource ;
+    sh:closed false ;
+    rdfs:label "OpenCitations Meta BibliographicResource Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim OpenCitations Meta API v1 (/metadata) and CSV/Parquet records, plus OCDM BibliographicResource nodes."@en ;
+    sh:property [ sh:path openCitations:omid ; sh:name "omid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:author ; sh:name "author" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:editor ; sh:name "editor" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openCitations:pub_date ;
+        sh:name "pub_date" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openCitations:venue ; sh:name "venue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:volume ; sh:name "volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:issue ; sh:name "issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:page ; sh:name "page" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:pmid ; sh:name "pmid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:pmcid ; sh:name "pmcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:openalex ; sh:name "openalex" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path openCitations:isbn ; sh:name "isbn" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path openCitations:cites ;
+        sh:name "cites" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:BibliographicResourceShape
+    ] ;
+    sh:property [
+        sh:path openCitations:isDocumentContextFor ;
+        sh:name "isDocumentContextFor" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:AgentRoleShape
+    ] ;
+    sh:property [
+        sh:path openCitations:partOf ;
+        sh:name "partOf" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:BibliographicResourceShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path openCitations:embodiment ;
+        sh:name "embodiment" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:ResourceEmbodimentShape
+    ] ;
+    sh:property [
+        sh:path openCitations:hasIdentifier ;
+        sh:name "hasIdentifier" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:IdentifierShape
+    ] .
+
+openCitations:ResponsibleAgentShape
+    a sh:NodeShape ;
+    sh:targetClass openCitations:ResponsibleAgent ;
+    sh:closed false ;
+    rdfs:label "OpenCitations ResponsibleAgent Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OCDM ResponsibleAgent (omid:ra/...) nodes."@en ;
+    sh:property [ sh:path openCitations:omid ; sh:name "omid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:givenName ; sh:name "givenName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:familyName ; sh:name "familyName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openCitations:hasIdentifier ;
+        sh:name "hasIdentifier" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:IdentifierShape
+    ] .
+
+openCitations:AgentRoleShape
+    a sh:NodeShape ;
+    sh:targetClass openCitations:AgentRole ;
+    sh:closed false ;
+    rdfs:label "OpenCitations AgentRole Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OCDM/PRO AgentRole (omid:ar/...) role-in-time nodes."@en ;
+    sh:property [ sh:path openCitations:omid ; sh:name "omid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openCitations:isHeldBy ;
+        sh:name "isHeldBy" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:ResponsibleAgentShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openCitations:withRole ; sh:name "withRole" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path openCitations:hasNext ;
+        sh:name "hasNext" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node openCitations:AgentRoleShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path openCitations:agentOrder ; sh:name "agentOrder" ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxCount 1 ] .
+
+openCitations:ResourceEmbodimentShape
+    a sh:NodeShape ;
+    sh:targetClass openCitations:ResourceEmbodiment ;
+    sh:closed false ;
+    rdfs:label "OpenCitations ResourceEmbodiment Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OCDM ResourceEmbodiment (omid:re/...) manifestation nodes."@en ;
+    sh:property [ sh:path openCitations:omid ; sh:name "omid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:startingPage ; sh:name "startingPage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:endingPage ; sh:name "endingPage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:format ; sh:name "format" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:url ; sh:name "url" ; sh:datatype xsd:string ] .
+
+openCitations:IdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass openCitations:Identifier ;
+    sh:closed false ;
+    rdfs:label "OpenCitations Identifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating OCDM/SPAR DataCite Identifier (omid:id/...) nodes."@en ;
+    sh:property [ sh:path openCitations:omid ; sh:name "omid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:usesIdentifierScheme ; sh:name "usesIdentifierScheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path openCitations:hasLiteralValue ; sh:name "hasLiteralValue" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

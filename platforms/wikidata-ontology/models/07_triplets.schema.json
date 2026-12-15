@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data.graphplaza.com/wikidata-ontology/schemas/triplets.schema.json",
+  "title": "Wikidata truthy triplet row",
+  "description": "One row of the piebro/wikidata-extraction Parquet partitions: a truthy (wdt:) Wikidata statement. `object` holds an IRI or a literal lexical form; `language` is set for monolingual text.",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "type": "string",
+      "format": "uri"
+    },
+    "predicate": {
+      "type": "string",
+      "format": "uri"
+    },
+    "object": {
+      "type": "string",
+      "description": "IRI or literal lexical form"
+    },
+    "language": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "BCP-47 tag for monolingual text"
+    }
+  },
+  "required": [
+    "subject",
+    "predicate",
+    "object"
+  ]
+}

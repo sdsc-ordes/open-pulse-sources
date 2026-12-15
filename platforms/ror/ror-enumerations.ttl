@@ -1,0 +1,213 @@
+@prefix ror: <https://openpulse.science/ontology/platforms/ror#> .
+@prefix reteRor: <https://w3id.org/rete/ror#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — ROR REST API v2 Controlled Vocabularies
+# ---------------------------------------------------------
+
+# --- 1. Organization Types (9 closed ROR v2 values) ---
+
+ror:OrganizationTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ROR Organization Type Enumeration"@en ;
+    skos:definition "Wire values of ror:types on ROR Schema v2 Organization records."@en ;
+    skos:exactMatch pulse:OrganizationTypeEnumeration .
+
+ror:org_type_education a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "education"@en ;
+    skos:notation "education" ;
+    skos:definition "A university or similar institution involved in providing education and educating/employing researchers."@en ;
+    skos:exactMatch pulse:University, reteRor:Education .
+
+ror:org_type_funder a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "funder"@en ;
+    skos:notation "funder" ;
+    skos:definition "An organization that awards research grants and funding (introduced in ROR Schema v2)."@en ;
+    skos:exactMatch reteRor:Funder ;
+    skos:closeMatch pulse:OtherOrganizationType .
+
+ror:org_type_healthcare a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "healthcare"@en ;
+    skos:notation "healthcare" ;
+    skos:definition "A medical care facility such as a hospital or medical clinic where research is conducted."@en ;
+    skos:exactMatch reteRor:Healthcare ;
+    skos:closeMatch pulse:OtherOrganizationType .
+
+ror:org_type_company a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "company"@en ;
+    skos:notation "company" ;
+    skos:definition "A private for-profit corporate entity involved in conducting or sponsoring research."@en ;
+    skos:exactMatch pulse:PrivateCompany, reteRor:Company .
+
+ror:org_type_archive a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "archive"@en ;
+    skos:notation "archive" ;
+    skos:definition "An organization involved in stewarding research and cultural heritage materials (libraries, museums, zoos, repositories)."@en ;
+    skos:exactMatch reteRor:Archive ;
+    skos:closeMatch pulse:Publisher .
+
+ror:org_type_nonprofit a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "nonprofit"@en ;
+    skos:notation "nonprofit" ;
+    skos:definition "A non-profit and non-governmental organization involved in conducting or funding research."@en ;
+    skos:exactMatch pulse:NonProfitOrganization, reteRor:Nonprofit .
+
+ror:org_type_government a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "government"@en ;
+    skos:notation "government" ;
+    skos:definition "An organization that is part of or operated by a national, regional, or local government and conducts or supports research."@en ;
+    skos:exactMatch pulse:GovernmentAgency, reteRor:Government .
+
+ror:org_type_facility a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "facility"@en ;
+    skos:notation "facility" ;
+    skos:definition "A specialized institute, laboratory, observatory, or research center dedicated primarily to research."@en ;
+    skos:exactMatch pulse:ResearchInstitution, reteRor:Facility .
+
+ror:org_type_other a ror:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:definition "Any research organization that does not fit the eight specific ROR categories."@en ;
+    skos:exactMatch pulse:OtherOrganizationType, reteRor:OtherOrganization .
+
+# --- 2. Name Types ---
+
+ror:NameTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ROR Name Type Enumeration"@en ;
+    skos:definition "Wire values of ror:types on ROR v2 NameEntry objects."@en .
+
+ror:name_type_ror_display a ror:NameTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ror_display"@en ;
+    skos:notation "ror_display" ;
+    skos:definition "The single canonical display name designated for the ROR record (exactly one NameEntry per organization)."@en .
+
+ror:name_type_label a ror:NameTypeEnumeration, skos:Concept ;
+    skos:prefLabel "label"@en ;
+    skos:notation "label" ;
+    skos:definition "Official name of the organization in a specific language."@en .
+
+ror:name_type_alias a ror:NameTypeEnumeration, skos:Concept ;
+    skos:prefLabel "alias"@en ;
+    skos:notation "alias" ;
+    skos:definition "Alternative, colloquial, or former name by which the organization is known."@en .
+
+ror:name_type_acronym a ror:NameTypeEnumeration, skos:Concept ;
+    skos:prefLabel "acronym"@en ;
+    skos:notation "acronym" ;
+    skos:definition "Short acronym or initialism for the organization (e.g. 'EPFL', 'CERN')."@en .
+
+# --- 3. Link Types ---
+
+ror:LinkTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ROR Link Type Enumeration"@en ;
+    skos:definition "Wire values of ror:type on ROR v2 Link objects."@en .
+
+ror:link_type_website a ror:LinkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "website"@en ;
+    skos:notation "website" ;
+    skos:definition "Official institutional homepage URL."@en .
+
+ror:link_type_wikipedia a ror:LinkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "wikipedia"@en ;
+    skos:notation "wikipedia" ;
+    skos:definition "Wikipedia article URL describing the organization."@en .
+
+# --- 4. Relationship Types ---
+
+ror:RelationshipTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ROR Relationship Type Enumeration"@en ;
+    skos:definition "Wire values of ror:type on ROR v2 Relationship objects."@en .
+
+ror:rel_parent a ror:RelationshipTypeEnumeration, skos:Concept ;
+    skos:prefLabel "parent"@en ;
+    skos:notation "parent" ;
+    skos:definition "Parent governing or umbrella organization (projects to org:unitOf)."@en ;
+    skos:closeMatch org:unitOf, reteRor:hasParent .
+
+ror:rel_child a ror:RelationshipTypeEnumeration, skos:Concept ;
+    skos:prefLabel "child"@en ;
+    skos:notation "child" ;
+    skos:definition "Subsidiary institute, laboratory, center, or unit (projects to org:hasUnit)."@en ;
+    skos:closeMatch org:hasUnit, reteRor:hasChild .
+
+ror:rel_related a ror:RelationshipTypeEnumeration, skos:Concept ;
+    skos:prefLabel "related"@en ;
+    skos:notation "related" ;
+    skos:definition "Affiliated or partner organization without strict parent/child subordination."@en ;
+    skos:closeMatch reteRor:relatedOrganization .
+
+ror:rel_predecessor a ror:RelationshipTypeEnumeration, skos:Concept ;
+    skos:prefLabel "predecessor"@en ;
+    skos:notation "predecessor" ;
+    skos:definition "Historical organization from which this organization was formed by merger, split, or rename."@en ;
+    skos:closeMatch reteRor:predecessor .
+
+ror:rel_successor a ror:RelationshipTypeEnumeration, skos:Concept ;
+    skos:prefLabel "successor"@en ;
+    skos:notation "successor" ;
+    skos:definition "Organization that succeeded an inactive or merged ROR organization."@en ;
+    skos:closeMatch reteRor:successor .
+
+# --- 5. Record Lifecycle Statuses ---
+
+ror:StatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ROR Record Status Enumeration"@en ;
+    skos:definition "Wire values of ror:status on ROR v2 Organization records."@en .
+
+ror:status_active a ror:StatusEnumeration, skos:Concept ;
+    skos:prefLabel "active"@en ;
+    skos:notation "active" ;
+    skos:definition "Currently operating organization actively maintained in ROR."@en .
+
+ror:status_inactive a ror:StatusEnumeration, skos:Concept ;
+    skos:prefLabel "inactive"@en ;
+    skos:notation "inactive" ;
+    skos:definition "Ceased, merged, or dissolved organization retained for historical provenance."@en .
+
+ror:status_withdrawn a ror:StatusEnumeration, skos:Concept ;
+    skos:prefLabel "withdrawn"@en ;
+    skos:notation "withdrawn" ;
+    skos:definition "Record withdrawn from ROR due to duplication or out-of-scope creation."@en .
+
+# --- 6. External Identifier Schemes ---
+
+ror:ExternalIdTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ROR External Identifier Type Enumeration"@en ;
+    skos:definition "Wire values of ror:type on ROR v2 ExternalId objects."@en ;
+    skos:closeMatch pulse:IdentifierSchemeEnumeration .
+
+ror:extid_fundref a ror:ExternalIdTypeEnumeration, skos:Concept ;
+    skos:prefLabel "fundref"@en ;
+    skos:notation "fundref" ;
+    skos:definition "Crossref Funder Registry identifier (Open Funder Registry)."@en ;
+    skos:closeMatch pulse:OtherIdentifierScheme .
+
+ror:extid_grid a ror:ExternalIdTypeEnumeration, skos:Concept ;
+    skos:prefLabel "grid"@en ;
+    skos:notation "grid" ;
+    skos:definition "Global Research Identifier Database identifier (e.g. 'grid.5333.6')."@en ;
+    skos:exactMatch pulse:GRID .
+
+ror:extid_isni a ror:ExternalIdTypeEnumeration, skos:Concept ;
+    skos:prefLabel "isni"@en ;
+    skos:notation "isni" ;
+    skos:definition "International Standard Name Identifier (16-digit ISNI)."@en ;
+    skos:exactMatch pulse:ISNI .
+
+ror:extid_wikidata a ror:ExternalIdTypeEnumeration, skos:Concept ;
+    skos:prefLabel "wikidata"@en ;
+    skos:notation "wikidata" ;
+    skos:definition "Wikidata item Q-identifier (e.g. 'Q262760')."@en ;
+    skos:closeMatch pulse:OtherIdentifierScheme .

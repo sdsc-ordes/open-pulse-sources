@@ -1,0 +1,1047 @@
+@prefix dataCite: <https://openpulse.science/ontology/platforms/datacite#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix cito: <http://purl.org/spar/cito/> .
+@prefix frapo: <http://purl.org/cerif/frapo/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix prism: <http://prismstandard.org/namespaces/basic/2.1/> .
+@prefix reteDcite: <https://w3id.org/rete/datacite#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — DataCite REST API v2, Kernel 4.5/4.6 & PID Graph Wire Schema
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/datacite#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - DataCite API & PID Graph" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim DataCite REST API v2 (/dois/{id} and /events) and DataCite Public Data File (metadata and pid_link) wire payloads under the dataCite: prefix (kept distinct from SPAR datacite:), covering the full DataCite 4.5/4.6 resourceTypeGeneral, relationType, contributorType, and dateType vocabularies and aligned to Rete DataCite, SPAR, and Open Pulse." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://schema.datacite.org/>, <https://support.datacite.org/docs/api>, <https://w3id.org/rete/datacite#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (Source-faithful API / dump entities)
+# ---------------------------------------------------------
+
+dataCite:Resource a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Resource"@en ;
+    skos:definition "DOI-registered research output returned under data.attributes by DataCite REST API v2 (GET /dois/{id}) and in the DataCite Public Data File: datasets, software, preprints, articles, workflows, models, instruments, and physical objects."@en ;
+    rdfs:subClassOf schema:CreativeWork, fabio:Work ;
+    skos:exactMatch reteDcite:Resource .
+
+dataCite:Creator a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Creator"@en ;
+    skos:definition "Primary researcher or organization entry in resource.creators[] carrying name, nameType, givenName, familyName, nameIdentifiers[] (ORCID/ROR), and affiliation[]."@en ;
+    rdfs:subClassOf foaf:Agent ;
+    skos:closeMatch reteDcite:Agent, reteDcite:AgentRole, schema:Person .
+
+dataCite:Contributor a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Contributor"@en ;
+    skos:definition "Secondary contributor entry in resource.contributors[] extending Creator structure with DataCite contributorType ('DataCurator', 'Editor', 'HostingInstitution', 'Researcher', 'Sponsor', etc.)."@en ;
+    rdfs:subClassOf foaf:Agent ;
+    skos:closeMatch reteDcite:Agent, reteDcite:AgentRole .
+
+dataCite:NameIdentifier a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Name Identifier"@en ;
+    skos:definition "Disambiguated person or organization PID entry ({nameIdentifier, nameIdentifierScheme, schemeUri}) inside creator.nameIdentifiers[] or contributor.nameIdentifiers[]."@en ;
+    rdfs:subClassOf datacite:Identifier .
+
+dataCite:Affiliation a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Affiliation"@en ;
+    skos:definition "Institutional affiliation entry ({name, affiliationIdentifier, affiliationIdentifierScheme, schemeUri}) inside creator.affiliation[] or contributor.affiliation[]."@en ;
+    skos:closeMatch org:Organization .
+
+dataCite:Title a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Title"@en ;
+    skos:definition "Structured title entry ({title, titleType, lang}) in resource.titles[] or relatedItem.titles[]."@en .
+
+dataCite:Description a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Description"@en ;
+    skos:definition "Structured text description entry ({description, descriptionType, lang}) in resource.descriptions[] ('Abstract', 'Methods', 'SeriesInformation', 'TableOfContents', 'TechnicalInfo', 'Other')."@en .
+
+dataCite:Subject a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Subject"@en ;
+    skos:definition "Subject keyword or controlled classification entry ({subject, subjectScheme, schemeUri, valueUri, classificationCode, lang}) in resource.subjects[]."@en ;
+    rdfs:subClassOf skos:Concept .
+
+dataCite:DateEntry a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Date Entry"@en ;
+    skos:definition "Typed lifecycle date or date-range entry ({date, dateType, dateInformation}) in resource.dates[]."@en .
+
+dataCite:IdentifierEntry a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Alternate Identifier Entry"@en ;
+    skos:definition "Secondary or local identifier entry in resource.identifiers[] ({identifier, identifierType}) or resource.alternateIdentifiers[] ({alternateIdentifier, alternateIdentifierType})."@en ;
+    rdfs:subClassOf datacite:Identifier, pulse:ExternalIdentifier ;
+    skos:exactMatch reteDcite:Identifier .
+
+dataCite:Types a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Types Dictionary"@en ;
+    skos:definition "Nested resource.types crosswalk dictionary mapping a DataCite record across resourceTypeGeneral, free-text resourceType, schemaOrg, citeproc, bibtex, and ris."@en .
+
+dataCite:RelatedIdentifier a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Related Identifier"@en ;
+    skos:definition "Typed PID-to-PID relationship entry in resource.relatedIdentifiers[] carrying relatedIdentifier, relatedIdentifierType, DataCite relationType, and optional target resourceTypeGeneral."@en .
+
+dataCite:RelatedItem a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Related Item"@en ;
+    skos:definition "Structured bibliographic citation or container descriptor in resource.relatedItems[] (DataCite 4.4+) for related works with or without persistent identifiers."@en .
+
+dataCite:RelatedItemIdentifier a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Related Item Identifier"@en ;
+    skos:definition "Identifier object ({relatedItemIdentifier, relatedItemIdentifierType, relatedMetadataScheme, schemeUri, schemeType}) inside relatedItem.relatedItemIdentifier."@en .
+
+dataCite:FundingReference a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Funding Reference"@en ;
+    skos:definition "Grant or sponsor acknowledgement entry in resource.fundingReferences[] carrying funderName, funderIdentifier (ROR or Crossref Funder ID), funderIdentifierType, awardNumber, awardUri, and awardTitle."@en ;
+    rdfs:subClassOf pulse:Funding, frapo:Funding ;
+    skos:exactMatch reteDcite:FundingReference .
+
+dataCite:Rights a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Rights"@en ;
+    skos:definition "License or access-rights statement entry in resource.rightsList[] carrying rights label, rightsUri, SPDX rightsIdentifier, and rightsIdentifierScheme."@en .
+
+dataCite:GeoLocation a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite GeoLocation"@en ;
+    skos:definition "Spatial coverage entry in resource.geoLocations[] combining place name, point coordinates, bounding box, or polygon."@en .
+
+dataCite:GeoPoint a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite GeoPoint"@en ;
+    skos:definition "Point coordinate object ({pointLongitude, pointLatitude}) on GeoLocation."@en .
+
+dataCite:GeoBox a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite GeoBox"@en ;
+    skos:definition "Geographic bounding box ({westBoundLongitude, eastBoundLongitude, southBoundLatitude, northBoundLatitude}) on GeoLocation."@en .
+
+dataCite:Container a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Container"@en ;
+    skos:definition "Hosting serial, book, or repository container summary object in resource.container."@en .
+
+dataCite:PublisherObject a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Structured Publisher"@en ;
+    skos:definition "DataCite Schema 4.5 structured publisher object ({name, publisherIdentifier, publisherIdentifierScheme, schemeUri, lang}) returned when ?publisher=true."@en ;
+    skos:closeMatch org:Organization .
+
+dataCite:OverTimeBucket a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite Usage/Citation Over-Time Bucket"@en ;
+    skos:definition "Monthly or annual counter bucket ({yearMonth, year, total}) in viewsOverTime[], downloadsOverTime[], and citationsOverTime[]."@en .
+
+dataCite:PidLink a rdfs:Class, owl:Class ;
+    skos:prefLabel "DataCite PID Graph Relationship Event"@en ;
+    skos:definition "Provenance-bearing PID-to-PID relationship event from DataCite Event Data (/events) and the DataCite Public Data File pid_link tables, linking subj_id and obj_id with relation_type_id/relation_type, source_id, and occurred_at."@en ;
+    rdfs:subClassOf prov:Activity ;
+    skos:exactMatch reteDcite:PidRelation .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Upstream Wire Field Names
+# ---------------------------------------------------------
+
+# --- Core DOI Identity, Registration & Lifecycle Properties ---
+
+dataCite:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Bare Digital Object Identifier of the DataCite Resource (e.g. '10.5281/zenodo.20965426')."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteDcite:doi, datacite:doi, pulse:doi .
+
+dataCite:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "JSON:API resource identifier (lowercased DOI on /dois/{id} or event UUID on /events)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+dataCite:prefix a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prefix"@en ;
+    skos:definition "DOI registrant prefix ('10.xxxx')."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDcite:prefix .
+
+dataCite:suffix a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "suffix"@en ;
+    skos:definition "DOI suffix following the slash after prefix."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string .
+
+dataCite:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Target landing-page URL registered in the Handle system for the DOI."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteDcite:landingPage .
+
+dataCite:contentUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contentUrl"@en ;
+    skos:definition "Direct download or content stream URL(s) of the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string .
+
+dataCite:state a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "state"@en ;
+    skos:definition "DataCite DOI registration lifecycle state ('findable', 'registered', 'draft')."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDcite:state .
+
+dataCite:isActive a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isActive"@en ;
+    skos:definition "Whether the DOI currently resolves actively in the Handle system."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:boolean .
+
+dataCite:reason a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "reason"@en ;
+    skos:definition "Deactivation or non-findable reason string (normally null on findable DOIs)."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string .
+
+dataCite:source a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "DataCite submission channel that wrote the metadata ('mds', 'fabrica', 'fabricaForm', 'api', 'ez')."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string .
+
+dataCite:agency a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "agency"@en ;
+    skos:definition "DOI Registration Agency code ('datacite')."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string .
+
+dataCite:clientId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "clientId"@en ;
+    skos:definition "DataCite repository/client account slug (e.g. 'cern.zenodo', 'ethz.ethz')."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDcite:clientId .
+
+dataCite:metadataVersion a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "metadataVersion"@en ;
+    skos:definition "Monotonically increasing DataCite metadata revision integer."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer .
+
+dataCite:schemaVersion a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "schemaVersion"@en ;
+    skos:definition "DataCite Metadata Schema namespace URI (e.g. 'http://datacite.org/schema/kernel-4')."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDcite:schemaVersion .
+
+dataCite:created a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the DataCite record was first created."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateCreated, dct:created ;
+    skos:exactMatch reteDcite:created .
+
+dataCite:registered a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "registered"@en ;
+    skos:definition "ISO-8601 UTC timestamp when the DOI handle was registered."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dct:dateSubmitted ;
+    skos:exactMatch reteDcite:registered .
+
+dataCite:published a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "published"@en ;
+    skos:definition "Publication date or year string surfaced at top level by DataCite REST API."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:datePublished .
+
+dataCite:updated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated"@en ;
+    skos:definition "ISO-8601 UTC timestamp of the most recent DataCite metadata update."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified, dct:modified ;
+    skos:exactMatch reteDcite:updated .
+
+dataCite:identifiers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "identifiers"@en ;
+    skos:definition "Structured IdentifierEntry objects ({identifier, identifierType}) on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:IdentifierEntry ;
+    skos:closeMatch reteDcite:hasIdentifier, pulse:hasExternalIdentifier .
+
+dataCite:identifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "identifier"@en ;
+    skos:definition "Identifier value string on IdentifierEntry or Container."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDcite:identifierValue .
+
+dataCite:identifierType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "identifierType"@en ;
+    skos:definition "Identifier scheme token ('DOI', 'URL', 'ISSN', 'ISBN', 'ARK', 'arXiv', 'Handle', etc.) on IdentifierEntry or Container."@en ;
+    rdfs:range xsd:string .
+
+dataCite:alternateIdentifiers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "alternateIdentifiers"@en ;
+    skos:definition "DataCite Kernel 4 alternateIdentifiers[] array ({alternateIdentifier, alternateIdentifierType})."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:IdentifierEntry ;
+    skos:closeMatch pulse:hasExternalIdentifier .
+
+dataCite:alternateIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "alternateIdentifier"@en ;
+    skos:definition "Alternate identifier value string inside alternateIdentifiers[]."@en ;
+    rdfs:domain dataCite:IdentifierEntry ;
+    rdfs:range xsd:string .
+
+dataCite:alternateIdentifierType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "alternateIdentifierType"@en ;
+    skos:definition "Scheme/type label of an alternateIdentifier."@en ;
+    rdfs:domain dataCite:IdentifierEntry ;
+    rdfs:range xsd:string .
+
+# --- Creators, Contributors & Institutional Affiliations ---
+
+dataCite:creators a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "creators"@en ;
+    skos:definition "Ordered Creator entries responsible for producing the Resource (on Resource or RelatedItem)."@en ;
+    rdfs:range dataCite:Creator ;
+    skos:closeMatch reteDcite:creator, schema:author .
+
+dataCite:contributors a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contributors"@en ;
+    skos:definition "Contributor entries with typed roles on a Resource or RelatedItem."@en ;
+    rdfs:range dataCite:Contributor ;
+    skos:closeMatch reteDcite:hasContributor, pulse:contributor .
+
+dataCite:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Formatted name string ('Family, Given' or organization name) on Creator, Contributor, Affiliation, or PublisherObject."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:closeMatch reteDcite:creatorName, reteDcite:affiliationName .
+
+dataCite:nameType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "nameType"@en ;
+    skos:definition "Agent nature discriminator ('Personal' or 'Organizational') on Creator or Contributor."@en ;
+    rdfs:range xsd:string .
+
+dataCite:givenName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "givenName"@en ;
+    skos:definition "Given (first) name of a Personal Creator or Contributor."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:givenName .
+
+dataCite:familyName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "familyName"@en ;
+    skos:definition "Family (last) name of a Personal Creator or Contributor."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:familyName .
+
+dataCite:contributorType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contributorType"@en ;
+    skos:definition "DataCite controlled contributor role (e.g. 'DataCurator', 'Editor', 'Researcher', 'HostingInstitution', 'Supervisor')."@en ;
+    rdfs:domain dataCite:Contributor ;
+    rdfs:range xsd:string .
+
+dataCite:nameIdentifiers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "nameIdentifiers"@en ;
+    skos:definition "Persistent NameIdentifier entries (ORCID, ROR, ISNI) for a Creator or Contributor."@en ;
+    rdfs:range dataCite:NameIdentifier .
+
+dataCite:nameIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "nameIdentifier"@en ;
+    skos:definition "Identifier value or URI on a NameIdentifier (e.g. 'https://orcid.org/0000-...')."@en ;
+    rdfs:domain dataCite:NameIdentifier ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:orcid, pulse:orcidIdentifier .
+
+dataCite:nameIdentifierScheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "nameIdentifierScheme"@en ;
+    skos:definition "Identifier scheme name ('ORCID', 'ROR', 'ISNI', 'GRID') on NameIdentifier."@en ;
+    rdfs:domain dataCite:NameIdentifier ;
+    rdfs:range xsd:string .
+
+dataCite:schemeUri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "schemeUri"@en ;
+    skos:definition "Canonical namespace URI of an identifier, subject, or rights scheme."@en ;
+    rdfs:range xsd:string .
+
+dataCite:affiliation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "affiliation"@en ;
+    skos:definition "Institutional Affiliation objects (or plain strings in legacy records) attached to a Creator or Contributor."@en ;
+    rdfs:range dataCite:Affiliation .
+
+dataCite:affiliationIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliationIdentifier"@en ;
+    skos:definition "Organization persistent identifier (typically 'https://ror.org/02...') on an Affiliation."@en ;
+    rdfs:domain dataCite:Affiliation ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:rorId, pulse:ror .
+
+dataCite:affiliationIdentifierScheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliationIdentifierScheme"@en ;
+    skos:definition "Organization identifier scheme ('ROR', 'ISNI', 'GRID', 'Crossref Funder ID') on an Affiliation."@en ;
+    rdfs:domain dataCite:Affiliation ;
+    rdfs:range xsd:string .
+
+# --- Bibliographic Metadata, Types, Subjects, Descriptions & Rights ---
+
+dataCite:titles a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "titles"@en ;
+    skos:definition "Structured Title entries ({title, titleType, lang}) on a Resource or RelatedItem."@en ;
+    rdfs:range dataCite:Title .
+
+dataCite:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Title text string inside Title or Container."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name ;
+    skos:exactMatch reteDcite:title .
+
+dataCite:titleType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "titleType"@en ;
+    skos:definition "Optional DataCite title qualifier ('AlternativeTitle', 'Subtitle', 'TranslatedTitle', 'Other')."@en ;
+    rdfs:domain dataCite:Title ;
+    rdfs:range xsd:string .
+
+dataCite:lang a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lang"@en ;
+    skos:definition "BCP-47 / ISO-639 language tag on Title, Description, Subject, Rights, Creator, Contributor, or PublisherObject."@en ;
+    rdfs:range xsd:string .
+
+dataCite:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Publisher name string (DataCite 4.4 default) or nested PublisherObject (DataCite 4.5 with ?publisher=true) on Resource or RelatedItem."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:publisherName, schema:publisher ;
+    skos:editorialNote "DataCite REST v2 returns publisher as a plain string by default, or as a structured PublisherObject ({name, publisherIdentifier, ...}) when ?publisher=true is requested."@en .
+
+dataCite:publisherIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisherIdentifier"@en ;
+    skos:definition "Persistent identifier URI (e.g. ROR or Crossref Funder ID) on a DataCite 4.5 PublisherObject."@en ;
+    rdfs:domain dataCite:PublisherObject ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:ror .
+
+dataCite:publisherIdentifierScheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisherIdentifierScheme"@en ;
+    skos:definition "Identifier scheme ('ROR', 'ISNI', 'Crossref Funder ID') on PublisherObject."@en ;
+    rdfs:domain dataCite:PublisherObject ;
+    rdfs:range xsd:string .
+
+dataCite:publicationYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publicationYear"@en ;
+    skos:definition "Four-digit year when the Resource or RelatedItem was or will be made publicly available."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteDcite:publicationYear ;
+    skos:closeMatch fabio:hasPublicationYear .
+
+dataCite:container a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "container"@en ;
+    skos:definition "Nested hosting Container summary ({type, identifier, identifierType, title, volume, issue, firstPage, lastPage})."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:Container .
+
+dataCite:subjects a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "subjects"@en ;
+    skos:definition "Subject keyword and classification entries on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:Subject .
+
+dataCite:subject a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subject"@en ;
+    skos:definition "Subject term, keyword, or classification label on a Subject object."@en ;
+    rdfs:domain dataCite:Subject ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:keyword .
+
+dataCite:subjectScheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subjectScheme"@en ;
+    skos:definition "Name of the controlled subject vocabulary or classification scheme (e.g. 'Fields of Science and Technology (FOS)', 'DDC', 'MeSH')."@en ;
+    rdfs:domain dataCite:Subject ;
+    rdfs:range xsd:string .
+
+dataCite:valueUri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "valueUri"@en ;
+    skos:definition "URI of the controlled subject term inside Subject."@en ;
+    rdfs:domain dataCite:Subject ;
+    rdfs:range xsd:string .
+
+dataCite:classificationCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "classificationCode"@en ;
+    skos:definition "Classification notation code inside Subject (e.g. ANZSRC/FOS code)."@en ;
+    rdfs:domain dataCite:Subject ;
+    rdfs:range xsd:string .
+
+dataCite:dates a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "dates"@en ;
+    skos:definition "Typed lifecycle DateEntry objects ({date, dateType, dateInformation}) on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:DateEntry .
+
+dataCite:date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date"@en ;
+    skos:definition "ISO-8601 date, datetime, year, or RKMS-ISO8601 date interval string inside DateEntry."@en ;
+    rdfs:domain dataCite:DateEntry ;
+    rdfs:range xsd:string .
+
+dataCite:dateType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dateType"@en ;
+    skos:definition "DataCite controlled dateType ('Issued', 'Created', 'Accepted', 'Available', 'Submitted', 'Updated', 'Collected', 'Valid', 'Withdrawn', etc.)."@en ;
+    rdfs:domain dataCite:DateEntry ;
+    rdfs:range xsd:string .
+
+dataCite:dateInformation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dateInformation"@en ;
+    skos:definition "Clarifying free-text note accompanying a DateEntry."@en ;
+    rdfs:domain dataCite:DateEntry ;
+    rdfs:range xsd:string .
+
+dataCite:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "Primary IETF BCP-47 / ISO 639-1 language tag of the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:language ;
+    skos:exactMatch reteDcite:language ;
+    skos:closeMatch pulse:language .
+
+dataCite:types a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "types"@en ;
+    skos:definition "Nested Types crosswalk object on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:Types .
+
+dataCite:resourceTypeGeneral a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resourceTypeGeneral"@en ;
+    skos:definition "DataCite 4.5/4.6 32-value controlled general resource type ('Dataset', 'Software', 'Preprint', 'JournalArticle', 'Text', 'Workflow', 'Model', etc.) on Types or RelatedIdentifier."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:publicationType, pulse:repositoryType .
+
+dataCite:resourceType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resourceType"@en ;
+    skos:definition "Free-text resource subtype descriptor inside Types."@en ;
+    rdfs:domain dataCite:Types ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDcite:resourceType .
+
+dataCite:ris a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ris"@en ;
+    skos:definition "Mapped RIS reference type inside Types (e.g. 'DATA', 'COMP', 'JOUR')."@en ;
+    rdfs:domain dataCite:Types ;
+    rdfs:range xsd:string .
+
+dataCite:bibtex a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "bibtex"@en ;
+    skos:definition "Mapped BibTeX entry type inside Types (e.g. 'misc', 'article', 'software')."@en ;
+    rdfs:domain dataCite:Types ;
+    rdfs:range xsd:string .
+
+dataCite:citeproc a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citeproc"@en ;
+    skos:definition "Mapped CSL CiteProc type inside Types (e.g. 'dataset', 'article-journal')."@en ;
+    rdfs:domain dataCite:Types ;
+    rdfs:range xsd:string .
+
+dataCite:schemaOrg a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "schemaOrg"@en ;
+    skos:definition "Mapped Schema.org class name inside Types (e.g. 'Dataset', 'SoftwareSourceCode', 'ScholarlyArticle')."@en ;
+    rdfs:domain dataCite:Types ;
+    rdfs:range xsd:string .
+
+dataCite:sizes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sizes"@en ;
+    skos:definition "Free-text size strings (byte size, duration, page count) on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string .
+
+dataCite:formats a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "formats"@en ;
+    skos:definition "Technical file formats or MIME media types (e.g. 'application/parquet', 'text/csv') on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:format .
+
+dataCite:version a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version"@en ;
+    skos:definition "Version string of the Resource (e.g. '1.2.0', 'v3')."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDcite:version, pulse:version .
+
+dataCite:rightsList a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "rightsList"@en ;
+    skos:definition "License and usage rights entries on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:Rights .
+
+dataCite:rights a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rights"@en ;
+    skos:definition "Human-readable license or rights statement inside Rights."@en ;
+    rdfs:domain dataCite:Rights ;
+    rdfs:range xsd:string .
+
+dataCite:rightsUri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rightsUri"@en ;
+    skos:definition "Canonical license URL inside Rights."@en ;
+    rdfs:domain dataCite:Rights ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:license .
+
+dataCite:rightsIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rightsIdentifier"@en ;
+    skos:definition "Short standardized license code (typically SPDX ID such as 'CC-BY-4.0' or 'MIT') inside Rights."@en ;
+    rdfs:domain dataCite:Rights ;
+    rdfs:range xsd:string .
+
+dataCite:rightsIdentifierScheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rightsIdentifierScheme"@en ;
+    skos:definition "License identifier scheme ('SPDX') inside Rights."@en ;
+    rdfs:domain dataCite:Rights ;
+    rdfs:range xsd:string .
+
+dataCite:descriptions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "descriptions"@en ;
+    skos:definition "Structured Description entries (abstracts, methods, technical notes) on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:Description .
+
+dataCite:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Description text inside a Description object."@en ;
+    rdfs:domain dataCite:Description ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description, dct:description .
+
+dataCite:descriptionType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "descriptionType"@en ;
+    skos:definition "DataCite controlled descriptionType ('Abstract', 'Methods', 'SeriesInformation', 'TableOfContents', 'TechnicalInfo', 'Other')."@en ;
+    rdfs:domain dataCite:Description ;
+    rdfs:range xsd:string .
+
+# --- Relations, Funding, Geospatial, Usage Metrics & PID Graph Properties ---
+
+dataCite:relatedIdentifiers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relatedIdentifiers"@en ;
+    skos:definition "Typed PID links to cited, supplemented, versioned, or derived resources (including GitHub release URLs via IsSupplementTo)."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:RelatedIdentifier ;
+    skos:closeMatch pulse:references, pulse:relatedRepository, cito:cites .
+
+dataCite:relatedIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relatedIdentifier"@en ;
+    skos:definition "Target identifier value or URL inside RelatedIdentifier."@en ;
+    rdfs:domain dataCite:RelatedIdentifier ;
+    rdfs:range xsd:string .
+
+dataCite:relatedIdentifierType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relatedIdentifierType"@en ;
+    skos:definition "DataCite controlled scheme of relatedIdentifier ('DOI', 'URL', 'arXiv', 'PMID', 'ISBN', 'ISSN', 'IGSN', 'Handle', 'PURL', 'URN', 'w3id')."@en ;
+    rdfs:domain dataCite:RelatedIdentifier ;
+    rdfs:range xsd:string .
+
+dataCite:relationType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relationType"@en ;
+    skos:definition "DataCite 38-term PascalCase relation predicate ('Cites', 'IsCitedBy', 'References', 'IsSupplementTo', 'IsVersionOf', 'IsDerivedFrom', 'IsPartOf', etc.) on RelatedIdentifier or RelatedItem."@en ;
+    rdfs:range xsd:string .
+
+dataCite:relatedMetadataScheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relatedMetadataScheme"@en ;
+    skos:definition "Metadata standard scheme name for HasMetadata/IsMetadataFor links."@en ;
+    rdfs:range xsd:string .
+
+dataCite:schemeType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "schemeType"@en ;
+    skos:definition "Schema format type (e.g. 'XSD', 'JSON', 'Turtle') for HasMetadata/IsMetadataFor links."@en ;
+    rdfs:range xsd:string .
+
+dataCite:relatedItems a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relatedItems"@en ;
+    skos:definition "Structured bibliographic citation items on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:RelatedItem .
+
+dataCite:relatedItemType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relatedItemType"@en ;
+    skos:definition "DataCite resourceTypeGeneral of a RelatedItem."@en ;
+    rdfs:domain dataCite:RelatedItem ;
+    rdfs:range xsd:string .
+
+dataCite:relatedItemIdentifier a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relatedItemIdentifier"@en ;
+    skos:definition "Optional RelatedItemIdentifier object (or identifier value string inside it)."@en ;
+    rdfs:range dataCite:RelatedItemIdentifier .
+
+dataCite:relatedItemIdentifierType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relatedItemIdentifierType"@en ;
+    skos:definition "Scheme type of a RelatedItemIdentifier."@en ;
+    rdfs:domain dataCite:RelatedItemIdentifier ;
+    rdfs:range xsd:string .
+
+dataCite:volume a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "volume"@en ;
+    skos:definition "Volume designation on Container or RelatedItem."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch prism:volume .
+
+dataCite:issue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issue"@en ;
+    skos:definition "Issue designation on Container or RelatedItem."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch prism:issueIdentifier .
+
+dataCite:number a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "number"@en ;
+    skos:definition "Report, chapter, or article number on RelatedItem."@en ;
+    rdfs:domain dataCite:RelatedItem ;
+    rdfs:range xsd:string .
+
+dataCite:numberType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "numberType"@en ;
+    skos:definition "Qualifier of RelatedItem.number ('Article', 'Chapter', 'Report', 'Other')."@en ;
+    rdfs:domain dataCite:RelatedItem ;
+    rdfs:range xsd:string .
+
+dataCite:firstPage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "firstPage"@en ;
+    skos:definition "Starting page on Container or RelatedItem."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch prism:startingPage .
+
+dataCite:lastPage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lastPage"@en ;
+    skos:definition "Ending page on Container or RelatedItem."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch prism:endingPage .
+
+dataCite:edition a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "edition"@en ;
+    skos:definition "Edition string on RelatedItem."@en ;
+    rdfs:domain dataCite:RelatedItem ;
+    rdfs:range xsd:string .
+
+dataCite:geoLocations a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "geoLocations"@en ;
+    skos:definition "Geospatial coverage entries on the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:GeoLocation .
+
+dataCite:geoLocationPlace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "geoLocationPlace"@en ;
+    skos:definition "Free-text geographic place description on GeoLocation."@en ;
+    rdfs:domain dataCite:GeoLocation ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:location .
+
+dataCite:geoLocationPoint a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "geoLocationPoint"@en ;
+    skos:definition "Point coordinate on GeoLocation."@en ;
+    rdfs:domain dataCite:GeoLocation ;
+    rdfs:range dataCite:GeoPoint .
+
+dataCite:geoLocationBox a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "geoLocationBox"@en ;
+    skos:definition "Bounding box on GeoLocation."@en ;
+    rdfs:domain dataCite:GeoLocation ;
+    rdfs:range dataCite:GeoBox .
+
+dataCite:geoLocationPolygon a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "geoLocationPolygon"@en ;
+    skos:definition "Polygon ring object(s) on GeoLocation."@en ;
+    rdfs:domain dataCite:GeoLocation .
+
+dataCite:pointLongitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pointLongitude"@en ;
+    skos:definition "WGS84 longitude (-180 to 180) on GeoPoint."@en ;
+    rdfs:domain dataCite:GeoPoint ;
+    rdfs:range xsd:double .
+
+dataCite:pointLatitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pointLatitude"@en ;
+    skos:definition "WGS84 latitude (-90 to 90) on GeoPoint."@en ;
+    rdfs:domain dataCite:GeoPoint ;
+    rdfs:range xsd:double .
+
+dataCite:westBoundLongitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "westBoundLongitude"@en ;
+    skos:definition "Western longitude bound on GeoBox."@en ;
+    rdfs:domain dataCite:GeoBox ;
+    rdfs:range xsd:double .
+
+dataCite:eastBoundLongitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "eastBoundLongitude"@en ;
+    skos:definition "Eastern longitude bound on GeoBox."@en ;
+    rdfs:domain dataCite:GeoBox ;
+    rdfs:range xsd:double .
+
+dataCite:southBoundLatitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "southBoundLatitude"@en ;
+    skos:definition "Southern latitude bound on GeoBox."@en ;
+    rdfs:domain dataCite:GeoBox ;
+    rdfs:range xsd:double .
+
+dataCite:northBoundLatitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "northBoundLatitude"@en ;
+    skos:definition "Northern latitude bound on GeoBox."@en ;
+    rdfs:domain dataCite:GeoBox ;
+    rdfs:range xsd:double .
+
+dataCite:fundingReferences a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "fundingReferences"@en ;
+    skos:definition "Funding agency and grant entries supporting the Resource."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:FundingReference ;
+    skos:exactMatch reteDcite:hasFundingReference .
+
+dataCite:funderName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funderName"@en ;
+    skos:definition "Name of the funding provider on FundingReference."@en ;
+    rdfs:domain dataCite:FundingReference ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDcite:funderName .
+
+dataCite:funderIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funderIdentifier"@en ;
+    skos:definition "Persistent identifier (ROR or Crossref Funder ID URI) of the funding agency."@en ;
+    rdfs:domain dataCite:FundingReference ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:funder, schema:funder .
+
+dataCite:funderIdentifierType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funderIdentifierType"@en ;
+    skos:definition "Scheme of funderIdentifier ('ROR', 'Crossref Funder ID', 'ISNI', 'GRID', 'Other')."@en ;
+    rdfs:domain dataCite:FundingReference ;
+    rdfs:range xsd:string .
+
+dataCite:awardNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "awardNumber"@en ;
+    skos:definition "Grant code or award number assigned by the funder."@en ;
+    rdfs:domain dataCite:FundingReference ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf frapo:hasGrantNumber .
+
+dataCite:awardUri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "awardUri"@en ;
+    skos:definition "Landing-page URI or grant DOI for the funding award."@en ;
+    rdfs:domain dataCite:FundingReference ;
+    rdfs:range xsd:string .
+
+dataCite:awardTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "awardTitle"@en ;
+    skos:definition "Title of the funded project or grant award."@en ;
+    rdfs:domain dataCite:FundingReference ;
+    rdfs:range xsd:string .
+
+dataCite:viewCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "viewCount"@en ;
+    skos:definition "Counter-compliant landing-page view count aggregated by DataCite."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteDcite:viewCount .
+
+dataCite:downloadCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "downloadCount"@en ;
+    skos:definition "Counter-compliant dataset/software download count aggregated by DataCite."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteDcite:downloadCount, pulse:downloadCount .
+
+dataCite:referenceCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "referenceCount"@en ;
+    skos:definition "Outbound reference count in DataCite PID Graph."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteDcite:referenceCount .
+
+dataCite:citationCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citationCount"@en ;
+    skos:definition "Inbound citation count in DataCite PID Graph."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteDcite:citationCount .
+
+dataCite:partCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "partCount"@en ;
+    skos:definition "Count of child part DOIs linked via HasPart."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer .
+
+dataCite:partOfCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "partOfCount"@en ;
+    skos:definition "Count of parent container DOIs linked via IsPartOf."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer .
+
+dataCite:versionCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "versionCount"@en ;
+    skos:definition "Count of version DOIs linked via HasVersion."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer .
+
+dataCite:versionOfCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "versionOfCount"@en ;
+    skos:definition "Count of concept/parent DOIs linked via IsVersionOf."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range xsd:integer .
+
+dataCite:viewsOverTime a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "viewsOverTime"@en ;
+    skos:definition "Time-series buckets of view counts."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:OverTimeBucket .
+
+dataCite:downloadsOverTime a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "downloadsOverTime"@en ;
+    skos:definition "Time-series buckets of download counts."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:OverTimeBucket .
+
+dataCite:citationsOverTime a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "citationsOverTime"@en ;
+    skos:definition "Time-series buckets of citation counts."@en ;
+    rdfs:domain dataCite:Resource ;
+    rdfs:range dataCite:OverTimeBucket .
+
+dataCite:yearMonth a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "yearMonth"@en ;
+    skos:definition "'YYYY-MM' bucket key in viewsOverTime[] and downloadsOverTime[]."@en ;
+    rdfs:domain dataCite:OverTimeBucket ;
+    rdfs:range xsd:string .
+
+dataCite:year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "year"@en ;
+    skos:definition "'YYYY' bucket key in citationsOverTime[]."@en ;
+    rdfs:domain dataCite:OverTimeBucket ;
+    rdfs:range xsd:string .
+
+dataCite:total a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "total"@en ;
+    skos:definition "Event count on an OverTimeBucket or occurrence total on a PidLink event."@en ;
+    rdfs:range xsd:integer .
+
+dataCite:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "JSON:API resource type ('dois' or 'events') or Container type ('Series', 'DataRepository', 'Journal')."@en ;
+    rdfs:range xsd:string .
+
+dataCite:subj_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subj_id"@en ;
+    skos:definition "Subject PID (DOI or full HTTPS URL) in a DataCite PID Graph / Event Data pid_link record."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:relationSubject .
+
+dataCite:obj_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "obj_id"@en ;
+    skos:definition "Object PID (DOI or full HTTPS URL) in a DataCite PID Graph / Event Data pid_link record."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:relationObject .
+
+dataCite:relation_type_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relation_type_id"@en ;
+    skos:definition "Kebab-case relation type slug in DataCite Event Data /events API (e.g. 'cites', 'references', 'is-supplement-to', 'is-version-of', 'is-authored-by')."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:relationType .
+
+dataCite:relation_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relation_type"@en ;
+    skos:definition "Relation type slug in DataCite Public Data File pid_link rows (synonym of relation_type_id)."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:relationType .
+
+dataCite:source_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source_id"@en ;
+    skos:definition "Asserting Event Data agent slug ('datacite-related', 'crossref', 'datacite-crossref', 'datacite-orcid-auto-update', 'datacite-ror-auto-update')."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDcite:assertedBy .
+
+dataCite:citation_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citation_type"@en ;
+    skos:definition "Hyphenated Schema.org endpoint type pair on pid_link (e.g. 'ScholarlyArticle-Dataset', 'Dataset-SoftwareSourceCode')."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string .
+
+dataCite:subj_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subj_type"@en ;
+    skos:definition "Schema.org @type of the subject endpoint on pid_link."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string .
+
+dataCite:obj_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "obj_type"@en ;
+    skos:definition "Schema.org @type of the object endpoint on pid_link."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string .
+
+dataCite:subj_published a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subj_published"@en ;
+    skos:definition "Publication date string of the subject endpoint on pid_link."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string .
+
+dataCite:obj_published a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "obj_published"@en ;
+    skos:definition "Publication date string of the object endpoint on pid_link."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string .
+
+dataCite:subj_year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subj_year"@en ;
+    skos:definition "Publication year of the subject endpoint on pid_link."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:integer .
+
+dataCite:obj_year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "obj_year"@en ;
+    skos:definition "Publication year of the object endpoint on pid_link."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:integer .
+
+dataCite:occurred_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "occurred_at"@en ;
+    skos:definition "ISO-8601 timestamp when the PID relationship event occurred."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf prov:atTime ;
+    skos:exactMatch reteDcite:occurredAt .
+
+dataCite:created_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created_at"@en ;
+    skos:definition "ISO-8601 timestamp when the PID Link event was recorded."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:dateTime .
+
+dataCite:updated_at a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated_at"@en ;
+    skos:definition "ISO-8601 timestamp when the PID Link event was last updated."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:dateTime .
+
+dataCite:uuid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "uuid"@en ;
+    skos:definition "Unique event UUID of a DataCite PID Link record."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string .
+
+dataCite:message_action a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "message_action"@en ;
+    skos:definition "Event lifecycle action ('create' or 'delete') in DataCite Event Data."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string .
+
+dataCite:license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "Event Data record license URL (normally CC0-1.0)."@en ;
+    rdfs:domain dataCite:PidLink ;
+    rdfs:range xsd:string .

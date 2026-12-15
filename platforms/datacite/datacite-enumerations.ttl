@@ -1,0 +1,687 @@
+@prefix dataCite: <https://openpulse.science/ontology/platforms/datacite#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix cito: <http://purl.org/spar/cito/> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix reteDcite: <https://w3id.org/rete/datacite#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — DataCite REST API v2, Kernel 4.5/4.6 & PID Graph Wire Schema
+# ---------------------------------------------------------
+# Each member carries skos:notation with the exact wire string emitted by the
+# upstream platform and skos:exactMatch / skos:closeMatch to Open Pulse and
+# community vocabularies where applicable.
+
+dataCite:ResourceTypeGeneralEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DataCite ResourceTypeGeneral Enumeration"@en ;
+    skos:definition "Controlled 32-value DataCite Metadata Schema 4.5/4.6 resourceTypeGeneral vocabulary."@en ;
+    skos:exactMatch pulse:PublicationTypeEnumeration .
+
+dataCite:rtg_Audiovisual a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Audiovisual"@en ;
+    skos:notation "Audiovisual" ;
+    skos:definition "A series of visual representations imparting an impression of motion when shown in succession."@en ;
+    skos:exactMatch pulse:Video, reteDcite:Audiovisual .
+
+dataCite:rtg_Award a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Award"@en ;
+    skos:notation "Award" ;
+    skos:definition "Funded grant or research award record."@en ;
+    skos:exactMatch reteDcite:Award .
+
+dataCite:rtg_Book a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Book"@en ;
+    skos:notation "Book" ;
+    skos:definition "A non-serial publication complete in one volume or a designated finite number of volumes."@en ;
+    skos:exactMatch reteDcite:Book ;
+    skos:closeMatch fabio:Book .
+
+dataCite:rtg_BookChapter a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "BookChapter"@en ;
+    skos:notation "BookChapter" ;
+    skos:definition "A chapter or section published within a book."@en ;
+    skos:exactMatch pulse:BookChapter, reteDcite:BookChapter ;
+    skos:closeMatch fabio:BookChapter .
+
+dataCite:rtg_Collection a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Collection"@en ;
+    skos:notation "Collection" ;
+    skos:definition "An aggregation of resources of various types."@en ;
+    skos:exactMatch reteDcite:Collection ;
+    skos:closeMatch pulse:Collection .
+
+dataCite:rtg_ComputationalNotebook a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "ComputationalNotebook"@en ;
+    skos:notation "ComputationalNotebook" ;
+    skos:definition "A virtual notebook environment combining code, execution results, and narrative text (e.g. Jupyter, R Markdown)."@en ;
+    skos:exactMatch reteDcite:ComputationalNotebook ;
+    skos:closeMatch pulse:SoftwarePublication .
+
+dataCite:rtg_ConferencePaper a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "ConferencePaper"@en ;
+    skos:notation "ConferencePaper" ;
+    skos:definition "Article written with the goal of being accepted to and published in a conference."@en ;
+    skos:exactMatch pulse:ConferencePaper, reteDcite:ConferencePaper ;
+    skos:closeMatch fabio:ConferencePaper .
+
+dataCite:rtg_ConferenceProceeding a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "ConferenceProceeding"@en ;
+    skos:notation "ConferenceProceeding" ;
+    skos:definition "Collection of academic papers published in the context of an academic conference."@en ;
+    skos:exactMatch reteDcite:ConferenceProceeding ;
+    skos:closeMatch fabio:ConferenceProceedings .
+
+dataCite:rtg_DataPaper a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "DataPaper"@en ;
+    skos:notation "DataPaper" ;
+    skos:definition "A factual and searchable scholarly publication whose primary purpose is to describe datasets."@en ;
+    skos:exactMatch reteDcite:DataPaper ;
+    skos:closeMatch pulse:JournalArticle .
+
+dataCite:rtg_Dataset a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Dataset"@en ;
+    skos:notation "Dataset" ;
+    skos:definition "Data encoded in a defined structure."@en ;
+    skos:exactMatch pulse:DatasetPublication, reteDcite:Dataset ;
+    skos:closeMatch schema:Dataset .
+
+dataCite:rtg_Dissertation a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Dissertation"@en ;
+    skos:notation "Dissertation" ;
+    skos:definition "Thesis or dissertation written to fulfill academic degree requirements."@en ;
+    skos:exactMatch pulse:Dissertation, reteDcite:Dissertation ;
+    skos:closeMatch fabio:Thesis .
+
+dataCite:rtg_Event a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Event"@en ;
+    skos:notation "Event" ;
+    skos:definition "A non-persistent, time-based occurrence."@en ;
+    skos:exactMatch reteDcite:Event .
+
+dataCite:rtg_Image a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Image"@en ;
+    skos:notation "Image" ;
+    skos:definition "A visual representation other than text, including photographs, figures, and plots."@en ;
+    skos:exactMatch pulse:Image, reteDcite:Image .
+
+dataCite:rtg_Instrument a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Instrument"@en ;
+    skos:notation "Instrument" ;
+    skos:definition "A device, sensor, or experimental apparatus used to measure or manipulate physical phenomena (added in DataCite 4.5)."@en ;
+    skos:exactMatch reteDcite:Instrument .
+
+dataCite:rtg_InteractiveResource a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "InteractiveResource"@en ;
+    skos:notation "InteractiveResource" ;
+    skos:definition "A resource requiring interaction from the user to be understood, executed, or experienced."@en ;
+    skos:exactMatch reteDcite:InteractiveResource .
+
+dataCite:rtg_Journal a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Journal"@en ;
+    skos:notation "Journal" ;
+    skos:definition "A serial publication issued in successive parts."@en ;
+    skos:exactMatch reteDcite:Journal ;
+    skos:closeMatch fabio:Journal .
+
+dataCite:rtg_JournalArticle a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "JournalArticle"@en ;
+    skos:notation "JournalArticle" ;
+    skos:definition "An article published within a peer-reviewed or serial journal."@en ;
+    skos:exactMatch pulse:JournalArticle, reteDcite:JournalArticle ;
+    skos:closeMatch fabio:JournalArticle .
+
+dataCite:rtg_Model a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Model"@en ;
+    skos:notation "Model" ;
+    skos:definition "An abstract, conceptual, graphical, mathematical, or machine-learning model."@en ;
+    skos:exactMatch reteDcite:Model ;
+    skos:closeMatch pulse:Model .
+
+dataCite:rtg_OutputManagementPlan a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "OutputManagementPlan"@en ;
+    skos:notation "OutputManagementPlan" ;
+    skos:definition "A formal document outlining how research data and outputs will be handled during and after a project."@en ;
+    skos:exactMatch reteDcite:OutputManagementPlan .
+
+dataCite:rtg_PeerReview a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "PeerReview"@en ;
+    skos:notation "PeerReview" ;
+    skos:definition "An evaluation of scientific, academic, or professional work by others working in the same field."@en ;
+    skos:exactMatch reteDcite:PeerReview ;
+    skos:closeMatch fabio:Review .
+
+dataCite:rtg_PhysicalObject a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "PhysicalObject"@en ;
+    skos:notation "PhysicalObject" ;
+    skos:definition "A physical specimen, sample, artifact, or 3D hardware object."@en ;
+    skos:exactMatch pulse:PhysicalObject, reteDcite:PhysicalObject .
+
+dataCite:rtg_Preprint a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Preprint"@en ;
+    skos:notation "Preprint" ;
+    skos:definition "A version of a research manuscript shared publicly prior to formal peer review."@en ;
+    skos:exactMatch pulse:Preprint, reteDcite:Preprint ;
+    skos:closeMatch fabio:Preprint .
+
+dataCite:rtg_Project a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Project"@en ;
+    skos:notation "Project" ;
+    skos:definition "A planned endeavor, typically funded and time-bounded, to achieve a research aim (added in DataCite 4.6)."@en ;
+    skos:exactMatch reteDcite:Project ;
+    skos:closeMatch schema:Project .
+
+dataCite:rtg_Report a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Report"@en ;
+    skos:notation "Report" ;
+    skos:definition "A separately published record of research results, technical investigations, or policy deliberations."@en ;
+    skos:exactMatch pulse:Report, reteDcite:Report ;
+    skos:closeMatch fabio:ReportDocument .
+
+dataCite:rtg_Service a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Service"@en ;
+    skos:notation "Service" ;
+    skos:definition "An organized system of apparatus, appliances, staff, or API endpoints supplying user needs."@en ;
+    skos:exactMatch reteDcite:Service .
+
+dataCite:rtg_Software a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Software"@en ;
+    skos:notation "Software" ;
+    skos:definition "A computer program in source code or compiled form."@en ;
+    skos:exactMatch pulse:SoftwarePublication, reteDcite:Software ;
+    skos:closeMatch schema:SoftwareSourceCode .
+
+dataCite:rtg_Sound a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Sound"@en ;
+    skos:notation "Sound" ;
+    skos:definition "A resource primarily intended to be heard."@en ;
+    skos:exactMatch reteDcite:Sound .
+
+dataCite:rtg_Standard a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Standard"@en ;
+    skos:notation "Standard" ;
+    skos:definition "Document established by consensus providing rules or specifications."@en ;
+    skos:exactMatch reteDcite:Standard .
+
+dataCite:rtg_StudyRegistration a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "StudyRegistration"@en ;
+    skos:notation "StudyRegistration" ;
+    skos:definition "A time-stamped preregistration of a research study design and analysis plan (added in DataCite 4.5)."@en ;
+    skos:exactMatch reteDcite:StudyRegistration .
+
+dataCite:rtg_Text a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Text"@en ;
+    skos:notation "Text" ;
+    skos:definition "A resource consisting primarily of words for reading not covered by a specific textual subtype."@en ;
+    skos:exactMatch reteDcite:Text .
+
+dataCite:rtg_Workflow a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Workflow"@en ;
+    skos:notation "Workflow" ;
+    skos:definition "A structured series of automated computational or data-processing steps."@en ;
+    skos:exactMatch pulse:Workflow, reteDcite:Workflow .
+
+dataCite:rtg_Other a dataCite:ResourceTypeGeneralEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ;
+    skos:notation "Other" ;
+    skos:definition "A resource that does not fit any other DataCite resourceTypeGeneral value."@en ;
+    skos:exactMatch pulse:OtherPublicationType, reteDcite:OtherResource .
+
+dataCite:RelationTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DataCite RelationType Enumeration"@en ;
+    skos:definition "Controlled 38-value DataCite Metadata Schema 4.5/4.6 relationType vocabulary used on RelatedIdentifier and RelatedItem."@en ;
+    skos:exactMatch reteDcite:RelationType .
+
+dataCite:rel_IsCitedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsCitedBy"@en ;
+    skos:notation "IsCitedBy" ;
+    skos:definition "Indicates that B includes A in a citation."@en ;
+    skos:exactMatch reteDcite:rel-isCitedBy ;
+    skos:closeMatch cito:isCitedBy .
+
+dataCite:rel_Cites a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Cites"@en ;
+    skos:notation "Cites" ;
+    skos:definition "Indicates that A includes B in a citation."@en ;
+    skos:exactMatch reteDcite:rel-cites ;
+    skos:closeMatch cito:cites, pulse:references .
+
+dataCite:rel_IsSupplementTo a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsSupplementTo"@en ;
+    skos:notation "IsSupplementTo" ;
+    skos:definition "Indicates that A is a supplement to B (commonly used by Zenodo to link software/data to a paper or GitHub release)."@en ;
+    skos:exactMatch reteDcite:rel-isSupplementTo ;
+    skos:closeMatch pulse:relatedRepository .
+
+dataCite:rel_IsSupplementedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsSupplementedBy"@en ;
+    skos:notation "IsSupplementedBy" ;
+    skos:definition "Indicates that B is a supplement to A."@en ;
+    skos:exactMatch reteDcite:rel-isSupplementedBy ;
+    skos:closeMatch pulse:relatedRepository .
+
+dataCite:rel_IsContinuedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsContinuedBy"@en ;
+    skos:notation "IsContinuedBy" ;
+    skos:definition "Indicates A is continued by the work B."@en ;
+    skos:exactMatch reteDcite:rel-isContinuedBy .
+
+dataCite:rel_Continues a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Continues"@en ;
+    skos:notation "Continues" ;
+    skos:definition "Indicates A is a continuation of the work B."@en ;
+    skos:exactMatch reteDcite:rel-continues .
+
+dataCite:rel_IsDescribedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsDescribedBy"@en ;
+    skos:notation "IsDescribedBy" ;
+    skos:definition "Indicates A is described by B."@en ;
+    skos:exactMatch reteDcite:rel-isDescribedBy .
+
+dataCite:rel_Describes a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Describes"@en ;
+    skos:notation "Describes" ;
+    skos:definition "Indicates A describes B."@en ;
+    skos:exactMatch reteDcite:rel-describes .
+
+dataCite:rel_HasMetadata a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "HasMetadata"@en ;
+    skos:notation "HasMetadata" ;
+    skos:definition "Indicates resource A has additional metadata B."@en ;
+    skos:exactMatch reteDcite:rel-hasMetadata .
+
+dataCite:rel_IsMetadataFor a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsMetadataFor"@en ;
+    skos:notation "IsMetadataFor" ;
+    skos:definition "Indicates additional metadata A for a resource B."@en ;
+    skos:exactMatch reteDcite:rel-isMetadataFor .
+
+dataCite:rel_HasVersion a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "HasVersion"@en ;
+    skos:notation "HasVersion" ;
+    skos:definition "Indicates A has a versioned instance B (e.g. Zenodo concept DOI -> version DOI)."@en ;
+    skos:exactMatch reteDcite:rel-hasVersion ;
+    skos:closeMatch dct:hasVersion .
+
+dataCite:rel_IsVersionOf a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsVersionOf"@en ;
+    skos:notation "IsVersionOf" ;
+    skos:definition "Indicates A is a version of B (e.g. Zenodo version DOI -> concept DOI)."@en ;
+    skos:exactMatch reteDcite:rel-isVersionOf ;
+    skos:closeMatch dct:isVersionOf, pulse:conceptDoi .
+
+dataCite:rel_IsNewVersionOf a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsNewVersionOf"@en ;
+    skos:notation "IsNewVersionOf" ;
+    skos:definition "Indicates A is a new edition/version superseding B."@en ;
+    skos:exactMatch reteDcite:rel-isNewVersionOf ;
+    skos:closeMatch pav:previousVersion .
+
+dataCite:rel_IsPreviousVersionOf a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsPreviousVersionOf"@en ;
+    skos:notation "IsPreviousVersionOf" ;
+    skos:definition "Indicates A is a previous edition/version superseded by B."@en ;
+    skos:exactMatch reteDcite:rel-isPreviousVersionOf .
+
+dataCite:rel_IsPartOf a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsPartOf"@en ;
+    skos:notation "IsPartOf" ;
+    skos:definition "Indicates A is a portion of B."@en ;
+    skos:exactMatch reteDcite:rel-isPartOf ;
+    skos:closeMatch dct:isPartOf .
+
+dataCite:rel_HasPart a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "HasPart"@en ;
+    skos:notation "HasPart" ;
+    skos:definition "Indicates A includes the part B."@en ;
+    skos:exactMatch reteDcite:rel-hasPart ;
+    skos:closeMatch dct:hasPart .
+
+dataCite:rel_IsPublishedIn a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsPublishedIn"@en ;
+    skos:notation "IsPublishedIn" ;
+    skos:definition "Indicates A is published inside independent venue/book B."@en ;
+    skos:exactMatch reteDcite:rel-isPublishedIn .
+
+dataCite:rel_IsReferencedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsReferencedBy"@en ;
+    skos:notation "IsReferencedBy" ;
+    skos:definition "Indicates A is used as a source of information by B."@en ;
+    skos:exactMatch reteDcite:rel-isReferencedBy ;
+    skos:closeMatch cito:isCitedBy .
+
+dataCite:rel_References a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "References"@en ;
+    skos:notation "References" ;
+    skos:definition "Indicates B is used as a source of information for A."@en ;
+    skos:exactMatch reteDcite:rel-references ;
+    skos:closeMatch cito:cites, pulse:references .
+
+dataCite:rel_IsDocumentedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsDocumentedBy"@en ;
+    skos:notation "IsDocumentedBy" ;
+    skos:definition "Indicates B is documentation about/explaining A."@en ;
+    skos:exactMatch reteDcite:rel-isDocumentedBy .
+
+dataCite:rel_Documents a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Documents"@en ;
+    skos:notation "Documents" ;
+    skos:definition "Indicates A is documentation about/explaining B."@en ;
+    skos:exactMatch reteDcite:rel-documents .
+
+dataCite:rel_IsCompiledBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsCompiledBy"@en ;
+    skos:notation "IsCompiledBy" ;
+    skos:definition "Indicates B is used to compile or create A."@en ;
+    skos:exactMatch reteDcite:rel-isCompiledBy .
+
+dataCite:rel_Compiles a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Compiles"@en ;
+    skos:notation "Compiles" ;
+    skos:definition "Indicates B is the result of a compile or creation event using A."@en ;
+    skos:exactMatch reteDcite:rel-compiles .
+
+dataCite:rel_IsVariantFormOf a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsVariantFormOf"@en ;
+    skos:notation "IsVariantFormOf" ;
+    skos:definition "Indicates A is a variant or different form of B."@en ;
+    skos:exactMatch reteDcite:rel-isVariantFormOf .
+
+dataCite:rel_IsOriginalFormOf a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsOriginalFormOf"@en ;
+    skos:notation "IsOriginalFormOf" ;
+    skos:definition "Indicates A is the original form of which B is a variant."@en ;
+    skos:exactMatch reteDcite:rel-isOriginalFormOf .
+
+dataCite:rel_IsIdenticalTo a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsIdenticalTo"@en ;
+    skos:notation "IsIdenticalTo" ;
+    skos:definition "Indicates that A is identical to B, for use when two separate instances of the same resource are registered."@en ;
+    skos:exactMatch reteDcite:rel-isIdenticalTo .
+
+dataCite:rel_IsReviewedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsReviewedBy"@en ;
+    skos:notation "IsReviewedBy" ;
+    skos:definition "Indicates that A is reviewed by B."@en ;
+    skos:exactMatch reteDcite:rel-isReviewedBy ;
+    skos:closeMatch cito:isReviewedBy .
+
+dataCite:rel_Reviews a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Reviews"@en ;
+    skos:notation "Reviews" ;
+    skos:definition "Indicates that A is a review of B."@en ;
+    skos:exactMatch reteDcite:rel-reviews ;
+    skos:closeMatch cito:reviews .
+
+dataCite:rel_IsDerivedFrom a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsDerivedFrom"@en ;
+    skos:notation "IsDerivedFrom" ;
+    skos:definition "Indicates B is a source upon which A is based."@en ;
+    skos:exactMatch reteDcite:rel-isDerivedFrom ;
+    skos:closeMatch prov:wasDerivedFrom .
+
+dataCite:rel_IsSourceOf a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsSourceOf"@en ;
+    skos:notation "IsSourceOf" ;
+    skos:definition "Indicates A is a source upon which B is based."@en ;
+    skos:exactMatch reteDcite:rel-isSourceOf .
+
+dataCite:rel_IsRequiredBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsRequiredBy"@en ;
+    skos:notation "IsRequiredBy" ;
+    skos:definition "Indicates A is required by B."@en ;
+    skos:exactMatch reteDcite:rel-isRequiredBy ;
+    skos:closeMatch dct:isRequiredBy .
+
+dataCite:rel_Requires a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Requires"@en ;
+    skos:notation "Requires" ;
+    skos:definition "Indicates A requires B."@en ;
+    skos:exactMatch reteDcite:rel-requires ;
+    skos:closeMatch dct:requires .
+
+dataCite:rel_IsObsoletedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsObsoletedBy"@en ;
+    skos:notation "IsObsoletedBy" ;
+    skos:definition "Indicates A is replaced by B."@en ;
+    skos:exactMatch reteDcite:rel-isObsoletedBy ;
+    skos:closeMatch dct:isReplacedBy .
+
+dataCite:rel_Obsoletes a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Obsoletes"@en ;
+    skos:notation "Obsoletes" ;
+    skos:definition "Indicates A replaces B."@en ;
+    skos:exactMatch reteDcite:rel-obsoletes ;
+    skos:closeMatch dct:replaces .
+
+dataCite:rel_IsCollectedBy a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsCollectedBy"@en ;
+    skos:notation "IsCollectedBy" ;
+    skos:definition "Indicates A is collected by instrument/platform B (DataCite 4.5)."@en ;
+    skos:exactMatch reteDcite:rel-isCollectedBy .
+
+dataCite:rel_Collects a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Collects"@en ;
+    skos:notation "Collects" ;
+    skos:definition "Indicates instrument/platform A collects B (DataCite 4.5)."@en ;
+    skos:exactMatch reteDcite:rel-collects .
+
+dataCite:rel_IsTranslationOf a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IsTranslationOf"@en ;
+    skos:notation "IsTranslationOf" ;
+    skos:definition "Indicates A is a translation of B (DataCite 4.6)."@en ;
+    skos:exactMatch reteDcite:rel-isTranslationOf .
+
+dataCite:rel_HasTranslation a dataCite:RelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "HasTranslation"@en ;
+    skos:notation "HasTranslation" ;
+    skos:definition "Indicates B is a translation of A (DataCite 4.6)."@en ;
+    skos:exactMatch reteDcite:rel-hasTranslation .
+
+dataCite:ContributorTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DataCite ContributorType Enumeration"@en ;
+    skos:definition "Controlled DataCite Metadata Schema 4.5/4.6 contributorType vocabulary."@en .
+
+dataCite:contrib_ContactPerson a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ContactPerson"@en ;
+    skos:notation "ContactPerson" ;
+    skos:definition "Person with knowledge of how to access, troubleshoot, or address issues concerning the resource."@en .
+
+dataCite:contrib_DataCollector a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "DataCollector"@en ;
+    skos:notation "DataCollector" ;
+    skos:definition "Person/institution responsible for finding or gathering data under the guidelines of the author(s) or Principal Investigator."@en .
+
+dataCite:contrib_DataCurator a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "DataCurator"@en ;
+    skos:notation "DataCurator" ;
+    skos:definition "Person tasked with reviewing, enhancing, cleaning, or standardizing metadata and associated data."@en .
+
+dataCite:contrib_DataManager a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "DataManager"@en ;
+    skos:notation "DataManager" ;
+    skos:definition "Person or organization responsible for maintaining the finished resource."@en .
+
+dataCite:contrib_Distributor a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Distributor"@en ;
+    skos:notation "Distributor" ;
+    skos:definition "Institution tasked with generating/disseminating copies of the resource in print or electronic form."@en .
+
+dataCite:contrib_Editor a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Editor"@en ;
+    skos:notation "Editor" ;
+    skos:definition "A person who oversees the details related to the publication format of the resource."@en .
+
+dataCite:contrib_HostingInstitution a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "HostingInstitution"@en ;
+    skos:notation "HostingInstitution" ;
+    skos:definition "Organization allowing the resource to be available on the internet through hardware/software/operating support."@en .
+
+dataCite:contrib_Producer a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Producer"@en ;
+    skos:notation "Producer" ;
+    skos:definition "Typically a person or organization responsible for the artistry and form of a media product."@en .
+
+dataCite:contrib_ProjectLeader a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ProjectLeader"@en ;
+    skos:notation "ProjectLeader" ;
+    skos:definition "Person officially designated as head of project team or sub-project team instrumental in the work."@en .
+
+dataCite:contrib_ProjectManager a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ProjectManager"@en ;
+    skos:notation "ProjectManager" ;
+    skos:definition "Person officially designated as manager of a project, handling administrative and coordination responsibilities."@en .
+
+dataCite:contrib_ProjectMember a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ProjectMember"@en ;
+    skos:notation "ProjectMember" ;
+    skos:definition "Person on the membership list of a designated project/project team."@en .
+
+dataCite:contrib_RegistrationAgency a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "RegistrationAgency"@en ;
+    skos:notation "RegistrationAgency" ;
+    skos:definition "Institution/organization officially appointed by a Registration Authority to handle specific tasks within a defined area of responsibility."@en .
+
+dataCite:contrib_RegistrationAuthority a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "RegistrationAuthority"@en ;
+    skos:notation "RegistrationAuthority" ;
+    skos:definition "A standards-setting body from which Registration Agencies obtain official recognition and guidance."@en .
+
+dataCite:contrib_RelatedPerson a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "RelatedPerson"@en ;
+    skos:notation "RelatedPerson" ;
+    skos:definition "A person without a specifically defined role in the development of the resource, but who is someone the author wishes to recognize."@en .
+
+dataCite:contrib_Researcher a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Researcher"@en ;
+    skos:notation "Researcher" ;
+    skos:definition "A person involved in analyzing data, consulting, or conducting experiments for the resource."@en .
+
+dataCite:contrib_ResearchGroup a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ResearchGroup"@en ;
+    skos:notation "ResearchGroup" ;
+    skos:definition "Refers to a group of individuals with a lab, department, or division having a defined, common research purpose."@en .
+
+dataCite:contrib_RightsHolder a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "RightsHolder"@en ;
+    skos:notation "RightsHolder" ;
+    skos:definition "Person or institution owning or managing property rights, including intellectual property rights over the resource."@en .
+
+dataCite:contrib_Sponsor a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Sponsor"@en ;
+    skos:notation "Sponsor" ;
+    skos:definition "Person or organization that issued a contract or under the auspices of which a work has been written, printed, published, or developed."@en .
+
+dataCite:contrib_Supervisor a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Supervisor"@en ;
+    skos:notation "Supervisor" ;
+    skos:definition "Designated administrator over one or more groups/teams working to produce a resource, or academic thesis advisor."@en .
+
+dataCite:contrib_Translator a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Translator"@en ;
+    skos:notation "Translator" ;
+    skos:definition "A person or organization that renders a resource from one language into another (DataCite 4.6)."@en .
+
+dataCite:contrib_WorkPackageLeader a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "WorkPackageLeader"@en ;
+    skos:notation "WorkPackageLeader" ;
+    skos:definition "A Work Package Leader responsible for a comprehensive sub-project component."@en .
+
+dataCite:contrib_Other a dataCite:ContributorTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ;
+    skos:notation "Other" ;
+    skos:definition "Any person or institution making a significant contribution whose role does not fit other DataCite contributorType terms."@en .
+
+dataCite:DateTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DataCite DateType Enumeration"@en ;
+    skos:definition "Controlled DataCite Metadata Schema 4.5/4.6 dateType vocabulary."@en .
+
+dataCite:date_Accepted a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Accepted"@en ;
+    skos:notation "Accepted" ;
+    skos:definition "The date that the publisher accepted the resource into their system."@en .
+
+dataCite:date_Available a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Available"@en ;
+    skos:notation "Available" ;
+    skos:definition "The date the resource is made publicly available (may be an embargo release date)."@en .
+
+dataCite:date_Copyrighted a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Copyrighted"@en ;
+    skos:notation "Copyrighted" ;
+    skos:definition "The specific, documented date at which the resource receives a copyrighted status."@en .
+
+dataCite:date_Collected a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Collected"@en ;
+    skos:notation "Collected" ;
+    skos:definition "The date or date range in which data or samples were collected."@en .
+
+dataCite:date_Coverage a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Coverage"@en ;
+    skos:notation "Coverage" ;
+    skos:definition "The temporal span or historical period that the resource content covers (DataCite 4.6)."@en .
+
+dataCite:date_Created a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Created"@en ;
+    skos:notation "Created" ;
+    skos:definition "The date the resource itself was put together or created."@en .
+
+dataCite:date_Issued a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Issued"@en ;
+    skos:notation "Issued" ;
+    skos:definition "The date that the resource is published or distributed e.g. to a data center."@en .
+
+dataCite:date_Submitted a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Submitted"@en ;
+    skos:notation "Submitted" ;
+    skos:definition "The date the creator submits the resource to the publisher."@en .
+
+dataCite:date_Updated a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Updated"@en ;
+    skos:notation "Updated" ;
+    skos:definition "The date of the last update to the resource, when the resource is being added to."@en .
+
+dataCite:date_Valid a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Valid"@en ;
+    skos:notation "Valid" ;
+    skos:definition "The date or date range during which the dataset or resource is accurate/valid."@en .
+
+dataCite:date_Withdrawn a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Withdrawn"@en ;
+    skos:notation "Withdrawn" ;
+    skos:definition "The date the resource is removed or withdrawn."@en .
+
+dataCite:date_Other a dataCite:DateTypeEnumeration, skos:Concept ;
+    skos:prefLabel "Other"@en ;
+    skos:notation "Other" ;
+    skos:definition "Other lifecycle date described via dateInformation."@en .
+
+dataCite:StateEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DataCite DOI State Enumeration"@en ;
+    skos:definition "Wire values of dataCite:state on DataCite DOI records."@en .
+
+dataCite:state_draft a dataCite:StateEnumeration, skos:Concept ;
+    skos:prefLabel "draft"@en ;
+    skos:notation "draft" ;
+    skos:definition "Unregistered draft record existing only in DataCite Fabrica/API."@en .
+
+dataCite:state_registered a dataCite:StateEnumeration, skos:Concept ;
+    skos:prefLabel "registered"@en ;
+    skos:notation "registered" ;
+    skos:definition "Registered in the Handle system but hidden from DataCite Commons public search."@en .
+
+dataCite:state_findable a dataCite:StateEnumeration, skos:Concept ;
+    skos:prefLabel "findable"@en ;
+    skos:notation "findable" ;
+    skos:definition "Registered in the Handle system and publicly indexed in DataCite Commons and Public Data Files."@en .

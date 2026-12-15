@@ -1,0 +1,437 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/opencitations/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - OpenCitations Index & Meta (OCDM)",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/opencitations#.",
+  "x-platform": "opencitations",
+  "x-ontology-prefix": "openCitations",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/opencitations#",
+  "$defs": {
+    "IdentifierSchemeEnumeration": {
+      "type": "string",
+      "title": "OpenCitations Identifier Scheme Enumeration",
+      "description": "Persistent identifier prefix tokens used in OpenCitations id strings and Identifier nodes.",
+      "enum": [
+        "arxiv",
+        "crossref",
+        "doi",
+        "isbn",
+        "issn",
+        "jid",
+        "omid",
+        "openalex",
+        "orcid",
+        "pmcid",
+        "pmid",
+        "ror",
+        "viaf",
+        "wikidata"
+      ]
+    },
+    "ResourceTypeEnumeration": {
+      "type": "string",
+      "title": "OpenCitations Meta Resource Type Enumeration",
+      "description": "Space-separated lowercase wire values of openCitations:type in OpenCitations Meta API and CSV dumps.",
+      "enum": [
+        "book",
+        "book chapter",
+        "book part",
+        "book section",
+        "book series",
+        "book set",
+        "book track",
+        "component",
+        "data file",
+        "dataset",
+        "dissertation",
+        "edited book",
+        "journal",
+        "journal article",
+        "journal issue",
+        "journal volume",
+        "monograph",
+        "other",
+        "peer review",
+        "posted content",
+        "preprint",
+        "proceedings",
+        "proceedings article",
+        "proceedings series",
+        "reference book",
+        "reference entry",
+        "report",
+        "report series",
+        "standard",
+        "standard series",
+        "web content"
+      ]
+    },
+    "RoleEnumeration": {
+      "type": "string",
+      "title": "OpenCitations Agent Role Enumeration",
+      "description": "OCDM/PRO contributor roles represented by AgentRole nodes.",
+      "enum": [
+        "author",
+        "editor",
+        "publisher"
+      ]
+    },
+    "SelfCitationFlagEnumeration": {
+      "type": "string",
+      "title": "OpenCitations Self-Citation Flag Enumeration",
+      "description": "Wire values ('yes' / 'no') of openCitations:journal_sc and openCitations:author_sc in OpenCitations Index.",
+      "enum": [
+        "no",
+        "yes"
+      ]
+    },
+    "AgentRole": {
+      "type": "object",
+      "title": "OpenCitations Agent Role-in-Time",
+      "additionalProperties": true,
+      "properties": {
+        "agentOrder": {
+          "type": "integer",
+          "description": "1-based integer position of an AgentRole in the contributor list."
+        },
+        "hasNext": {
+          "$ref": "#/$defs/AgentRole",
+          "description": "OCDM linked-list successor pointer ordering consecutive AgentRole nodes on a resource."
+        },
+        "isHeldBy": {
+          "$ref": "#/$defs/ResponsibleAgent",
+          "description": "OCDM/PRO link from an AgentRole to the ResponsibleAgent holding it."
+        },
+        "omid": {
+          "type": "string",
+          "description": "OpenCitations Meta Identifier (e.g. 'br/0612345', 'ra/069876', 'ar/065432', 're/061111', 'id/062222')."
+        },
+        "withRole": {
+          "type": "string",
+          "description": "Role URI or role token ('author', 'editor', 'publisher') on an AgentRole."
+        }
+      },
+      "description": "Reified OCDM/PRO role-in-time node (OMID prefix 'ar/...') preserving author/editor/publisher role and linked-list ordering (hasNext / agentOrder) on a BibliographicResource."
+    },
+    "BibliographicResource": {
+      "type": "object",
+      "title": "OpenCitations Bibliographic Resource",
+      "additionalProperties": true,
+      "properties": {
+        "author": {
+          "type": "string",
+          "description": "Semicolon-separated formatted author list in Meta API/CSV: 'Family, Given [omid:ra/... orcid:0000-0000-0000-000X]; ...'."
+        },
+        "cites": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BibliographicResource"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/BibliographicResource"
+              }
+            }
+          ],
+          "description": "Direct BibliographicResource -> BibliographicResource citation edge (cito:cites)."
+        },
+        "doi": {
+          "type": "string",
+          "description": "Lowercased bare Digital Object Identifier extracted from id on BibliographicResource."
+        },
+        "editor": {
+          "type": "string",
+          "description": "Semicolon-separated formatted editor list in Meta API/CSV: 'Family, Given [omid:ra/... orcid:...]'."
+        },
+        "embodiment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResourceEmbodiment"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ResourceEmbodiment"
+              }
+            }
+          ],
+          "description": "OCDM/FaBiO link from a BibliographicResource to its ResourceEmbodiment."
+        },
+        "hasIdentifier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Identifier"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Identifier"
+              }
+            }
+          ],
+          "description": "OCDM/SPAR DataCite link attaching an Identifier node to a BibliographicResource or ResponsibleAgent."
+        },
+        "id": {
+          "type": "string",
+          "description": "Verbatim space-separated list of all known scheme:value PIDs of the BibliographicResource (e.g. 'doi:10.1007/... omid:br/0612345 openalex:W2741809807 pmid:123456')."
+        },
+        "isDocumentContextFor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AgentRole"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AgentRole"
+              }
+            }
+          ],
+          "description": "OCDM/PRO link from a BibliographicResource to an AgentRole."
+        },
+        "isbn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "ISBN of a book, chapter container, or proceedings volume."
+        },
+        "issn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "ISSN ('XXXX-XXXX') of the serial or containing venue."
+        },
+        "issue": {
+          "type": "string",
+          "description": "Issue designation string in OpenCitations Meta."
+        },
+        "omid": {
+          "type": "string",
+          "description": "OpenCitations Meta Identifier (e.g. 'br/0612345', 'ra/069876', 'ar/065432', 're/061111', 'id/062222')."
+        },
+        "openalex": {
+          "type": "string",
+          "description": "OpenAlex Work identifier ('W...') extracted from id on BibliographicResource."
+        },
+        "page": {
+          "type": "string",
+          "description": "Hyphenated starting-ending page range string (e.g. '101-118') in OpenCitations Meta."
+        },
+        "partOf": {
+          "$ref": "#/$defs/BibliographicResource",
+          "description": "OCDM/FRBR containment hierarchy edge (article -> issue -> volume -> journal, or chapter -> book)."
+        },
+        "pmcid": {
+          "type": "string",
+          "description": "PubMed Central identifier (PMC...) on BibliographicResource."
+        },
+        "pmid": {
+          "type": "string",
+          "description": "PubMed identifier extracted from id on BibliographicResource."
+        },
+        "pub_date": {
+          "type": "string",
+          "description": "Publication date string ('YYYY', 'YYYY-MM', or 'YYYY-MM-DD') in OpenCitations Meta."
+        },
+        "publisher": {
+          "type": "string",
+          "description": "Formatted publisher string in OpenCitations Meta: 'Publisher Name [omid:ra/... crossref:...]'."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the BibliographicResource (empty string '' when unrecorded in Meta CSV/API)."
+        },
+        "type": {
+          "type": "string",
+          "description": "Space-separated lowercase resource type label in OpenCitations Meta (e.g. 'journal article', 'book chapter', 'proceedings article', 'dataset', 'preprint')."
+        },
+        "venue": {
+          "type": "string",
+          "description": "Formatted containing venue string in Meta API/CSV: 'Venue Title [omid:br/... issn:XXXX-XXXX isbn:...]'."
+        },
+        "volume": {
+          "type": "string",
+          "description": "Volume designation string in OpenCitations Meta."
+        }
+      },
+      "description": "Bibliographic work or venue resource (OMID prefix 'br/...') returned by OpenCitations Meta API v1 (/metadata/{ids}) and Meta CSV/RDF dumps: articles, chapters, proceedings, books, journals, volumes, issues, preprints, and datasets."
+    },
+    "Citation": {
+      "type": "object",
+      "title": "OpenCitations Citation",
+      "additionalProperties": true,
+      "properties": {
+        "author_sc": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no"
+          ],
+          "description": "Author self-citation indicator ('yes' or 'no'): 'yes' when citing and cited works share at least one author."
+        },
+        "cited": {
+          "type": "string",
+          "description": "Identifier string (space-separated 'omid:br/... doi:10....' in API v2, or bare DOI/OMID) of the cited BibliographicResource."
+        },
+        "citing": {
+          "type": "string",
+          "description": "Identifier string (space-separated 'omid:br/... doi:10....' in API v2, or bare DOI/OMID) of the citing BibliographicResource."
+        },
+        "creation": {
+          "type": "string",
+          "description": "Publication date ('YYYY', 'YYYY-MM', or 'YYYY-MM-DD') of the citing resource establishing when the citation was created."
+        },
+        "hasCitationCreationDate": {
+          "type": "string",
+          "description": "OCDM/CiTO typed creation date (xsd:date / xsd:gYearMonth / xsd:gYear) on Citation."
+        },
+        "hasCitationTimeSpan": {
+          "type": "string",
+          "description": "OCDM/CiTO xsd:duration timespan on Citation."
+        },
+        "hasCitedEntity": {
+          "$ref": "#/$defs/BibliographicResource",
+          "description": "OCDM/CiTO link from a Citation to its cited BibliographicResource."
+        },
+        "hasCitingEntity": {
+          "$ref": "#/$defs/BibliographicResource",
+          "description": "OCDM/CiTO link from a Citation to its citing BibliographicResource."
+        },
+        "journal_sc": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no"
+          ],
+          "description": "Journal self-citation indicator ('yes' or 'no'): 'yes' when citing and cited works belong to the same venue."
+        },
+        "oci": {
+          "type": "string",
+          "description": "OpenCitations Citation Identifier uniquely identifying a directed citation edge (e.g. '06101801781-06180334099')."
+        },
+        "timespan": {
+          "type": "string",
+          "description": "ISO-8601 / XSD duration string ('P2Y4M11D' or negative '-P1M' when preprints/online-first invert dates) between citing creation date and cited publication date."
+        }
+      },
+      "description": "First-class reified citation record returned by OpenCitations Index API v2 (/citations/{id}, /references/{id}, /citation/{oci}) and Index CSV dumps, carrying oci, citing, cited, creation, timespan, journal_sc, and author_sc."
+    },
+    "Identifier": {
+      "type": "object",
+      "title": "OpenCitations Persistent Identifier",
+      "additionalProperties": true,
+      "properties": {
+        "hasLiteralValue": {
+          "type": "string",
+          "description": "Literal identifier string value on an OCDM Identifier (ito literal:hasLiteralValue)."
+        },
+        "omid": {
+          "type": "string",
+          "description": "OpenCitations Meta Identifier (e.g. 'br/0612345', 'ra/069876', 'ar/065432', 're/061111', 'id/062222')."
+        },
+        "usesIdentifierScheme": {
+          "type": "string",
+          "description": "Identifier scheme token or SPAR DataCite scheme URI on an Identifier."
+        }
+      },
+      "description": "Reified OCDM/SPAR DataCite identifier node (OMID prefix 'id/...') pairing usesIdentifierScheme (doi, omid, pmid, pmcid, openalex, orcid, issn, isbn, ror, wikidata, arxiv, jid) with hasLiteralValue."
+    },
+    "ResourceEmbodiment": {
+      "type": "object",
+      "title": "OpenCitations Resource Embodiment",
+      "additionalProperties": true,
+      "properties": {
+        "endingPage": {
+          "type": "string",
+          "description": "Ending page literal on a ResourceEmbodiment (prism:endingPage)."
+        },
+        "format": {
+          "type": "string",
+          "description": "MIME media type on a ResourceEmbodiment (dcterms:format)."
+        },
+        "omid": {
+          "type": "string",
+          "description": "OpenCitations Meta Identifier (e.g. 'br/0612345', 'ra/069876', 'ar/065432', 're/061111', 'id/062222')."
+        },
+        "startingPage": {
+          "type": "string",
+          "description": "Starting page literal on a ResourceEmbodiment (prism:startingPage)."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Access URL on a ResourceEmbodiment (frbr:exemplar / schema:url)."
+        }
+      },
+      "description": "OCDM print or digital manifestation node (OMID prefix 're/...') recording startingPage, endingPage, MIME format, and web access URL of a BibliographicResource."
+    },
+    "ResponsibleAgent": {
+      "type": "object",
+      "title": "OpenCitations Responsible Agent",
+      "additionalProperties": true,
+      "properties": {
+        "familyName": {
+          "type": "string",
+          "description": "Family name of a person ResponsibleAgent (foaf:familyName in OCDM)."
+        },
+        "givenName": {
+          "type": "string",
+          "description": "Given name of a person ResponsibleAgent (foaf:givenName in OCDM)."
+        },
+        "hasIdentifier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Identifier"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Identifier"
+              }
+            }
+          ],
+          "description": "OCDM/SPAR DataCite link attaching an Identifier node to a BibliographicResource or ResponsibleAgent."
+        },
+        "name": {
+          "type": "string",
+          "description": "Full agent or organization name on a ResponsibleAgent (foaf:name in OCDM)."
+        },
+        "omid": {
+          "type": "string",
+          "description": "OpenCitations Meta Identifier (e.g. 'br/0612345', 'ra/069876', 'ar/065432', 're/061111', 'id/062222')."
+        },
+        "orcid": {
+          "type": "string",
+          "description": "19-character ORCID iD ('0000-0000-0000-000X') on a ResponsibleAgent."
+        }
+      },
+      "description": "Person or organization agent (OMID prefix 'ra/...') acting as author, editor, or publisher of a BibliographicResource in OpenCitations Meta and the OpenCitations Data Model (OCDM)."
+    }
+  }
+}

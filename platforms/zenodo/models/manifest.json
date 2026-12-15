@@ -1,0 +1,116 @@
+{
+  "platform": "zenodo",
+  "prefix": "zenodo",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/zenodo#",
+  "primary_schema_strategy": "json_schema_xsd",
+  "generated_ttl_files": [
+    {
+      "file": "../zenodo-definitions.ttl",
+      "role": "definitions",
+      "bytes": 38307,
+      "sha256": "e3189fcc2e2f57847449bc3b87dfca1a589f7b33f3c0bd9ed3a3c0bbe503947b"
+    },
+    {
+      "file": "../zenodo-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 14683,
+      "sha256": "65ba1876d542f1209dee58109502988d6c44343f4611b67b5d1385f393cd79f2"
+    },
+    {
+      "file": "../zenodo-shapes.ttl",
+      "role": "shapes",
+      "bytes": 23702,
+      "sha256": "25fd8b5cf5a124c64673e3ee03145e88dc843df8d3ce8b7e96cc1528332c7d79"
+    },
+    {
+      "file": "../zenodo-combined.ttl",
+      "role": "combined",
+      "bytes": 76063,
+      "sha256": "c592bfd22d92d6ac81bf16979d5b38d186de3d60fd0634f792f82418656e7ccd"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "zenodo-combined.ttl",
+      "bytes": 37342,
+      "sha256": "a5d5b686f90d297b0ea18b2695901f1596f2dbee0b6537563420b5836e097a12",
+      "sliced": false
+    },
+    {
+      "file": "01_record-v6.0.0.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (draft-07)",
+      "source_url": "https://raw.githubusercontent.com/inveniosoftware/invenio-rdm-records/master/invenio_rdm_records/records/jsonschemas/records/record-v6.0.0.json",
+      "bytes": 15419,
+      "sha256": "bf029b1a74d851ff9c5474a9a528a0c4a0530026abf1698caf67f8efe6b95b88",
+      "sliced": false
+    },
+    {
+      "file": "02_communities-v1.0.0.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (draft-07)",
+      "source_url": "https://raw.githubusercontent.com/inveniosoftware/invenio-communities/master/invenio_communities/communities/records/jsonschemas/communities/communities-v1.0.0.json",
+      "bytes": 6484,
+      "sha256": "7ca18b428fd0eb3a56341f0e3579c9bd4faa056acfe7f883fb610bab55d5aa91",
+      "sliced": false
+    },
+    {
+      "file": "03_definitions-v2.0.0.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (draft-07)",
+      "source_url": "https://raw.githubusercontent.com/inveniosoftware/invenio-communities/master/invenio_communities/communities/records/jsonschemas/communities/definitions-v2.0.0.json",
+      "bytes": 11024,
+      "sha256": "f16f9c8f70add6264da367de172cd9680c5c8845aaf16bfe7037bb588341dc84",
+      "sliced": false
+    },
+    {
+      "file": "04_domain_fields.py",
+      "kind": "custom-fields-spec",
+      "format": "python/invenio-custom-fields",
+      "source_url": "https://raw.githubusercontent.com/zenodo/zenodo-rdm/master/site/zenodo_rdm/custom_fields/domain_fields.py",
+      "bytes": 31286,
+      "sha256": "7835018c63cf6ff5fde151d2aa925a13c6531b225b8def9b695c8a68de189741",
+      "sliced": false
+    },
+    {
+      "file": "05_init__.py",
+      "kind": "custom-fields-spec",
+      "format": "python/invenio-custom-fields",
+      "source_url": "https://raw.githubusercontent.com/zenodo/zenodo-rdm/master/site/zenodo_rdm/custom_fields/__init__.py",
+      "bytes": 2645,
+      "sha256": "c47d88358f70838bc427a0829c171ed903cdb3d2d9aff66fab77891008c258a8",
+      "sliced": false
+    },
+    {
+      "file": "06_metadata.xsd",
+      "kind": "xsd",
+      "format": "application/xml (XML Schema)",
+      "source_url": "https://schema.datacite.org/meta/kernel-4.5/metadata.xsd",
+      "bytes": 41985,
+      "sha256": "e37de897a5bfc51ffe4aa04930c68b607ff4b12ed68a32286920d08d93f713ee",
+      "sliced": false
+    },
+    {
+      "file": "07_schema.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/zenodo/schema.json",
+      "bytes": 18633,
+      "sha256": "dd4065a3d1a444d011f4d9f2f15b79fa71790bfbc1d87fcd0f770491f2ada6e1",
+      "sliced": false
+    },
+    {
+      "file": "08_zenodo.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/zenodo/zenodo.ttl",
+      "bytes": 11536,
+      "sha256": "dbbfbeca033fd2738a75282dccc63c013f358bee852b19bc2107638e87d389e0",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

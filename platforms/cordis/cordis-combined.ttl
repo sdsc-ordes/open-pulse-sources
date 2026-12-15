@@ -1,0 +1,1435 @@
+@prefix cordis: <https://openpulse.science/ontology/platforms/cordis#> .
+@prefix s66: <http://data.europa.eu/s66#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — EU CORDIS / EURIO (s66:)
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/cordis#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - EU CORDIS (EURIO Knowledge Graph)" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim EU CORDIS and EURIO (EUropean Research Information Ontology, http://data.europa.eu/s66#) classes and properties for European Union research and innovation projects, grants, grant payments, participating organizations and roles, principal investigators/persons, funding schemes and programme divisions, deliverables, publications, periodic report summaries, monetary amounts, and geographic sites, aligned with EURIO (s66:) and Open Pulse." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://cordis.europa.eu/>, <http://data.europa.eu/s66#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES (Verbatim EURIO s66: & CORDIS Entity Types)
+# ---------------------------------------------------------
+
+cordis:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Project"@en ;
+    skos:definition "EU-funded research and innovation project recorded in the CORDIS EURIO Knowledge Graph."@en ;
+    rdfs:subClassOf schema:Project ;
+    skos:exactMatch s66:Project .
+
+cordis:Grant a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Grant"@en ;
+    skos:definition "Financial grant agreement funding a CORDIS Project under an EU Framework Programme."@en ;
+    rdfs:subClassOf pulse:Funding ;
+    skos:exactMatch s66:Grant .
+
+cordis:GrantPayment a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Grant Payment"@en ;
+    skos:definition "Individual EU financial contribution allocation or disbursement under a CORDIS Grant to a beneficiary OrganisationRole."@en ;
+    skos:exactMatch s66:GrantPayment .
+
+cordis:Organisation a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Organisation"@en ;
+    skos:definition "Legal entity participating in EU-funded research projects (beneficiary, coordinator, partner, or third party)."@en ;
+    rdfs:subClassOf org:Organization ;
+    skos:exactMatch s66:Organisation .
+
+cordis:ForProfitOrganisation a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS For-Profit Organisation"@en ;
+    skos:definition "Private commercial enterprise participating in a CORDIS project."@en ;
+    rdfs:subClassOf cordis:Organisation ;
+    skos:exactMatch s66:ForProfitOrganisation .
+
+cordis:SME a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Small or Medium-Sized Enterprise"@en ;
+    skos:definition "EU-classified Small or Medium-Sized Enterprise (SME) participating in a CORDIS project."@en ;
+    rdfs:subClassOf cordis:ForProfitOrganisation ;
+    skos:exactMatch s66:SME .
+
+cordis:ResearchOrganisation a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Research Organisation"@en ;
+    skos:definition "Public or private research institute participating in a CORDIS project."@en ;
+    rdfs:subClassOf cordis:Organisation ;
+    skos:exactMatch s66:ResearchOrganisation .
+
+cordis:HigherOrSecondaryEducation a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Higher or Secondary Education Establishment"@en ;
+    skos:definition "University, polytechnic, or secondary/higher education institution participating in a CORDIS project."@en ;
+    rdfs:subClassOf cordis:Organisation ;
+    skos:exactMatch s66:HigherOrSecondaryEducation .
+
+cordis:PublicBody a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Public Body"@en ;
+    skos:definition "Public administration, ministry, municipality, or statutory government body (excluding research centers and universities) participating in a CORDIS project."@en ;
+    rdfs:subClassOf cordis:Organisation ;
+    skos:exactMatch s66:PublicBody .
+
+cordis:FundingAgency a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Funding Agency"@en ;
+    skos:definition "Executive agency or European Commission body implementing a FundingScheme and disbursing Grants."@en ;
+    rdfs:subClassOf org:Organization ;
+    skos:exactMatch s66:FundingAgency .
+
+cordis:Person a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Person"@en ;
+    skos:definition "Individual researcher, principal investigator, Marie Sklodowska-Curie fellow, or project contact modeled in EURIO."@en ;
+    rdfs:subClassOf schema:Person ;
+    skos:exactMatch s66:Person .
+
+cordis:PersonRole a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Person Role"@en ;
+    skos:definition "Reified role played by a Person in a CORDIS Project or Organisation."@en ;
+    rdfs:subClassOf org:Membership ;
+    skos:exactMatch s66:PersonRole .
+
+cordis:OrganisationRole a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Organisation Role"@en ;
+    skos:definition "Reified consortium participation role linking an Organisation to a Project, Grant, and GrantPayment (e.g. coordinator, participant, thirdParty)."@en ;
+    rdfs:subClassOf org:Membership ;
+    skos:exactMatch s66:OrganisationRole .
+
+cordis:Result a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Project Result"@en ;
+    skos:definition "Research output produced by a CORDIS Project (superclass of publications, deliverables, and periodic report summaries)."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch s66:Result .
+
+cordis:ProjectDeliverable a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Project Deliverable"@en ;
+    skos:definition "Contractual project deliverable (report, dataset, software demonstrator, website, or prototype) produced by a CORDIS Project."@en ;
+    rdfs:subClassOf cordis:Result ;
+    skos:exactMatch s66:ProjectDeliverable .
+
+cordis:Deliverable a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Deliverable"@en ;
+    skos:definition "CORDIS deliverable entity (convenience alias of EURIO s66:ProjectDeliverable)."@en ;
+    rdfs:subClassOf cordis:ProjectDeliverable, cordis:Result ;
+    skos:closeMatch s66:ProjectDeliverable .
+
+cordis:ProjectPublication a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Project Publication"@en ;
+    skos:definition "Scholarly publication reported as a research output of a CORDIS Project."@en ;
+    rdfs:subClassOf cordis:Result, schema:ScholarlyArticle, pulse:Deposit ;
+    skos:exactMatch s66:ProjectPublication .
+
+cordis:Publication a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Publication"@en ;
+    skos:definition "CORDIS scholarly publication entity (convenience alias of EURIO s66:ProjectPublication)."@en ;
+    rdfs:subClassOf cordis:ProjectPublication, schema:ScholarlyArticle ;
+    skos:closeMatch s66:ProjectPublication .
+
+cordis:JournalPaper a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Journal Paper"@en ;
+    skos:definition "Peer-reviewed journal article produced by a CORDIS Project."@en ;
+    rdfs:subClassOf cordis:ProjectPublication, schema:ScholarlyArticle ;
+    skos:exactMatch s66:JournalPaper .
+
+cordis:ProceedingsPaper a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Proceedings Paper"@en ;
+    skos:definition "Conference proceedings paper produced by a CORDIS Project."@en ;
+    rdfs:subClassOf cordis:ProjectPublication, schema:ScholarlyArticle ;
+    skos:exactMatch s66:ProceedingsPaper .
+
+cordis:Book a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Book"@en ;
+    skos:definition "Monograph or edited book produced by a CORDIS Project."@en ;
+    rdfs:subClassOf cordis:ProjectPublication ;
+    skos:exactMatch s66:Book .
+
+cordis:BookChapter a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Book Chapter"@en ;
+    skos:definition "Chapter or section in an edited book produced by a CORDIS Project."@en ;
+    rdfs:subClassOf cordis:ProjectPublication ;
+    skos:exactMatch s66:BookChapter .
+
+cordis:ThesisDissertation a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Thesis or Dissertation"@en ;
+    skos:definition "Doctoral or master's dissertation produced within a CORDIS Project."@en ;
+    rdfs:subClassOf cordis:ProjectPublication ;
+    skos:exactMatch s66:ThesisDissertation .
+
+cordis:ProjectReportSummary a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Project Report Summary"@en ;
+    skos:definition "Publishable periodic or final technical report summary submitted by a CORDIS Project consortium."@en ;
+    rdfs:subClassOf cordis:Result ;
+    skos:exactMatch s66:ProjectReportSummary .
+
+cordis:FundingScheme a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Funding Scheme"@en ;
+    skos:definition "EU Framework Programme, specific programme, call for proposals, action type, or topic node in the CORDIS funding hierarchy."@en ;
+    skos:exactMatch s66:FundingScheme .
+
+cordis:ProgrammeDivision a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Programme Division"@en ;
+    skos:definition "Sub-programme pillar, work programme thematic division, or project division within a CORDIS FundingScheme."@en ;
+    rdfs:subClassOf cordis:FundingScheme ;
+    skos:exactMatch s66:ProjectDivision .
+
+cordis:Acronym a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Acronym"@en ;
+    skos:definition "Reified acronym node carrying shortForm and definition for a CORDIS Project or Organisation."@en ;
+    skos:exactMatch s66:Acronym .
+
+cordis:Site a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Site"@en ;
+    skos:definition "Physical campus, headquarters, or project execution site of a CORDIS Organisation."@en ;
+    rdfs:subClassOf schema:Place ;
+    skos:exactMatch s66:Site .
+
+cordis:PostalAddress a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Postal Address"@en ;
+    skos:definition "Structured postal address of a CORDIS Site."@en ;
+    rdfs:subClassOf schema:PostalAddress ;
+    skos:exactMatch s66:PostalAddress .
+
+cordis:Coordinates a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Geographic Coordinates"@en ;
+    skos:definition "WGS84 latitude and longitude coordinates of a CORDIS Site."@en ;
+    rdfs:subClassOf schema:GeoCoordinates ;
+    skos:exactMatch s66:Coordinates .
+
+cordis:AdministrativeArea a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Administrative Area"@en ;
+    skos:definition "NUTS statistical region or sub-national administrative territory associated with a CORDIS Site."@en ;
+    rdfs:subClassOf schema:AdministrativeArea ;
+    skos:exactMatch s66:AdministrativeArea .
+
+cordis:Country a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Country"@en ;
+    skos:definition "Sovereign country entity in the CORDIS EURIO geographic reference hierarchy."@en ;
+    rdfs:subClassOf schema:Country ;
+    skos:exactMatch s66:Country .
+
+cordis:MonetaryAmount a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Monetary Amount"@en ;
+    skos:definition "Currency-qualified monetary amount (value + currency) used for project total cost, grant EC contribution, and payment tranches."@en ;
+    rdfs:subClassOf schema:MonetaryAmount ;
+    skos:exactMatch s66:MonetaryAmount .
+
+cordis:Concept a rdfs:Class, owl:Class ;
+    skos:prefLabel "CORDIS Classification Concept"@en ;
+    skos:definition "EuroSciVoc scientific taxonomy term, deliverable type concept, or funding scheme category in the CORDIS Knowledge Graph."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch s66:Concept .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim EURIO (s66:) & CORDIS Property Names
+# ---------------------------------------------------------
+
+# --- Identifiers, Titles & Core Descriptive Properties ---
+
+cordis:rcn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rcn"@en ;
+    skos:definition "CORDIS Record Control Number (non-negative integer catalog key across Projects, Organisations, Results, and FundingSchemes)."@en ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch s66:rcn ;
+    skos:closeMatch pulse:platformInternalId .
+
+cordis:identifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "identifier"@en ;
+    skos:definition "Primary CORDIS/EC business identifier (e.g. Grant Agreement number '101060684', PIC, deliverable number, or call ID)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier, schema:identifier ;
+    skos:exactMatch s66:identifier ;
+    skos:closeMatch pulse:platformInternalId .
+
+cordis:code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code"@en ;
+    skos:definition "Official programme, topic, or action code string on a FundingScheme or ProgrammeDivision (e.g. 'HORIZON-CL4-2022', 'RIA', 'ERC-STG')."@en ;
+    rdfs:domain cordis:FundingScheme ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:code .
+
+cordis:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Official title of a CORDIS Project, Result, Deliverable, Publication, or FundingScheme."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name, schema:headline ;
+    skos:exactMatch s66:title .
+
+cordis:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "label"@en ;
+    skos:definition "Human-readable display label (mirroring rdfs:label in flattened CORDIS exports)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf rdfs:label, schema:name .
+
+cordis:prefLabel a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prefLabel"@en ;
+    skos:definition "Preferred lexical label of a EuroSciVoc or classification Concept."@en ;
+    rdfs:domain cordis:Concept ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:prefLabel .
+
+cordis:abstract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "abstract"@en ;
+    skos:definition "Objective summary / abstract of a CORDIS Project or ProjectReportSummary."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:abstract, schema:description ;
+    skos:exactMatch s66:abstract .
+
+cordis:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Textual description of a Deliverable, FundingScheme, or ProjectReportSummary."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:exactMatch s66:description .
+
+cordis:keyword a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keyword"@en ;
+    skos:definition "Free-text subject keyword attached to a CORDIS Project or FundingScheme."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:keyword, pulse:keyword .
+
+cordis:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "Language code of a Result, ProjectPublication, Deliverable, or ReportSummary."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:language ;
+    skos:closeMatch pulse:language .
+
+cordis:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "External website URL of a CORDIS Project, Organisation, or Deliverable."@en ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch s66:url .
+
+# --- Temporal & Lifecycle Properties ---
+
+cordis:startDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "startDate"@en ;
+    skos:definition "Start date of a CORDIS Project, Grant, FundingScheme, or OrganisationRole."@en ;
+    rdfs:subPropertyOf time:hasBeginning ;
+    skos:exactMatch s66:startDate .
+
+cordis:endDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "endDate"@en ;
+    skos:definition "End date of a CORDIS Project, Grant, FundingScheme, or OrganisationRole."@en ;
+    rdfs:subPropertyOf time:hasEnd ;
+    skos:exactMatch s66:endDate .
+
+cordis:signatureDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "signatureDate"@en ;
+    skos:definition "Date on which the EC Grant Agreement for the Project was signed."@en ;
+    rdfs:domain cordis:Project ;
+    skos:exactMatch s66:signatureDate .
+
+cordis:terminationDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "terminationDate"@en ;
+    skos:definition "Timestamp of early termination of a CORDIS Project when applicable."@en ;
+    rdfs:domain cordis:Project ;
+    skos:exactMatch s66:terminationDate .
+
+cordis:duration a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "duration"@en ;
+    skos:definition "Duration of a Project, Grant, or FundingScheme (in months)."@en ;
+    rdfs:range xsd:nonNegativeInteger ;
+    skos:exactMatch s66:duration .
+
+cordis:projectStatus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "projectStatus"@en ;
+    skos:definition "Lifecycle status code of a CORDIS Project ('SIGNED', 'CLOSED', 'TERMINATED', 'ONGOING')."@en ;
+    rdfs:domain cordis:Project ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:projectStatus .
+
+# --- Project, Grant, FundingScheme & Monetary Relationships ---
+
+cordis:isFundedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isFundedBy"@en ;
+    skos:definition "Links a CORDIS Project to the Grant agreement that funds it."@en ;
+    rdfs:domain cordis:Project ;
+    rdfs:range cordis:Grant ;
+    owl:inverseOf cordis:funds ;
+    skos:exactMatch s66:isFundedBy .
+
+cordis:funds a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "funds"@en ;
+    skos:definition "Links a CORDIS Grant to the Project it finances."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:Project ;
+    owl:inverseOf cordis:isFundedBy ;
+    skos:exactMatch s66:funds .
+
+cordis:hasTotalCost a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasTotalCost"@en ;
+    skos:definition "Links a CORDIS Project to its overall consortium budget MonetaryAmount."@en ;
+    rdfs:domain cordis:Project ;
+    rdfs:range cordis:MonetaryAmount ;
+    skos:exactMatch s66:hasTotalCost .
+
+cordis:hasFundingAmount a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasFundingAmount"@en ;
+    skos:definition "Links a Grant or FundingScheme to its maximum EU financial contribution MonetaryAmount."@en ;
+    rdfs:range cordis:MonetaryAmount ;
+    skos:exactMatch s66:hasFundingAmount .
+
+cordis:hasPayment a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasPayment"@en ;
+    skos:definition "Links a Grant to an individual beneficiary GrantPayment."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:GrantPayment ;
+    owl:inverseOf cordis:isPaymentOf ;
+    skos:exactMatch s66:hasPayment .
+
+cordis:isPaymentOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isPaymentOf"@en ;
+    skos:definition "Links a GrantPayment back to its parent Grant."@en ;
+    rdfs:domain cordis:GrantPayment ;
+    rdfs:range cordis:Grant ;
+    owl:inverseOf cordis:hasPayment ;
+    skos:exactMatch s66:isPaymentOf .
+
+cordis:hasPaymentAmount a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasPaymentAmount"@en ;
+    skos:definition "Links a GrantPayment to its MonetaryAmount."@en ;
+    rdfs:domain cordis:GrantPayment ;
+    rdfs:range cordis:MonetaryAmount ;
+    skos:exactMatch s66:hasPaymentAmount .
+
+cordis:currency a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "currency"@en ;
+    skos:definition "Currency code or EU currency URI (typically 'EUR') on a MonetaryAmount."@en ;
+    rdfs:domain cordis:MonetaryAmount ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:currency .
+
+cordis:value a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "value"@en ;
+    skos:definition "Numeric decimal amount on a MonetaryAmount."@en ;
+    rdfs:domain cordis:MonetaryAmount ;
+    rdfs:range xsd:decimal ;
+    skos:exactMatch s66:value .
+
+cordis:isDisbursedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isDisbursedBy"@en ;
+    skos:definition "Links a Grant to the executive FundingAgency disbursing the award."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:FundingAgency ;
+    owl:inverseOf cordis:disburses ;
+    rdfs:subPropertyOf schema:funder ;
+    skos:exactMatch s66:isDisbursedBy .
+
+cordis:disburses a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "disburses"@en ;
+    skos:definition "Links a FundingAgency to a Grant it disburses."@en ;
+    rdfs:domain cordis:FundingAgency ;
+    rdfs:range cordis:Grant ;
+    owl:inverseOf cordis:isDisbursedBy ;
+    skos:exactMatch s66:disburses .
+
+cordis:implements a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "implements"@en ;
+    skos:definition "Links a FundingAgency to a FundingScheme it administers."@en ;
+    rdfs:domain cordis:FundingAgency ;
+    rdfs:range cordis:FundingScheme ;
+    owl:inverseOf cordis:isImplementedBy ;
+    skos:exactMatch s66:implements .
+
+cordis:isImplementedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isImplementedBy"@en ;
+    skos:definition "Links a FundingScheme to the FundingAgency administering it."@en ;
+    rdfs:domain cordis:FundingScheme ;
+    rdfs:range cordis:FundingAgency ;
+    owl:inverseOf cordis:implements ;
+    skos:exactMatch s66:isImplementedBy .
+
+cordis:hasGrant a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasGrant"@en ;
+    skos:definition "Links a FundingScheme or ProgrammeDivision to Grants awarded under it."@en ;
+    rdfs:domain cordis:FundingScheme ;
+    rdfs:range cordis:Grant ;
+    skos:exactMatch s66:hasGrant .
+
+cordis:hasFundingSchemeProgramme a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasFundingSchemeProgramme"@en ;
+    skos:definition "Links a Grant to its parent EU Framework Programme / sub-programme FundingScheme."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:FundingScheme ;
+    skos:exactMatch s66:hasFundingSchemeProgramme .
+
+cordis:hasFundingSchemeCall a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasFundingSchemeCall"@en ;
+    skos:definition "Links a Grant to the call-for-proposals FundingScheme node."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:FundingScheme ;
+    skos:exactMatch s66:hasFundingSchemeCall .
+
+cordis:hasFundingSchemeType a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasFundingSchemeType"@en ;
+    skos:definition "Links a Grant to its action-type FundingScheme (e.g. RIA, IA, CSA, ERC-STG, MSCA-PF)."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:FundingScheme ;
+    skos:exactMatch s66:hasFundingSchemeType .
+
+cordis:hasFundingSchemeTopic a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasFundingSchemeTopic"@en ;
+    skos:definition "Links a Grant to its work-programme topic FundingScheme."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:FundingScheme ;
+    skos:exactMatch s66:hasFundingSchemeTopic .
+
+cordis:hasFundingSchemeCategory a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasFundingSchemeCategory"@en ;
+    skos:definition "Links a FundingScheme to its taxonomy category Concept (programme, call, topic, action type)."@en ;
+    rdfs:domain cordis:FundingScheme ;
+    rdfs:range cordis:Concept ;
+    skos:exactMatch s66:hasFundingSchemeCategory .
+
+cordis:isSubSchemeOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isSubSchemeOf"@en ;
+    skos:definition "Links a child FundingScheme or ProgrammeDivision to its parent FundingScheme."@en ;
+    rdfs:domain cordis:FundingScheme ;
+    rdfs:range cordis:FundingScheme ;
+    owl:inverseOf cordis:hasSubScheme ;
+    skos:exactMatch s66:isSubSchemeOf .
+
+cordis:hasSubScheme a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasSubScheme"@en ;
+    skos:definition "Links a parent FundingScheme to a child sub-programme or division."@en ;
+    rdfs:domain cordis:FundingScheme ;
+    rdfs:range cordis:FundingScheme ;
+    owl:inverseOf cordis:isSubSchemeOf ;
+    skos:exactMatch s66:hasSubScheme .
+
+cordis:hasRelatedScheme a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasRelatedScheme"@en ;
+    skos:definition "Links a FundingScheme to a horizontally related FundingScheme."@en ;
+    rdfs:domain cordis:FundingScheme ;
+    rdfs:range cordis:FundingScheme ;
+    skos:exactMatch s66:hasRelatedScheme .
+
+cordis:hasEuroSciVocClassification a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasEuroSciVocClassification"@en ;
+    skos:definition "Links a CORDIS Project to a EuroSciVoc scientific field Concept."@en ;
+    rdfs:domain cordis:Project ;
+    rdfs:range cordis:Concept ;
+    skos:exactMatch s66:hasEuroSciVocClassification ;
+    skos:closeMatch pulse:discipline .
+
+# --- Organisation, Person, Role & Acronym Properties ---
+
+cordis:legalName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "legalName"@en ;
+    skos:definition "Official registered legal name of an Organisation or FundingAgency."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch s66:legalName .
+
+cordis:vatNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "vatNumber"@en ;
+    skos:definition "Value-Added Tax (VAT) registration identifier of an Organisation."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:vatNumber .
+
+cordis:hasAcronym a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasAcronym"@en ;
+    skos:definition "Links a Project or Organisation to its reified Acronym node."@en ;
+    rdfs:range cordis:Acronym ;
+    owl:inverseOf cordis:isAcronymOf ;
+    skos:exactMatch s66:hasAcronym .
+
+cordis:isAcronymOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isAcronymOf"@en ;
+    skos:definition "Links an Acronym node back to the Project or Organisation it abbreviates."@en ;
+    rdfs:domain cordis:Acronym ;
+    owl:inverseOf cordis:hasAcronym ;
+    skos:exactMatch s66:isAcronymOf .
+
+cordis:shortForm a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "shortForm"@en ;
+    skos:definition "Abbreviated short string on an Acronym node (e.g. 'EPFL', 'BIORECER')."@en ;
+    rdfs:domain cordis:Acronym ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:shortForm .
+
+cordis:definition a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "definition"@en ;
+    skos:definition "Expanded full phrase corresponding to shortForm on an Acronym node."@en ;
+    rdfs:domain cordis:Acronym ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:definition .
+
+cordis:hasInvolvedParty a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasInvolvedParty"@en ;
+    skos:definition "Links a Project to a participating OrganisationRole or PersonRole."@en ;
+    rdfs:domain cordis:Project ;
+    owl:inverseOf cordis:isInvolvedIn ;
+    skos:exactMatch s66:hasInvolvedParty .
+
+cordis:isInvolvedIn a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isInvolvedIn"@en ;
+    skos:definition "Links an OrganisationRole or PersonRole to the Project in which it participates."@en ;
+    rdfs:range cordis:Project ;
+    owl:inverseOf cordis:hasInvolvedParty ;
+    skos:exactMatch s66:isInvolvedIn .
+
+cordis:hasBeneficiary a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasBeneficiary"@en ;
+    skos:definition "Links a Grant to a beneficiary OrganisationRole."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:OrganisationRole ;
+    owl:inverseOf cordis:isBeneficiaryOf ;
+    skos:exactMatch s66:hasBeneficiary .
+
+cordis:isBeneficiaryOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isBeneficiaryOf"@en ;
+    skos:definition "Links an OrganisationRole to the Grant under which it is a beneficiary."@en ;
+    rdfs:domain cordis:OrganisationRole ;
+    rdfs:range cordis:Grant ;
+    owl:inverseOf cordis:hasBeneficiary ;
+    skos:exactMatch s66:isBeneficiaryOf .
+
+cordis:hasRecipient a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasRecipient"@en ;
+    skos:definition "Links a GrantPayment to the recipient OrganisationRole."@en ;
+    rdfs:domain cordis:GrantPayment ;
+    rdfs:range cordis:OrganisationRole ;
+    owl:inverseOf cordis:isRecipientOf ;
+    skos:exactMatch s66:hasRecipient .
+
+cordis:isRecipientOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isRecipientOf"@en ;
+    skos:definition "Links an OrganisationRole to a GrantPayment it receives."@en ;
+    rdfs:domain cordis:OrganisationRole ;
+    rdfs:range cordis:GrantPayment ;
+    owl:inverseOf cordis:hasRecipient ;
+    skos:exactMatch s66:isRecipientOf .
+
+cordis:hasRole a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasRole"@en ;
+    skos:definition "Links an Organisation or Person to an OrganisationRole or PersonRole they hold."@en ;
+    owl:inverseOf cordis:isRoleOf ;
+    rdfs:subPropertyOf org:hasMembership ;
+    skos:exactMatch s66:hasRole .
+
+cordis:isRoleOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isRoleOf"@en ;
+    skos:definition "Links an OrganisationRole or PersonRole back to the Organisation or Person holding it."@en ;
+    owl:inverseOf cordis:hasRole ;
+    rdfs:subPropertyOf org:organization ;
+    skos:exactMatch s66:isRoleOf .
+
+cordis:roleLabel a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "roleLabel"@en ;
+    skos:definition "Consortium or project role label on OrganisationRole or PersonRole (e.g. 'coordinator', 'participant', 'thirdParty', 'associatedPartner')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:roleLabel ;
+    skos:closeMatch org:role .
+
+cordis:order a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "order"@en ;
+    skos:definition "One-based consortium participant ordering index on OrganisationRole."@en ;
+    rdfs:domain cordis:OrganisationRole ;
+    rdfs:range xsd:nonNegativeInteger ;
+    skos:exactMatch s66:order .
+
+cordis:givenName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "givenName"@en ;
+    skos:definition "Given/first name of a CORDIS Person in EURIO."@en ;
+    rdfs:domain cordis:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:givenName .
+
+cordis:familyName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "familyName"@en ;
+    skos:definition "Family/last name of a CORDIS Person in EURIO."@en ;
+    rdfs:domain cordis:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:familyName .
+
+cordis:fullName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fullName"@en ;
+    skos:definition "Formatted full display name of a CORDIS Person in EURIO."@en ;
+    rdfs:domain cordis:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch s66:fullName .
+
+cordis:email a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "email"@en ;
+    skos:definition "Contact email address of a CORDIS Person or Site in EURIO."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:email ;
+    skos:exactMatch s66:email .
+
+cordis:telephone a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "telephone"@en ;
+    skos:definition "Contact telephone number of a CORDIS Person or Site in EURIO."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:telephone .
+
+cordis:orcidId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcidId"@en ;
+    skos:definition "ORCID researcher identifier of a CORDIS Person when available."@en ;
+    rdfs:domain cordis:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:orcidIdentifier, s66:orcidId .
+
+# --- Result, Publication, Deliverable & Report Summary Properties ---
+
+cordis:hasResult a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasResult"@en ;
+    skos:definition "Links a CORDIS Project to a Result (ProjectPublication, ProjectDeliverable, or ProjectReportSummary) it produced."@en ;
+    rdfs:domain cordis:Project ;
+    rdfs:range cordis:Result ;
+    owl:inverseOf cordis:isResultOf ;
+    rdfs:subPropertyOf pulse:projectOutput ;
+    skos:exactMatch s66:hasResult .
+
+cordis:isResultOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isResultOf"@en ;
+    skos:definition "Links a Result back to the CORDIS Project that produced it."@en ;
+    rdfs:domain cordis:Result ;
+    rdfs:range cordis:Project ;
+    owl:inverseOf cordis:hasResult ;
+    skos:exactMatch s66:isResultOf .
+
+cordis:hasResultType a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasResultType"@en ;
+    skos:definition "Links a ProjectDeliverable or Result to its deliverable category Concept (e.g. Report, Demonstrator, Data, Websites)."@en ;
+    rdfs:range cordis:Concept ;
+    skos:exactMatch s66:hasResultType .
+
+cordis:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Digital Object Identifier URI or string of a CORDIS ProjectPublication or Project."@en ;
+    skos:exactMatch s66:doi, pulse:doi .
+
+cordis:author a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "author"@en ;
+    skos:definition "Semicolon- or comma-delimited author names literal on a CORDIS ProjectPublication."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:author ;
+    skos:closeMatch schema:author .
+
+cordis:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Publisher name literal on a CORDIS ProjectPublication."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:publisher ;
+    skos:exactMatch s66:publisher .
+
+cordis:publishedYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publishedYear"@en ;
+    skos:definition "Four-digit publication year on a CORDIS ProjectPublication."@en ;
+    rdfs:range xsd:nonNegativeInteger ;
+    skos:exactMatch s66:publishedYear .
+
+cordis:journalTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journalTitle"@en ;
+    skos:definition "Container journal or proceedings title on a CORDIS ProjectPublication."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:journalTitle .
+
+cordis:journalNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journalNumber"@en ;
+    skos:definition "Journal volume/issue designation string on a CORDIS ProjectPublication."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:journalNumber .
+
+cordis:publishedPages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publishedPages"@en ;
+    skos:definition "Page range string on a CORDIS ProjectPublication."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:publishedPages .
+
+cordis:issn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issn"@en ;
+    skos:definition "Serial ISSN string on a CORDIS ProjectPublication."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:issn .
+
+cordis:isbn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isbn"@en ;
+    skos:definition "Book or proceedings ISBN string on a CORDIS ProjectPublication."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:isbn .
+
+cordis:periodNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "periodNumber"@en ;
+    skos:definition "Reporting period sequence number on a ProjectReportSummary."@en ;
+    rdfs:domain cordis:ProjectReportSummary ;
+    rdfs:range xsd:nonNegativeInteger ;
+    skos:exactMatch s66:periodNumber .
+
+cordis:periodFrom a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "periodFrom"@en ;
+    skos:definition "Start date of the reporting period covered by a ProjectReportSummary."@en ;
+    rdfs:domain cordis:ProjectReportSummary ;
+    skos:exactMatch s66:periodFrom .
+
+cordis:periodTo a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "periodTo"@en ;
+    skos:definition "End date of the reporting period covered by a ProjectReportSummary."@en ;
+    rdfs:domain cordis:ProjectReportSummary ;
+    skos:exactMatch s66:periodTo .
+
+cordis:workPerformed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "workPerformed"@en ;
+    skos:definition "Narrative description of technical work performed during the reporting period on ProjectReportSummary."@en ;
+    rdfs:domain cordis:ProjectReportSummary ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:workPerformed .
+
+cordis:finalResults a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "finalResults"@en ;
+    skos:definition "Narrative summary of main results achieved and expected impact on ProjectReportSummary."@en ;
+    rdfs:domain cordis:ProjectReportSummary ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:finalResults .
+
+# --- Site, PostalAddress, Coordinates & NUTS Administrative Geography Properties ---
+
+cordis:hasSite a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasSite"@en ;
+    skos:definition "Links an Organisation to a physical Site."@en ;
+    rdfs:range cordis:Site ;
+    owl:inverseOf cordis:isSiteOf ;
+    skos:exactMatch s66:hasSite .
+
+cordis:isSiteOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isSiteOf"@en ;
+    skos:definition "Links a physical Site back to its owning Organisation."@en ;
+    rdfs:domain cordis:Site ;
+    owl:inverseOf cordis:hasSite ;
+    skos:exactMatch s66:isSiteOf .
+
+cordis:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Place or campus name of a Site, AdministrativeArea, or Country."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch s66:name .
+
+cordis:hasAddress a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasAddress"@en ;
+    skos:definition "Links a Site to its structured PostalAddress."@en ;
+    rdfs:domain cordis:Site ;
+    rdfs:range cordis:PostalAddress ;
+    skos:exactMatch s66:hasAddress .
+
+cordis:fullAddress a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fullAddress"@en ;
+    skos:definition "Single-line formatted postal address on PostalAddress."@en ;
+    rdfs:domain cordis:PostalAddress ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:fullAddress .
+
+cordis:streetAddress a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "streetAddress"@en ;
+    skos:definition "Street name and building number on PostalAddress."@en ;
+    rdfs:domain cordis:PostalAddress ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:streetAddress .
+
+cordis:postalCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "postalCode"@en ;
+    skos:definition "Postal/ZIP code string on PostalAddress."@en ;
+    rdfs:domain cordis:PostalAddress ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:postalCode .
+
+cordis:postOfficeBoxNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "postOfficeBoxNumber"@en ;
+    skos:definition "Post office box number on PostalAddress."@en ;
+    rdfs:domain cordis:PostalAddress ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:postOfficeBoxNumber .
+
+cordis:addressLocality a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "addressLocality"@en ;
+    skos:definition "City or municipality name on PostalAddress."@en ;
+    rdfs:domain cordis:PostalAddress ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:addressLocality ;
+    skos:closeMatch pulse:location .
+
+cordis:addressCountry a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "addressCountry"@en ;
+    skos:definition "Country name or EU Publications Office authority URI on PostalAddress."@en ;
+    rdfs:domain cordis:PostalAddress ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:addressCountry ;
+    skos:closeMatch pulse:country .
+
+cordis:hasCoordinates a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasCoordinates"@en ;
+    skos:definition "Links a Site to its WGS84 Coordinates node."@en ;
+    rdfs:domain cordis:Site ;
+    rdfs:range cordis:Coordinates ;
+    rdfs:subPropertyOf geo:location ;
+    skos:exactMatch s66:hasCoordinates .
+
+cordis:latitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "latitude"@en ;
+    skos:definition "WGS84 decimal latitude on Coordinates."@en ;
+    rdfs:domain cordis:Coordinates ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf geo:lat ;
+    skos:exactMatch s66:latitude .
+
+cordis:longitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "longitude"@en ;
+    skos:definition "WGS84 decimal longitude on Coordinates."@en ;
+    rdfs:domain cordis:Coordinates ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf geo:long ;
+    skos:exactMatch s66:longitude .
+
+cordis:hasGeographicalLocation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasGeographicalLocation"@en ;
+    skos:definition "Links a Site to a Country or NUTS AdministrativeArea node."@en ;
+    rdfs:domain cordis:Site ;
+    skos:exactMatch s66:hasGeographicalLocation .
+
+cordis:hasEUCountryCode a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasEUCountryCode"@en ;
+    skos:definition "Links a Country or AdministrativeArea to its EU Publications Office country code concept."@en ;
+    skos:exactMatch s66:hasEUCountryCode .
+
+cordis:hasISOCountryCode a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasISOCountryCode"@en ;
+    skos:definition "Links a Country or AdministrativeArea to its ISO 3166 country code concept."@en ;
+    skos:exactMatch s66:hasISOCountryCode .
+
+cordis:hasNUTS0code a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasNUTS0code"@en ;
+    skos:definition "Links an AdministrativeArea or Country to its Eurostat NUTS level-0 national territory code."@en ;
+    skos:exactMatch s66:hasNUTS0code .
+
+cordis:hasNUTS1code a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasNUTS1code"@en ;
+    skos:definition "Links an AdministrativeArea to its Eurostat NUTS level-1 major socio-economic region code."@en ;
+    rdfs:domain cordis:AdministrativeArea ;
+    skos:exactMatch s66:hasNUTS1code .
+
+cordis:hasNUTS2code a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasNUTS2code"@en ;
+    skos:definition "Links an AdministrativeArea to its Eurostat NUTS level-2 basic region code."@en ;
+    rdfs:domain cordis:AdministrativeArea ;
+    skos:exactMatch s66:hasNUTS2code .
+
+cordis:hasNUTS-2code a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasNUTS-2code"@en ;
+    skos:definition "Verbatim upstream EURIO typo variant of hasNUTS2code occurring in the CORDIS Knowledge Graph export."@en ;
+    rdfs:domain cordis:AdministrativeArea ;
+    skos:exactMatch s66:hasNUTS-2code ;
+    skos:editorialNote "Retained for 100% verbatim CORDIS EURIO KG coverage alongside canonical cordis:hasNUTS2code."@en .
+
+cordis:hasNUTS3code a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasNUTS3code"@en ;
+    skos:definition "Links an AdministrativeArea to its Eurostat NUTS level-3 small region code."@en ;
+    skos:exactMatch s66:hasNUTS3code .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — EU CORDIS / EURIO Controlled Values
+# ---------------------------------------------------------
+
+cordis:ProjectStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "CORDIS Project Status Enumeration"@en ;
+    skos:definition "Wire values of cordis:projectStatus (s66:projectStatus) on CORDIS Projects."@en .
+
+cordis:status_SIGNED a cordis:ProjectStatusEnumeration, skos:Concept ;
+    skos:prefLabel "SIGNED"@en ; skos:notation "SIGNED" ;
+    skos:definition "Grant agreement signed; project is active or commencing."@en .
+
+cordis:status_ONGOING a cordis:ProjectStatusEnumeration, skos:Concept ;
+    skos:prefLabel "ONGOING"@en ; skos:notation "ONGOING" ;
+    skos:definition "Project currently under execution."@en .
+
+cordis:status_CLOSED a cordis:ProjectStatusEnumeration, skos:Concept ;
+    skos:prefLabel "CLOSED"@en ; skos:notation "CLOSED" ;
+    skos:definition "Project execution and final reporting completed."@en .
+
+cordis:status_TERMINATED a cordis:ProjectStatusEnumeration, skos:Concept ;
+    skos:prefLabel "TERMINATED"@en ; skos:notation "TERMINATED" ;
+    skos:definition "Grant agreement terminated prior to scheduled completion."@en .
+
+cordis:ParticipantRoleEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "CORDIS Participant Role Enumeration"@en ;
+    skos:definition "Wire values of cordis:roleLabel (s66:roleLabel) on OrganisationRole."@en .
+
+cordis:role_coordinator a cordis:ParticipantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "coordinator"@en ; skos:notation "coordinator" ;
+    skos:definition "Lead beneficiary coordinating the project consortium."@en .
+
+cordis:role_participant a cordis:ParticipantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "participant"@en ; skos:notation "participant" ;
+    skos:definition "Beneficiary consortium member signatory to the grant agreement."@en .
+
+cordis:role_thirdParty a cordis:ParticipantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "thirdParty"@en ; skos:notation "thirdParty" ;
+    skos:definition "Affiliated entity or linked third party contributing resources to a beneficiary."@en .
+
+cordis:role_associatedPartner a cordis:ParticipantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "associatedPartner"@en ; skos:notation "associatedPartner" ;
+    skos:definition "Associated partner (e.g. Swiss or UK entity funded nationally) participating without direct EC budget transfer."@en .
+
+cordis:role_internationalPartner a cordis:ParticipantRoleEnumeration, skos:Concept ;
+    skos:prefLabel "internationalPartner"@en ; skos:notation "internationalPartner" ;
+    skos:definition "Non-EU international partner organization."@en .
+
+cordis:FrameworkProgrammeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "CORDIS EU Framework Programme Enumeration"@en ;
+    skos:definition "Top-level EU Research and Innovation Framework Programme codes on CORDIS FundingSchemes."@en .
+
+cordis:fp_HORIZON a cordis:FrameworkProgrammeEnumeration, skos:Concept ;
+    skos:prefLabel "HORIZON"@en ; skos:notation "HORIZON" ;
+    skos:definition "Horizon Europe Framework Programme (2021-2027)."@en .
+
+cordis:fp_H2020 a cordis:FrameworkProgrammeEnumeration, skos:Concept ;
+    skos:prefLabel "H2020"@en ; skos:notation "H2020" ;
+    skos:definition "Horizon 2020 — Eighth EU Framework Programme (2014-2020)."@en .
+
+cordis:fp_FP7 a cordis:FrameworkProgrammeEnumeration, skos:Concept ;
+    skos:prefLabel "FP7"@en ; skos:notation "FP7" ;
+    skos:definition "Seventh EU Framework Programme for Research and Technological Development (2007-2013)."@en .
+
+cordis:fp_FP6 a cordis:FrameworkProgrammeEnumeration, skos:Concept ;
+    skos:prefLabel "FP6"@en ; skos:notation "FP6" ;
+    skos:definition "Sixth EU Framework Programme (2002-2006)."@en .
+
+cordis:fp_FP5 a cordis:FrameworkProgrammeEnumeration, skos:Concept ;
+    skos:prefLabel "FP5"@en ; skos:notation "FP5" ;
+    skos:definition "Fifth EU Framework Programme (1998-2002)."@en .
+
+cordis:fp_EURATOM a cordis:FrameworkProgrammeEnumeration, skos:Concept ;
+    skos:prefLabel "EURATOM"@en ; skos:notation "EURATOM" ;
+    skos:definition "Euratom Research and Training Programme."@en .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — EU CORDIS / EURIO (s66:)
+# ---------------------------------------------------------
+# Open shapes (sh:closed false, zero sh:minCount) validating verbatim
+# CORDIS / EURIO RDF and JSON-LD payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/cordis#"}}
+
+cordis:ProjectShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Project ;
+    sh:closed false ;
+    rdfs:label "CORDIS Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO Project entities."@en ;
+    sh:property [ sh:path cordis:rcn ; sh:name "rcn" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:abstract ; sh:name "abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:keyword ; sh:name "keyword" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:projectStatus ; sh:name "projectStatus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:duration ; sh:name "duration" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:startDate ; sh:name "startDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:endDate ; sh:name "endDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:signatureDate ; sh:name "signatureDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:terminationDate ; sh:name "terminationDate" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:doi ; sh:name "doi" ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:url ; sh:name "url" ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ] ) ] ;
+    sh:property [ sh:path cordis:hasAcronym ; sh:name "hasAcronym" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:AcronymShape ] ;
+    sh:property [ sh:path cordis:isFundedBy ; sh:name "isFundedBy" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:GrantShape ] ;
+    sh:property [ sh:path cordis:hasTotalCost ; sh:name "hasTotalCost" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:MonetaryAmountShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:hasInvolvedParty ; sh:name "hasInvolvedParty" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasResult ; sh:name "hasResult" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:ResultShape ] ;
+    sh:property [ sh:path cordis:hasEuroSciVocClassification ; sh:name "hasEuroSciVocClassification" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:ConceptShape ] .
+
+cordis:GrantShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Grant ;
+    sh:closed false ;
+    rdfs:label "CORDIS Grant Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO Grant entities."@en ;
+    sh:property [ sh:path cordis:rcn ; sh:name "rcn" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:duration ; sh:name "duration" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:startDate ; sh:name "startDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:endDate ; sh:name "endDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:funds ; sh:name "funds" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:ProjectShape ] ;
+    sh:property [ sh:path cordis:hasFundingAmount ; sh:name "hasFundingAmount" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:MonetaryAmountShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:hasBeneficiary ; sh:name "hasBeneficiary" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:OrganisationRoleShape ] ;
+    sh:property [ sh:path cordis:hasPayment ; sh:name "hasPayment" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:GrantPaymentShape ] ;
+    sh:property [ sh:path cordis:isDisbursedBy ; sh:name "isDisbursedBy" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingAgencyShape ] ;
+    sh:property [ sh:path cordis:hasFundingSchemeProgramme ; sh:name "hasFundingSchemeProgramme" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingSchemeShape ] ;
+    sh:property [ sh:path cordis:hasFundingSchemeCall ; sh:name "hasFundingSchemeCall" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingSchemeShape ] ;
+    sh:property [ sh:path cordis:hasFundingSchemeType ; sh:name "hasFundingSchemeType" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingSchemeShape ] ;
+    sh:property [ sh:path cordis:hasFundingSchemeTopic ; sh:name "hasFundingSchemeTopic" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingSchemeShape ] .
+
+cordis:GrantPaymentShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:GrantPayment ;
+    sh:closed false ;
+    rdfs:label "CORDIS GrantPayment Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO GrantPayment entities."@en ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:isPaymentOf ; sh:name "isPaymentOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:GrantShape ] ;
+    sh:property [ sh:path cordis:hasPaymentAmount ; sh:name "hasPaymentAmount" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:MonetaryAmountShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:hasRecipient ; sh:name "hasRecipient" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:OrganisationRoleShape ] .
+
+cordis:OrganisationShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Organisation ;
+    sh:closed false ;
+    rdfs:label "CORDIS Organisation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO Organisation entities."@en ;
+    sh:property [ sh:path cordis:rcn ; sh:name "rcn" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:legalName ; sh:name "legalName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:vatNumber ; sh:name "vatNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:url ; sh:name "url" ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ] ) ] ;
+    sh:property [ sh:path cordis:hasAcronym ; sh:name "hasAcronym" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:AcronymShape ] ;
+    sh:property [ sh:path cordis:hasSite ; sh:name "hasSite" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:SiteShape ] ;
+    sh:property [ sh:path cordis:hasRole ; sh:name "hasRole" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:OrganisationRoleShape ] .
+
+cordis:ForProfitOrganisationShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:ForProfitOrganisation ;
+    sh:closed false ;
+    rdfs:label "CORDIS ForProfitOrganisation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ForProfitOrganisation entities."@en ;
+    sh:node cordis:OrganisationShape .
+
+cordis:SMEShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:SME ;
+    sh:closed false ;
+    rdfs:label "CORDIS SME Shape"@en ;
+    rdfs:comment "Open SHACL shape validating SME entities."@en ;
+    sh:node cordis:OrganisationShape .
+
+cordis:ResearchOrganisationShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:ResearchOrganisation ;
+    sh:closed false ;
+    rdfs:label "CORDIS ResearchOrganisation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ResearchOrganisation entities."@en ;
+    sh:node cordis:OrganisationShape .
+
+cordis:HigherOrSecondaryEducationShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:HigherOrSecondaryEducation ;
+    sh:closed false ;
+    rdfs:label "CORDIS HigherOrSecondaryEducation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating HigherOrSecondaryEducation entities."@en ;
+    sh:node cordis:OrganisationShape .
+
+cordis:PublicBodyShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:PublicBody ;
+    sh:closed false ;
+    rdfs:label "CORDIS PublicBody Shape"@en ;
+    rdfs:comment "Open SHACL shape validating PublicBody entities."@en ;
+    sh:node cordis:OrganisationShape .
+
+cordis:FundingAgencyShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:FundingAgency ;
+    sh:closed false ;
+    rdfs:label "CORDIS FundingAgency Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EURIO FundingAgency entities."@en ;
+    sh:property [ sh:path cordis:legalName ; sh:name "legalName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:implements ; sh:name "implements" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingSchemeShape ] ;
+    sh:property [ sh:path cordis:disburses ; sh:name "disburses" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:GrantShape ] .
+
+cordis:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Person ;
+    sh:closed false ;
+    rdfs:label "CORDIS Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EURIO Person entities."@en ;
+    sh:property [ sh:path cordis:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:givenName ; sh:name "givenName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:familyName ; sh:name "familyName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:fullName ; sh:name "fullName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:email ; sh:name "email" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:telephone ; sh:name "telephone" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:orcidId ; sh:name "orcidId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:hasRole ; sh:name "hasRole" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:PersonRoleShape ] .
+
+cordis:PersonRoleShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:PersonRole ;
+    sh:closed false ;
+    rdfs:label "CORDIS PersonRole Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EURIO PersonRole entities."@en ;
+    sh:property [ sh:path cordis:roleLabel ; sh:name "roleLabel" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:startDate ; sh:name "startDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:endDate ; sh:name "endDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:isRoleOf ; sh:name "isRoleOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:PersonShape ] ;
+    sh:property [ sh:path cordis:isInvolvedIn ; sh:name "isInvolvedIn" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:ProjectShape ] .
+
+cordis:OrganisationRoleShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:OrganisationRole ;
+    sh:closed false ;
+    rdfs:label "CORDIS OrganisationRole Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO OrganisationRole entities."@en ;
+    sh:property [ sh:path cordis:roleLabel ; sh:name "roleLabel" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:order ; sh:name "order" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:startDate ; sh:name "startDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:endDate ; sh:name "endDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:isRoleOf ; sh:name "isRoleOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:OrganisationShape ] ;
+    sh:property [ sh:path cordis:isInvolvedIn ; sh:name "isInvolvedIn" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:ProjectShape ] ;
+    sh:property [ sh:path cordis:isBeneficiaryOf ; sh:name "isBeneficiaryOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:GrantShape ] ;
+    sh:property [ sh:path cordis:isRecipientOf ; sh:name "isRecipientOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:GrantPaymentShape ] .
+
+cordis:ResultShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Result ;
+    sh:closed false ;
+    rdfs:label "CORDIS Result Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO Result entities."@en ;
+    sh:property [ sh:path cordis:rcn ; sh:name "rcn" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:language ; sh:name "language" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:url ; sh:name "url" ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ] ) ] ;
+    sh:property [ sh:path cordis:isResultOf ; sh:name "isResultOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:ProjectShape ] .
+
+cordis:ProjectDeliverableShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:ProjectDeliverable ;
+    sh:closed false ;
+    rdfs:label "CORDIS ProjectDeliverable Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO ProjectDeliverable entities."@en ;
+    sh:node cordis:ResultShape ;
+    sh:property [ sh:path cordis:hasResultType ; sh:name "hasResultType" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:ConceptShape ] .
+
+cordis:DeliverableShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Deliverable ;
+    sh:closed false ;
+    rdfs:label "CORDIS Deliverable Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS Deliverable entities."@en ;
+    sh:node cordis:ProjectDeliverableShape .
+
+cordis:ProjectPublicationShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:ProjectPublication ;
+    sh:closed false ;
+    rdfs:label "CORDIS ProjectPublication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO ProjectPublication entities."@en ;
+    sh:node cordis:ResultShape ;
+    sh:property [ sh:path cordis:doi ; sh:name "doi" ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:author ; sh:name "author" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:publishedYear ; sh:name "publishedYear" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:journalTitle ; sh:name "journalTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:journalNumber ; sh:name "journalNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:publishedPages ; sh:name "publishedPages" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:isbn ; sh:name "isbn" ; sh:datatype xsd:string ] .
+
+cordis:PublicationShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Publication ;
+    sh:closed false ;
+    rdfs:label "CORDIS Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS Publication entities."@en ;
+    sh:node cordis:ProjectPublicationShape .
+
+cordis:JournalPaperShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:JournalPaper ;
+    sh:closed false ;
+    rdfs:label "CORDIS JournalPaper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS JournalPaper entities."@en ;
+    sh:node cordis:ProjectPublicationShape .
+
+cordis:ProceedingsPaperShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:ProceedingsPaper ;
+    sh:closed false ;
+    rdfs:label "CORDIS ProceedingsPaper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS ProceedingsPaper entities."@en ;
+    sh:node cordis:ProjectPublicationShape .
+
+cordis:BookShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Book ;
+    sh:closed false ;
+    rdfs:label "CORDIS Book Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS Book entities."@en ;
+    sh:node cordis:ProjectPublicationShape .
+
+cordis:BookChapterShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:BookChapter ;
+    sh:closed false ;
+    rdfs:label "CORDIS BookChapter Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS BookChapter entities."@en ;
+    sh:node cordis:ProjectPublicationShape .
+
+cordis:ThesisDissertationShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:ThesisDissertation ;
+    sh:closed false ;
+    rdfs:label "CORDIS ThesisDissertation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS ThesisDissertation entities."@en ;
+    sh:node cordis:ProjectPublicationShape .
+
+cordis:ProjectReportSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:ProjectReportSummary ;
+    sh:closed false ;
+    rdfs:label "CORDIS ProjectReportSummary Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO ProjectReportSummary entities."@en ;
+    sh:node cordis:ResultShape ;
+    sh:property [ sh:path cordis:abstract ; sh:name "abstract" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:periodNumber ; sh:name "periodNumber" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:periodFrom ; sh:name "periodFrom" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:periodTo ; sh:name "periodTo" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:workPerformed ; sh:name "workPerformed" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:finalResults ; sh:name "finalResults" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+cordis:FundingSchemeShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:FundingScheme ;
+    sh:closed false ;
+    rdfs:label "CORDIS FundingScheme Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO FundingScheme entities."@en ;
+    sh:property [ sh:path cordis:rcn ; sh:name "rcn" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:code ; sh:name "code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:keyword ; sh:name "keyword" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:duration ; sh:name "duration" ; sh:or ( [ sh:datatype xsd:nonNegativeInteger ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:startDate ; sh:name "startDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:endDate ; sh:name "endDate" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:hasFundingAmount ; sh:name "hasFundingAmount" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:MonetaryAmountShape ] ;
+    sh:property [ sh:path cordis:isImplementedBy ; sh:name "isImplementedBy" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingAgencyShape ] ;
+    sh:property [ sh:path cordis:hasFundingSchemeCategory ; sh:name "hasFundingSchemeCategory" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:ConceptShape ] ;
+    sh:property [ sh:path cordis:isSubSchemeOf ; sh:name "isSubSchemeOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingSchemeShape ] ;
+    sh:property [ sh:path cordis:hasSubScheme ; sh:name "hasSubScheme" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingSchemeShape ] ;
+    sh:property [ sh:path cordis:hasRelatedScheme ; sh:name "hasRelatedScheme" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:FundingSchemeShape ] ;
+    sh:property [ sh:path cordis:hasGrant ; sh:name "hasGrant" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:GrantShape ] .
+
+cordis:ProgrammeDivisionShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:ProgrammeDivision ;
+    sh:closed false ;
+    rdfs:label "CORDIS ProgrammeDivision Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS ProgrammeDivision entities."@en ;
+    sh:node cordis:FundingSchemeShape .
+
+cordis:AcronymShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Acronym ;
+    sh:closed false ;
+    rdfs:label "CORDIS Acronym Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO Acronym nodes."@en ;
+    sh:property [ sh:path cordis:shortForm ; sh:name "shortForm" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:definition ; sh:name "definition" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:isAcronymOf ; sh:name "isAcronymOf" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+cordis:SiteShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Site ;
+    sh:closed false ;
+    rdfs:label "CORDIS Site Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO physical Site entities."@en ;
+    sh:property [ sh:path cordis:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:email ; sh:name "email" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:telephone ; sh:name "telephone" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:isSiteOf ; sh:name "isSiteOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:OrganisationShape ] ;
+    sh:property [ sh:path cordis:hasAddress ; sh:name "hasAddress" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:PostalAddressShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:hasCoordinates ; sh:name "hasCoordinates" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node cordis:CoordinatesShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:hasGeographicalLocation ; sh:name "hasGeographicalLocation" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+cordis:PostalAddressShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:PostalAddress ;
+    sh:closed false ;
+    rdfs:label "CORDIS PostalAddress Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO PostalAddress entities."@en ;
+    sh:property [ sh:path cordis:fullAddress ; sh:name "fullAddress" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:streetAddress ; sh:name "streetAddress" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:postalCode ; sh:name "postalCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:postOfficeBoxNumber ; sh:name "postOfficeBoxNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:addressLocality ; sh:name "addressLocality" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:addressCountry ; sh:name "addressCountry" ; sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:BlankNodeOrIRI ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] .
+
+cordis:CoordinatesShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Coordinates ;
+    sh:closed false ;
+    rdfs:label "CORDIS Coordinates Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO WGS84 Coordinates nodes."@en ;
+    sh:property [ sh:path cordis:latitude ; sh:name "latitude" ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:longitude ; sh:name "longitude" ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] .
+
+cordis:AdministrativeAreaShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:AdministrativeArea ;
+    sh:closed false ;
+    rdfs:label "CORDIS AdministrativeArea Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO NUTS AdministrativeArea entities."@en ;
+    sh:property [ sh:path cordis:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:hasEUCountryCode ; sh:name "hasEUCountryCode" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasISOCountryCode ; sh:name "hasISOCountryCode" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasNUTS0code ; sh:name "hasNUTS0code" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasNUTS1code ; sh:name "hasNUTS1code" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasNUTS2code ; sh:name "hasNUTS2code" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasNUTS-2code ; sh:name "hasNUTS-2code" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasNUTS3code ; sh:name "hasNUTS3code" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+cordis:CountryShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Country ;
+    sh:closed false ;
+    rdfs:label "CORDIS Country Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO Country entities."@en ;
+    sh:property [ sh:path cordis:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:hasEUCountryCode ; sh:name "hasEUCountryCode" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasISOCountryCode ; sh:name "hasISOCountryCode" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path cordis:hasNUTS0code ; sh:name "hasNUTS0code" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+cordis:MonetaryAmountShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:MonetaryAmount ;
+    sh:closed false ;
+    rdfs:label "CORDIS MonetaryAmount Shape"@en ;
+    rdfs:comment "Open SHACL shape validating CORDIS / EURIO MonetaryAmount nodes."@en ;
+    sh:property [ sh:path cordis:value ; sh:name "value" ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:currency ; sh:name "currency" ; sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:BlankNodeOrIRI ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] .
+
+cordis:ConceptShape
+    a sh:NodeShape ;
+    sh:targetClass cordis:Concept ;
+    sh:closed false ;
+    rdfs:label "CORDIS Concept Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EuroSciVoc and CORDIS classification Concept nodes."@en ;
+    sh:property [ sh:path cordis:prefLabel ; sh:name "prefLabel" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path cordis:label ; sh:name "label" ; sh:datatype xsd:string ] .

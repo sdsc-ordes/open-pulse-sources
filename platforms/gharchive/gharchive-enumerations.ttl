@@ -1,0 +1,107 @@
+@prefix ghArchive: <https://openpulse.science/ontology/platforms/gharchive#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix reteGh: <https://w3id.org/rete/gharchive#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — GH Archive Event Stream Vocabularies
+# ---------------------------------------------------------
+
+ghArchive:EventTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GH Archive Event Type Enumeration"@en ;
+    skos:definition "Wire values of ghArchive:type discriminating the 16 public GitHub timeline event classes in GH Archive."@en .
+
+ghArchive:event_PushEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "PushEvent"@en ; skos:notation "PushEvent" ;
+    skos:definition "Git push to a repository branch or tag."@en ; skos:closeMatch reteGh:PushEvent .
+ghArchive:event_PullRequestEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "PullRequestEvent"@en ; skos:notation "PullRequestEvent" ;
+    skos:definition "Pull request lifecycle action."@en ; skos:closeMatch reteGh:PullRequestEvent .
+ghArchive:event_IssuesEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IssuesEvent"@en ; skos:notation "IssuesEvent" ;
+    skos:definition "Issue lifecycle action."@en ; skos:closeMatch reteGh:IssuesEvent .
+ghArchive:event_IssueCommentEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "IssueCommentEvent"@en ; skos:notation "IssueCommentEvent" ;
+    skos:definition "Comment on an issue or pull request thread."@en ; skos:closeMatch reteGh:IssueCommentEvent .
+ghArchive:event_WatchEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "WatchEvent"@en ; skos:notation "WatchEvent" ;
+    skos:definition "Repository star action (action='started')."@en ; skos:closeMatch reteGh:WatchEvent .
+ghArchive:event_ForkEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ForkEvent"@en ; skos:notation "ForkEvent" ;
+    skos:definition "Repository fork creation."@en ; skos:closeMatch reteGh:ForkEvent .
+ghArchive:event_CreateEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "CreateEvent"@en ; skos:notation "CreateEvent" ;
+    skos:definition "Repository, branch, or tag creation."@en ; skos:closeMatch reteGh:CreateEvent .
+ghArchive:event_DeleteEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "DeleteEvent"@en ; skos:notation "DeleteEvent" ;
+    skos:definition "Branch or tag deletion."@en ; skos:closeMatch reteGh:DeleteEvent .
+ghArchive:event_ReleaseEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ReleaseEvent"@en ; skos:notation "ReleaseEvent" ;
+    skos:definition "GitHub Release publication or update."@en ; skos:closeMatch reteGh:ReleaseEvent .
+ghArchive:event_MemberEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "MemberEvent"@en ; skos:notation "MemberEvent" ;
+    skos:definition "Repository collaborator membership change."@en ; skos:closeMatch reteGh:MemberEvent .
+ghArchive:event_PublicEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "PublicEvent"@en ; skos:notation "PublicEvent" ;
+    skos:definition "Private repository switched to public visibility."@en ; skos:closeMatch reteGh:PublicEvent .
+ghArchive:event_CommitCommentEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "CommitCommentEvent"@en ; skos:notation "CommitCommentEvent" ;
+    skos:definition "Comment posted on a commit."@en ; skos:closeMatch reteGh:CommitCommentEvent .
+ghArchive:event_PullRequestReviewEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "PullRequestReviewEvent"@en ; skos:notation "PullRequestReviewEvent" ;
+    skos:definition "Pull request review submission, edit, or dismissal."@en ; skos:closeMatch reteGh:PullRequestReviewEvent .
+ghArchive:event_PullRequestReviewCommentEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "PullRequestReviewCommentEvent"@en ; skos:notation "PullRequestReviewCommentEvent" ;
+    skos:definition "Inline diff comment on a pull request review."@en ; skos:closeMatch reteGh:PullRequestReviewCommentEvent .
+ghArchive:event_GollumEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "GollumEvent"@en ; skos:notation "GollumEvent" ;
+    skos:definition "Wiki page creation or edit."@en ; skos:closeMatch reteGh:GollumEvent .
+ghArchive:event_DiscussionEvent a ghArchive:EventTypeEnumeration, skos:Concept ;
+    skos:prefLabel "DiscussionEvent"@en ; skos:notation "DiscussionEvent" ;
+    skos:definition "GitHub Discussions activity."@en ; skos:closeMatch reteGh:DiscussionEvent .
+
+ghArchive:RefTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GH Archive Ref Type Enumeration"@en ;
+    skos:definition "Wire values of ghArchive:ref_type inside CreateEvent and DeleteEvent payloads."@en .
+
+ghArchive:ref_type_branch a ghArchive:RefTypeEnumeration, skos:Concept ;
+    skos:prefLabel "branch"@en ;
+    skos:notation "branch" ;
+    skos:definition "Git branch reference."@en .
+
+ghArchive:ref_type_tag a ghArchive:RefTypeEnumeration, skos:Concept ;
+    skos:prefLabel "tag"@en ;
+    skos:notation "tag" ;
+    skos:definition "Git tag reference."@en .
+
+ghArchive:ref_type_repository a ghArchive:RefTypeEnumeration, skos:Concept ;
+    skos:prefLabel "repository"@en ;
+    skos:notation "repository" ;
+    skos:definition "Entire Git repository (CreateEvent only)."@en .
+
+ghArchive:PayloadActionEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GH Archive Payload Action Enumeration"@en ;
+    skos:definition "Common wire values of ghArchive:action across GH Archive event payloads."@en .
+
+ghArchive:action_opened a ghArchive:PayloadActionEnumeration, skos:Concept ;
+    skos:prefLabel "opened"@en ; skos:notation "opened" ; skos:definition "Issue or pull request opened."@en .
+ghArchive:action_closed a ghArchive:PayloadActionEnumeration, skos:Concept ;
+    skos:prefLabel "closed"@en ; skos:notation "closed" ; skos:definition "Issue or pull request closed (or merged when pull_request.merged is true)."@en .
+ghArchive:action_reopened a ghArchive:PayloadActionEnumeration, skos:Concept ;
+    skos:prefLabel "reopened"@en ; skos:notation "reopened" ; skos:definition "Issue or pull request reopened."@en .
+ghArchive:action_created a ghArchive:PayloadActionEnumeration, skos:Concept ;
+    skos:prefLabel "created"@en ; skos:notation "created" ; skos:definition "Comment, review comment, or release created."@en .
+ghArchive:action_published a ghArchive:PayloadActionEnumeration, skos:Concept ;
+    skos:prefLabel "published"@en ; skos:notation "published" ; skos:definition "Release published."@en .
+ghArchive:action_started a ghArchive:PayloadActionEnumeration, skos:Concept ;
+    skos:prefLabel "started"@en ; skos:notation "started" ; skos:definition "WatchEvent action signifying that the actor starred the repository."@en .
+ghArchive:action_added a ghArchive:PayloadActionEnumeration, skos:Concept ;
+    skos:prefLabel "added"@en ; skos:notation "added" ; skos:definition "Collaborator added in MemberEvent."@en .
+ghArchive:action_submitted a ghArchive:PayloadActionEnumeration, skos:Concept ;
+    skos:prefLabel "submitted"@en ; skos:notation "submitted" ; skos:definition "Pull request review submitted."@en .

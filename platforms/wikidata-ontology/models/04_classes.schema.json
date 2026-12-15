@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data.graphplaza.com/wikidata-ontology/schemas/classes.schema.json",
+  "title": "Wikidata class",
+  "description": "The class set of the Wikidata ontology: every item that is a wdt:P279 subject or object, or a wdt:P31 target.",
+  "type": "object",
+  "properties": {
+    "cls": {
+      "type": "string",
+      "format": "uri"
+    }
+  },
+  "required": [
+    "cls"
+  ]
+}

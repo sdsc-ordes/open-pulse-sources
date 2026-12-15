@@ -1,0 +1,310 @@
+@prefix depsDev: <https://openpulse.science/ontology/platforms/deps-dev#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — deps.dev API v3 & BigQuery
+# ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating raw
+# deps.dev API v3 JSON payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/deps-dev#"}}
+
+depsDev:PackageShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:Package ;
+    sh:closed false ;
+    rdfs:label "deps.dev Package Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /v3/systems/{system}/packages/{package} payloads."@en ;
+    sh:property [ sh:path depsDev:packageKey ; sh:name "packageKey" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:PackageKeyShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:purl ; sh:name "purl" ; sh:datatype xsd:string ; sh:pattern "^pkg:" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:versions ; sh:name "versions" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:VersionShape ] .
+
+depsDev:PackageKeyShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:PackageKey ;
+    sh:closed false ;
+    rdfs:label "deps.dev PackageKey Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested packageKey objects."@en ;
+    sh:property [
+        sh:path depsDev:system ;
+        sh:name "system" ;
+        sh:datatype xsd:string ;
+        sh:in ( "NPM" "GO" "MAVEN" "PYPI" "CARGO" "NUGET" "RUBYGEMS" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path depsDev:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+depsDev:VersionShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:Version ;
+    sh:closed false ;
+    rdfs:label "deps.dev Version Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /v3/systems/{system}/packages/{package}/versions/{version} payloads."@en ;
+    sh:property [ sh:path depsDev:versionKey ; sh:name "versionKey" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:VersionKeyShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:purl ; sh:name "purl" ; sh:datatype xsd:string ; sh:pattern "^pkg:" ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path depsDev:publishedAt ;
+        sh:name "publishedAt" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path depsDev:isDefault ; sh:name "isDefault" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:isDeprecated ; sh:name "isDeprecated" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:deprecated ; sh:name "deprecated" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:isRelease ; sh:name "isRelease" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:versionOrdinal ; sh:name "versionOrdinal" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:licenses ; sh:name "licenses" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path depsDev:licenseDetails ; sh:name "licenseDetails" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:LicenseDetailShape ] ;
+    sh:property [ sh:path depsDev:registries ; sh:name "registries" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path depsDev:advisoryKeys ; sh:name "advisoryKeys" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:AdvisoryKeyShape ] ;
+    sh:property [ sh:path depsDev:links ; sh:name "links" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:LinkShape ] ;
+    sh:property [ sh:path depsDev:slsaProvenance ; sh:name "slsaProvenance" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:SlsaProvenanceShape ] ;
+    sh:property [ sh:path depsDev:slsaProvenances ; sh:name "slsaProvenances" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:SlsaProvenanceShape ] ;
+    sh:property [ sh:path depsDev:attestations ; sh:name "attestations" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:AttestationShape ] ;
+    sh:property [ sh:path depsDev:upstreamIdentifiers ; sh:name "upstreamIdentifiers" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:UpstreamIdentifierShape ] ;
+    sh:property [ sh:path depsDev:relatedProjects ; sh:name "relatedProjects" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:RelatedProjectShape ] .
+
+depsDev:VersionKeyShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:VersionKey ;
+    sh:closed false ;
+    rdfs:label "deps.dev VersionKey Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested versionKey objects."@en ;
+    sh:property [
+        sh:path depsDev:system ;
+        sh:name "system" ;
+        sh:datatype xsd:string ;
+        sh:in ( "NPM" "GO" "MAVEN" "PYPI" "CARGO" "NUGET" "RUBYGEMS" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path depsDev:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:version ; sh:name "version" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+depsDev:LicenseDetailShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:LicenseDetail ;
+    sh:closed false ;
+    rdfs:label "deps.dev LicenseDetail Shape"@en ;
+    rdfs:comment "Open SHACL shape validating version.licenseDetails[] entries."@en ;
+    sh:property [ sh:path depsDev:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:spdx ; sh:name "spdx" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+depsDev:LinkShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:Link ;
+    sh:closed false ;
+    rdfs:label "deps.dev Link Shape"@en ;
+    rdfs:comment "Open SHACL shape validating version.links[] entries."@en ;
+    sh:property [ sh:path depsDev:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+depsDev:SlsaProvenanceShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:SlsaProvenance ;
+    sh:closed false ;
+    rdfs:label "deps.dev SlsaProvenance Shape"@en ;
+    rdfs:comment "Open SHACL shape validating SLSA provenance objects."@en ;
+    sh:property [ sh:path depsDev:sourceRepository ; sh:name "sourceRepository" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:commit ; sh:name "commit" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:verified ; sh:name "verified" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+depsDev:AttestationShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:Attestation ;
+    sh:closed false ;
+    rdfs:label "deps.dev Attestation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating version.attestations[] entries."@en ;
+    sh:property [ sh:path depsDev:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:verified ; sh:name "verified" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:sourceRepository ; sh:name "sourceRepository" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:commit ; sh:name "commit" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+depsDev:UpstreamIdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:UpstreamIdentifier ;
+    sh:closed false ;
+    rdfs:label "deps.dev UpstreamIdentifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating upstreamIdentifiers[] entries."@en ;
+    sh:property [ sh:path depsDev:packageName ; sh:name "packageName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:versionString ; sh:name "versionString" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+depsDev:RelatedProjectShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:RelatedProject ;
+    sh:closed false ;
+    rdfs:label "deps.dev RelatedProject Shape"@en ;
+    rdfs:comment "Open SHACL shape validating version.relatedProjects[] entries."@en ;
+    sh:property [ sh:path depsDev:projectKey ; sh:name "projectKey" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:ProjectKeyShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:relationProvenance ; sh:name "relationProvenance" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:relationType ; sh:name "relationType" ; sh:datatype xsd:string ; sh:in ( "SOURCE_REPO" "ISSUE_TRACKER" ) ; sh:maxCount 1 ] .
+
+depsDev:ProjectKeyShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:ProjectKey ;
+    sh:closed false ;
+    rdfs:label "deps.dev ProjectKey Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested projectKey objects."@en ;
+    sh:property [ sh:path depsDev:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+depsDev:ProjectShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:Project ;
+    sh:closed false ;
+    rdfs:label "deps.dev Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /v3/projects/{project} payloads."@en ;
+    sh:property [ sh:path depsDev:projectKey ; sh:name "projectKey" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:ProjectKeyShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:openIssuesCount ; sh:name "openIssuesCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:starsCount ; sh:name "starsCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:forksCount ; sh:name "forksCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:licenses ; sh:name "licenses" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path depsDev:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:ossFuzz ; sh:name "ossFuzz" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:OssFuzzInfoShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:scorecard ; sh:name "scorecard" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:ScorecardShape ; sh:maxCount 1 ] .
+
+depsDev:OssFuzzInfoShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:OssFuzzInfo ;
+    sh:closed false ;
+    rdfs:label "deps.dev OssFuzzInfo Shape"@en ;
+    rdfs:comment "Open SHACL shape validating project.ossFuzz objects."@en ;
+    sh:property [ sh:path depsDev:lineCount ; sh:name "lineCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:lineCoverCount ; sh:name "lineCoverCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:date ; sh:name "date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:configUrl ; sh:name "configUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+depsDev:ScorecardShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:Scorecard ;
+    sh:closed false ;
+    rdfs:label "deps.dev Scorecard Shape"@en ;
+    rdfs:comment "Open SHACL shape validating project.scorecard OpenSSF Scorecard objects."@en ;
+    sh:property [ sh:path depsDev:date ; sh:name "date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:repository ; sh:name "repository" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:ScorecardRepositoryShape ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path depsDev:overallScore ;
+        sh:name "overallScore" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path depsDev:checks ; sh:name "checks" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:ScorecardCheckShape ] ;
+    sh:property [ sh:path depsDev:metadata ; sh:name "metadata" ; sh:datatype xsd:string ] .
+
+depsDev:ScorecardRepositoryShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:ScorecardRepository ;
+    sh:closed false ;
+    rdfs:label "deps.dev ScorecardRepository Shape"@en ;
+    rdfs:comment "Open SHACL shape validating scorecard.repository objects."@en ;
+    sh:property [ sh:path depsDev:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:commit ; sh:name "commit" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+depsDev:ScorecardCheckShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:ScorecardCheck ;
+    sh:closed false ;
+    rdfs:label "deps.dev ScorecardCheck Shape"@en ;
+    rdfs:comment "Open SHACL shape validating scorecard.checks[] entries."@en ;
+    sh:property [ sh:path depsDev:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:documentation ; sh:name "documentation" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:ScorecardDocumentationShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:score ; sh:name "score" ; sh:datatype xsd:integer ; sh:minInclusive -1 ; sh:maxInclusive 10 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:reason ; sh:name "reason" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:details ; sh:name "details" ; sh:datatype xsd:string ] .
+
+depsDev:ScorecardDocumentationShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:ScorecardDocumentation ;
+    sh:closed false ;
+    rdfs:label "deps.dev ScorecardDocumentation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating scorecard.checks[].documentation objects."@en ;
+    sh:property [ sh:path depsDev:shortDescription ; sh:name "shortDescription" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+depsDev:DependencyGraphShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:DependencyGraph ;
+    sh:closed false ;
+    rdfs:label "deps.dev DependencyGraph Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /v3/systems/{system}/packages/{package}/versions/{version}:dependencies payloads."@en ;
+    sh:property [ sh:path depsDev:nodes ; sh:name "nodes" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:DependencyNodeShape ] ;
+    sh:property [ sh:path depsDev:edges ; sh:name "edges" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:DependencyEdgeShape ] ;
+    sh:property [ sh:path depsDev:error ; sh:name "error" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+depsDev:DependencyNodeShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:DependencyNode ;
+    sh:closed false ;
+    rdfs:label "deps.dev DependencyNode Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DependencyGraph.nodes[] vertices."@en ;
+    sh:property [ sh:path depsDev:versionKey ; sh:name "versionKey" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:VersionKeyShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:bundled ; sh:name "bundled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:relation ; sh:name "relation" ; sh:datatype xsd:string ; sh:in ( "SELF" "DIRECT" "INDIRECT" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:errors ; sh:name "errors" ; sh:datatype xsd:string ] .
+
+depsDev:DependencyEdgeShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:DependencyEdge ;
+    sh:closed false ;
+    rdfs:label "deps.dev DependencyEdge Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DependencyGraph.edges[] directed edges."@en ;
+    sh:property [ sh:path depsDev:fromNode ; sh:name "fromNode" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:toNode ; sh:name "toNode" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:requirement ; sh:name "requirement" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+depsDev:AdvisoryShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:Advisory ;
+    sh:closed false ;
+    rdfs:label "deps.dev Advisory Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /v3/advisories/{advisory} payloads."@en ;
+    sh:property [ sh:path depsDev:advisoryKey ; sh:name "advisoryKey" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:AdvisoryKeyShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:aliases ; sh:name "aliases" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path depsDev:cvss3Score ;
+        sh:name "cvss3Score" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path depsDev:cvss3Vector ; sh:name "cvss3Vector" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:severity ; sh:name "severity" ; sh:datatype xsd:string ; sh:in ( "NONE" "LOW" "MEDIUM" "HIGH" "CRITICAL" "UNKNOWN" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:githubSeverity ; sh:name "githubSeverity" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:sourceID ; sh:name "sourceID" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:sourceURL ; sh:name "sourceURL" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:referenceURLs ; sh:name "referenceURLs" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path depsDev:disclosed ; sh:name "disclosed" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:packages ; sh:name "packages" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node depsDev:AdvisoryPackageShape ] .
+
+depsDev:AdvisoryKeyShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:AdvisoryKey ;
+    sh:closed false ;
+    rdfs:label "deps.dev AdvisoryKey Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested advisoryKey objects."@en ;
+    sh:property [ sh:path depsDev:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+depsDev:AdvisoryPackageShape
+    a sh:NodeShape ;
+    sh:targetClass depsDev:AdvisoryPackage ;
+    sh:closed false ;
+    rdfs:label "deps.dev AdvisoryPackage Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Advisory.packages[] entries."@en ;
+    sh:property [ sh:path depsDev:system ; sh:name "system" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:affectedVersions ; sh:name "affectedVersions" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path depsDev:unaffectedVersions ; sh:name "unaffectedVersions" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

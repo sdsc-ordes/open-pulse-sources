@@ -1,0 +1,461 @@
+@prefix zenodo: <https://openpulse.science/ontology/platforms/zenodo#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Zenodo InvenioRDM REST API
+# ---------------------------------------------------------
+# Open shapes (sh:closed false, zero sh:minCount) validating verbatim
+# Zenodo /api/records/{id} and /api/communities/{slug} JSON payloads
+# wrapped with {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/zenodo#"}}.
+
+zenodo:RecordShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:Record ;
+    sh:closed false ;
+    rdfs:label "Zenodo Record Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /api/records/{id} payloads."@en ;
+    sh:property [
+        sh:path zenodo:id ;
+        sh:name "id" ;
+        sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path zenodo:recid ; sh:name "recid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:conceptrecid ; sh:name "conceptrecid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:conceptdoi ; sh:name "conceptdoi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:doi_url ; sh:name "doi_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:revision ; sh:name "revision" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path zenodo:owners ;
+        sh:name "owners" ;
+        sh:or ( [ sh:datatype xsd:integer ] [ sh:nodeKind sh:BlankNodeOrIRI ] )
+    ] ;
+    sh:property [ sh:path zenodo:status ; sh:name "status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:state ; sh:name "state" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:submitted ; sh:name "submitted" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path zenodo:created ;
+        sh:name "created" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zenodo:modified ;
+        sh:name "modified" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zenodo:updated ;
+        sh:name "updated" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zenodo:metadata ;
+        sh:name "metadata" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:RecordMetadataShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zenodo:files ;
+        sh:name "files" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:RecordFileShape
+    ] ;
+    sh:property [
+        sh:path zenodo:stats ;
+        sh:name "stats" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:RecordStatsShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zenodo:links ;
+        sh:name "links" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:LinksShape ;
+        sh:maxCount 1
+    ] .
+
+zenodo:RecordMetadataShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:RecordMetadata ;
+    sh:closed false ;
+    rdfs:label "Zenodo RecordMetadata Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested record.metadata payloads."@en ;
+    sh:property [ sh:path zenodo:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path zenodo:publication_date ;
+        sh:name "publication_date" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zenodo:embargo_date ;
+        sh:name "embargo_date" ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path zenodo:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path zenodo:access_right ;
+        sh:name "access_right" ;
+        sh:datatype xsd:string ;
+        sh:in ( "open" "embargoed" "restricted" "closed" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path zenodo:access_right_category ; sh:name "access_right_category" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:access_conditions ; sh:name "access_conditions" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path zenodo:license ;
+        sh:name "license" ;
+        sh:or (
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node zenodo:LicenseRefShape ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zenodo:resource_type ;
+        sh:name "resource_type" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:ResourceTypeShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zenodo:creators ;
+        sh:name "creators" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:CreatorShape
+    ] ;
+    sh:property [
+        sh:path zenodo:contributors ;
+        sh:name "contributors" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:ContributorShape
+    ] ;
+    sh:property [ sh:path zenodo:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path zenodo:notes ; sh:name "notes" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:references ; sh:name "references" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path zenodo:related_identifiers ;
+        sh:name "related_identifiers" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:RelatedIdentifierShape
+    ] ;
+    sh:property [
+        sh:path zenodo:alternate_identifiers ;
+        sh:name "alternate_identifiers" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:AlternateIdentifierShape
+    ] ;
+    sh:property [
+        sh:path zenodo:communities ;
+        sh:name "communities" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:CommunityRefShape
+    ] ;
+    sh:property [
+        sh:path zenodo:grants ;
+        sh:name "grants" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:GrantShape
+    ] ;
+    sh:property [ sh:path zenodo:version ; sh:name "version" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:journal_title ; sh:name "journal_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:journal_volume ; sh:name "journal_volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:journal_issue ; sh:name "journal_issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:journal_pages ; sh:name "journal_pages" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:conference_title ; sh:name "conference_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:conference_acronym ; sh:name "conference_acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:conference_dates ; sh:name "conference_dates" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:conference_place ; sh:name "conference_place" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:conference_url ; sh:name "conference_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:imprint_publisher ; sh:name "imprint_publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:imprint_isbn ; sh:name "imprint_isbn" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:imprint_place ; sh:name "imprint_place" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:partof_title ; sh:name "partof_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:partof_pages ; sh:name "partof_pages" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:thesis_university ; sh:name "thesis_university" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+zenodo:CreatorShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:Creator ;
+    sh:closed false ;
+    rdfs:label "Zenodo Creator Shape"@en ;
+    rdfs:comment "Open SHACL shape validating record.metadata.creators[] items."@en ;
+    sh:property [ sh:path zenodo:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:affiliation ; sh:name "affiliation" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path zenodo:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:gnd ; sh:name "gnd" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+zenodo:ContributorShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:Contributor ;
+    sh:closed false ;
+    rdfs:label "Zenodo Contributor Shape"@en ;
+    rdfs:comment "Open SHACL shape validating record.metadata.contributors[] items."@en ;
+    sh:property [ sh:path zenodo:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:affiliation ; sh:name "affiliation" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path zenodo:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:gnd ; sh:name "gnd" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+zenodo:ResourceTypeShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:ResourceType ;
+    sh:closed false ;
+    rdfs:label "Zenodo ResourceType Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested record.metadata.resource_type objects."@en ;
+    sh:property [
+        sh:path zenodo:type ;
+        sh:name "type" ;
+        sh:datatype xsd:string ;
+        sh:in ( "publication" "poster" "presentation" "dataset" "image" "video" "software" "lesson" "physicalobject" "workflow" "other" ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path zenodo:subtype ; sh:name "subtype" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+zenodo:LicenseRefShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:LicenseRef ;
+    sh:closed false ;
+    rdfs:label "Zenodo LicenseRef Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested record.metadata.license objects."@en ;
+    sh:property [ sh:path zenodo:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+zenodo:RelatedIdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:RelatedIdentifier ;
+    sh:closed false ;
+    rdfs:label "Zenodo RelatedIdentifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating record.metadata.related_identifiers[] items."@en ;
+    sh:property [ sh:path zenodo:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:relation ; sh:name "relation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:scheme ; sh:name "scheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path zenodo:resource_type ;
+        sh:name "resource_type" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:BlankNodeOrIRI ] ) ;
+        sh:maxCount 1
+    ] .
+
+zenodo:AlternateIdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:AlternateIdentifier ;
+    sh:closed false ;
+    rdfs:label "Zenodo AlternateIdentifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating record.metadata.alternate_identifiers[] items."@en ;
+    sh:property [ sh:path zenodo:identifier ; sh:name "identifier" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:scheme ; sh:name "scheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+zenodo:GrantShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:Grant ;
+    sh:closed false ;
+    rdfs:label "Zenodo Grant Shape"@en ;
+    rdfs:comment "Open SHACL shape validating record.metadata.grants[] items."@en ;
+    sh:property [ sh:path zenodo:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:code ; sh:name "code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:internal_id ; sh:name "internal_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:acronym ; sh:name "acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:program ; sh:name "program" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path zenodo:funder ;
+        sh:name "funder" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:FunderShape ;
+        sh:maxCount 1
+    ] .
+
+zenodo:FunderShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:Funder ;
+    sh:closed false ;
+    rdfs:label "Zenodo Funder Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested grant.funder objects."@en ;
+    sh:property [ sh:path zenodo:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:acronyms ; sh:name "acronyms" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path zenodo:links ;
+        sh:name "links" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:LinksShape ;
+        sh:maxCount 1
+    ] .
+
+zenodo:CommunityRefShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:CommunityRef ;
+    sh:closed false ;
+    rdfs:label "Zenodo CommunityRef Shape"@en ;
+    rdfs:comment "Open SHACL shape validating record.metadata.communities[] items."@en ;
+    sh:property [ sh:path zenodo:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+zenodo:RecordFileShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:RecordFile ;
+    sh:closed false ;
+    rdfs:label "Zenodo RecordFile Shape"@en ;
+    rdfs:comment "Open SHACL shape validating record.files[] items."@en ;
+    sh:property [ sh:path zenodo:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:checksum ; sh:name "checksum" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:bucket ; sh:name "bucket" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path zenodo:links ;
+        sh:name "links" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:LinksShape ;
+        sh:maxCount 1
+    ] .
+
+zenodo:RecordStatsShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:RecordStats ;
+    sh:closed false ;
+    rdfs:label "Zenodo RecordStats Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested record.stats usage metrics."@en ;
+    sh:property [ sh:path zenodo:downloads ; sh:name "downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:unique_downloads ; sh:name "unique_downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:views ; sh:name "views" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:unique_views ; sh:name "unique_views" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:version_downloads ; sh:name "version_downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:version_unique_downloads ; sh:name "version_unique_downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:version_views ; sh:name "version_views" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:version_unique_views ; sh:name "version_unique_views" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path zenodo:volume ;
+        sh:name "volume" ;
+        sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zenodo:version_volume ;
+        sh:name "version_volume" ;
+        sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] .
+
+zenodo:CommunityShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:Community ;
+    sh:closed false ;
+    rdfs:label "Zenodo Community Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /api/communities/{slug} payloads."@en ;
+    sh:property [ sh:path zenodo:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:slug ; sh:name "slug" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:revision ; sh:name "revision" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path zenodo:created ;
+        sh:name "created" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zenodo:updated ;
+        sh:name "updated" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zenodo:metadata ;
+        sh:name "metadata" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:CommunityMetadataShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zenodo:access ;
+        sh:name "access" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:CommunityAccessShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zenodo:links ;
+        sh:name "links" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:LinksShape ;
+        sh:maxCount 1
+    ] .
+
+zenodo:CommunityMetadataShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:CommunityMetadata ;
+    sh:closed false ;
+    rdfs:label "Zenodo CommunityMetadata Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested community.metadata payloads."@en ;
+    sh:property [ sh:path zenodo:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:curation_policy ; sh:name "curation_policy" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:page ; sh:name "page" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:website ; sh:name "website" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path zenodo:organizations ;
+        sh:name "organizations" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node zenodo:OrganizationRefShape
+    ] .
+
+zenodo:CommunityAccessShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:CommunityAccess ;
+    sh:closed false ;
+    rdfs:label "Zenodo CommunityAccess Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested community.access blocks."@en ;
+    sh:property [ sh:path zenodo:visibility ; sh:name "visibility" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:member_policy ; sh:name "member_policy" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:record_policy ; sh:name "record_policy" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+zenodo:OrganizationRefShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:OrganizationRef ;
+    sh:closed false ;
+    rdfs:label "Zenodo OrganizationRef Shape"@en ;
+    rdfs:comment "Open SHACL shape validating community.metadata.organizations[] entries."@en ;
+    sh:property [ sh:path zenodo:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+zenodo:LinksShape
+    a sh:NodeShape ;
+    sh:targetClass zenodo:Links ;
+    sh:closed false ;
+    rdfs:label "Zenodo Links Shape"@en ;
+    rdfs:comment "Open SHACL shape validating hypermedia links dictionaries on Zenodo payloads."@en ;
+    sh:property [ sh:path zenodo:self ; sh:name "self" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:self_html ; sh:name "self_html" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:html ; sh:name "html" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:parent ; sh:name "parent" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:parent_html ; sh:name "parent_html" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:parent_doi ; sh:name "parent_doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:latest ; sh:name "latest" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:latest_html ; sh:name "latest_html" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:versions ; sh:name "versions" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:files ; sh:name "files" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:bucket ; sh:name "bucket" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:archive ; sh:name "archive" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:badge ; sh:name "badge" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:download ; sh:name "download" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:iiif_manifest ; sh:name "iiif_manifest" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path zenodo:iiif_api ; sh:name "iiif_api" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

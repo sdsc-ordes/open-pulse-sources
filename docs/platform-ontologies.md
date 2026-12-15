@@ -2,8 +2,8 @@
 
 Every upstream platform and scholarly `.rete` graph indexed or served by
 `open-pulse-sources` aligns to a standalone, source-faithful **Open Pulse
-Platform Ontology** package in `open-pulse-ontology/src/platforms/<platform>/`
-under the namespace pattern:
+Platform Ontology & Data Model** package in `platforms/<platform>/` (`models/`
+plus the 4 generated `.ttl` files) under the namespace pattern:
 
 ```text
 https://openpulse.science/ontology/platforms/<platform>#
@@ -33,41 +33,41 @@ renaming:
 registry (`PLATFORM_ONTOLOGIES`) and provides `resolve_store_ontology(store_name)`
 and `resolve_dataset_ontology(dataset_key)`.
 
-| Platform (`platform`) | Prefix (`prefix`) | Namespace IRI (`ontology_iri`) | Ontology Repo Path | Index Stores / Catalog Keys |
+| Platform (`platform`) | Prefix (`prefix`) | Namespace IRI (`ontology_iri`) | Package Path (`platforms/`) | Index Stores / Catalog Keys |
 |---|---|---|---|---|
-| `biosyslit` | `biosyslit` | `https://openpulse.science/ontology/platforms/biosyslit#` | `src/platforms/biosyslit` | `.rete`: `biosyslit` |
-| `c4dt` | `c4dt` | `https://openpulse.science/ontology/platforms/c4dt#` | `src/platforms/c4dt` | `.rete`: `c4dt` |
-| `cordis` | `cordis` | `https://openpulse.science/ontology/platforms/cordis#` | `src/platforms/cordis` | `.rete`: `cordis` |
-| `crossref` | `crossRef` | `https://openpulse.science/ontology/platforms/crossref#` | `src/platforms/crossref` | `.rete`: `crossref`, `crossref-citations` |
-| `datacite` | `dataCite` | `https://openpulse.science/ontology/platforms/datacite#` | `src/platforms/datacite` | `.rete`: `datacite` |
-| `dblp` | `dblp` | `https://openpulse.science/ontology/platforms/dblp#` | `src/platforms/dblp` | `.rete`: `dblp` |
-| `deps-dev` | `depsDev` | `https://openpulse.science/ontology/platforms/deps-dev#` | `src/platforms/deps-dev` | `.rete`: `deps-dev`, `deps-dev-{cargo,pypi,npm-0}` |
-| `dockerhub` | `dockerHub` | `https://openpulse.science/ontology/platforms/dockerhub#` | `src/platforms/dockerhub` | store: `dockerhub` |
-| `ecosyste-ms` | `ecosysteMs` | `https://openpulse.science/ontology/platforms/ecosyste-ms#` | `src/platforms/ecosyste-ms` | `.rete`: `ecosyste-ms`, `ecosyste-ms-{science,papers,services}` |
-| `enac-it4research` | `enacIt4research` | `https://openpulse.science/ontology/platforms/enac-it4research#` | `src/platforms/enac-it4research` | `.rete`: `enac-it4research`, `epfl-enac-it4research` |
-| `epfl-graph` | `epflGraph` | `https://openpulse.science/ontology/platforms/epfl-graph#` | `src/platforms/epfl-graph` | store: `epfl_graph`; `.rete`: `epfl-graph`, `graphontology` |
-| `ethz-research-collection` | `ethzResearchCollection` | `https://openpulse.science/ontology/platforms/ethz-research-collection#` | `src/platforms/ethz-research-collection` | store: `ethz_research_collection`; `.rete`: `ethz-research-collection` |
-| `figshare` | `figshare` | `https://openpulse.science/ontology/platforms/figshare#` | `src/platforms/figshare` | `.rete`: `figshare` |
-| `gharchive` | `ghArchive` | `https://openpulse.science/ontology/platforms/gharchive#` | `src/platforms/gharchive` | `.rete`: `gharchive`, `gharchive-2026-06`, `github-archive` |
-| `github` | `gitHub` | `https://openpulse.science/ontology/platforms/github#` | `src/platforms/github` | stores: `github_{repos,users,organizations}` |
-| `gitlab` | `gitLab` | `https://openpulse.science/ontology/platforms/gitlab#` | `src/platforms/gitlab` | stores: `gitlab_{epfl,ethz,datascience}_{projects,groups,users}` |
-| `gotriple` | `goTriple` | `https://openpulse.science/ontology/platforms/gotriple#` | `src/platforms/gotriple` | `.rete`: `gotriple`, `go-triple` |
-| `huggingface` | `huggingFace` | `https://openpulse.science/ontology/platforms/huggingface#` | `src/platforms/huggingface` | stores: `huggingface_{models,datasets,spaces,users,organizations,papers}`; `.rete`: `hugging-face` |
-| `imaging-plaza` | `imagingPlaza` | `https://openpulse.science/ontology/platforms/imaging-plaza#` | `src/platforms/imaging-plaza` | `.rete`: `imaging-plaza` |
-| `infoscience` | `infoScience` | `https://openpulse.science/ontology/platforms/infoscience#` | `src/platforms/infoscience` | store: `infoscience`; `.rete`: `epfl-infoscience` |
-| `oamonitor` | `oaMonitor` | `https://openpulse.science/ontology/platforms/oamonitor#` | `src/platforms/oamonitor` | store: `oamonitor` |
-| `openaire` | `openAire` | `https://openpulse.science/ontology/platforms/openaire#` | `src/platforms/openaire` | `.rete`: `openaire` |
-| `openalex` | `openAlex` | `https://openpulse.science/ontology/platforms/openalex#` | `src/platforms/openalex` | store: `openalex`; `.rete`: `openalex`, `semopenalex`, `openalex-astrocytes` |
-| `opencitations` | `openCitations` | `https://openpulse.science/ontology/platforms/opencitations#` | `src/platforms/opencitations` | `.rete`: `opencitations`, `opencitations-{meta,index}` |
-| `orcid` | `orcid` | `https://openpulse.science/ontology/platforms/orcid#` | `src/platforms/orcid` | store: `orcid`; `.rete`: `orcid` |
-| `orkg` | `orkg` | `https://openpulse.science/ontology/platforms/orkg#` | `src/platforms/orkg` | `.rete`: `orkg` |
-| `oss-github-benchmark` | `ossGithubBenchmark` | `https://openpulse.science/ontology/platforms/oss-github-benchmark#` | `src/platforms/oss-github-benchmark` | `.rete`: `oss-github-benchmark`, `digital-sustainability-oss-github-benchmark` |
-| `renkulab` | `renkuLab` | `https://openpulse.science/ontology/platforms/renkulab#` | `src/platforms/renkulab` | store: `renkulab` |
-| `ror` | `ror` | `https://openpulse.science/ontology/platforms/ror#` | `src/platforms/ror` | store: `ror`; `.rete`: `ror` |
-| `snsf` | `snsf` | `https://openpulse.science/ontology/platforms/snsf#` | `src/platforms/snsf` | store: `snsf` |
-| `swissubase` | `swissUbase` | `https://openpulse.science/ontology/platforms/swissubase#` | `src/platforms/swissubase` | store: `swissubase`; `.rete`: `swissubase` |
-| `wikidata-ontology` | `wikidataOntology` | `https://openpulse.science/ontology/platforms/wikidata-ontology#` | `src/platforms/wikidata-ontology` | `.rete`: `wikidata-ontology` |
-| `zenodo` | `zenodo` | `https://openpulse.science/ontology/platforms/zenodo#` | `src/platforms/zenodo` | stores: `zenodo_{records,communities}`; `.rete`: `zenodo-records` |
+| `biosyslit` | `biosyslit` | `https://openpulse.science/ontology/platforms/biosyslit#` | `platforms/biosyslit` | `.rete`: `biosyslit` |
+| `c4dt` | `c4dt` | `https://openpulse.science/ontology/platforms/c4dt#` | `platforms/c4dt` | `.rete`: `c4dt` |
+| `cordis` | `cordis` | `https://openpulse.science/ontology/platforms/cordis#` | `platforms/cordis` | `.rete`: `cordis` |
+| `crossref` | `crossRef` | `https://openpulse.science/ontology/platforms/crossref#` | `platforms/crossref` | `.rete`: `crossref`, `crossref-citations` |
+| `datacite` | `dataCite` | `https://openpulse.science/ontology/platforms/datacite#` | `platforms/datacite` | `.rete`: `datacite` |
+| `dblp` | `dblp` | `https://openpulse.science/ontology/platforms/dblp#` | `platforms/dblp` | `.rete`: `dblp` |
+| `deps-dev` | `depsDev` | `https://openpulse.science/ontology/platforms/deps-dev#` | `platforms/deps-dev` | `.rete`: `deps-dev`, `deps-dev-{cargo,pypi,npm-0}` |
+| `dockerhub` | `dockerHub` | `https://openpulse.science/ontology/platforms/dockerhub#` | `platforms/dockerhub` | store: `dockerhub` |
+| `ecosyste-ms` | `ecosysteMs` | `https://openpulse.science/ontology/platforms/ecosyste-ms#` | `platforms/ecosyste-ms` | `.rete`: `ecosyste-ms`, `ecosyste-ms-{science,papers,services}` |
+| `enac-it4research` | `enacIt4research` | `https://openpulse.science/ontology/platforms/enac-it4research#` | `platforms/enac-it4research` | `.rete`: `enac-it4research`, `epfl-enac-it4research` |
+| `epfl-graph` | `epflGraph` | `https://openpulse.science/ontology/platforms/epfl-graph#` | `platforms/epfl-graph` | store: `epfl_graph`; `.rete`: `epfl-graph`, `graphontology` |
+| `ethz-research-collection` | `ethzResearchCollection` | `https://openpulse.science/ontology/platforms/ethz-research-collection#` | `platforms/ethz-research-collection` | store: `ethz_research_collection`; `.rete`: `ethz-research-collection` |
+| `figshare` | `figshare` | `https://openpulse.science/ontology/platforms/figshare#` | `platforms/figshare` | `.rete`: `figshare` |
+| `gharchive` | `ghArchive` | `https://openpulse.science/ontology/platforms/gharchive#` | `platforms/gharchive` | `.rete`: `gharchive`, `gharchive-2026-06`, `github-archive` |
+| `github` | `gitHub` | `https://openpulse.science/ontology/platforms/github#` | `platforms/github` | stores: `github_{repos,users,organizations}` |
+| `gitlab` | `gitLab` | `https://openpulse.science/ontology/platforms/gitlab#` | `platforms/gitlab` | stores: `gitlab_{epfl,ethz,datascience}_{projects,groups,users}` |
+| `gotriple` | `goTriple` | `https://openpulse.science/ontology/platforms/gotriple#` | `platforms/gotriple` | `.rete`: `gotriple`, `go-triple` |
+| `huggingface` | `huggingFace` | `https://openpulse.science/ontology/platforms/huggingface#` | `platforms/huggingface` | stores: `huggingface_{models,datasets,spaces,users,organizations,papers}`; `.rete`: `hugging-face` |
+| `imaging-plaza` | `imagingPlaza` | `https://openpulse.science/ontology/platforms/imaging-plaza#` | `platforms/imaging-plaza` | `.rete`: `imaging-plaza` |
+| `infoscience` | `infoScience` | `https://openpulse.science/ontology/platforms/infoscience#` | `platforms/infoscience` | store: `infoscience`; `.rete`: `epfl-infoscience` |
+| `oamonitor` | `oaMonitor` | `https://openpulse.science/ontology/platforms/oamonitor#` | `platforms/oamonitor` | store: `oamonitor` |
+| `openaire` | `openAire` | `https://openpulse.science/ontology/platforms/openaire#` | `platforms/openaire` | `.rete`: `openaire` |
+| `openalex` | `openAlex` | `https://openpulse.science/ontology/platforms/openalex#` | `platforms/openalex` | store: `openalex`; `.rete`: `openalex`, `semopenalex`, `openalex-astrocytes` |
+| `opencitations` | `openCitations` | `https://openpulse.science/ontology/platforms/opencitations#` | `platforms/opencitations` | `.rete`: `opencitations`, `opencitations-{meta,index}` |
+| `orcid` | `orcid` | `https://openpulse.science/ontology/platforms/orcid#` | `platforms/orcid` | store: `orcid`; `.rete`: `orcid` |
+| `orkg` | `orkg` | `https://openpulse.science/ontology/platforms/orkg#` | `platforms/orkg` | `.rete`: `orkg` |
+| `oss-github-benchmark` | `ossGithubBenchmark` | `https://openpulse.science/ontology/platforms/oss-github-benchmark#` | `platforms/oss-github-benchmark` | `.rete`: `oss-github-benchmark`, `digital-sustainability-oss-github-benchmark` |
+| `renkulab` | `renkuLab` | `https://openpulse.science/ontology/platforms/renkulab#` | `platforms/renkulab` | store: `renkulab` |
+| `ror` | `ror` | `https://openpulse.science/ontology/platforms/ror#` | `platforms/ror` | store: `ror`; `.rete`: `ror` |
+| `snsf` | `snsf` | `https://openpulse.science/ontology/platforms/snsf#` | `platforms/snsf` | store: `snsf` |
+| `swissubase` | `swissUbase` | `https://openpulse.science/ontology/platforms/swissubase#` | `platforms/swissubase` | store: `swissubase`; `.rete`: `swissubase` |
+| `wikidata-ontology` | `wikidataOntology` | `https://openpulse.science/ontology/platforms/wikidata-ontology#` | `platforms/wikidata-ontology` | `.rete`: `wikidata-ontology` |
+| `zenodo` | `zenodo` | `https://openpulse.science/ontology/platforms/zenodo#` | `platforms/zenodo` | stores: `zenodo_{records,communities}`; `.rete`: `zenodo-records` |
 
 ---
 
@@ -143,3 +143,29 @@ data dump, separate from normalized SQL projection columns:
   in `bootstrap()`).
 - **GitHub, GitLab, Infoscience, ETHZ Research Collection, SNSF, Docker Hub, OA Monitor**:
   Continue storing verbatim REST / OAI-PMH / CSV-row JSON payloads in `raw`.
+
+---
+
+## 4. Platform Data Models, Generated TTLs & Deterministic Compilers (`platforms/` & `tools/python/platforms/`)
+
+`platforms/<name>/` houses both the upstream machine-readable data models
+(`platforms/<name>/models/`) and the 4 generated RDF/SHACL Turtle files
+(`<name>-{definitions,enumerations,shapes,combined}.ttl`) for all 33 registered
+platforms. `tools/python/platforms/` contains the deterministic schema catalog,
+model synchronizer, and Turtle compilers:
+
+- `schemas_registry.json` & `fetch_schemas.py`: HTTP-verified catalog of `212`
+  official upstream schema URLs (OpenAPI 3.x / Swagger 2.0, JSON Schema, XSD/DTD,
+  GraphQL SDL, OWL/SHACL, Protobuf, CSV header schemas) and `173` reproducible
+  `GET` probe endpoints, validated offline against `platforms/` via
+  `uv run python tools/python/platforms/fetch_schemas.py --check`.
+- `sync_models.py`: deterministically populates `platforms/<name>/models/` with
+  each platform's upstream schema artifacts, a uniform Draft 2020-12
+  `platform-model.schema.json`, and SHA-256 `manifest.json`.
+- `from_openapi_schema.py` (**Method 1**): deterministic compiler from published
+  OpenAPI / JSON Schema / RDF specifications into 4-file platform `.ttl` bundles.
+- `from_api_probes.py` (**Method 2**): deterministic compiler from live or
+  captured HTTP `GET` wire JSON payloads into 4-file platform `.ttl` bundles.
+- `turtle_emitter.py`, `configs/*.json`, `overlays/*_overlay.json`, and
+  `compare_multi_platforms.py`: shared IR, declarative `pulse:`/`schema:`
+  alignment & `TRAP:` overlay sidecars, and schema-vs-wire discrepancy evaluator.

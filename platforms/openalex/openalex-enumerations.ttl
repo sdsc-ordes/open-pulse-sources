@@ -1,0 +1,286 @@
+@prefix openAlex: <https://openpulse.science/ontology/platforms/openalex#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix frapo: <http://purl.org/cerif/frapo/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — OpenAlex REST API v1 & Snapshot Wire Schema
+# ---------------------------------------------------------
+# Each member carries skos:notation with the exact wire string emitted by the
+# upstream platform and skos:exactMatch / skos:closeMatch to Open Pulse and
+# community vocabularies where applicable.
+
+openAlex:WorkTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAlex Work Type Enumeration"@en ;
+    skos:definition "Wire values of openAlex:type on OpenAlex Work entities."@en ;
+    skos:exactMatch pulse:PublicationTypeEnumeration .
+
+openAlex:work_type_article a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "article"@en ;
+    skos:notation "article" ;
+    skos:definition "Journal, conference proceedings, or repository scholarly article."@en ;
+    skos:exactMatch pulse:JournalArticle .
+
+openAlex:work_type_book_chapter a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book-chapter"@en ;
+    skos:notation "book-chapter" ;
+    skos:definition "Chapter published within an authored or edited book."@en ;
+    skos:exactMatch pulse:BookChapter .
+
+openAlex:work_type_dissertation a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dissertation"@en ;
+    skos:notation "dissertation" ;
+    skos:definition "Doctoral or master's thesis / academic dissertation."@en ;
+    skos:exactMatch pulse:Dissertation .
+
+openAlex:work_type_book a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book"@en ;
+    skos:notation "book" ;
+    skos:definition "Monograph or edited book."@en ;
+    skos:closeMatch fabio:Book .
+
+openAlex:work_type_dataset a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "dataset"@en ;
+    skos:notation "dataset" ;
+    skos:definition "Research dataset deposit."@en ;
+    skos:exactMatch pulse:DatasetPublication .
+
+openAlex:work_type_preprint a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "preprint"@en ;
+    skos:notation "preprint" ;
+    skos:definition "Unrefereed preprint or posted manuscript."@en ;
+    skos:exactMatch pulse:Preprint .
+
+openAlex:work_type_report a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "report"@en ;
+    skos:notation "report" ;
+    skos:definition "Technical report, working paper, or policy report."@en ;
+    skos:exactMatch pulse:Report .
+
+openAlex:work_type_peer_review a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "peer-review"@en ;
+    skos:notation "peer-review" ;
+    skos:definition "Published peer-review report."@en ;
+    skos:closeMatch fabio:Review .
+
+openAlex:work_type_reference_entry a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "reference-entry"@en ;
+    skos:notation "reference-entry" ;
+    skos:definition "Encyclopedia or reference-work entry."@en ;
+    skos:closeMatch fabio:ReferenceEntry .
+
+openAlex:work_type_standard a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "standard"@en ;
+    skos:notation "standard" ;
+    skos:definition "Technical specification or standard document."@en ;
+    skos:closeMatch fabio:TechnicalStandard .
+
+openAlex:work_type_editorial a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "editorial"@en ;
+    skos:notation "editorial" ;
+    skos:definition "Editorial opinion or front-matter commentary."@en .
+
+openAlex:work_type_erratum a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "erratum"@en ;
+    skos:notation "erratum" ;
+    skos:definition "Published correction or erratum notice."@en .
+
+openAlex:work_type_grant a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "grant"@en ;
+    skos:notation "grant" ;
+    skos:definition "Registered grant award record."@en ;
+    skos:closeMatch frapo:Grant .
+
+openAlex:work_type_letter a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "letter"@en ;
+    skos:notation "letter" ;
+    skos:definition "Short correspondence or letter to the editor."@en .
+
+openAlex:work_type_paratext a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "paratext"@en ;
+    skos:notation "paratext" ;
+    skos:definition "Non-article issue paratext (cover, TOC, masthead)."@en .
+
+openAlex:work_type_retraction a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "retraction"@en ;
+    skos:notation "retraction" ;
+    skos:definition "Formal retraction notice."@en .
+
+openAlex:work_type_supplementary_materials a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "supplementary-materials"@en ;
+    skos:notation "supplementary-materials" ;
+    skos:definition "Supplementary materials component."@en .
+
+openAlex:work_type_libguides a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "libguides"@en ;
+    skos:notation "libguides" ;
+    skos:definition "Library research guide."@en .
+
+openAlex:work_type_other a openAlex:WorkTypeEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:definition "Work not fitting other OpenAlex work types."@en ;
+    skos:exactMatch pulse:OtherPublicationType .
+
+openAlex:OaStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAlex Open-Access Status Enumeration"@en ;
+    skos:definition "Wire values of openAlex:oa_status inside work.open_access."@en ;
+    skos:closeMatch pulse:AccessRightEnumeration .
+
+openAlex:oa_status_diamond a openAlex:OaStatusEnumeration, skos:Concept ;
+    skos:prefLabel "diamond"@en ;
+    skos:notation "diamond" ;
+    skos:definition "Published in a full open-access journal charging zero APCs to authors or readers."@en ;
+    skos:closeMatch pulse:OpenAccess .
+
+openAlex:oa_status_gold a openAlex:OaStatusEnumeration, skos:Concept ;
+    skos:prefLabel "gold"@en ;
+    skos:notation "gold" ;
+    skos:definition "Published immediately open-access in a fully OA journal (typically APC-funded)."@en ;
+    skos:closeMatch pulse:OpenAccess .
+
+openAlex:oa_status_green a openAlex:OaStatusEnumeration, skos:Concept ;
+    skos:prefLabel "green"@en ;
+    skos:notation "green" ;
+    skos:definition "Paywalled at the publisher but self-archived free to read in an OA repository or preprint server."@en ;
+    skos:closeMatch pulse:OpenAccess .
+
+openAlex:oa_status_hybrid a openAlex:OaStatusEnumeration, skos:Concept ;
+    skos:prefLabel "hybrid"@en ;
+    skos:notation "hybrid" ;
+    skos:definition "Free under an open license inside a subscription/toll-access journal."@en ;
+    skos:closeMatch pulse:OpenAccess .
+
+openAlex:oa_status_bronze a openAlex:OaStatusEnumeration, skos:Concept ;
+    skos:prefLabel "bronze"@en ;
+    skos:notation "bronze" ;
+    skos:definition "Free to read on the publisher website without an explicit open license."@en ;
+    skos:closeMatch pulse:OpenAccess .
+
+openAlex:oa_status_closed a openAlex:OaStatusEnumeration, skos:Concept ;
+    skos:prefLabel "closed"@en ;
+    skos:notation "closed" ;
+    skos:definition "No free full-text version discovered by OpenAlex."@en ;
+    skos:exactMatch pulse:ClosedAccess .
+
+openAlex:InstitutionTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAlex Institution Type Enumeration"@en ;
+    skos:definition "Wire values of openAlex:type on Institution entities (aligned with ROR organization types)."@en ;
+    skos:closeMatch pulse:OrganizationTypeEnumeration .
+
+openAlex:inst_type_education a openAlex:InstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "education"@en ;
+    skos:notation "education" ;
+    skos:definition "University or degree-granting educational institution."@en ;
+    skos:exactMatch pulse:University .
+
+openAlex:inst_type_healthcare a openAlex:InstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "healthcare"@en ;
+    skos:notation "healthcare" ;
+    skos:definition "Hospital, clinic, or medical center."@en ;
+    skos:closeMatch pulse:ResearchInstitution .
+
+openAlex:inst_type_company a openAlex:InstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "company"@en ;
+    skos:notation "company" ;
+    skos:definition "Private or public commercial corporation."@en ;
+    skos:exactMatch pulse:PrivateCompany .
+
+openAlex:inst_type_archive a openAlex:InstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "archive"@en ;
+    skos:notation "archive" ;
+    skos:definition "Museum, library, archive, or cultural repository."@en ;
+    skos:closeMatch pulse:ResearchInstitution .
+
+openAlex:inst_type_nonprofit a openAlex:InstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "nonprofit"@en ;
+    skos:notation "nonprofit" ;
+    skos:definition "Non-profit organization, charity, or learned society."@en ;
+    skos:exactMatch pulse:NonProfitOrganization .
+
+openAlex:inst_type_government a openAlex:InstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "government"@en ;
+    skos:notation "government" ;
+    skos:definition "Government ministry, agency, or national laboratory."@en ;
+    skos:exactMatch pulse:GovernmentAgency .
+
+openAlex:inst_type_facility a openAlex:InstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "facility"@en ;
+    skos:notation "facility" ;
+    skos:definition "Specialized research facility, observatory, or laboratory."@en ;
+    skos:exactMatch pulse:ResearchInstitution .
+
+openAlex:inst_type_funder a openAlex:InstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "funder"@en ;
+    skos:notation "funder" ;
+    skos:definition "Dedicated research funding organization."@en ;
+    skos:closeMatch pulse:NonProfitOrganization .
+
+openAlex:inst_type_other a openAlex:InstitutionTypeEnumeration, skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:definition "Institution type outside standard ROR categories."@en ;
+    skos:exactMatch pulse:OtherOrganizationType .
+
+openAlex:SourceTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAlex Source Type Enumeration"@en ;
+    skos:definition "Wire values of openAlex:type on Source (venue) entities."@en .
+
+openAlex:source_type_journal a openAlex:SourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "journal"@en ;
+    skos:notation "journal" ;
+    skos:definition "Peer-reviewed or academic serial journal."@en .
+
+openAlex:source_type_repository a openAlex:SourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "repository"@en ;
+    skos:notation "repository" ;
+    skos:definition "Preprint server, institutional repository, or data archive."@en .
+
+openAlex:source_type_conference a openAlex:SourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "conference"@en ;
+    skos:notation "conference" ;
+    skos:definition "Conference or workshop proceedings series."@en .
+
+openAlex:source_type_ebook_platform a openAlex:SourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ebook platform"@en ;
+    skos:notation "ebook platform" ;
+    skos:definition "Online monograph / ebook hosting platform."@en .
+
+openAlex:source_type_book_series a openAlex:SourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "book series"@en ;
+    skos:notation "book series" ;
+    skos:definition "Numbered academic book series."@en .
+
+openAlex:source_type_metadata a openAlex:SourceTypeEnumeration, skos:Concept ;
+    skos:prefLabel "metadata"@en ;
+    skos:notation "metadata" ;
+    skos:definition "Metadata-only registry or aggregation source."@en .
+
+openAlex:AuthorPositionEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAlex Author Position Enumeration"@en ;
+    skos:definition "Wire values of openAlex:author_position on Authorship entries."@en .
+
+openAlex:author_pos_first a openAlex:AuthorPositionEnumeration, skos:Concept ;
+    skos:prefLabel "first"@en ;
+    skos:notation "first" ;
+    skos:definition "First listed author on the Work."@en .
+
+openAlex:author_pos_middle a openAlex:AuthorPositionEnumeration, skos:Concept ;
+    skos:prefLabel "middle"@en ;
+    skos:notation "middle" ;
+    skos:definition "Intermediate (neither first nor last) author on a multi-author Work."@en .
+
+openAlex:author_pos_last a openAlex:AuthorPositionEnumeration, skos:Concept ;
+    skos:prefLabel "last"@en ;
+    skos:notation "last" ;
+    skos:definition "Final listed author on a multi-author Work."@en .

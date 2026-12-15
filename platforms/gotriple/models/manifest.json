@@ -1,0 +1,98 @@
+{
+  "platform": "gotriple",
+  "prefix": "goTriple",
+  "ontology_iri": "https://openpulse.science/ontology/platforms/gotriple#",
+  "primary_schema_strategy": "openapi",
+  "generated_ttl_files": [
+    {
+      "file": "../gotriple-definitions.ttl",
+      "role": "definitions",
+      "bytes": 32330,
+      "sha256": "68cd00de155b05368ed0c1ae876e23f81612f42f104fd4ca7ea05002ac0cb3da"
+    },
+    {
+      "file": "../gotriple-enumerations.ttl",
+      "role": "enumerations",
+      "bytes": 14183,
+      "sha256": "d05eae54329c3c0d24e56166610179876983a4eff8cbc6db388c800241e8da22"
+    },
+    {
+      "file": "../gotriple-shapes.ttl",
+      "role": "shapes",
+      "bytes": 19217,
+      "sha256": "1c7b313537417e4392d909801fa028f4d51029bb5fe0ce21e40b8c6f762aabd6"
+    },
+    {
+      "file": "../gotriple-combined.ttl",
+      "role": "combined",
+      "bytes": 65044,
+      "sha256": "a33f4e11dc09822b3ec8979d0e9c3ea20fb2a6ccc771232e3c9683f04ffae45f"
+    }
+  ],
+  "model_files": [
+    {
+      "file": "platform-model.schema.json",
+      "kind": "platform-json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source": "gotriple-combined.ttl",
+      "bytes": 34954,
+      "sha256": "594905691d57248b2a5646a87f65011929c91dc54de79e6052c14f0e21927440",
+      "sliced": false
+    },
+    {
+      "file": "01_openapi.json",
+      "kind": "openapi",
+      "format": "application/vnd.oai.openapi+json (OpenAPI 3.1.0)",
+      "source_url": "https://kg-api.gotriple.eu/openapi.json",
+      "bytes": 9796,
+      "sha256": "6e43ed8f86f7dc0875bc37c43a837f0673c658301d7f6d0300141e4270f0be43",
+      "sliced": false
+    },
+    {
+      "file": "02_triple.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle (OWL/RDF)",
+      "source_url": "https://raw.githubusercontent.com/atrium-research/triple-ontology/main/ontology/triple.ttl",
+      "bytes": 78312,
+      "sha256": "66a38f91a637ac874d8ce6f9281ce23ead37be5e28d9a8df3dc68f86a3c68cc2",
+      "sliced": false
+    },
+    {
+      "file": "03_entity.shapes.ttl",
+      "kind": "shacl",
+      "format": "text/turtle (SHACL)",
+      "source_url": "https://raw.githubusercontent.com/atrium-research/triple-ontology/main/shapes/entity.shapes.ttl",
+      "bytes": 9817,
+      "sha256": "519ff5243b04fe97d695c5ef7c5d2f1c3dfc6f3e847ea48ebd54291b6a212ae3",
+      "sliced": false
+    },
+    {
+      "file": "04_identifier.shapes.ttl",
+      "kind": "shacl",
+      "format": "text/turtle (SHACL)",
+      "source_url": "https://raw.githubusercontent.com/atrium-research/triple-ontology/main/shapes/identifier.shapes.ttl",
+      "bytes": 3607,
+      "sha256": "91477f7515c0c33144ed9e0079cfa8c2bacd52c2b5bf6905a62e9001fb55ed79",
+      "sliced": false
+    },
+    {
+      "file": "05_schema.json",
+      "kind": "json-schema",
+      "format": "application/schema+json (draft 2020-12)",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/go-triple/schema.json",
+      "bytes": 10764,
+      "sha256": "a96664064247c71f97d6df824d5f6c80ab7370644769a5d1d010fd38d10c92cc",
+      "sliced": false
+    },
+    {
+      "file": "06_go-triple.ttl",
+      "kind": "rdf-ontology",
+      "format": "text/turtle",
+      "source_url": "https://huggingface.co/buckets/katospiegel/rete-public/resolve/sources/go-triple/go-triple.ttl",
+      "bytes": 11607,
+      "sha256": "bf5f463af1aa8bb8477d18621014a3440cf2fdf1bf8f6934df7691a34d76e8e4",
+      "sliced": false
+    }
+  ],
+  "external_large_schemas": []
+}

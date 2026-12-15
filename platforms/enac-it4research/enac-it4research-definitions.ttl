@@ -1,0 +1,553 @@
+@prefix enacIt4research: <https://openpulse.science/ontology/platforms/enac-it4research#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — EPFL ENAC Open Science & ENAC-IT4Research
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/enac-it4research#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - EPFL ENAC-IT4Research" ;
+    dct:abstract "Source-faithful platform ontology modeling all 10 verbatim tables and fields of epfl-enac-it4research/schema.json (projects, software, student_projects, labs, people, repositories, code_orgs, datasets, publications, links) alongside the ENAC-IT4Research RDF ontology without camelCase renames or synthetic *Value suffixes, aligned with rete/enac-it4research# and Open Pulse." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://www.epfl.ch/schools/enac/category/research/enac-it4research/>, <https://enacit4r.epfl.ch/>, <https://w3id.org/rete/enac-it4research#>, <https://w3id.org/rete/enac#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# CLASSES
+# ---------------------------------------------------------
+
+enacIt4research:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Open Science Project"@en ;
+    skos:definition "Project presented on EPFL ENAC's open-science and ENAC-IT4Research showcase pages ($defs.projects, 52 rows)."@en ;
+    rdfs:subClassOf schema:CreativeWork, schema:Project ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#Project>, <https://w3id.org/rete/enac#Project> .
+
+enacIt4research:IT4ResearchProject a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC-IT4Research Project"@en ;
+    skos:definition "Project built or directly supported by the ENAC-IT4Research (ENAC-IT4R) engineering team."@en ;
+    rdfs:subClassOf enacIt4research:Project ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#IT4ResearchProject>, <https://w3id.org/rete/enac#IT4ResearchProject> .
+
+enacIt4research:OpenSoftwareProject a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Open Software Project"@en ;
+    skos:definition "ENAC showcase project that ships open research software."@en ;
+    rdfs:subClassOf enacIt4research:Project, schema:SoftwareSourceCode ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#OpenSoftwareProject>, <https://w3id.org/rete/enac#OpenSoftwareProject> .
+
+enacIt4research:OpenDataProject a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Open Data Project"@en ;
+    skos:definition "ENAC showcase project whose primary output is openly published research data."@en ;
+    rdfs:subClassOf enacIt4research:Project ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#OpenDataProject>, <https://w3id.org/rete/enac#OpenDataProject> .
+
+enacIt4research:ResearchSoftware a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Research Software"@en ;
+    skos:definition "Research software or script catalogued in ENAC's 'Open Research Scripts & Software' directory ($defs.software, 40 rows)."@en ;
+    rdfs:subClassOf schema:SoftwareApplication, schema:SoftwareSourceCode ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#ResearchSoftware>, <https://w3id.org/rete/enac#ResearchSoftware> .
+
+enacIt4research:StudentProject a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Student Data Project"@en ;
+    skos:definition "Semester or master's data-project offer advertised by an ENAC laboratory ($defs.student_projects, 54 rows)."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#StudentProject>, <https://w3id.org/rete/enac#StudentProject> .
+
+enacIt4research:Unit a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Organizational Unit"@en ;
+    skos:definition "Organizational unit of EPFL's ENAC school ($defs.labs, 90 rows): the school itself, one of its institutes, a teaching section, or a laboratory."@en ;
+    rdfs:subClassOf org:Organization, org:OrganizationalUnit, pulse:OrganizationProfile ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#Unit>, <https://w3id.org/rete/enac#Unit> .
+
+enacIt4research:School a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC School"@en ;
+    skos:definition "EPFL School of Architecture, Civil and Environmental Engineering (ENAC)."@en ;
+    rdfs:subClassOf enacIt4research:Unit ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#School>, <https://w3id.org/rete/enac#School> .
+
+enacIt4research:Institute a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Institute"@en ;
+    skos:definition "One of ENAC's three research institutes (IA, IIC, IIE)."@en ;
+    rdfs:subClassOf enacIt4research:Unit ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#Institute>, <https://w3id.org/rete/enac#Institute> .
+
+enacIt4research:Section a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Teaching Section"@en ;
+    skos:definition "Teaching section within EPFL ENAC."@en ;
+    rdfs:subClassOf enacIt4research:Unit ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#Section>, <https://w3id.org/rete/enac#Section> .
+
+enacIt4research:Laboratory a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Research Laboratory"@en ;
+    skos:definition "Research laboratory or chair within EPFL ENAC identified by short code (e.g. LESO-PB, VITA, IBOIS)."@en ;
+    rdfs:subClassOf enacIt4research:Unit ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#Laboratory>, <https://w3id.org/rete/enac#Laboratory> .
+
+enacIt4research:Person a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Contact / Researcher"@en ;
+    skos:definition "EPFL ENAC researcher, lab head, or project contact ($defs.people, 25 rows, keyed by people.epfl.ch IRI)."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile .
+
+enacIt4research:Repository a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Linked Code Repository"@en ;
+    skos:definition "GitHub, GitLab, or c4science code repository linked from ENAC projects, labs, or software ($defs.repositories, 38 rows)."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode .
+
+enacIt4research:CodeOrganization a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Code Hosting Organization"@en ;
+    skos:definition "GitHub organization or GitLab group under which an ENAC lab publishes software ($defs.code_orgs, 25 rows)."@en ;
+    rdfs:subClassOf org:Organization, pulse:OrganizationProfile .
+
+enacIt4research:Dataset a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Linked Research Dataset"@en ;
+    skos:definition "Open research dataset deposit (e.g. Zenodo DOI) released by an ENAC project ($defs.datasets, 12 rows)."@en ;
+    rdfs:subClassOf schema:Dataset, pulse:Deposit .
+
+enacIt4research:Publication a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Linked Publication"@en ;
+    skos:definition "Scholarly article or Infoscience publication referenced by an ENAC project ($defs.publications, 20 rows)."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle, pulse:Deposit .
+
+enacIt4research:ResourceLink a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Extracted Resource Link"@en ;
+    skos:definition "Classified outbound resource URL extracted from an ENAC project, software, or student-project page ($defs.links, 282 rows)."@en .
+
+enacIt4research:LabInference a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Lab Attribution Inference"@en ;
+    skos:definition "Auditable evidence record linking a project page to an inferred ENAC Unit via method, confidence, and verbatim evidence."@en ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#LabInference>, <https://w3id.org/rete/enac#LabInference> .
+
+enacIt4research:Category a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Website Category Concept"@en ;
+    skos:definition "Website category concept under which ENAC files projects (ENAC-IT4Research, Open Software, Open Data, Open Science)."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#Category>, <https://w3id.org/rete/enac#Category> .
+
+enacIt4research:Technology a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Technology Concept"@en ;
+    skos:definition "Software framework, library, or language listed in a project's Technologies field."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#Technology>, <https://w3id.org/rete/enac#Technology> .
+
+enacIt4research:Theme a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Student Project Theme Concept"@en ;
+    skos:definition "Thematic section grouping student data projects (e.g. Machine Learning, Earth Observations)."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#Theme>, <https://w3id.org/rete/enac#Theme> .
+
+enacIt4research:CodePlatform a rdfs:Class, owl:Class ;
+    skos:prefLabel "ENAC Code Hosting Platform Concept"@en ;
+    skos:definition "Hosting platform where an ENAC repository, package, or deposit lives."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#CodePlatform>, <https://w3id.org/rete/enac#CodePlatform> .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Upstream Wire & Schema Field Names
+# ---------------------------------------------------------
+
+enacIt4research:iri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "iri"@en ;
+    skos:definition "Canonical resource IRI in schema.json (code_orgs, datasets, people, publications, repositories)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+enacIt4research:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Platform-scoped record identifier (e.g. Zenodo record ID or Infoscience UUID) in schema.json (datasets, links, publications)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId .
+
+enacIt4research:slug a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "slug"@en ;
+    skos:definition "URL slug identifying an ENAC Project or StudentProject entry ($defs.projects.slug, $defs.student_projects.slug)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+enacIt4research:code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code"@en ;
+    skos:definition "Short uppercase ENAC unit acronym/code in $defs.labs.code (e.g. 'VITA', 'LESO-PB', 'IIE')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#unitCode>, <https://w3id.org/rete/enac#unitCode> ;
+    skos:closeMatch pulse:organizationHandle .
+
+enacIt4research:epfl_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "epfl_id"@en ;
+    skos:definition "EPFL people.epfl.ch person slug or SCIPER identifier in $defs.people.epfl_id."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformUsername .
+
+enacIt4research:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Web URL of a project page, lab homepage, software entry, or extracted link ($defs.projects, labs, software, links)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+enacIt4research:canonical a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "canonical"@en ;
+    skos:definition "Canonicalized target URL (e.g. normalized https://github.com/{owner}/{repo}) in $defs.software.canonical and $defs.links.canonical."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+enacIt4research:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Title of an ENAC Project or StudentProject ($defs.projects.title, $defs.student_projects.title)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+enacIt4research:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Name of an ENAC lab/unit, person, software entry, or repository ($defs.labs, people, software, repositories, links)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+enacIt4research:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "label"@en ;
+    skos:definition "Anchor text label of an extracted outbound link in $defs.links.label."@en ;
+    rdfs:range xsd:string .
+
+enacIt4research:labels a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "labels"@en ;
+    skos:definition "Aggregated link anchor labels referencing a repository, code_org, dataset, or publication in schema.json."@en ;
+    rdfs:range xsd:string .
+
+enacIt4research:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Text description of an ENAC ResearchSoftware entry or StudentProject ($defs.software, $defs.student_projects)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+enacIt4research:excerpt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "excerpt"@en ;
+    skos:definition "Short lead summary/excerpt on an ENAC Project page ($defs.projects.excerpt)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+enacIt4research:body a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "body"@en ;
+    skos:definition "Full extracted prose body of an ENAC Project page ($defs.projects.body)."@en ;
+    rdfs:range xsd:string .
+
+enacIt4research:sections a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sections"@en ;
+    skos:definition "Serialized section headings/blocks of an ENAC Project page ($defs.projects.sections)."@en ;
+    rdfs:range xsd:string .
+
+enacIt4research:fields a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fields"@en ;
+    skos:definition "Structured metadata sidebar key-value pairs extracted from an ENAC Project page ($defs.projects.fields)."@en ;
+    rdfs:range xsd:string .
+
+enacIt4research:date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date"@en ;
+    skos:definition "Publication date of an ENAC Project showcase page ($defs.projects.date)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:datePublished .
+
+enacIt4research:image a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "image"@en ;
+    skos:definition "Featured illustration URL on an ENAC Project page ($defs.projects.image)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image .
+
+enacIt4research:quote a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "quote"@en ;
+    skos:definition "Opening pull quote on an ENAC Project showcase page ($defs.projects.quote)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#quote>, <https://w3id.org/rete/enac#quote> .
+
+enacIt4research:quote_author a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "quote_author"@en ;
+    skos:definition "Attribution of the opening pull quote on an ENAC Project page ($defs.projects.quote_author)."@en ;
+    rdfs:range xsd:string .
+
+enacIt4research:categories a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "categories"@en ;
+    skos:definition "Website categories attached to an ENAC Project ($defs.projects.categories)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/enac-it4research#category>, <https://w3id.org/rete/enac#category>, pulse:tag .
+
+enacIt4research:source_lists a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source_lists"@en ;
+    skos:definition "ENAC directory/listing pages on which the project appears ($defs.projects.source_lists)."@en ;
+    rdfs:range xsd:string .
+
+enacIt4research:source a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "Source epfl.ch directory URL from which a lab or software entry was harvested ($defs.labs.source, $defs.software.source)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#sourcePage>, <https://w3id.org/rete/enac#sourcePage> .
+
+enacIt4research:source_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source_type"@en ;
+    skos:definition "Source record table kind ('project', 'software', 'student_project', 'lab') in $defs.links.source_type."@en ;
+    rdfs:range xsd:string .
+
+enacIt4research:source_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source_id"@en ;
+    skos:definition "Identifier/slug of the source record from which an outbound link was extracted ($defs.links.source_id)."@en ;
+    rdfs:range xsd:string .
+
+enacIt4research:lab a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lab"@en ;
+    skos:definition "Affiliated ENAC laboratory code on a project, software, student_project, or person record."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/enac-it4research#developedBy>, <https://w3id.org/rete/enac#developedBy> .
+
+enacIt4research:labs_mentioned a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "labs_mentioned"@en ;
+    skos:definition "ENAC laboratory codes mentioned or inferred in a project page ($defs.projects.labs_mentioned)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/enac-it4research#inferredLab>, <https://w3id.org/rete/enac#inferredLab> .
+
+enacIt4research:institute a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institute"@en ;
+    skos:definition "Parent ENAC institute code ('IA', 'IIC', 'IIE') on labs, people, projects, and software."@en ;
+    rdfs:range xsd:string .
+
+enacIt4research:unit_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unit_type"@en ;
+    skos:definition "ENAC organizational unit tier ('school', 'institute', 'section', 'laboratory') in $defs.labs.unit_type."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:organizationType .
+
+enacIt4research:head a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "head"@en ;
+    skos:definition "Name of the professor heading an ENAC laboratory in $defs.labs.head."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#headOfLab>, <https://w3id.org/rete/enac#headOfLab> .
+
+enacIt4research:campus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "campus"@en ;
+    skos:definition "EPFL campus hosting an ENAC unit ('Lausanne', 'Sion', 'Fribourg', 'Geneva') in $defs.labs.campus."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#campus>, <https://w3id.org/rete/enac#campus> ;
+    skos:closeMatch pulse:location .
+
+enacIt4research:in_directory a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "in_directory"@en ;
+    skos:definition "Whether the unit appears in the current official ENAC laboratory directory ($defs.labs.in_directory)."@en ;
+    rdfs:range xsd:boolean .
+
+enacIt4research:code_repositories a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code_repositories"@en ;
+    skos:definition "Code repository or organization URLs listed for a lab in $defs.labs.code_repositories."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/enac-it4research#hasRepository>, <https://w3id.org/rete/enac#hasRepository> .
+
+enacIt4research:technologies a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "technologies"@en ;
+    skos:definition "Technologies, languages, and frameworks listed on an ENAC Project ($defs.projects.technologies)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/enac-it4research#usesTechnology>, <https://w3id.org/rete/enac#usesTechnology>, schema:programmingLanguage .
+
+enacIt4research:contact a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contact"@en ;
+    skos:definition "Named project contact person in $defs.projects.contact (and enac:contact link to schema:Person)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:author ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#contact>, <https://w3id.org/rete/enac#contact> .
+
+enacIt4research:contacts a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contacts"@en ;
+    skos:definition "Contact person names or URLs on a StudentProject offer ($defs.student_projects.contacts)."@en ;
+    rdfs:range xsd:string .
+
+enacIt4research:enacit4r_contribution a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "enacit4r_contribution"@en ;
+    skos:definition "Verbatim description of ENAC-IT4Research's engineering contribution to a project ($defs.projects.enacit4r_contribution)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#it4rContribution>, <https://w3id.org/rete/enac#it4rContribution> .
+
+enacIt4research:theme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "theme"@en ;
+    skos:definition "Thematic category of an ENAC StudentProject ($defs.student_projects.theme and enac:theme)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#theme>, <https://w3id.org/rete/enac#theme> ;
+    skos:closeMatch pulse:keyword .
+
+enacIt4research:links a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "links"@en ;
+    skos:definition "Outbound URLs attached to a Project or StudentProject ($defs.projects.links, $defs.student_projects.links)."@en ;
+    rdfs:range xsd:string .
+
+enacIt4research:projects a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "projects"@en ;
+    skos:definition "Project slugs associated with a Person in $defs.people.projects."@en ;
+    rdfs:range xsd:string .
+
+enacIt4research:platform a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform"@en ;
+    skos:definition "Hosting platform slug ('github', 'gitlab.com', 'gitlab.epfl.ch', 'c4science', 'zenodo', 'cran', 'food4rhino') in schema.json."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/enac-it4research#codePlatform>, <https://w3id.org/rete/enac#codePlatform>, pulse:platform .
+
+enacIt4research:owner a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "owner"@en ;
+    skos:definition "Repository or code-organization owner handle on GitHub/GitLab ($defs.code_orgs.owner, $defs.repositories.owner, $defs.links.owner)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:organizationHandle, pulse:platformUsername .
+
+enacIt4research:kind a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "kind"@en ;
+    skos:definition "Resource link classification ('repo', 'code_org', 'dataset', 'publication', 'package', 'web') in $defs.datasets, software, and links."@en ;
+    rdfs:range xsd:string .
+
+enacIt4research:referenced_by a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "referenced_by"@en ;
+    skos:definition "Source ENAC projects, labs, or software entries referencing a repository, code_org, dataset, or publication."@en ;
+    rdfs:range xsd:string .
+
+enacIt4research:developedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "developedBy"@en ;
+    skos:definition "Links an ENAC project, software entry, or student project to the ENAC Unit that developed it."@en ;
+    rdfs:range enacIt4research:Unit ;
+    rdfs:subPropertyOf pulse:ownedBy ;
+    owl:inverseOf enacIt4research:develops ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#developedBy>, <https://w3id.org/rete/enac#developedBy> .
+
+enacIt4research:develops a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "develops"@en ;
+    skos:definition "Inverse of developedBy: links an ENAC Unit to work it develops."@en ;
+    rdfs:domain enacIt4research:Unit ;
+    rdfs:subPropertyOf pulse:owns ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#develops>, <https://w3id.org/rete/enac#develops> .
+
+enacIt4research:hasRepository a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasRepository"@en ;
+    skos:definition "Links a project, software entry, or unit to a source-code Repository."@en ;
+    rdfs:range enacIt4research:Repository ;
+    rdfs:subPropertyOf schema:codeRepository ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#hasRepository>, <https://w3id.org/rete/enac#hasRepository> .
+
+enacIt4research:hasCodeOrganization a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasCodeOrganization"@en ;
+    skos:definition "Links an ENAC Unit to a GitHub organization or GitLab group it publishes code under."@en ;
+    rdfs:domain enacIt4research:Unit ;
+    rdfs:range enacIt4research:CodeOrganization ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#hasCodeOrganization>, <https://w3id.org/rete/enac#hasCodeOrganization> .
+
+enacIt4research:releasesDataset a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "releasesDataset"@en ;
+    skos:definition "Links a project or software entry to an open Dataset it releases."@en ;
+    rdfs:range enacIt4research:Dataset ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#releasesDataset>, <https://w3id.org/rete/enac#releasesDataset> .
+
+enacIt4research:usesTechnology a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "usesTechnology"@en ;
+    skos:definition "Links a project to a Technology concept used to build it."@en ;
+    rdfs:range enacIt4research:Technology ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#usesTechnology>, <https://w3id.org/rete/enac#usesTechnology> .
+
+enacIt4research:category a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "category"@en ;
+    skos:definition "Links a project to an ENAC website Category concept."@en ;
+    rdfs:range enacIt4research:Category ;
+    rdfs:subPropertyOf dct:subject ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#category>, <https://w3id.org/rete/enac#category> .
+
+enacIt4research:codePlatform a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "codePlatform"@en ;
+    skos:definition "Links a repository, software package, or deposit to its CodePlatform concept."@en ;
+    rdfs:range enacIt4research:CodePlatform ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#codePlatform>, <https://w3id.org/rete/enac#codePlatform> .
+
+enacIt4research:mentions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "mentions"@en ;
+    skos:definition "Links a page to a third-party repository, paper, or site mentioned in prose."@en ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#mentions>, <https://w3id.org/rete/enac#mentions> .
+
+enacIt4research:inferredLab a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "inferredLab"@en ;
+    skos:definition "Links a project to an ENAC Unit attributed via an auditable LabInference record rather than explicit page metadata."@en ;
+    rdfs:range enacIt4research:Unit ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#inferredLab>, <https://w3id.org/rete/enac#inferredLab> .
+
+enacIt4research:aboutProject a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "aboutProject"@en ;
+    skos:definition "Links a LabInference evidence node to the Project it attributes."@en ;
+    rdfs:domain enacIt4research:LabInference ;
+    rdfs:range enacIt4research:Project ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#aboutProject>, <https://w3id.org/rete/enac#aboutProject> .
+
+enacIt4research:inferredUnit a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "inferredUnit"@en ;
+    skos:definition "Links a LabInference evidence node to the inferred ENAC Unit."@en ;
+    rdfs:domain enacIt4research:LabInference ;
+    rdfs:range enacIt4research:Unit ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#inferredUnit>, <https://w3id.org/rete/enac#inferredUnit> .
+
+enacIt4research:inferenceMethod a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "inferenceMethod"@en ;
+    skos:definition "Heuristic method used by a LabInference ('lab-site-link', 'code-org', 'head-professor', 'full-name', 'acronym')."@en ;
+    rdfs:domain enacIt4research:LabInference ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#inferenceMethod>, <https://w3id.org/rete/enac#inferenceMethod> .
+
+enacIt4research:inferenceConfidence a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "inferenceConfidence"@en ;
+    skos:definition "Confidence tier of a LabInference ('high' or 'medium')."@en ;
+    rdfs:domain enacIt4research:LabInference ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#inferenceConfidence>, <https://w3id.org/rete/enac#inferenceConfidence> .
+
+enacIt4research:evidence a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "evidence"@en ;
+    skos:definition "Verbatim text or URL from which a LabInference was derived."@en ;
+    rdfs:domain enacIt4research:LabInference ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#evidence>, <https://w3id.org/rete/enac#evidence> .
+
+enacIt4research:headOfLab a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "headOfLab"@en ;
+    skos:definition "Name of the professor heading an ENAC Unit."@en ;
+    rdfs:domain enacIt4research:Unit ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#headOfLab>, <https://w3id.org/rete/enac#headOfLab> .
+
+enacIt4research:openAccessPdf a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openAccessPdf"@en ;
+    skos:definition "Open-access full-text PDF URL held by EPFL Infoscience for a linked publication."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#openAccessPdf>, <https://w3id.org/rete/enac#openAccessPdf> .
+
+enacIt4research:peerReviewed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "peerReviewed"@en ;
+    skos:definition "Whether Infoscience records a linked publication as peer-reviewed."@en ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#peerReviewed>, <https://w3id.org/rete/enac#peerReviewed> .
+
+enacIt4research:it4rContribution a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "it4rContribution"@en ;
+    skos:definition "RDF datatype property describing ENAC-IT4Research's contribution to an IT4ResearchProject."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#it4rContribution>, <https://w3id.org/rete/enac#it4rContribution> .
+
+enacIt4research:unitCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unitCode"@en ;
+    skos:definition "Uppercase short code of an ENAC Unit (e.g. 'ENAC', 'IIE', 'VITA', 'LESO-PB')."@en ;
+    rdfs:domain enacIt4research:Unit ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:notation ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#unitCode>, <https://w3id.org/rete/enac#unitCode> .
+
+enacIt4research:sourcePage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sourcePage"@en ;
+    skos:definition "URL of the epfl.ch page from which a record was extracted."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:source ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#sourcePage>, <https://w3id.org/rete/enac#sourcePage> .
+
+enacIt4research:inOpenPulse a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "inOpenPulse"@en ;
+    skos:definition "True when a repository or organization IRI is shared with the Open Pulse graph."@en ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/enac-it4research#inOpenPulse>, <https://w3id.org/rete/enac#inOpenPulse> .

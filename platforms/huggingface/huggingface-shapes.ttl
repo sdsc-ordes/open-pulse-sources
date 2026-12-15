@@ -1,0 +1,547 @@
+@prefix huggingFace: <https://openpulse.science/ontology/platforms/huggingface#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Hugging Face Hub HTTP API
+# ---------------------------------------------------------
+
+huggingFace:ModelShape
+    a sh:NodeShape ;
+    sh:targetClass huggingFace:Model ;
+    sh:closed false ;
+    rdfs:label "Hugging Face Model Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /api/models/{repo_id} JSON payloads."@en ;
+    sh:property [ sh:path huggingFace:_id ; sh:name "_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:modelId ; sh:name "modelId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:author ; sh:name "author" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:sha ; sh:name "sha" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:private ; sh:name "private" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path huggingFace:gated ;
+        sh:name "gated" ;
+        sh:or (
+            [ sh:datatype xsd:boolean ]
+            [ sh:datatype xsd:string ; sh:in ( "auto" "manual" "false" ) ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path huggingFace:disabled ; sh:name "disabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:xetEnabled ; sh:name "xetEnabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:downloads ; sh:name "downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:downloadsAllTime ; sh:name "downloadsAllTime" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:likes ; sh:name "likes" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path huggingFace:trendingScore ;
+        sh:name "trendingScore" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path huggingFace:usedStorage ; sh:name "usedStorage" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:library_name ; sh:name "library_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:pipeline_tag ; sh:name "pipeline_tag" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:paperswithcode_id ; sh:name "paperswithcode_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:tags ; sh:name "tags" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path huggingFace:spaces ; sh:name "spaces" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path huggingFace:createdAt ;
+        sh:name "createdAt" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path huggingFace:lastModified ;
+        sh:name "lastModified" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path huggingFace:cardData ;
+        sh:name "cardData" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node huggingFace:CardDataShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path huggingFace:siblings ;
+        sh:name "siblings" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node huggingFace:SiblingFileShape
+    ] ;
+    sh:property [
+        sh:path huggingFace:safetensors ;
+        sh:name "safetensors" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node huggingFace:SafetensorsInfoShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path huggingFace:gguf ; sh:name "gguf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:config ; sh:name "config" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:transformersInfo ; sh:name "transformersInfo" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:inferenceProviderMapping ; sh:name "inferenceProviderMapping" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+huggingFace:DatasetShape
+    a sh:NodeShape ;
+    sh:targetClass huggingFace:Dataset ;
+    sh:closed false ;
+    rdfs:label "Hugging Face Dataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /api/datasets/{repo_id} JSON payloads."@en ;
+    sh:property [ sh:path huggingFace:_id ; sh:name "_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:author ; sh:name "author" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:sha ; sh:name "sha" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:private ; sh:name "private" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path huggingFace:gated ;
+        sh:name "gated" ;
+        sh:or (
+            [ sh:datatype xsd:boolean ]
+            [ sh:datatype xsd:string ; sh:in ( "auto" "manual" "false" ) ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path huggingFace:disabled ; sh:name "disabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:xetEnabled ; sh:name "xetEnabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:downloads ; sh:name "downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:downloadsAllTime ; sh:name "downloadsAllTime" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:likes ; sh:name "likes" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path huggingFace:trendingScore ;
+        sh:name "trendingScore" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path huggingFace:usedStorage ; sh:name "usedStorage" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:citation ; sh:name "citation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:paperswithcode_id ; sh:name "paperswithcode_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:tags ; sh:name "tags" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path huggingFace:spaces ; sh:name "spaces" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path huggingFace:createdAt ;
+        sh:name "createdAt" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path huggingFace:lastModified ;
+        sh:name "lastModified" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path huggingFace:cardData ;
+        sh:name "cardData" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node huggingFace:CardDataShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path huggingFace:dataset_info ; sh:name "dataset_info" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [
+        sh:path huggingFace:siblings ;
+        sh:name "siblings" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node huggingFace:SiblingFileShape
+    ] .
+
+huggingFace:SpaceShape
+    a sh:NodeShape ;
+    sh:targetClass huggingFace:Space ;
+    sh:closed false ;
+    rdfs:label "Hugging Face Space Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GET /api/spaces/{repo_id} JSON payloads."@en ;
+    sh:property [ sh:path huggingFace:_id ; sh:name "_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:author ; sh:name "author" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:sha ; sh:name "sha" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:private ; sh:name "private" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:disabled ; sh:name "disabled" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:sdk ; sh:name "sdk" ; sh:datatype xsd:string ; sh:in ( "gradio" "streamlit" "docker" "static" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:subdomain ; sh:name "subdomain" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:likes ; sh:name "likes" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path huggingFace:trendingScore ;
+        sh:name "trendingScore" ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path huggingFace:usedStorage ; sh:name "usedStorage" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:tags ; sh:name "tags" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path huggingFace:models ; sh:name "models" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path huggingFace:datasets ; sh:name "datasets" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path huggingFace:createdAt ;
+        sh:name "createdAt" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path huggingFace:lastModified ;
+        sh:name "lastModified" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path huggingFace:cardData ;
+        sh:name "cardData" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node huggingFace:CardDataShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path huggingFace:runtime ;
+        sh:name "runtime" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node huggingFace:SpaceRuntimeShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path huggingFace:siblings ;
+        sh:name "siblings" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node huggingFace:SiblingFileShape
+    ] .
+
+huggingFace:CardDataShape
+    a sh:NodeShape ;
+    sh:targetClass huggingFace:CardData ;
+    sh:closed false ;
+    rdfs:label "Hugging Face CardData Shape"@en ;
+    rdfs:comment "Open SHACL shape validating parsed YAML cardData frontmatter on models, datasets, and Spaces."@en ;
+    sh:property [ sh:path huggingFace:license ; sh:name "license" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path huggingFace:license_name ; sh:name "license_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:license_link ; sh:name "license_link" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:language ; sh:name "language" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path huggingFace:library_name ; sh:name "library_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:pipeline_tag ; sh:name "pipeline_tag" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:tags ; sh:name "tags" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path huggingFace:base_model ; sh:name "base_model" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path huggingFace:base_model_relation ; sh:name "base_model_relation" ; sh:datatype xsd:string ; sh:in ( "finetune" "adapter" "merge" "quantized" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:datasets ; sh:name "datasets" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path huggingFace:models ; sh:name "models" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path huggingFace:metrics ; sh:name "metrics" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path huggingFace:task_categories ; sh:name "task_categories" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path huggingFace:task_ids ; sh:name "task_ids" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path huggingFace:size_categories ; sh:name "size_categories" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path huggingFace:pretty_name ; sh:name "pretty_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:short_description ; sh:name "short_description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:citation ; sh:name "citation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:paperswithcode_id ; sh:name "paperswithcode_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:sdk ; sh:name "sdk" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:sdk_version ; sh:name "sdk_version" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:app_file ; sh:name "app_file" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:app_port ; sh:name "app_port" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:pinned ; sh:name "pinned" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:duplicated_from ; sh:name "duplicated_from" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:extra_gated_prompt ; sh:name "extra_gated_prompt" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:extra_gated_fields ; sh:name "extra_gated_fields" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:configs ; sh:name "configs" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path huggingFace:dataset_info ; sh:name "dataset_info" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+huggingFace:SiblingFileShape
+    a sh:NodeShape ;
+    sh:targetClass huggingFace:SiblingFile ;
+    sh:closed false ;
+    rdfs:label "Hugging Face SiblingFile Shape"@en ;
+    rdfs:comment "Open SHACL shape validating siblings[] repository file entries."@en ;
+    sh:property [ sh:path huggingFace:rfilename ; sh:name "rfilename" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:blobId ; sh:name "blobId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:lfs ; sh:name "lfs" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+huggingFace:SpaceRuntimeShape
+    a sh:NodeShape ;
+    sh:targetClass huggingFace:SpaceRuntime ;
+    sh:closed false ;
+    rdfs:label "Hugging Face SpaceRuntime Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested Space runtime status and hardware blocks."@en ;
+    sh:property [ sh:path huggingFace:stage ; sh:name "stage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path huggingFace:hardware ;
+        sh:name "hardware" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path huggingFace:requestedHardware ; sh:name "requestedHardware" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:sleepTime ; sh:name "sleepTime" ; sh:datatype xsd:integer ; sh:maxCount 1 ] .
+
+huggingFace:SafetensorsInfoShape
+    a sh:NodeShape ;
+    sh:targetClass huggingFace:SafetensorsInfo ;
+    sh:closed false ;
+    rdfs:label "Hugging Face SafetensorsInfo Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested safetensors parameter count blocks."@en ;
+    sh:property [ sh:path huggingFace:total ; sh:name "total" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:parameters ; sh:name "parameters" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .
+
+huggingFace:PaperShape
+    a sh:NodeShape ;
+    sh:targetClass huggingFace:Paper ;
+    sh:closed false ;
+    rdfs:label "Hugging Face Paper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/papers/{arxiv_id} and GET /api/daily_papers payloads."@en ;
+    sh:property [ sh:path huggingFace:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:summary ; sh:name "summary" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:upvotes ; sh:name "upvotes" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numComments ; sh:name "numComments" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:isAuthorParticipating ; sh:name "isAuthorParticipating" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:aiSummary ; sh:name "aiSummary" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:aiKeywords ; sh:name "aiKeywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path huggingFace:thumbnail ; sh:name "thumbnail" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:githubRepo ; sh:name "githubRepo" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:githubStars ; sh:name "githubStars" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:projectPage ; sh:name "projectPage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path huggingFace:publishedAt ;
+        sh:name "publishedAt" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path huggingFace:submittedOnDailyAt ;
+        sh:name "submittedOnDailyAt" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path huggingFace:authors ;
+        sh:name "authors" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node huggingFace:PaperAuthorShape
+    ] ;
+    sh:property [
+        sh:path huggingFace:submittedBy ;
+        sh:name "submittedBy" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node huggingFace:UserShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path huggingFace:organization ;
+        sh:name "organization" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node huggingFace:OrganizationShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path huggingFace:paper ;
+        sh:name "paper" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node huggingFace:PaperShape ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path huggingFace:linkedModels ;
+        sh:name "linkedModels" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ]
+        )
+    ] ;
+    sh:property [
+        sh:path huggingFace:linkedDatasets ;
+        sh:name "linkedDatasets" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ]
+        )
+    ] ;
+    sh:property [
+        sh:path huggingFace:linkedSpaces ;
+        sh:name "linkedSpaces" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ]
+        )
+    ] .
+
+huggingFace:PaperAuthorShape
+    a sh:NodeShape ;
+    sh:targetClass huggingFace:PaperAuthor ;
+    sh:closed false ;
+    rdfs:label "Hugging Face PaperAuthor Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested paper.authors[] entries."@en ;
+    sh:property [ sh:path huggingFace:_id ; sh:name "_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:hidden ; sh:name "hidden" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path huggingFace:user ;
+        sh:name "user" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node huggingFace:UserShape ;
+        sh:maxCount 1
+    ] .
+
+huggingFace:UserShape
+    a sh:NodeShape ;
+    sh:targetClass huggingFace:User ;
+    sh:closed false ;
+    rdfs:label "Hugging Face User Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/users/{username}/overview and embedded user objects."@en ;
+    sh:property [ sh:path huggingFace:_id ; sh:name "_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:user ; sh:name "user" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:fullname ; sh:name "fullname" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:details ; sh:name "details" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:affiliation ; sh:name "affiliation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:avatarUrl ; sh:name "avatarUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:type ; sh:name "type" ; sh:datatype xsd:string ; sh:in ( "user" "org" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:isPro ; sh:name "isPro" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numModels ; sh:name "numModels" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numDatasets ; sh:name "numDatasets" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numSpaces ; sh:name "numSpaces" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numPapers ; sh:name "numPapers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numFollowers ; sh:name "numFollowers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numFollowing ; sh:name "numFollowing" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numLikes ; sh:name "numLikes" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numUpvotes ; sh:name "numUpvotes" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numDiscussions ; sh:name "numDiscussions" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numBuckets ; sh:name "numBuckets" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numKernels ; sh:name "numKernels" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path huggingFace:createdAt ;
+        sh:name "createdAt" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path huggingFace:orgs ;
+        sh:name "orgs" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node huggingFace:OrganizationShape
+    ] .
+
+huggingFace:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass huggingFace:Organization ;
+    sh:closed false ;
+    rdfs:label "Hugging Face Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/organizations/{org}/overview and embedded organization objects."@en ;
+    sh:property [ sh:path huggingFace:_id ; sh:name "_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:fullname ; sh:name "fullname" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:details ; sh:name "details" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:avatarUrl ; sh:name "avatarUrl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:type ; sh:name "type" ; sh:datatype xsd:string ; sh:in ( "org" "user" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:isVerified ; sh:name "isVerified" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:verified ; sh:name "verified" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:plan ; sh:name "plan" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numUsers ; sh:name "numUsers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numModels ; sh:name "numModels" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numDatasets ; sh:name "numDatasets" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numSpaces ; sh:name "numSpaces" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numPapers ; sh:name "numPapers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numFollowers ; sh:name "numFollowers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numDiscussions ; sh:name "numDiscussions" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numBuckets ; sh:name "numBuckets" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numKernels ; sh:name "numKernels" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+huggingFace:PostShape
+    a sh:NodeShape ;
+    sh:targetClass huggingFace:Post ;
+    sh:closed false ;
+    rdfs:label "Hugging Face Post Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Hugging Face Hub social Post payloads."@en ;
+    sh:property [ sh:path huggingFace:slug ; sh:name "slug" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path huggingFace:author ;
+        sh:name "author" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path huggingFace:content ; sh:name "content" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:totalUniqueImpressions ; sh:name "totalUniqueImpressions" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:numComments ; sh:name "numComments" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path huggingFace:publishedAt ;
+        sh:name "publishedAt" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path huggingFace:updatedAt ;
+        sh:name "updatedAt" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path huggingFace:mentions ; sh:name "mentions" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+huggingFace:CollectionShape
+    a sh:NodeShape ;
+    sh:targetClass huggingFace:Collection ;
+    sh:closed false ;
+    rdfs:label "Hugging Face Collection Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /api/collections/{namespace}/{slug}-{id} payloads."@en ;
+    sh:property [ sh:path huggingFace:slug ; sh:name "slug" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:theme ; sh:name "theme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:private ; sh:name "private" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:position ; sh:name "position" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path huggingFace:upvotes ; sh:name "upvotes" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path huggingFace:lastUpdated ;
+        sh:name "lastUpdated" ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path huggingFace:owner ; sh:name "owner" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] .

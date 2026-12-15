@@ -1,0 +1,152 @@
+@prefix depsDev: <https://openpulse.science/ontology/platforms/deps-dev#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — deps.dev API v3 Wire Vocabularies
+# ---------------------------------------------------------
+
+# --- 1. Package Management Systems ---
+
+depsDev:SystemEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "deps.dev Package System Enumeration"@en ;
+    skos:definition "Wire values of depsDev:system across PackageKey, VersionKey, and BigQuery tables."@en .
+
+depsDev:system_NPM a depsDev:SystemEnumeration, skos:Concept ;
+    skos:prefLabel "NPM"@en ; skos:notation "NPM" ; skos:definition "Node.js npm package registry."@en .
+
+depsDev:system_GO a depsDev:SystemEnumeration, skos:Concept ;
+    skos:prefLabel "GO"@en ; skos:notation "GO" ; skos:definition "Go module proxy and ecosystem."@en .
+
+depsDev:system_MAVEN a depsDev:SystemEnumeration, skos:Concept ;
+    skos:prefLabel "MAVEN"@en ; skos:notation "MAVEN" ; skos:definition "Java/JVM Maven Central ecosystem."@en .
+
+depsDev:system_PYPI a depsDev:SystemEnumeration, skos:Concept ;
+    skos:prefLabel "PYPI"@en ; skos:notation "PYPI" ; skos:definition "Python Package Index (PyPI)."@en .
+
+depsDev:system_CARGO a depsDev:SystemEnumeration, skos:Concept ;
+    skos:prefLabel "CARGO"@en ; skos:notation "CARGO" ; skos:definition "Rust crates.io Cargo registry."@en .
+
+depsDev:system_NUGET a depsDev:SystemEnumeration, skos:Concept ;
+    skos:prefLabel "NUGET"@en ; skos:notation "NUGET" ; skos:definition ".NET NuGet package gallery."@en .
+
+depsDev:system_RUBYGEMS a depsDev:SystemEnumeration, skos:Concept ;
+    skos:prefLabel "RUBYGEMS"@en ; skos:notation "RUBYGEMS" ; skos:definition "RubyGems package registry."@en .
+
+# --- 2. Related Project Relation Types ---
+
+depsDev:ProjectRelationTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "deps.dev Project Relation Type Enumeration"@en ;
+    skos:definition "Wire values of depsDev:relationType on RelatedProject links."@en .
+
+depsDev:rel_SOURCE_REPO a depsDev:ProjectRelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "SOURCE_REPO"@en ; skos:notation "SOURCE_REPO" ;
+    skos:definition "Upstream source-code repository from which the package version is built."@en .
+
+depsDev:rel_ISSUE_TRACKER a depsDev:ProjectRelationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "ISSUE_TRACKER"@en ; skos:notation "ISSUE_TRACKER" ;
+    skos:definition "Issue tracker project configured by the package."@en .
+
+# --- 3. Related Project Provenance Tiers ---
+
+depsDev:ProjectRelationProvenanceEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "deps.dev Project Relation Provenance Enumeration"@en ;
+    skos:definition "Wire values of depsDev:relationProvenance indicating whether a package-to-repository link was cryptographically verified."@en .
+
+depsDev:prov_SLSA_ATTESTATION a depsDev:ProjectRelationProvenanceEnumeration, skos:Concept ;
+    skos:prefLabel "SLSA_ATTESTATION"@en ; skos:notation "SLSA_ATTESTATION" ;
+    skos:definition "Verified via cryptographic SLSA build provenance attestation."@en .
+
+depsDev:prov_PYPI_PUBLISHERS a depsDev:ProjectRelationProvenanceEnumeration, skos:Concept ;
+    skos:prefLabel "PYPI_PUBLISHERS"@en ; skos:notation "PYPI_PUBLISHERS" ;
+    skos:definition "Verified via PyPI OIDC Trusted Publishers."@en .
+
+depsDev:prov_NPM_PROVENANCE a depsDev:ProjectRelationProvenanceEnumeration, skos:Concept ;
+    skos:prefLabel "NPM_PROVENANCE"@en ; skos:notation "NPM_PROVENANCE" ;
+    skos:definition "Verified via npm Sigstore build provenance."@en .
+
+depsDev:prov_RUBYGEMS_TRUSTED_PUBLISHER a depsDev:ProjectRelationProvenanceEnumeration, skos:Concept ;
+    skos:prefLabel "RUBYGEMS_TRUSTED_PUBLISHER"@en ; skos:notation "RUBYGEMS_TRUSTED_PUBLISHER" ;
+    skos:definition "Verified via RubyGems OIDC Trusted Publishing."@en .
+
+depsDev:prov_CARGO_VCS_INFO a depsDev:ProjectRelationProvenanceEnumeration, skos:Concept ;
+    skos:prefLabel "CARGO_VCS_INFO"@en ; skos:notation "CARGO_VCS_INFO" ;
+    skos:definition "Derived from embedded .cargo_vcs_info.json commit metadata in the published crate."@en .
+
+depsDev:prov_UNVERIFIED_METADATA a depsDev:ProjectRelationProvenanceEnumeration, skos:Concept ;
+    skos:prefLabel "UNVERIFIED_METADATA"@en ; skos:notation "UNVERIFIED_METADATA" ;
+    skos:definition "Asserted in unverified package manifest metadata (e.g. package.json or pyproject.toml)."@en .
+
+# --- 4. Dependency Node Relation Depth ---
+
+depsDev:DependencyRelationEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "deps.dev Dependency Node Relation Enumeration"@en ;
+    skos:definition "Wire values of depsDev:relation on DependencyNode items."@en .
+
+depsDev:dep_SELF a depsDev:DependencyRelationEnumeration, skos:Concept ;
+    skos:prefLabel "SELF"@en ; skos:notation "SELF" ;
+    skos:definition "Root queried package version at node index 0."@en .
+
+depsDev:dep_DIRECT a depsDev:DependencyRelationEnumeration, skos:Concept ;
+    skos:prefLabel "DIRECT"@en ; skos:notation "DIRECT" ;
+    skos:definition "First-hop direct dependency declared by the root package version (MinimumDepth = 1)."@en .
+
+depsDev:dep_INDIRECT a depsDev:DependencyRelationEnumeration, skos:Concept ;
+    skos:prefLabel "INDIRECT"@en ; skos:notation "INDIRECT" ;
+    skos:definition "Transitive dependency pulled in at depth >= 2."@en .
+
+# --- 5. Source Code Host Platforms ---
+
+depsDev:ProjectTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "deps.dev Source Project Host Enumeration"@en ;
+    skos:definition "Wire values of depsDev:type on BigQuery Projects."@en ;
+    skos:closeMatch pulse:PlatformEnumeration .
+
+depsDev:host_GITHUB a depsDev:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "GITHUB"@en ; skos:notation "GITHUB" ;
+    skos:definition "Project hosted on GitHub."@en ;
+    skos:exactMatch pulse:GitHub .
+
+depsDev:host_GITLAB a depsDev:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "GITLAB"@en ; skos:notation "GITLAB" ;
+    skos:definition "Project hosted on GitLab."@en ;
+    skos:exactMatch pulse:GitLab .
+
+depsDev:host_BITBUCKET a depsDev:ProjectTypeEnumeration, skos:Concept ;
+    skos:prefLabel "BITBUCKET"@en ; skos:notation "BITBUCKET" ;
+    skos:definition "Project hosted on Bitbucket."@en ;
+    skos:exactMatch pulse:Bitbucket .
+
+# --- 6. Security Advisory Severity ---
+
+depsDev:AdvisorySeverityEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "deps.dev Advisory Severity Enumeration"@en ;
+    skos:definition "Wire values of depsDev:severity on Security Advisories."@en .
+
+depsDev:sev_NONE a depsDev:AdvisorySeverityEnumeration, skos:Concept ;
+    skos:prefLabel "NONE"@en ; skos:notation "NONE" ; skos:definition "CVSS score 0.0 (informational / no severity)."@en .
+
+depsDev:sev_LOW a depsDev:AdvisorySeverityEnumeration, skos:Concept ;
+    skos:prefLabel "LOW"@en ; skos:notation "LOW" ; skos:definition "Low severity vulnerability."@en .
+
+depsDev:sev_MEDIUM a depsDev:AdvisorySeverityEnumeration, skos:Concept ;
+    skos:prefLabel "MEDIUM"@en ; skos:notation "MEDIUM" ; skos:definition "Medium/moderate severity vulnerability."@en .
+
+depsDev:sev_HIGH a depsDev:AdvisorySeverityEnumeration, skos:Concept ;
+    skos:prefLabel "HIGH"@en ; skos:notation "HIGH" ; skos:definition "High severity vulnerability."@en .
+
+depsDev:sev_CRITICAL a depsDev:AdvisorySeverityEnumeration, skos:Concept ;
+    skos:prefLabel "CRITICAL"@en ; skos:notation "CRITICAL" ; skos:definition "Critical severity vulnerability."@en .
+
+depsDev:sev_UNKNOWN a depsDev:AdvisorySeverityEnumeration, skos:Concept ;
+    skos:prefLabel "UNKNOWN"@en ; skos:notation "UNKNOWN" ; skos:definition "Unscored or unknown vulnerability severity."@en .

@@ -1,0 +1,247 @@
+@prefix epflGraph: <https://openpulse.science/ontology/platforms/epfl-graph#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Open Pulse Platform Ontology - EPFL Graph
+# ---------------------------------------------------------
+# Open shapes (sh:closed false, zero sh:minCount) validating verbatim
+# upstream payloads wrapped with @vocab = <https://openpulse.science/ontology/platforms/epfl-graph#>.
+
+epflGraph:ConceptShape
+    a sh:NodeShape ;
+    sh:targetClass epflGraph:Concept ;
+    sh:closed false ;
+    rdfs:label "EPFL Graph Concept Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EPFL GraphOntology Concept nodes and GraphAI concept objects."@en ;
+    sh:property [ sh:path epflGraph:concept_id ; sh:name "concept_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:nodeId ; sh:name "nodeId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:concept_name ; sh:name "concept_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:wikidata_id ; sh:name "wikidata_id" ; sh:datatype xsd:string ; sh:pattern "^Q[0-9]+$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:wikipedia_title ; sh:name "wikipedia_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:wikipedia_page_id ; sh:name "wikipedia_page_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:wikipedia_url ; sh:name "wikipedia_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:fullContent ; sh:name "fullContent" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path epflGraph:embedding ; sh:name "embedding" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:score ; sh:name "score" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:rank ; sh:name "rank" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:isOntologyConcept ; sh:name "isOntologyConcept" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:isOntologyCategory ; sh:name "isOntologyCategory" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:isNoise ; sh:name "isNoise" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:related ; sh:name "related" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:ConceptShape ] ;
+    sh:property [ sh:path epflGraph:relatedDirected ; sh:name "relatedDirected" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:ConceptShape ] ;
+    sh:property [ sh:path epflGraph:similarTo ; sh:name "similarTo" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:ConceptShape ] ;
+    sh:property [ sh:path epflGraph:memberOfCluster ; sh:name "memberOfCluster" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:ConceptsClusterShape ] ;
+    sh:property [ sh:path epflGraph:inScheme ; sh:name "inScheme" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+epflGraph:DisciplineShape
+    a sh:NodeShape ;
+    sh:targetClass epflGraph:Discipline ;
+    sh:closed false ;
+    rdfs:label "EPFL Graph Discipline Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EPFL Graph academic discipline / category payloads and table rows."@en ;
+    sh:property [ sh:path epflGraph:category_id ; sh:name "category_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:nodeId ; sh:name "nodeId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:level ; sh:name "level" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:depth ; sh:name "depth" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:parent_id ; sh:name "parent_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:parent_category ; sh:name "parent_category" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:child_categories ; sh:name "child_categories" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path epflGraph:ancestors ; sh:name "ancestors" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path epflGraph:wikidata_id ; sh:name "wikidata_id" ; sh:datatype xsd:string ; sh:pattern "^Q[0-9]+$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:wikidata_qid ; sh:name "wikidata_qid" ; sh:datatype xsd:string ; sh:pattern "^Q[0-9]+$" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:wikipedia_title ; sh:name "wikipedia_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:wikipedia_page_id ; sh:name "wikipedia_page_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:wikipedia_url ; sh:name "wikipedia_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:wikipedia_extract ; sh:name "wikipedia_extract" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:referencePageUrl ; sh:name "referencePageUrl" ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:graphsearch_url ; sh:name "graphsearch_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:n_concepts ; sh:name "n_concepts" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:n_children ; sh:name "n_children" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:embedding_text ; sh:name "embedding_text" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:embedding ; sh:name "embedding" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:score ; sh:name "score" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:vector_score ; sh:name "vector_score" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:rerank_score ; sh:name "rerank_score" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:info ; sh:name "info" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:CategoryInfoBlockShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:broader ; sh:name "broader" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:DisciplineShape ] ;
+    sh:property [ sh:path epflGraph:narrower ; sh:name "narrower" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:DisciplineShape ] ;
+    sh:property [ sh:path epflGraph:anchorPage ; sh:name "anchorPage" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:ConceptShape ] ;
+    sh:property [ sh:path epflGraph:alignedTopic ; sh:name "alignedTopic" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path epflGraph:inScheme ; sh:name "inScheme" ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path epflGraph:concepts ; sh:name "concepts" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+epflGraph:CategoryShape
+    a sh:NodeShape ;
+    sh:targetClass epflGraph:Category ;
+    sh:closed false ;
+    rdfs:label "EPFL GraphOntology Category Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EPFL GraphOntology Category nodes."@en ;
+    sh:node epflGraph:DisciplineShape ;
+    sh:property [ sh:path epflGraph:child_to_parent ; sh:name "child_to_parent" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:TreeEdgeShape ] .
+
+epflGraph:CategoryInfoBlockShape
+    a sh:NodeShape ;
+    sh:targetClass epflGraph:CategoryInfoBlock ;
+    sh:closed false ;
+    rdfs:label "EPFL GraphAI CategoryInfoBlock Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested info objects in GET /ontology/tree/category/{category_id}."@en ;
+    sh:property [ sh:path epflGraph:id ; sh:name "id" ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:depth ; sh:name "depth" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+epflGraph:TreeEdgeShape
+    a sh:NodeShape ;
+    sh:targetClass epflGraph:TreeEdge ;
+    sh:closed false ;
+    rdfs:label "EPFL GraphAI TreeEdge Shape"@en ;
+    rdfs:comment "Open SHACL shape validating child_to_parent edge items in GET /ontology/tree."@en ;
+    sh:property [ sh:path epflGraph:child_id ; sh:name "child_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:parent_id ; sh:name "parent_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+epflGraph:ConceptsClusterShape
+    a sh:NodeShape ;
+    sh:targetClass epflGraph:ConceptsCluster ;
+    sh:closed false ;
+    rdfs:label "EPFL Graph ConceptsCluster Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EPFL GraphOntology ConceptsCluster nodes."@en ;
+    sh:property [ sh:path epflGraph:nodeId ; sh:name "nodeId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:hasMember ; sh:name "hasMember" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:ConceptShape ] ;
+    sh:property [ sh:path epflGraph:narrower ; sh:name "narrower" ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+epflGraph:CuratedAreaShape
+    a sh:NodeShape ;
+    sh:targetClass epflGraph:CuratedArea ;
+    sh:closed false ;
+    rdfs:label "EPFL Graph CuratedArea Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EPFL GraphOntology CuratedArea nodes."@en ;
+    sh:property [ sh:path epflGraph:nodeId ; sh:name "nodeId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:depth ; sh:name "depth" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:broader ; sh:name "broader" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:CuratedAreaShape ] .
+
+epflGraph:ConceptDetectionShape
+    a sh:NodeShape ;
+    sh:targetClass epflGraph:ConceptDetection ;
+    sh:closed false ;
+    rdfs:label "EPFL GraphAI ConceptDetection Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GraphAI concept detection, nearest-category, and OpenAlex topic match items."@en ;
+    sh:property [ sh:path epflGraph:concept_id ; sh:name "concept_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:concept_name ; sh:name "concept_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:category_id ; sh:name "category_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:wikidata_id ; sh:name "wikidata_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:wikipedia_title ; sh:name "wikipedia_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:topic_id ; sh:name "topic_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:topic_name ; sh:name "topic_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:matched_text ; sh:name "matched_text" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:start_pos ; sh:name "start_pos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:end_pos ; sh:name "end_pos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:rank ; sh:name "rank" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:score ; sh:name "score" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:normalised_score ; sh:name "normalised_score" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:embedding_score ; sh:name "embedding_score" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:wikipedia_score ; sh:name "wikipedia_score" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] .
+
+epflGraph:UnitShape
+    a sh:NodeShape ;
+    sh:targetClass epflGraph:Unit ;
+    sh:closed false ;
+    rdfs:label "EPFL Graph Unit Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EPFL GraphSearch organizational unit payloads."@en ;
+    sh:property [ sh:path epflGraph:cf_id ; sh:name "cf_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:acronym ; sh:name "acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:unit_path ; sh:name "unit_path" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:unit_type ; sh:name "unit_type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:level ; sh:name "level" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:parent_id ; sh:name "parent_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:parent_unit ; sh:name "parent_unit" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:UnitShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:disciplines ; sh:name "disciplines" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:DisciplineShape ] ;
+    sh:property [ sh:path epflGraph:detections ; sh:name "detections" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:ConceptDetectionShape ] .
+
+epflGraph:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass epflGraph:Person ;
+    sh:closed false ;
+    rdfs:label "EPFL Graph Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EPFL GraphSearch person records keyed by SCIPER."@en ;
+    sh:property [ sh:path epflGraph:sciper ; sh:name "sciper" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:given_name ; sh:name "given_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:family_name ; sh:name "family_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:position ; sh:name "position" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path epflGraph:unit ; sh:name "unit" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:UnitShape ] ;
+    sh:property [ sh:path epflGraph:disciplines ; sh:name "disciplines" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:DisciplineShape ] ;
+    sh:property [ sh:path epflGraph:detections ; sh:name "detections" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:ConceptDetectionShape ] .
+
+epflGraph:CourseShape
+    a sh:NodeShape ;
+    sh:targetClass epflGraph:Course ;
+    sh:closed false ;
+    rdfs:label "EPFL Graph Course Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EPFL GraphSearch course records."@en ;
+    sh:property [ sh:path epflGraph:course_code ; sh:name "course_code" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:academic_year ; sh:name "academic_year" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:credits ; sh:name "credits" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path epflGraph:teachers ; sh:name "teachers" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:PersonShape ] ;
+    sh:property [ sh:path epflGraph:unit ; sh:name "unit" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:UnitShape ] ;
+    sh:property [ sh:path epflGraph:disciplines ; sh:name "disciplines" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:DisciplineShape ] ;
+    sh:property [ sh:path epflGraph:detections ; sh:name "detections" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:ConceptDetectionShape ] .
+
+epflGraph:PublicationShape
+    a sh:NodeShape ;
+    sh:targetClass epflGraph:Publication ;
+    sh:closed false ;
+    rdfs:label "EPFL Graph Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EPFL GraphSearch publication records."@en ;
+    sh:property [ sh:path epflGraph:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:publication_year ; sh:name "publication_year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path epflGraph:authors ; sh:name "authors" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:PersonShape ] ;
+    sh:property [ sh:path epflGraph:unit ; sh:name "unit" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:UnitShape ] ;
+    sh:property [ sh:path epflGraph:disciplines ; sh:name "disciplines" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:DisciplineShape ] ;
+    sh:property [ sh:path epflGraph:detections ; sh:name "detections" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:ConceptDetectionShape ] .
+
+epflGraph:SoftwareShape
+    a sh:NodeShape ;
+    sh:targetClass epflGraph:Software ;
+    sh:closed false ;
+    rdfs:label "EPFL Graph Software Shape"@en ;
+    rdfs:comment "Open SHACL shape validating EPFL Graph software & concept-tagging payloads."@en ;
+    sh:property [ sh:path epflGraph:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:code_repository ; sh:name "code_repository" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path epflGraph:keywords ; sh:name "keywords" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path epflGraph:authors ; sh:name "authors" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:PersonShape ] ;
+    sh:property [ sh:path epflGraph:unit ; sh:name "unit" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:UnitShape ] ;
+    sh:property [ sh:path epflGraph:disciplines ; sh:name "disciplines" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:DisciplineShape ] ;
+    sh:property [ sh:path epflGraph:detections ; sh:name "detections" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node epflGraph:ConceptDetectionShape ] .

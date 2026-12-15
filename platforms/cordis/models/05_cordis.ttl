@@ -1,0 +1,654 @@
+@prefix s66:     <http://data.europa.eu/s66#> .
+@prefix cordis:  <https://w3id.org/rete/cordis#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix org:     <http://www.w3.org/ns/org#> .
+@prefix schema:  <https://schema.org/> .
+@prefix geo:     <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix fabio:   <http://purl.org/spar/fabio/> .
+@prefix frapo:   <http://purl.org/cerif/frapo/> .
+
+cordis: a owl:Ontology ;
+    dcterms:title "CORDIS / EURIO ontology (rete, extracted)"@en ;
+    rdfs:comment """The EURIO (EUropean Research Information Ontology) terms that actually occur in the CORDIS EURIO Knowledge Graph (EU-funded research projects, grants, results, organisations), reconstructed from the instance data: classes + instance counts, and each property's domain/range/nature inferred from real usage. Terms are the native s66: (EURIO) IRIs so the ontology applies directly to the data; classes and properties are additionally mapped to FRAPO, the W3C Organization ontology, FOAF, schema.org, FaBiO, SKOS, WGS84 geo and Dublin Core. OWL 2 QL-safe."""@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:seeAlso <http://data.europa.eu/s66> ;
+    owl:versionInfo "1.0.0 (2026-07-17)" .
+
+#################################################################
+#  Classes
+#################################################################
+
+s66:Result a owl:Class ;
+    rdfs:label "Result"@en ;
+    rdfs:comment "696,156 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf fabio:Work .
+
+s66:MonetaryAmount a owl:Class ;
+    rdfs:label "MonetaryAmount"@en ;
+    rdfs:comment "580,939 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf schema:MonetaryAmount .
+
+s66:GrantPayment a owl:Class ;
+    rdfs:label "GrantPayment"@en ;
+    rdfs:comment "422,007 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf frapo:Payment .
+
+s66:ProjectPublication a owl:Class ;
+    rdfs:label "ProjectPublication"@en ;
+    rdfs:comment "419,740 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf s66:Result , fabio:Work .
+
+s66:OrganisationRole a owl:Class ;
+    rdfs:label "OrganisationRole"@en ;
+    rdfs:comment "398,584 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf org:Membership .
+
+s66:JournalPaper a owl:Class ;
+    rdfs:label "JournalPaper"@en ;
+    rdfs:comment "283,136 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf s66:ProjectPublication , fabio:JournalArticle .
+
+s66:ProjectDeliverable a owl:Class ;
+    rdfs:label "ProjectDeliverable"@en ;
+    rdfs:comment "211,188 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf s66:Result .
+
+s66:Acronym a owl:Class ;
+    rdfs:label "Acronym"@en ;
+    rdfs:comment "132,241 instances in the CORDIS EURIO KG."@en .
+
+s66:ProceedingsPaper a owl:Class ;
+    rdfs:label "ProceedingsPaper"@en ;
+    rdfs:comment "92,480 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf s66:ProjectPublication , fabio:ConferencePaper .
+
+s66:Grant a owl:Class ;
+    rdfs:label "Grant"@en ;
+    rdfs:comment "80,222 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf frapo:Grant .
+
+s66:Project a owl:Class ;
+    rdfs:label "Project"@en ;
+    rdfs:comment "80,208 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf foaf:Project .
+
+s66:PostalAddress a owl:Class ;
+    rdfs:label "PostalAddress"@en ;
+    rdfs:comment "72,769 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf schema:PostalAddress .
+
+s66:Site a owl:Class ;
+    rdfs:label "Site"@en ;
+    rdfs:comment "72,644 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf schema:Place .
+
+s66:Organisation a owl:Class ;
+    rdfs:label "Organisation"@en ;
+    rdfs:comment "72,534 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf foaf:Organization , org:Organization .
+
+s66:ProjectReportSummary a owl:Class ;
+    rdfs:label "ProjectReportSummary"@en ;
+    rdfs:comment "59,393 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf s66:Result .
+
+s66:Coordinates a owl:Class ;
+    rdfs:label "Coordinates"@en ;
+    rdfs:comment "54,540 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf schema:GeoCoordinates .
+
+s66:ForProfitOrganisation a owl:Class ;
+    rdfs:label "ForProfitOrganisation"@en ;
+    rdfs:comment "48,244 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf s66:Organisation , schema:Corporation .
+
+s66:SME a owl:Class ;
+    rdfs:label "SME"@en ;
+    rdfs:comment "22,499 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf s66:ForProfitOrganisation .
+
+s66:FundingScheme a owl:Class ;
+    rdfs:label "FundingScheme"@en ;
+    rdfs:comment "13,278 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf frapo:Funding .
+
+s66:ResearchOrganisation a owl:Class ;
+    rdfs:label "ResearchOrganisation"@en ;
+    rdfs:comment "5,785 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf s66:Organisation .
+
+s66:ThesisDissertation a owl:Class ;
+    rdfs:label "ThesisDissertation"@en ;
+    rdfs:comment "5,701 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf s66:ProjectPublication , fabio:Thesis .
+
+s66:PublicBody a owl:Class ;
+    rdfs:label "PublicBody"@en ;
+    rdfs:comment "4,803 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf s66:Organisation , schema:GovernmentOrganization .
+
+s66:HigherOrSecondaryEducation a owl:Class ;
+    rdfs:label "HigherOrSecondaryEducation"@en ;
+    rdfs:comment "3,868 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf s66:Organisation , schema:EducationalOrganization .
+
+s66:Book a owl:Class ;
+    rdfs:label "Book"@en ;
+    rdfs:comment "3,728 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf s66:ProjectPublication , fabio:Book .
+
+s66:AdministrativeArea a owl:Class ;
+    rdfs:label "AdministrativeArea"@en ;
+    rdfs:comment "2,070 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf schema:AdministrativeArea .
+
+s66:Country a owl:Class ;
+    rdfs:label "Country"@en ;
+    rdfs:comment "227 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf schema:Country .
+
+s66:BookChapter a owl:Class ;
+    rdfs:label "BookChapter"@en ;
+    rdfs:comment "161 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf s66:ProjectPublication , fabio:BookChapter .
+
+s66:FundingAgency a owl:Class ;
+    rdfs:label "FundingAgency"@en ;
+    rdfs:comment "1 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf frapo:FundingAgency .
+
+s66:Concept a owl:Class ;
+    rdfs:label "Concept"@en ;
+    rdfs:comment "A EuroSciVoc / classification concept (range of hasResultType, hasFundingSchemeCategory)."@en ;
+    rdfs:subClassOf skos:Concept .
+
+#################################################################
+#  Properties  (domain/range/nature inferred from usage)
+#################################################################
+
+s66:rcn a owl:DatatypeProperty ;
+    rdfs:label "rcn"@en ;
+    rdfs:comment "861,990 uses."@en ;
+    rdfs:range xsd:nonNegativeInteger .
+
+s66:identifier a owl:DatatypeProperty ;
+    rdfs:label "identifier"@en ;
+    rdfs:comment "861,731 uses."@en .
+
+s66:title a owl:DatatypeProperty ;
+    rdfs:label "title"@en ;
+    rdfs:comment "789,267 uses."@en ;
+    rdfs:subPropertyOf dcterms:title .
+
+s66:hasResult a owl:ObjectProperty ;
+    rdfs:label "hasResult"@en ;
+    rdfs:comment "757,443 uses."@en ;
+    rdfs:domain s66:Project .
+
+s66:language a owl:DatatypeProperty ;
+    rdfs:label "language"@en ;
+    rdfs:comment "671,655 uses."@en .
+
+s66:isResultOf a owl:ObjectProperty ;
+    rdfs:label "isResultOf"@en ;
+    rdfs:comment "671,655 uses."@en ;
+    rdfs:range s66:Project .
+
+s66:currency a owl:DatatypeProperty ;
+    rdfs:label "currency"@en ;
+    rdfs:comment "580,939 uses."@en ;
+    rdfs:domain s66:MonetaryAmount .
+
+s66:value a owl:DatatypeProperty ;
+    rdfs:label "value"@en ;
+    rdfs:comment "575,839 uses."@en ;
+    rdfs:domain s66:MonetaryAmount ;
+    rdfs:range xsd:decimal .
+
+s66:endDate a owl:DatatypeProperty ;
+    rdfs:label "endDate"@en ;
+    rdfs:comment "557,130 uses."@en ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf schema:endDate .
+
+s66:startDate a owl:DatatypeProperty ;
+    rdfs:label "startDate"@en ;
+    rdfs:comment "557,089 uses."@en ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf schema:startDate .
+
+s66:hasPayment a owl:ObjectProperty ;
+    rdfs:label "hasPayment"@en ;
+    rdfs:comment "422,007 uses."@en ;
+    rdfs:domain s66:Grant ;
+    rdfs:range s66:GrantPayment .
+
+s66:isPaymentOf a owl:ObjectProperty ;
+    rdfs:label "isPaymentOf"@en ;
+    rdfs:comment "422,006 uses."@en ;
+    rdfs:domain s66:GrantPayment ;
+    rdfs:range s66:Grant .
+
+s66:hasPaymentAmount a owl:ObjectProperty ;
+    rdfs:label "hasPaymentAmount"@en ;
+    rdfs:comment "422,006 uses."@en ;
+    rdfs:domain s66:GrantPayment ;
+    rdfs:range s66:MonetaryAmount .
+
+s66:publishedYear a owl:DatatypeProperty ;
+    rdfs:label "publishedYear"@en ;
+    rdfs:comment "419,687 uses."@en ;
+    rdfs:range xsd:nonNegativeInteger .
+
+s66:author a owl:DatatypeProperty ;
+    rdfs:label "author"@en ;
+    rdfs:comment "419,663 uses."@en .
+
+s66:publisher a owl:DatatypeProperty ;
+    rdfs:label "publisher"@en ;
+    rdfs:comment "419,305 uses."@en .
+
+s66:hasBeneficiary a owl:ObjectProperty ;
+    rdfs:label "hasBeneficiary"@en ;
+    rdfs:comment "399,382 uses."@en ;
+    rdfs:domain s66:Grant ;
+    rdfs:range s66:OrganisationRole .
+
+s66:hasInvolvedParty a owl:ObjectProperty ;
+    rdfs:label "hasInvolvedParty"@en ;
+    rdfs:comment "399,227 uses."@en ;
+    rdfs:domain s66:Project ;
+    rdfs:range s66:OrganisationRole .
+
+s66:isRoleOf a owl:ObjectProperty ;
+    rdfs:label "isRoleOf"@en ;
+    rdfs:comment "398,792 uses."@en ;
+    rdfs:domain s66:OrganisationRole .
+
+s66:order a owl:DatatypeProperty ;
+    rdfs:label "order"@en ;
+    rdfs:comment "398,780 uses."@en ;
+    rdfs:domain s66:OrganisationRole ;
+    rdfs:range xsd:nonNegativeInteger .
+
+s66:isBeneficiaryOf a owl:ObjectProperty ;
+    rdfs:label "isBeneficiaryOf"@en ;
+    rdfs:comment "398,599 uses."@en ;
+    rdfs:domain s66:OrganisationRole ;
+    rdfs:range s66:Grant .
+
+s66:isInvolvedIn a owl:ObjectProperty ;
+    rdfs:label "isInvolvedIn"@en ;
+    rdfs:comment "398,587 uses."@en ;
+    rdfs:domain s66:OrganisationRole ;
+    rdfs:range s66:Project .
+
+s66:roleLabel a owl:DatatypeProperty ;
+    rdfs:label "roleLabel"@en ;
+    rdfs:comment "398,584 uses."@en ;
+    rdfs:domain s66:OrganisationRole .
+
+s66:isRecipientOf a owl:ObjectProperty ;
+    rdfs:label "isRecipientOf"@en ;
+    rdfs:comment "395,546 uses."@en ;
+    rdfs:domain s66:OrganisationRole ;
+    rdfs:range s66:GrantPayment .
+
+s66:hasRecipient a owl:ObjectProperty ;
+    rdfs:label "hasRecipient"@en ;
+    rdfs:comment "393,063 uses."@en ;
+    rdfs:domain s66:GrantPayment ;
+    rdfs:range s66:OrganisationRole .
+
+s66:doi a owl:DatatypeProperty ;
+    rdfs:label "doi"@en ;
+    rdfs:comment "390,839 uses."@en ;
+    rdfs:range xsd:anyURI .
+
+s66:journalTitle a owl:DatatypeProperty ;
+    rdfs:label "journalTitle"@en ;
+    rdfs:comment "386,537 uses."@en .
+
+s66:hasRole a owl:ObjectProperty ;
+    rdfs:label "hasRole"@en ;
+    rdfs:comment "382,630 uses."@en ;
+    rdfs:range s66:OrganisationRole .
+
+s66:issn a owl:DatatypeProperty ;
+    rdfs:label "issn"@en ;
+    rdfs:comment "273,537 uses."@en .
+
+s66:description a owl:DatatypeProperty ;
+    rdfs:label "description"@en ;
+    rdfs:comment "262,024 uses."@en .
+
+s66:keyword a owl:DatatypeProperty ;
+    rdfs:label "keyword"@en ;
+    rdfs:comment "257,666 uses."@en .
+
+s66:journalNumber a owl:DatatypeProperty ;
+    rdfs:label "journalNumber"@en ;
+    rdfs:comment "250,059 uses."@en .
+
+s66:url a owl:DatatypeProperty ;
+    rdfs:label "url"@en ;
+    rdfs:comment "239,265 uses."@en ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf schema:url .
+
+s66:hasGrant a owl:ObjectProperty ;
+    rdfs:label "hasGrant"@en ;
+    rdfs:comment "217,211 uses."@en ;
+    rdfs:domain s66:FundingScheme ;
+    rdfs:range s66:Grant .
+
+s66:hasEuroSciVocClassification a owl:ObjectProperty ;
+    rdfs:label "hasEuroSciVocClassification"@en ;
+    rdfs:comment "214,596 uses."@en ;
+    rdfs:domain s66:Project .
+
+s66:hasResultType a owl:ObjectProperty ;
+    rdfs:label "hasResultType"@en ;
+    rdfs:comment "206,547 uses."@en ;
+    rdfs:range s66:Concept .
+
+s66:hasGeographicalLocation a owl:ObjectProperty ;
+    rdfs:label "hasGeographicalLocation"@en ;
+    rdfs:comment "206,043 uses."@en ;
+    rdfs:domain s66:Site .
+
+s66:publishedPages a owl:DatatypeProperty ;
+    rdfs:label "publishedPages"@en ;
+    rdfs:comment "197,666 uses."@en .
+
+s66:duration a owl:DatatypeProperty ;
+    rdfs:label "duration"@en ;
+    rdfs:comment "160,094 uses."@en ;
+    rdfs:range xsd:nonNegativeInteger .
+
+s66:abstract a owl:DatatypeProperty ;
+    rdfs:label "abstract"@en ;
+    rdfs:comment "138,662 uses."@en ;
+    rdfs:subPropertyOf dcterms:abstract .
+
+s66:hasAcronym a owl:ObjectProperty ;
+    rdfs:label "hasAcronym"@en ;
+    rdfs:comment "132,682 uses."@en ;
+    rdfs:range s66:Acronym .
+
+s66:shortForm a owl:DatatypeProperty ;
+    rdfs:label "shortForm"@en ;
+    rdfs:comment "132,308 uses."@en ;
+    rdfs:domain s66:Acronym .
+
+s66:definition a owl:DatatypeProperty ;
+    rdfs:label "definition"@en ;
+    rdfs:comment "132,286 uses."@en ;
+    rdfs:domain s66:Acronym .
+
+s66:isAcronymOf a owl:ObjectProperty ;
+    rdfs:label "isAcronymOf"@en ;
+    rdfs:comment "132,097 uses."@en ;
+    rdfs:domain s66:Acronym .
+
+s66:hasFundingSchemeProgramme a owl:ObjectProperty ;
+    rdfs:label "hasFundingSchemeProgramme"@en ;
+    rdfs:comment "114,530 uses."@en ;
+    rdfs:domain s66:Grant ;
+    rdfs:range s66:FundingScheme .
+
+s66:hasFundingSchemeCall a owl:ObjectProperty ;
+    rdfs:label "hasFundingSchemeCall"@en ;
+    rdfs:comment "91,949 uses."@en ;
+    rdfs:domain s66:Grant ;
+    rdfs:range s66:FundingScheme .
+
+s66:hasTotalCost a owl:ObjectProperty ;
+    rdfs:label "hasTotalCost"@en ;
+    rdfs:comment "80,208 uses."@en ;
+    rdfs:domain s66:Project ;
+    rdfs:range s66:MonetaryAmount .
+
+s66:isFundedBy a owl:ObjectProperty ;
+    rdfs:label "isFundedBy"@en ;
+    rdfs:comment "80,208 uses."@en ;
+    rdfs:domain s66:Project ;
+    rdfs:range s66:Grant .
+
+s66:projectStatus a owl:DatatypeProperty ;
+    rdfs:label "projectStatus"@en ;
+    rdfs:comment "80,191 uses."@en ;
+    rdfs:domain s66:Project .
+
+s66:hasFundingAmount a owl:ObjectProperty ;
+    rdfs:label "hasFundingAmount"@en ;
+    rdfs:comment "78,728 uses."@en ;
+    rdfs:domain s66:Grant ;
+    rdfs:range s66:MonetaryAmount .
+
+s66:isDisbursedBy a owl:ObjectProperty ;
+    rdfs:label "isDisbursedBy"@en ;
+    rdfs:comment "78,727 uses."@en ;
+    rdfs:domain s66:Grant ;
+    rdfs:range s66:FundingAgency .
+
+s66:funds a owl:ObjectProperty ;
+    rdfs:label "funds"@en ;
+    rdfs:comment "78,727 uses."@en ;
+    rdfs:domain s66:Grant ;
+    rdfs:range s66:Project .
+
+s66:disburses a owl:ObjectProperty ;
+    rdfs:label "disburses"@en ;
+    rdfs:comment "78,726 uses."@en ;
+    rdfs:domain s66:FundingAgency ;
+    rdfs:range s66:Grant .
+
+s66:hasFundingSchemeType a owl:ObjectProperty ;
+    rdfs:label "hasFundingSchemeType"@en ;
+    rdfs:comment "78,725 uses."@en ;
+    rdfs:domain s66:Grant ;
+    rdfs:range s66:FundingScheme .
+
+s66:hasFundingSchemeTopic a owl:ObjectProperty ;
+    rdfs:label "hasFundingSchemeTopic"@en ;
+    rdfs:comment "78,722 uses."@en ;
+    rdfs:domain s66:Grant ;
+    rdfs:range s66:FundingScheme .
+
+s66:name a owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:comment "75,161 uses."@en ;
+    rdfs:domain s66:Site .
+
+s66:legalName a owl:DatatypeProperty ;
+    rdfs:label "legalName"@en ;
+    rdfs:comment "73,079 uses."@en .
+
+s66:fullAddress a owl:DatatypeProperty ;
+    rdfs:label "fullAddress"@en ;
+    rdfs:comment "72,795 uses."@en ;
+    rdfs:domain s66:PostalAddress .
+
+s66:hasAddress a owl:ObjectProperty ;
+    rdfs:label "hasAddress"@en ;
+    rdfs:comment "72,769 uses."@en ;
+    rdfs:domain s66:Site ;
+    rdfs:range s66:PostalAddress .
+
+s66:addressCountry a owl:DatatypeProperty ;
+    rdfs:label "addressCountry"@en ;
+    rdfs:comment "72,767 uses."@en ;
+    rdfs:domain s66:PostalAddress .
+
+s66:hasSite a owl:ObjectProperty ;
+    rdfs:label "hasSite"@en ;
+    rdfs:comment "72,726 uses."@en ;
+    rdfs:range s66:Site .
+
+s66:isSiteOf a owl:ObjectProperty ;
+    rdfs:label "isSiteOf"@en ;
+    rdfs:comment "72,644 uses."@en ;
+    rdfs:domain s66:Site .
+
+s66:addressLocality a owl:DatatypeProperty ;
+    rdfs:label "addressLocality"@en ;
+    rdfs:comment "72,070 uses."@en ;
+    rdfs:domain s66:PostalAddress .
+
+s66:streetAddress a owl:DatatypeProperty ;
+    rdfs:label "streetAddress"@en ;
+    rdfs:comment "71,359 uses."@en ;
+    rdfs:domain s66:PostalAddress .
+
+s66:postalCode a owl:DatatypeProperty ;
+    rdfs:label "postalCode"@en ;
+    rdfs:comment "70,034 uses."@en ;
+    rdfs:domain s66:PostalAddress .
+
+s66:hasCoordinates a owl:ObjectProperty ;
+    rdfs:label "hasCoordinates"@en ;
+    rdfs:comment "54,541 uses."@en ;
+    rdfs:domain s66:Site ;
+    rdfs:range s66:Coordinates ;
+    rdfs:subPropertyOf geo:location .
+
+s66:latitude a owl:DatatypeProperty ;
+    rdfs:label "latitude"@en ;
+    rdfs:comment "54,540 uses."@en ;
+    rdfs:domain s66:Coordinates ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf geo:lat .
+
+s66:longitude a owl:DatatypeProperty ;
+    rdfs:label "longitude"@en ;
+    rdfs:comment "54,540 uses."@en ;
+    rdfs:domain s66:Coordinates ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf geo:long .
+
+s66:signatureDate a owl:DatatypeProperty ;
+    rdfs:label "signatureDate"@en ;
+    rdfs:comment "53,572 uses."@en ;
+    rdfs:domain s66:Project ;
+    rdfs:range xsd:date .
+
+s66:vatNumber a owl:DatatypeProperty ;
+    rdfs:label "vatNumber"@en ;
+    rdfs:comment "42,912 uses."@en .
+
+s66:isbn a owl:DatatypeProperty ;
+    rdfs:label "isbn"@en ;
+    rdfs:comment "40,761 uses."@en .
+
+s66:periodFrom a owl:DatatypeProperty ;
+    rdfs:label "periodFrom"@en ;
+    rdfs:comment "37,018 uses."@en ;
+    rdfs:range xsd:date .
+
+s66:periodNumber a owl:DatatypeProperty ;
+    rdfs:label "periodNumber"@en ;
+    rdfs:comment "37,018 uses."@en ;
+    rdfs:range xsd:nonNegativeInteger .
+
+s66:periodTo a owl:DatatypeProperty ;
+    rdfs:label "periodTo"@en ;
+    rdfs:comment "37,018 uses."@en ;
+    rdfs:range xsd:date .
+
+s66:workPerformed a owl:DatatypeProperty ;
+    rdfs:label "workPerformed"@en ;
+    rdfs:comment "35,886 uses."@en .
+
+s66:finalResults a owl:DatatypeProperty ;
+    rdfs:label "finalResults"@en ;
+    rdfs:comment "35,857 uses."@en .
+
+s66:hasFundingSchemeCategory a owl:ObjectProperty ;
+    rdfs:label "hasFundingSchemeCategory"@en ;
+    rdfs:comment "13,811 uses."@en ;
+    rdfs:domain s66:FundingScheme ;
+    rdfs:range s66:Concept .
+
+s66:isImplementedBy a owl:ObjectProperty ;
+    rdfs:label "isImplementedBy"@en ;
+    rdfs:comment "13,278 uses."@en ;
+    rdfs:domain s66:FundingScheme ;
+    rdfs:range s66:FundingAgency .
+
+s66:code a owl:DatatypeProperty ;
+    rdfs:label "code"@en ;
+    rdfs:comment "11,709 uses."@en ;
+    rdfs:domain s66:FundingScheme .
+
+s66:implements a owl:ObjectProperty ;
+    rdfs:label "implements"@en ;
+    rdfs:comment "11,043 uses."@en ;
+    rdfs:domain s66:FundingAgency ;
+    rdfs:range s66:FundingScheme .
+
+s66:isSubSchemeOf a owl:ObjectProperty ;
+    rdfs:label "isSubSchemeOf"@en ;
+    rdfs:comment "9,306 uses."@en ;
+    rdfs:domain s66:FundingScheme ;
+    rdfs:range s66:FundingScheme .
+
+s66:hasRelatedScheme a owl:ObjectProperty ;
+    rdfs:label "hasRelatedScheme"@en ;
+    rdfs:comment "8,496 uses."@en ;
+    rdfs:domain s66:FundingScheme ;
+    rdfs:range s66:FundingScheme .
+
+s66:postOfficeBoxNumber a owl:DatatypeProperty ;
+    rdfs:label "postOfficeBoxNumber"@en ;
+    rdfs:comment "4,899 uses."@en ;
+    rdfs:domain s66:PostalAddress .
+
+s66:hasNUTS3code a owl:ObjectProperty ;
+    rdfs:label "hasNUTS3code"@en ;
+    rdfs:comment "2,645 uses."@en .
+
+s66:terminationDate a owl:DatatypeProperty ;
+    rdfs:label "terminationDate"@en ;
+    rdfs:comment "1,760 uses."@en ;
+    rdfs:domain s66:Project ;
+    rdfs:range xsd:dateTime .
+
+s66:hasEUCountryCode a owl:ObjectProperty ;
+    rdfs:label "hasEUCountryCode"@en ;
+    rdfs:comment "404 uses."@en .
+
+s66:hasNUTS0code a owl:ObjectProperty ;
+    rdfs:label "hasNUTS0code"@en ;
+    rdfs:comment "404 uses."@en .
+
+s66:hasNUTS2code a owl:ObjectProperty ;
+    rdfs:label "hasNUTS2code"@en ;
+    rdfs:comment "330 uses."@en ;
+    rdfs:domain s66:AdministrativeArea .
+
+s66:hasISOCountryCode a owl:ObjectProperty ;
+    rdfs:label "hasISOCountryCode"@en ;
+    rdfs:comment "225 uses."@en .
+
+s66:hasSubScheme a owl:ObjectProperty ;
+    rdfs:label "hasSubScheme"@en ;
+    rdfs:comment "152 uses."@en ;
+    rdfs:domain s66:FundingScheme ;
+    rdfs:range s66:FundingScheme .
+
+s66:hasNUTS1code a owl:ObjectProperty ;
+    rdfs:label "hasNUTS1code"@en ;
+    rdfs:comment "125 uses."@en ;
+    rdfs:domain s66:AdministrativeArea .
+
+s66:hasNUTS-2code a owl:ObjectProperty ;
+    rdfs:label "hasNUTS-2code"@en ;
+    rdfs:comment "1 uses."@en .
+

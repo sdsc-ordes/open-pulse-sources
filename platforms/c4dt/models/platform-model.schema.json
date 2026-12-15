@@ -1,0 +1,702 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpulse.science/ontology/platforms/c4dt/platform-model.schema.json",
+  "title": "Open Pulse Platform Ontology - EPFL C4DT Showcase",
+  "description": "Source-faithful JSON Schema model corresponding to https://openpulse.science/ontology/platforms/c4dt#.",
+  "x-platform": "c4dt",
+  "x-ontology-prefix": "c4dt",
+  "x-ontology-iri": "https://openpulse.science/ontology/platforms/c4dt#",
+  "$defs": {
+    "ApplicationDomainEnumeration": {
+      "type": "string",
+      "title": "C4DT Application Domain Enumeration",
+      "description": "Closed vocabulary of application verticals targeted by C4DT projects ($defs.projects.applications).",
+      "enum": [
+        "Finance",
+        "Gov",
+        "Health",
+        "Info",
+        "Infra",
+        "Other"
+      ]
+    },
+    "CategoryEnumeration": {
+      "type": "string",
+      "title": "C4DT Research Category Enumeration",
+      "description": "Closed vocabulary of C4DT research pillars ($defs.projects.categories).",
+      "enum": [
+        "Blockchain",
+        "Learning",
+        "Other",
+        "Privacy",
+        "Security",
+        "Verification"
+      ]
+    },
+    "CodeOwnershipEnumeration": {
+      "type": "string",
+      "title": "C4DT Code Ownership Enumeration",
+      "description": "Repository account ownership tiers in $defs.projects.code_ownership.",
+      "enum": [
+        "C4DT",
+        "Lab",
+        "NonLab",
+        "Personal",
+        "Private",
+        "Project",
+        "Public"
+      ]
+    },
+    "CodePlatformEnumeration": {
+      "type": "string",
+      "title": "C4DT Code Hosting Platform Enumeration",
+      "description": "Normalized hosting platforms in $defs.projects.code_platform.",
+      "enum": [
+        "Download",
+        "GitHub",
+        "GitLab",
+        "Zenodo"
+      ]
+    },
+    "IncubationStatusEnumeration": {
+      "type": "string",
+      "title": "C4DT Incubation Status Enumeration",
+      "description": "Lifecycle states in $defs.projects.incubator_status.",
+      "enum": [
+        "incubated",
+        "incubated_market",
+        "retired",
+        "retired_archived"
+      ]
+    },
+    "MaturityLevelEnumeration": {
+      "type": "string",
+      "title": "C4DT Code Maturity Level Enumeration",
+      "description": "0..3 code maturity scale in $defs.projects.maturity.",
+      "enum": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "ProductTypeEnumeration": {
+      "type": "string",
+      "title": "C4DT Incubation Product Type Enumeration",
+      "description": "Deliverable types produced by C4DT incubations ($defs.products.type).",
+      "enum": [
+        "App",
+        "Archive",
+        "Blog",
+        "Demo",
+        "Hands-on",
+        "Library",
+        "OSS-participation",
+        "Pilot",
+        "Project",
+        "Report",
+        "White-paper"
+      ]
+    },
+    "ProjectTypeEnumeration": {
+      "type": "string",
+      "title": "C4DT Project Type Enumeration",
+      "description": "Artefact types delivered by C4DT showcase projects ($defs.projects.types).",
+      "enum": [
+        "Application",
+        "Experiments",
+        "Framework",
+        "Grant",
+        "Hands-on",
+        "Library",
+        "Simulation",
+        "Toolset"
+      ]
+    },
+    "ResourceTypeEnumeration": {
+      "type": "string",
+      "title": "C4DT Related Resource Type Enumeration",
+      "description": "Normalized resource types in $defs.resources.type.",
+      "enum": [
+        "Application",
+        "Article",
+        "BlogPost",
+        "Demo",
+        "Documentation",
+        "Library",
+        "Paper",
+        "Presentation",
+        "Report",
+        "SourceCode",
+        "Tutorial",
+        "Video",
+        "WebPage"
+      ]
+    },
+    "Concept": {
+      "type": "object",
+      "title": "C4DT Controlled Vocabulary Concept",
+      "additionalProperties": true,
+      "properties": {
+        "concept_id": {
+          "type": "string",
+          "description": "Canonical concept IRI or identifier in $defs.concepts.concept_id."
+        },
+        "count": {
+          "type": "integer",
+          "description": "Usage count of a Concept across C4DT showcase projects ($defs.concepts.count)."
+        },
+        "label": {
+          "type": "string",
+          "description": "Display label of a Concept ($defs.concepts.label) or Note ($defs.notes.label)."
+        },
+        "notation": {
+          "type": "string",
+          "description": "Short code or wire notation of a concept in $defs.concepts.notation."
+        },
+        "scheme": {
+          "type": "string",
+          "description": "Concept scheme slug in $defs.concepts.scheme (e.g. 'category', 'application', 'projectType', 'language', 'license', 'tag')."
+        }
+      },
+      "description": "Controlled or open SKOS concept entry in the C4DT showcase ($defs.concepts, 149 rows across category, application, projectType, resourceType, productType, incubationStatus, maturity, language, license, tag, codePlatform, codeOwnership)."
+    },
+    "Incubation": {
+      "type": "object",
+      "title": "C4DT Incubation Record",
+      "additionalProperties": true,
+      "properties": {
+        "hasProduct": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Product"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Product"
+              }
+            }
+          ],
+          "description": "Links a C4DT Incubation to a resulting Product deliverable."
+        },
+        "incubator_status": {
+          "type": "string",
+          "description": "Lifecycle status of the C4DT incubation ($defs.projects.incubator_status: 'incubated', 'incubated_market', 'retired', 'retired_archived')."
+        },
+        "incubator_work": {
+          "type": "string",
+          "description": "Description of engineering/transfer work performed by C4DT during incubation ($defs.projects.incubator_work)."
+        }
+      },
+      "description": "Reified record of C4DT's incubation engagement with a project (status, work description, and resulting products)."
+    },
+    "Lab": {
+      "type": "object",
+      "title": "C4DT Affiliated EPFL Research Lab",
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Summary description of a C4DT Project or Lab ($defs.projects.description, labs.description)."
+        },
+        "develops": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Project"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Project"
+              }
+            }
+          ],
+          "description": "Links an EPFL Lab to a C4DT Project it develops."
+        },
+        "hasResource": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Resource"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Resource"
+              }
+            }
+          ],
+          "description": "Links a C4DT Project or Lab to a related Resource."
+        },
+        "headOfLab": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          ],
+          "description": "Links a C4DT Lab to the professor leading it."
+        },
+        "information_count": {
+          "type": "integer",
+          "description": "Count of related Resource (`information[]`) entries attached to a Lab ($defs.labs.information_count)."
+        },
+        "lab_id": {
+          "type": "string",
+          "description": "Short EPFL laboratory identifier code (e.g. 'DEDIS', 'SPRING', 'HexHive', 'MLO') in $defs.labs.lab_id and $defs.projects.lab_id."
+        },
+        "logo": {
+          "type": "string",
+          "description": "Logo image URL or path of a C4DT Project or Lab ($defs.projects.logo, labs.logo)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of an EPFL research laboratory ($defs.labs.name)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Free-text editorial notes field on a C4DT Project or Lab ($defs.projects.notes, labs.notes)."
+        },
+        "prof_email": {
+          "type": "string",
+          "description": "EPFL contact email of the professor heading the lab ($defs.labs.prof_email)."
+        },
+        "prof_family_name": {
+          "type": "string",
+          "description": "Family/last name of the professor heading the lab ($defs.labs.prof_family_name)."
+        },
+        "prof_given_name": {
+          "type": "string",
+          "description": "Given/first name of the professor heading the lab ($defs.labs.prof_given_name)."
+        },
+        "prof_name": {
+          "type": "string",
+          "description": "Full display name of the professor heading the lab ($defs.labs.prof_name)."
+        },
+        "prof_name_parts": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Tokenized name parts array of the professor heading the lab ($defs.labs.prof_name_parts)."
+        },
+        "prof_picture": {
+          "type": "string",
+          "description": "Portrait image URL/path of the professor heading the lab ($defs.labs.prof_picture)."
+        },
+        "url": {
+          "type": "string",
+          "description": "Primary web URL of a C4DT Project, Lab, Product, Resource, or Note ($defs.projects, labs, products, resources, notes)."
+        }
+      },
+      "description": "EPFL research laboratory whose projects appear in the C4DT showcase ($defs.labs, 36 rows), always org:unitOf EPFL (https://ror.org/02s376052)."
+    },
+    "Note": {
+      "type": "object",
+      "title": "C4DT Resource Note",
+      "additionalProperties": true,
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Display label of a Concept ($defs.concepts.label) or Note ($defs.notes.label)."
+        },
+        "note_id": {
+          "type": "string",
+          "description": "Unique editorial note identifier in $defs.notes.note_id."
+        },
+        "project_id": {
+          "type": "string",
+          "description": "Composite showcase project identifier (<lab_id>/<slug>) in $defs.projects, products, notes, and ratings."
+        },
+        "resource_id": {
+          "type": "string",
+          "description": "Unique related resource identifier in $defs.resources.resource_id and $defs.notes.resource_id."
+        },
+        "text": {
+          "type": "string",
+          "description": "Annotation body text on a Resource Note ($defs.notes.text)."
+        },
+        "url": {
+          "type": "string",
+          "description": "Primary web URL of a C4DT Project, Lab, Product, Resource, or Note ($defs.projects, labs, products, resources, notes)."
+        }
+      },
+      "description": "Editorial annotation attached to a C4DT Resource ($defs.notes, 166 rows), such as paper venue or artifact link."
+    },
+    "Product": {
+      "type": "object",
+      "title": "C4DT Incubation Product",
+      "additionalProperties": true,
+      "properties": {
+        "code_url": {
+          "type": "string",
+          "description": "Source-code repository or download URL on a C4DT Project or Product ($defs.projects.code_url, products.code_url)."
+        },
+        "product_id": {
+          "type": "string",
+          "description": "Unique incubation product identifier in $defs.products.product_id."
+        },
+        "project_id": {
+          "type": "string",
+          "description": "Composite showcase project identifier (<lab_id>/<slug>) in $defs.projects, products, notes, and ratings."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of a C4DT Project, Product, or Resource ($defs.projects.title, products.title, resources.title)."
+        },
+        "type": {
+          "type": "string",
+          "description": "Normalized deliverable type on Product ($defs.products.type) or resource type on Resource ($defs.resources.type)."
+        },
+        "url": {
+          "type": "string",
+          "description": "Primary web URL of a C4DT Project, Lab, Product, Resource, or Note ($defs.projects, labs, products, resources, notes)."
+        }
+      },
+      "description": "Deliverable produced by a C4DT incubation ($defs.products, 19 rows): demo, hands-on workshop, pilot, app, library, white paper, or report."
+    },
+    "Project": {
+      "type": "object",
+      "title": "C4DT Showcase Project",
+      "additionalProperties": true,
+      "properties": {
+        "applications": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Target application domain verticals array on a Project ($defs.projects.applications: Finance, Health, Gov, Infra, Info, Other)."
+        },
+        "categories": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "C4DT research pillar categories array on a Project ($defs.projects.categories: Privacy, Blockchain, Verification, Security, Learning, Other)."
+        },
+        "code_ownership": {
+          "type": "string",
+          "description": "Account ownership tier of a C4DT Project's code ($defs.projects.code_ownership: 'Lab', 'Personal', 'Project', 'NonLab', 'Private', 'Public', 'C4DT')."
+        },
+        "code_platform": {
+          "type": "string",
+          "description": "Normalized hosting platform of a C4DT Project's code ($defs.projects.code_platform: 'GitHub', 'GitLab', 'Zenodo', 'Download')."
+        },
+        "code_type_raw": {
+          "type": "string",
+          "description": "Raw unsplit code.type string from the upstream showcase YAML ($defs.projects.code_type_raw)."
+        },
+        "code_url": {
+          "type": "string",
+          "description": "Source-code repository or download URL on a C4DT Project or Product ($defs.projects.code_url, products.code_url)."
+        },
+        "date_added": {
+          "type": "string",
+          "description": "ISO-8601 date when the project was added to the C4DT showcase ($defs.projects.date_added)."
+        },
+        "date_last_commit": {
+          "type": "string",
+          "description": "ISO-8601 date of the last observed repository commit ($defs.projects.date_last_commit)."
+        },
+        "date_updated": {
+          "type": "string",
+          "description": "ISO-8601 date when the showcase entry was last updated ($defs.projects.date_updated)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Summary description of a C4DT Project or Lab ($defs.projects.description, labs.description)."
+        },
+        "developedBy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Lab"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Lab"
+              }
+            }
+          ],
+          "description": "Links a C4DT Project to the EPFL Lab that develops it."
+        },
+        "doc_url": {
+          "type": "string",
+          "description": "Documentation website URL of a C4DT Project ($defs.projects.doc_url)."
+        },
+        "github_handle": {
+          "type": "string",
+          "description": "Normalized '<owner>/<repo>' GitHub repository slug ($defs.projects.github_handle), joining directly with Open Pulse repositories."
+        },
+        "hasResource": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Resource"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Resource"
+              }
+            }
+          ],
+          "description": "Links a C4DT Project or Lab to a related Resource."
+        },
+        "highlighted": {
+          "type": "boolean",
+          "description": "Whether the project is featured on the C4DT showcase home page ($defs.projects.highlighted)."
+        },
+        "incubated": {
+          "type": "boolean",
+          "description": "Boolean flag indicating whether C4DT ran an incubation with the project ($defs.projects.incubated)."
+        },
+        "incubation": {
+          "$ref": "#/$defs/Incubation",
+          "description": "Links a C4DT Project to its reified Incubation record."
+        },
+        "incubator_status": {
+          "type": "string",
+          "description": "Lifecycle status of the C4DT incubation ($defs.projects.incubator_status: 'incubated', 'incubated_market', 'retired', 'retired_archived')."
+        },
+        "incubator_work": {
+          "type": "string",
+          "description": "Description of engineering/transfer work performed by C4DT during incubation ($defs.projects.incubator_work)."
+        },
+        "interestRating": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rating"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Rating"
+              }
+            }
+          ],
+          "description": "Links a C4DT Project to a staff Rating node."
+        },
+        "lab_id": {
+          "type": "string",
+          "description": "Short EPFL laboratory identifier code (e.g. 'DEDIS', 'SPRING', 'HexHive', 'MLO') in $defs.labs.lab_id and $defs.projects.lab_id."
+        },
+        "languages": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Programming languages array in which a C4DT Project is implemented ($defs.projects.languages)."
+        },
+        "layman_desc": {
+          "type": "string",
+          "description": "2-3 sentence general-audience description of a C4DT Project ($defs.projects.layman_desc)."
+        },
+        "license": {
+          "type": "string",
+          "description": "Software license label or SPDX identifier on a C4DT Project ($defs.projects.license)."
+        },
+        "license_iri": {
+          "type": "string",
+          "description": "Resolved SPDX license URI on a C4DT Project ($defs.projects.license_iri)."
+        },
+        "lines_of_code": {
+          "type": "integer",
+          "description": "Parsed integer source lines of code ($defs.projects.lines_of_code)."
+        },
+        "lines_of_code_raw": {
+          "type": "string",
+          "description": "Verbatim unparsed lines-of-code string from upstream YAML ($defs.projects.lines_of_code_raw, e.g. '6500 / 1500')."
+        },
+        "logo": {
+          "type": "string",
+          "description": "Logo image URL or path of a C4DT Project or Lab ($defs.projects.logo, labs.logo)."
+        },
+        "maturity": {
+          "type": "integer",
+          "description": "Integer code maturity score 0..3 ($defs.projects.maturity: 0=Prototype, 1=Research code, 2=Usable, 3=Production-ready)."
+        },
+        "maturity_label": {
+          "type": "string",
+          "description": "Human-readable code maturity level label ($defs.projects.maturity_label)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Free-text editorial notes field on a C4DT Project or Lab ($defs.projects.notes, labs.notes)."
+        },
+        "product_count": {
+          "type": "integer",
+          "description": "Count of incubation Product deliverables attached to a Project ($defs.projects.product_count)."
+        },
+        "project_id": {
+          "type": "string",
+          "description": "Composite showcase project identifier (<lab_id>/<slug>) in $defs.projects, products, notes, and ratings."
+        },
+        "resource_count": {
+          "type": "integer",
+          "description": "Count of related Resource entries attached to a Project ($defs.projects.resource_count)."
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL path slug of a C4DT showcase project ($defs.projects.slug; scoped to lab_id)."
+        },
+        "tags": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Technical topic tags array on a C4DT Project ($defs.projects.tags)."
+        },
+        "tech_desc": {
+          "type": "string",
+          "description": "2-3 sentence domain-expert technical description of a C4DT Project ($defs.projects.tech_desc)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of a C4DT Project, Product, or Resource ($defs.projects.title, products.title, resources.title)."
+        },
+        "types": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Deliverable artefact types array on a C4DT Project ($defs.projects.types, e.g. 'Library', 'Application', 'Framework')."
+        },
+        "url": {
+          "type": "string",
+          "description": "Primary web URL of a C4DT Project, Lab, Product, Resource, or Note ($defs.projects, labs, products, resources, notes)."
+        }
+      },
+      "description": "Research project catalogued in the EPFL Center for Digital Trust (C4DT) technology showcase ($defs.projects, 315 rows)."
+    },
+    "Rating": {
+      "type": "object",
+      "title": "C4DT Showcase Interest Rating",
+      "additionalProperties": true,
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "description": "Composite showcase project identifier (<lab_id>/<slug>) in $defs.projects, products, notes, and ratings."
+        },
+        "rater": {
+          "type": "string",
+          "description": "First name/handle of the C4DT staff member who authored an interest Rating ($defs.ratings.rater)."
+        },
+        "rating_id": {
+          "type": "string",
+          "description": "Unique showcase interest rating identifier in $defs.ratings.rating_id."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Integer showcase interest score (1..5) on a Rating ($defs.ratings.score)."
+        }
+      },
+      "description": "Internal C4DT staff showcase interest rating (score 1-5 with rater attribution; $defs.ratings, 81 rows)."
+    },
+    "Resource": {
+      "type": "object",
+      "title": "C4DT Related Resource",
+      "additionalProperties": true,
+      "properties": {
+        "hasNote": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Note"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Note"
+              }
+            }
+          ],
+          "description": "Links a C4DT Resource to an editorial Note."
+        },
+        "owner_id": {
+          "type": "string",
+          "description": "Identifier of the parent project or lab owning a Resource ($defs.resources.owner_id)."
+        },
+        "owner_kind": {
+          "type": "string",
+          "description": "Parent entity kind ('project' or 'lab') owning a Resource ($defs.resources.owner_kind)."
+        },
+        "resource_id": {
+          "type": "string",
+          "description": "Unique related resource identifier in $defs.resources.resource_id and $defs.notes.resource_id."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of a C4DT Project, Product, or Resource ($defs.projects.title, products.title, resources.title)."
+        },
+        "type": {
+          "type": "string",
+          "description": "Normalized deliverable type on Product ($defs.products.type) or resource type on Resource ($defs.resources.type)."
+        },
+        "type_raw": {
+          "type": "string",
+          "description": "Verbatim upstream resource type label before normalization ($defs.resources.type_raw, e.g. 'Relevant paper', 'Other Repos')."
+        },
+        "url": {
+          "type": "string",
+          "description": "Primary web URL of a C4DT Project, Lab, Product, Resource, or Note ($defs.projects, labs, products, resources, notes)."
+        }
+      },
+      "description": "Publication, video, blog post, tutorial, demo, or web page linked to a C4DT project or lab ($defs.resources, 275 rows)."
+    },
+    "SoftwareProject": {
+      "type": "object",
+      "title": "C4DT Software Project",
+      "additionalProperties": true,
+      "properties": {},
+      "description": "C4DT showcase project delivering software (Application, Library, Framework, Toolset, Simulation, or Experiments)."
+    }
+  }
+}
